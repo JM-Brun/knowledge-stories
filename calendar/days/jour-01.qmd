@@ -1,432 +1,186 @@
 ---
-title: "Le modèle voit-il le bâtiment ou le capteur ?"
-subtitle: "Jour 1 · Quand le plan de mesure décide de ce que les données permettent d'apprendre"
-description: "Deux bâtiments semblent différer. Mais si chacun utilise un capteur différent, les données permettent-elles vraiment d'attribuer l'écart au bâtiment ?"
+title: "Ce que les chiffres ne savent pas voir"
+subtitle: "Jour 1 · Pourquoi rendre le monde mesurable, c'est aussi choisir ce qui compte"
+description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté."
 ---
 
-<div class="story-meta" aria-label="Informations de lecture">
-<span>12–14 min</span><span>Statistique · Métrologie · Design expérimental</span><span>Sans prérequis</span>
-</div>
+> **Environ 10 minutes** — Comprendre pourquoi la portabilité des données a un coût, comment les catégories filtrent l'information et pourquoi un indicateur peut finir par remplacer la valeur qu'il devait représenter.
+>
+> **Prérequis** — Aucun. Les notions de donnée, d'indicateur, de proxy et de cible de modèle sont introduites dans le récit.
+>
+> **À la fin** — Vous saurez distinguer décontextualisation, classification et métrique, différencier construit, proxy et cible d'apprentissage, et formuler les questions nécessaires avant d'utiliser un score pour décider.
 
-<div class="story-promise">
-<strong>L'alerte est tombée à 9 h 12 : le bâtiment B est plus froid que le bâtiment A.</strong>
-<p>L'équipe s'apprête à modifier le chauffage. Mais chaque bâtiment est équipé d'un capteur différent. On ne sait donc pas encore ce qui explique l'écart signalé par le modèle : une température réellement plus basse dans le bâtiment B, ou un décalage entre les indications des deux capteurs. Les données permettent-elles de trancher ?</p>
-</div>
-
-<nav class="story-route" aria-label="Les quatre étapes de l'enquête">
-  <a href="#premier-signal"><span>01</span><strong>Le signal</strong></a>
-  <a href="#verification-capteurs"><span>02</span><strong>La mesure</strong></a>
-  <a href="#confusion-effets"><span>03</span><strong>La confusion</strong></a>
-  <a href="#plan-croise"><span>04</span><strong>Le croisement</strong></a>
+<nav class="story-route" aria-label="Les étapes de l'enquête">
+<a href="#exemple-engagement"><span>01</span><strong>L'exemple</strong></a>
+<a href="#donnees-portables"><span>02</span><strong>La portabilité</strong></a>
+<a href="#categories"><span>03</span><strong>Les catégories</strong></a>
+<a href="#capture-valeur"><span>04</span><strong>La capture</strong></a>
+<a href="#contrepoids"><span>05</span><strong>Les contrepoids</strong></a>
 </nav>
 
-## Le modèle a trouvé un écart. Mais entre quoi et quoi ? {#premier-signal}
+> **Question de départ** — Si un indicateur augmente, la valeur que nous cherchons à améliorer augmente-t-elle nécessairement avec lui ?
 
-Un modèle de suivi énergétique signale que le bâtiment B est plus froid que le bâtiment A. L'écart observé est de 0,5 °C. L'équipe envisage de modifier le chauffage. Le modèle ne reçoit pas directement la température réelle : il exploite les indications produites par les capteurs.
+## Une œuvre est-elle bonne parce qu'on la regarde longtemps ? {#exemple-engagement}
 
-Un détail mérite pourtant attention : le bâtiment A est équipé du capteur S1, le bâtiment B du capteur S2. Chaque capteur est toujours associé au même bâtiment.
+Imaginons qu'une plateforme classe les œuvres selon le temps passé devant chacune. Plus les spectateurs regardent longtemps, plus le score d'engagement augmente. Mais ce score mesure-t-il la qualité artistique ? Un film peut retenir l'attention parce qu'il est captivant, mais aussi parce qu'il est confus ou difficile à quitter. Une œuvre brève peut, à l'inverse, laisser une impression durable. Le temps de visionnage renseigne sur un comportement ; il ne résume pas la valeur artistique.
 
-Le modèle compare donc simultanément deux dimensions :
+C'est le problème que C. Thi Nguyen met en scène dans *The Limits of Data* à partir d'une anecdote rapportée autour de Netflix et de l'engagement. Il ne s'agit pas d'un audit de la plateforme ni d'une preuve sur tous les systèmes de recommandation. L'exemple sert à poser une question plus générale : que se passe-t-il lorsqu'une mesure disponible prend la place d'une réalité plus riche ? ([Nguyen, ouverture, lignes 19–21](https://issues.org/limits-of-data-nguyen/))
 
-- deux bâtiments, qui peuvent réellement avoir des températures différentes ;
-- deux capteurs, qui peuvent afficher des valeurs différentes lorsqu'ils mesurent une même température.
+La difficulté ne vient pas seulement d'une erreur de calcul. Elle apparaît dès que nous choisissons ce que nous allons observer, les catégories dans lesquelles nous allons le ranger et l'indicateur auquel nous allons confier une décision. On peut organiser cette réflexion en trois filtres : décontextualiser les observations pour les rendre portables, les classer dans des catégories, puis convertir des valeurs en métriques. C'est l'architecture de l'argument de Nguyen, pas une taxonomie universelle de tous les problèmes de données.
 
-**La question n'est pas encore de savoir quel bâtiment est le plus froid. Elle est de savoir si les données permettent de le déterminer.**
+## Pourquoi transformer le monde en nombres ? {#donnees-portables}
 
-<figure class="story-hero">
-<div class="story-hero-top"><span class="eyebrow">LE SIGNAL DU MODÈLE</span><span class="status-pill">Alerte à vérifier</span></div>
-<img class="story-scene" src="../images/jour-01-scene.svg" alt="Deux bâtiments stylisés : le bâtiment A est mesuré par le capteur S1 qui indique 20,0 °C ; le bâtiment B est mesuré par S2 qui indique 19,5 °C. Les deux facteurs changent simultanément.">
-<div class="story-hero-verdict"><span>−0,5 °C</span><span>Écart observé : B paraît plus froid</span></div>
-<figcaption>Le modèle compare deux bâtiments, mais aussi deux systèmes de mesure. À ce stade, impossible de savoir lequel explique l'écart.</figcaption>
+Une institution doit comparer des situations nombreuses et hétérogènes : parcours étudiants, services hospitaliers ou territoires. Pour coordonner ces activités, elle a besoin d'informations qui circulent.
+
+Une note se compare plus facilement qu'un commentaire ; un taux se suit dans le temps et s'agrège. La standardisation rend possibles coordination et contrôle à grande échelle.
+
+Une information portable est détachée d'une partie de son contexte. Une note ne transporte pas nécessairement les explications de l'enseignant ou les circonstances de l'évaluation : deux notes identiques peuvent recouvrir des situations différentes.
+
+Cela ne signifie pas que la note est inutile. Elle peut répondre à une question précise, par exemple comparer des résultats selon un protocole donné. Le problème commence lorsqu'on lui demande de représenter tout ce que l'on voulait initialement comprendre.
+
+**Une donnée n'est pas le phénomène lui-même.** C'est une représentation construite pour un usage. Sa qualité dépend donc aussi de la question à laquelle on veut répondre. ([Nguyen, « Decontextualization », lignes 37–48](https://issues.org/limits-of-data-nguyen/))
+
+<figure class="knowledge-diagram">
+<div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : étapes de production des données">
+<svg viewBox="0 0 1080 190" width="100%" role="img" aria-labelledby="p-title p-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="p-title">La production de données transforme la réalité en information comparable</title>
+<desc id="p-desc">Six étapes : réalité locale, observation, catégories, indicateurs, agrégation, décision. Chaque transformation facilite la coordination mais filtre une partie du contexte.</desc>
+<defs><marker id="p-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#587565" stroke-width="1.3"/></marker></defs>
+<g font-family="system-ui,sans-serif">
+<g transform="translate(8 20)"><rect width="164" height="140" rx="9" fill="#eef4ef" stroke="#789b84"/><text x="82" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#244637">Réalité locale</text><text x="10" y="56" font-size="11" fill="#315d49">Gain : contexte riche</text><text x="10" y="103" font-size="11" fill="#8a4c32">Filtré : —</text></g>
+<g transform="translate(188 20)"><rect width="164" height="140" rx="9" fill="#eef4ef" stroke="#789b84"/><text x="82" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#244637">Observation</text><text x="10" y="56" font-size="11" fill="#315d49">Gain : trace explicite</text><text x="10" y="103" font-size="11" fill="#8a4c32">Filtré : non observé</text></g>
+<g transform="translate(368 20)"><rect width="164" height="140" rx="9" fill="#eef4ef" stroke="#789b84"/><text x="82" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#244637">Catégories</text><text x="10" y="56" font-size="11" fill="#315d49">Gain : cas classables</text><text x="10" y="103" font-size="11" fill="#8a4c32">Filtré : distinctions</text></g>
+<g transform="translate(548 20)"><rect width="164" height="140" rx="9" fill="#eef4ef" stroke="#789b84"/><text x="82" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#244637">Indicateurs</text><text x="10" y="56" font-size="11" fill="#315d49">Gain : résumé utile</text><text x="10" y="103" font-size="11" fill="#8a4c32">Filtré : autres dimensions</text></g>
+<g transform="translate(728 20)"><rect width="164" height="140" rx="9" fill="#eef4ef" stroke="#789b84"/><text x="82" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#244637">Agrégation</text><text x="10" y="56" font-size="11" fill="#315d49">Gain : comparaison</text><text x="10" y="103" font-size="11" fill="#8a4c32">Filtré : écarts locaux</text></g>
+<g transform="translate(908 20)"><rect width="164" height="140" rx="9" fill="#e5eee8" stroke="#587565" stroke-width="1.5"/><text x="82" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#244637">Décision</text><text x="10" y="56" font-size="11" fill="#315d49">Gain : action coordonnée</text><text x="10" y="103" font-size="11" fill="#8a4c32">Filtré : cas atypiques</text></g>
+<g stroke="#587565" stroke-width="1.8" fill="none" marker-end="url(#p-arrow)"><path d="M173 90 H183"/><path d="M353 90 H363"/><path d="M533 90 H543"/><path d="M713 90 H723"/><path d="M893 90 H903"/></g>
+</g></svg></div>
+<figcaption>Modèle de lecture, non séquence universelle : le gain de portabilité et de coordination s'accompagne d'une sélection de l'information conservée.</figcaption>
 </figure>
 
-<div class="story-question"><span class="story-question-mark">?</span><div><strong>La décision est-elle justifiée ?</strong><p>Avant de modifier le chauffage, il faut comprendre quelles températures les capteurs ont relevées et dans quelle mesure leurs indications sont comparables.</p></div></div>
 
-<details class="story-pause">
-<summary>Faites une première hypothèse : d'où peut venir l'écart de 0,5 °C ?</summary>
-<div class="pause-content">
-<p>Deux explications sont compatibles avec ce premier constat :</p>
-<ul>
-<li>le bâtiment B est réellement plus froid ;</li>
-<li>le capteur S2 affiche une valeur inférieure à celle affichée par S1, alors qu'ils mesurent la même température.</li>
-</ul>
-<p>Les deux mécanismes peuvent aussi coexister. La suite de l'enquête doit produire une comparaison qui les distingue — pas simplement accumuler des relevés.</p>
-</div>
-</details>
+## Une règle reproductible est-elle nécessairement juste ?
 
-<aside class="editorial-note">Les nombres de cette enquête sont construits pour illustrer le raisonnement ; ils ne proviennent pas d'une campagne de mesure réelle.</aside>
+La standardisation ne concerne pas seulement les formats de données. Elle concerne aussi les procédures qui produisent les mesures.
 
-## Première vérification : les capteurs disent-ils la même chose dans les mêmes conditions ? {#verification-capteurs}
+Nguyen reprend l'idée d'**objectivité mécanique** : plusieurs opérateurs formés appliquent les mêmes règles et obtiennent des résultats comparables. Cette reproductibilité réduit la dépendance à l'appréciation personnelle et facilite les contrôles. Il ne s'agit pas d'un quatrième filtre indépendant : c'est un mécanisme institutionnel lié à la décontextualisation. ([Nguyen, « Decontextualization », lignes 58–67](https://issues.org/limits-of-data-nguyen/))
 
-L'équipe place les deux capteurs côte à côte dans un environnement stabilisé. Une référence étalonnée indique 20,00 °C ; son incertitude est documentée.
+Mais trois propriétés doivent rester distinctes :
 
-<div class="sensor-showcase measurement-checks">
-<div class="sensor-gallery">
-<div class="sensor-card sensor-a">
-<span class="sensor-kicker">Système de mesure 01</span>
-<h4>Capteur S1</h4>
-<strong class="sensor-reading">20,0 <small>°C</small></strong>
-<div class="sensor-observations"><span>20,1</span><span>20,0</span><span>19,9</span></div>
-<p class="sensor-limit">Moyenne des trois indications</p>
-</div>
-<div class="sensor-card sensor-b">
-<span class="sensor-kicker">Système de mesure 02</span>
-<h4>Capteur S2</h4>
-<strong class="sensor-reading">19,0 <small>°C</small></strong>
-<div class="sensor-observations"><span>19,1</span><span>19,0</span><span>18,9</span></div>
-<p class="sensor-limit">Moyenne des trois indications</p>
-</div>
-</div>
-<div class="sensor-difference"><span class="difference-value">−1,0 °C</span><span>Écart entre les moyennes, dans cet essai</span></div>
-<p class="sensor-caption">Trois relevés côte à côte autour d'une référence de 20,00 °C. Les valeurs individuelles restent visibles : l'écart moyen ne doit pas masquer la faible taille de l'essai.</p>
-</div>
+- **Reproductibilité** : la procédure donne-t-elle des résultats comparables lorsqu'elle est répétée dans des conditions spécifiées ?
+- **Exactitude** : le résultat est-il proche de la valeur ou de la réalité que l'on cherche à caractériser ?
+- **Pertinence** : la mesure porte-t-elle sur la bonne propriété pour la décision envisagée ?
 
-<figure class="comparison-figure">
-<div class="diagram-scroll" role="region" tabindex="0" aria-label="Comparaison des indications des capteurs S1 et S2 sur un même axe de température">
-<img src="../images/jour-01-comparaison-reference.svg" alt="Diagramme de points sur un axe commun : S1 indique 19,9, 20,0 et 20,1 degrés ; S2 indique 18,9, 19,0 et 19,1 degrés. Les deux séries ont une étendue observée de 0,2 degré, mais S2 est décalé d'un degré vers les températures plus basses par rapport à S1 et à la référence 20,00 degrés.">
-</div>
-<figcaption>Les points montrent les six indications, pas une distribution théorique. Dans cet essai seulement, les deux capteurs ont la même étendue observée (0,2 °C) ; leurs moyennes sont séparées de 1,0 °C.</figcaption>
+Une règle d'âge légal est simple à appliquer et rend la décision uniforme ; elle ne mesure pas pour autant la maturité de chaque individu. Ce choix peut être justifié par des raisons pratiques ou juridiques. Il faut seulement éviter de confondre stabilité de la procédure et vérité exhaustive sur les personnes.
+
+## Les catégories décident aussi de ce qui reste visible {#categories}
+
+Avant de calculer un indicateur, il faut décider quelles catégories utiliser. Cette étape semble parfois purement technique : choisir des libellés, définir des classes, organiser une nomenclature. Pourtant, ces choix déterminent les différences que les données pourront conserver.
+
+Les catégories du recensement rendent certaines caractéristiques comptables ; une nomenclature médicale regroupe des diagnostics. Ces classifications rendent un travail collectif possible, mais leur granularité détermine aussi ce qui sera distingué, regroupé ou laissé sans case adaptée.
+
+Deux situations regroupées dans une même catégorie deviennent indiscernables dans les tableaux ; une situation sans case adaptée risque d'être mal décrite ou de ne pas être enregistrée.
+
+La classification ne se contente donc pas de ranger une réalité déjà découpée. Elle contribue à fixer les distinctions que l'institution saura reconnaître. Nguyen s'appuie notamment sur les travaux de Geoffrey Bowker et Susan Leigh Star pour souligner les conséquences sociales des systèmes de catégories. ([Nguyen, « The politics of classification », lignes 69–87](https://issues.org/limits-of-data-nguyen/))
+
+Il ne s'agit pas de supprimer les classifications, mais de demander qui les définit, pour quel usage et avec quelles conséquences pour les situations mal représentées.
+
+## Quand l'indicateur devient la définition du succès {#capture-valeur}
+
+Le problème s'aggrave lorsque l'indicateur guide les décisions, les ressources et les comportements. Nguyen nomme *value capture* le processus par lequel des valeurs importantes sont capturées par des métriques institutionnelles, puis diluées ou déformées. ([Nguyen, « Metrics and values », lignes 98–100](https://issues.org/limits-of-data-nguyen/))
+
+Prenons la réussite étudiante. Que signifie « réussir » à l'université ? Obtenir un diplôme ? Acquérir des connaissances ? Développer une capacité à travailler avec les autres ? Trouver un emploi ? Préserver sa santé et construire une expérience sociale enrichissante ?
+
+Ces dimensions ne sont pas interchangeables. Pour suivre des milliers de parcours, un établissement doit choisir des variables observables.
+
+Nguyen rapporte l'exemple d'un système de prédiction du succès étudiant dans lequel des objectifs administratifs comme la diplomation ou l'abandon auraient été privilégiés par rapport à la santé mentale et à la richesse de l'expérience sociale, avec des cibles définies par les administrateurs plutôt que par les étudiants. Il faut conserver cette attribution : la revue de Sina Fazelpour et David Danks, que Nguyen cite, confirme le problème général des objectifs institutionnels multiples et des choix de cibles, mais ne corrobore pas explicitement ces détails précis. ([Nguyen, « Metrics and values », lignes 100–107](https://issues.org/limits-of-data-nguyen/))
+
+Fazelpour et Danks montrent que la spécification de la cible est déjà une décision substantielle. Une université peut vouloir aider les étudiants, réduire les coûts d'abandon ou améliorer sa réputation. Ces objectifs conduisent à des indicateurs différents ; traduire la réussite en variables — notes, reconnaissance des pairs ou salaire — exige des arbitrages. ([Fazelpour & Danks, section 1, lignes 117–120 et section 3.1, lignes 150–159](https://doi.org/10.1111/phc3.12760))
+
+C'est ici qu'il faut distinguer quatre objets :
+
+1. **Le construit ou la valeur visée** : ce que l'on souhaite réellement comprendre ou favoriser, par exemple une réussite éducative riche et durable.
+2. **La variable observable** : ce qui est effectivement recueilli, par exemple le statut individuel d'obtention du diplôme (oui/non).
+3. **Le proxy** : une variable retenue pour renseigner indirectement le construit. Le statut d'obtention du diplôme peut servir de proxy partiel de réussite ; agrégé à l'échelle d'une cohorte, il contribue au taux de diplomation.
+4. **La cible du modèle** : la variable précise que l'algorithme apprend à prédire ou à optimiser, par exemple le statut individuel d'obtention du diplôme. Le modèle peut ensuite produire une probabilité estimée pour chaque étudiant.
+
+<figure class="knowledge-diagram">
+<div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
+<svg viewBox="0 0 1200 190" width="100%" role="img" aria-labelledby="c-title c-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="c-title">Du construit à la cible individuelle du modèle</title>
+<desc id="c-desc">Quatre objets distincts : la réussite éducative comme construit, le statut individuel d'obtention du diplôme comme variable observée, ce statut utilisé comme proxy partiel de réussite, puis le statut d'obtention du diplôme comme cible d'apprentissage. Le modèle peut produire une probabilité estimée ; le taux de diplomation est l'agrégation des statuts à l'échelle d'une cohorte.</desc>
+<defs><marker id="c-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#587565" stroke-width="1.3"/></marker></defs>
+<g font-family="system-ui,sans-serif">
+<rect x="10" y="20" width="270" height="115" rx="10" fill="#e9f1eb" stroke="#789b84" stroke-width="1.5"/><text x="145" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#244637">Construit / valeur</text><text x="145" y="76" text-anchor="middle" font-size="13" fill="#244637">Réussite éducative</text><text x="145" y="102" text-anchor="middle" font-size="11" fill="#315d49">Concept multidimensionnel</text>
+<rect x="310" y="20" width="270" height="115" rx="10" fill="#eef2f8" stroke="#8195b5" stroke-width="1.5"/><text x="445" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#344b6b">Variable observée</text><text x="445" y="76" text-anchor="middle" font-size="13" fill="#344b6b">Diplôme obtenu ?</text><text x="445" y="102" text-anchor="middle" font-size="11" fill="#425d7e">Oui / non, par étudiant</text>
+<rect x="610" y="20" width="270" height="115" rx="10" fill="#f7f0e5" stroke="#b48b52" stroke-width="1.5"/><text x="745" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#654b2b">Proxy retenu</text><text x="745" y="76" text-anchor="middle" font-size="13" fill="#654b2b">Diplomation</text><text x="745" y="102" text-anchor="middle" font-size="11" fill="#765d3d">Indice partiel de réussite</text>
+<rect x="910" y="20" width="270" height="115" rx="10" fill="#eee9f8" stroke="#9c8ac2" stroke-width="1.5"/><text x="1045" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#51416f">Cible d'apprentissage</text><text x="1045" y="76" text-anchor="middle" font-size="13" fill="#51416f">Diplôme obtenu</text><text x="1045" y="102" text-anchor="middle" font-size="11" fill="#62527e">Oui / non</text>
+<g stroke="#587565" stroke-width="1.8" fill="none" marker-end="url(#c-arrow)"><path d="M283 78 H303"/><path d="M583 78 H603"/><path d="M883 78 H903"/></g>
+<text x="600" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#8a4c32">Le taux de diplomation agrège les statuts individuels à l'échelle d'une cohorte.</text>
+</g></svg></div>
+<figcaption>Les flèches représentent des choix, pas des équivalences. Le statut individuel observé joue ici deux rôles : il sert de proxy partiel pour la réussite éducative et devient la cible d'apprentissage du modèle. Ce ne sont pas deux variables différentes, mais deux fonctions attribuées à la même variable. Le modèle estime ensuite la probabilité de ce statut ; le taux de diplomation est un indicateur agrégé distinct.</figcaption>
 </figure>
 
-Dans cette série, les indications des deux capteurs présentent la même étendue observée : 0,2 °C. Pourtant, leurs moyennes diffèrent d'un degré. Dans ces conditions, S2 affiche une température inférieure d'environ 1 °C à celle affichée par S1.
 
-<div class="story-insight">
-<span class="eyebrow">CE QUE L'ESSAI NOUS APPREND — ET CE QU'IL NE NOUS APPREND PAS</span>
-<div class="insight-pair">
-<div><strong class="insight-positive">Indice obtenu</strong><p>À température de référence et dans les conditions de cet essai, S2 affiche une température inférieure d'environ 1 °C à celle affichée par S1.</p></div>
-<div><strong class="insight-caution">Question ouverte</strong><p>Nous n'avons pas encore mesuré les deux capteurs dans les bâtiments réels. L'écart observé ne suffit donc pas à corriger la comparaison entre A et B.</p></div>
-</div>
-</div>
+Le taux de diplomation peut être utile pour suivre une cohorte. Dans un modèle individuel, la cible peut plutôt être le statut d'obtention du diplôme (oui/non), dont le score estime la probabilité. Dans les deux cas, la cible est définie en amont : le modèle ne découvre pas une définition neutre de la réussite.
 
-Cette comparaison apporte un indice important, mais sa portée reste limitée :
+Lorsque le score guide les ressources et les pratiques, les acteurs peuvent adapter leur comportement à ce qui est mesuré. L'indicateur risque alors de devenir la définition pratique du succès, tandis que la valeur initialement visée pèse moins dans les décisions.
 
-- trois relevés ne suffisent pas à caractériser complètement la répétabilité d'un instrument ;
-- un essai autour de 20 °C ne démontre pas que le décalage reste constant à d'autres températures ;
-- l'incertitude de la référence n'est pas, à elle seule, l'incertitude complète de la comparaison.
-
-On peut donc dire que, dans cet essai, S2 affiche une température inférieure d'environ 1 °C à celle affichée par S1. Au sens du [VIM (2.18)](https://jcgm.bipm.org/vim/fr/2.18.html), le biais de mesure est une estimation d'une erreur systématique. Mais cet essai ne suffit pas à établir une correction universelle de −1 °C : il faudrait caractériser l'écart sur la plage utile, dans les conditions d'emploi, et tenir compte de l'incertitude de la correction. **Un écart observé n'est pas encore une fonction d'étalonnage.**
-
-La distinction utile pour la suite est simple : **la dispersion des indications répétées et leur proximité avec une référence sont deux propriétés différentes**. Un essai autour de 20 °C ne décrit pas toute la plage d'utilisation. Les principaux termes métrologiques employés ici sont récapitulés ci-dessous.
-
-<details class="story-pause">
-<summary>Zoom métrologie : le vocabulaire du VIM appliqué à cet essai</summary>
-<div class="pause-content">
-<table>
-<thead>
-<tr><th>Notion</th><th>VIM</th><th>Ce que dit l'essai</th></tr>
-</thead>
-<tbody>
-<tr><td>Fidélité</td><td><a href="https://jcgm.bipm.org/vim/fr/2.15.html">2.15</a></td><td>Les trois indications de chaque capteur s'étendent sur 0,2 °C : elles sont proches les unes des autres dans cet essai, sans suffire à caractériser la fidélité de l'instrument.</td></tr>
-<tr><td>Répétabilité</td><td><a href="https://jcgm.bipm.org/vim/fr/2.21.html">2.21</a></td><td>Cas particulier de la fidélité sous des conditions définies : trois relevés donnent seulement une indication très limitée de la répétabilité.</td></tr>
-<tr><td>Justesse</td><td><a href="https://jcgm.bipm.org/vim/fr/2.14.html">2.14</a></td><td>S2 indique 19,0 °C pour une référence de 20,00 °C : l'écart observé invite à examiner sa justesse. Pour conclure, il faut toutefois tenir compte de l'incertitude associée à la référence et aux indications du capteur.</td></tr>
-<tr><td>Exactitude</td><td><a href="https://jcgm.bipm.org/vim/fr/2.13.html">2.13</a></td><td>Notion globale et qualitative : trois relevés ne permettent de déclarer aucun des deux capteurs « exact ».</td></tr>
-<tr><td>Incertitude de mesure</td><td><a href="https://jcgm.bipm.org/vim/fr/2.26.html">2.26</a></td><td>L'incertitude de la référence ne suffit pas à caractériser l'incertitude de la comparaison S1–S2 : il faut aussi tenir compte des incertitudes associées aux indications des deux capteurs et des conditions de mesure.</td></tr>
-<tr><td>Étalonnage</td><td><a href="https://jcgm.bipm.org/vim/fr/2.39.html">2.39</a></td><td>Une comparaison ponctuelle à 20 °C n'est pas un étalonnage : aucune fonction de correction valable sur toute la plage.</td></tr>
-<tr><td>Traçabilité métrologique</td><td><a href="https://jcgm.bipm.org/vim/fr/2.41.html">2.41</a></td><td>La référence doit être rattachée à une chaîne documentée d'étalonnages pour que l'écart soit interprétable.</td></tr>
-</tbody>
-</table>
-<p>Pour l'enquête, retenez simplement : une référence et son incertitude doivent être documentées, et l'essai doit couvrir le domaine d'utilisation.</p>
-</div>
-</details>
-
-## Pourquoi répéter davantage ne corrige pas le décalage
-
-Un modèle minimal permet de séparer les deux contributions :
-
-$$
-X_i = \theta + b + \varepsilon_i
-$$
-
-- $\theta$ est la température recherchée ;
-- $b$ est le décalage propre au système de mesure, supposé constant pendant la série ;
-- $\varepsilon_i$ représente les fluctuations aléatoires.
-
-Supposons que $\theta$ et $b$ restent constants et que les erreurs aléatoires soient indépendantes, centrées et de variance $\sigma^2$. La moyenne de $n$ mesures vérifie alors :
-
-$$
-\mathbb{E}[\overline X_n] = \theta+b,
-\qquad
-\operatorname{Var}(\overline X_n)=\frac{\sigma^2}{n}.
-$$
-
-Augmenter $n$ réduit la variabilité de la moyenne sous ces hypothèses. Mais son espérance reste $\theta+b$ : **la répétition ne retire pas le décalage systématique**.
-
-<figure class="insight-figure">
-<div class="insight-columns">
-<div><span class="insight-kicker">CE QUE FAIT LA RÉPÉTITION</span><strong class="insight-good">La dispersion diminue</strong><p>La moyenne devient plus stable si les erreurs sont indépendantes.</p></div>
-<div><span class="insight-kicker">CE QU'ELLE NE FAIT PAS</span><strong class="insight-bad">Le biais reste</strong><p>La moyenne reste centrée sur θ + b : le décalage systématique b demeure.</p></div>
-</div>
-<figcaption>Plus de mesures peuvent réduire l'incertitude aléatoire ; elles ne corrigent pas automatiquement une erreur systématique.</figcaption>
+<figure class="knowledge-diagram">
+<div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : boucle de capture de valeur">
+<svg viewBox="0 0 1080 205" width="100%" role="img" aria-labelledby="v-title v-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="v-title">La capture de valeur peut transformer un proxy en définition pratique du succès</title>
+<desc id="v-desc">Valeur visée, proxy, adoption institutionnelle, optimisation, adaptation des comportements, puis définition pratique du succès. Une flèche revient de la définition au proxy : son statut est renforcé.</desc>
+<defs><marker id="v-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#587565" stroke-width="1.3"/></marker></defs>
+<g font-family="system-ui,sans-serif">
+<g transform="translate(8 24)"><rect width="164" height="92" rx="9" fill="#e9f1eb" stroke="#789b84"/><text x="82" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#244637">Valeur visée</text><text x="82" y="57" text-anchor="middle" font-size="11" fill="#315d49">Réussite riche</text></g>
+<g transform="translate(188 24)"><rect width="164" height="92" rx="9" fill="#f7f0e5" stroke="#b48b52"/><text x="82" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#654b2b">Proxy</text><text x="82" y="57" text-anchor="middle" font-size="11" fill="#765d3d">Statut individuel</text></g>
+<g transform="translate(368 24)"><rect width="164" height="92" rx="9" fill="#f7f0e5" stroke="#b48b52"/><text x="82" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#654b2b">Adoption</text><text x="82" y="57" text-anchor="middle" font-size="11" fill="#765d3d">Taux de diplomation</text></g>
+<g transform="translate(548 24)"><rect width="164" height="92" rx="9" fill="#eee9f8" stroke="#9c8ac2"/><text x="82" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#51416f">Optimisation</text><text x="82" y="57" text-anchor="middle" font-size="11" fill="#62527e">Ressources / objectifs</text></g>
+<g transform="translate(728 24)"><rect width="164" height="92" rx="9" fill="#eee9f8" stroke="#9c8ac2"/><text x="82" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#51416f">Adaptation</text><text x="82" y="57" text-anchor="middle" font-size="11" fill="#62527e">Comportements modifiés</text></g>
+<g transform="translate(908 24)"><rect width="164" height="92" rx="9" fill="#f4e9e4" stroke="#b47b65" stroke-width="1.5"/><text x="82" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#713f2f">Définition</text><text x="82" y="57" text-anchor="middle" font-size="11" fill="#713f2f">Proxy = succès pratique</text></g>
+<g stroke="#587565" stroke-width="1.8" fill="none" marker-end="url(#v-arrow)"><path d="M173 70 H183"/><path d="M353 70 H363"/><path d="M533 70 H543"/><path d="M713 70 H723"/><path d="M893 70 H903"/><path d="M990 119 V166 H270 V121"/></g>
+<text x="630" y="188" text-anchor="middle" font-size="11" fill="#8a4c32">La définition pratique renforce le choix du proxy et la priorité qui lui est accordée</text>
+</g></svg></div>
+<figcaption>Dans cet exemple, le proxy est le statut individuel d'obtention du diplôme ; son agrégation produit le taux de diplomation suivi par l'institution. La boucle décrit une dynamique possible lorsque cet indicateur guide les décisions et les comportements ; elle n'est pas automatique.</figcaption>
 </figure>
 
-Cette formule dépend de l'indépendance. Des mesures rapprochées dans le temps peuvent être autocorrélées ; dans ce cas, la variance de la moyenne n'est généralement plus $\sigma^2/n$. Cette limite rappelle qu'un grand nombre de lignes n'est pas nécessairement un grand nombre d'informations indépendantes.
 
-<details class="story-pause">
-<summary>Expérience de pensée : que changent 1 000 répétitions de chaque mesure initiale ?</summary>
-<div class="pause-content">
-<p>Elles peuvent rendre les moyennes de A–S1 et B–S2 beaucoup plus stables. Mais elles ne produisent toujours aucune observation de A–S2 ni de B–S1.</p>
-<p>Les moyennes deviennent plus stables ; la confusion entre bâtiment et capteur demeure. La prochaine étape doit faire varier les associations entre bâtiments et capteurs, pas simplement multiplier les relevés réalisés avec les mêmes associations.</p>
-</div>
-</details>
+## Un score prédictif ne dit pas quelle action entreprendre
 
-Mais le problème du réseau de capteurs est plus profond encore : même si chaque capteur fournissait des milliers de mesures très stables, pourrait-on séparer l'effet du bâtiment de celui du capteur ?
+En machine learning, prédire un résultat ne dit pas comment le modifier. Un modèle peut estimer qu'un étudiant présente un risque élevé d'abandon et aider à repérer une situation à examiner. Mais une variable associée au risque n'est pas nécessairement une cause sur laquelle agir : modifier un prédicteur ne réduit pas automatiquement le risque.
 
-## Le vrai problème : deux effets parfaitement confondus {#confusion-effets}
+Fazelpour et Danks insistent sur cette différence entre prédiction et intervention. Le déploiement ajoute une autre difficulté : une décision prise à partir d'un score peut modifier les comportements et les données qui seront observés ensuite. Le modèle n'est plus seulement un observateur extérieur ; son usage participe à transformer la situation. ([Fazelpour & Danks, section 3.4, lignes 184–198](https://doi.org/10.1111/phc3.12760))
 
-Notons $Y_{s,c}$ la température indiquée dans le bâtiment $s$ par le capteur $c$. Un modèle additif simple serait :
+Il faut examiner ce qui est mesuré, la cible choisie, la décision prise et ses effets. La performance prédictive seule ne suffit pas à juger un système institutionnel.
 
-$$
-Y_{s,c} = \mu + \alpha_s + \beta_c + \varepsilon_{s,c},
-$$
+## Réintroduire ce que les chiffres ne montrent pas {#contrepoids}
 
-où :
+Il ne s'agit pas d'abandonner les données ni de remplacer les nombres par des impressions. Les méthodes qualitatives et l'expertise locale ont aussi leurs biais. Nguyen recommande plutôt d'examiner les choix qui rendent les données possibles et de confronter des méthodes aux limites différentes. ([Nguyen, « What can we do? », lignes 108–120](https://issues.org/limits-of-data-nguyen/))
 
-- $\mu$ est un niveau de référence ;
-- $\alpha_s$ représente l'effet associé au bâtiment ;
-- $\beta_c$ représente le décalage associé au capteur ;
-- $\varepsilon_{s,c}$ regroupe les variations non expliquées.
+Face à un indicateur, cinq questions permettent de commencer cet examen :
 
-Ce modèle est une représentation de travail : les termes « effet du bâtiment » et « effet du capteur » désignent ici des contributions statistiques. Les nommer ainsi ne suffit pas à établir une interprétation causale. Celle-ci dépend aussi du protocole : conditions de mesure, période, emplacement et éventuelles différences entre sites.
+1. **Quelle valeur ou quel phénomène cherchons-nous à comprendre ?**
+2. **Quelles observations et quelles catégories ont été retenues pour le représenter ?**
+3. **Quelles dimensions disparaissent lorsque les données sont standardisées ou agrégées ?**
+4. **Qui a choisi la cible, et que se passe-t-il si elle devient un objectif assorti de conséquences ?**
+5. **Quelle autre source d'information — qualitative, locale ou experte — pourrait révéler un angle mort ?**
 
-Or, dans le réseau initial, on n'observe que deux associations :
+Ces questions ne rendent pas une mesure parfaite ; elles précisent ce qu'elle établit et jusqu'où il est raisonnable de l'utiliser.
 
-| Bâtiment | Capteur utilisé | Observation |
-|---|---|---:|
-| A | S1 | 20,0 °C |
-| B | S2 | 19,5 °C |
+Les chiffres sont puissants parce qu'ils simplifient le monde assez pour le rendre comparable et gouvernable. Cette simplification est une réussite technique. Elle devient une erreur de raisonnement lorsque nous oublions qu'elle a eu lieu — et que nous prenons la représentation pour la réalité entière.
 
-<figure class="design-figure initial-design">
-<div class="diagram-scroll" role="region" tabindex="0" aria-label="Matrice du plan initial : seules les associations A-S1 et B-S2 sont observées">
-<img src="../images/jour-01-plan-initial.svg" alt="Matrice bâtiment par capteur : les cases A-S1 et B-S2 sont observées, tandis que A-S2 et B-S1 sont absentes. Il manque les comparaisons à bâtiment constant et à capteur constant.">
-</div>
-<figcaption>Schéma du plan de collecte, pas de mesures supplémentaires : les deux associations observées suivent toujours la même diagonale. Les deux autres combinaisons n'ont jamais été mesurées.</figcaption>
-</figure>
+## Mettre l'analyse à l'épreuve {#atelier}
 
-La différence observée entre B et A vaut −0,5 °C. Mais, dans le modèle, elle correspond à :
+L'[atelier 01 — Auditer un indicateur](../exercices/jour-01.html) propose des situations courtes pour appliquer ces distinctions à des cas concrets.
 
-$$
-Y_{B,S2}-Y_{A,S1}
-= (\alpha_B-\alpha_A)+(\beta_{S2}-\beta_{S1})+\text{résidu}.
-$$
+## Sources
 
-Une seule différence mélange donc deux effets inconnus : celui du bâtiment et celui du capteur. Les données ne disent pas quelle part revient à chacun.
-
-Ce n'est pas un manque de puissance statistique. C'est un problème d'**identifiabilité** : le plan de collecte ne fournit pas les comparaisons nécessaires pour séparer les paramètres.
-
-<details class="story-pause">
-<summary>Pour aller plus loin : la même lecture en termes de rang de matrice</summary>
-<div class="pause-content">
-<p>En prenant A et S1 comme références, les colonnes représentent l'intercept, l'indicateur « bâtiment B » et l'indicateur « capteur S2 ». Le plan initial ne fournit que :</p>
-<pre>X_initial =
-[ 1  0  0 ]
-[ 1  1  1 ]</pre>
-<p>Le rang de cette matrice vaut 2 : elle ne fournit que deux colonnes indépendantes pour trois paramètres. Le rang est le nombre de colonnes linéairement indépendantes de la matrice ; il indique combien de directions de variation le plan permet de distinguer. Ici, les deux dernières colonnes sont identiques : chaque fois que l'on observe le bâtiment B, on observe aussi S2. C'est une <strong>colinéarité parfaite</strong> créée par le plan de collecte ; le terme « confusion » désigne ici cette impossibilité structurelle de séparer les contributions, pas une conclusion causale sur le bâtiment. Leurs effets ne peuvent donc pas être estimés séparément. Répéter les mêmes associations ajoute des lignes de même structure ; cela n'augmente pas le rang de la matrice et ne résout pas la confusion.</p>
-</div>
-</details>
-
-On peut exprimer la même impossibilité sans calculer de rang. Si l'on augmente l'effet attribué au bâtiment B de $\delta$ et que l'on diminue d'autant l'effet attribué au capteur S2, les deux valeurs prédites restent inchangées :
-
-$$
-(\alpha_B+\delta)+(\beta_{S2}-\delta)
-=\alpha_B+\beta_{S2}.
-$$
-
-Une infinité de couples d'effets permet donc de reproduire exactement les mêmes observations. Ce n'est pas seulement une estimation instable : les paramètres ne sont pas séparément déterminés par ces données.
-
-La question n'est donc pas de multiplier les répétitions, mais d'effectuer les deux comparaisons qui manquent.
-
-<details class="story-pause">
-<summary>Avant de découvrir le nouveau plan : quelles mesures manquent ?</summary>
-<div class="pause-content">
-<p>Il faut compléter les deux cases absentes : mesurer la température du bâtiment A avec S2 et celle du bâtiment B avec S1. On pourra ainsi comparer les capteurs dans un même bâtiment, puis les bâtiments avec un même capteur.</p>
-</div>
-</details>
-
-## Le croisement change la question — et renverse la conclusion {#plan-croise}
-
-Pour séparer les effets, il faut que chaque capteur mesure chaque bâtiment dans des conditions comparables. On obtient alors ce plan croisé :
-
-| Bâtiment | Capteur S1 | Capteur S2 |
-|---|---:|---:|
-| A | 20,0 °C | 19,0 °C |
-| B | 20,5 °C | 19,5 °C |
-
-<figure class="design-figure crossed-design">
-<div class="diagram-scroll" role="region" tabindex="0" aria-label="Matrice du plan croisé : les quatre associations entre bâtiments et capteurs sont observées">
-<img src="../images/jour-01-plan-croise.svg" alt="Matrice bâtiment par capteur complète : les quatre associations A-S1, A-S2, B-S1 et B-S2 sont observées. Les contrastes par ligne comparent les capteurs à bâtiment constant ; les contrastes par colonne comparent les bâtiments à capteur constant.">
-</div>
-<figcaption>Les quatre cases sont maintenant observées. Les contrastes par ligne et par colonne apportent les comparaisons qui manquaient au plan initial ; leur interprétation comme effets principaux suppose l'additivité du modèle.</figcaption>
-</figure>
-
-<div class="contrast-board" role="group" aria-label="Contrastes calculés à partir des quatre mesures croisées">
-<div class="contrast-heading"><span class="eyebrow">LES QUATRE COMPARAISONS QUI DÉBLOQUENT L'ANALYSE</span><p>Chaque contraste maintient une dimension constante pendant que l'autre varie.</p></div>
-<div class="contrast-grid">
-<div class="contrast-card sensor-contrast"><span>À bâtiment A constant</span><strong>−1,0 °C</strong><small>S2 − S1</small></div>
-<div class="contrast-card sensor-contrast"><span>À bâtiment B constant</span><strong>−1,0 °C</strong><small>S2 − S1</small></div>
-<div class="contrast-card building-contrast"><span>Avec le capteur S1</span><strong>+0,5 °C</strong><small>B − A</small></div>
-<div class="contrast-card building-contrast"><span>Avec le capteur S2</span><strong>+0,5 °C</strong><small>B − A</small></div>
-</div>
-<div class="contrast-interpretation"><strong>Les deux contrastes se reproduisent.</strong> C'est la signature attendue d'un modèle additif dans cet exemple construit ; ce n'est pas encore une preuve générale d'absence d'interaction.</div>
-</div>
-
-<details class="story-pause">
-<summary>Pour aller plus loin : le rang du plan croisé</summary>
-<div class="pause-content">
-<p>Avec le même codage que précédemment, la matrice du plan croisé devient :</p>
-<pre>X_croisé =
-[ 1  0  0 ]
-[ 1  0  1 ]
-[ 1  1  0 ]
-[ 1  1  1 ]</pre>
-<p>Son rang vaut 3 : les trois colonnes sont indépendantes. Le plan fournit ainsi trois contributions indépendantes pour distinguer les trois paramètres du modèle additif. Les deux effets principaux peuvent alors être estimés séparément. <strong>L'identifiabilité ne garantit ni l'exactitude des mesures ni une faible incertitude sur les estimations</strong> : le rang garantit ici que les paramètres sont séparables dans le modèle, pas que les mesures sont exemptes de biais résiduel ou de défaut de protocole.</p>
-</div>
-</details>
-
-Le renversement peut se lire directement dans les nombres. La différence initialement observée mélange les deux effets :
-
-$$
-\underbrace{19{,}5-20{,}0}_{-0{,}5\;\text{°C observé}}
-=
-\underbrace{(20{,}5-20{,}0)}_{+0{,}5\;\text{°C bâtiment}}
-+
-\underbrace{(19{,}5-20{,}5)}_{-1{,}0\;\text{°C capteur}}.
-$$
-
-Autrement dit, $-0{,}5 = +0{,}5 - 1{,}0$. Dans le modèle construit, la contribution attribuée au bâtiment B est de +0,5 °C, tandis que celle attribuée à S2 est de −1 °C. C'est cette seconde contribution qui inverse le signe de la comparaison naïve. Cette décomposition est exacte pour les nombres du tableau et le modèle posé ; elle ne constitue pas, à elle seule, une mesure indépendante de la différence de température entre les bâtiments.
-
-<section class="measurement-lab" data-measurement-lab aria-labelledby="measurement-lab-title">
-<div class="measurement-lab-heading">
-<span class="eyebrow">EXPÉRIENCE INTERACTIVE · MODÈLE ADDITIF</span>
-  <h3 id="measurement-lab-title">Un même écart peut cacher plusieurs histoires</h3>
-<p>Faites varier séparément l'écart réel entre bâtiments et le décalage du capteur S2 par rapport à S1. Le signal initial est la somme des deux.</p>
-</div>
-<div class="measurement-controls">
-  <label class="measurement-control">
-<span><strong>Effet du bâtiment</strong><output data-building-value>+0,5 °C</output></span>
-    <small>Température de B − température de A</small>
-    <input type="range" min="-2" max="2" step="0.1" value="0.5" data-building-effect aria-label="Effet du bâtiment, de moins 2 à plus 2 degrés">
-  </label>
-  <label class="measurement-control">
-<span><strong>Décalage du capteur</strong><output data-sensor-value>−1,0 °C</output></span>
-    <small>Indication de S2 − indication de S1 à température égale</small>
-    <input type="range" min="-2" max="2" step="0.1" value="-1" data-sensor-effect aria-label="Décalage du capteur, de moins 2 à plus 2 degrés">
-  </label>
-</div>
-<div class="measurement-equation" aria-live="polite">
-<div><span>Effet bâtiment</span><strong data-building-value>+0,5 °C</strong></div>
-<span class="measurement-operator">+</span>
-<div><span>Effet capteur</span><strong data-sensor-value>−1,0 °C</strong></div>
-<span class="measurement-operator">=</span>
-<div class="measurement-result"><span>Écart observé</span><strong data-observed-value>−0,5 °C</strong></div>
-</div>
-<p class="measurement-status" data-lab-status role="status">Même signal observé que dans l'enquête.</p>
-<div class="measurement-presets">
-<span>Comparer plusieurs explications du même signal :</span>
-  <button type="button" data-preset="0.5,-1">Scénario de l'enquête</button>
-  <button type="button" data-preset="-0.5,0">Autre explication</button>
-  <button type="button" data-preset="0,-0.5">Effets décalés</button>
-  <button type="button" data-preset="1.5,-2">Encore une autre</button>
-</div>
-<p class="measurement-footnote">Cette expérience illustre l'identifiabilité dans un modèle additif simplifié. Elle ne remplace pas le plan croisé : celui-ci apporte les observations nécessaires pour estimer séparément les deux effets.</p>
-</section>
-
-
-<figure class="reversal-figure">
-<span class="eyebrow">LE RENVERSEMENT</span>
-<div class="reversal-grid">
-<div class="reversal-side naive"><span>Lecture initiale</span><strong>−0,5 °C</strong><p>B semble plus froid</p></div>
-<div class="reversal-arrow" aria-hidden="true">→</div>
-<div class="reversal-side corrected"><span>Après séparation des effets</span><strong>+0,5 °C</strong><p>B est plus chaud dans l'exemple</p></div>
-</div>
-<figcaption>La conclusion change de signe quand on distingue l'effet du bâtiment du décalage du capteur. Ce n'est pas le modèle qui a changé : c'est l'information disponible.</figcaption>
-</figure>
-
-**Le décalage du capteur a inversé le signe de la conclusion.**
-
-Sous une hypothèse, le plan croisé permet d'identifier séparément les effets principaux : le décalage de chaque capteur doit être le même dans les deux bâtiments. C'est le modèle additif, sans interaction capteur × bâtiment. Il sépare les contributions dans ce modèle ; il ne démontre pas, à lui seul, que le bâtiment est la cause de la différence physique. Pour cette interprétation, il faut encore exclure les changements de période, d'emplacement et de conditions locales qui suivraient systématiquement un bâtiment.
-
-Une manière de rendre cette hypothèse visible consiste à comparer les écarts entre capteurs dans chaque bâtiment. Ici :
-
-$$
-\begin{aligned}
-\Delta_{A} &= 19{,}0-20{,}0=-1{,}0\;^\circ\mathrm C,\\
-\Delta_{B} &= 19{,}5-20{,}5=-1{,}0\;^\circ\mathrm C.
-\end{aligned}
-$$
-
-L'écart entre ces deux écarts — une différence de différences — vaut zéro dans le tableau construit. C'est ce que prédit le modèle sans interaction. Si les deux écarts différaient, cela pourrait signaler une interaction capteur × bâtiment, mais aussi du bruit de mesure ou une variation des conditions entre les relevés.
-
-Cette hypothèse doit donc être vérifiée, et non simplement posée comme acquise. Le montage, l'humidité, le rayonnement ou les conditions locales peuvent modifier différemment la réponse d'un capteur selon le site. **Avec une seule valeur par combinaison, on ne peut pas distinguer une interaction réelle de la variabilité aléatoire** : il faut des répétitions par combinaison pour estimer cette variabilité et évaluer les écarts au modèle additif. Le tableau illustre l'identification des effets principaux sous hypothèse ; il ne constitue pas une validation complète du modèle.
-
-<div class="interaction-warning">
-<span class="eyebrow">LE POINT DE VIGILANCE</span>
-<strong>Un plan croisé rend les effets principaux séparables ; il ne garantit pas que le modèle additif est vrai.</strong>
-<p>Si l'écart entre capteurs dépend du bâtiment, il existe une interaction capteur × bâtiment. Une seule observation par case ne permet pas de distinguer cette interaction du bruit. Il faut répéter les quatre combinaisons et contrôler les conditions expérimentales. Le contraste associé au bâtiment n'est pas automatiquement un effet causal : d'autres différences propres aux sites peuvent encore intervenir.</p>
-</div>
-
-En pratique, un plan croisé n'est informatif que si les conditions de comparaison sont maîtrisées. Il faut notamment :
-
-<ol class="field-protocol">
-<li><strong>Utiliser les deux capteurs dans chaque bâtiment.</strong><span>Réaliser les mesures sur des périodes aussi proches que possible.</span></li>
-<li><strong>Maîtriser les effets liés au temps.</strong><span>Synchroniser les relevés ou utiliser une référence commune ; randomiser ou alterner l'ordre d'utilisation des capteurs.</span></li>
-<li><strong>Stabiliser les conditions.</strong><span>Contrôler emplacement, orientation, temps de stabilisation et exposition au rayonnement.</span></li>
-<li><strong>Quantifier la variabilité.</strong><span>Répéter les quatre combinaisons afin d'estimer la variabilité et de rechercher une interaction.</span></li>
-</ol>
-
-Si les capteurs ne peuvent pas être déplacés, un dispositif de transfert ou une référence commune peut fournir les comparaisons qui manquent. Un croisement mal contrôlé ne résout pas le problème ; il le déplace.
-
-## Ce que cela change dans le travail d'un data scientist
-
-Dans cet exemple, chaque bâtiment est associé à un capteur différent. Le modèle peut alors utiliser le décalage propre au capteur comme indice indirect du bâtiment. Mais les données ne permettent pas de savoir si la prédiction repose sur une différence entre bâtiments ou sur le système de mesure.
-
-Une bonne performance prédictive dans ce plan ne suffit donc pas à valider l'interprétation de la variable ni à garantir que le modèle restera valable dans un autre contexte — autrement dit, sa **transportabilité** — notamment si les associations entre sites et capteurs changent. Le modèle peut produire de bonnes prédictions parce qu'il reconnaît indirectement le capteur, tout en attribuant à tort au bâtiment l'information qu'il en tire. La prédiction peut être utile dans le régime observé et fragile dès que le dispositif de mesure est remplacé ou redistribué.
-
-Trois stratégies ne sont pas équivalentes :
-
-1. **Ajouter des lignes sans changer le plan** réduit éventuellement la variabilité des moyennes, mais ne sépare pas les effets confondus.
-2. **Complexifier le modèle** ne crée pas les comparaisons absentes des données. Un algorithme plus flexible peut apprendre l'association observée sans pouvoir en identifier séparément les composantes.
-3. **Modifier le plan de collecte** — mesures croisées, référence commune ou observations communes entre groupes — apporte l'information qui manque, sous des conditions expérimentales explicites.
-
-Avant d'interpréter l'effet d'un site, demandez-vous donc :
-
-<div class="transfer-question"><span class="eyebrow">LA QUESTION À EMPORTER DANS VOS PROPRES DONNÉES</span><strong>Existe-t-il des observations qui permettent de comparer les groupes sans changer simultanément de système de mesure ?</strong><p>Si la réponse est non, la limite se situe dans le plan d'observation : organisez des mesures comparables entre groupes, utilisez une référence commune ou réalisez une expérience complémentaire. Un découpage train/test ou une nouvelle architecture ne réparera pas une non-identifiabilité déjà présente dans les données.</p></div>
-
-## La leçon de l'enquête
-
-Le modèle n'avait pas « mal calculé ». Il avait correctement exploité une association présente dans les données. Mais cette association ne permettait pas de répondre à la question que l'équipe lui posait. La limite se trouvait en amont de l'algorithme, dans le plan d'observation et dans l'interprétation demandée.
-
-Et le chauffage ? L'équipe a suspendu la modification. Dans le plan initial, les données ne permettaient pas de déterminer lequel des deux bâtiments était réellement le plus froid. Après le croisement, le modèle additif estime que la température du bâtiment B dépasse celle du bâtiment A de 0,5 °C. Avant d'en faire une conclusion opérationnelle, l'équipe doit encore vérifier que le protocole a neutralisé les différences de période et de conditions locales, et que l'hypothèse d'additivité est défendable.
-
-<div class="story-conclusion">
-<span class="eyebrow">À EMPORTER</span>
-<p class="conclusion-line">La quantité de données ne remplace pas l'information apportée par un bon plan de mesure.</p>
-<ul>
-<li>Une faible dispersion ne garantit pas la proximité avec la valeur recherchée.</li>
-<li>Répéter les mêmes associations ne sépare pas des effets confondus.</li>
-<li>Un plan croisé apporte les comparaisons manquantes, sous les hypothèses du modèle.</li>
-<li>L'identifiabilité est une propriété du couple <em>modèle + plan de collecte</em>, pas une qualité que l'on ajoute après coup avec un algorithme plus complexe. Et l'identifiabilité d'un paramètre n'est ni sa validité causale, ni la garantie d'une faible incertitude d'estimation.</li>
-</ul>
-</div>
-
-## Références et approfondissements
-
-- **[Vocabulaire international de métrologie — JCGM 200:2012](https://doi.org/10.59161/JCGM200-2012)** — définitions normatives ; consulter directement [2.13 — Exactitude](https://jcgm.bipm.org/vim/fr/2.13.html), [2.14 — Justesse](https://jcgm.bipm.org/vim/fr/2.14.html), [2.15 — Fidélité](https://jcgm.bipm.org/vim/fr/2.15.html), [2.18 — Biais de mesure](https://jcgm.bipm.org/vim/fr/2.18.html), [2.21 — Répétabilité](https://jcgm.bipm.org/vim/fr/2.21.html), [2.26 — Incertitude](https://jcgm.bipm.org/vim/fr/2.26.html), [2.39 — Étalonnage](https://jcgm.bipm.org/vim/fr/2.39.html) et [2.41 — Traçabilité métrologique](https://jcgm.bipm.org/vim/fr/2.41.html).
-- **[Guide pour l'expression de l'incertitude de mesure — JCGM 100:2008](https://doi.org/10.59161/JCGM100-2008F)** — pour approfondir l'évaluation et la combinaison des composantes d'incertitude. Le BIPM signale aussi l'[amendement 1:2026 sur la non-linéarité des modèles de mesure](https://doi.org/10.59161/PPDI3267), qui dépasse le cas additif illustré ici.
-- **[NIST Technical Note 1297](https://www.nist.gov/pml/nist-technical-note-1297)** — introduction opérationnelle à l'évaluation et à l'expression de l'incertitude.
-
-Les questions de réflexion et les exercices corrigés sont regroupés dans un [atelier séparé](../exercices/jour-01.html).
-
-<aside class="editorial-note">Rappel : les nombres de cette enquête sont illustratifs ; ils ne proviennent pas d'une campagne de mesure réelle.</aside>
-
-## Connexions
-
-- [Jour 2 — 50 000 réponses valent-elles mieux que 1 000 ?](jour-02.html) : une mesure peut être correcte, mais la population observée peut rester biaisée.
-- [Jour 4 — Quand la covariance change-t-elle la variance d'une somme ?](jour-04.html) : les dépendances entre observations modifient l'information apportée par les répétitions.
+- C. Thi Nguyen, [“The Limits of Data”](https://issues.org/limits-of-data-nguyen/), *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024. Source principale pour les trois filtres, l'objectivité mécanique, la *value capture* et la recommandation de pluralisme méthodologique.
+- Sina Fazelpour et David Danks, [“Algorithmic bias: Senses, sources, solutions”](https://doi.org/10.1111/phc3.12760), *Philosophy Compass*, 16(8), e12760, 2021. Source complémentaire pour la spécification des cibles, les objectifs des parties prenantes et la distinction entre prédiction et intervention.
 
 
 <nav class="day-nav" aria-label="Navigation du calendrier">
 <a href="../index.html">← Le calendrier complet</a>
 <a href="jour-02.html">Jour 2 · 50 000 réponses valent-elles mieux que 1 000 ? →</a>
 </nav>
-
-<script type="module" src="../scripts/jour-01-interactive.js"></script>
