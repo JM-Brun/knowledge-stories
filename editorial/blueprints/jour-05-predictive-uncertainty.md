@@ -87,3 +87,14 @@ Ce mini-exemple illustre un groupe de prédictions et ne remplace pas une évalu
 - Rendre le brouillon dans un projet Quarto isolé ; contrôler MathJax, SVG, ancres, tableaux, liens et durée réelle.
 - Effectuer revue visuelle desktop/mobile, navigation clavier et revue éditoriale finale.
 - Ne pas modifier la route publique J05 tant que ces contrôles ne sont pas passés et que la décision d'intégration n'a pas été prise.
+
+
+## État de validation — 30 novembre 2026
+
+La PR #297 a été fusionnée. Le brouillon et le blueprint sont désormais présents sur `main`, mais la page publique `calendar/days/jour-05.qmd` reste inchangée.
+
+Un premier rendu Quarto isolé a réussi dans le run [46439498762](https://github.com/JM-Brun/knowledge-stories/actions/runs/46439498762), avec l'artefact [day-05-editorial-preview](https://github.com/JM-Brun/knowledge-stories/actions/runs/46439498762/artifacts/15388903064) (expiration le 7 décembre 2026). Le contrôle du HTML généré confirme le français, MathJax, 12 blocs mathématiques affichés, 21 expressions mathématiques inline, un SVG avec titre et description accessibles, et les calculs Brier/log-loss attendus.
+
+Cette première prévisualisation précède l'ajout du conteneur défilable mobile. La version courante ajoute `.diagram-scroll`, `role="region"` et `tabindex="0"` ; une nouvelle exécution CI doit confirmer le rendu de cette version. L'inspection visuelle dans un navigateur, le test réel du défilement mobile, la navigation clavier et les technologies d'assistance restent à faire.
+
+Le build Quarto et les contrôles qualité de la PR #297 ont réussi. Aucun déploiement public de contenu J05 n'a été effectué.
