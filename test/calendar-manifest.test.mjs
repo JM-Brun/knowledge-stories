@@ -5,7 +5,27 @@ import { readFile } from "node:fs/promises";
 const manifest = JSON.parse(
   await readFile(new URL("../calendar/data/calendar-2026.json", import.meta.url), "utf8"),
 );
-const archiveSource = await readFile(new URL("../src/data/archive.ts", import.meta.url), "utf8");
+
+function extractDoors(source) {
+  const pattern = /<a class="advent-door([^"]*)" id="([^"]+)" href="([^"]+)" aria-label="[^"]*">([\s\S]*?)<\/a>/g;
+  return [...source.matchAll(pattern)].map((match) => ({
+    classes: match[1],
+    id: match[2],
+    href: match[3].replace(/^\.\.\//, ""),
+    title: match[4].match(/<span class="door-title">([\s\S]*?)<\/span>/)?.[1]?.trim(),
+  }));
+}
+
+function extractThemes(source, language) {
+  const start = source.indexOf('<nav class="theme-index"');
+  const end = source.indexOf("</nav>", start);
+  const section = source.slice(start, end);
+  const pattern = /<div><strong>(.*?)<\/strong><span>.*?<\/span><span class="theme-days">([\s\S]*?)<\/span><\/div>/g;
+  return [...section.matchAll(pattern)].map((match) => ({
+    title: match[1],
+    days: [...match[2].matchAll(new RegExp(`href="#(?:jour|day)-(\\d+)"`, "g"))].map((item) => Number(item[1])),
+  }));
+}
 
 test("the 2026 calendar manifest defines 24 unique, dated days", () => {
   assert.equal(manifest.schemaVersion, 1);
@@ -75,3 +95,43 @@ test("published manifest titles match the Quarto article front matter", async ()
   }
 });
 
+test("French and English calendar grids match the manifest", async () => {
+  const [fr, en] = await Promise.all([
+    readFile(new URL("../calendar/index.qmd", import.meta.url), "utf8"),
+    readFile(new URL("../calendar/en/index.qmd", import.meta.url), "utf8"),
+  ]);
+  const frDoors = extractDoors(fr);
+  const enDoors = extractDoors(en);
+  assert.equal(frDoors.length, manifest.days.length);
+  assert.equal(enDoors.length, manifest.days.length);
+
+  for (let index = 0; index < manifest.days.length; index += 1) {
+    const day = manifest.days[index];
+    const expectedId = `jour-${String(day.day).padStart(2, "0")}`;
+    for (const [language, doors] of [["fr", frDoors], ["en", enDoors]]) {
+      const door = doors[index];
+      assert.equal(door.id, language === "fr" ? expectedId : expectedId.replace("jour-", "day-"));
+      assert.equal(door.title, day.title[language]);
+      assert.equal(door.href, day.destination);
+      assert.equal(door.classes.includes("skeleton") ? "outline" : "published", day.status);
+    }
+  }
+});
+
+test("French and English thematic maps match the manifest", async () => {
+  const [fr, en] = await Promise.all([
+    readFile(new URL("../calendar/index.qmd", import.meta.url), "utf8"),
+    readFile(new URL("../calendar/en/index.qmd", import.meta.url), "utf8"),
+  ]);
+  const frThemes = extractThemes(fr, "fr");
+  const enThemes = extractThemes(en, "en");
+  assert.equal(frThemes.length, manifest.themes.length);
+  assert.equal(enThemes.length, manifest.themes.length);
+
+  manifest.themes.forEach((theme, index) => {
+    assert.equal(frThemes[index].title, theme.title.fr);
+    assert.equal(enThemes[index].title, theme.title.en);
+    assert.deepEqual(frThemes[index].days, theme.days);
+    assert.deepEqual(enThemes[index].days, theme.days);
+  });
+});
