@@ -1,6 +1,8 @@
 # Story blueprint — Jour 1 : ce que les chiffres ne savent pas voir
 
 **Statut :** blueprint v2 — modélisation éditoriale et pédagogique ; pas encore un article publiable.
+
+**État de production (2026-11-30) :** premier article rédigé dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd` (environ 1 465 mots de prose hors sources et visuels). Les trois schémas prévus sont intégrés au brouillon : pipeline de production, construit/proxy/cible, boucle de capture de valeur. Le brouillon reste hors du site public ; revue scientifique, vérification du rendu réel et contrôle d'accessibilité restent à faire.
 **Sources principales :** C. Thi Nguyen, “The Limits of Data”, *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024, https://issues.org/limits-of-data-nguyen/ ; Sina Fazelpour et David Danks, “Algorithmic bias: Senses, sources, solutions”, *Philosophy Compass*, 16(8), e12760, 2021, https://doi.org/10.1111/phc3.12760
 **Modèle documentaire :** [Wiki Knowledge — limits-of-data-and-value-capture](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/syntheses/limits-of-data-and-value-capture.md)
 **Fiches source :** [Nguyen](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/nguyen-the-limits-of-data-2024.md) ; [Fazelpour & Danks](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/fazelpour-danks-algorithmic-bias-2021.md)
@@ -201,12 +203,16 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 - [ ] Build, liens, formules, navigation, rendu desktop/mobile et accessibilité vérifiés.
 - [ ] L'ancien jour 1 n'est remplacé qu'une fois le nouvel article validé.
 
-## 12. Prochaine étape de production
+## 12. État de production et prochaines validations
 
-1. Vérifier la référence primaire de Fazelpour et Danks et préciser le statut du cas étudiant.
-2. Rédiger l'article en suivant les budgets de section, sans ajouter de nouveaux exemples avant d'avoir une raison pédagogique.
-3. Créer les trois visuels à partir des modèles formels ci-dessus.
-4. Faire une revue claim → preuve → formulation → section.
-5. Relire le récit comme un lecteur novice, puis contrôler le rendu et l'accessibilité.
+Le premier brouillon et les trois visuels sont maintenant disponibles dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. La prose est dans la cible de longueur initiale (environ 1 520 mots, hors sources et visuels). Cette estimation doit être recalculée avec le mécanisme de lecture du site avant publication.
 
-**Décision recommandée :** retenir cette architecture. Elle conserve l'accroche forte de Nguyen, mais évite un catalogue d'exemples en donnant un fil conducteur lié au machine learning et une formalisation explicite des mécanismes.
+Restent à effectuer, dans cet ordre :
+
+1. **Revue scientifique** : vérifier les affirmations et leurs localisateurs, en particulier le cas étudiant et la distinction entre prédiction et intervention.
+2. **Revue éditoriale** : tester la progression pour un lecteur novice, réduire toute répétition et confirmer que l'exemple étudiant porte bien la seconde moitié.
+3. **Validation des visuels** : contrôler le rendu SVG dans le pipeline réel, la lisibilité mobile, le contraste, les alternatives textuelles et l'absence de débordement.
+4. **Validation technique** : build du site, liens, métadonnées, temps de lecture et absence d'inclusion accidentelle du brouillon dans les collections publiques.
+5. **Décision de publication** : ne remplacer la route publique du jour 1 qu'après validation documentaire, pédagogique et technique.
+
+La structure reste celle recommandée : une accroche courte, un bénéfice de standardisation expliqué avant ses coûts, puis le cas étudiant comme fil conducteur vers la capture de valeur et une grille de transfert.
