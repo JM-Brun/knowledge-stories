@@ -102,7 +102,7 @@ C'est ici qu'il faut distinguer quatre objets :
 <g font-family="system-ui,sans-serif">
 <rect x="10" y="20" width="250" height="110" rx="10" fill="#e9f1eb" stroke="#789b84" stroke-width="1.5"/><text x="135" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#244637">Construit / valeur</text><text x="135" y="77" text-anchor="middle" font-size="13" fill="#244637">Réussite éducative</text><text x="135" y="101" text-anchor="middle" font-size="11" fill="#315d49">Concept multidimensionnel</text>
 <rect x="325" y="20" width="250" height="110" rx="10" fill="#f7f0e5" stroke="#b48b52" stroke-width="1.5"/><text x="450" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#654b2b">Proxy observable</text><text x="450" y="77" text-anchor="middle" font-size="13" fill="#654b2b">Taux de diplomation</text><text x="450" y="101" text-anchor="middle" font-size="11" fill="#765d3d">Une dimension parmi d'autres</text>
-<rect x="640" y="20" width="250" height="110" rx="10" fill="#eee9f8" stroke="#9c8ac2" stroke-width="1.5"/><text x="765" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#51416f">Cible du modèle</text><text x="765" y="77" text-anchor="middle" font-size="13" fill="#51416f">Prédire ce taux</text><text x="765" y="101" text-anchor="middle" font-size="11" fill="#62527e">Opérationnalisation apprise</text>
+<rect x="640" y="20" width="250" height="110" rx="10" fill="#eee9f8" stroke="#9c8ac2" stroke-width="1.5"/><text x="765" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#51416f">Cible du modèle</text><text x="765" y="77" text-anchor="middle" font-size="13" fill="#51416f">Prédire ce taux</text><text x="765" y="101" text-anchor="middle" font-size="11" fill="#62527e">Cible définie en amont</text>
 <g stroke="#587565" stroke-width="1.8" fill="none" marker-end="url(#c-arrow)"><path d="M263 75 H318"/><path d="M578 75 H633"/></g>
 <text x="290" y="59" text-anchor="middle" font-size="10" fill="#425d4e">choix du proxy</text><text x="605" y="59" text-anchor="middle" font-size="10" fill="#425d4e">choix de cible</text>
 <text x="450" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#8a4c32">Aucune flèche ne signifie « équivaut à »</text>
@@ -111,7 +111,7 @@ C'est ici qu'il faut distinguer quatre objets :
 </figure>
 
 
-Le taux de diplomation peut être utile pour certaines questions. Mais un modèle entraîné à le prédire apprend cette opérationnalisation particulière ; il ne découvre pas une définition neutre de la réussite.
+Le taux de diplomation peut être utile pour certaines questions. Mais un modèle entraîné à le prédire est ajusté pour estimer cette cible définie en amont ; il ne découvre pas une définition neutre de la réussite.
 
 Lorsque le score guide les ressources et les pratiques, les acteurs peuvent adapter leur comportement à ce qui est mesuré. L'indicateur risque alors de devenir la définition pratique du succès, tandis que la valeur initialement visée pèse moins dans les décisions.
 
