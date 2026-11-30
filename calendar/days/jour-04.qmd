@@ -312,7 +312,9 @@ m_{\mathrm{eff}}=\frac{m}{1+(m-1)\rho}.
 $$
 
 
-Avec 100 prompts de corrélation moyenne $\rho=0{,}2$, on obtient :
+Dans le modèle particulier où toutes les paires d'observations ont la même corrélation $\rho$ (matrice de corrélation échangeable), le facteur de variance est $1+(m-1)\rho$. Il est algébriquement identique au *design effect* de Kish pour des grappes de même taille (Kish, 1965, p. 162). L'analogie porte sur la formule de variance, pas sur le plan d'échantillonnage : les prompts ne constituent pas nécessairement des grappes au sens d'un sondage. Il s'agit ici d'un modèle simplifié de dépendance commune, pas d'une formule universelle pour tout benchmark.
+
+Avec 100 prompts de même variance et de corrélation commune $\rho=0{,}2$ entre toutes les paires, on obtient :
 
 
 $$
@@ -340,6 +342,8 @@ Les questions de réflexion et les exercices corrigés sont regroupés dans un [
 
 - OpenStax, *Introductory Statistics 2e* — covariance et variance des combinaisons linéaires.
 - NIST/SEMATECH, *e-Handbook of Statistical Methods* — propagation de l'incertitude et analyse de dépendance : https://www.itl.nist.gov/div898/handbook/
+- L. Kish (1965), *Survey Sampling*, John Wiley & Sons, pp. 162, 259 — effet de plan lié à la corrélation intraclasse et notion d'effectif d'échantillon équivalent : [notice Google Books](https://books.google.com/books?id=yoppAAAAMAAJ).
+- Statistics Canada (2020), *Considering interviewer and design effects when planning sample sizes*, *Survey Methodology* — rappelle la formule $1+(b-1)\rho$ et renvoie à Kish (1965, p. 162) : [article PDF](https://www150.statcan.gc.ca/n1/pub/12-001-x/2020001/article/00005-eng.pdf).
 
 ## Connexions utiles
 
