@@ -51,11 +51,23 @@ jobs:
           mkdir -p "$preview_dir"
           cp editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd "$preview_source"
           trap 'rm -f "$preview_source"' EXIT
-          quarto render "$preview_source" --to html --output "$preview_dir/day-01-editorial-preview.html"
-          test -s "$preview_dir/day-01-editorial-preview.html"
+          preview_html="calendar/day-01-editorial-preview.html"
+          preview_assets="calendar/day-01-editorial-preview_files"
+          cleanup() {
+            rm -f "$preview_source" "$preview_html"
+            rm -rf "$preview_assets"
+          }
+          trap cleanup EXIT
+          cp editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd "$preview_source"
+          quarto render "$preview_source" --to html --output day-01-editorial-preview.html
+          test -s "$preview_html"
+          mv "$preview_html" "$preview_dir/"
+          if [ -d "$preview_assets" ]; then mv "$preview_assets" "$preview_dir/"; fi
+          cp calendar/styles.css "$preview_dir/styles.css"
           grep -q 'Du construit à la cible individuelle du modèle' "$preview_dir/day-01-editorial-preview.html"
           grep -q 'La capture de valeur peut transformer un proxy' "$preview_dir/day-01-editorial-preview.html"
           grep -q 'mathjax' "$preview_dir/day-01-editorial-preview.html"
+          test "$(grep -o 'class="diagram-scroll"' "$preview_dir/day-01-editorial-preview.html" | wc -l)" -eq 3
           echo "Day 1 editorial draft rendered outside the publication directory." >> "$GITHUB_STEP_SUMMARY"
       - name: Upload day 1 editorial preview
         if: github.event_name == 'pull_request'
