@@ -105,10 +105,10 @@ C'est ici qu'il faut distinguer quatre objets :
 <rect x="610" y="20" width="270" height="115" rx="10" fill="#f7f0e5" stroke="#b48b52" stroke-width="1.5"/><text x="745" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#654b2b">Proxy retenu</text><text x="745" y="76" text-anchor="middle" font-size="13" fill="#654b2b">Diplomation</text><text x="745" y="102" text-anchor="middle" font-size="11" fill="#765d3d">Indice partiel de réussite</text>
 <rect x="910" y="20" width="270" height="115" rx="10" fill="#eee9f8" stroke="#9c8ac2" stroke-width="1.5"/><text x="1045" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#51416f">Cible d'apprentissage</text><text x="1045" y="76" text-anchor="middle" font-size="13" fill="#51416f">Diplôme obtenu</text><text x="1045" y="102" text-anchor="middle" font-size="11" fill="#62527e">Oui / non</text>
 <g stroke="#587565" stroke-width="1.8" fill="none" marker-end="url(#c-arrow)"><path d="M283 78 H303"/><path d="M583 78 H603"/><path d="M883 78 H903"/></g>
-<text x="295" y="59" text-anchor="middle" font-size="9" fill="#425d4e">mesure</text><text x="595" y="59" text-anchor="middle" font-size="9" fill="#425d4e">interprétation</text><text x="895" y="59" text-anchor="middle" font-size="9" fill="#425d4e">spécification</text>
+
 <text x="600" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#8a4c32">Le taux de diplomation agrège les statuts individuels à l'échelle d'une cohorte.</text>
 </g></svg></div>
-<figcaption>Le statut de diplomation peut servir de proxy partiel. Le modèle prédit le statut individuel et peut en estimer la probabilité ; le taux de diplomation est un indicateur agrégé distinct.</figcaption>
+<figcaption>Les flèches représentent des choix, pas des équivalences. Le statut de diplomation peut servir de proxy partiel ; le modèle prédit le statut individuel et peut en estimer la probabilité. Le taux de diplomation est un indicateur agrégé distinct.</figcaption>
 </figure>
 
 
