@@ -329,3 +329,83 @@ La lecture du fichier actuel `calendar/days/jour-04.qmd` montre que plusieurs re
 La formule d'effectif équivalent est reliée au *design effect* de Kish pour des grappes de taille égale. La page J04 précise désormais qu'il s'agit d'une analogie algébrique avec le modèle à corrélation échangeable utilisé pour les prompts, et non de l'identité des plans d'échantillonnage. Une source de Statistics Canada confirme la formule et sa référence à Kish (1965, p. 162). La mise en garde précise que ce cas équicorrélé ne constitue pas un estimateur universel pour tout benchmark.
 
 **Conclusion de revue :** pas de réécriture structurelle de J04 à engager à ce stade. Les améliorations restantes sont une vérification du rendu visuel et de l'accessibilité des figures, la mesure de la durée réelle (13–15 minutes annoncées à confirmer), et une revue finale des liens/sources. Le volume source est d'environ 19 400 caractères ; une simple conversion caractères/mots ne remplace pas la mesure sur la page rendue. J04 n'est pas déclarée prête sans ces contrôles.
+
+
+---
+
+## Revues quantitatives et scientifiques indépendantes — J05, J07 et J08 (30 novembre 2026)
+
+Ces trois contrôles sont regroupés dans une seule mise à jour documentaire afin d'éviter plusieurs PR concurrentes modifiant ce même registre. Ils portent sur les brouillons/squelettes et ne valent ni validation du rendu navigateur ni autorisation de publication.
+
+### J05 — Entropie prédictive, désaccord et calibration
+
+**Calculs reproduits indépendamment :**
+
+| Quantité | Valeur recalculée |
+|---|---:|
+| h(0,5) | 1 bit |
+| h(0,9) | 0,468996 bit |
+| h(0,99) | 0,080793 bit |
+| I(Y;M), modèles équiprobables (0,99; 0,01) et (0,01; 0,99) | 0,919207 bit |
+| Brier moyen, 50 % de positifs et prédiction constante 0,9 | 0,41 |
+| Log-loss moyenne avec ln | 1,203973 nat |
+| Brier de la référence 0,5 | 0,25 |
+| Log-loss de la référence 0,5 | 0,693147 nat |
+
+Aucune erreur arithmétique n'a été détectée. Les unités sont cohérentes : bits pour les entropies utilisant log₂, nats pour la log-loss utilisant ln.
+
+**Revue conceptuelle :**
+- L'information mutuelle est correctement définie pour le modèle aléatoire M et une issue Y tirée selon sa distribution prédictive. Pour deux modèles équiprobables, elle est la divergence de Jensen–Shannon des deux distributions prédictives.
+- La décomposition bayésienne entre entropie prédictive, entropie conditionnelle moyenne et information mutuelle est correcte lorsque l'espérance est prise sous la distribution a posteriori des paramètres. Hüllermeier & Waegeman (2021), équations (19)–(21), est une source directement pertinente ; leur discussion invite à ne pas traiter la distinction aléatoire/épistémique comme indépendante du cadre de modélisation.
+- La fréquence de 50 % dans l'exemple de calibration est une fréquence empirique sur 100 observations, non une fréquence de population connue sans incertitude. Formulation à privilégier : « dans cet échantillon, la fréquence observée est de 50 % ; si ce groupe est représentatif et suffisamment documenté, cet écart constitue un signal de mauvaise calibration ».
+- Les scores Brier/log-loss et leur comparaison à la référence 0,5 sont corrects pour cet échantillon ; ils ne démontrent pas une supériorité générale.
+- Ajouter des références contextuelles dans le texte : Shannon pour l'entropie, Cover & Thomas pour l'information mutuelle, Hüllermeier & Waegeman pour la décomposition, Gneiting & Raftery pour les scores propres.
+
+**Décision :** fond mathématique vérifié ; fond conceptuel globalement cohérent. Nuancer l'exemple empirique de calibration et expliciter le lien à Jensen–Shannon avant validation. J05 reste `draft`, hors route publique. Relecture novice, localisateurs bibliographiques, durée réelle, inspection navigateur et accessibilité restent à effectuer.
+
+### J07 — Multicolinéarité et stabilité des coefficients
+
+Le jeu synthétique de huit observations du squelette a été reproduit par moindres carrés avec constante.
+
+| δ | Corrélation | β₀ | β₁ | β₂ | RSS |
+|---:|---:|---:|---:|---:|---:|
+| 0,05 | 0,9999884002 | 0,012681 | 9,344203 | −4,347826 | 0,13007246 |
+| 0,005 | 0,9999998839 | 0,012681 | 48,474638 | −43,478261 | 0,13007246 |
+
+Les valeurs du squelette sont correctes à l'arrondi annoncé. Les prédictions ajustées sont identiques à la précision numérique de la reproduction ; la somme β₁+β₂ reste proche de 5 (4,996377 puis 4,999638), tandis que les coefficients individuels augmentent fortement en valeur absolue. Le nombre de condition de la matrice de conception augmente d'environ 766 à 7 653.
+
+**Précisions recommandées :**
+1. Ajouter β₀ au tableau ou préciser explicitement qu'il est stable et omis.
+2. Fournir un script ou les données avec un protocole de calcul reproductible.
+3. Distinguer stabilité numérique sur ces huit observations et performance hors échantillon : l'expérience ne démontre pas à elle seule une bonne généralisation.
+4. Relier les références à des affirmations/localisateurs précis sur rang, conditionnement et colinéarité.
+
+**Décision :** exemple numérique reproduit et cohérent ; mécanisme démonstratif pertinent. Le squelette peut passer à une rédaction contrôlée après ajout de la trace reproductible et vérification des références. Il ne constitue pas un article prêt à publier.
+
+### J08 — Vraisemblance et test binomial exact
+
+Sous le modèle binomial `X ~ Bin(n, 0,5)`, avec alternative bilatérale, les valeurs ont été recalculées indépendamment :
+
+| Observations | Estimation MV | L(p̂)/L(0,5) | p-value exacte bilatérale |
+|---|---:|---:|---:|
+| 7/10 | 0,7 | 2,2769317 | 0,34375 |
+| 70/100 | 0,7 | 3 745,4155 | 0,0000785014 |
+
+Les calculs sont corrects selon la convention de probabilité ordonnée (somme des probabilités sous H₀ dont la masse est inférieure ou égale à celle du résultat observé). Pour cette loi binomiale symétrique sous p=0,5, cela coïncide avec le double de la queue la plus extrême.
+
+**Point de terminologie à corriger :** le squelette définit R=L(p̂)/L(0,5), rapport de la vraisemblance maximisée à celle sous H₀. La statistique usuelle du test du rapport de vraisemblance est souvent définie dans le sens inverse, Λ=L(0,5)/L(p̂)≤1. Nommer explicitement R comme rapport maximisée/nulle, ou écrire R=1/Λ. Ne pas l'assimiler à un facteur de Bayes ni à une probabilité que l'alternative soit vraie.
+
+La convention bilatérale doit être explicitée avant les valeurs. Maintenir les distinctions entre estimateur, vraisemblance, p-value, probabilité bayésienne du paramètre et décision pratique.
+
+**Décision :** calculs contrôlés et corrects ; corriger la terminologie du rapport et documenter la convention du test bilatéral avant rédaction finale. J08 reste un squelette.
+
+### Références de contrôle J05
+
+- Shannon, C. E. (1948), « A Mathematical Theory of Communication », *Bell System Technical Journal*, 27(3), 379–423 et 27(4), 623–656. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
+- Cover, T. M. & Thomas, J. A., *Elements of Information Theory*, 2e éd., Wiley (2006).
+- Hüllermeier, E. & Waegeman, W. (2021), « Aleatoric and epistemic uncertainty in machine learning: an introduction to concepts and methods », *Machine Learning*, 110, 457–506. https://doi.org/10.1007/s10994-021-05946-3
+- Gneiting, T. & Raftery, A. E. (2007), « Strictly Proper Scoring Rules, Prediction, and Estimation », *Journal of the American Statistical Association*, 102(477), 359–378. https://doi.org/10.1198/016214506000001437
+
+### Références de contrôle J07–J08
+
+Les références des squelettes J07 et J08 restent à vérifier avec édition, chapitre/section et localisateur précis avant rédaction. Les chiffres ci-dessus proviennent de recalculs indépendants des données et formules consignées dans les squelettes, non d'une reprise d'une source secondaire.
