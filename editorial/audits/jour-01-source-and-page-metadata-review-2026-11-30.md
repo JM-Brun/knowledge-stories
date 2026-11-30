@@ -83,3 +83,31 @@ Les liens relatifs sont cohérents dans les sources : l'article pointe vers `../
 ## 6. Décision
 
 La modélisation des métadonnées est suffisante sans ajouter un nouveau schéma : Wiki Knowledge reste propriétaire de la provenance et des relations conceptuelles ; Knowledge Stories reste propriétaire du manifeste de publication, du blueprint pédagogique et du contenu public. Les corrections de texte et de durée sont prêtes à être intégrées ; la validation visuelle et l'accessibilité réelle restent ouvertes.
+
+## 7. Addendum — état consolidé au 2026-11-30 (soir)
+
+Cette section actualise les points de travail ci-dessus qui ont évolué depuis la première passe. Elle prévaut en cas de divergence avec les cases historiques de la section 5.
+
+### État vérifié dans `main`
+
+- La route publique de référence est `calendar/days/jour-01.qmd`, rendue vers `calendar/days/jour-01.html`. Le manifeste `calendar/data/calendar-2026.json` déclare `day-01` avec le statut `published`.
+- Le chemin de brouillon `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd` cité dans l'ancienne description de suivi ne peut plus être récupéré à cet emplacement (404). La page publiée est donc le support courant de la revue ; ne pas continuer à modifier un chemin de brouillon supposé.
+- La correction de précision ML demandée dans le suivi est déjà présente dans la page et son schéma : le choix du construit, du proxy et de la cible précède l'entraînement ; le modèle est ajusté pour prédire la cible définie en amont. La variable observée (statut individuel de diplomation) est explicitement distinguée de la probabilité prédite et du taux agrégé de cohorte. La même variable peut jouer le rôle de proxy et de cible sans devenir deux variables distinctes.
+- Les trois SVG de l'article ont un titre, une description liée par `aria-labelledby` et une région de défilement focusable (`role="region"`, `tabindex="0"`). Ces constats sont des vérifications du source, pas un test complet d'accessibilité.
+- Le workflow Pages existant contient désormais des assertions de publication combinée pour l'atelier du jour 1 : existence du HTML, liens article ↔ atelier, titre, sections attendues et éléments `details/summary`. Aucun workflow dédié à l'article n'a été ajouté. Ces assertions vérifient le contenu généré, pas son apparence ni son comportement réel dans un navigateur.
+- L'atelier conserve cinq exercices et un corrigé raisonné ; son rendu HTML est inclus dans les contrôles du workflow Pages. La validation clavier et lecteur d'écran reste manuelle.
+
+### Travail restant — ordre de traitement
+
+1. **Inspection réelle du rendu (bloquant pour une clôture visuelle)** — utiliser une prévisualisation ou la page publiée ; capturer desktop et mobile ; contrôler les trois SVG, les équations, les tableaux, les ancres, la navigation, le défilement horizontal et le rendu de l'atelier.
+2. **Accessibilité comportementale** — parcourir au clavier avec ordre de focus visible ; tester les zones défilables et le disclosure `details/summary` ; vérifier zoom/reflow et lecteur d'écran ; consigner navigateur, viewport et résultats. Ne pas déduire la conformité d'un simple contrôle des attributs ARIA.
+3. **Relecture éditoriale de clôture** — relire la page courante comme un lecteur novice ; vérifier les transitions entre portabilité, objectivité mécanique, classification, métriques et capture de valeur ; contrôler les répétitions et le lien entre les acquis annoncés et les cinq exercices. La correction construite/proxy/cible est considérée intégrée, sous réserve de cette relecture globale.
+4. **Navigation et cohérence calendrier** — contrôler manuellement les liens FR/EN, le retour au calendrier, l'accès à l'atelier et le lien vers le jour 2. Vérifier les destinations dans le rendu, pas seulement les chemins source.
+5. **Décision humaine** — consigner le commit examiné et les preuves ; ne pas considérer le build ou la CI verte comme validation éditoriale/accessibilité. Ne pas remplacer le contenu public ni modifier son statut sans décision explicite.
+
+### Répartition des suivis
+
+- Cette note et l'issue de revue du jour 1 portent la traçabilité scientifique et éditoriale.
+- L'issue [#228](https://github.com/JM-Brun/knowledge-stories/issues/228) reste le suivi opérationnel de l'inspection navigateur desktop/mobile et de l'accessibilité du rendu publié ; éviter de dupliquer cette checklist dans plusieurs issues.
+- Le suivi de l'atelier reste lié à la page du jour 1 ; les contrôles CI du workflow Pages constituent une garde de régression, pas une preuve d'accessibilité.
+- Les autres journées du calendrier nécessitent leurs propres revues ; aucun résultat du jour 1 ne leur est transférable automatiquement.
