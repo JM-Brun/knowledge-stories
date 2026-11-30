@@ -215,3 +215,17 @@ Les calculs du cas de désaccord donnent $h(0.99)\approx0.080793$ bit et $I(Y;M)
 La nouvelle frontière éditoriale est explicite : J05 ne doit pas devenir un second article sur la calibration ; J18 conserve le traitement approfondi de la fiabilité des probabilités. L'entropie différentielle est laissée hors de cette version, car elle exige un cadre distinct sur les variables continues et la mesure.
 
 **État :** brouillon rédigé, non validé. La page publique `calendar/days/jour-05.qmd` n'a pas été modifiée. Restent à faire : vérification indépendante des calculs, revue des sources et de la décomposition bayésienne, rendu Quarto isolé, contrôle desktop/mobile/clavier, mesure de durée et revue éditoriale. Aucune journée supplémentaire n'est déclarée prête à publier.
+
+
+## Mise à jour J04 — vérification de l'état courant (30 novembre 2026)
+
+La lecture du fichier actuel \`calendar/days/jour-04.qmd\` montre que plusieurs recommandations de l'audit initial sont déjà satisfaites et que celui-ci doit être nuancé :
+
+- La convention empirique avec diviseur \(n\) est explicitée pour les trois couples équiprobables ; le texte distingue les estimateurs corrigés avec \(n-1\) pour un échantillon.
+- Le passage à la combinaison pondérée apparaît sous deux formes complémentaires : identité matricielle \(\operatorname{Var}(w^\top X)=w^\top\Sigma w\), puis développement terme à terme. Ce n'est pas une répétition de la même démonstration.
+- Le transfert vers les benchmarks comporte déjà un exemple quantitatif : 100 observations équicorrélées avec \(\rho=0.2\) donnent \(m_{\mathrm{eff}}\approx4.8\) dans le modèle simplifié.
+- Un recalcul indépendant confirme les moments du cas \(Y=2X\) : covariance \(4/3\), variances \(2/3\) et \(8/3\), corrélation 1, variance de la somme 6 ; il confirme aussi l'effectif équivalent \(100/(1+99\times0.2)\approx4.81\).
+
+La formule d'effectif équivalent est désormais reliée explicitement au *design effect* de Kish pour des grappes de taille égale, avec référence bibliographique ajoutée. La mise en garde précise que ce cas équicorrélé ne constitue pas un estimateur universel pour tout benchmark.
+
+**Conclusion de revue :** pas de réécriture structurelle de J04 à engager à ce stade. Les améliorations restantes sont une vérification du rendu visuel et de l'accessibilité des trois figures, la mesure de la durée réelle (13–15 minutes annoncées à confirmer), et une revue finale des liens/sources. Le volume source est d'environ 19 400 caractères ; une simple conversion caractères/mots ne remplace pas la mesure sur la page rendue. J04 n'est pas déclarée prête sans ces contrôles.
