@@ -404,7 +404,7 @@ Et le chauffage ? L'équipe a suspendu la modification. Dans le plan initial, la
 <li>Une faible dispersion ne garantit pas la proximité avec la valeur recherchée.</li>
 <li>Répéter les mêmes associations ne sépare pas des effets confondus.</li>
 <li>Un plan croisé apporte les comparaisons manquantes, sous les hypothèses du modèle.</li>
-<li>L'identifiabilité est une propriété du couple <em>modèle + plan de collecte</em>, pas une qualité que l'on ajoute après coup avec un algorithme plus complexe. Et l'identifiabilité d'un paramètre n'est ni sa validité causale, ni la garantie qu'il est estimé avec précision.</li>
+<li>L'identifiabilité est une propriété du couple <em>modèle + plan de collecte</em>, pas une qualité que l'on ajoute après coup avec un algorithme plus complexe. Et l'identifiabilité d'un paramètre n'est ni sa validité causale, ni la garantie d'une faible incertitude d'estimation.</li>
 </ul>
 </div>
 
