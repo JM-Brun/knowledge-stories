@@ -57,7 +57,7 @@ jobs:
           }
           trap cleanup EXIT
           cp editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd "$preview_source"
-          quarto render "$preview_source" --to html
+          (cd calendar && quarto render day-01-editorial-preview.qmd --to html)
           test -s "$preview_html"
           mv "$preview_html" "$preview_dir/"
           if [ -d "$preview_assets" ]; then mv "$preview_assets" "$preview_dir/"; fi
