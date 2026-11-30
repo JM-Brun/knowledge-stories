@@ -44,17 +44,18 @@ Les données à grande échelle sont puissantes parce qu'elles sont portables, s
 
 Le récit utilise une accroche courte, puis un fil d'application principal sur la définition du « succès étudiant » dans un système prédictif. Les autres exemples sont des éclairages ponctuels, pas une succession de mini-essais.
 
-| Partie | Question / tension | Fonction narrative | Contenu et preuve | Budget |
+| Section de la page | Question / tension | Fonction narrative | Contenu et preuve | Volume observé |
 |---|---|---|---|---:|
-| 0. Une œuvre est-elle bonne parce qu'on la regarde longtemps ? | Les heures d'engagement peuvent-elles représenter la qualité artistique ? | Accroche qui rend immédiatement visible l'écart entre valeur et indicateur | Anecdote rapportée par Nguyen ; signaler explicitement qu'il s'agit d'une conversation, pas d'un audit de Netflix | 120 mots |
-| 1. Pourquoi les données doivent-elles voyager ? | Pourquoi ne pas conserver toute la richesse du contexte ? | Faire comprendre le bénéfice avant le coût | Note et commentaire professoral ; portabilité et agrégabilité | 230 mots |
-| 2. Le prix de la reproductibilité | Une procédure identique pour tous est-elle nécessairement la plus exacte ? | Introduire l'objectivité mécanique comme mécanisme institutionnel de la décontextualisation | Définition de Nguyen ; seuil d'alcoolémie ou âge légal, un seul exemple développé | 180 mots |
-| 3. Les cases décident aussi de ce qu'on oublie | Qui choisit les catégories ? | Montrer que le filtre est aussi classificatoire et politique | Catégories du recensement ; granularité de l'ICD en exemple bref | 220 mots |
-| 4. Quand la mesure devient la définition du succès | Que se passe-t-il quand l'indicateur pilote les décisions ? | Point culminant : passer de la représentation à la transformation des valeurs | Cas de réussite étudiante et objectifs ML rapporté par Nguyen via Fazelpour et Danks ; définir *value capture* | 300 mots |
-| 5. Réintroduire ce que les chiffres ne voient pas | Faut-il abandonner les données ? | Résolution nuancée et grille de transfert | Questions de provenance/catégories/intérêts et pluralisme méthodologique | 220 mots |
-| Conclusion | Que faire la prochaine fois qu'un score prétend résumer une réalité ? | Donner un outil mental mémorisable | 5 questions d'audit | 100 mots |
+| Accroche artistique | Les heures d'engagement représentent-elles la qualité artistique ? | Rendre visible l'écart entre valeur et indicateur | Anecdote rapportée par Nguyen ; préciser qu'il s'agit d'une conversation avec un chercheur développant une IA créative, pas d'un audit de Netflix | 208 mots |
+| Portabilité | Pourquoi les données doivent-elles voyager ? | Faire comprendre le bénéfice avant le coût | Note et commentaire professoral ; portabilité et agrégabilité | 292 mots |
+| Objectivité mécanique | Une procédure identique pour tous est-elle nécessairement la plus exacte ? | Introduire la reproductibilité institutionnelle comme mécanisme de décontextualisation | Définition de Nguyen ; distinction reproductibilité/exactitude/pertinence | 191 mots |
+| Classification | Qui choisit les catégories et les distinctions conservées ? | Montrer que les catégories sont aussi un filtre institutionnel | Catégories du recensement et granularité des classifications | 194 mots |
+| Métriques et capture de valeur | Que se passe-t-il quand l'indicateur pilote les décisions ? | Point culminant : relier proxy, cible ML et valeur institutionnelle | Cas de réussite étudiante ; quatre objets distincts ; schéma de capture de valeur | 785 mots |
+| Prédiction et intervention | Un score prédictif indique-t-il quelle action entreprendre ? | Poser la limite causale du transfert ML | Distinguer prédiction, cause et intervention | 152 mots |
+| Pluralisme méthodologique | Faut-il abandonner les données ? | Résolution nuancée et grille de transfert | Questions de provenance, catégories, intérêts et méthodes complémentaires | 213 mots |
+| Atelier et sources | Comment mettre la grille à l'épreuve ? | Prolonger l'apprentissage sans alourdir le récit | Lien vers l'atelier et références bibliographiques | 114 mots |
 
-Les budgets sont des ordres de grandeur ; conserver la durée cible plutôt que remplir artificiellement chaque section.
+Les volumes sont ceux du fichier publié, estimés par le compteur partagé du site (180 mots/minute) ; ils incluent titres, légendes et éléments textuels des figures. Ils décrivent le contenu actuel, pas des quotas à atteindre.
 
 ## 4. Fil conducteur : le succès étudiant dans un système prédictif
 
@@ -193,25 +194,24 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 - [x] Le bénéfice de la standardisation est expliqué avant ses coûts.
 - [x] La progression relie portabilité, procédures, catégories, métriques et conséquences décisionnelles.
 - [x] Le cas étudiant/ML porte la seconde moitié du récit.
-- [x] Le brouillon distingue construit, variable observée, proxy et cible ; une même variable observée peut remplir les rôles de proxy et de cible.
+- [x] La page distingue construit, variable observée, proxy et cible ; une même variable observée peut remplir les rôles de proxy et de cible.
 - [x] La cible individuelle est distinguée de la probabilité prédite et du taux agrégé.
 - [x] Le schéma de capture de valeur distingue le proxy individuel (statut de diplomation) de l'indicateur institutionnel agrégé (taux de diplomation).
 - [x] Le transfert final propose cinq questions utilisables pour examiner un indicateur sans prérequis spécialisé.
 
 ### Édition et publication
-- [x] Comptage mécanique du brouillon : 2 111 mots, environ 12 minutes à 180 mots/minute ; durée à confirmer sur le rendu final.
-- [x] Trois visuels sont intégrés au brouillon, avec titres, descriptions et légendes.
-- [x] Rendu Quarto dédié dans un projet temporaire isolé, sans inclusion dans `dist` ni dans l'artefact Pages.
-- [x] Vérifier dans le HTML rendu les trois SVG, leurs titres/descriptions accessibles, leurs éléments graphiques et les trois régions de défilement focusables ; aucun lien d'ancrage interne cassé.
-- [x] Contrôle statique des couples texte/fond utilisés dans les SVG : les contrastes vérifiés dépassent 4,5:1.
-- [x] Appliquer aux schémas une largeur minimale mobile de 1 200 px pour préserver la taille native des libellés, avec défilement horizontal.
-- [ ] Contrôle visuel navigateur sur desktop et mobile, vérification du défilement réel, du clavier et des technologies d'assistance.
+- [x] Comptage mécanique de la page publiée : 2 268 mots, environ 13 minutes à 180 mots/minute ; le rendu final doit encore être chronométré visuellement.
+- [x] Trois visuels sont intégrés à la page publiée, avec titres, descriptions et légendes.
+- [x] Rendu Quarto dédié de la version de travail dans un projet temporaire isolé ; cette validation est historique et ne remplace pas un contrôle du rendu courant.
+- [x] Les contrôles DOM antérieurs ont vérifié les trois SVG, leurs titres/descriptions, les régions de défilement focusables et les ancres ; ils portaient sur la version de travail.
+- [x] Contrôle statique antérieur des couples texte/fond des SVG : les contrastes testés dépassaient 4,5:1.
+- [x] Les schémas ont une largeur minimale mobile de 1 200 px pour préserver la taille native des libellés, avec défilement horizontal.
+- [ ] Contrôle visuel navigateur de la version courante sur desktop et mobile ; vérifier le défilement réel, le clavier et les technologies d'assistance.
 - [x] Les PR #281, #282, #283, #285, #287, #288, #290, #291, #292 et #293 sont fusionnées ; l'ancienne version sur les capteurs est archivée.
-- [x] Les contrôles CI et le build de validation du calendrier Quarto sont passés sur la PR #288.
-- [x] Effectuer un rendu Quarto spécifique du nouveau brouillon et vérifier la langue française, les titres, les schémas, les ancrages internes et l'absence d'inclusion dans le site publié.
-- [ ] Vérifier la durée de lecture sur le rendu final et les liens externes lors de la relecture éditoriale.
-- [ ] Adapter le contenu au format de la route publique du calendrier, puis vérifier navigation, index FR/EN et liens entre journées.
-- [ ] Ne remplacer la page publique du jour 1 qu'après validation documentaire, pédagogique et technique.
+- [x] Les contrôles CI et le build de validation du calendrier Quarto sont passés sur la PR #288 ; cela ne valide pas les modifications de cette passe.
+- [x] Le contenu est adapté à la route publique du calendrier et le manifeste la déclare publiée.
+- [ ] Refaire le rendu Quarto et vérifier les liens externes, la durée, la navigation, les index FR/EN et l'exercice associé.
+- [ ] Valider l'accessibilité réelle avant de considérer la page complètement auditée.
 
 ## 12. État de production et prochaines validations
 
