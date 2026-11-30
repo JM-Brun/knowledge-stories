@@ -79,7 +79,7 @@ jobs:
             exit 1
           fi
           validation_status=0
-          for marker in 'Du construit à la cible individuelle du modèle' 'La capture de valeur peut transformer un proxy' 'mathjax'; do
+          for marker in 'Du construit à la cible individuelle du modèle' 'La capture de valeur peut transformer un proxy' 'id="c-desc"' 'Cible d’apprentissage'; do
             if grep -Fiq "$marker" "$preview_html"; then
               echo "PASS: found '$marker'" >> "$GITHUB_STEP_SUMMARY"
             else
