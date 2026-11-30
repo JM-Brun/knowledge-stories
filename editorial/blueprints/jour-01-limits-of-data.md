@@ -205,7 +205,7 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 
 ## 12. État de production et prochaines validations
 
-Le premier brouillon et les trois visuels sont maintenant disponibles dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. La prose est dans la cible de longueur initiale (environ 1 520 mots, hors sources et visuels). Cette estimation doit être recalculée avec le mécanisme de lecture du site avant publication.
+Le premier brouillon et les trois visuels sont maintenant disponibles dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. La prose est dans la cible de longueur initiale (environ 1 465 mots, hors sources et visuels). Cette estimation doit être recalculée avec le mécanisme de lecture du site avant publication.
 
 Restent à effectuer, dans cet ordre :
 
