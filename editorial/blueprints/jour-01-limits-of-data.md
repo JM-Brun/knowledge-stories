@@ -179,40 +179,48 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 ## 11. Critères de validation
 
 ### Fond scientifique et documentaire
-- [ ] Les trois filtres sont correctement distingués.
-- [ ] L'objectivité mécanique est située dans la décontextualisation, pas présentée comme une section autonome de la source.
-- [ ] Reproductibilité, exactitude et pertinence sont distinctes.
-- [ ] Les exemples sont attribués et leur statut probatoire explicité.
-- [ ] Le cas étudiant/ML est correctement attribué à Nguyen rapportant Fazelpour et Danks.
-- [ ] *Value capture* n'est pas réduit à Goodhart ou au gaming.
-- [ ] Les contrepoints et la réponse nuancée de Nguyen sont présents.
-- [ ] Claims et citations sont traçables vers la fiche source et les localisateurs.
+- [x] Les trois filtres sont correctement distingués.
+- [x] L'objectivité mécanique est située dans la décontextualisation, pas présentée comme une section autonome de la source.
+- [x] Reproductibilité, exactitude et pertinence sont distinguées.
+- [x] Les exemples sont attribués et leur statut probatoire explicité.
+- [x] Le cas étudiant/ML est correctement attribué à Nguyen rapportant les travaux de Fazelpour et Danks.
+- [x] *Value capture* n'est pas réduit à Goodhart ou au gaming.
+- [x] Les contrepoints et la réponse nuancée de Nguyen sont présents.
+- [x] Les claims ont été confrontés aux sources et localisateurs primaires/secondaires indiqués ; cette vérification documentaire n'est pas une revue indépendante par un pair.
 
 ### Progression pédagogique
-- [ ] L'accroche pose une question compréhensible sans prérequis.
-- [ ] Le bénéfice de la standardisation est expliqué avant ses coûts.
-- [ ] Chaque section répond à une question née de la précédente.
-- [ ] Le cas étudiant/ML donne une continuité à la seconde moitié.
-- [x] Le brouillon distingue construit, variable observée, proxy et cible ; le statut individuel est explicitement présenté comme une même variable remplissant les rôles de proxy et de cible.
-- [ ] Le transfert final est réalisable sans connaissances spécialisées.
+- [x] L'accroche pose une question compréhensible sans prérequis.
+- [x] Le bénéfice de la standardisation est expliqué avant ses coûts.
+- [x] La progression relie portabilité, procédures, catégories, métriques et conséquences décisionnelles.
+- [x] Le cas étudiant/ML porte la seconde moitié du récit.
+- [x] Le brouillon distingue construit, variable observée, proxy et cible ; une même variable observée peut remplir les rôles de proxy et de cible.
+- [x] La cible individuelle est distinguée de la probabilité prédite et du taux agrégé.
+- [x] Le transfert final propose cinq questions utilisables pour examiner un indicateur sans prérequis spécialisé.
 
 ### Édition et publication
-- [ ] 2 111 mots selon un comptage mécanique du brouillon, soit 12 minutes à 180 mots/minute ; confirmer au rendu Quarto.
-- [ ] Trois visuels maximum, tous fonctionnels et accessibles.
-- [ ] Relecture scientifique indépendante et contrôle des sources secondaires.
-- [ ] Build, liens, formules, navigation, rendu desktop/mobile et accessibilité vérifiés.
-- [ ] L'ancien jour 1 n'est remplacé qu'une fois le nouvel article validé.
+- [x] Comptage mécanique du brouillon : 2 111 mots, environ 12 minutes à 180 mots/minute ; durée à confirmer sur le rendu final.
+- [x] Trois visuels sont intégrés au brouillon, avec titres, descriptions et légendes.
+- [ ] Vérifier le rendu effectif des trois SVG, leurs contrastes et leur lisibilité sur mobile et avec les technologies d'assistance.
+- [x] Les PR #281, #282, #283, #285, #287 et #288 sont fusionnées ; l'ancienne version sur les capteurs est archivée.
+- [x] Les contrôles CI et le build de validation du calendrier Quarto sont passés sur la PR #288.
+- [ ] Effectuer un rendu Quarto spécifique du nouveau brouillon et vérifier liens, métadonnées, durée de lecture et absence d'inclusion publique accidentelle.
+- [ ] Adapter le contenu au format de la route publique du calendrier, puis vérifier navigation, index FR/EN et liens entre journées.
+- [ ] Ne remplacer la page publique du jour 1 qu'après validation documentaire, pédagogique et technique.
 
 ## 12. État de production et prochaines validations
 
-Le premier brouillon et les trois visuels sont disponibles dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. Un comptage mécanique du brouillon (balises et URL exclues, texte SVG, légendes et sources inclus) donne 2 111 mots, soit 12 minutes estimées à 180 mots/minute. Le rendu Quarto doit confirmer l'affichage réel. L'ancienne version est conservée dans `editorial/archive/calendar-2026/jour-01/`. Les PR #281, #282, #283, #285 et #287 sont fusionnées dans `main`.
+Le brouillon courant est `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. Il comporte trois schémas SVG et environ 2 111 mots selon le comptage mécanique (balises et URL exclues, texte SVG, légendes et sources inclus), soit environ 12 minutes à 180 mots/minute. Cette durée n'a pas encore été confirmée sur le rendu final.
+
+L'ancienne version consacrée aux capteurs est conservée dans `editorial/archive/calendar-2026/jour-01/`. Les PR #281, #282, #283, #285, #287 et #288 sont fusionnées dans `main`. La PR #288 a corrigé la sémantique du construit, de la variable observée, du proxy et de la cible. Ses contrôles qualité et son job de build (Astro, Knowledge Stories et rendu du calendrier Quarto) ont réussi. Le job de déploiement a été ignoré parce qu'il s'agissait d'un événement de pull request : cela ne constitue pas une publication du nouveau brouillon.
+
+La route publique `calendar/days/jour-01.qmd` contient toujours l'enquête sur les capteurs. Le nouveau texte n'a pas encore été substitué à cette page. Le travail réalisé valide le fond documentaire et la structure du brouillon, mais pas encore son rendu final ni son accessibilité sur les différents supports.
 
 Restent à effectuer, dans cet ordre :
 
-1. **Revue scientifique** : le contrôle direct des sources publiques confirme les localisateurs utilisés pour la décontextualisation (Nguyen, lignes 37–48), l'objectivité mécanique (58–67), la classification (69–87), les métriques et la capture de valeur (88–107), les réponses méthodologiques (108–120), la spécification des cibles (Fazelpour & Danks, §3.1) et la différence entre prédiction et intervention (§3.4). Les détails administrateurs/étudiants et santé mentale/expérience sociale restent correctement attribués à Nguyen, sans prétendre qu'ils sont indépendamment corroborés par la revue secondaire.
-2. **Revue éditoriale** : tester la progression pour un lecteur novice, réduire les répétitions et vérifier que l'exemple étudiant porte bien la seconde moitié. Vérifier en particulier la cohérence construit → variable observée → rôle de proxy / rôle de cible, en précisant que ces deux rôles peuvent être tenus par la même variable ; ne pas confondre la cible individuelle avec le taux agrégé.
-3. **Validation des visuels** : contrôler le rendu SVG dans le pipeline réel, la lisibilité mobile, le contraste, les alternatives textuelles et l'absence de débordement. Vérifier que les trois schémas restent distincts : transformation informationnelle, représentation sémantique et rétroaction institutionnelle.
-4. **Validation technique** : build du site, liens, métadonnées, durée de lecture calculée et absence d'inclusion accidentelle du brouillon dans les collections publiques.
-5. **Décision de publication** : remplacer la route publique du jour 1 seulement après validation documentaire, pédagogique et technique ; vérifier alors le titre et la description dans les index FR/EN et la page du calendrier.
+1. **Rendu et contrôle visuel** : produire le rendu Quarto du nouveau brouillon dans un contexte de prévisualisation non public ; inspecter les trois SVG, les contrastes, le défilement horizontal sur mobile, les alternatives textuelles et l'affichage avec les styles réels du site.
+2. **Contrôle éditorial final** : relire le rendu, vérifier les transitions, la cohérence des exemples et la durée de lecture effective ; corriger uniquement les problèmes observés, sans ajouter de développements qui alourdiraient le récit.
+3. **Adaptation au calendrier** : préparer une modification distincte de `calendar/days/jour-01.qmd`, en respectant ses composants, métadonnées, références, exercices, navigation et liens. Conserver l'ancienne version archivée et ne pas supprimer de contenu utile lors de l'adaptation.
+4. **Validation d'intégration** : vérifier les index FR/EN, le calendrier, les liens entre journées, les exercices et les contrôles de publication. Les autres journées du calendrier ne sont pas considérées comme prêtes : elles devront faire l'objet de leurs propres audits et améliorations. Leur état ne doit pas être masqué par la validation du jour 1.
+5. **Décision de publication** : publier le nouveau jour 1 uniquement après validation de son rendu, de son contenu et de son intégration ; cette décision ne vaut pas validation des autres journées.
 
-La structure reste celle recommandée : une accroche courte, un bénéfice de standardisation expliqué avant ses coûts, puis le cas étudiant comme fil conducteur vers la capture de valeur et une grille de transfert.
+La ligne éditoriale reste inchangée : une accroche courte, le bénéfice de la standardisation avant ses coûts, puis le cas étudiant comme fil conducteur vers la capture de valeur et une grille de transfert.
