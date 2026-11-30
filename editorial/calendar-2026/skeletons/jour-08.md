@@ -104,13 +104,13 @@ L'estimation ponctuelle est identique. Pourtant, l'incertitude d'échantillonnag
 
 Pour rendre la différence tangible, comparer l'hypothèse nulle $H_0:p=0{,}5$ à la vraisemblance maximisée :
 
-$
+$$
 R=\frac{L(\widehat p)}{L(0{,}5)}.
-$
+$$
 
 Pour 7 piles sur 10 :
 
-$
+$$
 R_{10}
 =\frac{0{,}7^7\,0{,}3^3}{0{,}5^{10}}
 \approx2{,}28.
@@ -118,7 +118,7 @@ $$
 
 Pour 70 piles sur 100 :
 
-$
+$$
 R_{100}
 =\frac{0{,}7^{70}\,0{,}3^{30}}{0{,}5^{100}}
 \approx3745.
