@@ -1,9 +1,9 @@
 # Story blueprint — Jour 1 : ce que les chiffres ne savent pas voir
 
 **Statut :** blueprint v2 — modélisation éditoriale et pédagogique ; pas encore un article publiable.
-**Source principale :** C. Thi Nguyen, “The Limits of Data”, *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024, https://issues.org/limits-of-data-nguyen/
+**Sources principales :** C. Thi Nguyen, “The Limits of Data”, *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024, https://issues.org/limits-of-data-nguyen/ ; Sina Fazelpour et David Danks, “Algorithmic bias: Senses, sources, solutions”, *Philosophy Compass*, 16(8), e12760, 2021, https://doi.org/10.1111/phc3.12760
 **Modèle documentaire :** [Wiki Knowledge — limits-of-data-and-value-capture](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/syntheses/limits-of-data-and-value-capture.md)
-**Fiche source :** [src-nguyen-limits-of-data-2024](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/nguyen-the-limits-of-data-2024.md)
+**Fiches source :** [Nguyen](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/nguyen-the-limits-of-data-2024.md) ; [Fazelpour & Danks](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/fazelpour-danks-algorithmic-bias-2021.md)
 
 ## 1. Décision éditoriale
 
@@ -63,13 +63,15 @@ L'exemple d'IA sur la réussite étudiante est le meilleur lien avec les lecteur
 - **Valeur visée :** permettre aux étudiants de réussir une expérience éducative riche et bénéfique.
 - **Cibles institutionnelles rapportées :** taux de diplomation et taux d'abandon.
 - **Autres dimensions mentionnées par Nguyen :** santé mentale et richesse des expériences sociales.
-- **Choix de cible :** les administrateurs, plutôt que les étudiants, définissent les critères du succès dans le cas rapporté.
-- **Conséquence algorithmique :** un modèle entraîné à prédire ces cibles apprend à reproduire cette définition opérationnelle du succès ; il ne découvre pas une définition neutre de la réussite.
-- **Risque de value capture :** les indicateurs peuvent s'installer comme définition pratique du succès, et influencer ensuite les décisions et les comportements.
+- **Choix de cible :** Fazelpour et Danks montrent que les universités peuvent poursuivre plusieurs objectifs (aider les étudiants, réduire les coûts d'abandon, améliorer leur réputation, obtenir des financements) et que la traduction de « réussite » en variables cibles (notes, respect des pairs, prestige de l'employeur, salaire après diplôme) demande des arbitrages entre parties prenantes.
+- **Détail rapporté par Nguyen :** des cibles administratives comme diplomation et abandon auraient été privilégiées par rapport à la santé mentale ou l'expérience sociale, et définies par les administrateurs plutôt que les étudiants. La revue de Fazelpour et Danks consultée confirme le problème général de pluralité des objectifs et de spécification des cibles, mais pas explicitement ces détails précis.
+- **Conséquence algorithmique :** un modèle entraîné à prédire une cible apprend à prédire cette opérationnalisation ; il ne découvre pas une définition neutre de la réussite.
+- **Risque de value capture :** si les indicateurs guident les ressources et les comportements, ils peuvent devenir la définition pratique du succès.
+- **Limite supplémentaire :** une variable prédictive n'est pas nécessairement une cause sur laquelle agir ; ne pas passer d'un score de risque à une intervention sans raisonnement causal.
 
 ### Précautions de formulation
 
-Nguyen rapporte le cas à travers Fazelpour et Danks. Ne pas inventer le dataset, les variables, le modèle, les performances ou le déploiement. Ne pas prétendre que le système optimise directement le bien-être ou qu'il a effectivement modifié les pratiques si la source primaire ne l'établit pas.
+Ne pas inventer le dataset, les variables, le modèle, les performances ou le déploiement d'un système particulier. Le scénario étudiant de Fazelpour et Danks est un exemple analytique fil rouge, pas une étude empirique unique d'un modèle réellement déployé. Les détails « administrateurs plutôt qu'étudiants » et « santé mentale / expérience sociale » sont rapportés par Nguyen ; ils ne sont pas explicitement corroborés par la revue primaire consultée.
 
 L'accroche artistique sert à poser le problème du proxy ; le cas étudiant sert à montrer comment le problème se prolonge jusque dans les objectifs de machine learning.
 
@@ -114,8 +116,9 @@ La chaîne de production décrit des transformations informationnelles ; la bouc
 | C5 | Les catégories décident de ce qui sera mémorisé et oublié | The politics of classification, lignes 69–87 | Argument conceptuel + exemples rapportés | Partie 3 |
 | C6 | Les métriques publiques peuvent évincer des évaluations expertes | Metrics and values, lignes 88–97 | Exemples rapportés | Partie 4, contexte |
 | C7 | Value capture désigne la capture et la déformation des valeurs par les métriques institutionnelles | Metrics and values, lignes 98–100 | Définition explicite de Nguyen | Partie 4 |
-| C8 | Les cibles ML reflètent les choix de ceux qui définissent le succès | Metrics and values, lignes 100–107 | Cas rapporté via Fazelpour et Danks | Partie 4 |
-| C9 | La réponse consiste à questionner provenance/catégories/intérêts et à équilibrer les méthodes | What can we do?, lignes 108–120 | Recommandation de l'auteur | Partie 5 |
+| C8 | Les cibles ML reflètent les choix de ceux qui définissent le succès | Nguyen, Metrics and values, 100–107 ; Fazelpour & Danks, 3.1, 150–159 | Nguyen rapporte le détail administrateurs/étudiants ; la source primaire confirme les objectifs multiples et la spécification négociée des cibles | Partie 4 |
+| C9 | Une variable prédictive ne prescrit pas à elle seule une intervention causale | Fazelpour & Danks, 3.4, 184–198 | Argument conceptuel + exemples de déploiement | Partie 4 ou 5 |
+| C10 | La réponse consiste à questionner provenance/catégories/intérêts et à équilibrer les méthodes | What can we do?, lignes 108–120 | Recommandation de l'auteur | Partie 5 |
 
 Chaque claim public doit pointer vers la fiche source Wiki Knowledge, puis vers le localisateur précis de l'article. Les formulations empiriques sur le cas étudiant doivent attendre la consultation de la source primaire.
 
