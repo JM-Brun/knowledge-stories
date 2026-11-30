@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "edition": 2026,
+  "calendar": "Data Science & Machine Learning",
+  "languages": [
+    "fr",
+    "en"
+  ],
+  "themes": [
+    {
+      "id": "theme-01",
+      "title": {
+        "fr": "Mesurer et décrire",
+        "en": "Measurement and description"
+      },
+      "description": {
+        "fr": "Définir ce que représentent les données et ce que leurs résumés masquent.",
+        "en": "Define what data represent and what summaries can hide."
+      },
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        21
+      ]
+    },
+    {
+      "id": "theme-02",
+      "title": {
+        "fr": "Inférer sous incertitude",
+        "en": "Inference under uncertainty"
+      },
+      "description": {
+        "fr": "Relier les observations, distinguer hasard et structure, quantifier ce que l'on sait.",
+        "en": "Connect observations, distinguish chance from structure, and quantify what is known."
+      },
+      "days": [
+        4,
+        5,
+        6,
+        8,
+        18,
+        19
+      ]
+    },
+    {
+      "id": "theme-03",
+      "title": {
+        "fr": "Apprendre et optimiser",
+        "en": "Learning and optimization"
+      },
+      "description": {
+        "fr": "Comprendre comment un modèle ajuste ses paramètres et construit ses prédictions.",
+        "en": "Understand how a model adjusts parameters and constructs predictions."
+      },
+      "days": [
+        7,
+        9,
+        10,
+        13,
+        14
+      ]
+    },
+    {
+      "id": "theme-04",
+      "title": {
+        "fr": "Généraliser et évaluer",
+        "en": "Generalization and evaluation"
+      },
+      "description": {
+        "fr": "Tester la robustesse, détecter les fuites et interpréter les performances.",
+        "en": "Test robustness, detect leakage, and interpret model performance."
+      },
+      "days": [
+        12,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "theme-05",
+      "title": {
+        "fr": "Explorer les structures",
+        "en": "Exploring structure"
+      },
+      "description": {
+        "fr": "Réduire, regrouper et comprendre les dépendances dans les données.",
+        "en": "Reduce dimensions, discover groups, and understand dependencies in data."
+      },
+      "days": [
+        3,
+        4,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "id": "theme-06",
+      "title": {
+        "fr": "Arbitrer et décider",
+        "en": "Trade-offs and decisions"
+      },
+      "description": {
+        "fr": "Mettre en balance complexité, stabilité, objectifs et conséquences des prédictions.",
+        "en": "Balance complexity, stability, objectives, and the consequences of predictions."
+      },
+      "days": [
+        9,
+        11,
+        12,
+        17,
+        20,
+        24
+      ]
+    }
+  ],
+  "days": [
+    {
+      "id": "day-01",
+      "day": 1,
+      "date": "2026-12-01",
+      "status": "published",
+      "title": {
+        "fr": "Le modèle voit-il le bâtiment ou le capteur ?",
+        "en": "Does the model see the building or the sensor?"
+      },
+      "destination": "days/jour-01.html",
+      "themes": [
+        "theme-01"
+      ]
+    },
+    {
+      "id": "day-02",
+      "day": 2,
+      "date": "2026-12-02",
+      "status": "published",
+      "title": {
+        "fr": "50 000 réponses valent-elles mieux que 1 000 ?",
+        "en": "Are 50,000 responses better than 1,000?"
+      },
+      "destination": "days/jour-02.html",
+      "themes": [
+        "theme-01"
+      ]
+    },
+    {
+      "id": "day-03",
+      "day": 3,
+      "date": "2026-12-03",
+      "status": "published",
+      "title": {
+        "fr": "Quatre jeux, une même droite",
+        "en": "Four datasets, one regression line"
+      },
+      "destination": "days/jour-03.html",
+      "themes": [
+        "theme-01",
+        "theme-05"
+      ]
+    },
+    {
+      "id": "day-04",
+      "day": 4,
+      "date": "2026-12-04",
+      "status": "published",
+      "title": {
+        "fr": "Quand la covariance change-t-elle la variance d'une somme ?",
+        "en": "When does covariance change the variance of a sum?"
+      },
+      "destination": "days/jour-04.html",
+      "themes": [
+        "theme-01",
+        "theme-02",
+        "theme-05"
+      ]
+    },
+    {
+      "id": "day-05",
+      "day": 5,
+      "date": "2026-12-05",
+      "status": "published",
+      "title": {
+        "fr": "Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?",
+        "en": "Does predictive uncertainty mean the model doesn't know?"
+      },
+      "destination": "days/jour-05.html",
+      "themes": [
+        "theme-01",
+        "theme-02"
+      ]
+    },
+    {
+      "id": "day-06",
+      "day": 6,
+      "date": "2026-12-06",
+      "status": "outline",
+      "title": {
+        "fr": "Quand le résultat s'inverse en regardant les groupes",
+        "en": "When results reverse across groups"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-06.md",
+      "themes": [
+        "theme-02"
+      ]
+    },
+    {
+      "id": "day-07",
+      "day": 7,
+      "date": "2026-12-07",
+      "status": "outline",
+      "title": {
+        "fr": "Deux variables, une même information : que valent leurs coefficients ?",
+        "en": "Two variables, the same information: what do their coefficients tell us?"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-07.md",
+      "themes": [
+        "theme-03"
+      ]
+    },
+    {
+      "id": "day-08",
+      "day": 8,
+      "date": "2026-12-08",
+      "status": "outline",
+      "title": {
+        "fr": "Sept piles sur dix : est-ce assez pour conclure ?",
+        "en": "Seven heads out of ten: is that enough to conclude?"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-08.md",
+      "themes": [
+        "theme-02"
+      ]
+    },
+    {
+      "id": "day-09",
+      "day": 9,
+      "date": "2026-12-09",
+      "status": "outline",
+      "title": {
+        "fr": "Que demande-t-on à un modèle quand on choisit sa perte ?",
+        "en": "What are we asking a model to do when we choose its loss?"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-09.md",
+      "themes": [
+        "theme-03",
+        "theme-06"
+      ]
+    },
+    {
+      "id": "day-10",
+      "day": 10,
+      "date": "2026-12-10",
+      "status": "outline",
+      "title": {
+        "fr": "Pourquoi le même pas est-il trop grand dans une direction et trop petit dans l'autre ?",
+        "en": "Why is the same step too large in one direction and too small in the other?"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-10.md",
+      "themes": [
+        "theme-03"
+      ]
+    },
+    {
+      "id": "day-11",
+      "day": 11,
+      "date": "2026-12-11",
+      "status": "outline",
+      "title": {
+        "fr": "Payer pour un modèle plus simple",
+        "en": "Paying for a simpler model"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-11.md",
+      "themes": [
+        "theme-06"
+      ]
+    },
+    {
+      "id": "day-12",
+      "day": 12,
+      "date": "2026-12-12",
+      "status": "outline",
+      "title": {
+        "fr": "Un modèle stable vaut parfois mieux qu'un modèle précis",
+        "en": "A stable model can be better than a precise one"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-12.md",
+      "themes": [
+        "theme-04",
+        "theme-06"
+      ]
+    },
+    {
+      "id": "day-13",
+      "day": 13,
+      "date": "2026-12-13",
+      "status": "outline",
+      "title": {
+        "fr": "Apprendre en posant des questions",
+        "en": "Learning by asking questions"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-13.md",
+      "themes": [
+        "theme-03"
+      ]
+    },
+    {
+      "id": "day-14",
+      "day": 14,
+      "date": "2026-12-14",
+      "status": "outline",
+      "title": {
+        "fr": "Corriger ses erreurs, arbre après arbre",
+        "en": "Correcting errors, one tree at a time"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-14.md",
+      "themes": [
+        "theme-03"
+      ]
+    },
+    {
+      "id": "day-15",
+      "day": 15,
+      "date": "2026-12-15",
+      "status": "outline",
+      "title": {
+        "fr": "Le test doit ressembler au futur",
+        "en": "The test must resemble the future"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-15.md",
+      "themes": [
+        "theme-04"
+      ]
+    },
+    {
+      "id": "day-16",
+      "day": 16,
+      "date": "2026-12-16",
+      "status": "outline",
+      "title": {
+        "fr": "Le score parfait qui cache une fuite",
+        "en": "The perfect score hiding leakage"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-16.md",
+      "themes": [
+        "theme-04"
+      ]
+    },
+    {
+      "id": "day-17",
+      "day": 17,
+      "date": "2026-12-17",
+      "status": "outline",
+      "title": {
+        "fr": "99 % d'accuracy : bon modèle ou mauvais problème ?",
+        "en": "99% accuracy: a good model or the wrong problem?"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-17.md",
+      "themes": [
+        "theme-04",
+        "theme-06"
+      ]
+    },
+    {
+      "id": "day-18",
+      "day": 18,
+      "date": "2026-12-18",
+      "status": "outline",
+      "title": {
+        "fr": "Quand 80 % veut-il vraiment dire 80 % ?",
+        "en": "When does 80% really mean 80%?"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-18.md",
+      "themes": [
+        "theme-02",
+        "theme-04"
+      ]
+    },
+    {
+      "id": "day-19",
+      "day": 19,
+      "date": "2026-12-19",
+      "status": "outline",
+      "title": {
+        "fr": "Un gain de 0,3 point est-il réel ?",
+        "en": "Is a 0.3-point gain real?"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-19.md",
+      "themes": [
+        "theme-02",
+        "theme-04"
+      ]
+    },
+    {
+      "id": "day-20",
+      "day": 20,
+      "date": "2026-12-20",
+      "status": "outline",
+      "title": {
+        "fr": "Qu'est-ce qui a vraiment amélioré le modèle ?",
+        "en": "What actually improved the model?"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-20.md",
+      "themes": [
+        "theme-04",
+        "theme-06"
+      ]
+    },
+    {
+      "id": "day-21",
+      "day": 21,
+      "date": "2026-12-21",
+      "status": "outline",
+      "title": {
+        "fr": "Peut-on simplifier des données sans perdre leur structure ?",
+        "en": "Can we simplify data without losing its structure?"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-21.md",
+      "themes": [
+        "theme-01",
+        "theme-05"
+      ]
+    },
+    {
+      "id": "day-22",
+      "day": 22,
+      "date": "2026-12-22",
+      "status": "outline",
+      "title": {
+        "fr": "Peut-on découvrir des groupes sans connaître les réponses ?",
+        "en": "Can we discover groups without knowing the answers?"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-22.md",
+      "themes": [
+        "theme-05"
+      ]
+    },
+    {
+      "id": "day-23",
+      "day": 23,
+      "date": "2026-12-23",
+      "status": "outline",
+      "title": {
+        "fr": "Pourquoi prévoir une série temporelle n'est pas prédire des lignes au hasard ?",
+        "en": "Why is forecasting a time series different from predicting randomly shuffled rows?"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-23.md",
+      "themes": [
+        "theme-05"
+      ]
+    },
+    {
+      "id": "day-24",
+      "day": 24,
+      "date": "2026-12-24",
+      "status": "outline",
+      "title": {
+        "fr": "Une bonne prédiction conduit-elle à une bonne décision ?",
+        "en": "Does a good prediction lead to a good decision?"
+      },
+      "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-24.md",
+      "themes": [
+        "theme-06"
+      ]
+    }
+  ]
+}
