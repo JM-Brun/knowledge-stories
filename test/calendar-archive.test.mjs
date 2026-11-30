@@ -9,7 +9,7 @@ const archiveSource = await readFile(new URL("../src/data/archive.ts", import.me
 
 test("the Astro archive derives calendar identity and navigation from the manifest", () => {
   assert.match(archiveSource, /calendarManifest\.days\s*\n\s*\.filter\(\(day\) => day\.status === "published"\)/);
-  assert.match(archiveSource, /title:\s*day\.title\.fr/);
+  assert.match(archiveSource, /title:\s*day\.title\.fr/);\n  assert.match(archiveSource, /themes:\s*archiveThemes\\[day\.day\\]/);
   assert.match(archiveSource, /href:\s*`calendar\/\$\{day\.destination\}`/);
   assert.match(archiveSource, /title:\s*day\.title\.fr/);
 });
