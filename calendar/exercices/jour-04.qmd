@@ -12,6 +12,7 @@ description: "Exercices et corrections pour accompagner le jour 04 du calendrier
 2. Dans le modèle des capteurs, quelle partie de la variance diminue quand on augmente leur nombre, et quelle partie demeure ? Pourquoi un biais constant commun pose-t-il un problème différent ?
 3. Que représente la matrice $\Sigma$ dans $\operatorname{Var}(w^\top X)$ ?
 4. Donnez un exemple de variables dépendantes mais de covariance nulle.
+5. Un benchmark comporte 100 prompts de même variance. Supposons que toutes les paires de scores aient une corrélation commune de 0,2. Calculez le facteur d'inflation de variance et l'effectif indépendant équivalent. Que signifie ce résultat, et quelle hypothèse restrictive le rend possible ?
 
 <details>
 <summary>Afficher la solution expliquée</summary>
