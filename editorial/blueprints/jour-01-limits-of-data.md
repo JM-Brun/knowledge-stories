@@ -2,7 +2,7 @@
 
 **Statut :** blueprint v2 — modélisation éditoriale et pédagogique ; pas encore un article publiable.
 
-**État de production (2026-11-30) :** premier article rédigé dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd` (environ 1 520 mots de prose hors sources et visuels). Les trois schémas prévus sont intégrés au brouillon : pipeline de production, construit/proxy/cible, boucle de capture de valeur. Le brouillon reste hors du site public ; revue scientifique, vérification du rendu réel et contrôle d'accessibilité restent à faire.
+**État de production (2026-11-30) :** premier article rédigé dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd` (environ 1 465 mots de prose hors sources et visuels). Les trois schémas prévus sont intégrés au brouillon : pipeline de production, construit/proxy/cible, boucle de capture de valeur. Le brouillon reste hors du site public ; revue scientifique, vérification du rendu réel et contrôle d'accessibilité restent à faire.
 **Sources principales :** C. Thi Nguyen, “The Limits of Data”, *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024, https://issues.org/limits-of-data-nguyen/ ; Sina Fazelpour et David Danks, “Algorithmic bias: Senses, sources, solutions”, *Philosophy Compass*, 16(8), e12760, 2021, https://doi.org/10.1111/phc3.12760
 **Modèle documentaire :** [Wiki Knowledge — limits-of-data-and-value-capture](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/syntheses/limits-of-data-and-value-capture.md)
 **Fiches source :** [Nguyen](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/nguyen-the-limits-of-data-2024.md) ; [Fazelpour & Danks](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/fazelpour-danks-algorithmic-bias-2021.md)
