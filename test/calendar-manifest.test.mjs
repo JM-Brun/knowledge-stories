@@ -30,6 +30,7 @@ function extractThemes(source, language) {
 test("the 2026 calendar manifest defines 24 unique, dated days", () => {
   assert.equal(manifest.schemaVersion, 1);
   assert.equal(manifest.edition, 2026);
+  assert.deepEqual(manifest.languages, ["fr", "en"]);
   assert.equal(manifest.days.length, 24);
 
   const ids = manifest.days.map(({ id }) => id);
@@ -44,6 +45,7 @@ test("the 2026 calendar manifest defines 24 unique, dated days", () => {
     assert.ok(entry.title.fr.trim());
     assert.ok(entry.title.en.trim());
     assert.ok(entry.destination);
+    assert.ok(entry.summary.fr.trim());
     assert.ok(["published", "outline"].includes(entry.status));
   }
 });
