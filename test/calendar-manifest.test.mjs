@@ -21,7 +21,7 @@ function extractDoors(source) {
     classes: match[1],
     id: match[2],
     href: match[3].replace(/^\.\.\//, ""),
-    title: match[4].match(/<span class="door-title">([\s\S]*?)<\/span>/)?.[1]?.trim(),
+    title: decodeHtml(match[4].match(/<span class="door-title">([\s\S]*?)<\/span>/)?.[1]?.trim() ?? ""),
   }));
 }
 
