@@ -409,3 +409,73 @@ La convention bilatérale doit être explicitée avant les valeurs. Maintenir le
 ### Références de contrôle J07–J08
 
 Les références des squelettes J07 et J08 restent à vérifier avec édition, chapitre/section et localisateur précis avant rédaction. Les chiffres ci-dessus proviennent de recalculs indépendants des données et formules consignées dans les squelettes, non d'une reprise d'une source secondaire.
+
+
+---
+
+## Revue causale et bibliographique indépendante — J06 (30 novembre 2026)
+
+### Périmètre
+
+Relecture du squelette `editorial/calendar-2026/skeletons/jour-06.md` et de la portée de l'issue #158. Les calculs de taux et de standardisation avaient déjà été vérifiés dans la PR #212 ; cette passe contrôle les graphes causaux, les hypothèses, les formulations et les sources. Elle ne constitue pas une rédaction d'article ni une validation de publication.
+
+### Résultats de la revue causale
+
+**1. Inversion de Simpson et choix des poids**
+
+L'exemple construit est arithmétiquement cohérent :
+- faible risque : A = 9/10 = 90 %, B = 80/100 = 80 % ;
+- haut risque : A = 1/100 = 1 %, B = 0/10 = 0 % ;
+- marginal : A = 10/110 = 9,09 %, B = 80/110 = 72,73 % ;
+- standardisation avec poids égaux (50 % / 50 %) : A = 45,5 %, B = 40 %.
+
+Les poids marginaux sont différents entre les traitements. La standardisation applique un même vecteur de poids aux risques conditionnels. **Le 50/50 est une population de référence choisie pour l'illustration, pas un poids universellement correct.** Dans un article appliqué, le choix des poids doit correspondre à la population cible et à l'estimand annoncé. Il faut nommer cette cible avant d'interpréter le contraste standardisé.
+
+L'exemple comporte bien des observations dans chaque combinaison traitement × strate, mais certaines cellules sont petites. La positivité structurelle est représentée ; cela ne garantit ni une précision statistique suffisante ni l'absence de confusion résiduelle.
+
+**2. DAG de confusion**
+
+Le graphe `Z → X`, `Z → Y`, `X → Y` représente correctement un niveau de risque pré-traitement qui influence à la fois l'affectation du traitement et le pronostic. Ajuster sur Z ferme le chemin arrière `X ← Z → Y`. Pour interpréter le contraste standardisé comme un effet causal, le texte doit poser explicitement :
+- échangeabilité conditionnelle : absence de confusion non mesurée après conditionnement sur Z ;
+- positivité : chaque traitement a une probabilité non nulle dans chaque strate pertinente de la population cible ;
+- cohérence : les résultats potentiels correspondent aux interventions suffisamment bien définies et au traitement effectivement reçu ;
+- ordre temporel et mesure : Z est mesuré avant le traitement et représente correctement le niveau de risque.
+
+La standardisation descriptive calcule une moyenne pondérée de résultats conditionnels observés. Son identification comme moyenne de résultats potentiels exige ces hypothèses ; la formule seule ne les démontre pas.
+
+**3. Médiateur et collider**
+
+Les deux contre-exemples ajoutés dans le squelette sont conceptuellement corrects :
+- pour `X → M → Y`, ajuster sur M bloque une partie du chemin causal et change l'estimand si l'objectif est l'effet total ;
+- pour `X → C ← Y`, conditionner sur le collider C peut ouvrir une association non causale entre X et Y.
+
+Dans l'exemple binaire proposé, X et Y indépendantes et équiprobables, avec `C = 1` si `X = 1` ou `Y = 1` :
+- dans la population, `P(Y=1|X=1)=P(Y=1|X=0)=0,5` ;
+- parmi les individus avec C=1, `P(Y=1|X=1,C=1)=0,5` et `P(Y=1|X=0,C=1)=1`.
+
+Le calcul montre bien une association négative induite par le conditionnement. En revanche, la présence de ces deux graphes risque d'élargir J06 au-delà de son noyau. Recommandation éditoriale : garder un encadré bref « stratifier n'est pas toujours ajuster correctement », limiter chaque graphe à une figure et une conséquence, et ne pas développer un catalogue des biais. Si la durée excède 20 minutes, déplacer les contre-exemples médiateur/collider vers un approfondissement plutôt que supprimer leurs distinctions.
+
+**4. Nuance conceptuelle à préserver**
+
+Le paradoxe de Simpson est un phénomène d'agrégation et de pondération ; il n'est pas en lui-même un diagnostic de confusion ni une preuve que les taux conditionnels représentent les effets causaux. L'inversion peut dépendre de l'hétérogénéité des effets et des poids de population. Dans l'exemple du calendrier, Z est intentionnellement posé comme confondeur dans un DAG explicatif ; ne pas généraliser cette structure à toute inversion de Simpson.
+
+### Références vérifiées et localisateurs
+
+- Simpson, E. H. (1951), « The Interpretation of Interaction in Contingency Tables », *Journal of the Royal Statistical Society: Series B*, 13(2), 238–241, DOI : https://doi.org/10.1111/j.2517-6161.1951.tb00088.x. Le titre et la référence sont confirmés par la notice de l'éditeur. À utiliser comme source historique sur l'interprétation des tableaux de contingence, sans prétendre que l'article est un traité moderne d'identification causale.
+- Hernán, M. A. & Robins, J. M., *Causal Inference: What If*, version PDF 2 janvier 2024 : chapitre 2, section 2.4 « Inverse probability weighting » et Technical Point 2.3 pour l'équivalence entre standardisation et pondération, échangeabilité conditionnelle, positivité et cohérence ; chapitre 6 « Graphical representation of causal effects », sections 6.1–6.5 (diagrammes, indépendance conditionnelle, positivité/cohérence et classification des biais) ; chapitre 7 « Confounding », sections 7.1–7.3. Les numéros de page varient selon les versions PDF ; conserver les numéros de chapitre/section comme localisateurs stables et préciser la version consultée.
+- La table des matières de la version 2025 de *What If* confirme le chapitre 6 à partir de la page 75, le chapitre 7 à partir de la page 91 et le chapitre 13 « Standardization and the parametric g-formula » à partir de la page 175. Ne pas mélanger ces pages avec la pagination de la version 2024.
+
+### Modifications éditoriales requises avant rédaction
+
+1. Définir explicitement la population cible correspondant aux poids 50/50 et distinguer cette standardisation illustrative de la distribution marginale observée.
+2. Ajouter la phrase « l'exemple est construit ; les différences de taux ne constituent pas une estimation empirique d'efficacité » au voisinage du premier tableau.
+3. Énoncer les quatre conditions d'interprétation causale (échangeabilité conditionnelle, positivité, cohérence, mesure pré-traitement) sans suggérer qu'elles sont vérifiées par les seuls tableaux.
+4. Préciser que la positivité des cellules observées n'assure pas la précision statistique, surtout avec des effectifs 10 et 0.
+5. Conserver médiateur et collider en format bref, ou déplacer leur développement si la durée réelle dépasse la cible.
+6. Citer Simpson (1951) pour le contexte historique et Hernán & Robins pour l'identification causale, avec version/localisateurs distincts.
+
+### Décision
+
+**Calculs déjà contrôlés ; raisonnement causal du squelette globalement correct sous les hypothèses explicitées.** Deux risques éditoriaux restent à traiter : le caractère arbitraire du poids 50/50 doit être relié à une population cible, et le périmètre médiateur/collider doit rester proportionné à l'objectif J06. La référence Simpson (1951) et les sections pertinentes de *What If* sont identifiées ; la pagination doit être rattachée à une version précise.
+
+L'issue #158 reste ouverte. J06 reste un squelette : rédaction autonome, durée réelle, revue novice, figures accessibles, build et inspection desktop/mobile restent à effectuer.
