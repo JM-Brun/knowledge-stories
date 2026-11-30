@@ -2,7 +2,7 @@
 
 **Statut :** blueprint v2 — modélisation éditoriale et pédagogique ; pas encore un article publiable.
 
-**État de production (2026-11-30) :** l'ancienne version est archivée sous `editorial/archive/calendar-2026/jour-01/` (PR #281). Le nouveau brouillon est rédigé dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd` ; il contient environ 1 600 mots de prose, hors sources et visuels. Les trois schémas sont intégrés (PR #285) et la formulation de la cible du modèle a été corrigée (PR #287). Les sources principales ont fait l'objet d'un premier contrôle croisé. Le brouillon reste hors du site public ; le rendu réel, la durée de lecture et l'accessibilité restent à valider.
+**État de production (2026-11-30) :** l'ancienne version est archivée sous `editorial/archive/calendar-2026/jour-01/` (PR #281). Le nouveau brouillon est rédigé dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd` ; il contient environ 1 700 mots de prose, hors sources et visuels. Les trois schémas sont intégrés (PR #285) et la formulation de la cible du modèle a été corrigée (PR #287). Les sources principales ont fait l'objet d'un premier contrôle croisé. Le brouillon reste hors du site public ; le rendu réel, la durée de lecture et l'accessibilité restent à valider.
 **Sources principales :** C. Thi Nguyen, “The Limits of Data”, *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024, https://issues.org/limits-of-data-nguyen/ ; Sina Fazelpour et David Danks, “Algorithmic bias: Senses, sources, solutions”, *Philosophy Compass*, 16(8), e12760, 2021, https://doi.org/10.1111/phc3.12760
 **Modèle documentaire :** [Wiki Knowledge — limits-of-data-and-value-capture](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/syntheses/limits-of-data-and-value-capture.md)
 **Fiches source :** [Nguyen](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/nguyen-the-limits-of-data-2024.md) ; [Fazelpour & Danks](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/fazelpour-danks-algorithmic-bias-2021.md)
@@ -14,7 +14,7 @@
 - **Question directrice :** Que perd-on lorsqu'on transforme une réalité complexe en données comparables, puis ces données en critères de décision ?
 - **Promesse lecteur :** comprendre comment la standardisation rend les données puissantes à grande échelle, pourquoi elle filtre certains aspects du réel, et comment les indicateurs peuvent finir par redéfinir ce qu'une institution appelle une réussite.
 - **Public :** lecteur curieux, sans prérequis technique.
-- **Durée :** 10–13 minutes ; cible de 1 500 à 1 650 mots hors sources et visuels.
+- **Durée :** 10 minutes environ ; cible de 1 650 à 1 800 mots hors sources et visuels (180 mots/minute, estimation à confirmer au rendu).
 - **Rôle dans le calendrier :** ouverture transversale ; installer une grille critique qui sera réutilisable dans les articles suivants, sans en faire un prérequis technique.
 - **Ton :** enquête intellectuelle, concret, non polémique. Ne pas adopter une posture anti-data ou anti-IA.
 
@@ -147,7 +147,7 @@ Les relations doivent être ajoutées aux pages canoniques uniquement après rev
 Limiter à trois visuels, chacun avec une question précise.
 
 1. **Pipeline de production des données** : réalité → observation → catégories → indicateurs → agrégation → décision. Sous chaque étape, montrer le gain et l'information filtrée. Fonction : rendre visible la décontextualisation.
-2. **Construit / variable / proxy / cible** : distinguer la réussite éducative, le statut individuel d'obtention du diplôme, son rôle de proxy partiel et la cible d'apprentissage (statut individuel oui/non), en distinguant la probabilité prédite et le taux agrégé à l'échelle d'une cohorte. Rappeler que le taux de diplomation est une agrégation à l'échelle d'une cohorte. Fonction : empêcher la confusion entre construit, mesure, indicateur agrégé et cible d'apprentissage.
+2. **Construit / variable / proxy / cible** : distinguer la réussite éducative, le statut individuel d'obtention du diplôme, son rôle de proxy partiel et la cible d'apprentissage (statut individuel oui/non), en distinguant la probabilité prédite et le taux agrégé à l'échelle d'une cohorte. Rappeler que le taux de diplomation est une agrégation à l'échelle d'une cohorte. Expliciter que la même variable observée peut être à la fois proxy du construit et cible du modèle : il s'agit de deux rôles, pas de deux variables. Fonction : empêcher la confusion entre construit, mesure, indicateur agrégé et cible d'apprentissage.
 3. **Boucle de value capture** : valeur visée → proxy → adoption → optimisation → adaptation → proxy comme définition pratique du succès. Fonction : montrer la dynamique, pas seulement la perte d'information.
 
 Les visuels doivent rester lisibles sur mobile, comporter une légende explicative et une alternative textuelle. Ne pas illustrer les chiffres de manière décorative.
@@ -193,11 +193,11 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 - [ ] Le bénéfice de la standardisation est expliqué avant ses coûts.
 - [ ] Chaque section répond à une question née de la précédente.
 - [ ] Le cas étudiant/ML donne une continuité à la seconde moitié.
-- [x] Le brouillon distingue construit, variable, proxy et cible ; la cohérence du schéma et de l'exemple individuel doit encore être confirmée à la relecture.
+- [x] Le brouillon distingue construit, variable observée, proxy et cible ; le statut individuel est explicitement présenté comme une même variable remplissant les rôles de proxy et de cible.
 - [ ] Le transfert final est réalisable sans connaissances spécialisées.
 
 ### Édition et publication
-- [ ] Environ 1 600 mots, 10–13 minutes à confirmer avec le calculateur de lecture du site.
+- [ ] Environ 1 700 mots, soit 10 minutes à 180 mots/minute ; confirmer au rendu Quarto.
 - [ ] Trois visuels maximum, tous fonctionnels et accessibles.
 - [ ] Relecture scientifique indépendante et contrôle des sources secondaires.
 - [ ] Build, liens, formules, navigation, rendu desktop/mobile et accessibilité vérifiés.
@@ -205,12 +205,12 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 
 ## 12. État de production et prochaines validations
 
-Le premier brouillon et les trois visuels sont disponibles dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. Un comptage local du texte hors sources et blocs SVG donne environ 1 600 mots de prose ; le calculateur du site doit encore confirmer la durée de lecture réelle. L'ancienne version est conservée dans `editorial/archive/calendar-2026/jour-01/`. Les PR #281, #282, #283, #285 et #287 sont fusionnées dans `main`.
+Le premier brouillon et les trois visuels sont disponibles dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. Un comptage local du texte hors sources et blocs SVG donne environ 1 700 mots de prose ; à 180 mots/minute, prévoir environ 10 minutes, à confirmer après rendu Quarto. L'ancienne version est conservée dans `editorial/archive/calendar-2026/jour-01/`. Les PR #281, #282, #283, #285 et #287 sont fusionnées dans `main`.
 
 Restent à effectuer, dans cet ordre :
 
-1. **Revue scientifique finale** : le contrôle croisé initial de Nguyen et de Fazelpour & Danks confirme le cadrage des cibles, des objectifs multiples et de la distinction prédiction/intervention. Reprendre chaque claim du brouillon contre son localisateur exact, et conserver explicitement l'attribution à Nguyen des détails qu'il rapporte sans corroboration indépendante.
-2. **Revue éditoriale** : tester la progression pour un lecteur novice, réduire les répétitions et vérifier que l'exemple étudiant porte bien la seconde moitié. Vérifier en particulier la cohérence construit → variable observée → proxy → cible individuelle, sans confondre celle-ci avec un taux agrégé.
+1. **Revue scientifique** : le contrôle direct des sources publiques confirme les localisateurs utilisés pour la décontextualisation (Nguyen, lignes 37–48), l'objectivité mécanique (58–67), la classification (69–87), les métriques et la capture de valeur (88–107), les réponses méthodologiques (108–120), la spécification des cibles (Fazelpour & Danks, §3.1) et la différence entre prédiction et intervention (§3.4). Les détails administrateurs/étudiants et santé mentale/expérience sociale restent correctement attribués à Nguyen, sans prétendre qu'ils sont indépendamment corroborés par la revue secondaire.
+2. **Revue éditoriale** : tester la progression pour un lecteur novice, réduire les répétitions et vérifier que l'exemple étudiant porte bien la seconde moitié. Vérifier en particulier la cohérence construit → variable observée → rôle de proxy / rôle de cible, en précisant que ces deux rôles peuvent être tenus par la même variable ; ne pas confondre la cible individuelle avec le taux agrégé.
 3. **Validation des visuels** : contrôler le rendu SVG dans le pipeline réel, la lisibilité mobile, le contraste, les alternatives textuelles et l'absence de débordement. Vérifier que les trois schémas restent distincts : transformation informationnelle, représentation sémantique et rétroaction institutionnelle.
 4. **Validation technique** : build du site, liens, métadonnées, durée de lecture calculée et absence d'inclusion accidentelle du brouillon dans les collections publiques.
 5. **Décision de publication** : remplacer la route publique du jour 1 seulement après validation documentaire, pédagogique et technique ; vérifier alors le titre et la description dans les index FR/EN et la page du calendrier.
