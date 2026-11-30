@@ -47,26 +47,37 @@ jobs:
       - name: Render day 1 editorial draft (private preview)
         run: |
           preview_dir="$RUNNER_TEMP/day-01-editorial-preview"
-          preview_source="calendar/day-01-editorial-preview.qmd"
           mkdir -p "$preview_dir"
-          preview_html="calendar/day-01-editorial-preview.html"
-          preview_assets="calendar/day-01-editorial-preview_files"
-          cleanup() {
-            rm -f "$preview_source" "$preview_html"
-            rm -rf "$preview_assets"
-          }
-          trap cleanup EXIT
-          cp editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd "$preview_source"
-          (cd calendar && quarto render day-01-editorial-preview.qmd --to html)
-          test -s "$preview_html"
-          mv "$preview_html" "$preview_dir/"
-          if [ -d "$preview_assets" ]; then mv "$preview_assets" "$preview_dir/"; fi
+          cp editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd "$preview_dir/day-01-editorial-preview.qmd"
           cp calendar/styles.css "$preview_dir/styles.css"
-          grep -q 'Du construit à la cible individuelle du modèle' "$preview_dir/day-01-editorial-preview.html"
-          grep -q 'La capture de valeur peut transformer un proxy' "$preview_dir/day-01-editorial-preview.html"
-          grep -q 'mathjax' "$preview_dir/day-01-editorial-preview.html"
-          test "$(grep -o 'class="diagram-scroll"' "$preview_dir/day-01-editorial-preview.html" | wc -l)" -eq 3
-          echo "Day 1 editorial draft rendered outside the publication directory." >> "$GITHUB_STEP_SUMMARY"
+          cat > "$preview_dir/_quarto.yml" <<'YAML'
+          project:
+            type: default
+            output-dir: site
+            render:
+              - day-01-editorial-preview.qmd
+          format:
+            html:
+              theme: cosmo
+              page-layout: full
+              html-math-method:
+                method: mathjax
+                url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+              css: styles.css
+              toc: true
+              toc-depth: 2
+              number-sections: false
+              code-copy: true
+              lang: fr
+          YAML
+          quarto render "$preview_dir"
+          preview_html="$preview_dir/site/day-01-editorial-preview.html"
+          test -s "$preview_html"
+          grep -q 'Du construit à la cible individuelle du modèle' "$preview_html"
+          grep -q 'La capture de valeur peut transformer un proxy' "$preview_html"
+          grep -q 'mathjax' "$preview_html"
+          test "$(grep -o 'class="diagram-scroll"' "$preview_html" | wc -l)" -eq 3
+          echo "Day 1 editorial draft rendered in an isolated Quarto project outside the publication directory." >> "$GITHUB_STEP_SUMMARY"
       - name: Upload day 1 editorial preview
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
