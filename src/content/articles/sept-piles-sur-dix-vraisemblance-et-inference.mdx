@@ -1,0 +1,229 @@
+---
+title: "Sept piles sur dix : est-ce assez pour conclure ?"
+description: "Le maximum de vraisemblance estime la probabilité d'une pièce, mais une estimation ponctuelle ne suffit pas à mesurer l'évidence contre l'équilibre."
+date: 2026-11-30
+category: "Statistiques et inférence"
+discipline: "Mathématiques"
+domain: "mathematics"
+themes: ["Statistiques et inférence", "Probabilités"]
+tags: ["maximum-de-vraisemblance", "loi-binomiale", "test-exact", "inference"]
+labels: ["Vraisemblance", "Inférence statistique"]
+difficulty: "intermediate"
+readingTime: 14
+articleType: "conceptual"
+learningObjectives:
+  - "Écrire la vraisemblance binomiale d'une série de lancers."
+  - "Dériver l'estimateur du maximum de vraisemblance."
+  - "Comparer une estimation ponctuelle et un rapport de vraisemblance."
+  - "Interpréter une p-value exacte sans la confondre avec une probabilité sur le paramètre."
+concepts: ["maximum-de-vraisemblance"]
+recommendedPrerequisites: []
+status: "review"
+featured: false
+sources:
+  - title: "Casella, G. & Berger, R. L., Statistical Inference, 2nd edition"
+    url: "https://www.cengage.com/c/statistical-inference-2e-casella/"
+    kind: "secondary"
+    accessed: 2026-11-30
+  - title: "Wasserman, L., All of Statistics: A Concise Course in Statistical Inference"
+    url: "https://www.stat.cmu.edu/~larry/all-of-statistics/"
+    kind: "secondary"
+    accessed: 2026-11-30
+---
+
+> **Question de départ** — Une pièce donne sept piles sur dix lancers. Peut-on conclure qu'elle est biaisée ?
+>
+> **Prérequis** — Savoir calculer une fréquence et manipuler une puissance.
+>
+> **À la fin** — Vous saurez distinguer l'estimation du paramètre, la comparaison de vraisemblances et un test statistique sous hypothèse nulle.
+
+## Sept piles sur dix : un résultat, plusieurs questions
+
+Une équipe lance une pièce dix fois et observe sept piles. Elle annonce : « La probabilité d'obtenir pile est de 70 %, la pièce est donc biaisée. »
+
+La fréquence observée vaut bien 0,7. Mais deux questions différentes sont ici confondues :
+
+1. Quelle valeur de la probabilité de pile ajuste le mieux les observations ?
+2. Les observations sont-elles suffisamment surprenantes si la pièce est équilibrée ?
+
+La première est une question d'estimation. La seconde est une question d'inférence. Le maximum de vraisemblance répond à la première ; il ne suffit pas, à lui seul, à répondre à la seconde.
+
+## Écrire le modèle avant de calculer
+
+On suppose que chaque lancer est indépendant, que la probabilité de pile reste constante et qu'elle vaut &#92;(p&#92;). Chaque lancer suit alors une loi de Bernoulli de paramètre &#92;(p&#92;).
+
+Notons &#92;(k&#92;) le nombre de piles parmi &#92;(n&#92;) lancers. Pour une séquence observée précise, contenant &#92;(k&#92;) piles et &#92;(n-k&#92;) faces, la vraisemblance est :
+
+&#92;[
+
+L(p)=p^k(1-p)^&#123;n-k&#125;,&#92;qquad 0&#92;leq p&#92;leq1.
+
+&#92;]
+
+La vraisemblance est une fonction du paramètre &#92;(p&#92;), les données étant fixées. Elle indique quelles valeurs du paramètre rendent la séquence observée plus ou moins compatible avec le modèle. Ce n'est pas une distribution de probabilité sur &#92;(p&#92;).
+
+Si l'on ne conserve que le nombre total de piles, la probabilité binomiale inclut un facteur combinatoire :
+
+&#92;[
+
+P(K=k&#92;mid p)=&#92;binom nk p^k(1-p)^&#123;n-k&#125;.
+
+&#92;]
+
+Ce facteur ne dépend pas de &#92;(p&#92;). Il ne change donc pas la valeur qui maximise la vraisemblance. Les deux expressions conduisent au même estimateur.
+
+## Retrouver l'estimateur du maximum de vraisemblance
+
+Maximiser directement un produit est souvent moins commode que maximiser son logarithme. Comme le logarithme est strictement croissant, il conserve le maximum :
+
+&#92;[
+
+&#92;ell(p)=&#92;log L(p)
+=k&#92;log p+(n-k)&#92;log(1-p).
+
+&#92;]
+
+Pour &#92;(0 &lt; k &lt; n&#92;), dérivons :
+
+&#92;[
+
+&#92;ell'(p)=&#92;frac&#123;k&#125;&#123;p&#125;-&#92;frac&#123;n-k&#125;&#123;1-p&#125;.
+
+&#92;]
+
+En annulant cette dérivée :
+
+&#92;[
+
+k(1-p)=(n-k)p
+&#92;quad&#92;Longrightarrow&#92;quad
+&#92;widehat p_&#123;MV&#125;=&#92;frac&#123;k&#125;&#123;n&#125;.
+
+&#92;]
+
+La dérivée seconde est :
+
+&#92;[
+
+&#92;ell''(p)=-&#92;frac&#123;k&#125;&#123;p^2&#125;-&#92;frac&#123;n-k&#125;&#123;(1-p)^2&#125;&#92;lt 0.
+
+&#92;]
+
+La log-vraisemblance est donc strictement concave sur l'intervalle intérieur : le point critique est son maximum. Si aucun pile n'est observé, le maximum est atteint en &#92;(p=0&#92;) ; si tous les lancers donnent pile, il est atteint en &#92;(p=1&#92;).
+
+Avec sept piles sur dix :
+
+&#92;[
+
+&#92;widehat p_&#123;MV&#125;=&#92;frac&#123;7&#125;&#123;10&#125;=0,7.
+
+&#92;]
+
+L'estimateur est simple. Il ne dit pas encore si dix observations suffisent pour distinguer un biais d'une fluctuation d'échantillonnage.
+
+## Même estimation, quantité d'information différente
+
+Comparons deux expériences :
+
+| Expérience | Piles | Lancers | Estimation MV |
+|---|---:|---:|---:|
+| A | 7 | 10 | 0,70 |
+| B | 70 | 100 | 0,70 |
+
+Dans les deux cas, la meilleure estimation au sens du maximum de vraisemblance est 0,7. Pourtant, cent lancers apportent davantage d'information que dix lancers sur la stabilité de cette estimation.
+
+On peut comparer la vraisemblance maximisée à celle de l'hypothèse d'équilibre &#92;(p=0,5&#92;) :
+
+&#92;[
+
+R=&#92;frac&#123;L(&#92;widehat p_&#123;MV&#125;)&#125;&#123;L(0,5)&#125;.
+
+&#92;]
+
+Pour sept piles sur dix :
+
+&#92;[
+
+R_&#123;10&#125;
+=&#92;frac&#123;0,7^7&#92;,0,3^3&#125;&#123;0,5^&#123;10&#125;&#125;
+&#92;approx2,2769.
+
+&#92;]
+
+Pour soixante-dix piles sur cent :
+
+&#92;[
+
+R_&#123;100&#125;
+=&#92;frac&#123;0,7^&#123;70&#125;&#92;,0,3^&#123;30&#125;&#125;&#123;0,5^&#123;100&#125;&#125;
+&#92;approx3745,42.
+
+&#92;]
+
+Le même taux observé favorise beaucoup plus fortement le paramètre ajusté par rapport à &#92;(p=0,5&#92;) dans la seconde expérience.
+
+Ce rapport est une comparaison de vraisemblances. Il ne signifie ni que &#92;(p=0,7&#92;) est 3745 fois plus probable que &#92;(p=0,5&#92;), ni que la probabilité que la pièce soit biaisée vaut une certaine fraction. Pour obtenir une probabilité sur le paramètre, il faudrait notamment spécifier un modèle bayésien et une loi a priori.
+
+## Une autre question : le test binomial exact
+
+On peut maintenant formuler une question fréquentiste précise :
+
+&#92;[
+
+H_0:p=0,5
+&#92;qquad&#92;text&#123;contre&#125;&#92;qquad
+H_1:p&#92;neq0,5.
+
+&#92;]
+
+Sous &#92;(H_0&#92;) et sous l'hypothèse d'indépendance des lancers, le nombre de piles suit une loi binomiale de paramètres &#92;(n&#92;) et &#92;(0,5&#92;).
+
+La p-value mesure, en supposant &#92;(H_0&#92;) vraie, la probabilité d'obtenir un résultat au moins aussi incompatible avec cette hypothèse que celui observé, selon la statistique et la convention bilatérale choisies. Pour lever toute ambiguïté, on retient ici la convention du test binomial exact bilatéral qui additionne les probabilités des résultats dont la probabilité sous &#92;(H_0&#92;) est inférieure ou égale à celle du résultat observé.
+
+| Observations | p-value bilatérale exacte |
+|---|---:|
+| 7 piles sur 10 | 0,34375 |
+| 70 piles sur 100 | environ 0,0000785 |
+
+Pour dix lancers, sept piles ne constituent pas un résultat particulièrement rare sous l'hypothèse d'une pièce équilibrée. Pour cent lancers, observer soixante-dix piles est beaucoup plus difficile à expliquer par cette hypothèse.
+
+La p-value n'est cependant **pas** la probabilité que &#92;(H_0&#92;) soit vraie. Elle est calculée conditionnellement à &#92;(H_0&#92;) et au modèle d'échantillonnage. Une p-value élevée ne prouve pas l'équilibre ; elle indique seulement que les données ne sont pas suffisamment incompatibles avec l'hypothèse nulle selon ce test.
+
+## Ce que le modèle suppose
+
+La conclusion précédente repose sur des hypothèses qui méritent d'être explicitées :
+
+- les lancers sont indépendants ;
+- la probabilité de pile reste constante ;
+- le protocole de lancer et la définition du résultat observé ne changent pas.
+
+Si le lanceur modifie son geste, si la pièce est lancée selon un mécanisme dépendant de l'essai précédent, ou si le dispositif d'observation évolue, le modèle binomial peut être inadéquat. Augmenter le nombre d'observations réduit l'incertitude sous le modèle supposé ; cela ne corrige pas un modèle mal spécifié.
+
+Il faut également distinguer trois objectifs : détecter un écart à 0,5, estimer précisément &#92;(p&#92;), et décider si un écart est suffisamment important pour avoir une conséquence pratique. Ces questions peuvent nécessiter des analyses différentes.
+
+## Transfert vers la pratique Data Science
+
+Le même raisonnement s'applique à un taux de clic, un taux de conversion, une proportion de défauts ou une fraction de prédictions correctes.
+
+Une proportion observée fournit une estimation ponctuelle. Avant d'en tirer une conclusion, il faut préciser :
+
+1. quelle quantité est estimée ;
+2. quel mécanisme d'échantillonnage relie les observations au paramètre ;
+3. quelles hypothèses rendent ce modèle plausible ;
+4. quelle incertitude ou quel test répond à la question posée.
+
+Un taux de conversion de 70 % sur dix visiteurs et le même taux sur cent visiteurs ne fournissent pas la même précision. Mais si les visiteurs ne sont pas indépendants, si le trafic a été sélectionné ou si le protocole change, le seul accroissement de l'échantillon ne suffit pas à garantir une conclusion valide.
+
+## À retenir
+
+- Le maximum de vraisemblance fournit ici l'estimateur ponctuel &#92;(k/n&#92;).
+- La même fréquence observée peut correspondre à des niveaux d'incertitude très différents selon la taille de l'échantillon.
+- Un rapport de vraisemblance compare des valeurs du paramètre pour les mêmes données ; il n'est pas une probabilité sur le paramètre.
+- Une p-value est calculée sous l'hypothèse nulle ; elle n'est pas la probabilité que cette hypothèse soit vraie.
+- Les conclusions restent conditionnelles au modèle et au protocole d'observation.
+
+## Pour aller plus loin
+
+- G. Casella et R. L. Berger, *Statistical Inference*, 2e édition : estimation par maximum de vraisemblance et tests d'hypothèses.
+- L. Wasserman, *All of Statistics: A Concise Course in Statistical Inference* : modèles binomiaux, estimation et tests.
+- La fiche canonique [Maximum de vraisemblance](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/concepts/maximum-de-vraisemblance.md) fournit une formalisation complémentaire du concept.
