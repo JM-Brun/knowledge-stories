@@ -1,0 +1,28 @@
+<div class="direct-access">
+<ol>
+<li><a href="days/jour-01.html">Le modèle voit-il le bâtiment ou le capteur ?</a> — Répétabilité, justesse, biais de mesure et confusion entre site et capteur.</li>
+<li><a href="days/jour-02.html">50 000 réponses valent-elles mieux que 1 000 ?</a> — Population, échantillonnage et biais de sélection.</li>
+<li><a href="days/jour-03.html">Quatre jeux, une même droite</a> — Quartette d’Anscombe : des données différentes peuvent partager les mêmes statistiques et la même droite de régression.</li>
+<li><a href="days/jour-04.html">Quand la covariance change-t-elle la variance d&#39;une somme ?</a> — Moments, covariance et dépendance.</li>
+<li><a href="days/jour-05.html">Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?</a> — Entropie prédictive, entropie conditionnelle et information mutuelle.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-06.md">Quand le résultat s&#39;inverse en regardant les groupes</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-07.md">Deux variables, une même information : que valent leurs coefficients ?</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-08.md">Sept piles sur dix : est-ce assez pour conclure ?</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-09.md">Que demande-t-on à un modèle quand on choisit sa perte ?</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-10.md">Pourquoi le même pas est-il trop grand dans une direction et trop petit dans l&#39;autre ?</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-11.md">Payer pour un modèle plus simple</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-12.md">Un modèle stable vaut parfois mieux qu&#39;un modèle précis</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-13.md">Apprendre en posant des questions</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-14.md">Corriger ses erreurs, arbre après arbre</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-15.md">Le test doit ressembler au futur</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-16.md">Le score parfait qui cache une fuite</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-17.md">99 % d&#39;accuracy : bon modèle ou mauvais problème ?</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-18.md">Quand 80 % veut-il vraiment dire 80 % ?</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-19.md">Un gain de 0,3 point est-il réel ?</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-20.md">Qu&#39;est-ce qui a vraiment amélioré le modèle ?</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-21.md">Peut-on simplifier des données sans perdre leur structure ?</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-22.md">Peut-on découvrir des groupes sans connaître les réponses ?</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-23.md">Pourquoi prévoir une série temporelle n&#39;est pas prédire des lignes au hasard ?</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-24.md">Une bonne prédiction conduit-elle à une bonne décision ?</a> — Squelette éditorial à développer.</li>
+</ol>
+</div>

@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: ../dist/calendar
+  pre-render:
+    - node scripts/generate-calendar.mjs
   render:
     - index.qmd
     - en/index.qmd

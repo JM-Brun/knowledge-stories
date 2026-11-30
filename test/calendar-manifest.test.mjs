@@ -6,13 +6,22 @@ const manifest = JSON.parse(
   await readFile(new URL("../calendar/data/calendar-2026.json", import.meta.url), "utf8"),
 );
 
+function decodeHtml(value) {
+  return value
+    .replaceAll("&amp;", "&")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'");
+}
+
 function extractDoors(source) {
   const pattern = /<a class="advent-door([^"]*)" id="([^"]+)" href="([^"]+)" aria-label="[^"]*">([\s\S]*?)<\/a>/g;
   return [...source.matchAll(pattern)].map((match) => ({
     classes: match[1],
     id: match[2],
     href: match[3].replace(/^\.\.\//, ""),
-    title: match[4].match(/<span class="door-title">([\s\S]*?)<\/span>/)?.[1]?.trim(),
+    title: decodeHtml(match[4].match(/<span class="door-title">([\s\S]*?)<\/span>/)?.[1]?.trim() ?? ""),
   }));
 }
 
@@ -22,7 +31,7 @@ function extractThemes(source, language) {
   const section = source.slice(start, end);
   const pattern = /<div><strong>(.*?)<\/strong><span>.*?<\/span><span class="theme-days">([\s\S]*?)<\/span><\/div>/g;
   return [...section.matchAll(pattern)].map((match) => ({
-    title: match[1],
+    title: decodeHtml(match[1]),
     days: [...match[2].matchAll(new RegExp(`href="#(?:jour|day)-(\\d+)"`, "g"))].map((item) => Number(item[1])),
   }));
 }
@@ -30,6 +39,7 @@ function extractThemes(source, language) {
 test("the 2026 calendar manifest defines 24 unique, dated days", () => {
   assert.equal(manifest.schemaVersion, 1);
   assert.equal(manifest.edition, 2026);
+  assert.deepEqual(manifest.languages, ["fr", "en"]);
   assert.equal(manifest.days.length, 24);
 
   const ids = manifest.days.map(({ id }) => id);
@@ -44,6 +54,7 @@ test("the 2026 calendar manifest defines 24 unique, dated days", () => {
     assert.ok(entry.title.fr.trim());
     assert.ok(entry.title.en.trim());
     assert.ok(entry.destination);
+    assert.ok(entry.summary.fr.trim());
     assert.ok(["published", "outline"].includes(entry.status));
   }
 });
@@ -97,8 +108,8 @@ test("published manifest titles match the Quarto article front matter", async ()
 
 test("French and English calendar grids match the manifest", async () => {
   const [fr, en] = await Promise.all([
-    readFile(new URL("../calendar/index.qmd", import.meta.url), "utf8"),
-    readFile(new URL("../calendar/en/index.qmd", import.meta.url), "utf8"),
+    readFile(new URL("../calendar/_generated/fr-doors.qmd", import.meta.url), "utf8"),
+    readFile(new URL("../calendar/_generated/en-doors.qmd", import.meta.url), "utf8"),
   ]);
   const frDoors = extractDoors(fr);
   const enDoors = extractDoors(en);
@@ -120,8 +131,8 @@ test("French and English calendar grids match the manifest", async () => {
 
 test("French and English thematic maps match the manifest", async () => {
   const [fr, en] = await Promise.all([
-    readFile(new URL("../calendar/index.qmd", import.meta.url), "utf8"),
-    readFile(new URL("../calendar/en/index.qmd", import.meta.url), "utf8"),
+    readFile(new URL("../calendar/_generated/fr-themes.qmd", import.meta.url), "utf8"),
+    readFile(new URL("../calendar/_generated/en-themes.qmd", import.meta.url), "utf8"),
   ]);
   const frThemes = extractThemes(fr, "fr");
   const enThemes = extractThemes(en, "en");

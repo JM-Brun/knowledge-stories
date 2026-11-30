@@ -134,7 +134,10 @@
       "destination": "days/jour-01.html",
       "themes": [
         "theme-01"
-      ]
+      ],
+      "summary": {
+        "fr": "Répétabilité, justesse, biais de mesure et confusion entre site et capteur."
+      }
     },
     {
       "id": "day-02",
@@ -148,7 +151,10 @@
       "destination": "days/jour-02.html",
       "themes": [
         "theme-01"
-      ]
+      ],
+      "summary": {
+        "fr": "Population, échantillonnage et biais de sélection."
+      }
     },
     {
       "id": "day-03",
@@ -163,7 +169,10 @@
       "themes": [
         "theme-01",
         "theme-05"
-      ]
+      ],
+      "summary": {
+        "fr": "Quartette d’Anscombe : des données différentes peuvent partager les mêmes statistiques et la même droite de régression."
+      }
     },
     {
       "id": "day-04",
@@ -179,7 +188,10 @@
         "theme-01",
         "theme-02",
         "theme-05"
-      ]
+      ],
+      "summary": {
+        "fr": "Moments, covariance et dépendance."
+      }
     },
     {
       "id": "day-05",
@@ -194,7 +206,10 @@
       "themes": [
         "theme-01",
         "theme-02"
-      ]
+      ],
+      "summary": {
+        "fr": "Entropie prédictive, entropie conditionnelle et information mutuelle."
+      }
     },
     {
       "id": "day-06",
@@ -208,7 +223,10 @@
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-06.md",
       "themes": [
         "theme-02"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-07",
@@ -222,7 +240,10 @@
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-07.md",
       "themes": [
         "theme-03"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-08",
@@ -236,7 +257,10 @@
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-08.md",
       "themes": [
         "theme-02"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-09",
@@ -251,7 +275,10 @@
       "themes": [
         "theme-03",
         "theme-06"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-10",
@@ -265,7 +292,10 @@
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-10.md",
       "themes": [
         "theme-03"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-11",
@@ -279,7 +309,10 @@
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-11.md",
       "themes": [
         "theme-06"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-12",
@@ -294,7 +327,10 @@
       "themes": [
         "theme-04",
         "theme-06"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-13",
@@ -308,7 +344,10 @@
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-13.md",
       "themes": [
         "theme-03"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-14",
@@ -322,7 +361,10 @@
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-14.md",
       "themes": [
         "theme-03"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-15",
@@ -336,7 +378,10 @@
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-15.md",
       "themes": [
         "theme-04"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-16",
@@ -350,7 +395,10 @@
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-16.md",
       "themes": [
         "theme-04"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-17",
@@ -365,7 +413,10 @@
       "themes": [
         "theme-04",
         "theme-06"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-18",
@@ -380,7 +431,10 @@
       "themes": [
         "theme-02",
         "theme-04"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-19",
@@ -395,7 +449,10 @@
       "themes": [
         "theme-02",
         "theme-04"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-20",
@@ -410,7 +467,10 @@
       "themes": [
         "theme-04",
         "theme-06"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-21",
@@ -425,7 +485,10 @@
       "themes": [
         "theme-01",
         "theme-05"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-22",
@@ -439,7 +502,10 @@
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-22.md",
       "themes": [
         "theme-05"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-23",
@@ -453,7 +519,10 @@
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-23.md",
       "themes": [
         "theme-05"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     },
     {
       "id": "day-24",
@@ -467,7 +536,10 @@
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-24.md",
       "themes": [
         "theme-06"
-      ]
+      ],
+      "summary": {
+        "fr": "Squelette éditorial à développer."
+      }
     }
   ]
 }
