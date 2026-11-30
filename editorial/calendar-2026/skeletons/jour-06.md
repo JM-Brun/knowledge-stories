@@ -88,10 +88,10 @@ Dans chaque strate, A a un taux supérieur à B. Au total, B paraît très supé
 
 On peut neutraliser cette différence de composition en donnant le même poids aux deux strates. Avec une population de référence composée pour moitié de patients à faible risque et pour moitié de patients à haut risque, les taux standardisés sont :
 
-$
+$$
 A : \frac{90\%+1\%}{2}=45{,}5\%,\qquad
 B : \frac{80\%+0\%}{2}=40\%.
-$
+$$
 
 La comparaison s'inverse à nouveau : A est meilleur sous cette composition commune. Ce calcul illustre la standardisation ; il n'identifie un effet causal que sous des hypothèses supplémentaires sur les variables d'ajustement et le mécanisme d'affectation du traitement.
 
@@ -107,9 +107,9 @@ Ne pas présenter les taux construits comme des preuves de l'efficacité réelle
 
 Le premier graphe représente un **confondeur** : le niveau de risque ($Z$) influence à la fois le choix du traitement ($X$) et le résultat ($Y$), tandis que le traitement peut lui aussi influencer le résultat.
 
-$
+$$
 Z \rightarrow X,\qquad Z \rightarrow Y,\qquad X \rightarrow Y.
-$
+$$
 
 Le chemin arrière $X \leftarrow Z \rightarrow Y$ crée une association entre traitement et résultat qui ne passe pas par le traitement. Comparer les taux bruts mélange donc l'association recherchée et les différences de pronostic. Ajuster sur $Z$ peut fermer ce chemin et rendre la comparaison plus pertinente **si** $Z$ suffit à contrôler les causes communes pertinentes, si chaque traitement est possible dans chaque strate (positivité), et si traitement, résultat et population cible sont correctement définis.
 
@@ -119,10 +119,10 @@ Mais toutes les variables associées au traitement ne doivent pas être ajustée
 - **Collider :** $X \rightarrow C \leftarrow Y$. Si $C$ est un effet commun de $X$ et de $Y$, conditionner sur $C$ peut ouvrir une association entre ses deux causes, même lorsque celles-ci sont indépendantes dans la population.
 
 Un contre-exemple calculable rend ce second piège concret : supposons que $X$ et $Y$ soient deux variables binaires indépendantes, chacune de probabilité $1/2$, et que $C=1$ dès que $X=1$ **ou** $Y=1$. Dans la population, $P(Y=1\mid X=1)=P(Y=1\mid X=0)=1/2$. Parmi les seuls individus tels que $C=1$, en revanche,
-$
+$$
 P(Y=1\mid X=1,C=1)=1/2,\qquad
 P(Y=1\mid X=0,C=1)=1.
-$
+$$
 Conditionner sur le collider a donc créé une association négative entre deux variables qui étaient indépendantes.
 
 **Point critique :** le paradoxe de Simpson décrit une inversion sous agrégation ; il ne révèle pas automatiquement la bonne variable d'ajustement. La stratification est une opération descriptive. Son interprétation causale dépend du graphe, de l'ordre temporel et des hypothèses d'identification. Ne jamais transformer « contrôler toutes les variables disponibles » en règle universelle.
