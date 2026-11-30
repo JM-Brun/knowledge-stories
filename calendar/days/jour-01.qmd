@@ -10,7 +10,7 @@ description: "Deux bâtiments semblent différer. Mais si chacun utilise un capt
 
 <div class="story-promise">
 <strong>L'alerte est tombée à 9 h 12 : le bâtiment B est plus froid que le bâtiment A.</strong>
-<p>L'équipe s'apprête à modifier le chauffage. Mais les deux bâtiments n'utilisent pas le même capteur, et personne ne peut encore dire ce que le modèle a réellement mesuré : un bâtiment plus froid, ou un capteur qui indique moins. Les données permettent-elles de trancher ?</p>
+<p>L'équipe s'apprête à modifier le chauffage. Mais les deux bâtiments n'utilisent pas le même capteur, et personne ne peut encore dire ce que le modèle a réellement mesuré : un bâtiment plus froid, ou un capteur qui affiche une température plus basse. Les données permettent-elles de trancher ?</p>
 </div>
 
 <nav class="story-route" aria-label="Les quatre étapes de l'enquête">
@@ -29,7 +29,7 @@ Un détail mérite pourtant attention : le bâtiment A est équipé du capteur S
 Le modèle compare donc deux choses à la fois :
 
 - deux bâtiments, qui peuvent réellement avoir des températures différentes ;
-- deux capteurs, qui peuvent ne pas indiquer la même valeur pour une même température.
+- deux capteurs, qui peuvent afficher des valeurs différentes lorsqu'ils mesurent une même température.
 
 **La question n'est pas encore de savoir quel bâtiment est le plus froid. Elle est de savoir si les données permettent de le déterminer.**
 
@@ -40,7 +40,7 @@ Le modèle compare donc deux choses à la fois :
 <figcaption>Le modèle compare deux bâtiments, mais aussi deux systèmes de mesure. À ce stade, impossible de savoir lequel explique l'écart.</figcaption>
 </figure>
 
-<div class="story-question"><span class="story-question-mark">?</span><div><strong>La décision est-elle justifiée ?</strong><p>Avant de modifier le chauffage, il faut comprendre ce que les capteurs ont réellement mesuré.</p></div></div>
+<div class="story-question"><span class="story-question-mark">?</span><div><strong>La décision est-elle justifiée ?</strong><p>Avant de modifier le chauffage, il faut comprendre quelles températures les capteurs ont relevées et dans quelle mesure leurs indications sont comparables.</p></div></div>
 
 <details class="story-pause">
 <summary>Faites une première hypothèse : d'où peut venir l'écart de 0,5 °C ?</summary>
@@ -48,7 +48,7 @@ Le modèle compare donc deux choses à la fois :
 <p>Deux explications sont compatibles avec ce premier constat :</p>
 <ul>
 <li>le bâtiment B est réellement plus froid ;</li>
-<li>le capteur S2 indique une température plus basse que S1, même lorsqu'ils observent la même température.</li>
+<li>le capteur S2 affiche une valeur inférieure à celle affichée par S1, alors qu'ils mesurent la même température.</li>
 </ul>
 <p>Les deux mécanismes peuvent aussi coexister. La suite de l'enquête doit produire une comparaison qui les distingue — pas simplement accumuler des relevés.</p>
 </div>
@@ -88,12 +88,12 @@ L'équipe place les deux capteurs côte à côte dans un environnement stabilis�
 <figcaption>Les points montrent les six indications, pas une distribution théorique. Dans cet essai seulement, les deux capteurs ont la même étendue observée (0,2 °C) ; leurs moyennes sont séparées de 1,0 °C.</figcaption>
 </figure>
 
-Dans cette série, les deux capteurs présentent la même étendue observée, 0,2 °C. Pourtant, leurs moyennes diffèrent d'un degré. S2 indique environ un degré de moins que S1 dans ces conditions.
+Dans cette série, les deux capteurs présentent la même étendue observée, 0,2 °C. Pourtant, leurs moyennes diffèrent d'un degré. Dans ces conditions, S2 affiche une température inférieure d'environ 1 °C à celle affichée par S1.
 
 <div class="story-insight">
 <span class="eyebrow">CE QUE L'ESSAI NOUS APPREND — ET CE QU'IL NE NOUS APPREND PAS</span>
 <div class="insight-pair">
-<div><strong class="insight-positive">Indice obtenu</strong><p>À température de référence et dans les conditions de cet essai, les indications de S2 sont inférieures d'environ 1 °C à celles de S1.</p></div>
+<div><strong class="insight-positive">Indice obtenu</strong><p>À température de référence et dans les conditions de cet essai, S2 affiche une température inférieure d'environ 1 °C à celle affichée par S1.</p></div>
 <div><strong class="insight-caution">Question ouverte</strong><p>Nous n'avons pas encore mesuré les deux capteurs dans les bâtiments réels. L'écart observé ne suffit donc pas à corriger la comparaison entre A et B.</p></div>
 </div>
 </div>
@@ -104,7 +104,7 @@ Cette comparaison apporte un indice important, mais sa portée reste limitée :
 - un essai autour de 20 °C ne démontre pas que le décalage reste constant à d'autres températures ;
 - l'incertitude de la référence n'est pas, à elle seule, l'incertitude complète de la comparaison.
 
-On peut donc dire que S2 indique ici environ 1 °C de moins que S1. Au sens du [VIM (2.18)](https://jcgm.bipm.org/vim/fr/2.18.html), le biais de mesure est une estimation d'une erreur systématique. Mais cet essai ne suffit pas à établir une correction universelle de −1 °C : il faudrait caractériser l'écart sur la plage utile, dans les conditions d'emploi, et tenir compte de l'incertitude de la correction. **Un écart observé n'est pas encore une fonction d'étalonnage.**
+On peut donc dire que, dans cet essai, S2 affiche une température inférieure d'environ 1 °C à celle affichée par S1. Au sens du [VIM (2.18)](https://jcgm.bipm.org/vim/fr/2.18.html), le biais de mesure est une estimation d'une erreur systématique. Mais cet essai ne suffit pas à établir une correction universelle de −1 °C : il faudrait caractériser l'écart sur la plage utile, dans les conditions d'emploi, et tenir compte de l'incertitude de la correction. **Un écart observé n'est pas encore une fonction d'étalonnage.**
 
 La distinction utile pour la suite est simple : **la dispersion des indications répétées et leur proximité avec une référence sont deux propriétés différentes**. Un essai autour de 20 °C ne décrit pas toute la plage d'utilisation ; le vocabulaire qu'il mobilise est récapitulé ci-dessous.
 
@@ -165,7 +165,7 @@ Cette formule dépend de l'indépendance. Des mesures rapprochées dans le temps
 <summary>Expérience de pensée : que changent 1 000 répétitions de chaque mesure initiale ?</summary>
 <div class="pause-content">
 <p>Elles peuvent rendre les moyennes de A–S1 et B–S2 beaucoup plus stables. Mais elles ne produisent toujours aucune observation de A–S2 ni de B–S1.</p>
-<p>Les moyennes deviennent plus stables ; la confusion entre bâtiment et capteur demeure. La prochaine étape doit modifier les associations observées, pas seulement leur nombre.</p>
+<p>Les moyennes deviennent plus stables ; la confusion entre bâtiment et capteur demeure. La prochaine étape doit faire varier les associations entre bâtiments et capteurs, pas simplement multiplier les relevés réalisés avec les mêmes associations.</p>
 </div>
 </details>
 
@@ -238,7 +238,7 @@ La question n'est donc pas de répéter davantage, mais de compléter les deux c
 <details class="story-pause">
 <summary>Avant de découvrir le nouveau plan : quelles mesures manquent ?</summary>
 <div class="pause-content">
-<p>Il faut compléter les deux cases absentes : mesurer A avec S2 et B avec S1. Ces deux comparaisons permettent de changer de capteur sans changer de bâtiment, puis de changer de bâtiment sans changer de capteur.</p>
+<p>Il faut compléter les deux cases absentes : mesurer la température du bâtiment A avec S2 et celle du bâtiment B avec S1. On pourra ainsi comparer les capteurs dans un même bâtiment, puis les bâtiments avec un même capteur.</p>
 </div>
 </details>
 
@@ -395,7 +395,7 @@ Avant d'interpréter l'effet d'un site, demandez-vous donc :
 
 Le modèle n'avait pas « mal calculé ». Il avait décrit fidèlement une association présente dans les données, mais cette association ne permettait pas de répondre à la question que l'équipe lui posait. La limite se trouvait en amont de l'algorithme, dans le plan d'observation et dans l'interprétation demandée.
 
-Et le chauffage ? L'équipe a suspendu la modification. Dans le plan initial, la décision reposait sur une comparaison que les données ne permettaient pas de trancher. Après le croisement, le modèle additif attribue au bâtiment B un écart de +0,5 °C. Avant d'en faire une conclusion opérationnelle, l'équipe doit encore vérifier que le protocole a neutralisé les différences de période et de conditions locales, et que l'hypothèse d'additivité est défendable.
+Et le chauffage ? L'équipe a suspendu la modification. Dans le plan initial, les données ne permettaient pas de déterminer lequel des deux bâtiments était réellement le plus froid. Après le croisement, le modèle additif attribue au bâtiment B un écart de +0,5 °C. Avant d'en faire une conclusion opérationnelle, l'équipe doit encore vérifier que le protocole a neutralisé les différences de période et de conditions locales, et que l'hypothèse d'additivité est défendable.
 
 <div class="story-conclusion">
 <span class="eyebrow">À EMPORTER</span>
