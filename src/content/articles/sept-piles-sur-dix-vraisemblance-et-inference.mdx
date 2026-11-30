@@ -50,60 +50,74 @@ La première est une question d'estimation. La seconde est une question d'infér
 
 ## Écrire le modèle avant de calculer
 
-On suppose que chaque lancer est indépendant, que la probabilité de pile reste constante et qu'elle vaut $p$. Chaque lancer suit alors une loi de Bernoulli de paramètre $p$.
+On suppose que chaque lancer est indépendant, que la probabilité de pile reste constante et qu'elle vaut &#92;(p&#92;). Chaque lancer suit alors une loi de Bernoulli de paramètre &#92;(p&#92;).
 
-Notons $k$ le nombre de piles parmi $n$ lancers. Pour une séquence observée précise, contenant $k$ piles et $n-k$ faces, la vraisemblance est :
+Notons &#92;(k&#92;) le nombre de piles parmi &#92;(n&#92;) lancers. Pour une séquence observée précise, contenant &#92;(k&#92;) piles et &#92;(n-k&#92;) faces, la vraisemblance est :
 
-$$
-L(p)=p^k(1-p)^{n-k},\qquad 0\leq p\leq1.
-$$
+&#92;[
 
-La vraisemblance est une fonction du paramètre $p$, les données étant fixées. Elle indique quelles valeurs du paramètre rendent la séquence observée plus ou moins compatible avec le modèle. Ce n'est pas une distribution de probabilité sur $p$.
+L(p)=p^k(1-p)^&#123;n-k&#125;,&#92;qquad 0&#92;leq p&#92;leq1.
+
+&#92;]
+
+La vraisemblance est une fonction du paramètre &#92;(p&#92;), les données étant fixées. Elle indique quelles valeurs du paramètre rendent la séquence observée plus ou moins compatible avec le modèle. Ce n'est pas une distribution de probabilité sur &#92;(p&#92;).
 
 Si l'on ne conserve que le nombre total de piles, la probabilité binomiale inclut un facteur combinatoire :
 
-$$
-P(K=k\mid p)=\binom nk p^k(1-p)^{n-k}.
-$$
+&#92;[
 
-Ce facteur ne dépend pas de $p$. Il ne change donc pas la valeur qui maximise la vraisemblance. Les deux expressions conduisent au même estimateur.
+P(K=k&#92;mid p)=&#92;binom nk p^k(1-p)^&#123;n-k&#125;.
+
+&#92;]
+
+Ce facteur ne dépend pas de &#92;(p&#92;). Il ne change donc pas la valeur qui maximise la vraisemblance. Les deux expressions conduisent au même estimateur.
 
 ## Retrouver l'estimateur du maximum de vraisemblance
 
 Maximiser directement un produit est souvent moins commode que maximiser son logarithme. Comme le logarithme est strictement croissant, il conserve le maximum :
 
-$$
-\ell(p)=\log L(p)
-=k\log p+(n-k)\log(1-p).
-$$
+&#92;[
 
-Pour $0 &lt; k &lt; n$, dérivons :
+&#92;ell(p)=&#92;log L(p)
+=k&#92;log p+(n-k)&#92;log(1-p).
 
-$$
-\ell'(p)=\frac{k}{p}-\frac{n-k}{1-p}.
-$$
+&#92;]
+
+Pour &#92;(0 &lt; k &lt; n&#92;), dérivons :
+
+&#92;[
+
+&#92;ell'(p)=&#92;frac&#123;k&#125;&#123;p&#125;-&#92;frac&#123;n-k&#125;&#123;1-p&#125;.
+
+&#92;]
 
 En annulant cette dérivée :
 
-$$
+&#92;[
+
 k(1-p)=(n-k)p
-\quad\Longrightarrow\quad
-\widehat p_{MV}=\frac{k}{n}.
-$$
+&#92;quad&#92;Longrightarrow&#92;quad
+&#92;widehat p_&#123;MV&#125;=&#92;frac&#123;k&#125;&#123;n&#125;.
+
+&#92;]
 
 La dérivée seconde est :
 
-$$
-\ell''(p)=-\frac{k}{p^2}-\frac{n-k}{(1-p)^2}\lt 0.
-$$
+&#92;[
 
-La log-vraisemblance est donc strictement concave sur l'intervalle intérieur : le point critique est son maximum. Si aucun pile n'est observé, le maximum est atteint en $p=0$ ; si tous les lancers donnent pile, il est atteint en $p=1$.
+&#92;ell''(p)=-&#92;frac&#123;k&#125;&#123;p^2&#125;-&#92;frac&#123;n-k&#125;&#123;(1-p)^2&#125;&#92;lt 0.
+
+&#92;]
+
+La log-vraisemblance est donc strictement concave sur l'intervalle intérieur : le point critique est son maximum. Si aucun pile n'est observé, le maximum est atteint en &#92;(p=0&#92;) ; si tous les lancers donnent pile, il est atteint en &#92;(p=1&#92;).
 
 Avec sept piles sur dix :
 
-$$
-\widehat p_{MV}=\frac{7}{10}=0,7.
-$$
+&#92;[
+
+&#92;widehat p_&#123;MV&#125;=&#92;frac&#123;7&#125;&#123;10&#125;=0,7.
+
+&#92;]
 
 L'estimateur est simple. Il ne dit pas encore si dix observations suffisent pour distinguer un biais d'une fluctuation d'échantillonnage.
 
@@ -118,45 +132,53 @@ Comparons deux expériences :
 
 Dans les deux cas, la meilleure estimation au sens du maximum de vraisemblance est 0,7. Pourtant, cent lancers apportent davantage d'information que dix lancers sur la stabilité de cette estimation.
 
-On peut comparer la vraisemblance maximisée à celle de l'hypothèse d'équilibre $p=0,5$ :
+On peut comparer la vraisemblance maximisée à celle de l'hypothèse d'équilibre &#92;(p=0,5&#92;) :
 
-$$
-R=\frac{L(\widehat p_{MV})}{L(0,5)}.
-$$
+&#92;[
+
+R=&#92;frac&#123;L(&#92;widehat p_&#123;MV&#125;)&#125;&#123;L(0,5)&#125;.
+
+&#92;]
 
 Pour sept piles sur dix :
 
-$$
-R_{10}
-=\frac{0,7^7\,0,3^3}{0,5^{10}}
-\approx2,2769.
-$$
+&#92;[
+
+R_&#123;10&#125;
+=&#92;frac&#123;0,7^7&#92;,0,3^3&#125;&#123;0,5^&#123;10&#125;&#125;
+&#92;approx2,2769.
+
+&#92;]
 
 Pour soixante-dix piles sur cent :
 
-$$
-R_{100}
-=\frac{0,7^{70}\,0,3^{30}}{0,5^{100}}
-\approx3745,42.
-$$
+&#92;[
 
-Le même taux observé favorise beaucoup plus fortement le paramètre ajusté par rapport à $p=0,5$ dans la seconde expérience.
+R_&#123;100&#125;
+=&#92;frac&#123;0,7^&#123;70&#125;&#92;,0,3^&#123;30&#125;&#125;&#123;0,5^&#123;100&#125;&#125;
+&#92;approx3745,42.
 
-Ce rapport est une comparaison de vraisemblances. Il ne signifie ni que $p=0,7$ est 3745 fois plus probable que $p=0,5$, ni que la probabilité que la pièce soit biaisée vaut une certaine fraction. Pour obtenir une probabilité sur le paramètre, il faudrait notamment spécifier un modèle bayésien et une loi a priori.
+&#92;]
+
+Le même taux observé favorise beaucoup plus fortement le paramètre ajusté par rapport à &#92;(p=0,5&#92;) dans la seconde expérience.
+
+Ce rapport est une comparaison de vraisemblances. Il ne signifie ni que &#92;(p=0,7&#92;) est 3745 fois plus probable que &#92;(p=0,5&#92;), ni que la probabilité que la pièce soit biaisée vaut une certaine fraction. Pour obtenir une probabilité sur le paramètre, il faudrait notamment spécifier un modèle bayésien et une loi a priori.
 
 ## Une autre question : le test binomial exact
 
 On peut maintenant formuler une question fréquentiste précise :
 
-$$
+&#92;[
+
 H_0:p=0,5
-\qquad\text{contre}\qquad
-H_1:p\neq0,5.
-$$
+&#92;qquad&#92;text&#123;contre&#125;&#92;qquad
+H_1:p&#92;neq0,5.
 
-Sous $H_0$ et sous l'hypothèse d'indépendance des lancers, le nombre de piles suit une loi binomiale de paramètres $n$ et $0,5$.
+&#92;]
 
-La p-value mesure, en supposant $H_0$ vraie, la probabilité d'obtenir un résultat au moins aussi incompatible avec cette hypothèse que celui observé, selon la statistique et la convention bilatérale choisies. Pour lever toute ambiguïté, on retient ici la convention du test binomial exact bilatéral qui additionne les probabilités des résultats dont la probabilité sous $H_0$ est inférieure ou égale à celle du résultat observé.
+Sous &#92;(H_0&#92;) et sous l'hypothèse d'indépendance des lancers, le nombre de piles suit une loi binomiale de paramètres &#92;(n&#92;) et &#92;(0,5&#92;).
+
+La p-value mesure, en supposant &#92;(H_0&#92;) vraie, la probabilité d'obtenir un résultat au moins aussi incompatible avec cette hypothèse que celui observé, selon la statistique et la convention bilatérale choisies. Pour lever toute ambiguïté, on retient ici la convention du test binomial exact bilatéral qui additionne les probabilités des résultats dont la probabilité sous &#92;(H_0&#92;) est inférieure ou égale à celle du résultat observé.
 
 | Observations | p-value bilatérale exacte |
 |---|---:|
@@ -165,7 +187,7 @@ La p-value mesure, en supposant $H_0$ vraie, la probabilité d'obtenir un résul
 
 Pour dix lancers, sept piles ne constituent pas un résultat particulièrement rare sous l'hypothèse d'une pièce équilibrée. Pour cent lancers, observer soixante-dix piles est beaucoup plus difficile à expliquer par cette hypothèse.
 
-La p-value n'est cependant **pas** la probabilité que $H_0$ soit vraie. Elle est calculée conditionnellement à $H_0$ et au modèle d'échantillonnage. Une p-value élevée ne prouve pas l'équilibre ; elle indique seulement que les données ne sont pas suffisamment incompatibles avec l'hypothèse nulle selon ce test.
+La p-value n'est cependant **pas** la probabilité que &#92;(H_0&#92;) soit vraie. Elle est calculée conditionnellement à &#92;(H_0&#92;) et au modèle d'échantillonnage. Une p-value élevée ne prouve pas l'équilibre ; elle indique seulement que les données ne sont pas suffisamment incompatibles avec l'hypothèse nulle selon ce test.
 
 ## Ce que le modèle suppose
 
@@ -177,7 +199,7 @@ La conclusion précédente repose sur des hypothèses qui méritent d'être expl
 
 Si le lanceur modifie son geste, si la pièce est lancée selon un mécanisme dépendant de l'essai précédent, ou si le dispositif d'observation évolue, le modèle binomial peut être inadéquat. Augmenter le nombre d'observations réduit l'incertitude sous le modèle supposé ; cela ne corrige pas un modèle mal spécifié.
 
-Il faut également distinguer trois objectifs : détecter un écart à 0,5, estimer précisément $p$, et décider si un écart est suffisamment important pour avoir une conséquence pratique. Ces questions peuvent nécessiter des analyses différentes.
+Il faut également distinguer trois objectifs : détecter un écart à 0,5, estimer précisément &#92;(p&#92;), et décider si un écart est suffisamment important pour avoir une conséquence pratique. Ces questions peuvent nécessiter des analyses différentes.
 
 ## Transfert vers la pratique Data Science
 
@@ -194,7 +216,7 @@ Un taux de conversion de 70 % sur dix visiteurs et le même taux sur cent visite
 
 ## À retenir
 
-- Le maximum de vraisemblance fournit ici l'estimateur ponctuel $k/n$.
+- Le maximum de vraisemblance fournit ici l'estimateur ponctuel &#92;(k/n&#92;).
 - La même fréquence observée peut correspondre à des niveaux d'incertitude très différents selon la taille de l'échantillon.
 - Un rapport de vraisemblance compare des valeurs du paramètre pour les mêmes données ; il n'est pas une probabilité sur le paramètre.
 - Une p-value est calculée sous l'hypothèse nulle ; elle n'est pas la probabilité que cette hypothèse soit vraie.
