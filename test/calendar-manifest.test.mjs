@@ -56,6 +56,7 @@ test("the 2026 calendar manifest defines 24 unique, dated days", () => {
     assert.ok(entry.destination);
     assert.ok(entry.summary.fr.trim());
     assert.ok(["published", "outline"].includes(entry.status));
+    assert.equal("themes" in entry, false, "theme membership is declared only on theme records");
   }
 });
 
@@ -92,6 +93,15 @@ test("published days and outlines have status-consistent destinations", () => {
         `https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-${day}.md`,
       );
     }
+  }
+});
+
+
+test("every editorial outline destination resolves to an existing skeleton", async () => {
+  const outlines = manifest.days.filter(({ status }) => status === "outline");
+  for (const entry of outlines) {
+    const day = String(entry.day).padStart(2, "0");
+    await readFile(new URL(`../editorial/calendar-2026/skeletons/jour-${day}.md`, import.meta.url), "utf8");
   }
 });
 
