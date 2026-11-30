@@ -367,13 +367,13 @@ Cette hypothèse doit donc être examinée, et non simplement postulée. Le mont
 En pratique, un plan croisé n'est informatif que si les conditions de comparaison sont maîtrisées. Il faut notamment :
 
 <ol class="field-protocol">
-<li><strong>Créer le recouvrement.</strong><span>Mesurer les deux capteurs dans chaque bâtiment, sur des périodes aussi comparables que possible.</span></li>
-<li><strong>Neutraliser le temps.</strong><span>Synchroniser les relevés ou utiliser une référence commune ; randomiser ou alterner l'ordre des capteurs.</span></li>
+<li><strong>Utiliser les deux capteurs dans chaque bâtiment.</strong><span>Réaliser les mesures sur des périodes aussi proches que possible.</span></li>
+<li><strong>Maîtriser les effets liés au temps.</strong><span>Synchroniser les relevés ou utiliser une référence commune ; randomiser ou alterner l'ordre d'utilisation des capteurs.</span></li>
 <li><strong>Stabiliser les conditions.</strong><span>Contrôler emplacement, orientation, temps de stabilisation et exposition au rayonnement.</span></li>
 <li><strong>Quantifier la variabilité.</strong><span>Répéter les quatre combinaisons afin d'estimer la variabilité et de rechercher une interaction.</span></li>
 </ol>
 
-Si les capteurs ne peuvent pas être déplacés, un dispositif de transfert ou une référence commune peut créer le recouvrement nécessaire. Un croisement mal contrôlé ne résout pas le problème ; il le déplace.
+Si les capteurs ne peuvent pas être déplacés, un dispositif de transfert ou une référence commune peut fournir les comparaisons qui manquent. Un croisement mal contrôlé ne résout pas le problème ; il le déplace.
 
 ## Ce que cela change dans le travail d'un data scientist
 
@@ -385,11 +385,11 @@ Trois stratégies ne sont pas équivalentes :
 
 1. **Ajouter des lignes sans changer le plan** réduit éventuellement la variabilité des moyennes, mais ne sépare pas les effets confondus.
 2. **Complexifier le modèle** ne crée pas les comparaisons absentes des données. Un algorithme plus flexible peut apprendre l'association observée sans pouvoir en identifier séparément les composantes.
-3. **Modifier le plan de collecte** — mesure croisée, référence commune, recouvrement entre groupes — apporte l'information qui manque, sous des conditions expérimentales explicites.
+3. **Modifier le plan de collecte** — mesures croisées, référence commune ou observations communes entre groupes — apporte l'information qui manque, sous des conditions expérimentales explicites.
 
 Avant d'interpréter l'effet d'un site, demandez-vous donc :
 
-<div class="transfer-question"><span class="eyebrow">LA QUESTION À EMPORTER DANS VOS PROPRES DONNÉES</span><strong>Existe-t-il des observations qui permettent de comparer les groupes sans changer simultanément de système de mesure ?</strong><p>Si la réponse est non, la limite se situe dans le plan d'observation : cherchez du recouvrement, une référence commune ou une expérience complémentaire. Un découpage train/test ou une nouvelle architecture ne réparera pas une non-identifiabilité déjà présente dans les données.</p></div>
+<div class="transfer-question"><span class="eyebrow">LA QUESTION À EMPORTER DANS VOS PROPRES DONNÉES</span><strong>Existe-t-il des observations qui permettent de comparer les groupes sans changer simultanément de système de mesure ?</strong><p>Si la réponse est non, la limite se situe dans le plan d'observation : organisez des mesures comparables entre groupes, utilisez une référence commune ou réalisez une expérience complémentaire. Un découpage train/test ou une nouvelle architecture ne réparera pas une non-identifiabilité déjà présente dans les données.</p></div>
 
 ## La leçon de l'enquête
 
