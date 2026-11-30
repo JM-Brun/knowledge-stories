@@ -1,0 +1,7 @@
+manifest_version: 1
+project_id: knowledge-stories
+capabilities:
+  - id: tests.unit
+    description: Run the Node.js test suite; requires project dependencies to be installed.
+    operation: read_only
+    command: [npm, test]
