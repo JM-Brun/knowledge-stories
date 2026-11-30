@@ -47,10 +47,10 @@ La distinction entre résidu, levier et influence est correcte. Un point à fort
 
 ## 4. Sources et traçabilité
 
-- Anscombe, F. J. (1973), “Graphs in Statistical Analysis”, *The American Statistician*, 27(1), 17–21, DOI 10.1080/00031305.1973.10478966 : source historique du quartette.
-- Documentation R, `datasets::anscombe` : décrit les quatre jeux comme ayant les mêmes propriétés statistiques traditionnelles à la précision usuelle et fournit les données standard.
-- Matejka, J. & Fitzmaurice, G. (2017), “Same Stats, Different Graphs: Generating Datasets with Varied Appearance and Identical Statistics through Simulated Annealing”, CHI 2017, DOI 10.1145/3025453.3025912 : extension de l'idée avec des jeux générés présentant des formes graphiques variées.
-- NIST, “Regression Diagnostics” : distinction entre points aberrants, levier et influence, et intérêt des graphiques de résidus.
+- Anscombe, F. J. (1973), “Graphs in Statistical Analysis”, *The American Statistician*, 27(1), 17–21, DOI [10.1080/00031305.1973.10478966](https://doi.org/10.1080/00031305.1973.10478966) : source historique du quartette.
+- Documentation R, [`datasets::anscombe`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/anscombe.html) : décrit les quatre jeux comme ayant les mêmes propriétés statistiques traditionnelles à la précision usuelle et fournit les données standard.
+- Matejka, J. & Fitzmaurice, G. (2017), “Same Stats, Different Graphs: Generating Datasets with Varied Appearance and Identical Statistics through Simulated Annealing”, CHI 2017, DOI [10.1145/3025453.3025912](https://doi.org/10.1145/3025453.3025912) : extension de l'idée avec des jeux générés présentant des formes graphiques variées.
+- NIST, [“Regression Diagnostics”](https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/regrdiag.htm) : distinction entre points aberrants, levier et influence, et intérêt des graphiques de résidus.
 
 ## 5. Revue pédagogique et périmètre
 
