@@ -108,7 +108,7 @@ C'est ici qu'il faut distinguer quatre objets :
 
 <text x="600" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#8a4c32">Le taux de diplomation agrège les statuts individuels à l'échelle d'une cohorte.</text>
 </g></svg></div>
-<figcaption>Les flèches représentent des choix, pas des équivalences. Le statut de diplomation peut servir de proxy partiel ; le modèle prédit le statut individuel et peut en estimer la probabilité. Le taux de diplomation est un indicateur agrégé distinct.</figcaption>
+<figcaption>Les flèches représentent des choix, pas des équivalences. Le statut individuel observé joue ici deux rôles : il sert de proxy partiel pour la réussite éducative et devient la cible d'apprentissage du modèle. Ce ne sont pas deux variables différentes, mais deux fonctions attribuées à la même variable. Le modèle estime ensuite la probabilité de ce statut ; le taux de diplomation est un indicateur agrégé distinct.</figcaption>
 </figure>
 
 
