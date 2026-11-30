@@ -13,9 +13,9 @@ status: "draft"
 
 Imaginons qu'une plateforme classe les œuvres selon le temps passé devant chacune. Plus les spectateurs regardent longtemps, plus le score d'engagement augmente. Mais ce score mesure-t-il la qualité artistique ? Un film peut retenir l'attention parce qu'il est captivant, mais aussi parce qu'il est confus ou difficile à quitter. Une œuvre brève peut, à l'inverse, laisser une impression durable. Le temps de visionnage renseigne sur un comportement ; il ne résume pas la valeur artistique.
 
-C'est le problème que C. Thi Nguyen met en scène dans *The Limits of Data* à partir d'une anecdote rapportée autour de Netflix et de l'engagement. Il ne s'agit pas d'un audit de la plateforme ni d'une preuve sur tous les systèmes de recommandation. L'exemple sert à poser une question plus générale : que se passe-t-il lorsqu'une mesure disponible prend la place d'une réalité plus riche ?
+C'est le problème que C. Thi Nguyen met en scène dans *The Limits of Data* à partir d'une anecdote rapportée autour de Netflix et de l'engagement. Il ne s'agit pas d'un audit de la plateforme ni d'une preuve sur tous les systèmes de recommandation. L'exemple sert à poser une question plus générale : que se passe-t-il lorsqu'une mesure disponible prend la place d'une réalité plus riche ? ([Nguyen, ouverture, lignes 19–21](https://issues.org/limits-of-data-nguyen/))
 
-La difficulté ne vient pas seulement d'une erreur de calcul. Elle apparaît dès que nous choisissons ce que nous allons observer, les catégories dans lesquelles nous allons le ranger et l'indicateur auquel nous allons confier une décision.
+La difficulté ne vient pas seulement d'une erreur de calcul. Elle apparaît dès que nous choisissons ce que nous allons observer, les catégories dans lesquelles nous allons le ranger et l'indicateur auquel nous allons confier une décision. On peut organiser cette réflexion en trois filtres : décontextualiser les observations pour les rendre portables, les classer dans des catégories, puis convertir des valeurs en métriques. C'est l'architecture de l'argument de Nguyen, pas une taxonomie universelle de tous les problèmes de données.
 
 ## Pourquoi transformer le monde en nombres ?
 
@@ -27,13 +27,13 @@ Mais une information portable est détachée d'une partie de son contexte. Une n
 
 Cela ne signifie pas que la note est inutile. Elle peut répondre à une question précise, par exemple comparer des résultats selon un protocole donné. Le problème commence lorsqu'on lui demande de représenter tout ce que l'on voulait initialement comprendre.
 
-**Une donnée n'est pas le phénomène lui-même.** C'est une représentation construite pour un usage. Sa qualité dépend donc aussi de la question à laquelle on veut répondre.
+**Une donnée n'est pas le phénomène lui-même.** C'est une représentation construite pour un usage. Sa qualité dépend donc aussi de la question à laquelle on veut répondre. ([Nguyen, « Decontextualization », lignes 37–48](https://issues.org/limits-of-data-nguyen/))
 
 ## Une règle reproductible est-elle nécessairement juste ?
 
 La standardisation ne concerne pas seulement les formats de données. Elle concerne aussi les procédures qui produisent les mesures.
 
-Nguyen reprend l'idée d'**objectivité mécanique** : plusieurs opérateurs formés appliquent les mêmes règles et obtiennent des résultats comparables. Cette reproductibilité réduit la dépendance à l'appréciation personnelle et facilite les contrôles.
+Nguyen reprend l'idée d'**objectivité mécanique** : plusieurs opérateurs formés appliquent les mêmes règles et obtiennent des résultats comparables. Cette reproductibilité réduit la dépendance à l'appréciation personnelle et facilite les contrôles. Il ne s'agit pas d'un quatrième filtre indépendant : c'est un mécanisme institutionnel lié à la décontextualisation. ([Nguyen, « Decontextualization », lignes 58–67](https://issues.org/limits-of-data-nguyen/))
 
 Mais trois propriétés doivent rester distinctes :
 
@@ -51,21 +51,21 @@ Les catégories du recensement rendent certaines caractéristiques comptables ; 
 
 Deux situations regroupées dans une même catégorie deviennent indiscernables dans les tableaux ; une situation sans case adaptée risque d'être mal décrite ou de ne pas être enregistrée.
 
-La classification ne se contente donc pas de ranger une réalité déjà découpée. Elle contribue à fixer les distinctions que l'institution saura reconnaître. Nguyen s'appuie notamment sur les travaux de Geoffrey Bowker et Susan Leigh Star pour souligner les conséquences sociales des systèmes de catégories.
+La classification ne se contente donc pas de ranger une réalité déjà découpée. Elle contribue à fixer les distinctions que l'institution saura reconnaître. Nguyen s'appuie notamment sur les travaux de Geoffrey Bowker et Susan Leigh Star pour souligner les conséquences sociales des systèmes de catégories. ([Nguyen, « The politics of classification », lignes 69–87](https://issues.org/limits-of-data-nguyen/))
 
 Il ne s'agit pas de supprimer les classifications : sans elles, beaucoup de comparaisons seraient impossibles. Il s'agit de se demander qui les définit, pour quel usage, à quelle échelle et avec quelles conséquences pour les personnes ou les phénomènes qui ne correspondent pas bien aux catégories retenues.
 
 ## Quand l'indicateur devient la définition du succès
 
-Le problème devient plus profond lorsque l'indicateur ne sert plus seulement à décrire une situation, mais guide les décisions, les ressources et les comportements. Nguyen nomme *value capture* le processus par lequel des valeurs importantes sont capturées par des métriques institutionnelles, puis diluées ou déformées.
+Le problème devient plus profond lorsque l'indicateur ne sert plus seulement à décrire une situation, mais guide les décisions, les ressources et les comportements. Nguyen nomme *value capture* le processus par lequel des valeurs importantes sont capturées par des métriques institutionnelles, puis diluées ou déformées. ([Nguyen, « Metrics and values », lignes 98–100](https://issues.org/limits-of-data-nguyen/))
 
 Prenons la réussite étudiante. Que signifie « réussir » à l'université ? Obtenir un diplôme ? Acquérir des connaissances ? Développer une capacité à travailler avec les autres ? Trouver un emploi ? Préserver sa santé et construire une expérience sociale enrichissante ?
 
 Ces dimensions peuvent se compléter, mais elles ne sont pas interchangeables. Pour suivre des milliers de parcours, un établissement doit pourtant choisir des variables observables.
 
-Nguyen rapporte l'exemple d'un système de prédiction du succès étudiant dans lequel des objectifs administratifs comme la diplomation ou l'abandon auraient été privilégiés par rapport à la santé mentale et à la richesse de l'expérience sociale, avec des cibles définies par les administrateurs plutôt que par les étudiants. Il faut conserver cette attribution : la revue de Sina Fazelpour et David Danks, que Nguyen cite, confirme le problème général des objectifs institutionnels multiples et des choix de cibles, mais ne corrobore pas explicitement ces détails précis.
+Nguyen rapporte l'exemple d'un système de prédiction du succès étudiant dans lequel des objectifs administratifs comme la diplomation ou l'abandon auraient été privilégiés par rapport à la santé mentale et à la richesse de l'expérience sociale, avec des cibles définies par les administrateurs plutôt que par les étudiants. Il faut conserver cette attribution : la revue de Sina Fazelpour et David Danks, que Nguyen cite, confirme le problème général des objectifs institutionnels multiples et des choix de cibles, mais ne corrobore pas explicitement ces détails précis. ([Nguyen, « Metrics and values », lignes 100–107](https://issues.org/limits-of-data-nguyen/))
 
-Fazelpour et Danks montrent que la spécification de la cible est déjà une décision substantielle. Une université peut vouloir aider les étudiants, réduire les coûts d'abandon, améliorer sa réputation ou obtenir des financements. Ces objectifs conduisent à des indicateurs différents. Traduire la réussite en variables — notes, reconnaissance des pairs, prestige de l'employeur ou salaire — exige donc des arbitrages.
+Fazelpour et Danks montrent que la spécification de la cible est déjà une décision substantielle. Une université peut vouloir aider les étudiants, réduire les coûts d'abandon, améliorer sa réputation ou obtenir des financements. Ces objectifs conduisent à des indicateurs différents. Traduire la réussite en variables — notes, reconnaissance des pairs, prestige de l'employeur ou salaire — exige donc des arbitrages. ([Fazelpour & Danks, section 1, lignes 117–120 et section 3.1, lignes 150–159](https://doi.org/10.1111/phc3.12760))
 
 C'est ici qu'il faut distinguer quatre objets :
 
@@ -82,13 +82,13 @@ Lorsque le score est ensuite utilisé pour allouer des ressources ou orienter le
 
 En machine learning, prédire un résultat ne dit pas comment le modifier. Un modèle peut estimer qu'un étudiant présente un risque élevé d'abandon et aider à repérer une situation à examiner. Mais une variable associée au risque n'est pas nécessairement une cause sur laquelle agir : modifier un prédicteur ne réduit pas automatiquement le risque.
 
-Fazelpour et Danks insistent sur cette différence entre prédiction et intervention. Le déploiement ajoute une autre difficulté : une décision prise à partir d'un score peut modifier les comportements et les données qui seront observés ensuite. Le modèle n'est plus seulement un observateur extérieur ; son usage participe à transformer la situation.
+Fazelpour et Danks insistent sur cette différence entre prédiction et intervention. Le déploiement ajoute une autre difficulté : une décision prise à partir d'un score peut modifier les comportements et les données qui seront observés ensuite. Le modèle n'est plus seulement un observateur extérieur ; son usage participe à transformer la situation. ([Fazelpour & Danks, section 3.4, lignes 184–198](https://doi.org/10.1111/phc3.12760))
 
 Il faut donc examiner la chaîne complète : ce qui est mesuré, la cible choisie, la décision prise à partir du score et les effets de cette décision. Évaluer uniquement la performance prédictive ne suffit pas à juger la qualité d'un système utilisé dans une institution.
 
 ## Réintroduire ce que les chiffres ne montrent pas
 
-Il ne s'agit pas d'abandonner les données ni de remplacer les nombres par des impressions. Les méthodes qualitatives et l'expertise locale ont aussi leurs biais. Nguyen recommande plutôt d'examiner les choix qui rendent les données possibles et de confronter des méthodes aux limites différentes.
+Il ne s'agit pas d'abandonner les données ni de remplacer les nombres par des impressions. Les méthodes qualitatives et l'expertise locale ont aussi leurs biais. Nguyen recommande plutôt d'examiner les choix qui rendent les données possibles et de confronter des méthodes aux limites différentes. ([Nguyen, « What can we do? », lignes 108–120](https://issues.org/limits-of-data-nguyen/))
 
 Face à un indicateur, cinq questions permettent de commencer cet examen :
 
