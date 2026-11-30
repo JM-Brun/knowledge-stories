@@ -21,9 +21,9 @@ La difficulté ne vient pas seulement d'une erreur de calcul. Elle apparaît dè
 
 Une institution doit comparer des situations nombreuses et hétérogènes : parcours étudiants, services hospitaliers ou territoires. Pour coordonner ces activités, elle a besoin d'informations qui circulent.
 
-Une note se compare plus facilement qu'un commentaire détaillé ; un taux se suit dans le temps et s'agrège. Une catégorie stable permet de compter et de comparer. La standardisation rend ainsi possibles coordination et contrôle à grande échelle.
+Une note se compare plus facilement qu'un commentaire ; un taux se suit dans le temps et s'agrège. La standardisation rend possibles coordination et contrôle à grande échelle.
 
-Mais une information portable est détachée d'une partie de son contexte. Une note ne transporte pas nécessairement les explications de l'enseignant, les progrès de l'étudiant ou les circonstances de l'évaluation. Deux notes identiques peuvent donc recouvrir des situations différentes.
+Une information portable est détachée d'une partie de son contexte. Une note ne transporte pas nécessairement les explications de l'enseignant ou les circonstances de l'évaluation : deux notes identiques peuvent recouvrir des situations différentes.
 
 Cela ne signifie pas que la note est inutile. Elle peut répondre à une question précise, par exemple comparer des résultats selon un protocole donné. Le problème commence lorsqu'on lui demande de représenter tout ce que l'on voulait initialement comprendre.
 
@@ -61,7 +61,7 @@ Le problème devient plus profond lorsque l'indicateur ne sert plus seulement à
 
 Prenons la réussite étudiante. Que signifie « réussir » à l'université ? Obtenir un diplôme ? Acquérir des connaissances ? Développer une capacité à travailler avec les autres ? Trouver un emploi ? Préserver sa santé et construire une expérience sociale enrichissante ?
 
-Ces dimensions peuvent se compléter, mais elles ne sont pas interchangeables. Pour suivre des milliers de parcours, un établissement doit pourtant choisir des variables observables.
+Ces dimensions ne sont pas interchangeables. Pour suivre des milliers de parcours, un établissement doit choisir des variables observables.
 
 Nguyen rapporte l'exemple d'un système de prédiction du succès étudiant dans lequel des objectifs administratifs comme la diplomation ou l'abandon auraient été privilégiés par rapport à la santé mentale et à la richesse de l'expérience sociale, avec des cibles définies par les administrateurs plutôt que par les étudiants. Il faut conserver cette attribution : la revue de Sina Fazelpour et David Danks, que Nguyen cite, confirme le problème général des objectifs institutionnels multiples et des choix de cibles, mais ne corrobore pas explicitement ces détails précis. ([Nguyen, « Metrics and values », lignes 100–107](https://issues.org/limits-of-data-nguyen/))
 
@@ -74,9 +74,9 @@ C'est ici qu'il faut distinguer quatre objets :
 3. **Le proxy** : une variable utilisée pour renseigner indirectement le construit, par exemple le taux de diplomation comme indicateur partiel de réussite.
 4. **La cible du modèle** : la quantité que l'algorithme apprend à prédire ou à optimiser.
 
-Un proxy n'est pas nécessairement mauvais. Le taux de diplomation peut être utile pour certaines questions. Mais un modèle entraîné à prédire ce taux apprend à prédire cette opérationnalisation particulière ; il ne découvre pas une définition neutre de la réussite.
+Le taux de diplomation peut être utile pour certaines questions. Mais un modèle entraîné à le prédire apprend cette opérationnalisation particulière ; il ne découvre pas une définition neutre de la réussite.
 
-Lorsque le score est ensuite utilisé pour allouer des ressources ou orienter les pratiques, les acteurs peuvent adapter leur comportement à ce qui est mesuré. L'indicateur risque alors de devenir progressivement la définition pratique du succès. La valeur initialement visée n'a pas forcément disparu des discours, mais elle peut perdre du poids dans les décisions.
+Lorsque le score guide les ressources et les pratiques, les acteurs peuvent adapter leur comportement à ce qui est mesuré. L'indicateur risque alors de devenir la définition pratique du succès, tandis que la valeur initialement visée pèse moins dans les décisions.
 
 ## Un score prédictif ne dit pas quelle action entreprendre
 
@@ -84,7 +84,7 @@ En machine learning, prédire un résultat ne dit pas comment le modifier. Un mo
 
 Fazelpour et Danks insistent sur cette différence entre prédiction et intervention. Le déploiement ajoute une autre difficulté : une décision prise à partir d'un score peut modifier les comportements et les données qui seront observés ensuite. Le modèle n'est plus seulement un observateur extérieur ; son usage participe à transformer la situation. ([Fazelpour & Danks, section 3.4, lignes 184–198](https://doi.org/10.1111/phc3.12760))
 
-Il faut donc examiner la chaîne complète : ce qui est mesuré, la cible choisie, la décision prise à partir du score et les effets de cette décision. Évaluer uniquement la performance prédictive ne suffit pas à juger la qualité d'un système utilisé dans une institution.
+Il faut examiner ce qui est mesuré, la cible choisie, la décision prise et ses effets. La performance prédictive seule ne suffit pas à juger un système institutionnel.
 
 ## Réintroduire ce que les chiffres ne montrent pas
 
@@ -98,7 +98,7 @@ Face à un indicateur, cinq questions permettent de commencer cet examen :
 4. **Qui a choisi la cible, et que se passe-t-il si elle devient un objectif assorti de conséquences ?**
 5. **Quelle autre source d'information — qualitative, locale ou experte — pourrait révéler un angle mort ?**
 
-Ces questions ne rendent pas une mesure parfaite. Elles permettent de savoir ce qu'elle établit, ce qu'elle laisse incertain et jusqu'où il est raisonnable de l'utiliser.
+Ces questions ne rendent pas une mesure parfaite ; elles précisent ce qu'elle établit et jusqu'où il est raisonnable de l'utiliser.
 
 Les chiffres sont puissants parce qu'ils simplifient le monde assez pour le rendre comparable et gouvernable. Cette simplification est une réussite technique. Elle devient une erreur de raisonnement lorsque nous oublions qu'elle a eu lieu — et que nous prenons la représentation pour la réalité entière.
 
