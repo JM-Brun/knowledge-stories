@@ -215,3 +215,10 @@ Les calculs du cas de désaccord donnent $h(0.99)\approx0.080793$ bit et $I(Y;M)
 La nouvelle frontière éditoriale est explicite : J05 ne doit pas devenir un second article sur la calibration ; J18 conserve le traitement approfondi de la fiabilité des probabilités. L'entropie différentielle est laissée hors de cette version, car elle exige un cadre distinct sur les variables continues et la mesure.
 
 **État :** brouillon rédigé, non validé. La page publique `calendar/days/jour-05.qmd` n'a pas été modifiée. Restent à faire : vérification indépendante des calculs, revue des sources et de la décomposition bayésienne, rendu Quarto isolé, contrôle desktop/mobile/clavier, mesure de durée et revue éditoriale. Aucune journée supplémentaire n'est déclarée prête à publier.
+
+
+### Suivi J05 — rendu privé initial
+
+La PR #297 a été fusionnée avec le brouillon privé et son blueprint. Le fichier public `calendar/days/jour-05.qmd` n'a pas été modifié. Le rendu Quarto isolé a réussi dans le run [46439498762](https://github.com/JM-Brun/knowledge-stories/actions/runs/46439498762) ; l'artefact [day-05-editorial-preview](https://github.com/JM-Brun/knowledge-stories/actions/runs/46439498762/artifacts/15388903064) expire le 7 décembre 2026. Le HTML contient le français, MathJax, 12 blocs mathématiques affichés, 21 expressions inline et un SVG doté d'un titre et d'une description.
+
+Une amélioration supplémentaire rend le schéma défilable et focalisable sur mobile (`.diagram-scroll`, `role="region"`, `tabindex="0"`). Sa validation Quarto est en cours dans une PR distincte. L'inspection visuelle navigateur, le test réel du défilement, la navigation clavier et les technologies d'assistance ne sont pas encore validés. J05 reste un brouillon ; aucune journée n'est déclarée prête à publier.
