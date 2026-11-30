@@ -76,3 +76,42 @@ Le gabarit précédent indiquait 7–10 minutes, ce qui était trop restrictif e
 1. Produire les pages 6–24 à partir des squelettes validés, en conservant le périmètre généraliste et le test anti-doublon.
 2. Vérifier les concepts canoniques dans Wiki Knowledge avant chaque création ou référence ; ne pas dupliquer les pages existantes du wiki ou les concepts spécialisés de LLM Lab.
 3. Faire passer la PR #110 en revue non brouillon lorsque les changements seront prêts, afin de déclencher les workflows de validation et de rendu.
+
+
+## Mise à jour de suivi — 30 novembre 2026
+
+Cette section complète l'état daté du 24 novembre ; elle ne réécrit pas les constats historiques.
+
+### Changements confirmés dans `main`
+
+- **J4** : la version actuelle développe la variance d'une somme et d'une moyenne, explicite le terme de covariance et distingue les moments empiriques (diviseur `n`) des estimateurs corrigés (diviseur `n-1`). La page est plus développée que la version conservée dans l'ancienne branche éditoriale.
+- **J5** : la version actuelle traite l'entropie prédictive, l'entropie conditionnelle et l'information mutuelle. Elle contient un exemple calculé de désaccord entre deux modèles : (I(Y;M)=1-h(0{,}99)\approx0{,}919) bit, opposé au cas d'une ambiguïté partagée où l'information mutuelle vaut zéro. L'ancien exemple à 0,531 bit mentionné dans la PR #110 n'est plus celui présenté dans la page actuelle.
+- **J6** : le squelette actuel contient un exemple de collider cohérent avec le mécanisme causal et un contre-exemple calculable. La formulation de l'ancienne branche, qui mélangeait le collider et une variable confondante, n'a pas été reprise.
+- **Karatsuba** : la page actuelle est plus développée et reprend les explications, les références et les démonstrations utiles de l'ancienne branche dans une version révisée.
+- **Séries d'articles** : les articles de multiplication rapide et de relativité présents dans l'ancienne branche existent désormais dans `main`, avec des contenus plus développés. La branche de navigation ne doit pas être fusionnée en bloc.
+
+### Jour 1 — séparation entre publication et brouillon
+
+- L'article historique sur les capteurs reste dans `calendar/days/jour-01.qmd`.
+- Le nouvel article « Ce que les chiffres ne savent pas voir » reste un brouillon éditorial dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`, accompagné de son blueprint.
+- La PR #285, qui ajoute les trois schémas accessibles au brouillon et actualise le blueprint, est fusionnée. Cela ne remplace pas l'article public : la revue scientifique, le contrôle du rendu réel, l'accessibilité mobile et la décision éditoriale restent à faire.
+
+### État des anciennes branches
+
+Comparaison effectuée avec `main) au 30 novembre 2026 :
+
+| Branche | Commits propres / retard | Décision |
+|---|---:|---|
+| `calendar/editorial-revision-day-05` | 3 / 87 | Version de J5 dépassée ; aucun report en bloc. |
+| `editorial/frontiere-generaliste-v1` | 7 / 121 | L'audit et les pages ont été repris ou dépassés dans `main` ; aucun report global. |
+| `editorial/j06-causal-adjustment-contract-2026-11-28` | 2 / 23 | Squelette J6 dépassé par la version actuelle ; aucun report. |
+| `editorial/karatsuba-model-scope` | 2 / 94 | Page Karatsuba actuelle plus complète ; aucun report. |
+| `feat/article-series-navigation` | 39 / 127 | Articles et navigation repris dans `main` ; ne pas fusionner cette branche ancienne. |
+
+Ces branches sont candidates à la suppression après dernier contrôle des PR et références. Aucune suppression n'est effectuée par cette mise à jour. La branche de brouillon Jour 1 n'est pas à supprimer tant que le travail éditorial n'est pas terminé.
+
+### Contrôles encore nécessaires
+
+1. Vérifier le rendu Quarto/Astro du brouillon Jour 1, notamment les SVG sur petit écran, le contraste, le défilement clavier et le temps de lecture.
+2. Effectuer la revue scientifique et pédagogique du brouillon avant toute substitution de la page publique.
+3. Vérifier l'état final des branches et PR avant leur suppression ; les comparaisons de commits ne remplacent pas ce contrôle.
