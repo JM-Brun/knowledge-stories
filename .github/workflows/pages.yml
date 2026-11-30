@@ -70,7 +70,7 @@ jobs:
               code-copy: true
               lang: fr
           YAML
-          quarto render "$preview_dir"
+          (cd "$preview_dir" && quarto render)
           preview_html="$preview_dir/site/day-01-editorial-preview.html"
           test -s "$preview_html"
           grep -q 'Du construit à la cible individuelle du modèle' "$preview_html"
