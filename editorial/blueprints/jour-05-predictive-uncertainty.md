@@ -25,25 +25,25 @@ L'entropie prédictive décrit la dispersion d'une distribution ; elle n'identif
 `h(p)=-p\log_2(p)-(1-p)\log_2(1-p)`.
 
 Valeurs de contrôle :
-- (h(0.5)=1) bit ;
-- (h(0.9)approx0.468996) bit ;
-- (h(0.99)approx0.080793) bit ;
-- (h(1)=0).
+- $h(0.5)=1$ bit ;
+- $h(0.9)\approx0.468996$ bit ;
+- $h(0.99)\approx0.080793$ bit ;
+- $h(1)=0$.
 
-La courbe doit illustrer la symétrie et le maximum à (p=0.5), sans suggérer que la concentration mesure la justesse.
+La courbe doit illustrer la symétrie et le maximum à $p=0.5$, sans suggérer que la concentration mesure la justesse.
 
 ### 2. Désaccord entre deux modèles
 
 Avec deux modèles équiprobables :
-- modèle 1 : ((0.99,0.01)) ;
-- modèle 2 : ((0.01,0.99)) ;
-- prédiction moyenne : ((0.5,0.5)).
+- modèle 1 : $(0.99,0.01)$ ;
+- modèle 2 : $(0.01,0.99)$ ;
+- prédiction moyenne : $(0.5,0.5)$.
 
-La moyenne a une entropie de 1 bit. L'entropie conditionnelle moyenne est (h(0.99)approx0.080793) bit, d'où (I(Y;M)approx0.919207) bit.
+La moyenne a une entropie de 1 bit. L'entropie conditionnelle moyenne est $h(0.99)\approx0.080793$ bit, d'où $I(Y;M)\approx0.919207$ bit.
 
-Dans le cas où les deux modèles prédisent ((0.5,0.5)), l'entropie prédictive reste 1 bit mais l'information mutuelle vaut 0.
+Dans le cas où les deux modèles prédisent $(0.5,0.5)$, l'entropie prédictive reste 1 bit mais l'information mutuelle vaut 0.
 
-**Précaution :** (M) désigne ici le modèle tiré avec les poids fixés et (Y) une classe tirée selon sa distribution. Cette information mutuelle résume le désaccord des distributions prédictives dans cet ensemble fini ; elle ne constitue pas une mesure absolue de l'ignorance réelle.
+**Précaution :** $M$ désigne ici le modèle tiré avec les poids fixés et $Y$ une classe tirée selon sa distribution. Cette information mutuelle résume le désaccord des distributions prédictives dans cet ensemble fini ; elle ne constitue pas une mesure absolue de l'ignorance réelle.
 
 ### 3. Concentration et calibration
 
@@ -53,7 +53,7 @@ Exemple contrôlable : 100 observations, chacune prédite positive à (p=0.9), a
 - Fréquence observée dans le groupe : 0.5 ; écart à la probabilité annoncée : 0.4.
 - Brier moyen : (0.5(0.9-1)^2+0.5(0.9-0)^2=0.41).
 - Log-loss moyenne (nats) : (-0.5ln(0.9)-0.5ln(0.1)approx1.204).
-- Référence (p=0.5) : Brier (=0.25), log-loss (=ln 2approx0.693).
+- Référence $p=0.5$ : Brier (=0.25), log-loss (=ln 2approx0.693).
 
 Ce mini-exemple illustre un groupe de prédictions et ne remplace pas une évaluation de calibration sur validation représentative. Il ne faut pas confondre calibration, discrimination et qualité globale.
 
