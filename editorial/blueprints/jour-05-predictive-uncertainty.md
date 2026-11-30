@@ -98,3 +98,17 @@ Un premier rendu Quarto isolé a réussi dans le run [46439498762](https://githu
 Cette première prévisualisation précède l'ajout du conteneur défilable mobile. La version courante ajoute `.diagram-scroll`, `role="region"` et `tabindex="0"` ; une nouvelle exécution CI doit confirmer le rendu de cette version. L'inspection visuelle dans un navigateur, le test réel du défilement mobile, la navigation clavier et les technologies d'assistance restent à faire.
 
 Le build Quarto et les contrôles qualité de la PR #297 ont réussi. Aucun déploiement public de contenu J05 n'a été effectué.
+
+
+### Rendu privé avec conteneur mobile — validé le 30 novembre 2026
+
+Le second rendu Quarto a réussi dans le run [46440374892](https://github.com/JM-Brun/knowledge-stories/actions/runs/46440374892). L'artefact [day-05-editorial-preview](https://github.com/JM-Brun/knowledge-stories/actions/runs/46440374892/artifacts/15388014533) expire le 7 décembre 2026.
+
+Le HTML généré confirme :
+- locale française et chargement de MathJax ;
+- 12 blocs de mathématiques affichés et 21 expressions inline ;
+- un SVG avec `title`, `desc` et `aria-labelledby` ;
+- un conteneur `.diagram-scroll` avec `role="region"` et `tabindex="0"` ;
+- présence des résultats numériques du Brier, de la log-loss et de l'information mutuelle.
+
+Le build Quarto, la validation du calendrier et les contrôles qualité CI ont réussi. L'artefact reste un aperçu statique : aucune capture navigateur n'a été validée. Le défilement tactile réel, le parcours clavier et les technologies d'assistance restent à tester manuellement.
