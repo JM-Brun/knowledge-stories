@@ -11,9 +11,7 @@ status: "draft"
 
 ## Une œuvre est-elle bonne parce qu'on la regarde longtemps ?
 
-Imaginons qu'une plateforme veuille repérer les œuvres les plus appréciées. Elle dispose d'une mesure facile à collecter : le temps passé devant chaque œuvre. Plus les spectateurs regardent longtemps, plus le score d'engagement augmente. Mais ce score mesure-t-il la qualité artistique ?
-
-Un film peut retenir longtemps l'attention parce qu'il est captivant. Il peut aussi la retenir parce qu'il est confus, parce que le spectateur attend une résolution ou parce qu'il est difficile de s'en détacher. À l'inverse, une œuvre brève peut laisser une impression durable. Le temps de visionnage renseigne sur un comportement ; il ne résume pas à lui seul la valeur artistique.
+Imaginons qu'une plateforme classe les œuvres selon le temps passé devant chacune. Plus les spectateurs regardent longtemps, plus le score d'engagement augmente. Mais ce score mesure-t-il la qualité artistique ? Un film peut retenir l'attention parce qu'il est captivant, mais aussi parce qu'il est confus ou difficile à quitter. Une œuvre brève peut, à l'inverse, laisser une impression durable. Le temps de visionnage renseigne sur un comportement ; il ne résume pas la valeur artistique.
 
 C'est le problème que C. Thi Nguyen met en scène dans *The Limits of Data* à partir d'une anecdote rapportée autour de Netflix et de l'engagement. Il ne s'agit pas d'un audit de la plateforme ni d'une preuve sur tous les systèmes de recommandation. L'exemple sert à poser une question plus générale : que se passe-t-il lorsqu'une mesure disponible prend la place d'une réalité plus riche ?
 
@@ -21,11 +19,11 @@ La difficulté ne vient pas seulement d'une erreur de calcul. Elle apparaît dè
 
 ## Pourquoi transformer le monde en nombres ?
 
-Une institution doit souvent comparer des situations qu'elle ne peut pas examiner une par une. Une université accueille des milliers d'étudiants ; un hôpital suit des services et des patients différents ; une administration répartit des ressources entre des territoires. Pour coordonner ces activités, elle a besoin d'informations qui circulent.
+Une institution doit comparer des situations nombreuses et hétérogènes : parcours étudiants, services hospitaliers ou territoires. Pour coordonner ces activités, elle a besoin d'informations qui circulent.
 
-Une note se compare plus facilement qu'un commentaire détaillé. Un taux se reporte dans un tableau, se suit d'une année à l'autre et se rassemble avec d'autres taux. Une catégorie stable permet de compter des cas et de produire des statistiques. La standardisation rend donc possibles la comparaison, la coordination et le contrôle à grande échelle.
+Une note se compare plus facilement qu'un commentaire détaillé ; un taux se suit dans le temps et s'agrège. Une catégorie stable permet de compter et de comparer. La standardisation rend ainsi possibles coordination et contrôle à grande échelle.
 
-Mais ce gain a un coût. Pour qu'une information voyage, il faut la détacher d'une partie de son contexte. Une note conserve un résultat synthétique ; elle ne transporte pas nécessairement les explications d'un enseignant, les progrès d'un étudiant, les circonstances d'une évaluation ou les compétences particulières mobilisées. Deux notes identiques peuvent correspondre à des situations très différentes.
+Mais une information portable est détachée d'une partie de son contexte. Une note ne transporte pas nécessairement les explications de l'enseignant, les progrès de l'étudiant ou les circonstances de l'évaluation. Deux notes identiques peuvent donc recouvrir des situations différentes.
 
 Cela ne signifie pas que la note est inutile. Elle peut répondre à une question précise, par exemple comparer des résultats selon un protocole donné. Le problème commence lorsqu'on lui demande de représenter tout ce que l'on voulait initialement comprendre.
 
@@ -35,7 +33,7 @@ Cela ne signifie pas que la note est inutile. Elle peut répondre à une questio
 
 La standardisation ne concerne pas seulement les formats de données. Elle concerne aussi les procédures qui produisent les mesures.
 
-Nguyen reprend l'idée d'**objectivité mécanique** : une procédure est conçue pour que plusieurs opérateurs formés obtiennent des résultats comparables en appliquant les mêmes règles. Cette reproductibilité est précieuse. Elle réduit la dépendance à l'appréciation personnelle, facilite les contrôles et permet de traiter un grand nombre de cas.
+Nguyen reprend l'idée d'**objectivité mécanique** : plusieurs opérateurs formés appliquent les mêmes règles et obtiennent des résultats comparables. Cette reproductibilité réduit la dépendance à l'appréciation personnelle et facilite les contrôles.
 
 Mais trois propriétés doivent rester distinctes :
 
@@ -43,17 +41,15 @@ Mais trois propriétés doivent rester distinctes :
 - **Exactitude** : le résultat est-il proche de la valeur ou de la réalité que l'on cherche à caractériser ?
 - **Pertinence** : la mesure porte-t-elle sur la bonne propriété pour la décision envisagée ?
 
-Une procédure peut être parfaitement reproductible sans mesurer la dimension la plus pertinente. Une règle d'âge légal, par exemple, est simple à appliquer : à partir d'une date donnée, une personne entre dans une catégorie administrative. Cette règle rend la décision uniforme. Elle ne prétend pas mesurer précisément la maturité de chaque individu.
-
-Le choix d'une règle n'est donc pas automatiquement une erreur. Il peut être justifié par des raisons pratiques, juridiques ou politiques. Il faut simplement éviter de confondre la stabilité de la procédure avec une vérité exhaustive sur les personnes ou les situations qu'elle classe.
+Une règle d'âge légal est simple à appliquer et rend la décision uniforme ; elle ne mesure pas pour autant la maturité de chaque individu. Ce choix peut être justifié par des raisons pratiques ou juridiques. Il faut seulement éviter de confondre stabilité de la procédure et vérité exhaustive sur les personnes.
 
 ## Les catégories décident aussi de ce qui reste visible
 
 Avant de calculer un indicateur, il faut décider quelles catégories utiliser. Cette étape semble parfois purement technique : choisir des libellés, définir des classes, organiser une nomenclature. Pourtant, ces choix déterminent les différences que les données pourront conserver.
 
-Une classification du recensement rend certaines caractéristiques de la population comptables et comparables. Une nomenclature médicale permet de regrouper des diagnostics et d'organiser des soins ou des statistiques. Dans les deux cas, les catégories rendent un travail collectif possible. Mais leur granularité détermine aussi ce qui sera distingué, regroupé ou laissé sans case adaptée.
+Les catégories du recensement rendent certaines caractéristiques comptables ; une nomenclature médicale regroupe des diagnostics. Ces classifications rendent un travail collectif possible, mais leur granularité détermine aussi ce qui sera distingué, regroupé ou laissé sans case adaptée.
 
-Si deux situations différentes entrent dans la même catégorie, elles deviennent indiscernables dans les tableaux qui utilisent cette classification. Si une situation n'a pas de catégorie prévue, elle peut être mal décrite, forcée dans une case approximative ou ne pas être enregistrée.
+Deux situations regroupées dans une même catégorie deviennent indiscernables dans les tableaux ; une situation sans case adaptée risque d'être mal décrite ou de ne pas être enregistrée.
 
 La classification ne se contente donc pas de ranger une réalité déjà découpée. Elle contribue à fixer les distinctions que l'institution saura reconnaître. Nguyen s'appuie notamment sur les travaux de Geoffrey Bowker et Susan Leigh Star pour souligner les conséquences sociales des systèmes de catégories.
 
@@ -65,11 +61,11 @@ Le problème devient plus profond lorsque l'indicateur ne sert plus seulement à
 
 Prenons la réussite étudiante. Que signifie « réussir » à l'université ? Obtenir un diplôme ? Acquérir des connaissances ? Développer une capacité à travailler avec les autres ? Trouver un emploi ? Préserver sa santé et construire une expérience sociale enrichissante ?
 
-Il n'existe pas une seule réponse évidente. Les dimensions peuvent se compléter, mais elles ne sont pas interchangeables. Pourtant, un établissement qui veut suivre des milliers de parcours doit choisir des variables observables.
+Ces dimensions peuvent se compléter, mais elles ne sont pas interchangeables. Pour suivre des milliers de parcours, un établissement doit pourtant choisir des variables observables.
 
 Nguyen rapporte l'exemple d'un système de prédiction du succès étudiant dans lequel des objectifs administratifs comme la diplomation ou l'abandon auraient été privilégiés par rapport à la santé mentale et à la richesse de l'expérience sociale, avec des cibles définies par les administrateurs plutôt que par les étudiants. Il faut conserver cette attribution : la revue de Sina Fazelpour et David Danks, que Nguyen cite, confirme le problème général des objectifs institutionnels multiples et des choix de cibles, mais ne corrobore pas explicitement ces détails précis.
 
-Fazelpour et Danks montrent pourquoi la spécification de la cible est déjà une décision substantielle. Une université peut vouloir aider les étudiants, réduire les coûts liés aux abandons, améliorer sa réputation ou accroître ses financements. Ces objectifs ne conduisent pas nécessairement aux mêmes indicateurs. Traduire la notion de réussite en variables quantifiables — notes, reconnaissance des pairs, prestige de l'employeur ou salaire après le diplôme — exige des choix et des arbitrages.
+Fazelpour et Danks montrent que la spécification de la cible est déjà une décision substantielle. Une université peut vouloir aider les étudiants, réduire les coûts d'abandon, améliorer sa réputation ou obtenir des financements. Ces objectifs conduisent à des indicateurs différents. Traduire la réussite en variables — notes, reconnaissance des pairs, prestige de l'employeur ou salaire — exige donc des arbitrages.
 
 C'est ici qu'il faut distinguer quatre objets :
 
@@ -84,9 +80,7 @@ Lorsque le score est ensuite utilisé pour allouer des ressources ou orienter le
 
 ## Un score prédictif ne dit pas quelle action entreprendre
 
-Une dernière distinction est essentielle en machine learning : prédire un résultat n'est pas la même chose que savoir comment le modifier.
-
-Supposons qu'un modèle estime qu'un étudiant présente un risque élevé d'abandon. Cette prédiction peut aider à repérer une situation qui mérite de l'attention. Elle ne dit pas, à elle seule, quelle intervention sera efficace. Une variable peut être associée au risque sans être une cause sur laquelle il est possible d'agir. Modifier un prédicteur ne réduit donc pas nécessairement le risque.
+En machine learning, prédire un résultat ne dit pas comment le modifier. Un modèle peut estimer qu'un étudiant présente un risque élevé d'abandon et aider à repérer une situation à examiner. Mais une variable associée au risque n'est pas nécessairement une cause sur laquelle agir : modifier un prédicteur ne réduit pas automatiquement le risque.
 
 Fazelpour et Danks insistent sur cette différence entre prédiction et intervention. Le déploiement ajoute une autre difficulté : une décision prise à partir d'un score peut modifier les comportements et les données qui seront observés ensuite. Le modèle n'est plus seulement un observateur extérieur ; son usage participe à transformer la situation.
 
@@ -94,7 +88,7 @@ Il faut donc examiner la chaîne complète : ce qui est mesuré, la cible choisi
 
 ## Réintroduire ce que les chiffres ne montrent pas
 
-La conclusion n'est pas qu'il faudrait abandonner les données ou remplacer les nombres par des impressions. Les méthodes qualitatives et l'expertise locale ont elles aussi leurs biais, leurs angles morts et leurs risques de capture. Nguyen défend plutôt une vigilance sur les choix qui rendent les données possibles et une confrontation entre méthodes ayant des limites différentes.
+Il ne s'agit pas d'abandonner les données ni de remplacer les nombres par des impressions. Les méthodes qualitatives et l'expertise locale ont aussi leurs biais. Nguyen recommande plutôt d'examiner les choix qui rendent les données possibles et de confronter des méthodes aux limites différentes.
 
 Face à un indicateur, cinq questions permettent de commencer cet examen :
 
