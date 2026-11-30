@@ -102,7 +102,7 @@ La log-vraisemblance est donc strictement concave sur l'intervalle intérieur : 
 Avec sept piles sur dix :
 
 $$
-\widehat p_{MV}=\frac{7}{10}=0{,}7.
+\widehat p_{MV}=\frac{7}{10}=0,7.
 $$
 
 L'estimateur est simple. Il ne dit pas encore si dix observations suffisent pour distinguer un biais d'une fluctuation d'échantillonnage.
@@ -118,43 +118,43 @@ Comparons deux expériences :
 
 Dans les deux cas, la meilleure estimation au sens du maximum de vraisemblance est 0,7. Pourtant, cent lancers apportent davantage d'information que dix lancers sur la stabilité de cette estimation.
 
-On peut comparer la vraisemblance maximisée à celle de l'hypothèse d'équilibre $p=0{,}5$ :
+On peut comparer la vraisemblance maximisée à celle de l'hypothèse d'équilibre $p=0,5$ :
 
 $$
-R=\frac{L(\widehat p_{MV})}{L(0{,}5)}.
+R=\frac{L(\widehat p_{MV})}{L(0,5)}.
 $$
 
 Pour sept piles sur dix :
 
 $$
 R_{10}
-=\frac{0{,}7^7\,0{,}3^3}{0{,}5^{10}}
-\approx2{,}2769.
+=\frac{0,7^7\,0,3^3}{0,5^{10}}
+\approx2,2769.
 $$
 
 Pour soixante-dix piles sur cent :
 
 $$
 R_{100}
-=\frac{0{,}7^{70}\,0{,}3^{30}}{0{,}5^{100}}
-\approx3745{,}42.
+=\frac{0,7^{70}\,0,3^{30}}{0,5^{100}}
+\approx3745,42.
 $$
 
-Le même taux observé favorise beaucoup plus fortement le paramètre ajusté par rapport à $p=0{,}5$ dans la seconde expérience.
+Le même taux observé favorise beaucoup plus fortement le paramètre ajusté par rapport à $p=0,5$ dans la seconde expérience.
 
-Ce rapport est une comparaison de vraisemblances. Il ne signifie ni que $p=0{,}7$ est 3745 fois plus probable que $p=0{,}5$, ni que la probabilité que la pièce soit biaisée vaut une certaine fraction. Pour obtenir une probabilité sur le paramètre, il faudrait notamment spécifier un modèle bayésien et une loi a priori.
+Ce rapport est une comparaison de vraisemblances. Il ne signifie ni que $p=0,7$ est 3745 fois plus probable que $p=0,5$, ni que la probabilité que la pièce soit biaisée vaut une certaine fraction. Pour obtenir une probabilité sur le paramètre, il faudrait notamment spécifier un modèle bayésien et une loi a priori.
 
 ## Une autre question : le test binomial exact
 
 On peut maintenant formuler une question fréquentiste précise :
 
 $$
-H_0:p=0{,}5
+H_0:p=0,5
 \qquad\text{contre}\qquad
-H_1:p\neq0{,}5.
+H_1:p\neq0,5.
 $$
 
-Sous $H_0$ et sous l'hypothèse d'indépendance des lancers, le nombre de piles suit une loi binomiale de paramètres $n$ et $0{,}5$.
+Sous $H_0$ et sous l'hypothèse d'indépendance des lancers, le nombre de piles suit une loi binomiale de paramètres $n$ et $0,5$.
 
 La p-value mesure, en supposant $H_0$ vraie, la probabilité d'obtenir un résultat au moins aussi incompatible avec cette hypothèse que celui observé, selon la statistique et la convention bilatérale choisies. Pour lever toute ambiguïté, on retient ici la convention du test binomial exact bilatéral qui additionne les probabilités des résultats dont la probabilité sous $H_0$ est inférieure ou égale à celle du résultat observé.
 
