@@ -56,6 +56,7 @@ test("the 2026 calendar manifest defines 24 unique, dated days", () => {
     assert.ok(entry.destination);
     assert.ok(entry.summary.fr.trim());
     assert.ok(["published", "outline"].includes(entry.status));
+    assert.equal("themes" in entry, false, "theme membership is declared only on theme records");
   }
 });
 
@@ -74,9 +75,10 @@ test("calendar themes reference existing days and every day has a theme", () => 
     for (const day of theme.days) assert.ok(dayNumbers.has(day), `${theme.id} references missing day ${day}`);
   }
 
-  for (const day of manifest.days) {
-    assert.ok(day.themes.length > 0, `${day.id} must belong to at least one theme`);
-    for (const themeId of day.themes) assert.ok(themeIds.has(themeId), `${day.id} references unknown theme ${themeId}`);
+  const coveredDays = new Set(manifest.themes.flatMap(({ days }) => days));
+  assert.deepEqual([...coveredDays].sort((a, b) => a - b), [...dayNumbers].sort((a, b) => a - b));
+  for (const theme of manifest.themes) {
+    assert.equal(new Set(theme.days).size, theme.days.length, `${theme.id} must not repeat a day`);
   }
 });
 
@@ -91,6 +93,15 @@ test("published days and outlines have status-consistent destinations", () => {
         `https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-${day}.md`,
       );
     }
+  }
+});
+
+
+test("every editorial outline destination resolves to an existing skeleton", async () => {
+  const outlines = manifest.days.filter(({ status }) => status === "outline");
+  for (const entry of outlines) {
+    const day = String(entry.day).padStart(2, "0");
+    await readFile(new URL(`../editorial/calendar-2026/skeletons/jour-${day}.md`, import.meta.url), "utf8");
   }
 });
 

@@ -132,9 +132,6 @@
         "en": "Does the model see the building or the sensor?"
       },
       "destination": "days/jour-01.html",
-      "themes": [
-        "theme-01"
-      ],
       "summary": {
         "fr": "Répétabilité, justesse, biais de mesure et confusion entre site et capteur."
       }
@@ -149,9 +146,6 @@
         "en": "Are 50,000 responses better than 1,000?"
       },
       "destination": "days/jour-02.html",
-      "themes": [
-        "theme-01"
-      ],
       "summary": {
         "fr": "Population, échantillonnage et biais de sélection."
       }
@@ -166,10 +160,6 @@
         "en": "Four datasets, one regression line"
       },
       "destination": "days/jour-03.html",
-      "themes": [
-        "theme-01",
-        "theme-05"
-      ],
       "summary": {
         "fr": "Quartette d’Anscombe : des données différentes peuvent partager les mêmes statistiques et la même droite de régression."
       }
@@ -184,11 +174,6 @@
         "en": "When does covariance change the variance of a sum?"
       },
       "destination": "days/jour-04.html",
-      "themes": [
-        "theme-01",
-        "theme-02",
-        "theme-05"
-      ],
       "summary": {
         "fr": "Moments, covariance et dépendance."
       }
@@ -203,10 +188,6 @@
         "en": "Does predictive uncertainty mean the model doesn't know?"
       },
       "destination": "days/jour-05.html",
-      "themes": [
-        "theme-01",
-        "theme-02"
-      ],
       "summary": {
         "fr": "Entropie prédictive, entropie conditionnelle et information mutuelle."
       }
@@ -221,9 +202,6 @@
         "en": "When results reverse across groups"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-06.md",
-      "themes": [
-        "theme-02"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -238,9 +216,6 @@
         "en": "Two variables, the same information: what do their coefficients tell us?"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-07.md",
-      "themes": [
-        "theme-03"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -255,9 +230,6 @@
         "en": "Seven heads out of ten: is that enough to conclude?"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-08.md",
-      "themes": [
-        "theme-02"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -272,10 +244,6 @@
         "en": "What are we asking a model to do when we choose its loss?"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-09.md",
-      "themes": [
-        "theme-03",
-        "theme-06"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -290,9 +258,6 @@
         "en": "Why is the same step too large in one direction and too small in the other?"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-10.md",
-      "themes": [
-        "theme-03"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -307,9 +272,6 @@
         "en": "Paying for a simpler model"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-11.md",
-      "themes": [
-        "theme-06"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -324,10 +286,6 @@
         "en": "A stable model can be better than a precise one"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-12.md",
-      "themes": [
-        "theme-04",
-        "theme-06"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -342,9 +300,6 @@
         "en": "Learning by asking questions"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-13.md",
-      "themes": [
-        "theme-03"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -359,9 +314,6 @@
         "en": "Correcting errors, one tree at a time"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-14.md",
-      "themes": [
-        "theme-03"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -376,9 +328,6 @@
         "en": "The test must resemble the future"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-15.md",
-      "themes": [
-        "theme-04"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -393,9 +342,6 @@
         "en": "The perfect score hiding leakage"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-16.md",
-      "themes": [
-        "theme-04"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -410,10 +356,6 @@
         "en": "99% accuracy: a good model or the wrong problem?"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-17.md",
-      "themes": [
-        "theme-04",
-        "theme-06"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -428,10 +370,6 @@
         "en": "When does 80% really mean 80%?"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-18.md",
-      "themes": [
-        "theme-02",
-        "theme-04"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -446,10 +384,6 @@
         "en": "Is a 0.3-point gain real?"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-19.md",
-      "themes": [
-        "theme-02",
-        "theme-04"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -464,10 +398,6 @@
         "en": "What actually improved the model?"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-20.md",
-      "themes": [
-        "theme-04",
-        "theme-06"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -482,10 +412,6 @@
         "en": "Can we simplify data without losing its structure?"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-21.md",
-      "themes": [
-        "theme-01",
-        "theme-05"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -500,9 +426,6 @@
         "en": "Can we discover groups without knowing the answers?"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-22.md",
-      "themes": [
-        "theme-05"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -517,9 +440,6 @@
         "en": "Why is forecasting a time series different from predicting randomly shuffled rows?"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-23.md",
-      "themes": [
-        "theme-05"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }
@@ -534,9 +454,6 @@
         "en": "Does a good prediction lead to a good decision?"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-24.md",
-      "themes": [
-        "theme-06"
-      ],
       "summary": {
         "fr": "Squelette éditorial à développer."
       }

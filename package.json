@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --test"
+    "test": "node --test",
+    "calendar:generate": "node calendar/scripts/generate-calendar.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.0",
