@@ -1,0 +1,432 @@
+---
+title: "Le modèle voit-il le bâtiment ou le capteur ?"
+subtitle: "Jour 1 · Quand le plan de mesure décide de ce que les données permettent d'apprendre"
+description: "Deux bâtiments semblent différer. Mais si chacun utilise un capteur différent, les données permettent-elles vraiment d'attribuer l'écart au bâtiment ?"
+---
+
+<div class="story-meta" aria-label="Informations de lecture">
+<span>12–14 min</span><span>Statistique · Métrologie · Design expérimental</span><span>Sans prérequis</span>
+</div>
+
+<div class="story-promise">
+<strong>L'alerte est tombée à 9 h 12 : le bâtiment B est plus froid que le bâtiment A.</strong>
+<p>L'équipe s'apprête à modifier le chauffage. Mais chaque bâtiment est équipé d'un capteur différent. On ne sait donc pas encore ce qui explique l'écart signalé par le modèle : une température réellement plus basse dans le bâtiment B, ou un décalage entre les indications des deux capteurs. Les données permettent-elles de trancher ?</p>
+</div>
+
+<nav class="story-route" aria-label="Les quatre étapes de l'enquête">
+  <a href="#premier-signal"><span>01</span><strong>Le signal</strong></a>
+  <a href="#verification-capteurs"><span>02</span><strong>La mesure</strong></a>
+  <a href="#confusion-effets"><span>03</span><strong>La confusion</strong></a>
+  <a href="#plan-croise"><span>04</span><strong>Le croisement</strong></a>
+</nav>
+
+## Le modèle a trouvé un écart. Mais entre quoi et quoi ? {#premier-signal}
+
+Un modèle de suivi énergétique signale que le bâtiment B est plus froid que le bâtiment A. L'écart observé est de 0,5 °C. L'équipe envisage de modifier le chauffage. Le modèle ne reçoit pas directement la température réelle : il exploite les indications produites par les capteurs.
+
+Un détail mérite pourtant attention : le bâtiment A est équipé du capteur S1, le bâtiment B du capteur S2. Chaque capteur est toujours associé au même bâtiment.
+
+Le modèle compare donc simultanément deux dimensions :
+
+- deux bâtiments, qui peuvent réellement avoir des températures différentes ;
+- deux capteurs, qui peuvent afficher des valeurs différentes lorsqu'ils mesurent une même température.
+
+**La question n'est pas encore de savoir quel bâtiment est le plus froid. Elle est de savoir si les données permettent de le déterminer.**
+
+<figure class="story-hero">
+<div class="story-hero-top"><span class="eyebrow">LE SIGNAL DU MODÈLE</span><span class="status-pill">Alerte à vérifier</span></div>
+<img class="story-scene" src="images/jour-01-scene.svg" alt="Deux bâtiments stylisés : le bâtiment A est mesuré par le capteur S1 qui indique 20,0 °C ; le bâtiment B est mesuré par S2 qui indique 19,5 °C. Les deux facteurs changent simultanément.">
+<div class="story-hero-verdict"><span>−0,5 °C</span><span>Écart observé : B paraît plus froid</span></div>
+<figcaption>Le modèle compare deux bâtiments, mais aussi deux systèmes de mesure. À ce stade, impossible de savoir lequel explique l'écart.</figcaption>
+</figure>
+
+<div class="story-question"><span class="story-question-mark">?</span><div><strong>La décision est-elle justifiée ?</strong><p>Avant de modifier le chauffage, il faut comprendre quelles températures les capteurs ont relevées et dans quelle mesure leurs indications sont comparables.</p></div></div>
+
+<details class="story-pause">
+<summary>Faites une première hypothèse : d'où peut venir l'écart de 0,5 °C ?</summary>
+<div class="pause-content">
+<p>Deux explications sont compatibles avec ce premier constat :</p>
+<ul>
+<li>le bâtiment B est réellement plus froid ;</li>
+<li>le capteur S2 affiche une valeur inférieure à celle affichée par S1, alors qu'ils mesurent la même température.</li>
+</ul>
+<p>Les deux mécanismes peuvent aussi coexister. La suite de l'enquête doit produire une comparaison qui les distingue — pas simplement accumuler des relevés.</p>
+</div>
+</details>
+
+<aside class="editorial-note">Les nombres de cette enquête sont construits pour illustrer le raisonnement ; ils ne proviennent pas d'une campagne de mesure réelle.</aside>
+
+## Première vérification : les capteurs disent-ils la même chose dans les mêmes conditions ? {#verification-capteurs}
+
+L'équipe place les deux capteurs côte à côte dans un environnement stabilisé. Une référence étalonnée indique 20,00 °C ; son incertitude est documentée.
+
+<div class="sensor-showcase measurement-checks">
+<div class="sensor-gallery">
+<div class="sensor-card sensor-a">
+<span class="sensor-kicker">Système de mesure 01</span>
+<h4>Capteur S1</h4>
+<strong class="sensor-reading">20,0 <small>°C</small></strong>
+<div class="sensor-observations"><span>20,1</span><span>20,0</span><span>19,9</span></div>
+<p class="sensor-limit">Moyenne des trois indications</p>
+</div>
+<div class="sensor-card sensor-b">
+<span class="sensor-kicker">Système de mesure 02</span>
+<h4>Capteur S2</h4>
+<strong class="sensor-reading">19,0 <small>°C</small></strong>
+<div class="sensor-observations"><span>19,1</span><span>19,0</span><span>18,9</span></div>
+<p class="sensor-limit">Moyenne des trois indications</p>
+</div>
+</div>
+<div class="sensor-difference"><span class="difference-value">−1,0 °C</span><span>Écart entre les moyennes, dans cet essai</span></div>
+<p class="sensor-caption">Trois relevés côte à côte autour d'une référence de 20,00 °C. Les valeurs individuelles restent visibles : l'écart moyen ne doit pas masquer la faible taille de l'essai.</p>
+</div>
+
+<figure class="comparison-figure">
+<div class="diagram-scroll" role="region" tabindex="0" aria-label="Comparaison des indications des capteurs S1 et S2 sur un même axe de température">
+<img src="images/jour-01-comparaison-reference.svg" alt="Diagramme de points sur un axe commun : S1 indique 19,9, 20,0 et 20,1 degrés ; S2 indique 18,9, 19,0 et 19,1 degrés. Les deux séries ont une étendue observée de 0,2 degré, mais S2 est décalé d'un degré vers les températures plus basses par rapport à S1 et à la référence 20,00 degrés.">
+</div>
+<figcaption>Les points montrent les six indications, pas une distribution théorique. Dans cet essai seulement, les deux capteurs ont la même étendue observée (0,2 °C) ; leurs moyennes sont séparées de 1,0 °C.</figcaption>
+</figure>
+
+Dans cette série, les indications des deux capteurs présentent la même étendue observée : 0,2 °C. Pourtant, leurs moyennes diffèrent d'un degré. Dans ces conditions, S2 affiche une température inférieure d'environ 1 °C à celle affichée par S1.
+
+<div class="story-insight">
+<span class="eyebrow">CE QUE L'ESSAI NOUS APPREND — ET CE QU'IL NE NOUS APPREND PAS</span>
+<div class="insight-pair">
+<div><strong class="insight-positive">Indice obtenu</strong><p>À température de référence et dans les conditions de cet essai, S2 affiche une température inférieure d'environ 1 °C à celle affichée par S1.</p></div>
+<div><strong class="insight-caution">Question ouverte</strong><p>Nous n'avons pas encore mesuré les deux capteurs dans les bâtiments réels. L'écart observé ne suffit donc pas à corriger la comparaison entre A et B.</p></div>
+</div>
+</div>
+
+Cette comparaison apporte un indice important, mais sa portée reste limitée :
+
+- trois relevés ne suffisent pas à caractériser complètement la répétabilité d'un instrument ;
+- un essai autour de 20 °C ne démontre pas que le décalage reste constant à d'autres températures ;
+- l'incertitude de la référence n'est pas, à elle seule, l'incertitude complète de la comparaison.
+
+On peut donc dire que, dans cet essai, S2 affiche une température inférieure d'environ 1 °C à celle affichée par S1. Au sens du [VIM (2.18)](https://jcgm.bipm.org/vim/fr/2.18.html), le biais de mesure est une estimation d'une erreur systématique. Mais cet essai ne suffit pas à établir une correction universelle de −1 °C : il faudrait caractériser l'écart sur la plage utile, dans les conditions d'emploi, et tenir compte de l'incertitude de la correction. **Un écart observé n'est pas encore une fonction d'étalonnage.**
+
+La distinction utile pour la suite est simple : **la dispersion des indications répétées et leur proximité avec une référence sont deux propriétés différentes**. Un essai autour de 20 °C ne décrit pas toute la plage d'utilisation. Les principaux termes métrologiques employés ici sont récapitulés ci-dessous.
+
+<details class="story-pause">
+<summary>Zoom métrologie : le vocabulaire du VIM appliqué à cet essai</summary>
+<div class="pause-content">
+<table>
+<thead>
+<tr><th>Notion</th><th>VIM</th><th>Ce que dit l'essai</th></tr>
+</thead>
+<tbody>
+<tr><td>Fidélité</td><td><a href="https://jcgm.bipm.org/vim/fr/2.15.html">2.15</a></td><td>Les trois indications de chaque capteur s'étendent sur 0,2 °C : elles sont proches les unes des autres dans cet essai, sans suffire à caractériser la fidélité de l'instrument.</td></tr>
+<tr><td>Répétabilité</td><td><a href="https://jcgm.bipm.org/vim/fr/2.21.html">2.21</a></td><td>Cas particulier de la fidélité sous des conditions définies : trois relevés donnent seulement une indication très limitée de la répétabilité.</td></tr>
+<tr><td>Justesse</td><td><a href="https://jcgm.bipm.org/vim/fr/2.14.html">2.14</a></td><td>S2 indique 19,0 °C pour une référence de 20,00 °C : l'écart observé invite à examiner sa justesse. Pour conclure, il faut toutefois tenir compte de l'incertitude associée à la référence et aux indications du capteur.</td></tr>
+<tr><td>Exactitude</td><td><a href="https://jcgm.bipm.org/vim/fr/2.13.html">2.13</a></td><td>Notion globale et qualitative : trois relevés ne permettent de déclarer aucun des deux capteurs « exact ».</td></tr>
+<tr><td>Incertitude de mesure</td><td><a href="https://jcgm.bipm.org/vim/fr/2.26.html">2.26</a></td><td>L'incertitude de la référence ne suffit pas à caractériser l'incertitude de la comparaison S1–S2 : il faut aussi tenir compte des incertitudes associées aux indications des deux capteurs et des conditions de mesure.</td></tr>
+<tr><td>Étalonnage</td><td><a href="https://jcgm.bipm.org/vim/fr/2.39.html">2.39</a></td><td>Une comparaison ponctuelle à 20 °C n'est pas un étalonnage : aucune fonction de correction valable sur toute la plage.</td></tr>
+<tr><td>Traçabilité métrologique</td><td><a href="https://jcgm.bipm.org/vim/fr/2.41.html">2.41</a></td><td>La référence doit être rattachée à une chaîne documentée d'étalonnages pour que l'écart soit interprétable.</td></tr>
+</tbody>
+</table>
+<p>Pour l'enquête, retenez simplement : une référence et son incertitude doivent être documentées, et l'essai doit couvrir le domaine d'utilisation.</p>
+</div>
+</details>
+
+## Pourquoi répéter davantage ne corrige pas le décalage
+
+Un modèle minimal permet de séparer les deux contributions :
+
+$$
+X_i = \theta + b + \varepsilon_i
+$$
+
+- $\theta$ est la température recherchée ;
+- $b$ est le décalage propre au système de mesure, supposé constant pendant la série ;
+- $\varepsilon_i$ représente les fluctuations aléatoires.
+
+Supposons que $\theta$ et $b$ restent constants et que les erreurs aléatoires soient indépendantes, centrées et de variance $\sigma^2$. La moyenne de $n$ mesures vérifie alors :
+
+$$
+\mathbb{E}[\overline X_n] = \theta+b,
+\qquad
+\operatorname{Var}(\overline X_n)=\frac{\sigma^2}{n}.
+$$
+
+Augmenter $n$ réduit la variabilité de la moyenne sous ces hypothèses. Mais son espérance reste $\theta+b$ : **la répétition ne retire pas le décalage systématique**.
+
+<figure class="insight-figure">
+<div class="insight-columns">
+<div><span class="insight-kicker">CE QUE FAIT LA RÉPÉTITION</span><strong class="insight-good">La dispersion diminue</strong><p>La moyenne devient plus stable si les erreurs sont indépendantes.</p></div>
+<div><span class="insight-kicker">CE QU'ELLE NE FAIT PAS</span><strong class="insight-bad">Le biais reste</strong><p>La moyenne reste centrée sur θ + b : le décalage systématique b demeure.</p></div>
+</div>
+<figcaption>Plus de mesures peuvent réduire l'incertitude aléatoire ; elles ne corrigent pas automatiquement une erreur systématique.</figcaption>
+</figure>
+
+Cette formule dépend de l'indépendance. Des mesures rapprochées dans le temps peuvent être autocorrélées ; dans ce cas, la variance de la moyenne n'est généralement plus $\sigma^2/n$. Cette limite rappelle qu'un grand nombre de lignes n'est pas nécessairement un grand nombre d'informations indépendantes.
+
+<details class="story-pause">
+<summary>Expérience de pensée : que changent 1 000 répétitions de chaque mesure initiale ?</summary>
+<div class="pause-content">
+<p>Elles peuvent rendre les moyennes de A–S1 et B–S2 beaucoup plus stables. Mais elles ne produisent toujours aucune observation de A–S2 ni de B–S1.</p>
+<p>Les moyennes deviennent plus stables ; la confusion entre bâtiment et capteur demeure. La prochaine étape doit faire varier les associations entre bâtiments et capteurs, pas simplement multiplier les relevés réalisés avec les mêmes associations.</p>
+</div>
+</details>
+
+Mais le problème du réseau de capteurs est plus profond encore : même si chaque capteur fournissait des milliers de mesures très stables, pourrait-on séparer l'effet du bâtiment de celui du capteur ?
+
+## Le vrai problème : deux effets parfaitement confondus {#confusion-effets}
+
+Notons $Y_{s,c}$ la température indiquée dans le bâtiment $s$ par le capteur $c$. Un modèle additif simple serait :
+
+$$
+Y_{s,c} = \mu + \alpha_s + \beta_c + \varepsilon_{s,c},
+$$
+
+où :
+
+- $\mu$ est un niveau de référence ;
+- $\alpha_s$ représente l'effet associé au bâtiment ;
+- $\beta_c$ représente le décalage associé au capteur ;
+- $\varepsilon_{s,c}$ regroupe les variations non expliquées.
+
+Ce modèle est une représentation de travail : les termes « effet du bâtiment » et « effet du capteur » désignent ici des contributions statistiques. Les nommer ainsi ne suffit pas à établir une interprétation causale. Celle-ci dépend aussi du protocole : conditions de mesure, période, emplacement et éventuelles différences entre sites.
+
+Or, dans le réseau initial, on n'observe que deux associations :
+
+| Bâtiment | Capteur utilisé | Observation |
+|---|---|---:|
+| A | S1 | 20,0 °C |
+| B | S2 | 19,5 °C |
+
+<figure class="design-figure initial-design">
+<div class="diagram-scroll" role="region" tabindex="0" aria-label="Matrice du plan initial : seules les associations A-S1 et B-S2 sont observées">
+<img src="images/jour-01-plan-initial.svg" alt="Matrice bâtiment par capteur : les cases A-S1 et B-S2 sont observées, tandis que A-S2 et B-S1 sont absentes. Il manque les comparaisons à bâtiment constant et à capteur constant.">
+</div>
+<figcaption>Schéma du plan de collecte, pas de mesures supplémentaires : les deux associations observées suivent toujours la même diagonale. Les deux autres combinaisons n'ont jamais été mesurées.</figcaption>
+</figure>
+
+La différence observée entre B et A vaut −0,5 °C. Mais, dans le modèle, elle correspond à :
+
+$$
+Y_{B,S2}-Y_{A,S1}
+= (\alpha_B-\alpha_A)+(\beta_{S2}-\beta_{S1})+\text{résidu}.
+$$
+
+Une seule différence mélange donc deux effets inconnus : celui du bâtiment et celui du capteur. Les données ne disent pas quelle part revient à chacun.
+
+Ce n'est pas un manque de puissance statistique. C'est un problème d'**identifiabilité** : le plan de collecte ne fournit pas les comparaisons nécessaires pour séparer les paramètres.
+
+<details class="story-pause">
+<summary>Pour aller plus loin : la même lecture en termes de rang de matrice</summary>
+<div class="pause-content">
+<p>En prenant A et S1 comme références, les colonnes représentent l'intercept, l'indicateur « bâtiment B » et l'indicateur « capteur S2 ». Le plan initial ne fournit que :</p>
+<pre>X_initial =
+[ 1  0  0 ]
+[ 1  1  1 ]</pre>
+<p>Le rang de cette matrice vaut 2 : elle ne fournit que deux colonnes indépendantes pour trois paramètres. Le rang est le nombre de colonnes linéairement indépendantes de la matrice ; il indique combien de directions de variation le plan permet de distinguer. Ici, les deux dernières colonnes sont identiques : chaque fois que l'on observe le bâtiment B, on observe aussi S2. C'est une <strong>colinéarité parfaite</strong> créée par le plan de collecte ; le terme « confusion » désigne ici cette impossibilité structurelle de séparer les contributions, pas une conclusion causale sur le bâtiment. Leurs effets ne peuvent donc pas être estimés séparément. Répéter les mêmes associations ajoute des lignes de même structure ; cela n'augmente pas le rang de la matrice et ne résout pas la confusion.</p>
+</div>
+</details>
+
+On peut exprimer la même impossibilité sans calculer de rang. Si l'on augmente l'effet attribué au bâtiment B de $\delta$ et que l'on diminue d'autant l'effet attribué au capteur S2, les deux valeurs prédites restent inchangées :
+
+$$
+(\alpha_B+\delta)+(\beta_{S2}-\delta)
+=\alpha_B+\beta_{S2}.
+$$
+
+Une infinité de couples d'effets permet donc de reproduire exactement les mêmes observations. Ce n'est pas seulement une estimation instable : les paramètres ne sont pas séparément déterminés par ces données.
+
+La question n'est donc pas de multiplier les répétitions, mais d'effectuer les deux comparaisons qui manquent.
+
+<details class="story-pause">
+<summary>Avant de découvrir le nouveau plan : quelles mesures manquent ?</summary>
+<div class="pause-content">
+<p>Il faut compléter les deux cases absentes : mesurer la température du bâtiment A avec S2 et celle du bâtiment B avec S1. On pourra ainsi comparer les capteurs dans un même bâtiment, puis les bâtiments avec un même capteur.</p>
+</div>
+</details>
+
+## Le croisement change la question — et renverse la conclusion {#plan-croise}
+
+Pour séparer les effets, il faut que chaque capteur mesure chaque bâtiment dans des conditions comparables. On obtient alors ce plan croisé :
+
+| Bâtiment | Capteur S1 | Capteur S2 |
+|---|---:|---:|
+| A | 20,0 °C | 19,0 °C |
+| B | 20,5 °C | 19,5 °C |
+
+<figure class="design-figure crossed-design">
+<div class="diagram-scroll" role="region" tabindex="0" aria-label="Matrice du plan croisé : les quatre associations entre bâtiments et capteurs sont observées">
+<img src="images/jour-01-plan-croise.svg" alt="Matrice bâtiment par capteur complète : les quatre associations A-S1, A-S2, B-S1 et B-S2 sont observées. Les contrastes par ligne comparent les capteurs à bâtiment constant ; les contrastes par colonne comparent les bâtiments à capteur constant.">
+</div>
+<figcaption>Les quatre cases sont maintenant observées. Les contrastes par ligne et par colonne apportent les comparaisons qui manquaient au plan initial ; leur interprétation comme effets principaux suppose l'additivité du modèle.</figcaption>
+</figure>
+
+<div class="contrast-board" role="group" aria-label="Contrastes calculés à partir des quatre mesures croisées">
+<div class="contrast-heading"><span class="eyebrow">LES QUATRE COMPARAISONS QUI DÉBLOQUENT L'ANALYSE</span><p>Chaque contraste maintient une dimension constante pendant que l'autre varie.</p></div>
+<div class="contrast-grid">
+<div class="contrast-card sensor-contrast"><span>À bâtiment A constant</span><strong>−1,0 °C</strong><small>S2 − S1</small></div>
+<div class="contrast-card sensor-contrast"><span>À bâtiment B constant</span><strong>−1,0 °C</strong><small>S2 − S1</small></div>
+<div class="contrast-card building-contrast"><span>Avec le capteur S1</span><strong>+0,5 °C</strong><small>B − A</small></div>
+<div class="contrast-card building-contrast"><span>Avec le capteur S2</span><strong>+0,5 °C</strong><small>B − A</small></div>
+</div>
+<div class="contrast-interpretation"><strong>Les deux contrastes se reproduisent.</strong> C'est la signature attendue d'un modèle additif dans cet exemple construit ; ce n'est pas encore une preuve générale d'absence d'interaction.</div>
+</div>
+
+<details class="story-pause">
+<summary>Pour aller plus loin : le rang du plan croisé</summary>
+<div class="pause-content">
+<p>Avec le même codage que précédemment, la matrice du plan croisé devient :</p>
+<pre>X_croisé =
+[ 1  0  0 ]
+[ 1  0  1 ]
+[ 1  1  0 ]
+[ 1  1  1 ]</pre>
+<p>Son rang vaut 3 : les trois colonnes sont indépendantes. Le plan fournit ainsi trois contributions indépendantes pour distinguer les trois paramètres du modèle additif. Les deux effets principaux peuvent alors être estimés séparément. <strong>L'identifiabilité ne garantit ni l'exactitude des mesures ni une faible incertitude sur les estimations</strong> : le rang garantit ici que les paramètres sont séparables dans le modèle, pas que les mesures sont exemptes de biais résiduel ou de défaut de protocole.</p>
+</div>
+</details>
+
+Le renversement peut se lire directement dans les nombres. La différence initialement observée mélange les deux effets :
+
+$$
+\underbrace{19{,}5-20{,}0}_{-0{,}5\;\text{°C observé}}
+=
+\underbrace{(20{,}5-20{,}0)}_{+0{,}5\;\text{°C bâtiment}}
++
+\underbrace{(19{,}5-20{,}5)}_{-1{,}0\;\text{°C capteur}}.
+$$
+
+Autrement dit, $-0{,}5 = +0{,}5 - 1{,}0$. Dans le modèle construit, la contribution attribuée au bâtiment B est de +0,5 °C, tandis que celle attribuée à S2 est de −1 °C. C'est cette seconde contribution qui inverse le signe de la comparaison naïve. Cette décomposition est exacte pour les nombres du tableau et le modèle posé ; elle ne constitue pas, à elle seule, une mesure indépendante de la différence de température entre les bâtiments.
+
+<section class="measurement-lab" data-measurement-lab aria-labelledby="measurement-lab-title">
+<div class="measurement-lab-heading">
+<span class="eyebrow">EXPÉRIENCE INTERACTIVE · MODÈLE ADDITIF</span>
+  <h3 id="measurement-lab-title">Un même écart peut cacher plusieurs histoires</h3>
+<p>Faites varier séparément l'écart réel entre bâtiments et le décalage du capteur S2 par rapport à S1. Le signal initial est la somme des deux.</p>
+</div>
+<div class="measurement-controls">
+  <label class="measurement-control">
+<span><strong>Effet du bâtiment</strong><output data-building-value>+0,5 °C</output></span>
+    <small>Température de B − température de A</small>
+    <input type="range" min="-2" max="2" step="0.1" value="0.5" data-building-effect aria-label="Effet du bâtiment, de moins 2 à plus 2 degrés">
+  </label>
+  <label class="measurement-control">
+<span><strong>Décalage du capteur</strong><output data-sensor-value>−1,0 °C</output></span>
+    <small>Indication de S2 − indication de S1 à température égale</small>
+    <input type="range" min="-2" max="2" step="0.1" value="-1" data-sensor-effect aria-label="Décalage du capteur, de moins 2 à plus 2 degrés">
+  </label>
+</div>
+<div class="measurement-equation" aria-live="polite">
+<div><span>Effet bâtiment</span><strong data-building-value>+0,5 °C</strong></div>
+<span class="measurement-operator">+</span>
+<div><span>Effet capteur</span><strong data-sensor-value>−1,0 °C</strong></div>
+<span class="measurement-operator">=</span>
+<div class="measurement-result"><span>Écart observé</span><strong data-observed-value>−0,5 °C</strong></div>
+</div>
+<p class="measurement-status" data-lab-status role="status">Même signal observé que dans l'enquête.</p>
+<div class="measurement-presets">
+<span>Comparer plusieurs explications du même signal :</span>
+  <button type="button" data-preset="0.5,-1">Scénario de l'enquête</button>
+  <button type="button" data-preset="-0.5,0">Autre explication</button>
+  <button type="button" data-preset="0,-0.5">Effets décalés</button>
+  <button type="button" data-preset="1.5,-2">Encore une autre</button>
+</div>
+<p class="measurement-footnote">Cette expérience illustre l'identifiabilité dans un modèle additif simplifié. Elle ne remplace pas le plan croisé : celui-ci apporte les observations nécessaires pour estimer séparément les deux effets.</p>
+</section>
+
+
+<figure class="reversal-figure">
+<span class="eyebrow">LE RENVERSEMENT</span>
+<div class="reversal-grid">
+<div class="reversal-side naive"><span>Lecture initiale</span><strong>−0,5 °C</strong><p>B semble plus froid</p></div>
+<div class="reversal-arrow" aria-hidden="true">→</div>
+<div class="reversal-side corrected"><span>Après séparation des effets</span><strong>+0,5 °C</strong><p>B est plus chaud dans l'exemple</p></div>
+</div>
+<figcaption>La conclusion change de signe quand on distingue l'effet du bâtiment du décalage du capteur. Ce n'est pas le modèle qui a changé : c'est l'information disponible.</figcaption>
+</figure>
+
+**Le décalage du capteur a inversé le signe de la conclusion.**
+
+Sous une hypothèse, le plan croisé permet d'identifier séparément les effets principaux : le décalage de chaque capteur doit être le même dans les deux bâtiments. C'est le modèle additif, sans interaction capteur × bâtiment. Il sépare les contributions dans ce modèle ; il ne démontre pas, à lui seul, que le bâtiment est la cause de la différence physique. Pour cette interprétation, il faut encore exclure les changements de période, d'emplacement et de conditions locales qui suivraient systématiquement un bâtiment.
+
+Une manière de rendre cette hypothèse visible consiste à comparer les écarts entre capteurs dans chaque bâtiment. Ici :
+
+$$
+\begin{aligned}
+\Delta_{A} &= 19{,}0-20{,}0=-1{,}0\;^\circ\mathrm C,\\
+\Delta_{B} &= 19{,}5-20{,}5=-1{,}0\;^\circ\mathrm C.
+\end{aligned}
+$$
+
+L'écart entre ces deux écarts — une différence de différences — vaut zéro dans le tableau construit. C'est ce que prédit le modèle sans interaction. Si les deux écarts différaient, cela pourrait signaler une interaction capteur × bâtiment, mais aussi du bruit de mesure ou une variation des conditions entre les relevés.
+
+Cette hypothèse doit donc être vérifiée, et non simplement posée comme acquise. Le montage, l'humidité, le rayonnement ou les conditions locales peuvent modifier différemment la réponse d'un capteur selon le site. **Avec une seule valeur par combinaison, on ne peut pas distinguer une interaction réelle de la variabilité aléatoire** : il faut des répétitions par combinaison pour estimer cette variabilité et évaluer les écarts au modèle additif. Le tableau illustre l'identification des effets principaux sous hypothèse ; il ne constitue pas une validation complète du modèle.
+
+<div class="interaction-warning">
+<span class="eyebrow">LE POINT DE VIGILANCE</span>
+<strong>Un plan croisé rend les effets principaux séparables ; il ne garantit pas que le modèle additif est vrai.</strong>
+<p>Si l'écart entre capteurs dépend du bâtiment, il existe une interaction capteur × bâtiment. Une seule observation par case ne permet pas de distinguer cette interaction du bruit. Il faut répéter les quatre combinaisons et contrôler les conditions expérimentales. Le contraste associé au bâtiment n'est pas automatiquement un effet causal : d'autres différences propres aux sites peuvent encore intervenir.</p>
+</div>
+
+En pratique, un plan croisé n'est informatif que si les conditions de comparaison sont maîtrisées. Il faut notamment :
+
+<ol class="field-protocol">
+<li><strong>Utiliser les deux capteurs dans chaque bâtiment.</strong><span>Réaliser les mesures sur des périodes aussi proches que possible.</span></li>
+<li><strong>Maîtriser les effets liés au temps.</strong><span>Synchroniser les relevés ou utiliser une référence commune ; randomiser ou alterner l'ordre d'utilisation des capteurs.</span></li>
+<li><strong>Stabiliser les conditions.</strong><span>Contrôler emplacement, orientation, temps de stabilisation et exposition au rayonnement.</span></li>
+<li><strong>Quantifier la variabilité.</strong><span>Répéter les quatre combinaisons afin d'estimer la variabilité et de rechercher une interaction.</span></li>
+</ol>
+
+Si les capteurs ne peuvent pas être déplacés, un dispositif de transfert ou une référence commune peut fournir les comparaisons qui manquent. Un croisement mal contrôlé ne résout pas le problème ; il le déplace.
+
+## Ce que cela change dans le travail d'un data scientist
+
+Dans cet exemple, chaque bâtiment est associé à un capteur différent. Le modèle peut alors utiliser le décalage propre au capteur comme indice indirect du bâtiment. Mais les données ne permettent pas de savoir si la prédiction repose sur une différence entre bâtiments ou sur le système de mesure.
+
+Une bonne performance prédictive dans ce plan ne suffit donc pas à valider l'interprétation de la variable ni à garantir que le modèle restera valable dans un autre contexte — autrement dit, sa **transportabilité** — notamment si les associations entre sites et capteurs changent. Le modèle peut produire de bonnes prédictions parce qu'il reconnaît indirectement le capteur, tout en attribuant à tort au bâtiment l'information qu'il en tire. La prédiction peut être utile dans le régime observé et fragile dès que le dispositif de mesure est remplacé ou redistribué.
+
+Trois stratégies ne sont pas équivalentes :
+
+1. **Ajouter des lignes sans changer le plan** réduit éventuellement la variabilité des moyennes, mais ne sépare pas les effets confondus.
+2. **Complexifier le modèle** ne crée pas les comparaisons absentes des données. Un algorithme plus flexible peut apprendre l'association observée sans pouvoir en identifier séparément les composantes.
+3. **Modifier le plan de collecte** — mesures croisées, référence commune ou observations communes entre groupes — apporte l'information qui manque, sous des conditions expérimentales explicites.
+
+Avant d'interpréter l'effet d'un site, demandez-vous donc :
+
+<div class="transfer-question"><span class="eyebrow">LA QUESTION À EMPORTER DANS VOS PROPRES DONNÉES</span><strong>Existe-t-il des observations qui permettent de comparer les groupes sans changer simultanément de système de mesure ?</strong><p>Si la réponse est non, la limite se situe dans le plan d'observation : organisez des mesures comparables entre groupes, utilisez une référence commune ou réalisez une expérience complémentaire. Un découpage train/test ou une nouvelle architecture ne réparera pas une non-identifiabilité déjà présente dans les données.</p></div>
+
+## La leçon de l'enquête
+
+Le modèle n'avait pas « mal calculé ». Il avait correctement exploité une association présente dans les données. Mais cette association ne permettait pas de répondre à la question que l'équipe lui posait. La limite se trouvait en amont de l'algorithme, dans le plan d'observation et dans l'interprétation demandée.
+
+Et le chauffage ? L'équipe a suspendu la modification. Dans le plan initial, les données ne permettaient pas de déterminer lequel des deux bâtiments était réellement le plus froid. Après le croisement, le modèle additif estime que la température du bâtiment B dépasse celle du bâtiment A de 0,5 °C. Avant d'en faire une conclusion opérationnelle, l'équipe doit encore vérifier que le protocole a neutralisé les différences de période et de conditions locales, et que l'hypothèse d'additivité est défendable.
+
+<div class="story-conclusion">
+<span class="eyebrow">À EMPORTER</span>
+<p class="conclusion-line">La quantité de données ne remplace pas l'information apportée par un bon plan de mesure.</p>
+<ul>
+<li>Une faible dispersion ne garantit pas la proximité avec la valeur recherchée.</li>
+<li>Répéter les mêmes associations ne sépare pas des effets confondus.</li>
+<li>Un plan croisé apporte les comparaisons manquantes, sous les hypothèses du modèle.</li>
+<li>L'identifiabilité est une propriété du couple <em>modèle + plan de collecte</em>, pas une qualité que l'on ajoute après coup avec un algorithme plus complexe. Et l'identifiabilité d'un paramètre n'est ni sa validité causale, ni la garantie d'une faible incertitude d'estimation.</li>
+</ul>
+</div>
+
+## Références et approfondissements
+
+- **[Vocabulaire international de métrologie — JCGM 200:2012](https://doi.org/10.59161/JCGM200-2012)** — définitions normatives ; consulter directement [2.13 — Exactitude](https://jcgm.bipm.org/vim/fr/2.13.html), [2.14 — Justesse](https://jcgm.bipm.org/vim/fr/2.14.html), [2.15 — Fidélité](https://jcgm.bipm.org/vim/fr/2.15.html), [2.18 — Biais de mesure](https://jcgm.bipm.org/vim/fr/2.18.html), [2.21 — Répétabilité](https://jcgm.bipm.org/vim/fr/2.21.html), [2.26 — Incertitude](https://jcgm.bipm.org/vim/fr/2.26.html), [2.39 — Étalonnage](https://jcgm.bipm.org/vim/fr/2.39.html) et [2.41 — Traçabilité métrologique](https://jcgm.bipm.org/vim/fr/2.41.html).
+- **[Guide pour l'expression de l'incertitude de mesure — JCGM 100:2008](https://doi.org/10.59161/JCGM100-2008F)** — pour approfondir l'évaluation et la combinaison des composantes d'incertitude. Le BIPM signale aussi l'[amendement 1:2026 sur la non-linéarité des modèles de mesure](https://doi.org/10.59161/PPDI3267), qui dépasse le cas additif illustré ici.
+- **[NIST Technical Note 1297](https://www.nist.gov/pml/nist-technical-note-1297)** — introduction opérationnelle à l'évaluation et à l'expression de l'incertitude.
+
+Les questions de réflexion et les exercices corrigés sont regroupés dans un [atelier séparé](../exercices/jour-01.html).
+
+<aside class="editorial-note">Rappel : les nombres de cette enquête sont illustratifs ; ils ne proviennent pas d'une campagne de mesure réelle.</aside>
+
+## Connexions
+
+- [Jour 2 — 50 000 réponses valent-elles mieux que 1 000 ?](jour-02.html) : une mesure peut être correcte, mais la population observée peut rester biaisée.
+- [Jour 4 — Quand la covariance change-t-elle la variance d'une somme ?](jour-04.html) : les dépendances entre observations modifient l'information apportée par les répétitions.
+
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="../index.html">← Le calendrier complet</a>
+<a href="jour-02.html">Jour 2 · 50 000 réponses valent-elles mieux que 1 000 ? →</a>
+</nav>
+
+<script type="module" src="../scripts/jour-01-interactive.js"></script>
