@@ -1,0 +1,108 @@
+---
+title: "Ce que les chiffres ne savent pas voir"
+subtitle: "Pourquoi rendre le monde mesurable, c'est aussi choisir ce qui compte"
+description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté."
+date: 2026-11-30
+category: "Data Science"
+status: "draft"
+---
+
+> **Question de départ** — Si un indicateur augmente, la valeur que nous cherchons à améliorer augmente-t-elle nécessairement avec lui ?
+
+## Une œuvre est-elle bonne parce qu'on la regarde longtemps ?
+
+Imaginons qu'une plateforme classe les œuvres selon le temps passé devant chacune. Plus les spectateurs regardent longtemps, plus le score d'engagement augmente. Mais ce score mesure-t-il la qualité artistique ? Un film peut retenir l'attention parce qu'il est captivant, mais aussi parce qu'il est confus ou difficile à quitter. Une œuvre brève peut, à l'inverse, laisser une impression durable. Le temps de visionnage renseigne sur un comportement ; il ne résume pas la valeur artistique.
+
+C'est le problème que C. Thi Nguyen met en scène dans *The Limits of Data* à partir d'une anecdote rapportée autour de Netflix et de l'engagement. Il ne s'agit pas d'un audit de la plateforme ni d'une preuve sur tous les systèmes de recommandation. L'exemple sert à poser une question plus générale : que se passe-t-il lorsqu'une mesure disponible prend la place d'une réalité plus riche ? ([Nguyen, ouverture, lignes 19–21](https://issues.org/limits-of-data-nguyen/))
+
+La difficulté ne vient pas seulement d'une erreur de calcul. Elle apparaît dès que nous choisissons ce que nous allons observer, les catégories dans lesquelles nous allons le ranger et l'indicateur auquel nous allons confier une décision. On peut organiser cette réflexion en trois filtres : décontextualiser les observations pour les rendre portables, les classer dans des catégories, puis convertir des valeurs en métriques. C'est l'architecture de l'argument de Nguyen, pas une taxonomie universelle de tous les problèmes de données.
+
+## Pourquoi transformer le monde en nombres ?
+
+Une institution doit comparer des situations nombreuses et hétérogènes : parcours étudiants, services hospitaliers ou territoires. Pour coordonner ces activités, elle a besoin d'informations qui circulent.
+
+Une note se compare plus facilement qu'un commentaire ; un taux se suit dans le temps et s'agrège. La standardisation rend possibles coordination et contrôle à grande échelle.
+
+Une information portable est détachée d'une partie de son contexte. Une note ne transporte pas nécessairement les explications de l'enseignant ou les circonstances de l'évaluation : deux notes identiques peuvent recouvrir des situations différentes.
+
+Cela ne signifie pas que la note est inutile. Elle peut répondre à une question précise, par exemple comparer des résultats selon un protocole donné. Le problème commence lorsqu'on lui demande de représenter tout ce que l'on voulait initialement comprendre.
+
+**Une donnée n'est pas le phénomène lui-même.** C'est une représentation construite pour un usage. Sa qualité dépend donc aussi de la question à laquelle on veut répondre. ([Nguyen, « Decontextualization », lignes 37–48](https://issues.org/limits-of-data-nguyen/))
+
+## Une règle reproductible est-elle nécessairement juste ?
+
+La standardisation ne concerne pas seulement les formats de données. Elle concerne aussi les procédures qui produisent les mesures.
+
+Nguyen reprend l'idée d'**objectivité mécanique** : plusieurs opérateurs formés appliquent les mêmes règles et obtiennent des résultats comparables. Cette reproductibilité réduit la dépendance à l'appréciation personnelle et facilite les contrôles. Il ne s'agit pas d'un quatrième filtre indépendant : c'est un mécanisme institutionnel lié à la décontextualisation. ([Nguyen, « Decontextualization », lignes 58–67](https://issues.org/limits-of-data-nguyen/))
+
+Mais trois propriétés doivent rester distinctes :
+
+- **Reproductibilité** : la procédure donne-t-elle des résultats comparables lorsqu'elle est répétée dans des conditions spécifiées ?
+- **Exactitude** : le résultat est-il proche de la valeur ou de la réalité que l'on cherche à caractériser ?
+- **Pertinence** : la mesure porte-t-elle sur la bonne propriété pour la décision envisagée ?
+
+Une règle d'âge légal est simple à appliquer et rend la décision uniforme ; elle ne mesure pas pour autant la maturité de chaque individu. Ce choix peut être justifié par des raisons pratiques ou juridiques. Il faut seulement éviter de confondre stabilité de la procédure et vérité exhaustive sur les personnes.
+
+## Les catégories décident aussi de ce qui reste visible
+
+Avant de calculer un indicateur, il faut décider quelles catégories utiliser. Cette étape semble parfois purement technique : choisir des libellés, définir des classes, organiser une nomenclature. Pourtant, ces choix déterminent les différences que les données pourront conserver.
+
+Les catégories du recensement rendent certaines caractéristiques comptables ; une nomenclature médicale regroupe des diagnostics. Ces classifications rendent un travail collectif possible, mais leur granularité détermine aussi ce qui sera distingué, regroupé ou laissé sans case adaptée.
+
+Deux situations regroupées dans une même catégorie deviennent indiscernables dans les tableaux ; une situation sans case adaptée risque d'être mal décrite ou de ne pas être enregistrée.
+
+La classification ne se contente donc pas de ranger une réalité déjà découpée. Elle contribue à fixer les distinctions que l'institution saura reconnaître. Nguyen s'appuie notamment sur les travaux de Geoffrey Bowker et Susan Leigh Star pour souligner les conséquences sociales des systèmes de catégories. ([Nguyen, « The politics of classification », lignes 69–87](https://issues.org/limits-of-data-nguyen/))
+
+Il ne s'agit pas de supprimer les classifications, mais de demander qui les définit, pour quel usage et avec quelles conséquences pour les situations mal représentées.
+
+## Quand l'indicateur devient la définition du succès
+
+Le problème s'aggrave lorsque l'indicateur guide les décisions, les ressources et les comportements. Nguyen nomme *value capture* le processus par lequel des valeurs importantes sont capturées par des métriques institutionnelles, puis diluées ou déformées. ([Nguyen, « Metrics and values », lignes 98–100](https://issues.org/limits-of-data-nguyen/))
+
+Prenons la réussite étudiante. Que signifie « réussir » à l'université ? Obtenir un diplôme ? Acquérir des connaissances ? Développer une capacité à travailler avec les autres ? Trouver un emploi ? Préserver sa santé et construire une expérience sociale enrichissante ?
+
+Ces dimensions ne sont pas interchangeables. Pour suivre des milliers de parcours, un établissement doit choisir des variables observables.
+
+Nguyen rapporte l'exemple d'un système de prédiction du succès étudiant dans lequel des objectifs administratifs comme la diplomation ou l'abandon auraient été privilégiés par rapport à la santé mentale et à la richesse de l'expérience sociale, avec des cibles définies par les administrateurs plutôt que par les étudiants. Il faut conserver cette attribution : la revue de Sina Fazelpour et David Danks, que Nguyen cite, confirme le problème général des objectifs institutionnels multiples et des choix de cibles, mais ne corrobore pas explicitement ces détails précis. ([Nguyen, « Metrics and values », lignes 100–107](https://issues.org/limits-of-data-nguyen/))
+
+Fazelpour et Danks montrent que la spécification de la cible est déjà une décision substantielle. Une université peut vouloir aider les étudiants, réduire les coûts d'abandon ou améliorer sa réputation. Ces objectifs conduisent à des indicateurs différents ; traduire la réussite en variables — notes, reconnaissance des pairs ou salaire — exige des arbitrages. ([Fazelpour & Danks, section 1, lignes 117–120 et section 3.1, lignes 150–159](https://doi.org/10.1111/phc3.12760))
+
+C'est ici qu'il faut distinguer quatre objets :
+
+1. **Le construit ou la valeur visée** : ce que l'on souhaite réellement comprendre ou favoriser, par exemple une réussite éducative riche et durable.
+2. **La variable observable** : ce qui est effectivement recueilli, par exemple une note ou le statut de diplomation.
+3. **Le proxy** : une variable utilisée pour renseigner indirectement le construit, par exemple le taux de diplomation comme indicateur partiel de réussite.
+4. **La cible du modèle** : la quantité que l'algorithme apprend à prédire ou à optimiser.
+
+Le taux de diplomation peut être utile pour certaines questions. Mais un modèle entraîné à le prédire apprend cette opérationnalisation particulière ; il ne découvre pas une définition neutre de la réussite.
+
+Lorsque le score guide les ressources et les pratiques, les acteurs peuvent adapter leur comportement à ce qui est mesuré. L'indicateur risque alors de devenir la définition pratique du succès, tandis que la valeur initialement visée pèse moins dans les décisions.
+
+## Un score prédictif ne dit pas quelle action entreprendre
+
+En machine learning, prédire un résultat ne dit pas comment le modifier. Un modèle peut estimer qu'un étudiant présente un risque élevé d'abandon et aider à repérer une situation à examiner. Mais une variable associée au risque n'est pas nécessairement une cause sur laquelle agir : modifier un prédicteur ne réduit pas automatiquement le risque.
+
+Fazelpour et Danks insistent sur cette différence entre prédiction et intervention. Le déploiement ajoute une autre difficulté : une décision prise à partir d'un score peut modifier les comportements et les données qui seront observés ensuite. Le modèle n'est plus seulement un observateur extérieur ; son usage participe à transformer la situation. ([Fazelpour & Danks, section 3.4, lignes 184–198](https://doi.org/10.1111/phc3.12760))
+
+Il faut examiner ce qui est mesuré, la cible choisie, la décision prise et ses effets. La performance prédictive seule ne suffit pas à juger un système institutionnel.
+
+## Réintroduire ce que les chiffres ne montrent pas
+
+Il ne s'agit pas d'abandonner les données ni de remplacer les nombres par des impressions. Les méthodes qualitatives et l'expertise locale ont aussi leurs biais. Nguyen recommande plutôt d'examiner les choix qui rendent les données possibles et de confronter des méthodes aux limites différentes. ([Nguyen, « What can we do? », lignes 108–120](https://issues.org/limits-of-data-nguyen/))
+
+Face à un indicateur, cinq questions permettent de commencer cet examen :
+
+1. **Quelle valeur ou quel phénomène cherchons-nous à comprendre ?**
+2. **Quelles observations et quelles catégories ont été retenues pour le représenter ?**
+3. **Quelles dimensions disparaissent lorsque les données sont standardisées ou agrégées ?**
+4. **Qui a choisi la cible, et que se passe-t-il si elle devient un objectif assorti de conséquences ?**
+5. **Quelle autre source d'information — qualitative, locale ou experte — pourrait révéler un angle mort ?**
+
+Ces questions ne rendent pas une mesure parfaite ; elles précisent ce qu'elle établit et jusqu'où il est raisonnable de l'utiliser.
+
+Les chiffres sont puissants parce qu'ils simplifient le monde assez pour le rendre comparable et gouvernable. Cette simplification est une réussite technique. Elle devient une erreur de raisonnement lorsque nous oublions qu'elle a eu lieu — et que nous prenons la représentation pour la réalité entière.
+
+## Sources
+
+- C. Thi Nguyen, [“The Limits of Data”](https://issues.org/limits-of-data-nguyen/), *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024. Source principale pour les trois filtres, l'objectivité mécanique, la *value capture* et la recommandation de pluralisme méthodologique.
+- Sina Fazelpour et David Danks, [“Algorithmic bias: Senses, sources, solutions”](https://doi.org/10.1111/phc3.12760), *Philosophy Compass*, 16(8), e12760, 2021. Source complémentaire pour la spécification des cibles, les objectifs des parties prenantes et la distinction entre prédiction et intervention.
