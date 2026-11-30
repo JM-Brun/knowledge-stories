@@ -100,6 +100,62 @@ jobs:
           path: ${{ runner.temp }}/day-01-editorial-preview/site/
           if-no-files-found: warn
           retention-days: 7
+      - name: Render day 5 editorial draft (private preview)
+        run: |
+          preview_dir="$RUNNER_TEMP/day-05-editorial-preview"
+          mkdir -p "$preview_dir"
+          cp editorial/drafts/calendar-2026/jour-05-predictive-uncertainty.qmd "$preview_dir/day-05-editorial-preview.qmd"
+          cp calendar/styles.css "$preview_dir/styles.css"
+          cat > "$preview_dir/_quarto.yml" <<'YAML'
+          project:
+            type: default
+            output-dir: site
+            render:
+              - day-05-editorial-preview.qmd
+          format:
+            html:
+              theme: cosmo
+              page-layout: full
+              html-math-method:
+                method: mathjax
+                url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+              css: styles.css
+              toc: true
+              toc-depth: 2
+              number-sections: false
+              code-copy: true
+              lang: fr
+          YAML
+          (cd "$preview_dir" && quarto render)
+          echo "Day 5 private preview inventory:" >> "$GITHUB_STEP_SUMMARY"
+          find "$preview_dir" -maxdepth 4 -type f -printf '%P\n' | tee -a "$GITHUB_STEP_SUMMARY"
+          preview_html="$preview_dir/site/day-05-editorial-preview.html"
+          if [ ! -f "$preview_html" ]; then
+            echo "ERROR: Quarto did not produce the expected day 5 HTML preview." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          validation_status=0
+          for marker in 'Une prédiction incertaine signifie-t-elle que le modèle ne sait pas' 'Brier moyen' 'information mutuelle' 'tex-chtml-full.js' 'aria-labelledby="entropy-title entropy-desc"'; do
+            if grep -Fiq "$marker" "$preview_html"; then
+              echo "PASS: found '$marker'" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "FAIL: missing '$marker'" | tee -a "$GITHUB_STEP_SUMMARY"
+              validation_status=1
+            fi
+          done
+          svg_count="$(grep -o '<svg' "$preview_html" | wc -l | tr -d ' ')"
+          echo "Inline SVG diagrams found: $svg_count" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$svg_count" -ne 1 ]; then validation_status=1; fi
+          if [ "$validation_status" -ne 0 ]; then exit "$validation_status"; fi
+          echo "Day 5 editorial draft rendered in an isolated Quarto project outside the publication directory." >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload day 5 editorial preview
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-05-editorial-preview
+          path: \${{ runner.temp }}/day-05-editorial-preview/site/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Verify combined publication
         run: |
           test -f dist/index.html
