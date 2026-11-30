@@ -250,7 +250,7 @@ Le problème dépend de ce qui change entre entraînement et déploiement :
 | **Label shift** | $P(Y)$ | La fréquence des classes a-t-elle changé, alors que $P(X\mid Y)$ reste stable ? |
 | **Concept drift** | $P(Y\mid X)$ | La relation entre les entrées et la cible a-t-elle évolué ? |
 
-Ces hypothèses ne sont pas interchangeables et peuvent coexister. Une différence d'histogramme ne suffit pas à identifier le mécanisme. Les appellations varient selon les auteurs : Moreno-Torres et al. parlent de *prior probability shift* pour le changement de \\(P(Y)\\) avec \\(P(X\\mid Y)\\) stable, et de *concept shift* lorsque \\(P(X)\\) reste stable tandis que \\(P(Y\\mid X)\\) change. Ici, *concept drift* désigne plus largement un changement de \\(P(Y\\mid X)\\), qui peut accompagner d'autres changements ([Moreno-Torres et al., 2012](https://doi.org/10.1016/j.patcog.2011.06.019)).
+Ces hypothèses ne sont pas interchangeables et peuvent coexister. Une différence d'histogramme ne suffit pas à identifier le mécanisme. Les appellations varient selon les auteurs : Moreno-Torres et al. parlent de *prior probability shift* pour le changement de \(P(Y)\) avec \(P(X\\mid Y)\) stable, et de *concept shift* lorsque \(P(X)\) reste stable tandis que \(P(Y\\mid X)\) change. Ici, *concept drift* désigne plus largement un changement de \(P(Y\\mid X)\), qui peut accompagner d'autres changements ([Moreno-Torres et al., 2012](https://doi.org/10.1016/j.patcog.2011.06.019)).
 
 Le protocole de validation doit reproduire le domaine de généralisation visé :
 
