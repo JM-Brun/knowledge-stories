@@ -1,0 +1,252 @@
+---
+title: "Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?"
+subtitle: "Jour 5 · Entropie prédictive, désaccord et qualité des probabilités"
+description: "Calculer l'entropie d'une prédiction, distinguer l'ambiguïté du désaccord entre modèles et vérifier pourquoi une distribution concentrée n'est pas nécessairement fiable."
+date: 2026-11-30
+category: "Data Science"
+status: "draft"
+---
+
+> **Question de départ** — Deux modèles annoncent-ils la même incertitude lorsqu'ils donnent tous deux 50 % à chaque classe ? Et une prédiction à 99 % est-elle nécessairement plus fiable ?
+>
+> **Prérequis** — Probabilités élémentaires et logarithmes. Les notions utiles sont rappelées au fil du texte.
+>
+> **À la fin** — Vous saurez calculer une entropie binaire, interpréter le désaccord d'un ensemble de modèles et distinguer concentration, calibration et qualité prédictive.
+
+## Une probabilité n'est pas encore un diagnostic
+
+Un classifieur annonce 50 % de chances pour chacune de deux classes. Il hésite. Mais pourquoi ?
+
+Peut-être que les informations disponibles ne permettent réellement pas de départager les classes. Peut-être que les modèles plausibles tirent des conclusions opposées : certains prédisent presque certainement A, d'autres presque certainement B. La moyenne des prédictions est identique, mais les situations ne le sont pas.
+
+À l'inverse, un modèle qui annonce 99 % pour A paraît sûr de lui. Cette concentration ne prouve pourtant ni qu'il a raison, ni que ses probabilités correspondent aux fréquences observées.
+
+Pour avancer, séparons trois questions :
+
+1. **Concentration** : à quel point une distribution est-elle dispersée ?
+2. **Désaccord** : les modèles plausibles produisent-ils des distributions différentes ?
+3. **Fiabilité** : les probabilités annoncées correspondent-elles aux fréquences observées ?
+
+L'entropie répond à la première question. L'information mutuelle peut éclairer la deuxième. La calibration et les scores probabilistes contribuent à évaluer la troisième.
+
+## 1. Mesurer la dispersion avec l'entropie
+
+Considérons une variable binaire $Y$, qui peut prendre les valeurs A ou B. Si $p=P(Y=A)$, sa distribution est $(p,1-p)$.
+
+La surprise associée à une issue de probabilité $p(y)>0$ est :
+
+$$
+I(y)=-\log_2 p(y).
+$$
+
+Une issue de probabilité $1/2$ apporte 1 bit de surprise ; une issue de probabilité $1/8$, 3 bits. Une issue rare est plus surprenante lorsqu'elle se produit.
+
+Avant d'observer l'issue, la surprise moyenne attendue est l'entropie :
+
+$$
+H(Y)=-\sum_y p(y)\log_2 p(y).
+$$
+
+Pour une variable binaire, on note :
+
+$$
+h(p)=-p\log_2(p)-(1-p)\log_2(1-p).
+$$
+
+On adopte la convention $0\log_2(0)=0$, définie par continuité.
+
+| Probabilité de A | Distribution | Entropie |
+|---:|---:|---:|
+| 0,5 | (0,5 ; 0,5) | 1 bit |
+| 0,9 | (0,9 ; 0,1) | ≈ 0,469 bit |
+| 0,99 | (0,99 ; 0,01) | ≈ 0,081 bit |
+| 1 | (1 ; 0) | 0 bit |
+
+L'entropie est maximale lorsque les deux issues sont équiprobables. Elle est nulle lorsqu'une issue est certaine selon la distribution considérée.
+
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="entropy-title entropy-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+  <title id="entropy-title">Entropie binaire en fonction de la probabilité d'une classe</title>
+  <desc id="entropy-desc">La courbe est symétrique, nulle aux probabilités zéro et un, et maximale à un demi avec une valeur d'un bit. Les points indiquent les entropies pour 0,5, 0,9 et 0,99.</desc>
+  <rect x="1" y="1" width="758" height="298" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <line x1="85" y1="235" x2="690" y2="235" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="85" y1="55" x2="85" y2="235" stroke="#64748b" stroke-width="1.5"/>
+  <g stroke="#cbd5e1" stroke-width="1"><line x1="85" y1="55" x2="690" y2="55" stroke-dasharray="4 4"/><line x1="85" y1="145" x2="690" y2="145" stroke-dasharray="4 4"/></g>
+  <path d="M85 235 C150 105 260 55 387.5 55 C515 55 625 105 690 235" fill="none" stroke="#0f766e" stroke-width="4"/>
+  <g fill="#475569" font-size="12"><text x="72" y="239" text-anchor="end">0</text><text x="72" y="59" text-anchor="end">1</text><text x="85" y="257" text-anchor="middle">0</text><text x="388" y="257" text-anchor="middle">0,5</text><text x="690" y="257" text-anchor="middle">1</text><text x="388" y="285" text-anchor="middle">Probabilité p de la classe A</text><text x="22" y="145" transform="rotate(-90 22 145)" text-anchor="middle">H(p), en bits</text></g>
+  <g fill="#b45309" stroke="#fff" stroke-width="2"><circle cx="388" cy="55" r="7"/><circle cx="630" cy="151" r="7"/><circle cx="684" cy="216" r="7"/></g>
+  <g fill="#92400e" font-size="12" font-weight="700"><text x="400" y="43">0,5 : 1 bit</text><text x="540" y="140">0,9 : 0,469</text><text x="570" y="207">0,99 : 0,081</text></g>
+</svg>
+<figcaption>La courbe est schématique ; l'entropie binaire exacte est définie par la formule ci-dessus. Les points et les valeurs indiquées illustrent la concentration croissante de la distribution.</figcaption>
+</figure>
+
+L'entropie décrit la dispersion d'une distribution, pas la raison de cette dispersion. Elle ne dit pas non plus si la distribution est bien calibrée ou si la classe prédite est correcte.
+
+## 2. Une même entropie prédictive, deux situations différentes
+
+Imaginons deux modèles plausibles, choisis avec la même probabilité. Ils prédisent une classe binaire.
+
+| Situation | Modèle 1 | Modèle 2 | Moyenne |
+|---|---|---|---|
+| Désaccord | (0,99 ; 0,01) | (0,01 ; 0,99) | (0,50 ; 0,50) |
+| Incertitude partagée | (0,50 ; 0,50) | (0,50 ; 0,50) | (0,50 ; 0,50) |
+
+Dans les deux cas, la distribution moyenne a une entropie de 1 bit. Pourtant :
+
+- Dans le premier cas, chaque modèle est très concentré, mais ils s'opposent.
+- Dans le second, les modèles s'accordent sur une distribution diffuse.
+
+La moyenne seule a effacé cette différence. Pour la retrouver, il faut mesurer ce que la connaissance du modèle apporte sur la prédiction.
+
+## 3. Quantifier le désaccord avec l'information mutuelle
+
+Notons $M$ le modèle choisi et $Y$ la classe tirée selon la distribution prédite par ce modèle. L'entropie conditionnelle mesure l'incertitude moyenne qui subsiste lorsque le modèle est connu :
+
+$$
+H(Y\mid M)=\sum_m P(M=m)H(Y\mid M=m).
+$$
+
+L'information mutuelle est définie par :
+
+$$
+I(Y;M)=H(Y)-H(Y\mid M).
+$$
+
+Elle mesure la réduction moyenne d'incertitude sur $Y$ apportée par la connaissance de $M$. Elle est toujours non négative et vaut zéro si $Y$ et $M$ sont indépendants.
+
+### Cas A — Les modèles sont en désaccord
+
+Les deux modèles ont le même poids et prédisent respectivement $(0.99,0.01)$ et $(0.01,0.99)$.
+
+L'entropie de chaque distribution est :
+
+$$
+h(0.99)
+=-0.99\log_2(0.99)-0.01\log_2(0.01)
+\approx 0.081\text{ bit}.
+$$
+
+La moyenne des deux distributions est $(0.5,0.5)$, donc $H(Y)=1$ bit. L'entropie conditionnelle moyenne vaut environ 0,081 bit :
+
+$$
+I(Y;M)=1-0.081=0.919\text{ bit}.
+$$
+
+Connaître le modèle réduit fortement l'incertitude sur la classe tirée : le résultat dépend du modèle retenu.
+
+### Cas B — Les modèles partagent la même incertitude
+
+Les deux modèles prédisent $(0.5,0.5)$. La moyenne a toujours une entropie de 1 bit, mais l'entropie conditionnelle vaut elle aussi 1 bit :
+
+$$
+I(Y;M)=1-1=0.
+$$
+
+Connaître le modèle ne change pas la distribution. Les modèles s'accordent sur leur incertitude.
+
+Dans cet exemple, l'information mutuelle quantifie donc le désaccord entre les distributions prédictives. Pour un ensemble fini de modèles, sa valeur dépend toutefois des modèles inclus et de leurs poids : un ensemble peu diversifié peut être unanimement dans l'erreur.
+
+## 4. Désaccord et incertitude ne sont pas des preuves d'erreur
+
+Dans un cadre bayésien, on peut remplacer l'identité du modèle par ses paramètres $\theta$, dont l'incertitude est représentée par une distribution a posteriori après observation des données d'entraînement $D$ :
+
+$$
+H(Y\mid x,D)
+=
+\mathbb E_{\theta\mid D}[H(Y\mid x,\theta)]
++
+I(Y;\theta\mid x,D).
+$$
+
+Le premier terme est l'incertitude moyenne conditionnelle aux paramètres ; le second mesure la dépendance de la prédiction aux paramètres plausibles. On associe souvent ces termes, respectivement, aux incertitudes dites *aléatoire* (*aleatoric*) et *épistémique* (*epistemic*).
+
+Cette interprétation dépend du cadre de modélisation. Le choix de l'espace des hypothèses, des variables et des informations disponibles influence ce qui est considéré comme réductible ou non. Un désaccord peut signaler une couverture insuffisante des données, une instabilité d'apprentissage ou des hypothèses différentes ; il ne désigne pas automatiquement une cause unique.
+
+De même, un ensemble de modèles n'est qu'une approximation de l'ensemble des modèles plausibles. Si tous les modèles partagent la même erreur, leur accord ne la révèle pas.
+
+## 5. Une prédiction concentrée peut-elle être mauvaise ?
+
+Oui. L'entropie décrit la forme d'une distribution annoncée ; la calibration compare les probabilités annoncées aux fréquences observées.
+
+Prenons 100 observations auxquelles un modèle attribue toutes une probabilité de 0,9 à la classe positive. Parmi ces 100 cas, 50 sont effectivement positifs et 50 négatifs.
+
+La distribution prédictive de chaque observation est concentrée : son entropie vaut environ 0,469 bit. Mais, dans ce groupe de prédictions à 90 %, la fréquence observée de la classe positive est de 50 %. Le modèle surestime donc fortement cette fréquence.
+
+On peut aussi calculer deux scores probabilistes sur ces 100 observations.
+
+Le score de Brier moyen est la moyenne des erreurs quadratiques entre la probabilité annoncée et l'indicateur de l'issue positive :
+
+$$
+\mathrm{Brier}
+=\frac{1}{100}\sum_{i=1}^{100}(p_i-y_i)^2.
+$$
+
+Ici :
+
+$
+\mathrm{Brier}
+=0.5(0.9-1)^2+0.5(0.9-0)^2
+=0.41.
+$
+
+Un modèle qui aurait annoncé 0,5 pour chaque observation aurait obtenu un score de 0,25 sur ce jeu. Le modèle concentré fait donc moins bien selon ce score.
+
+La log-loss moyenne, en logarithmes naturels, vaut :
+
+$$
+-\frac{1}{100}\sum_{i=1}^{100}
+[y_i\ln(p_i)+(1-y_i)\ln(1-p_i)]
+$$
+
+$$
+=-0.5\ln(0.9)-0.5\ln(0.1)
+\approx 1.204.
+$$
+
+Pour des prédictions constantes à 0,5, elle vaudrait $\ln 2\approx0.693$. Ici encore, la distribution plus concentrée obtient un score moins bon.
+
+Cet exemple ne suffit pas à évaluer un modèle en général : il illustre un groupe de prédictions et une fréquence observée. En pratique, la calibration doit être examinée sur des données de validation représentatives, avec assez d'observations par groupe de probabilité. Une bonne calibration ne garantit pas à elle seule une bonne discrimination, et inversement.
+
+**Trois notions à ne pas confondre :**
+
+- L'entropie décrit la dispersion d'une distribution prédictive.
+- Le désaccord mesure la variation entre les prédictions de modèles ou paramètres plausibles.
+- La calibration vérifie la correspondance entre probabilités annoncées et fréquences observées.
+
+## 6. Que faire de ces diagnostics en pratique ?
+
+Face à une prédiction incertaine, le diagnostic dépend de la question :
+
+1. **La distribution est-elle diffuse ?** Calculer l'entropie prédictive, en précisant la variable et les classes considérées.
+2. **Les modèles sont-ils en désaccord ?** Comparer leurs distributions, pas seulement leurs classes gagnantes ; l'information mutuelle peut résumer ce désaccord.
+3. **Les probabilités sont-elles fiables ?** Examiner la calibration et des scores probabilistes sur un jeu de validation adapté.
+4. **Le désaccord est-il exploitable ?** Vérifier la couverture des données, la diversité des modèles et les erreurs observées avant de décider de collecter davantage de données ou de faire annoter certains cas.
+
+Ces mesures ne remplacent pas la définition du problème. Une forte entropie peut être acceptable si les classes sont intrinsèquement difficiles à distinguer ; une faible entropie peut être dangereuse si le modèle est mal calibré ou hors de son domaine d'entraînement.
+
+## Le lien avec les journées précédentes
+
+La covariance de J04 quantifie une forme de dépendance linéaire entre variables. L'information mutuelle de J05 mesure une dépendance plus générale entre variables aléatoires : elle peut être positive même lorsque la covariance est nulle. Elle ne constitue pas pour autant une mesure de causalité.
+
+J05 prépare aussi une distinction utile pour la suite : l'incertitude d'une distribution n'est pas la même chose que la fiabilité d'une probabilité annoncée. Cette seconde question sera approfondie dans la journée consacrée à la calibration (J18).
+
+## À retenir
+
+- L'entropie est la surprise moyenne d'une distribution ; elle ne mesure ni sa justesse ni sa calibration.
+- Deux ensembles de modèles peuvent produire la même prédiction moyenne et la même entropie, tout en étant en désaccord de façon très différente.
+- L'information mutuelle mesure ce que la connaissance du modèle apporte sur la prédiction.
+- Une faible entropie ne garantit pas une bonne prévision ; la calibration et les scores probabilistes doivent être évalués séparément.
+- L'accord entre modèles ne garantit pas qu'ils ont raison.
+
+## Pour aller plus loin
+
+- C. E. Shannon (1948), [“A Mathematical Theory of Communication”](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x), *Bell System Technical Journal*.
+- T. M. Cover et J. A. Thomas, *Elements of Information Theory*, 2e éd., Wiley, pour l'entropie conditionnelle et l'information mutuelle.
+- E. Hüllermeier et W. Waegeman (2021), [“Aleatoric and epistemic uncertainty in machine learning: an introduction to concepts and methods”](https://doi.org/10.1007/s10994-021-05946-3), *Machine Learning*, 110, 457–506.
+- C. Guo, G. Pleiss, Y. Sun et K. Q. Weinberger (2017), [“On Calibration of Modern Neural Networks”](https://proceedings.mlr.press/v70/guo17a.html), *Proceedings of ICML*, 70, 1321–1330.
+- T. Gneiting et A. E. Raftery (2007), [“Strictly Proper Scoring Rules, Prediction, and Estimation”](https://doi.org/10.1198/016214506000001437), *Journal of the American Statistical Association*, 102(477), 359–378.
+
+## Connexions utiles
+
+- [Jour 4 — Quand la covariance change-t-elle la variance d'une somme ?](https://jm-brun.github.io/knowledge-stories/calendar/days/jour-04.html) : comprendre la dépendance dans une agrégation.
+- la journée 18 consacrée à la calibration : distinguer une probabilité annoncée d'une fréquence observée.

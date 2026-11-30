@@ -199,3 +199,19 @@ Comptage mécanique des fichiers Quarto actuels, frontmatter exclu, balises HTML
 6. Effectuer une revue transversale J01→J05 après révision de chaque page : continuité, non-répétition, prérequis, liens et autonomie.
 
 Les journées J06–J24 restent elles aussi à l'état de dossiers de conception ou de squelettes selon les cas ; leur présence dans le calendrier ne doit pas être interprétée comme une validation éditoriale. Cet audit de statut ne remplace pas la revue scientifique, le contrôle des calculs et la validation du rendu de chaque article.
+
+
+## Mise à jour J05 — 30 novembre 2026
+
+Une nouvelle version de travail est préparée hors du site public dans `editorial/drafts/calendar-2026/jour-05-predictive-uncertainty.qmd`, avec son blueprint dans `editorial/blueprints/jour-05-predictive-uncertainty.md`.
+
+Cette version recentre la journée sur trois questions distinctes :
+1. **Concentration** d'une distribution : entropie prédictive.
+2. **Désaccord** entre modèles : entropie conditionnelle et information mutuelle, avec un exemple numérique à deux modèles.
+3. **Fiabilité** des probabilités : calibration et scores probabilistes, avec un exemple de 100 prédictions à 0,9 dont la fréquence positive observée est 0,5.
+
+Les calculs du cas de désaccord donnent $h(0.99)\approx0.080793$ bit et $I(Y;M)\approx0.919207$ bit. Pour le cas de calibration, le Brier moyen vaut 0,41 et la log-loss moyenne 1,204 nat ; la référence constante à 0,5 donne respectivement 0,25 et 0,693 nat. Ces valeurs sont des exemples illustratifs, pas une évaluation empirique d'un modèle réel.
+
+La nouvelle frontière éditoriale est explicite : J05 ne doit pas devenir un second article sur la calibration ; J18 conserve le traitement approfondi de la fiabilité des probabilités. L'entropie différentielle est laissée hors de cette version, car elle exige un cadre distinct sur les variables continues et la mesure.
+
+**État :** brouillon rédigé, non validé. La page publique `calendar/days/jour-05.qmd` n'a pas été modifiée. Restent à faire : vérification indépendante des calculs, revue des sources et de la décomposition bayésienne, rendu Quarto isolé, contrôle desktop/mobile/clavier, mesure de durée et revue éditoriale. Aucune journée supplémentaire n'est déclarée prête à publier.
