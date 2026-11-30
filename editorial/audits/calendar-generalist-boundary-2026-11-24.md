@@ -85,7 +85,7 @@ Cette section complète l'état daté du 24 novembre ; elle ne réécrit pas les
 ### Changements confirmés dans `main`
 
 - **J4** : la version actuelle développe la variance d'une somme et d'une moyenne, explicite le terme de covariance et distingue les moments empiriques (diviseur `n`) des estimateurs corrigés (diviseur `n-1`). La page est plus développée que la version conservée dans l'ancienne branche éditoriale.
-- **J5** : la version actuelle traite l'entropie prédictive, l'entropie conditionnelle et l'information mutuelle. Elle contient un exemple calculé de désaccord entre deux modèles : (I(Y;M)=1-h(0{,}99)\approx0{,}919) bit, opposé au cas d'une ambiguïté partagée où l'information mutuelle vaut zéro. L'ancien exemple à 0,531 bit mentionné dans la PR #110 n'est plus celui présenté dans la page actuelle.
+- **J5** : la version actuelle traite l'entropie prédictive, l'entropie conditionnelle et l'information mutuelle. Elle contient un exemple calculé de désaccord entre deux modèles : $I(Y;M)=1-h(0{,}99)\approx0{,}919$ bit, opposé au cas d'une ambiguïté partagée où l'information mutuelle vaut zéro. L'ancien exemple à 0,531 bit mentionné dans la PR #110 n'est plus celui présenté dans la page actuelle.
 - **J6** : le squelette actuel contient un exemple de collider cohérent avec le mécanisme causal et un contre-exemple calculable. La formulation de l'ancienne branche, qui mélangeait le collider et une variable confondante, n'a pas été reprise.
 - **Karatsuba** : la page actuelle est plus développée et reprend les explications, les références et les démonstrations utiles de l'ancienne branche dans une version révisée.
 - **Séries d'articles** : les articles de multiplication rapide et de relativité présents dans l'ancienne branche existent désormais dans `main`, avec des contenus plus développés. La branche de navigation ne doit pas être fusionnée en bloc.
@@ -98,7 +98,7 @@ Cette section complète l'état daté du 24 novembre ; elle ne réécrit pas les
 
 ### État des anciennes branches
 
-Comparaison effectuée avec `main) au 30 novembre 2026 :
+Comparaison effectuée avec `main` au 30 novembre 2026 :
 
 | Branche | Commits propres / retard | Décision |
 |---|---:|---|
