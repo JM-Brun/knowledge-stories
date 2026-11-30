@@ -89,29 +89,30 @@ Fazelpour et Danks montrent que la spécification de la cible est déjà une dé
 C'est ici qu'il faut distinguer quatre objets :
 
 1. **Le construit ou la valeur visée** : ce que l'on souhaite réellement comprendre ou favoriser, par exemple une réussite éducative riche et durable.
-2. **La variable observable** : ce qui est effectivement recueilli, par exemple une note ou le statut de diplomation.
-3. **Le proxy** : une variable utilisée pour renseigner indirectement le construit, par exemple le taux de diplomation comme indicateur partiel de réussite.
-4. **La cible du modèle** : la quantité que l'algorithme apprend à prédire ou à optimiser.
+2. **La variable observable** : ce qui est effectivement recueilli, par exemple le statut individuel d'obtention du diplôme (oui/non).
+3. **Le proxy** : une variable retenue pour renseigner indirectement le construit. Le statut d'obtention du diplôme peut servir de proxy partiel de réussite ; agrégé à l'échelle d'une cohorte, il contribue au taux de diplomation.
+4. **La cible du modèle** : la variable précise que l'algorithme apprend à prédire ou à optimiser, par exemple le statut individuel d'obtention du diplôme. Le modèle peut ensuite produire une probabilité estimée pour chaque étudiant.
 
 <figure class="knowledge-diagram">
 <div style="overflow-x:auto" role="region" tabindex="0" aria-label="Schéma défilable : construit, proxy et cible du modèle">
-<svg viewBox="0 0 900 180" width="100%" role="img" aria-labelledby="c-title c-desc" xmlns="http://www.w3.org/2000/svg">
-<title id="c-title">Construit, proxy et cible du modèle sont distincts</title>
-<desc id="c-desc">La réussite éducative est le construit. Le taux de diplomation est un proxy observable partiel. Le modèle peut être entraîné à prédire ce taux. Les flèches représentent des choix, pas des équivalences.</desc>
+<svg viewBox="0 0 1200 190" width="100%" role="img" aria-labelledby="c-title c-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="c-title">Du construit à la cible individuelle du modèle</title>
+<desc id="c-desc">Quatre objets distincts : la réussite éducative comme construit, le statut individuel d'obtention du diplôme comme variable observée, ce statut utilisé comme proxy partiel de réussite, puis la probabilité individuelle d'obtenir le diplôme comme sortie prédictive. Le taux de diplomation est l'agrégation des statuts à l'échelle d'une cohorte, pas la cible individuelle elle-même.</desc>
 <defs><marker id="c-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#587565" stroke-width="1.3"/></marker></defs>
 <g font-family="system-ui,sans-serif">
-<rect x="10" y="20" width="250" height="110" rx="10" fill="#e9f1eb" stroke="#789b84" stroke-width="1.5"/><text x="135" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#244637">Construit / valeur</text><text x="135" y="77" text-anchor="middle" font-size="13" fill="#244637">Réussite éducative</text><text x="135" y="101" text-anchor="middle" font-size="11" fill="#315d49">Concept multidimensionnel</text>
-<rect x="325" y="20" width="250" height="110" rx="10" fill="#f7f0e5" stroke="#b48b52" stroke-width="1.5"/><text x="450" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#654b2b">Proxy observable</text><text x="450" y="77" text-anchor="middle" font-size="13" fill="#654b2b">Taux de diplomation</text><text x="450" y="101" text-anchor="middle" font-size="11" fill="#765d3d">Une dimension parmi d'autres</text>
-<rect x="640" y="20" width="250" height="110" rx="10" fill="#eee9f8" stroke="#9c8ac2" stroke-width="1.5"/><text x="765" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#51416f">Cible du modèle</text><text x="765" y="77" text-anchor="middle" font-size="13" fill="#51416f">Prédire ce taux</text><text x="765" y="101" text-anchor="middle" font-size="11" fill="#62527e">Cible définie en amont</text>
-<g stroke="#587565" stroke-width="1.8" fill="none" marker-end="url(#c-arrow)"><path d="M263 75 H318"/><path d="M578 75 H633"/></g>
-<text x="290" y="59" text-anchor="middle" font-size="10" fill="#425d4e">choix du proxy</text><text x="605" y="59" text-anchor="middle" font-size="10" fill="#425d4e">choix de cible</text>
-<text x="450" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#8a4c32">Aucune flèche ne signifie « équivaut à »</text>
+<rect x="10" y="20" width="270" height="115" rx="10" fill="#e9f1eb" stroke="#789b84" stroke-width="1.5"/><text x="145" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#244637">Construit / valeur</text><text x="145" y="76" text-anchor="middle" font-size="13" fill="#244637">Réussite éducative</text><text x="145" y="102" text-anchor="middle" font-size="11" fill="#315d49">Concept multidimensionnel</text>
+<rect x="310" y="20" width="270" height="115" rx="10" fill="#eef2f8" stroke="#8195b5" stroke-width="1.5"/><text x="445" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#344b6b">Variable observée</text><text x="445" y="76" text-anchor="middle" font-size="13" fill="#344b6b">Diplôme obtenu ?</text><text x="445" y="102" text-anchor="middle" font-size="11" fill="#425d7e">Oui / non, par étudiant</text>
+<rect x="610" y="20" width="270" height="115" rx="10" fill="#f7f0e5" stroke="#b48b52" stroke-width="1.5"/><text x="745" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#654b2b">Proxy retenu</text><text x="745" y="76" text-anchor="middle" font-size="13" fill="#654b2b">Diplomation</text><text x="745" y="102" text-anchor="middle" font-size="11" fill="#765d3d">Indice partiel de réussite</text>
+<rect x="910" y="20" width="270" height="115" rx="10" fill="#eee9f8" stroke="#9c8ac2" stroke-width="1.5"/><text x="1045" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#51416f">Cible du modèle</text><text x="1045" y="76" text-anchor="middle" font-size="13" fill="#51416f">Probabilité individuelle</text><text x="1045" y="102" text-anchor="middle" font-size="11" fill="#62527e">D'obtenir le diplôme</text>
+<g stroke="#587565" stroke-width="1.8" fill="none" marker-end="url(#c-arrow)"><path d="M283 78 H303"/><path d="M583 78 H603"/><path d="M883 78 H903"/></g>
+<text x="295" y="59" text-anchor="middle" font-size="9" fill="#425d4e">mesure</text><text x="595" y="59" text-anchor="middle" font-size="9" fill="#425d4e">interprétation</text><text x="895" y="59" text-anchor="middle" font-size="9" fill="#425d4e">spécification</text>
+<text x="600" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#8a4c32">Le taux de diplomation agrège les statuts individuels à l'échelle d'une cohorte.</text>
 </g></svg></div>
-<figcaption>Le taux de diplomation peut être pertinent pour une question précise. Le prédire n'équivaut pas à mesurer toute la réussite éducative.</figcaption>
+<figcaption>Le statut de diplomation peut servir de proxy partiel. Le modèle prédit une cible individuelle ; le taux de diplomation est un indicateur agrégé distinct.</figcaption>
 </figure>
 
 
-Le taux de diplomation peut être utile pour certaines questions. Mais un modèle entraîné à le prédire est ajusté pour estimer cette cible définie en amont ; il ne découvre pas une définition neutre de la réussite.
+Le taux de diplomation peut être utile pour suivre une cohorte. Dans un modèle individuel, la cible peut plutôt être le statut d'obtention du diplôme (oui/non), dont le score estime la probabilité. Dans les deux cas, la cible est définie en amont : le modèle ne découvre pas une définition neutre de la réussite.
 
 Lorsque le score guide les ressources et les pratiques, les acteurs peuvent adapter leur comportement à ce qui est mesuré. L'indicateur risque alors de devenir la définition pratique du succès, tandis que la valeur initialement visée pèse moins dans les décisions.
 
