@@ -244,6 +244,7 @@ J05 prépare aussi une distinction utile pour la suite : l'incertitude d'une dis
 - T. M. Cover et J. A. Thomas, *Elements of Information Theory*, 2e éd., Wiley, pour l'entropie conditionnelle et l'information mutuelle.
 - E. Hüllermeier et W. Waegeman (2021), [“Aleatoric and epistemic uncertainty in machine learning: an introduction to concepts and methods”](https://doi.org/10.1007/s10994-021-05946-3), *Machine Learning*, 110, 457–506.
 - C. Guo, G. Pleiss, Y. Sun et K. Q. Weinberger (2017), [“On Calibration of Modern Neural Networks”](https://proceedings.mlr.press/v70/guo17a.html), *Proceedings of ICML*, 70, 1321–1330.
+- T. Gneiting et A. E. Raftery (2007), [“Strictly Proper Scoring Rules, Prediction, and Estimation”](https://doi.org/10.1198/016214506000001437), *Journal of the American Statistical Association*, 102(477), 359–378.
 
 ## Connexions utiles
 
