@@ -1,103 +1,209 @@
-# Story blueprint — Jour 1 : quand les données oublient le monde
+# Story blueprint — Jour 1 : ce que les chiffres ne savent pas voir
 
-**Statut :** proposition issue de l'ingestion de C. Thi Nguyen ; à valider avant rédaction.
+**Statut :** blueprint v2 — modélisation éditoriale et pédagogique ; pas encore un article publiable.
 **Source principale :** C. Thi Nguyen, “The Limits of Data”, *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024, https://issues.org/limits-of-data-nguyen/
+**Modèle documentaire :** [Wiki Knowledge — limits-of-data-and-value-capture](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/syntheses/limits-of-data-and-value-capture.md)
+**Fiche source :** [src-nguyen-limits-of-data-2024](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/nguyen-the-limits-of-data-2024.md)
 
-## 1. Brief éditorial
+## 1. Décision éditoriale
 
-- **Question directrice :** Que perd-on lorsqu'on transforme une réalité complexe en données comparables ?
-- **Titre de travail alternatif :** « Ce que les chiffres ne savent pas voir »
-- **Promesse :** comprendre pourquoi un indicateur peut être exact, reproductible et utile tout en donnant une image incomplète de ce qui compte ; apprendre à interroger les choix de collecte, de classification et d'optimisation qui se cachent derrière les chiffres.
-- **Public :** lecteur curieux, sans prérequis en statistique ou philosophie.
-- **Durée cible :** 10–13 minutes.
-- **Format :** article autonome d'ouverture du calendrier.
-- **Périmètre :** décontextualisation, classification, objectivité mécanique, métrique comme substitut de valeur, réponses méthodologiques.
-- **Hors périmètre :** panorama complet des biais statistiques, critique générale de l'IA, relativisme anti-quantitatif, histoire exhaustive de la bureaucratie.
+- **Titre recommandé :** Ce que les chiffres ne savent pas voir
+- **Sous-titre :** Pourquoi rendre le monde mesurable, c'est aussi choisir ce qui compte.
+- **Question directrice :** Que perd-on lorsqu'on transforme une réalité complexe en données comparables, puis ces données en critères de décision ?
+- **Promesse lecteur :** comprendre comment la standardisation rend les données puissantes à grande échelle, pourquoi elle filtre certains aspects du réel, et comment les indicateurs peuvent finir par redéfinir ce qu'une institution appelle une réussite.
+- **Public :** lecteur curieux, sans prérequis technique.
+- **Durée :** 10–13 minutes ; cible de 1 300 à 1 600 mots hors légendes.
+- **Rôle dans le calendrier :** ouverture transversale ; installer une grille critique qui sera réutilisable dans les articles suivants, sans en faire un prérequis technique.
+- **Ton :** enquête intellectuelle, concret, non polémique. Ne pas adopter une posture anti-data ou anti-IA.
 
-## 2. Thèse et garde-fous
+## 2. Thèse éditoriale
 
-La portabilité et l'agrégabilité des données exigent des conventions stables, des catégories et des procédures reproductibles. Ces opérations rendent possibles les comparaisons à grande échelle, mais filtrent certaines informations contextuelles et certaines formes de jugement. Lorsque les indicateurs deviennent des objectifs ou des substituts aux valeurs, ce filtrage peut devenir normatif.
+Les données à grande échelle sont puissantes parce qu'elles sont portables, standardisées et agrégeables. Ces propriétés supposent des choix de collecte, de catégories et de procédures qui rendent certaines informations comparables tout en en filtrant d'autres. Quand un indicateur devient une cible institutionnelle, il peut aussi transformer la valeur qu'il devait aider à apprécier.
 
-**Ne pas conclure** que les données sont inutiles, que toute quantification est arbitraire, que les méthodes qualitatives sont supérieures, ou que toute métrique provoque mécaniquement une dérive. Nguyen défend une pluralité méthodologique et une vigilance sur les choix institutionnels.
+### Ce que l'article doit démontrer
 
-## 3. Progression narrative proposée
+1. La standardisation résout un vrai problème : comparer, coordonner et décider entre des contextes éloignés.
+2. Ce gain a un coût : le contexte, la nuance et certaines expertises ne voyagent pas aussi facilement que les nombres.
+3. Les catégories ne sont pas de simples contenants : elles fixent ce qui sera enregistré et oublié.
+4. La reproductibilité d'une procédure n'assure pas qu'elle mesure le phénomène le plus pertinent.
+5. Les indicateurs ne sont pas seulement des résumés : lorsqu'ils guident les ressources et les comportements, ils peuvent devenir des définitions pratiques de la réussite.
+6. La réponse est d'interroger les choix et de confronter plusieurs méthodes, pas de renoncer aux données.
 
-| Étape | Question du lecteur | Idée / preuve | Fonction pédagogique |
-|---|---|---|---|
-| 0. L'accroche | Peut-on mesurer la qualité d'une œuvre avec le temps de visionnage ? | Anecdote d'ouverture de Nguyen : « bonne œuvre » opérationnalisée par les heures d'engagement Netflix | Faire apparaître l'écart entre construit et indicateur |
-| 1. Le nombre qui voyage | Pourquoi une note est-elle plus facile à comparer qu'un commentaire ? | Exemple des évaluations universitaires : appréciation contextualisée vs note agrégable | Comprendre le compromis portabilité / contexte |
-| 2. La case qui décide | Que devient ce qui ne rentre pas dans les catégories ? | Classification du recensement et systèmes de catégories ; classer, c'est aussi rendre certaines distinctions visibles et en effacer d'autres | Comprendre que les catégories sont des choix, pas des contenants neutres |
-| 3. L'objectivité mécanique | Une règle reproductible est-elle nécessairement la plus juste ? | Exemples du seuil légal d'alcoolémie et de l'âge légal ; distinguer reproductibilité et pertinence | Distinguer objectivité procédurale, exactitude et jugement |
-| 4. Quand la mesure devient la cible | Que se passe-t-il quand l'indicateur définit le succès ? | Value capture ; exemples de métriques institutionnelles et d'objectifs ML | Comprendre le glissement indicateur → objectif → valeur |
-| 5. Reprendre la main | Faut-il abandonner les données ? | Non : questionner collecte, catégories, intérêts, angles morts ; combiner quantification et expertise locale / méthodes qualitatives | Produire une grille de lecture transférable |
+### Garde-fous
 
-## 4. Exemple central à développer
+- Ne pas présenter les données comme intrinsèquement fausses ou inutiles.
+- Ne pas confondre biais d'échantillonnage, perte de contexte, choix de classification et capture de valeur.
+- Ne pas assimiler reproductibilité, exactitude et pertinence.
+- Ne pas assimiler *value capture* à Goodhart ou au gaming d'indicateurs.
+- Ne pas idéaliser les méthodes qualitatives ni l'expertise locale.
+- Distinguer les arguments de Nguyen, ses anecdotes, les exemples historiques rapportés et les travaux secondaires qu'il cite.
 
-Privilégier un seul fil conducteur concret, plutôt qu'une succession de vignettes. L'option recommandée est une plateforme qui veut identifier les « meilleures œuvres » et optimise le temps d'engagement. Faire distinguer explicitement :
+## 3. Architecture narrative recommandée
 
-1. le construit visé : qualité artistique ;
-2. l'indicateur disponible : temps de visionnage / engagement ;
-3. la règle d'optimisation : maximiser cet indicateur ;
-4. les dimensions ignorées : émotion, nouveauté, apprentissage, inconfort fécond, importance culturelle ;
-5. le risque : le système produit davantage de ce qui maximise l'indicateur, puis l'indicateur finit par définir ce que l'institution appelle « qualité ».
+Le récit utilise une accroche courte, puis un fil d'application principal sur la définition du « succès étudiant » dans un système prédictif. Les autres exemples sont des éclairages ponctuels, pas une succession de mini-essais.
 
-L'anecdote de Nguyen doit être présentée comme une anecdote rapportée par l'auteur, pas comme une étude empirique démontrant que les systèmes de recommandation optimisent tous l'addiction. Pour la partie algorithmique, expliquer la distinction entre cible d'entraînement, proxy observable et objectif social ; ne pas inventer de détails sur le système Netflix.
+| Partie | Question / tension | Fonction narrative | Contenu et preuve | Budget |
+|---|---|---|---|---:|
+| 0. Une œuvre est-elle bonne parce qu'on la regarde longtemps ? | Les heures d'engagement peuvent-elles représenter la qualité artistique ? | Accroche qui rend immédiatement visible l'écart entre valeur et indicateur | Anecdote rapportée par Nguyen ; signaler explicitement qu'il s'agit d'une conversation, pas d'un audit de Netflix | 120 mots |
+| 1. Pourquoi les données doivent-elles voyager ? | Pourquoi ne pas conserver toute la richesse du contexte ? | Faire comprendre le bénéfice avant le coût | Note et commentaire professoral ; portabilité et agrégabilité | 230 mots |
+| 2. Le prix de la reproductibilité | Une procédure identique pour tous est-elle nécessairement la plus exacte ? | Introduire l'objectivité mécanique comme mécanisme institutionnel de la décontextualisation | Définition de Nguyen ; seuil d'alcoolémie ou âge légal, un seul exemple développé | 180 mots |
+| 3. Les cases décident aussi de ce qu'on oublie | Qui choisit les catégories ? | Montrer que le filtre est aussi classificatoire et politique | Catégories du recensement ; granularité de l'ICD en exemple bref | 220 mots |
+| 4. Quand la mesure devient la définition du succès | Que se passe-t-il quand l'indicateur pilote les décisions ? | Point culminant : passer de la représentation à la transformation des valeurs | Cas de réussite étudiante et objectifs ML rapporté par Nguyen via Fazelpour et Danks ; définir *value capture* | 300 mots |
+| 5. Réintroduire ce que les chiffres ne voient pas | Faut-il abandonner les données ? | Résolution nuancée et grille de transfert | Questions de provenance/catégories/intérêts et pluralisme méthodologique | 220 mots |
+| Conclusion | Que faire la prochaine fois qu'un score prétend résumer une réalité ? | Donner un outil mental mémorisable | 5 questions d'audit | 100 mots |
 
-## 5. Concepts à modéliser dans Wiki Knowledge
+Les budgets sont des ordres de grandeur ; conserver la durée cible plutôt que remplir artificiellement chaque section.
 
-- **Décontextualisation des données** : rendre une information portable entre contextes en réduisant les dépendances au contexte local.
-- **Portabilité et agrégabilité** : propriétés rendues possibles par la standardisation ; bénéfice réel, avec coût informationnel.
-- **Classification et politique des catégories** : les catégories déterminent les distinctions enregistrables et celles qui disparaissent.
-- **Objectivité mécanique** : reproductibilité d'une procédure par des opérateurs différents ; à distinguer de l'exactitude et de la pertinence.
-- **Validité de construit / proxy** : relation entre le phénomène visé et l'indicateur effectivement mesuré ; ne pas assimiler corrélation à équivalence.
-- **Value capture** : substitution progressive d'une métrique institutionnelle à une valeur plus riche.
-- **Pluralisme méthodologique** : combiner données quantitatives, méthodes qualitatives et expertise locale en tenant compte des biais propres à chaque approche.
+## 4. Fil conducteur : le succès étudiant dans un système prédictif
 
-Ne créer de nouveaux concepts canoniques qu'après recherche de doublons dans le registre Wiki Knowledge. Le lien avec les concepts existants doit être typé (fondement, mécanisme, conséquence, réponse), pas seulement listé.
+L'exemple d'IA sur la réussite étudiante est le meilleur lien avec les lecteurs intéressés par les données et le machine learning. Il doit être utilisé comme cas rapporté, pas comme preuve universelle.
 
-## 6. Claims et preuves à tracer
+### Décomposition
 
-| Claim | Source / localisateur | Statut |
+- **Valeur visée :** permettre aux étudiants de réussir une expérience éducative riche et bénéfique.
+- **Cibles institutionnelles rapportées :** taux de diplomation et taux d'abandon.
+- **Autres dimensions mentionnées par Nguyen :** santé mentale et richesse des expériences sociales.
+- **Choix de cible :** les administrateurs, plutôt que les étudiants, définissent les critères du succès dans le cas rapporté.
+- **Conséquence algorithmique :** un modèle entraîné à prédire ces cibles apprend à reproduire cette définition opérationnelle du succès ; il ne découvre pas une définition neutre de la réussite.
+- **Risque de value capture :** les indicateurs peuvent s'installer comme définition pratique du succès, et influencer ensuite les décisions et les comportements.
+
+### Précautions de formulation
+
+Nguyen rapporte le cas à travers Fazelpour et Danks. Ne pas inventer le dataset, les variables, le modèle, les performances ou le déploiement. Ne pas prétendre que le système optimise directement le bien-être ou qu'il a effectivement modifié les pratiques si la source primaire ne l'établit pas.
+
+L'accroche artistique sert à poser le problème du proxy ; le cas étudiant sert à montrer comment le problème se prolonge jusque dans les objectifs de machine learning.
+
+## 5. Modèle conceptuel à enseigner
+
+### Trois filtres
+
+1. **Décontextualisation** — rendre les observations portables et agrégeables, au prix d'une réduction du contexte et de la nuance.
+2. **Classification** — transformer la complexité en catégories stables, au prix de distinctions qui ne sont pas conservées.
+3. **Métriques et valeurs** — utiliser des indicateurs pour piloter l'action, avec le risque que l'indicateur devienne la valeur institutionnelle.
+
+**Objectivité mécanique** n'est pas un quatrième filtre : c'est une exigence de reproductibilité institutionnelle liée à la décontextualisation.
+
+### Chaîne de production de données
+
+Réalité et pratiques locales  
+→ protocole d'observation  
+→ catégories et codage  
+→ variables et indicateurs  
+→ agrégation et comparaison  
+→ décision institutionnelle.
+
+### Boucle de capture de valeur
+
+Valeur visée  
+→ proxy mesurable  
+→ adoption institutionnelle du proxy  
+→ optimisation et allocation des ressources autour du proxy  
+→ adaptation des comportements  
+→ proxy devenu définition pratique du succès.
+
+La chaîne de production décrit des transformations informationnelles ; la boucle de capture décrit une dynamique institutionnelle et normative. Ne pas fusionner les deux schémas.
+
+## 6. Claims et preuves : matrice de traçabilité
+
+| ID | Claim utilisable | Localisateur Nguyen | Statut | Section cible |
+|---|---|---|---|---|
+| C1 | Engagement et qualité artistique ne sont pas équivalents | Opening, lignes 19–21 | Anecdote + argument de l'auteur | Accroche |
+| C2 | Portabilité et agrégabilité impliquent un compromis avec le contexte et la nuance | Decontextualization, lignes 37–48 | Argument conceptuel + exemple professoral | Partie 1 |
+| C3 | L'objectivité mécanique vise des résultats reproductibles par différents opérateurs | Decontextualization, lignes 58–60 | Définition de l'auteur | Partie 2 |
+| C4 | Reproductibilité et exactitude sont distinctes | Decontextualization, lignes 60–67 | Distinction conceptuelle + exemples | Partie 2 |
+| C5 | Les catégories décident de ce qui sera mémorisé et oublié | The politics of classification, lignes 69–87 | Argument conceptuel + exemples rapportés | Partie 3 |
+| C6 | Les métriques publiques peuvent évincer des évaluations expertes | Metrics and values, lignes 88–97 | Exemples rapportés | Partie 4, contexte |
+| C7 | Value capture désigne la capture et la déformation des valeurs par les métriques institutionnelles | Metrics and values, lignes 98–100 | Définition explicite de Nguyen | Partie 4 |
+| C8 | Les cibles ML reflètent les choix de ceux qui définissent le succès | Metrics and values, lignes 100–107 | Cas rapporté via Fazelpour et Danks | Partie 4 |
+| C9 | La réponse consiste à questionner provenance/catégories/intérêts et à équilibrer les méthodes | What can we do?, lignes 108–120 | Recommandation de l'auteur | Partie 5 |
+
+Chaque claim public doit pointer vers la fiche source Wiki Knowledge, puis vers le localisateur précis de l'article. Les formulations empiriques sur le cas étudiant doivent attendre la consultation de la source primaire.
+
+## 7. Concepts et relations à modéliser dans Wiki Knowledge
+
+Ne pas créer une page canonique par terme extrait. La synthèse porte le modèle transversal ; les concepts existants sont réutilisés lorsqu'ils couvrent déjà la notion.
+
+| Nœud / notion | Décision provisoire | Relations typées |
 |---|---|---|
-| Les heures d'engagement ne sont pas équivalentes à la qualité artistique | Nguyen, ouverture | Anecdote et argument de l'auteur ; ne pas généraliser à toutes les plateformes |
-| La portabilité et l'agrégabilité impliquent une perte de contexte | Nguyen, “Decontextualization” | Thèse conceptuelle centrale |
-| La quantification institutionnelle privilégie des procédures reproductibles | Nguyen, section “Decontextualization” ; Porter cité par Nguyen | Attribuer précisément à Nguyen / Porter |
-| Les catégories organisent aussi l'oubli | Nguyen, “The politics of classification” ; Bowker & Star cités | Distinguer synthèse de Nguyen et travaux originaux |
-| La métrique peut capturer la valeur qu'elle représente | Nguyen, passage “value capture” | Concept de l'auteur ; illustrer sans surinterprétation |
-| Les données doivent être équilibrées avec d'autres formes de connaissance | Nguyen, “What can we do?” | Conclusion nuancée, pas rejet de la quantification |
+| Observation et mesure | Réutiliser `data-observation-and-measurement` | fondement de → décontextualisation |
+| Décontextualisation | Garder comme mécanisme dans la synthèse | facilite → portabilité ; réduit → sensibilité au contexte |
+| Objectivité mécanique | Garder comme notion liée à la décontextualisation | favorise → reproductibilité ; ne garantit pas → exactitude |
+| Classification statistique (CONCEPT-002) | Lien de contraste seulement | distinction avec → politique des catégories |
+| Politique des systèmes de classification | Garder dans la synthèse en attendant des sources primaires | sélectionne → distinctions mémorisées |
+| Métriques de classification / évaluation ML (CONCEPT-004, CONCEPT-006) | Réutiliser sans les confondre avec la valeur sociale visée | mesure → propriété opérationnelle du modèle |
+| Validité de construit / proxy | Relier aux pages mesure et évaluation ; vérifier avant nouvelle page | approxime → construit |
+| Value capture | Garder dans la synthèse jusqu'à ingestion complémentaire | transforme → définition pratique de la valeur |
+| Pluralisme méthodologique | Conclusion transversale, pas de page autonome immédiate | complète / met en tension → méthodes quantitatives |
 
-## 7. Visualisations possibles
+Les relations doivent être ajoutées aux pages canoniques uniquement après revue de leur contenu. Les tags ne remplacent pas les relations sémantiques.
 
-1. **Pipeline de transformation** : réalité riche → observation → catégories → indicateur → agrégation → décision. À chaque transformation, montrer ce qui devient comparable et ce qui peut disparaître.
-2. **Proxy vs construit** : « qualité artistique » et « heures d'engagement » comme deux objets distincts ; ne pas dessiner une équivalence.
-3. **Boucle de value capture** : valeur initiale → proxy mesurable → optimisation → réorganisation de l'offre → proxy devenu définition pratique de la valeur.
+## 8. Visualisations nécessaires
 
-Une visualisation doit clarifier un mécanisme précis, pas simplement décorer le texte.
+Limiter à trois visuels, chacun avec une question précise.
 
-## 8. Activité de transfert
+1. **Pipeline de production des données** : réalité → observation → catégories → indicateurs → agrégation → décision. Sous chaque étape, montrer le gain et l'information filtrée. Fonction : rendre visible la décontextualisation.
+2. **Construit / proxy / cible** : réussite éducative, taux de diplomation, cible du modèle. Utiliser trois blocs distincts, sans flèche d'équivalence. Fonction : empêcher la confusion sémantique.
+3. **Boucle de value capture** : valeur visée → proxy → adoption → optimisation → adaptation → proxy comme définition pratique du succès. Fonction : montrer la dynamique, pas seulement la perte d'information.
 
-Présenter trois indicateurs (taux de diplomation, clics, temps de réponse hospitalier) et demander :
-- quel construit cherche-t-on à représenter ?
-- qui a choisi l'indicateur et les catégories ?
-- quelles dimensions restent invisibles ?
-- quelles incitations apparaissent si l'indicateur devient un objectif ?
-- quelles sources qualitatives ou expertises permettraient de compléter l'analyse ?
+Les visuels doivent rester lisibles sur mobile, comporter une légende explicative et une alternative textuelle. Ne pas illustrer les chiffres de manière décorative.
 
-Les corrigés doivent distinguer les réponses soutenues par la source des hypothèses plausibles à discuter.
+## 9. Transfert et activité de lecture
 
-## 9. Critères de validation
+En fin d'article, proposer un mini-audit d'un indicateur connu du lecteur (taux de diplomation, clics, temps de réponse hospitalier ou score de satisfaction).
 
-- [ ] Le lecteur comprend la valeur de la standardisation avant d'en voir le coût.
-- [ ] Le récit distingue biais d'échantillonnage, choix de classification et perte de contexte.
-- [ ] Objectivité mécanique n'est pas confondue avec exactitude.
-- [ ] Proxy, construit, métrique et objectif sont distingués.
-- [ ] Value capture est expliqué par une chaîne causale intelligible, sans prétendre que l'exemple prouve tout.
+Questions :
+1. Quel construit ou quelle valeur cherche-t-on à représenter ?
+2. Qui a choisi l'indicateur et les catégories ?
+3. Quelles dimensions ne sont pas observées ou disparaissent à l'agrégation ?
+4. Que se passe-t-il si cet indicateur devient une cible assortie de conséquences ?
+5. Quelle expertise ou méthode complémentaire pourrait révéler ses angles morts ?
+
+Ne pas donner une réponse unique aux questions ouvertes. Le corrigé doit séparer ce que la source affirme, ce qui découle du raisonnement et ce qui reste une hypothèse contextuelle.
+
+## 10. Articulation avec le reste du calendrier
+
+Le jour 1 doit fournir une grille générale, sans pré-enseigner les contenus des jours suivants.
+
+- **Échantillonnage et biais :** distinguer la sélection des observations du filtrage lié à la standardisation et aux catégories.
+- **Statistiques descriptives :** distinguer résumé statistique et représentation exhaustive d'une population.
+- **Corrélation / covariance :** rappeler qu'une relation statistique ne définit pas à elle seule le construit ou la valeur pertinente.
+- **Évaluation ML :** distinguer métrique de performance technique, validité de la cible et valeur sociale de l'objectif.
+
+Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prolongements en fin d'article.
+
+## 11. Critères de validation
+
+### Fond scientifique et documentaire
+- [ ] Les trois filtres sont correctement distingués.
+- [ ] L'objectivité mécanique est située dans la décontextualisation, pas présentée comme une section autonome de la source.
+- [ ] Reproductibilité, exactitude et pertinence sont distinctes.
 - [ ] Les exemples sont attribués et leur statut probatoire explicité.
-- [ ] Les méthodes qualitatives ne sont pas idéalisées.
-- [ ] La conclusion propose une méthode d'interrogation des données, pas une posture anti-data.
-- [ ] La longueur réelle reste entre 7 et 15 minutes.
-- [ ] Chaque claim public renvoie à un localisateur dans Wiki Knowledge.
+- [ ] Le cas étudiant/ML est correctement attribué à Nguyen rapportant Fazelpour et Danks.
+- [ ] *Value capture* n'est pas réduit à Goodhart ou au gaming.
+- [ ] Les contrepoints et la réponse nuancée de Nguyen sont présents.
+- [ ] Claims et citations sont traçables vers la fiche source et les localisateurs.
 
-## 10. Décision éditoriale proposée
+### Progression pédagogique
+- [ ] L'accroche pose une question compréhensible sans prérequis.
+- [ ] Le bénéfice de la standardisation est expliqué avant ses coûts.
+- [ ] Chaque section répond à une question née de la précédente.
+- [ ] Le cas étudiant/ML donne une continuité à la seconde moitié.
+- [ ] Le lecteur peut distinguer construit, variable, proxy et cible à la fin.
+- [ ] Le transfert final est réalisable sans connaissances spécialisées.
 
-Retenir cette histoire pour le nouveau jour 1. Elle ouvre le calendrier par une question transversale et donne une grille qui irrigue ensuite les journées consacrées à l'échantillonnage, aux statistiques descriptives, à la covariance et à l'évaluation. Les connexions doivent rester des prolongements, pas des prérequis.
+### Édition et publication
+- [ ] 1 300–1 600 mots environ, 10–13 minutes.
+- [ ] Trois visuels maximum, tous fonctionnels et accessibles.
+- [ ] Relecture scientifique indépendante et contrôle des sources secondaires.
+- [ ] Build, liens, formules, navigation, rendu desktop/mobile et accessibilité vérifiés.
+- [ ] L'ancien jour 1 n'est remplacé qu'une fois le nouvel article validé.
+
+## 12. Prochaine étape de production
+
+1. Vérifier la référence primaire de Fazelpour et Danks et préciser le statut du cas étudiant.
+2. Rédiger l'article en suivant les budgets de section, sans ajouter de nouveaux exemples avant d'avoir une raison pédagogique.
+3. Créer les trois visuels à partir des modèles formels ci-dessus.
+4. Faire une revue claim → preuve → formulation → section.
+5. Relire le récit comme un lecteur novice, puis contrôler le rendu et l'accessibilité.
+
+**Décision recommandée :** retenir cette architecture. Elle conserve l'accroche forte de Nguyen, mais évite un catalogue d'exemples en donnant un fil conducteur lié au machine learning et une formalisation explicite des mécanismes.
