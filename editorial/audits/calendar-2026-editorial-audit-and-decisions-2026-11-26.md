@@ -246,7 +246,7 @@ Cette section actualise les décisions précédentes à partir des brouillons, b
 | J01 — nouveau récit sur les limites des données | Brouillon privé et blueprint présents ; rendu Quarto isolé validé (PR #293) ; ancienne version capteurs archivée (PR #281). La route publique sert toujours l'ancien article. | Inspection visuelle et accessibilité ; revue éditoriale finale ; préparer séparément l'intégration sur la route publique. |
 | J02 — échantillonnage et sélection | Page publique améliorée précédemment (PR #45). | Revue finale des hypothèses de sélection, du support commun, de la stabilité des poids, de la validation ML et des figures rendues. |
 | J03 — résumés, distributions et visualisation | Page publique existante ; audit conceptuel disponible. | Clarifier les niveaux empirique/théorique, consolider le fil de la perte d'information et encadrer l'interprétation des figures. |
-| J04 — covariance et agrégation | Page publique existante ; les recommandations de fond les plus importantes sont déjà présentes. | Faire vérifier le rendu des figures, les sources et la durée ; PR #299 ajoute la provenance Kish et actualise l'audit, mais reste ouverte au moment de cette mise à jour. |
+| J04 — covariance et agrégation | Page publique existante ; les recommandations de fond les plus importantes sont déjà présentes. | Faire vérifier le rendu des figures, les sources et la durée ; PR #299 ajoute la provenance Kish et actualise l'audit. Sa branche a divergé de `main` (deux commits de retard au 30 novembre) ; les contrôles de l'ancien head avaient réussi, mais doivent être relancés après synchronisation. |
 | J05 — entropie et incertitude prédictive | Nouveau brouillon privé et blueprint présents (PR #297) ; rendu Quarto isolé et assertions HTML validés ; conteneur de schéma mobile ajouté et fusionné (PR #298). La route publique reste inchangée. | Inspection navigateur et tests clavier/tactile/assistifs ; revue scientifique et éditoriale finale ; mesure de durée ; décision distincte d'intégration. |
 | J06–J24 | Dossiers de conception ou squelettes, non équivalents à des articles validés. | Revue des promesses, des prérequis, de la profondeur scientifique et de la valeur autonome ; rédiger puis auditer chaque article et son rendu. |
 
@@ -281,7 +281,7 @@ L'ordre ci-dessous vise à réduire les dépendances et à terminer les validati
    - Dans les deux cas, commencer par un relevé des éléments déjà satisfaits et ne modifier que les lacunes démontrées.
 
 5. **Terminer J04.**
-   - Examiner les deux figures dans le rendu réel, leur alternative textuelle et leur comportement mobile/clavier.
+   - Examiner les figures dans le rendu réel, leurs alternatives textuelles et leur comportement mobile/clavier.
    - Vérifier la référence primaire de Kish et la correspondance exacte entre la formule de design effect citée et le modèle équicorrélé simplifié utilisé dans l'exemple.
    - Vérifier les liens externes et la durée de lecture annoncée.
    - Fusionner la PR #299 uniquement après revue de son diff et confirmation des contrôles ; elle est ouverte et ses contrôles CI ont réussi, mais elle n'est pas encore intégrée à main.
@@ -313,3 +313,19 @@ Une journée ne passe à l'état « prête à intégrer » que si les éléments
 - published : route publique effectivement mise à jour et vérifiée.
 
 Au 30 novembre 2026, **aucun des nouveaux brouillons J01 et J05 n'a remplacé sa route publique**. La validation Quarto privée de J01 et J05 ne doit pas être présentée comme une publication. Les pages J02–J04 restent à finaliser selon les contrôles ci-dessus. J06–J24 restent au stade de conception tant que leur contenu et leur rendu n'ont pas été audités.
+
+
+---
+
+## Mise à jour J04 — vérification de l'état courant (30 novembre 2026)
+
+La lecture du fichier actuel `calendar/days/jour-04.qmd` montre que plusieurs recommandations de l'audit initial sont déjà satisfaites et que celui-ci doit être nuancé :
+
+- La convention empirique avec diviseur \(n\) est explicitée pour les trois couples équiprobables ; le texte distingue les estimateurs corrigés avec \(n-1\) pour un échantillon.
+- Le passage à la combinaison pondérée apparaît sous deux formes complémentaires : identité matricielle \(\operatorname{Var}(w^\top X)=w^\top\Sigma w\), puis développement terme à terme. Ce n'est pas une répétition de la même démonstration.
+- Le transfert vers les benchmarks comporte déjà un exemple quantitatif : 100 observations équicorrélées avec \(\rho=0.2\) donnent \(m_{\mathrm{eff}}\approx4.8\) dans le modèle simplifié.
+- Un recalcul indépendant confirme les moments du cas \(Y=2X\) : covariance \(4/3\), variances \(2/3\) et \(8/3\), corrélation 1, variance de la somme 6 ; il confirme aussi l'effectif équivalent \(100/(1+99\times0.2)\approx4.81\).
+
+La formule d'effectif équivalent est reliée au *design effect* de Kish pour des grappes de taille égale. La page J04 précise désormais qu'il s'agit d'une analogie algébrique avec le modèle à corrélation échangeable utilisé pour les prompts, et non de l'identité des plans d'échantillonnage. Une source de Statistics Canada confirme la formule et sa référence à Kish (1965, p. 162). La mise en garde précise que ce cas équicorrélé ne constitue pas un estimateur universel pour tout benchmark.
+
+**Conclusion de revue :** pas de réécriture structurelle de J04 à engager à ce stade. Les améliorations restantes sont une vérification du rendu visuel et de l'accessibilité des figures, la mesure de la durée réelle (13–15 minutes annoncées à confirmer), et une revue finale des liens/sources. Le volume source est d'environ 19 400 caractères ; une simple conversion caractères/mots ne remplace pas la mesure sur la page rendue. J04 n'est pas déclarée prête sans ces contrôles.
