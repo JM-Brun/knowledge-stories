@@ -1,0 +1,188 @@
+---
+title: "Deux variables, une même information : que valent leurs coefficients ?"
+description: "La prédiction reste stable alors que deux coefficients deviennent grands, opposés et instables. Comprendre la colinéarité parfaite, la quasi-colinéarité et leurs conséquences."
+date: 2026-11-30
+category: "Statistiques et modélisation"
+discipline: "Mathématiques"
+domain: "mathematics"
+themes: ["Statistiques et inférence", "Modélisation"]
+tags: ["multicollinearite", "regression-lineaire", "identifiabilite", "stabilite-numerique"]
+labels: ["Régression linéaire", "Multicolinéarité"]
+difficulty: "intermediate"
+readingTime: 14
+articleType: "conceptual"
+learningObjectives:
+  - "Distinguer colinéarité parfaite et quasi-colinéarité."
+  - "Expliquer pourquoi des coefficients peuvent être instables alors que les prédictions restent proches."
+  - "Relier la stabilité des coefficients à la géométrie de la matrice de conception."
+  - "Choisir un diagnostic adapté à un objectif prédictif ou interprétatif."
+recommendedPrerequisites: []
+status: "review"
+featured: false
+sources:
+  - title: "James, Witten, Hastie, Tibshirani & Taylor, An Introduction to Statistical Learning, 2nd edition"
+    url: "https://www.statlearning.com/"
+    kind: "secondary"
+    accessed: 2026-11-30
+---
+
+> **Question de départ** — Comment un modèle peut-il conserver presque les mêmes prédictions alors que les coefficients de deux variables deviennent très grands, opposés et instables ?
+>
+> **Prérequis** — Savoir lire une équation de régression linéaire et comprendre ce qu'est un coefficient.
+>
+> **À la fin** — Vous saurez distinguer une difficulté d'identification des paramètres d'une dégradation des prédictions, et choisir les vérifications adaptées à l'objectif du modèle.
+
+## Deux variables, une interprétation qui bascule
+
+Une équipe prédit la consommation énergétique de logements à partir de leur surface et d'une mesure de volume presque proportionnelle à cette surface. Le modèle ajuste correctement les observations. Pourtant, selon la version du jeu de données, le coefficient de la surface devient fortement positif et celui du volume fortement négatif — ou l'inverse.
+
+Le modèle semble contradictoire. Une variable serait-elle bénéfique tandis que l'autre serait défavorable ? Pas nécessairement. Si les deux prédicteurs portent presque la même information, les données peuvent permettre de bien prédire la consommation sans permettre d'attribuer une contribution individuelle stable à chacun.
+
+C'est le problème de la **multicolinéarité**. Il ne faut pas le réduire à « deux variables sont corrélées » : la question centrale est de savoir si les colonnes de la matrice de conception apportent suffisamment d'information indépendante pour identifier les coefficients séparément.
+
+## Colinéarité parfaite : une infinité de coefficients possibles
+
+Considérons une régression linéaire avec constante :
+
+$$
+\widehat y_i = \beta_0 + \beta_1 x_&#123;i1&#125; + \beta_2 x_&#123;i2&#125;.
+$$
+
+Supposons que les deux prédicteurs soient exactement identiques pour toutes les observations : $x_&#123;i2&#125;=x_&#123;i1&#125;$. Le modèle devient :
+
+$$
+\widehat y_i = \beta_0 + (\beta_1 + \beta_2)x_&#123;i1&#125;.
+$$
+
+Les données peuvent alors renseigner la somme $\beta_1+\beta_2$, mais pas la répartition de cette somme entre les deux coefficients. Les couples $(5,0)$, $(3,2)$ et $(10,-5)$ produisent exactement les mêmes prédictions : dans chaque cas, la somme vaut 5.
+
+Ce n'est pas un défaut d'optimisation que l'on pourrait corriger en lançant davantage d'itérations. Il n'existe tout simplement pas de solution unique pour les deux coefficients à partir de ces données. La matrice de conception contient deux colonnes redondantes : son rang est insuffisant pour identifier séparément les paramètres.
+
+Cette situation de **colinéarité parfaite** doit être distinguée de la quasi-colinéarité. Dans le premier cas, plusieurs vecteurs de coefficients donnent exactement les mêmes prédictions. Dans le second, une solution peut être unique, mais très sensible aux petites perturbations des données.
+
+## Quasi-colinéarité : une expérience numérique
+
+Construisons huit observations synthétiques. Le premier prédicteur est :
+
+$$
+x_1=(0,1,2,3,4,5,6,7).
+$$
+
+On définit une petite perturbation :
+
+$$
+z=(-0&#123;,&#125;3,\ 0&#123;,&#125;2,\ 0&#123;,&#125;1,\ -0&#123;,&#125;2,\ 0&#123;,&#125;25,\ -0&#123;,&#125;15,\ 0&#123;,&#125;3,\ -0&#123;,&#125;2)
+$$
+
+puis un second prédicteur :
+
+$$
+x_2=x_1+\delta z.
+$$
+
+La cible est construite comme $y=5x_1+\varepsilon$, avec :
+
+$$
+\varepsilon=(0&#123;,&#125;1,\ -0&#123;,&#125;2,\ 0&#123;,&#125;15,\ -0&#123;,&#125;1,\ 0&#123;,&#125;05,\ 0&#123;,&#125;2,\ -0&#123;,&#125;15,\ -0&#123;,&#125;05).
+$$
+
+On ajuste une régression linéaire avec constante et les deux prédicteurs. Lorsque $\delta$ diminue, les colonnes $x_1$ et $x_2$ se rapprochent. Les résultats, arrondis, sont :
+
+| Écart $\delta$ | Corrélation | Coefficient de $x_1$ | Coefficient de $x_2$ | Somme des carrés des résidus |
+|---:|---:|---:|---:|---:|
+| 0,05 | 0,9999884 | 9,344 | −4,348 | 0,1301 |
+| 0,005 | 0,9999999 | 48,475 | −43,478 | 0,1301 |
+
+Les coefficients individuels changent fortement et prennent des signes opposés. Pourtant, l'ajustement et les prédictions restent presque inchangés. La contribution combinée des deux colonnes est beaucoup mieux déterminée que leur attribution séparée.
+
+Voici le calcul reproductible :
+
+```python
+import numpy as np
+
+x1 = np.arange(8, dtype=float)
+z = np.array([-.3, .2, .1, -.2, .25, -.15, .3, -.2])
+eps = np.array([.1, -.2, .15, -.1, .05, .2, -.15, -.05])
+y = 5 * x1 + eps
+
+for delta in (0.05, 0.005):
+    x2 = x1 + delta * z
+    X = np.column_stack([np.ones(8), x1, x2])
+    beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+    prediction = X @ beta
+    rss = np.sum((y - prediction) ** 2)
+
+    print(
+        delta,
+        np.corrcoef(x1, x2)[0, 1],
+        beta,
+        rss,
+    )
+```
+
+Les valeurs numériques illustrent une géométrie précise ; elles ne constituent pas une loi universelle sur tous les jeux de données corrélés. Elles dépendent du plan d'expérience, du bruit, de l'échelle et de la méthode d'ajustement.
+
+## La géométrie explique l'instabilité
+
+Une régression linéaire construit ses prédictions comme une combinaison des colonnes de la matrice de conception $X$ :
+
+$$
+\widehat y=X\widehat\beta.
+$$
+
+On peut voir chaque colonne de $X$ comme une direction dans l'espace des observations. Si deux colonnes sont presque parallèles, elles pointent presque dans la même direction. Il devient alors difficile de déterminer quelle part de la prédiction attribuer à l'une plutôt qu'à l'autre.
+
+La quantité ajustée, $X\widehat\beta$, peut donc être stable alors que les coordonnées du vecteur $\widehat\beta$ varient fortement. La difficulté concerne le système de coordonnées choisi pour décrire la prédiction, et non nécessairement la prédiction elle-même.
+
+En termes numériques, la matrice $X^\top X$ devient mal conditionnée lorsque les colonnes sont presque dépendantes. Une petite variation des observations ou du bruit peut alors entraîner une grande variation des coefficients estimés. En cas de dépendance exacte, la matrice perd le rang nécessaire et la solution n'est pas unique.
+
+Cette distinction est essentielle : **la stabilité des paramètres et la stabilité des prédictions sont deux propriétés différentes**.
+
+## Diagnostiquer le problème sans appliquer une recette
+
+Trois questions structurent un diagnostic utile.
+
+1. **Les prédicteurs apportent-ils une information redondante ?** Examiner leurs définitions, le processus de collecte, les transformations et les relations entre variables. Une matrice de corrélation est un indice, pas un diagnostic complet : une dépendance linéaire peut impliquer plusieurs variables sans se réduire à une paire fortement corrélée.
+2. **Quelle quantité est instable ?** Comparer les coefficients et leurs erreurs standards, puis observer les prédictions sous de petites perturbations ou sur des rééchantillonnages. Il faut examiner séparément la stabilité des paramètres et celle des prédictions.
+3. **Quelle interprétation cherche-t-on ?** Pour prédire, une redondance peut être tolérable si les performances hors échantillon restent adaptées à la population cible. Pour attribuer une contribution individuelle à chaque variable, elle constitue une limite importante.
+
+Plusieurs réponses sont possibles, selon le problème :
+
+- retirer ou regrouper des variables si cette transformation a un sens scientifique et métier ;
+- choisir une représentation plus pertinente des variables redondantes ;
+- collecter des observations dans lesquelles les prédicteurs varient plus indépendamment, si le protocole le permet ;
+- utiliser une régularisation lorsque l'objectif et les hypothèses le justifient, en signalant que les coefficients dépendent alors de la pénalisation choisie.
+
+Il ne faut pas supprimer automatiquement une variable parce que sa corrélation avec une autre est élevée. Une variable peut être indispensable au domaine, à la couverture de la population ou à l'objectif prédictif. Le diagnostic doit précéder la décision.
+
+## Ce que les coefficients ne disent pas
+
+Dans une régression multiple, un coefficient décrit la variation associée à un prédicteur lorsque les autres prédicteurs du modèle sont maintenus constants. Cette interprétation dépend de l'échelle, de la spécification et de la possibilité réelle de faire varier une variable indépendamment des autres.
+
+Des coefficients instables ne prouvent donc pas que les variables sont inutiles pour prédire. Inversement, des coefficients stables ne démontrent pas une relation causale. Une régression descriptive ou prédictive ne devient pas une étude causale par la seule interprétation de ses paramètres.
+
+La régularisation peut stabiliser une solution en ajoutant une contrainte ou une pénalité. Elle ne crée toutefois pas l'information indépendante absente des données : elle introduit un choix supplémentaire qui influence la répartition des coefficients.
+
+## Transfert vers la pratique Data Science
+
+Le même problème apparaît avec le chiffre d'affaires et le nombre de transactions, deux capteurs voisins, ou une variable agrégée et ses composantes. Avant d'interpréter leurs coefficients, il est utile de :
+
+1. comprendre pourquoi les variables sont proches — définition métier, collecte ou transformation ;
+2. comparer le modèle avec un seul prédicteur à celui qui utilise les deux ;
+3. mesurer la stabilité des coefficients sous perturbation ou rééchantillonnage ;
+4. examiner séparément la stabilité des prédictions sur les données qui représentent l'usage visé ;
+5. expliciter si la finalité est prédictive, descriptive ou explicative.
+
+La décision peut alors être de conserver les deux variables pour prédire, de reformuler les caractéristiques, de collecter de nouvelles données ou de renoncer à attribuer une contribution individuelle. Ce sont des décisions différentes : elles ne se déduisent pas d'un seuil de corrélation universel.
+
+## À retenir
+
+- La colinéarité parfaite empêche d'identifier séparément les coefficients concernés.
+- La quasi-colinéarité peut rendre les coefficients très sensibles aux perturbations.
+- Des prédictions presque inchangées peuvent coexister avec des coefficients fortement variables.
+- Une corrélation paire élevée est un signal, pas un diagnostic exhaustif de dépendance linéaire.
+- Le traitement du problème dépend de l'objectif : prédire, décrire ou interpréter les paramètres.
+
+## Pour aller plus loin
+
+- G. James, D. Witten, T. Hastie, R. Tibshirani et J. Taylor, *An Introduction to Statistical Learning*, 2e édition. Le chapitre 3 présente la régression linéaire ; la section 3.3.3 traite de la multicolinéarité. Le site des auteurs donne accès au livre et à ses ressources : [statlearning.com](https://www.statlearning.com/).
