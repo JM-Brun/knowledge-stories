@@ -179,7 +179,7 @@ Cette mise à jour prévaut sur toute lecture qui considérerait les cinq premi�
 
 | Journée | État du contenu au 30/11 | Travaux encore requis | Décision |
 |---|---|---|---|
-| J01 | L'ancien article sur les capteurs est archivé. Un nouveau brouillon sur les limites des données est maintenu dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. Les PR #288, #290, #291 et #292 ont corrigé et documenté la sémantique du construit, du proxy, de la cible et de l'indicateur agrégé. | Rendu privé spécifique, inspection visuelle des SVG, revue mobile/clavier/contraste, relecture finale, puis adaptation séparée de la route Quarto publique. | En cours ; ne pas publier le nouveau texte avant ces contrôles. |
+| J01 | L'ancien article sur les capteurs est archivé. Le nouveau brouillon sur les limites des données est dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. Les PR #288, #290, #291 et #292 ont corrigé/documenté la sémantique ; la PR #293 a ajouté le rendu Quarto privé et corrigé le SVG tronqué ainsi que la lisibilité mobile des schémas. | Le rendu isolé est passé ; DOM : trois SVG complets avec titres/descriptions, trois régions focusables, langue française et aucun ancrage interne cassé. Les contrastes statiques testés dépassent 4,5:1. Reste l'inspection visuelle réelle desktop/mobile, le clavier et les technologies d'assistance, la relecture finale et l'adaptation séparée de la route publique. | En cours ; ne pas publier le nouveau texte avant ces contrôles. |
 | J02 | La page actuelle traite l'échantillonnage, la sélection, la représentativité et le transfert ML. Des améliorations antérieures sont intégrées (PR #45). | Revalider le fil principal, les hypothèses du raisonnement de sélection, le support commun et les limites de la pondération ; vérifier les sources, les figures et le rendu. | À réviser ; PR #45 ne vaut pas validation finale. |
 | J03 | La page actuelle développe les résumés statistiques, le quartette d'Anscombe et le transfert ML. | Renforcer la distinction entre distribution empirique et loi ; relier chaque résumé à la question diagnostique correspondante ; vérifier que la visualisation révèle une structure sans prétendre établir un mécanisme. | À réviser. |
 | J04 | La page actuelle traite la covariance, les agrégations et la dépendance, avec une densité mathématique élevée. | Harmoniser les conventions empiriques (diviseur \\(n\\) ou \\(n-1\\)), supprimer les répétitions de la formule générale, faire progresser le cas à deux variables vers (w^T\Sigma w), et quantifier le transfert aux ensembles de modèles. | À réviser en priorité scientifique/maths. |
@@ -191,7 +191,7 @@ Comptage mécanique des fichiers Quarto actuels, frontmatter exclu, balises HTML
 
 ### Ordre de travail proposé
 
-1. Terminer le contrôle de rendu et d'accessibilité du nouveau brouillon J01 ; garder sa publication distincte.
+1. Terminer l'inspection visuelle et l'accessibilité du nouveau brouillon J01 à partir de l'artefact privé ; le rendu Quarto et les contrôles structurels sont désormais passés. Garder sa publication distincte.
 2. Réviser J05 autour d'un exemple calculé d'information mutuelle, car il s'agit d'une lacune pédagogique concrète.
 3. Réviser J04 : conventions, déduplication de la formule, progression de la démonstration et exemple appliqué.
 4. Réviser J03 : fil directeur et distinction entre distribution empirique, loi et structure révélée par le graphique.
