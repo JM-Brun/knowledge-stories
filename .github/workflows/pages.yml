@@ -71,20 +71,34 @@ jobs:
               lang: fr
           YAML
           (cd "$preview_dir" && quarto render)
-          preview_html="$preview_dir/site/day-01-editorial-preview.html"
-          test -s "$preview_html"
-          grep -q 'Du construit à la cible individuelle du modèle' "$preview_html"
-          grep -q 'La capture de valeur peut transformer un proxy' "$preview_html"
-          grep -q 'mathjax' "$preview_html"
-          test "$(grep -o 'class="diagram-scroll"' "$preview_html" | wc -l)" -eq 3
+          echo "Private preview output inventory:" >> "$GITHUB_STEP_SUMMARY"
+          find "$preview_dir" -maxdepth 4 -type f -printf '%P\n' | tee -a "$GITHUB_STEP_SUMMARY"
+          preview_html="$(find "$preview_dir" -type f -name 'day-01-editorial-preview.html' -print -quit)"
+          if [ -z "$preview_html" ]; then
+            echo "ERROR: Quarto did not produce the expected HTML preview." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          validation_status=0
+          for marker in 'Du construit à la cible individuelle du modèle' 'La capture de valeur peut transformer un proxy' 'mathjax'; do
+            if grep -Fq "$marker" "$preview_html"; then
+              echo "PASS: found '$marker'" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "FAIL: missing '$marker'" | tee -a "$GITHUB_STEP_SUMMARY"
+              validation_status=1
+            fi
+          done
+          diagram_count="$(grep -o 'class="diagram-scroll"' "$preview_html" | wc -l | tr -d ' ')"
+          echo "Responsive diagram wrappers found: $diagram_count" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$diagram_count" -ne 3 ]; then validation_status=1; fi
+          if [ "$validation_status" -ne 0 ]; then exit "$validation_status"; fi
           echo "Day 1 editorial draft rendered in an isolated Quarto project outside the publication directory." >> "$GITHUB_STEP_SUMMARY"
       - name: Upload day 1 editorial preview
-        if: github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: day-01-editorial-preview
           path: ${{ runner.temp }}/day-01-editorial-preview/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 7
       - name: Verify combined publication
         run: |
