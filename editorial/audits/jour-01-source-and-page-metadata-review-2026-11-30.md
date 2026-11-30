@@ -62,12 +62,14 @@ Les distinctions structurantes sont conservées : trois filtres (décontextualis
 
 ## 5. Travail restant
 
-- [ ] Construire le calendrier Quarto et inspecter le HTML généré.
+- [x] Le workflow PR #302 a validé les contrôles qualité, le build Astro, le rendu du calendrier Quarto et la vérification de la publication combinée (run `46451294185`). L'upload de l'artefact Pages a été ignoré car il s'agissait d'un événement de pull request.
+- [ ] Inspecter visuellement le HTML généré ; le succès du rendu ne remplace pas le contrôle desktop/mobile et l'accessibilité.
 - [ ] Vérifier les SVG à taille réelle, le défilement horizontal, les ancres et les équations sur desktop et mobile.
 - [ ] Tester clavier, lecteur d'écran, contrastes et alternatives textuelles.
 - [ ] Refaire une relecture des affirmations sur le cas étudiant et contrôler que l'attribution à Nguyen et à Fazelpour & Danks reste explicite.
 - [ ] Vérifier l'exercice du jour 1 : objectifs couverts, corrigés, absence de répétition inutile avec l'article.
-- [ ] Vérifier le manifeste, les fragments générés, les liens FR/EN et la navigation vers le jour 2.
+- [x] Les contrôles automatisés de manifeste et de publication combinée ont réussi dans le workflow PR #302.
+- [ ] Vérifier manuellement les liens FR/EN, la navigation vers le jour 2 et l'exercice associé.
 - [ ] Auditer les autres journées séparément ; le statut publié du jour 1 ne préjuge pas de leur qualité.
 
 ## 6. Décision
