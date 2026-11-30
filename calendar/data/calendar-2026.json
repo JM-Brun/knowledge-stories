@@ -112,6 +112,7 @@
         "en": "Balance complexity, stability, objectives, and the consequences of predictions."
       },
       "days": [
+        1,
         9,
         11,
         12,
@@ -128,12 +129,13 @@
       "date": "2026-12-01",
       "status": "published",
       "title": {
-        "fr": "Le modèle voit-il le bâtiment ou le capteur ?",
-        "en": "Does the model see the building or the sensor?"
+        "fr": "Ce que les chiffres ne savent pas voir",
+        "en": "What the Numbers Cannot See"
       },
       "destination": "days/jour-01.html",
       "summary": {
-        "fr": "Répétabilité, justesse, biais de mesure et confusion entre site et capteur."
+        "fr": "Décontextualisation, classification, objectivité mécanique et capture de valeur : ce que les indicateurs laissent hors champ.",
+        "en": "Decontextualization, classification, mechanical objectivity, and value capture: what metrics leave out."
       }
     },
     {

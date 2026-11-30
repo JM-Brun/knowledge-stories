@@ -35,7 +35,7 @@ Le modèle compare donc simultanément deux dimensions :
 
 <figure class="story-hero">
 <div class="story-hero-top"><span class="eyebrow">LE SIGNAL DU MODÈLE</span><span class="status-pill">Alerte à vérifier</span></div>
-<img class="story-scene" src="images/jour-01-scene.svg" alt="Deux bâtiments stylisés : le bâtiment A est mesuré par le capteur S1 qui indique 20,0 °C ; le bâtiment B est mesuré par S2 qui indique 19,5 °C. Les deux facteurs changent simultanément.">
+<img class="story-scene" src="images/scene.svg" alt="Deux bâtiments stylisés : le bâtiment A est mesuré par le capteur S1 qui indique 20,0 °C ; le bâtiment B est mesuré par S2 qui indique 19,5 °C. Les deux facteurs changent simultanément.">
 <div class="story-hero-verdict"><span>−0,5 °C</span><span>Écart observé : B paraît plus froid</span></div>
 <figcaption>Le modèle compare deux bâtiments, mais aussi deux systèmes de mesure. À ce stade, impossible de savoir lequel explique l'écart.</figcaption>
 </figure>
@@ -83,7 +83,7 @@ L'équipe place les deux capteurs côte à côte dans un environnement stabilis�
 
 <figure class="comparison-figure">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Comparaison des indications des capteurs S1 et S2 sur un même axe de température">
-<img src="images/jour-01-comparaison-reference.svg" alt="Diagramme de points sur un axe commun : S1 indique 19,9, 20,0 et 20,1 degrés ; S2 indique 18,9, 19,0 et 19,1 degrés. Les deux séries ont une étendue observée de 0,2 degré, mais S2 est décalé d'un degré vers les températures plus basses par rapport à S1 et à la référence 20,00 degrés.">
+<img src="images/comparaison-reference.svg" alt="Diagramme de points sur un axe commun : S1 indique 19,9, 20,0 et 20,1 degrés ; S2 indique 18,9, 19,0 et 19,1 degrés. Les deux séries ont une étendue observée de 0,2 degré, mais S2 est décalé d'un degré vers les températures plus basses par rapport à S1 et à la référence 20,00 degrés.">
 </div>
 <figcaption>Les points montrent les six indications, pas une distribution théorique. Dans cet essai seulement, les deux capteurs ont la même étendue observée (0,2 °C) ; leurs moyennes sont séparées de 1,0 °C.</figcaption>
 </figure>
@@ -197,7 +197,7 @@ Or, dans le réseau initial, on n'observe que deux associations :
 
 <figure class="design-figure initial-design">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Matrice du plan initial : seules les associations A-S1 et B-S2 sont observées">
-<img src="images/jour-01-plan-initial.svg" alt="Matrice bâtiment par capteur : les cases A-S1 et B-S2 sont observées, tandis que A-S2 et B-S1 sont absentes. Il manque les comparaisons à bâtiment constant et à capteur constant.">
+<img src="images/plan-initial.svg" alt="Matrice bâtiment par capteur : les cases A-S1 et B-S2 sont observées, tandis que A-S2 et B-S1 sont absentes. Il manque les comparaisons à bâtiment constant et à capteur constant.">
 </div>
 <figcaption>Schéma du plan de collecte, pas de mesures supplémentaires : les deux associations observées suivent toujours la même diagonale. Les deux autres combinaisons n'ont jamais été mesurées.</figcaption>
 </figure>
@@ -253,7 +253,7 @@ Pour séparer les effets, il faut que chaque capteur mesure chaque bâtiment dan
 
 <figure class="design-figure crossed-design">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Matrice du plan croisé : les quatre associations entre bâtiments et capteurs sont observées">
-<img src="images/jour-01-plan-croise.svg" alt="Matrice bâtiment par capteur complète : les quatre associations A-S1, A-S2, B-S1 et B-S2 sont observées. Les contrastes par ligne comparent les capteurs à bâtiment constant ; les contrastes par colonne comparent les bâtiments à capteur constant.">
+<img src="images/plan-croise.svg" alt="Matrice bâtiment par capteur complète : les quatre associations A-S1, A-S2, B-S1 et B-S2 sont observées. Les contrastes par ligne comparent les capteurs à bâtiment constant ; les contrastes par colonne comparent les bâtiments à capteur constant.">
 </div>
 <figcaption>Les quatre cases sont maintenant observées. Les contrastes par ligne et par colonne apportent les comparaisons qui manquaient au plan initial ; leur interprétation comme effets principaux suppose l'additivité du modèle.</figcaption>
 </figure>
@@ -414,14 +414,14 @@ Et le chauffage ? L'équipe a suspendu la modification. Dans le plan initial, le
 - **[Guide pour l'expression de l'incertitude de mesure — JCGM 100:2008](https://doi.org/10.59161/JCGM100-2008F)** — pour approfondir l'évaluation et la combinaison des composantes d'incertitude. Le BIPM signale aussi l'[amendement 1:2026 sur la non-linéarité des modèles de mesure](https://doi.org/10.59161/PPDI3267), qui dépasse le cas additif illustré ici.
 - **[NIST Technical Note 1297](https://www.nist.gov/pml/nist-technical-note-1297)** — introduction opérationnelle à l'évaluation et à l'expression de l'incertitude.
 
-Les questions de réflexion et les exercices corrigés sont regroupés dans un [atelier séparé](../exercices/jour-01.html).
+Les questions de réflexion et les exercices corrigés sont regroupés dans un [atelier séparé](atelier-capteurs.html).
 
 <aside class="editorial-note">Rappel : les nombres de cette enquête sont illustratifs ; ils ne proviennent pas d'une campagne de mesure réelle.</aside>
 
 ## Connexions
 
-- [Jour 2 — 50 000 réponses valent-elles mieux que 1 000 ?](jour-02.html) : une mesure peut être correcte, mais la population observée peut rester biaisée.
-- [Jour 4 — Quand la covariance change-t-elle la variance d'une somme ?](jour-04.html) : les dépendances entre observations modifient l'information apportée par les répétitions.
+- [Jour 2 — 50 000 réponses valent-elles mieux que 1 000 ?](../../../../calendar/days/jour-02.html) : une mesure peut être correcte, mais la population observée peut rester biaisée.
+- [Jour 4 — Quand la covariance change-t-elle la variance d'une somme ?](../../../../calendar/days/jour-04.html) : les dépendances entre observations modifient l'information apportée par les répétitions.
 
 
 <nav class="day-nav" aria-label="Navigation du calendrier">
@@ -429,4 +429,4 @@ Les questions de réflexion et les exercices corrigés sont regroupés dans un [
 <a href="jour-02.html">Jour 2 · 50 000 réponses valent-elles mieux que 1 000 ? →</a>
 </nav>
 
-<script type="module" src="../scripts/jour-01-interactive.js"></script>
+<script type="module" src="scripts/jour-01-interactive.js"></script>

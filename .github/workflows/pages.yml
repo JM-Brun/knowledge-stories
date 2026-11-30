@@ -44,62 +44,6 @@ jobs:
           /usr/bin/time -f 'Quarto render: %e s elapsed, %M KiB peak RSS' \
             -o "$timing" quarto render calendar
           tee -a "$GITHUB_STEP_SUMMARY" < "$timing"
-      - name: Render day 1 editorial draft (private preview)
-        run: |
-          preview_dir="$RUNNER_TEMP/day-01-editorial-preview"
-          mkdir -p "$preview_dir"
-          cp editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd "$preview_dir/day-01-editorial-preview.qmd"
-          cp calendar/styles.css "$preview_dir/styles.css"
-          cat > "$preview_dir/_quarto.yml" <<'YAML'
-          project:
-            type: default
-            output-dir: site
-            render:
-              - day-01-editorial-preview.qmd
-          format:
-            html:
-              theme: cosmo
-              page-layout: full
-              html-math-method:
-                method: mathjax
-                url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
-              css: styles.css
-              toc: true
-              toc-depth: 2
-              number-sections: false
-              code-copy: true
-              lang: fr
-          YAML
-          (cd "$preview_dir" && quarto render)
-          echo "Private preview output inventory:" >> "$GITHUB_STEP_SUMMARY"
-          find "$preview_dir" -maxdepth 4 -type f -printf '%P\n' | tee -a "$GITHUB_STEP_SUMMARY"
-          preview_html="$(find "$preview_dir" -type f -name 'day-01-editorial-preview.html' -print -quit)"
-          if [ -z "$preview_html" ]; then
-            echo "ERROR: Quarto did not produce the expected HTML preview." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          validation_status=0
-          for marker in 'Du construit à la cible individuelle du modèle' 'La capture de valeur peut transformer un proxy' 'id="c-desc"' 'Cible d’apprentissage'; do
-            if grep -Fiq "$marker" "$preview_html"; then
-              echo "PASS: found '$marker'" >> "$GITHUB_STEP_SUMMARY"
-            else
-              echo "FAIL: missing '$marker'" | tee -a "$GITHUB_STEP_SUMMARY"
-              validation_status=1
-            fi
-          done
-          diagram_count="$(grep -o 'class="diagram-scroll"' "$preview_html" | wc -l | tr -d ' ')"
-          echo "Responsive diagram wrappers found: $diagram_count" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$diagram_count" -ne 3 ]; then validation_status=1; fi
-          if [ "$validation_status" -ne 0 ]; then exit "$validation_status"; fi
-          echo "Day 1 editorial draft rendered in an isolated Quarto project outside the publication directory." >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload day 1 editorial preview
-        if: always() && github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
-        with:
-          name: day-01-editorial-preview
-          path: ${{ runner.temp }}/day-01-editorial-preview/site/
-          if-no-files-found: warn
-          retention-days: 7
       - name: Render day 5 editorial draft (private preview)
         run: |
           preview_dir="$RUNNER_TEMP/day-05-editorial-preview"
@@ -162,6 +106,8 @@ jobs:
           test -f dist/calendar/index.html
           test -f dist/calendar/en/index.html
           test -f dist/calendar/days/jour-01.html
+          grep -Fq "Ce que les chiffres ne savent pas voir" dist/calendar/days/jour-01.html
+          grep -Fq "The Limits of Data" dist/calendar/days/jour-01.html
           test -f dist/calendar/days/jour-05.html
           test -f dist/atelier/index.html
           test -f dist/atelier/karatsuba-multiplication/index.html

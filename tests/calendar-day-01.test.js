@@ -4,50 +4,64 @@ import { readFileSync } from "node:fs";
 
 const day = readFileSync(new URL("../calendar/days/jour-01.qmd", import.meta.url), "utf8");
 const exercise = readFileSync(new URL("../calendar/exercices/jour-01.qmd", import.meta.url), "utf8");
+const manifest = JSON.parse(readFileSync(new URL("../calendar/data/calendar-2026.json", import.meta.url), "utf8"));
 const calendarDoors = readFileSync(new URL("../calendar/_generated/fr-doors.qmd", import.meta.url), "utf8");
 const englishCalendarDoors = readFileSync(new URL("../calendar/_generated/en-doors.qmd", import.meta.url), "utf8");
+const archivedArticle = readFileSync(new URL("../editorial/archive/calendar-2026/jour-01/article.qmd", import.meta.url), "utf8");
+const archivedWorkshop = readFileSync(new URL("../editorial/archive/calendar-2026/jour-01/atelier-capteurs.qmd", import.meta.url), "utf8");
+const archivedScript = readFileSync(new URL("../editorial/archive/calendar-2026/jour-01/scripts/jour-01-interactive.js", import.meta.url), "utf8");
 
-test("Jour 1 uses Pandoc-native math delimiters", () => {
-  assert.equal(day.includes("\\("), false, "single-backslash inline TeX delimiters are consumed by Pandoc");
-  assert.equal(day.includes("\\["), false, "single-backslash display TeX delimiters are consumed by Pandoc");
-  const displayDelimiters = day.match(/^\$\$$/gm) ?? [];
-  assert.ok(displayDelimiters.length > 0, "display equations must use $$ blocks");
-  assert.equal(displayDelimiters.length % 2, 0, "display math delimiters must be paired");
-  const dollarCount = (day.match(/\$/g) ?? []).length;
-  assert.equal((dollarCount - displayDelimiters.length * 2) % 2, 0, "inline math delimiters must be paired");
+test("published day 1 title and description match the canonical manifest", () => {
+  const entry = manifest.days.find(({ day }) => day === 1);
+  assert.equal(entry.status, "published");
+  assert.equal(entry.title.fr, "Ce que les chiffres ne savent pas voir");
+  assert.match(day, /^title: "Ce que les chiffres ne savent pas voir"$/m);
+  assert.match(day, /^description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté\."$/m);
+  assert.match(calendarDoors, /Ce que les chiffres ne savent pas voir/);
+  assert.match(englishCalendarDoors, /What the Numbers Cannot See/);
 });
 
-test("nested HTML fragments are not indented into Markdown code blocks", () => {
-  assert.doesNotMatch(day, /^ {2,}<\/?(?:div|figure|p|span|li|ul|ol)\b/m);
+test("the story explains Nguyen's three filters without presenting them as a universal taxonomy", () => {
+  assert.match(day, /décontextualiser les observations/);
+  assert.match(day, /classer dans des catégories/);
+  assert.match(day, /convertir des valeurs en métriques/);
+  assert.match(day, /pas une taxonomie universelle/);
+  assert.match(day, /objectivité mécanique/);
+  assert.match(day, /classification/);
+  assert.match(day, /value capture/);
 });
 
-test("Day 1 diagrams preserve SVG viewBox in external assets", () => {
-  assert.doesNotMatch(day, /<svg\b/i, "SVG markup must not pass through Pandoc's HTML serializer");
-  for (const file of ["jour-01-plan-initial.svg", "jour-01-plan-croise.svg"]) {
-    const svg = readFileSync(new URL("../calendar/images/" + file, import.meta.url), "utf8");
-    assert.match(svg, /viewBox="/, file + ": case-sensitive viewBox attribute is required");
-    assert.doesNotMatch(svg, /viewbox="/, file + ": lowercase viewbox is invalid SVG");
+test("the model example distinguishes construct, observed variable, proxy and target", () => {
+  assert.match(day, /construit ou la valeur visée/);
+  assert.match(day, /variable observable/);
+  assert.match(day, /proxy partiel/);
+  assert.match(day, /cible du modèle/);
+  assert.match(day, /probabilité estimée/);
+  assert.match(day, /taux de diplomation est un indicateur agrégé distinct/);
+});
+
+test("the article preserves source attribution and links to the companion workshop", () => {
+  assert.match(day, /https:\/\/issues\.org\/limits-of-data-nguyen\//);
+  assert.match(day, /https:\/\/doi\.org\/10\.1111\/phc3\.12760/);
+  assert.match(day, /atelier 01 — Auditer un indicateur/);
+  assert.match(day, /jour-02\.html/);
+});
+
+test("the new article no longer loads or refers to the retired sensor experiment", () => {
+  assert.doesNotMatch(day, /jour-01-interactive\.js|jour-01-scene\.svg|capteur S1|bâtiment A/);
+});
+
+test("the replacement workshop practices the new article's central distinctions", () => {
+  for (const phrase of ["construit", "proxy", "cible", "classification", "intervention", "value capture"]) {
+    assert.ok(exercise.toLowerCase().includes(phrase.toLowerCase()), "workshop is missing: " + phrase);
   }
+  assert.match(exercise, /Afficher la correction raisonnée/);
+  assert.doesNotMatch(exercise, /capteur S1|bâtiment A|plan croisé/);
 });
 
-test("the Day 1 exercise uses Pandoc-native inline math delimiters", () => {
-  assert.equal(exercise.includes("\\("), false);
-  assert.equal(exercise.includes("\\)"), false);
-  assert.equal(exercise.includes("\\["), false);
-  assert.equal(exercise.includes("\\]"), false);
-  assert.match(exercise, /\$\(18/);
-});
-
-test("the exercise crossed plan preserves the initial diagonal observations", () => {
-  assert.match(exercise, /\| A \| 20,4 °C \| 19,2 °C \|/);
-  assert.match(exercise, /\| B \| 20,9 °C \| 19,7 °C \|/);
-  assert.match(exercise, /19\{,\}7-20\{,\}4=-0\{,\}7=\+0\{,\}5-1\{,\}2/);
-});
-
-test("the calendar entry title matches the current Day 1 article title", () => {
-  assert.match(day, /title: "Le modèle voit-il le bâtiment ou le capteur \?"/);
-  assert.match(calendarDoors, /Le modèle voit-il le bâtiment ou le capteur \?/);
-  assert.doesNotMatch(calendarDoors, /Une mesure précise peut-elle être fausse/);
-  assert.match(englishCalendarDoors, /Does the model see the building or the sensor/);
-  assert.doesNotMatch(englishCalendarDoors, /Can a precise measurement be wrong/);
+test("the former sensor article and workshop remain preserved in the editorial archive", () => {
+  assert.match(archivedArticle, /bâtiment A/);
+  assert.match(archivedArticle, /plan croisé/);
+  assert.match(archivedWorkshop, /capteur S1/);
+  assert.match(archivedScript, /calculateObservedContrast/);
 });

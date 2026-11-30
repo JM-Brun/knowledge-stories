@@ -13,7 +13,7 @@ export type ArchiveStory = {
 };
 
 const descriptions: Record<number, string> = {
-  1: "Deux bâtiments semblent différer. Mais si chacun utilise un capteur différent, les données permettent-elles vraiment d'attribuer l'écart au bâtiment ?",
+  1: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté.",
   2: "Une enquête fictive montre pourquoi un échantillon massif peut décrire précisément la mauvaise population, et comment diagnostiquer les mécanismes de sélection.",
   3: "Le quartette d’Anscombe révèle comment des données très différentes peuvent produire les mêmes statistiques et la même droite de régression.",
   4: "Comprendre comment la dépendance modifie l'incertitude d'un agrégat, d'une moyenne ou d'un portefeuille de mesures.",
@@ -21,7 +21,7 @@ const descriptions: Record<number, string> = {
 };
 
 const archiveThemes: Record<number, string[]> = {
-  1: ["Mesure et qualité des données", "Statistiques et incertitude"],
+  1: ["Mesure et qualité des données"],
   2: ["Échantillonnage et représentativité", "Mesure et qualité des données"],
   3: ["Statistiques et incertitude"],
   4: ["Statistiques et incertitude", "Dépendance et relations"],
@@ -29,7 +29,7 @@ const archiveThemes: Record<number, string[]> = {
 };
 
 const tags: Record<number, string[]> = {
-  1: ["mesure", "biais", "répétabilité", "justesse"],
+  1: ["décontextualisation", "classification", "métriques", "value capture", "cible d'apprentissage"],
   2: ["échantillonnage", "représentativité", "biais de sélection"],
   3: ["distribution", "moyenne", "dispersion"],
   4: ["variance", "covariance", "corrélation"],

@@ -39,7 +39,7 @@ Les enquêtes ne sont pas réparties en blocs chronologiques. Une même journée
 
 Les cinq premières enquêtes disposent d'une page de pratique distincte. Chaque atelier reprend les questions et corrections associées à l'article : vous pouvez y revenir après la lecture, sans que les exercices interrompent le récit.
 
-- [Atelier 01 — Mesure, répétabilité et biais](exercices/jour-01.html)
+- [Atelier 01 — Auditer un indicateur](exercices/jour-01.html)
 - [Atelier 02 — Échantillonnage et sélection](exercices/jour-02.html)
 - [Atelier 03 — Distributions et résumés statistiques](exercices/jour-03.html)
 - [Atelier 04 — Covariance et agrégation](exercices/jour-04.html)
