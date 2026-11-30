@@ -94,7 +94,7 @@ C'est ici qu'il faut distinguer quatre objets :
 4. **La cible du modèle** : la variable précise que l'algorithme apprend à prédire ou à optimiser, par exemple le statut individuel d'obtention du diplôme. Le modèle peut ensuite produire une probabilité estimée pour chaque étudiant.
 
 <figure class="knowledge-diagram">
-<div style="overflow-x:auto" role="region" tabindex="0" aria-label="Schéma défilable : construit, proxy et cible du modèle">
+<div style="overflow-x:auto" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
 <svg viewBox="0 0 1200 190" width="100%" role="img" aria-labelledby="c-title c-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="c-title">Du construit à la cible individuelle du modèle</title>
 <desc id="c-desc">Quatre objets distincts : la réussite éducative comme construit, le statut individuel d'obtention du diplôme comme variable observée, ce statut utilisé comme proxy partiel de réussite, puis le statut d'obtention du diplôme comme cible d'apprentissage. Le modèle peut produire une probabilité estimée ; le taux de diplomation est l'agrégation des statuts à l'échelle d'une cohorte.</desc>
