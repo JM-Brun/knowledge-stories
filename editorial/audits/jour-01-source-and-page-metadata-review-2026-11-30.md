@@ -67,11 +67,19 @@ Les distinctions structurantes sont conservées : trois filtres (décontextualis
 - [ ] Vérifier les SVG à taille réelle, le défilement horizontal, les ancres et les équations sur desktop et mobile.
 - [ ] Tester clavier, lecteur d'écran, contrastes et alternatives textuelles.
 - [ ] Refaire une relecture des affirmations sur le cas étudiant et contrôler que l'attribution à Nguyen et à Fazelpour & Danks reste explicite.
-- [ ] Vérifier l'exercice du jour 1 : objectifs couverts, corrigés, absence de répétition inutile avec l'article.
+- [x] Relecture de `calendar/exercices/jour-01.qmd` : cinq exercices couvrent construit/proxy/cible, agrégation, classification, prédiction/intervention et audit transférable ; corrigé raisonné présent.
+- [x] Les chemins relatifs de navigation article ↔ atelier sont cohérents dans les sources Quarto.
+- [ ] Inspecter le rendu HTML de l'atelier, les éléments `<details>`/`<summary>` et le parcours clavier ; vérifier l'absence de répétition excessive après rendu.
 - [x] Les contrôles automatisés de manifeste et de publication combinée ont réussi dans le workflow PR #302.
 - [ ] Vérifier manuellement les liens FR/EN, la navigation vers le jour 2 et l'exercice associé.
 - [ ] Auditer les autres journées séparément ; le statut publié du jour 1 ne préjuge pas de leur qualité.
 
+
+### Revue de l'atelier associé
+
+Le fichier `calendar/exercices/jour-01.qmd` existe et comprend cinq exercices suivis d'un corrigé raisonné. La couverture est cohérente avec les objectifs de l'article : (1) construit artistique, heures de visionnage observées et cible prédite ; (2) statut individuel de diplomation, taux de cohorte et proxy de réussite ; (3) avantages et pertes d'une classification exclusive ; (4) distinction entre prédiction et effet causal d'une intervention ; (5) grille transférable d'audit d'un indicateur et risque de *value capture*. L'atelier annonce 8 à 10 minutes, en complément des 13 minutes de l'article.
+
+Les liens relatifs sont cohérents dans les sources : l'article pointe vers `../exercices/jour-01.html` et l'atelier revient vers `../days/jour-01.html`. Cette vérification porte sur les chemins Quarto, pas sur leur rendu navigateur. Le comportement de l'élément `<details>`/`<summary>`, l'accessibilité clavier et la présentation mobile restent à tester sur le HTML généré.
 ## 6. Décision
 
 La modélisation des métadonnées est suffisante sans ajouter un nouveau schéma : Wiki Knowledge reste propriétaire de la provenance et des relations conceptuelles ; Knowledge Stories reste propriétaire du manifeste de publication, du blueprint pédagogique et du contenu public. Les corrections de texte et de durée sont prêtes à être intégrées ; la validation visuelle et l'accessibilité réelle restent ouvertes.
