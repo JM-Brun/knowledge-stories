@@ -45,13 +45,13 @@ C'est le problème de la **multicolinéarité**. Il ne faut pas le réduire à �
 Considérons une régression linéaire avec constante :
 
 $$
-\widehat y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2}.
+\widehat y_i = \beta_0 + \beta_1 x_&#123;i1&#125; + \beta_2 x_&#123;i2&#125;.
 $$
 
-Supposons que les deux prédicteurs soient exactement identiques pour toutes les observations : $x_{i2}=x_{i1}$. Le modèle devient :
+Supposons que les deux prédicteurs soient exactement identiques pour toutes les observations : $x_&#123;i2&#125;=x_&#123;i1&#125;$. Le modèle devient :
 
 $$
-\widehat y_i = \beta_0 + (\beta_1 + \beta_2)x_{i1}.
+\widehat y_i = \beta_0 + (\beta_1 + \beta_2)x_&#123;i1&#125;.
 $$
 
 Les données peuvent alors renseigner la somme $\beta_1+\beta_2$, mais pas la répartition de cette somme entre les deux coefficients. Les couples $(5,0)$, $(3,2)$ et $(10,-5)$ produisent exactement les mêmes prédictions : dans chaque cas, la somme vaut 5.
