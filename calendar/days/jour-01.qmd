@@ -104,7 +104,7 @@ Cette comparaison apporte un indice important, mais sa portée reste limitée :
 - un essai autour de 20 °C ne démontre pas que le décalage reste constant à d'autres températures ;
 - l'incertitude de la référence n'est pas, à elle seule, l'incertitude complète de la comparaison.
 
-On peut donc dire que les indications de S2 sont décalées dans cet essai. Au sens du [VIM (2.18)](https://jcgm.bipm.org/vim/fr/2.18.html), le biais de mesure est une estimation d'une erreur systématique. Ces trois relevés établissent un écart dans les conditions de l'essai, mais ne démontrent pas un décalage constant sur toute la plage d'utilisation.
+On peut donc dire que S2 indique ici environ 1 °C de moins que S1. Au sens du [VIM (2.18)](https://jcgm.bipm.org/vim/fr/2.18.html), le biais de mesure est une estimation d'une erreur systématique. Mais cet essai ne suffit pas à établir une correction universelle de −1 °C : il faudrait caractériser l'écart sur la plage utile, dans les conditions d'emploi, et tenir compte de l'incertitude de la correction. **Un écart observé n'est pas encore une fonction d'étalonnage.**
 
 La distinction utile pour la suite est simple : **la dispersion des indications répétées et leur proximité avec une référence sont deux propriétés différentes**. Un essai autour de 20 °C ne décrit pas toute la plage d'utilisation ; le vocabulaire qu'il mobilise est récapitulé ci-dessous.
 
@@ -185,6 +185,8 @@ où :
 - $\alpha_s$ représente l'effet associé au bâtiment ;
 - $\beta_c$ représente le décalage associé au capteur ;
 - $\varepsilon_{s,c}$ regroupe les variations non expliquées.
+
+Ce modèle est une représentation de travail : les termes « effet du bâtiment » et « effet du capteur » désignent ici des contributions statistiques. Leur donner un nom ne suffit pas à leur donner une interprétation causale. Celle-ci dépend aussi du protocole : conditions de mesure, période, emplacement et éventuelles différences entre sites.
 
 Or, dans le réseau initial, on n'observe que deux associations :
 
@@ -290,7 +292,7 @@ $$
 \underbrace{(19{,}5-20{,}5)}_{-1{,}0\;\text{°C capteur}}.
 $$
 
-Autrement dit, $-0{,}5 = +0{,}5 - 1{,}0$. Le bâtiment B est plus chaud de 0,5 °C dans cet exemple, mais son capteur indique 1 °C de moins. C'est cette contribution instrumentale qui inverse le signe de la comparaison naïve.
+Autrement dit, $-0{,}5 = +0{,}5 - 1{,}0$. Dans le modèle construit, la contribution attribuée au bâtiment B est de +0,5 °C, tandis que celle attribuée à S2 est de −1 °C. C'est cette seconde contribution qui inverse le signe de la comparaison naïve. Cette décomposition est exacte pour les nombres du tableau et le modèle posé ; elle ne constitue pas une mesure indépendante de la température réelle des bâtiments.
 
 <section class="measurement-lab" data-measurement-lab aria-labelledby="measurement-lab-title">
 <div class="measurement-lab-heading">
@@ -341,7 +343,7 @@ Autrement dit, $-0{,}5 = +0{,}5 - 1{,}0$. Le bâtiment B est plus chaud de 0,5 �
 
 **Le décalage du capteur a inversé le signe de la conclusion.**
 
-Le croisement rend les effets principaux identifiables sous une hypothèse : le décalage de chaque capteur doit être le même dans les deux bâtiments. C'est le modèle additif, sans interaction capteur × bâtiment.
+Le croisement rend les effets principaux identifiables sous une hypothèse : le décalage de chaque capteur doit être le même dans les deux bâtiments. C'est le modèle additif, sans interaction capteur × bâtiment. Il sépare les contributions dans ce modèle ; il ne démontre pas, à lui seul, que le bâtiment est la cause de la différence physique. Pour cette interprétation, il faut encore exclure les changements de période, d'emplacement et de conditions locales qui suivraient systématiquement un bâtiment.
 
 Une manière de rendre cette hypothèse visible consiste à comparer les écarts entre capteurs dans chaque bâtiment. Ici :
 
@@ -377,7 +379,7 @@ Si les capteurs ne peuvent pas être déplacés, un dispositif de transfert ou u
 
 Dans cet exemple, chaque bâtiment est associé à un capteur différent. Le modèle peut alors utiliser le décalage propre au capteur comme indice indirect du bâtiment. Mais les données ne permettent pas de savoir si la prédiction repose sur une différence entre bâtiments ou sur le système de mesure.
 
-Une bonne performance prédictive dans ce plan ne suffit donc pas à valider l'interprétation de la variable ni sa capacité à rester valable dans un autre contexte — sa **transportabilité** — notamment si les associations site–capteur changent.
+Une bonne performance prédictive dans ce plan ne suffit donc pas à valider l'interprétation de la variable ni sa capacité à rester valable dans un autre contexte — sa **transportabilité** — notamment si les associations site–capteur changent. Le modèle peut prédire correctement parce qu'il reconnaît indirectement le capteur, tout en attribuant à tort cette information au bâtiment. La prédiction peut être utile dans le régime observé et fragile dès que le dispositif de mesure est remplacé ou redistribué.
 
 Trois stratégies ne sont pas équivalentes :
 
@@ -391,9 +393,9 @@ Avant d'interpréter l'effet d'un site, demandez-vous donc :
 
 ## La leçon de l'enquête
 
-Le modèle n'avait pas « mal calculé ». Il avait répondu à une question que le plan de mesure ne permettait pas de trancher. La faiblesse se trouvait en amont de l'algorithme.
+Le modèle n'avait pas « mal calculé ». Il avait décrit fidèlement une association présente dans les données, mais cette association ne permettait pas de répondre à la question que l'équipe lui posait. La limite se trouvait en amont de l'algorithme, dans le plan d'observation et dans l'interprétation demandée.
 
-Et le chauffage ? L'équipe a suspendu la modification. Dans le plan initial, la décision reposait sur une comparaison que les données ne permettaient pas de trancher. Après le croisement, la question se pose autrement : le bâtiment B est probablement plus chaud, pas plus froid.
+Et le chauffage ? L'équipe a suspendu la modification. Dans le plan initial, la décision reposait sur une comparaison que les données ne permettaient pas de trancher. Après le croisement, le modèle additif attribue au bâtiment B un écart de +0,5 °C. Avant d'en faire une conclusion opérationnelle, l'équipe doit encore vérifier que le protocole a neutralisé les différences de période et de conditions locales, et que l'hypothèse d'additivité est défendable.
 
 <div class="story-conclusion">
 <span class="eyebrow">À EMPORTER</span>
@@ -402,7 +404,7 @@ Et le chauffage ? L'équipe a suspendu la modification. Dans le plan initial, la
 <li>Une faible dispersion ne garantit pas la proximité avec la valeur recherchée.</li>
 <li>Répéter les mêmes associations ne sépare pas des effets confondus.</li>
 <li>Un plan croisé apporte les comparaisons manquantes, sous les hypothèses du modèle.</li>
-<li>L'identifiabilité est une propriété du couple <em>modèle + plan de collecte</em>, pas une qualité que l'on ajoute après coup avec un algorithme plus complexe.</li>
+<li>L'identifiabilité est une propriété du couple <em>modèle + plan de collecte</em>, pas une qualité que l'on ajoute après coup avec un algorithme plus complexe. Et l'identifiabilité d'un paramètre n'est ni sa validité causale, ni la garantie d'une faible incertitude d'estimation.</li>
 </ul>
 </div>
 
