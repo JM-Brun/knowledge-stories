@@ -44,6 +44,27 @@ jobs:
           /usr/bin/time -f 'Quarto render: %e s elapsed, %M KiB peak RSS' \
             -o "$timing" quarto render calendar
           tee -a "$GITHUB_STEP_SUMMARY" < "$timing"
+      - name: Render day 1 editorial draft (private preview)
+        run: |
+          preview_dir="$RUNNER_TEMP/day-01-editorial-preview"
+          preview_source="calendar/day-01-editorial-preview.qmd"
+          mkdir -p "$preview_dir"
+          cp editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd "$preview_source"
+          trap 'rm -f "$preview_source"' EXIT
+          quarto render "$preview_source" --to html --output-dir "$preview_dir"
+          test -s "$preview_dir/day-01-editorial-preview.html"
+          grep -q 'Du construit à la cible individuelle du modèle' "$preview_dir/day-01-editorial-preview.html"
+          grep -q 'La capture de valeur peut transformer un proxy' "$preview_dir/day-01-editorial-preview.html"
+          grep -q 'mathjax' "$preview_dir/day-01-editorial-preview.html"
+          echo "Day 1 editorial draft rendered outside the publication directory." >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload day 1 editorial preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-01-editorial-preview
+          path: ${{ runner.temp }}/day-01-editorial-preview/
+          if-no-files-found: error
+          retention-days: 7
       - name: Verify combined publication
         run: |
           test -f dist/index.html
