@@ -6,6 +6,15 @@ const manifest = JSON.parse(
   await readFile(new URL("../calendar/data/calendar-2026.json", import.meta.url), "utf8"),
 );
 
+function decodeHtml(value) {
+  return value
+    .replaceAll("&amp;", "&")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'");
+}
+
 function extractDoors(source) {
   const pattern = /<a class="advent-door([^"]*)" id="([^"]+)" href="([^"]+)" aria-label="[^"]*">([\s\S]*?)<\/a>/g;
   return [...source.matchAll(pattern)].map((match) => ({
@@ -22,7 +31,7 @@ function extractThemes(source, language) {
   const section = source.slice(start, end);
   const pattern = /<div><strong>(.*?)<\/strong><span>.*?<\/span><span class="theme-days">([\s\S]*?)<\/span><\/div>/g;
   return [...section.matchAll(pattern)].map((match) => ({
-    title: match[1],
+    title: decodeHtml(match[1]),
     days: [...match[2].matchAll(new RegExp(`href="#(?:jour|day)-(\\d+)"`, "g"))].map((item) => Number(item[1])),
   }));
 }
