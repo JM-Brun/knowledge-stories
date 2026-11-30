@@ -2,7 +2,7 @@
 
 **Statut :** blueprint v2 — modélisation éditoriale et pédagogique ; pas encore un article publiable.
 
-**État de production (2026-11-30) :** l'ancienne version est archivée sous `editorial/archive/calendar-2026/jour-01/` (PR #281). Le nouveau brouillon est rédigé dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd` ; il contient environ 1 550 mots de prose, hors sources et visuels. Les trois schémas sont intégrés (PR #285) et la formulation de la cible du modèle a été corrigée (PR #287). Les sources principales ont fait l'objet d'un premier contrôle croisé. Le brouillon reste hors du site public ; le rendu réel, la durée de lecture et l'accessibilité restent à valider.
+**État de production (2026-11-30) :** l'ancienne version est archivée sous `editorial/archive/calendar-2026/jour-01/` (PR #281). Le nouveau brouillon est rédigé dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd` ; il contient environ 1 600 mots de prose, hors sources et visuels. Les trois schémas sont intégrés (PR #285) et la formulation de la cible du modèle a été corrigée (PR #287). Les sources principales ont fait l'objet d'un premier contrôle croisé. Le brouillon reste hors du site public ; le rendu réel, la durée de lecture et l'accessibilité restent à valider.
 **Sources principales :** C. Thi Nguyen, “The Limits of Data”, *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024, https://issues.org/limits-of-data-nguyen/ ; Sina Fazelpour et David Danks, “Algorithmic bias: Senses, sources, solutions”, *Philosophy Compass*, 16(8), e12760, 2021, https://doi.org/10.1111/phc3.12760
 **Modèle documentaire :** [Wiki Knowledge — limits-of-data-and-value-capture](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/syntheses/limits-of-data-and-value-capture.md)
 **Fiches source :** [Nguyen](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/nguyen-the-limits-of-data-2024.md) ; [Fazelpour & Danks](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/fazelpour-danks-algorithmic-bias-2021.md)
@@ -14,7 +14,7 @@
 - **Question directrice :** Que perd-on lorsqu'on transforme une réalité complexe en données comparables, puis ces données en critères de décision ?
 - **Promesse lecteur :** comprendre comment la standardisation rend les données puissantes à grande échelle, pourquoi elle filtre certains aspects du réel, et comment les indicateurs peuvent finir par redéfinir ce qu'une institution appelle une réussite.
 - **Public :** lecteur curieux, sans prérequis technique.
-- **Durée :** 10–13 minutes ; cible de 1 300 à 1 600 mots hors légendes.
+- **Durée :** 10–13 minutes ; cible de 1 500 à 1 650 mots hors sources et visuels.
 - **Rôle dans le calendrier :** ouverture transversale ; installer une grille critique qui sera réutilisable dans les articles suivants, sans en faire un prérequis technique.
 - **Ton :** enquête intellectuelle, concret, non polémique. Ne pas adopter une posture anti-data ou anti-IA.
 
@@ -147,7 +147,7 @@ Les relations doivent être ajoutées aux pages canoniques uniquement après rev
 Limiter à trois visuels, chacun avec une question précise.
 
 1. **Pipeline de production des données** : réalité → observation → catégories → indicateurs → agrégation → décision. Sous chaque étape, montrer le gain et l'information filtrée. Fonction : rendre visible la décontextualisation.
-2. **Construit / variable / proxy / cible** : distinguer la réussite éducative, le statut individuel d'obtention du diplôme, son rôle de proxy partiel et la cible prédite (par exemple une probabilité individuelle). Rappeler que le taux de diplomation est une agrégation à l'échelle d'une cohorte. Fonction : empêcher la confusion entre construit, mesure, indicateur agrégé et cible d'apprentissage.
+2. **Construit / variable / proxy / cible** : distinguer la réussite éducative, le statut individuel d'obtention du diplôme, son rôle de proxy partiel et la cible d'apprentissage (statut individuel oui/non), en distinguant la probabilité prédite et le taux agrégé à l'échelle d'une cohorte. Rappeler que le taux de diplomation est une agrégation à l'échelle d'une cohorte. Fonction : empêcher la confusion entre construit, mesure, indicateur agrégé et cible d'apprentissage.
 3. **Boucle de value capture** : valeur visée → proxy → adoption → optimisation → adaptation → proxy comme définition pratique du succès. Fonction : montrer la dynamique, pas seulement la perte d'information.
 
 Les visuels doivent rester lisibles sur mobile, comporter une légende explicative et une alternative textuelle. Ne pas illustrer les chiffres de manière décorative.
@@ -197,7 +197,7 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 - [ ] Le transfert final est réalisable sans connaissances spécialisées.
 
 ### Édition et publication
-- [ ] Environ 1 500–1 600 mots, 10–13 minutes à confirmer avec le calculateur de lecture du site.
+- [ ] Environ 1 600 mots, 10–13 minutes à confirmer avec le calculateur de lecture du site.
 - [ ] Trois visuels maximum, tous fonctionnels et accessibles.
 - [ ] Relecture scientifique indépendante et contrôle des sources secondaires.
 - [ ] Build, liens, formules, navigation, rendu desktop/mobile et accessibilité vérifiés.
@@ -205,7 +205,7 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 
 ## 12. État de production et prochaines validations
 
-Le premier brouillon et les trois visuels sont disponibles dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. Un comptage local du texte hors sources et blocs SVG donne environ 1 550 mots de prose ; le calculateur du site doit encore confirmer la durée de lecture réelle. L'ancienne version est conservée dans `editorial/archive/calendar-2026/jour-01/`. Les PR #281, #282, #283, #285 et #287 sont fusionnées dans `main`.
+Le premier brouillon et les trois visuels sont disponibles dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. Un comptage local du texte hors sources et blocs SVG donne environ 1 600 mots de prose ; le calculateur du site doit encore confirmer la durée de lecture réelle. L'ancienne version est conservée dans `editorial/archive/calendar-2026/jour-01/`. Les PR #281, #282, #283, #285 et #287 sont fusionnées dans `main`.
 
 Restent à effectuer, dans cet ordre :
 
