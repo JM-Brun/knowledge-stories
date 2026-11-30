@@ -47,7 +47,7 @@ Dans le cas où les deux modèles prédisent $(0.5,0.5)$, l'entropie prédictive
 
 ### 3. Concentration et calibration
 
-Exemple contrôlable : 100 observations, chacune prédite positive à (p=0.9), avec 50 positives et 50 négatives observées.
+Exemple contrôlable : 100 observations, chacune prédite positive à $p=0.9$, avec 50 positives et 50 négatives observées.
 
 - Entropie de chaque distribution : (h(0.9)approx0.469) bit.
 - Fréquence observée dans le groupe : 0.5 ; écart à la probabilité annoncée : 0.4.
