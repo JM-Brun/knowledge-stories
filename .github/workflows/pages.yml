@@ -108,6 +108,27 @@ jobs:
           test -f dist/calendar/days/jour-01.html
           grep -Fq "Ce que les chiffres ne savent pas voir" dist/calendar/days/jour-01.html
           grep -Fq "The Limits of Data" dist/calendar/days/jour-01.html
+          # Day 1 exercise: generated route, return link and revealable correction.
+          exercise_html="dist/calendar/exercices/jour-01.html"
+          test -f "$exercise_html"
+          check_html_contains() {
+            local file="$1"
+            local expected="$2"
+            local label="$3"
+            if grep -Fq -- "$expected" "$file"; then
+              echo "PASS: $label" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "FAIL: $label (expected '$expected' in $file)" | tee -a "$GITHUB_STEP_SUMMARY"
+              return 1
+            fi
+          }
+          check_html_contains dist/calendar/days/jour-01.html "exercices/jour-01.html" "day 1 article links to its exercise"
+          check_html_contains "$exercise_html" "days/jour-01.html" "exercise links back to day 1"
+          check_html_contains "$exercise_html" "Atelier 01" "exercise title is rendered"
+          check_html_contains "$exercise_html" "Prédire" "prediction/intervention exercise is rendered"
+          check_html_contains "$exercise_html" "Votre grille" "transferable audit exercise is rendered"
+          check_html_contains "$exercise_html" "<details" "reasoned correction uses a details disclosure"
+          check_html_contains "$exercise_html" "<summary" "reasoned correction has a summary control"
           test -f dist/calendar/days/jour-05.html
           test -f dist/atelier/index.html
           test -f dist/atelier/karatsuba-multiplication/index.html
