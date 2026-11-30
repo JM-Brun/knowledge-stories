@@ -195,6 +195,7 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 - [x] Le cas étudiant/ML porte la seconde moitié du récit.
 - [x] Le brouillon distingue construit, variable observée, proxy et cible ; une même variable observée peut remplir les rôles de proxy et de cible.
 - [x] La cible individuelle est distinguée de la probabilité prédite et du taux agrégé.
+- [x] Le schéma de capture de valeur distingue le proxy individuel (statut de diplomation) de l'indicateur institutionnel agrégé (taux de diplomation).
 - [x] Le transfert final propose cinq questions utilisables pour examiner un indicateur sans prérequis spécialisé.
 
 ### Édition et publication
@@ -211,7 +212,7 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 
 Le brouillon courant est `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. Il comporte trois schémas SVG et environ 2 111 mots selon le comptage mécanique (balises et URL exclues, texte SVG, légendes et sources inclus), soit environ 12 minutes à 180 mots/minute. Cette durée n'a pas encore été confirmée sur le rendu final.
 
-L'ancienne version consacrée aux capteurs est conservée dans `editorial/archive/calendar-2026/jour-01/`. Les PR #281, #282, #283, #285, #287 et #288 sont fusionnées dans `main`. La PR #288 a corrigé la sémantique du construit, de la variable observée, du proxy et de la cible. Ses contrôles qualité et son job de build (Astro, Knowledge Stories et rendu du calendrier Quarto) ont réussi. Le job de déploiement a été ignoré parce qu'il s'agissait d'un événement de pull request : cela ne constitue pas une publication du nouveau brouillon.
+L'ancienne version consacrée aux capteurs est conservée dans `editorial/archive/calendar-2026/jour-01/`. Les PR #281, #282, #283, #285, #287, #288, #290 et #291 sont fusionnées dans `main`. La PR #288 a corrigé la sémantique du construit, de la variable observée, du proxy et de la cible. La PR #290 a synchronisé le présent blueprint avec l'état réel du travail. La PR #291 a corrigé une incohérence résiduelle dans le schéma de capture de valeur : le proxy est le statut individuel, tandis que le taux de diplomation est l'indicateur agrégé suivi par l'institution. Les contrôles qualité et les builds de validation (Astro, Knowledge Stories et rendu du calendrier Quarto) des PR #288 et #291 ont réussi. Le job de déploiement a été ignoré parce qu'il s'agissait d'un événement de pull request : cela ne constitue pas une publication du nouveau brouillon.
 
 La route publique `calendar/days/jour-01.qmd` contient toujours l'enquête sur les capteurs. Le nouveau texte n'a pas encore été substitué à cette page. Le travail réalisé valide le fond documentaire et la structure du brouillon, mais pas encore son rendu final ni son accessibilité sur les différents supports.
 
