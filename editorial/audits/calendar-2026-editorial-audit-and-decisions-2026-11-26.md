@@ -231,3 +231,85 @@ La PR #298 a ajouté le conteneur défilable et focalisable au schéma d'entropi
 Les assertions et l'inspection du HTML confirment la locale française, MathJax, 12 blocs mathématiques affichés, 21 expressions inline, un SVG titré et décrit, et un conteneur `.diagram-scroll` avec rôle de région et focus clavier. Les calculs du Brier, de la log-loss et de l'information mutuelle sont présents dans le rendu.
 
 Cela ne valide pas encore le comportement réel dans un navigateur mobile : défilement tactile, navigation clavier et technologies d'assistance restent à effectuer. Le contenu J05 reste hors de la route publique ; aucune page publique n'a été remplacée.
+
+
+---
+
+## 8. Registre opérationnel du travail restant — 30 novembre 2026
+
+Cette section actualise les décisions précédentes à partir des brouillons, blueprints, PR et rendus réellement vérifiés au 30 novembre. Elle constitue le point de suivi courant ; les diagnostics antérieurs restent conservés comme historique. Un rendu CI réussi ne vaut ni validation éditoriale ni décision de publication.
+
+### 8.1 État synthétique
+
+| Périmètre | État vérifié | Travail restant prioritaire |
+|---|---|---|
+| J01 — nouveau récit sur les limites des données | Brouillon privé et blueprint présents ; rendu Quarto isolé validé (PR #293) ; ancienne version capteurs archivée (PR #281). La route publique sert toujours l'ancien article. | Inspection visuelle et accessibilité ; revue éditoriale finale ; préparer séparément l'intégration sur la route publique. |
+| J02 — échantillonnage et sélection | Page publique améliorée précédemment (PR #45). | Revue finale des hypothèses de sélection, du support commun, de la stabilité des poids, de la validation ML et des figures rendues. |
+| J03 — résumés, distributions et visualisation | Page publique existante ; audit conceptuel disponible. | Clarifier les niveaux empirique/théorique, consolider le fil de la perte d'information et encadrer l'interprétation des figures. |
+| J04 — covariance et agrégation | Page publique existante ; les recommandations de fond les plus importantes sont déjà présentes. | Faire vérifier le rendu des figures, les sources et la durée ; PR #299 ajoute la provenance Kish et actualise l'audit, mais reste ouverte au moment de cette mise à jour. |
+| J05 — entropie et incertitude prédictive | Nouveau brouillon privé et blueprint présents (PR #297) ; rendu Quarto isolé et assertions HTML validés ; conteneur de schéma mobile ajouté et fusionné (PR #298). La route publique reste inchangée. | Inspection navigateur et tests clavier/tactile/assistifs ; revue scientifique et éditoriale finale ; mesure de durée ; décision distincte d'intégration. |
+| J06–J24 | Dossiers de conception ou squelettes, non équivalents à des articles validés. | Revue des promesses, des prérequis, de la profondeur scientifique et de la valeur autonome ; rédiger puis auditer chaque article et son rendu. |
+
+### 8.2 Ordre de travail recommandé
+
+L'ordre ci-dessous vise à réduire les dépendances et à terminer les validations déjà engagées avant d'ouvrir de nouvelles réécritures.
+
+1. **Fermer la boucle J01/J05 — contrôle des rendus privés.**
+   - Ouvrir les artefacts Quarto des PR #293 et #298 sur un navigateur desktop et un écran étroit.
+   - Vérifier les dimensions et le cadrage des SVG, les légendes, le défilement horizontal, l'absence de débordement global et la lisibilité à zoom usuel.
+   - Parcourir tous les liens et contrôles au clavier ; vérifier l'ordre de focus, l'indication de focus et l'accès aux descriptions des figures avec au moins une technologie d'assistance disponible.
+   - Pour J05, tester le défilement tactile réel ; pour J01, tester les trois schémas.
+   - Consigner les limites des tests si un lecteur d'écran ou un appareil réel n'est pas disponible. Une assertion DOM ou un contraste calculé ne remplace pas ces essais.
+   - Les artefacts de prévisualisation des runs #46434919824 (J01) et #46440374892 (J05) ont une expiration annoncée au 7 décembre 2026 : les récupérer avant cette date ou relancer les rendus si nécessaire.
+
+2. **Terminer la revue scientifique et éditoriale J05.**
+   - Refaire indépendamment les calculs numériques et vérifier les conventions de logarithme/base et les unités en bits/nats.
+   - Vérifier précisément la décomposition bayésienne entre incertitude conditionnelle moyenne et information mutuelle épistémique, ainsi que ses conditions d'interprétation.
+   - Relire les distinctions entre entropie, surprise, incertitude prédictive, calibration, scores propres, désaccord des modèles et sélection active ; éviter toute équivalence implicite entre entropie élevée et ignorance du modèle.
+   - Contrôler les références, les liens, les légendes, la transition vers J18 et le risque de répétition avec les journées consacrées à la calibration.
+   - Mesurer la durée sur le texte rendu ; les 10–12 minutes indiquées sont provisoires.
+
+3. **Terminer la revue J01 et préparer une intégration isolée.**
+   - Vérifier que le construit, le proxy, la cible individuelle et la métrique agrégée conservent leurs rôles distincts et cohérents dans tout le récit.
+   - Contrôler les sources et les affirmations, les transitions, la promesse de l'article et la durée réelle.
+   - Préparer une PR dédiée pour remplacer calendar/days/jour-01.qmd par le nouveau récit seulement après validation ; conserver l'ancienne enquête sur les capteurs dans l'archive et vérifier qu'aucun contenu utile n'est perdu.
+   - Vérifier les index, liens de navigation, traductions et références croisées avant toute publication.
+
+4. **Réviser J03, puis J02, sans réécriture automatique.**
+   - J03 : expliciter la différence entre distribution empirique observée et loi de probabilité ; faire de la perte d'information le fil directeur ; distinguer constat graphique, diagnostic et explication causale ; vérifier que le quartette d'Anscombe soutient exactement les conclusions formulées.
+   - J02 : expliciter l'estimand et la population cible ; vérifier les hypothèses de sélection conditionnellement ignorable, positivité/support commun et stabilité des poids ; distinguer correction du biais et augmentation de variance ; vérifier la cohérence entre exemple numérique, figures et protocole de validation ML.
+   - Dans les deux cas, commencer par un relevé des éléments déjà satisfaits et ne modifier que les lacunes démontrées.
+
+5. **Terminer J04.**
+   - Examiner les deux figures dans le rendu réel, leur alternative textuelle et leur comportement mobile/clavier.
+   - Vérifier la référence primaire de Kish et la correspondance exacte entre la formule de design effect citée et le modèle équicorrélé simplifié utilisé dans l'exemple.
+   - Vérifier les liens externes et la durée de lecture annoncée.
+   - Fusionner la PR #299 uniquement après revue de son diff et confirmation des contrôles ; elle est ouverte et ses contrôles CI ont réussi, mais elle n'est pas encore intégrée à main.
+
+6. **Auditer les journées J06–J24 avant leur rédaction finale.**
+   - Reprendre les décisions de cadrage du présent audit et les confronter aux squelettes actuels.
+   - Détecter les doublons et les frontières conceptuelles, en particulier J11/J12, J13/J14, J15/J16/J17, J18/J19/J20 et J21/J22/J23/J24.
+   - Pour chaque journée, fixer une question directrice, une découverte démontrable, les prérequis, un exemple calculable, les limites, les sources et la valeur professionnelle.
+   - Ne pas considérer les titres, résumés ou squelettes comme preuve qu'un article est prêt.
+
+### 8.3 Critères de sortie communs à chaque journée
+
+Une journée ne passe à l'état « prête à intégrer » que si les éléments suivants sont vérifiés et documentés :
+
+- **Fond scientifique** : définitions exactes ; hypothèses explicites ; calculs reproductibles ; distinction entre résultat, interprétation et limite ; sources primaires ou de référence accessibles.
+- **Progression pédagogique** : question directrice maintenue ; concepts introduits au bon moment ; exemple suffisamment travaillé ; transitions nécessaires ; autonomie raisonnable sans prérequis cachés.
+- **Frontières éditoriales** : pas de doublon substantiel avec les journées voisines ; transfert vers la Data Science démontré plutôt qu'ajouté artificiellement ; durée cohérente avec la promesse.
+- **Rendu** : build Quarto réussi ; MathJax, SVG, ancres, tableaux, liens et légendes contrôlés dans le HTML généré ; aucun défaut visible majeur sur desktop et mobile.
+- **Accessibilité** : figures décrites ; contraste vérifié ; focus visible ; navigation clavier possible ; défilement utilisable ; vérification assistive documentée, avec limites explicites.
+- **Intégration** : navigation, index, liens entre journées, métadonnées et contrôles de publication vérifiés ; ancienne version archivée si remplacement ; aucune publication implicite via une prévisualisation privée.
+- **Traçabilité** : blueprint et audit mis à jour avec les preuves, les PR/runs, les limites de validation et la décision finale.
+
+### 8.4 États à ne pas confondre
+
+- draft : contenu en cours, non validé.
+- content-reviewed : fond et progression relus, mais rendu/intégration pas nécessairement terminés.
+- render-validated : rendu technique contrôlé ; ne garantit pas la qualité scientifique ou éditoriale.
+- integration-ready : critères de fond, pédagogie, rendu et accessibilité satisfaits ; une PR d'intégration reste à examiner.
+- published : route publique effectivement mise à jour et vérifiée.
+
+Au 30 novembre 2026, **aucun des nouveaux brouillons J01 et J05 n'a remplacé sa route publique**. La validation Quarto privée de J01 et J05 ne doit pas être présentée comme une publication. Les pages J02–J04 restent à finaliser selon les contrôles ci-dessus. J06–J24 restent au stade de conception tant que leur contenu et leur rendu n'ont pas été audités.
