@@ -20,6 +20,14 @@ const descriptions: Record<number, string> = {
   5: "Pourquoi une distribution prédictive diffuse ne suffit pas à diagnostiquer ce qu'un modèle ignore : entropie, entropie conditionnelle et information mutuelle.",
 };
 
+const archiveThemes: Record<number, string[]> = {
+  1: ["Mesure et qualité des données", "Statistiques et incertitude"],
+  2: ["Échantillonnage et représentativité", "Mesure et qualité des données"],
+  3: ["Statistiques et incertitude"],
+  4: ["Statistiques et incertitude", "Dépendance et relations"],
+  5: ["Statistiques et incertitude", "Information et entropie"],
+};
+
 const tags: Record<number, string[]> = {
   1: ["mesure", "biais", "répétabilité", "justesse"],
   2: ["échantillonnage", "représentativité", "biais de sélection"],
@@ -44,8 +52,7 @@ export const calendarStories: ArchiveStory[] = calendarManifest.days
     calendar: calendarManifest.calendar,
     day: day.day,
     status: "published" as const,
-    themes: day.themes.map((themeId) =>
-      calendarManifest.themes.find((theme) => theme.id === themeId)?.title.fr ?? themeId
-    ),
+    // Archive taxonomy is distinct from the calendar's six navigational entry points.
+    themes: archiveThemes[day.day] ?? [],
     tags: tags[day.day] ?? [],
   }));
