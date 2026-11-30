@@ -111,3 +111,43 @@ Cette section actualise les points de travail ci-dessus qui ont évolué depuis 
 - L'issue [#228](https://github.com/JM-Brun/knowledge-stories/issues/228) reste le suivi opérationnel de l'inspection navigateur desktop/mobile et de l'accessibilité du rendu publié ; éviter de dupliquer cette checklist dans plusieurs issues.
 - Le suivi de l'atelier reste lié à la page du jour 1 ; les contrôles CI du workflow Pages constituent une garde de régression, pas une preuve d'accessibilité.
 - Les autres journées du calendrier nécessitent leurs propres revues ; aucun résultat du jour 1 ne leur est transférable automatiquement.
+
+
+## 8. Relecture indépendante « affirmation → source → localisateur » — 30 novembre 2026
+
+Cette passe vérifie les affirmations de la page courante contre les deux sources citées. Elle complète la revue de provenance et ne vaut ni relecture novice complète ni validation du rendu.
+
+| Affirmation de la page | Source et localisateur vérifiés | Conclusion |
+|---|---|---|
+| L'anecdote d'IA créative utilise les heures d'engagement Netflix comme opérationnalisation de la « bonne œuvre ». | Nguyen, ouverture, lignes 19–21. | Fidèle si elle reste présentée comme le récit d'un chercheur interrogé par Nguyen. Ne pas en déduire que Netflix classe lui-même les œuvres selon ce critère, ni que l'anecdote décrit un système de recommandation déployé. |
+| La portabilité et l'agrégation des données ont pour contrepartie une perte de contexte. | Nguyen, « Decontextualization », lignes 37–48. | Directement étayé. L'exemple des évaluations qualitatives et des notes est bien celui de l'auteur. |
+| L'objectivité mécanique désigne la répétabilité d'une procédure, et ne garantit pas l'exactitude. | Nguyen, lignes 58–67. | Directement étayé. La page la traite correctement comme une conséquence/mécanisme institutionnel associé à la décontextualisation, et non comme un quatrième filtre indépendant. |
+| Les catégories conservent certaines distinctions et en effacent d'autres. | Nguyen, « The politics of classification », lignes 69–87. | Directement étayé. Les exemples du recensement américain et des classifications médicales sont ceux de la source ; conserver leur attribution et leur contexte. |
+| Les métriques peuvent se substituer progressivement aux valeurs qu'elles devaient représenter. | Nguyen, « Metrics and values », lignes 88–100. | Directement étayé ; la notion de *value capture* est explicitement introduite par Nguyen à la ligne 98. |
+| Dans l'exemple de réussite étudiante, les cibles sont définies par les administrateurs plutôt que par les étudiants et privilégient diplomation/abandon par rapport à santé mentale/expérience sociale. | Nguyen, lignes 100–104. | Directement étayé par Nguyen. La page attribue explicitement ces détails à cette source : cette attribution doit être conservée. |
+| La définition d'une cible d'apprentissage implique des choix de spécification et des arbitrages entre objectifs institutionnels. | Fazelpour & Danks (2021), introduction, lignes 117–120 ; section 3.1, lignes 150–159. | Source complémentaire pertinente pour le mécanisme général : pluralité des objectifs, spécification du problème, traduction en variables cibles et conséquences possibles. Elle ne constitue pas une corroboration indépendante des détails factuels du cas rapporté par Nguyen. |
+
+### Vérification de la séquence ML
+
+La distinction corrigée dans la page est cohérente avec Fazelpour & Danks : les objectifs et les variables cibles sont spécifiés au niveau du problème avant l'étape où un algorithme d'apprentissage est appliqué aux données historiques (section 3.1, lignes 150–159 ; section 3.2, à partir de la ligne 161). Le modèle est ajusté pour prédire la cible choisie ; il ne détermine pas de lui-même ce que devrait signifier la réussite.
+
+Le schéma de la page distingue utilement :
+- le construit visé (réussite éducative) ;
+- le statut individuel observé (diplôme obtenu ou non) ;
+- l'usage de ce statut comme proxy partiel du construit ;
+- le même statut utilisé comme cible binaire d'apprentissage ;
+- la probabilité prédite par le modèle ;
+- le taux de diplomation, agrégé à l'échelle d'une cohorte.
+
+Le proxy et la cible sont ici deux rôles attribués à une même variable observée, et non deux variables empiriques nécessairement différentes. Cette distinction évite de laisser croire que le modèle choisit la définition de la réussite ou apprend directement un construit multidimensionnel.
+
+### Références et métadonnées bibliographiques
+
+- Nguyen, C. Thi, « The Limits of Data », *Issues in Science and Technology*, vol. XL, no 2, Winter 2024. La source indique la période éditoriale ; aucun jour de publication n'est ajouté.
+- Fazelpour, S. & Danks, D. (2021), « Algorithmic bias: Senses, sources, solutions », *Philosophy Compass*, 16(8), e12760, première publication le 12 juin 2021, DOI : https://doi.org/10.1111/phc3.12760.
+
+### Décision de cette passe
+
+Aucune erreur d'attribution ou de fond n'a été identifiée dans les affirmations examinées. La page distingue correctement l'anecdote rapportée, l'argument général de Nguyen et l'appui conceptuel complémentaire de Fazelpour & Danks. Aucun changement de contenu public n'est proposé sur la base de cette seule passe.
+
+Restent hors de son périmètre : relecture novice de bout en bout, vérification exhaustive des exercices de l'atelier, rendu navigateur desktop/mobile, clavier, lecteur d'écran et décision humaine de clôture. Ces validations ne sont pas déduites de la concordance documentaire.
