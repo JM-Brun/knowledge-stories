@@ -56,7 +56,7 @@ Les budgets sont des ordres de grandeur ; conserver la durée cible plutôt que 
 
 ## 4. Fil conducteur : le succès étudiant dans un système prédictif
 
-L'exemple d'IA sur la réussite étudiante est le meilleur lien avec les lecteurs intéressés par les données et le machine learning. Il doit être utilisé comme cas rapporté, pas comme preuve universelle.
+L'exemple de la réussite étudiante est le meilleur lien avec les lecteurs intéressés par les données et le machine learning. Il permet de montrer que la définition de la cible précède l'entraînement du modèle. Fazelpour et Danks fournissent une analyse conceptuelle primaire du mécanisme, tandis que Nguyen en donne une illustration plus spécifique.
 
 ### Décomposition
 
@@ -120,7 +120,7 @@ La chaîne de production décrit des transformations informationnelles ; la bouc
 | C9 | Une variable prédictive ne prescrit pas à elle seule une intervention causale | Fazelpour & Danks, 3.4, 184–198 | Argument conceptuel + exemples de déploiement | Partie 4 ou 5 |
 | C10 | La réponse consiste à questionner provenance/catégories/intérêts et à équilibrer les méthodes | What can we do?, lignes 108–120 | Recommandation de l'auteur | Partie 5 |
 
-Chaque claim public doit pointer vers la fiche source Wiki Knowledge, puis vers le localisateur précis de l'article. Les formulations empiriques sur le cas étudiant doivent attendre la consultation de la source primaire.
+Chaque claim public doit pointer vers la fiche source Wiki Knowledge, puis vers le localisateur précis de l'article. Les détails administrateurs/étudiants et santé mentale/expérience sociale restent attribués à Nguyen, puisque la revue primaire consultée confirme le mécanisme général mais pas ces détails précis.
 
 ## 7. Concepts et relations à modéliser dans Wiki Knowledge
 
