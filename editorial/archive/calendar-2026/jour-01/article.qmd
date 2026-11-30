@@ -429,4 +429,4 @@ Les questions de réflexion et les exercices corrigés sont regroupés dans un [
 <a href="jour-02.html">Jour 2 · 50 000 réponses valent-elles mieux que 1 000 ? →</a>
 </nav>
 
-<script type="module" src="../scripts/jour-01-interactive.js"></script>
+<script type="module" src="scripts/jour-01-interactive.js"></script>
