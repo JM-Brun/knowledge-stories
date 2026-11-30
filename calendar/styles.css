@@ -75,6 +75,12 @@ main.content, #quarto-content main { max-width: 76rem; }
   #quarto-content figure.design-figure .diagram-scroll img { min-width: 620px; }
 }
 @media (max-width: 700px) {
+  /* Knowledge diagrams use 1080–1200 unit viewBoxes and 11px labels.
+     Preserve their native label scale and scroll horizontally instead of
+     shrinking the text to roughly 6px on a phone. */
+  #quarto-content figure.knowledge-diagram .diagram-scroll svg { min-width: 1200px; }
+}
+@media (max-width: 700px) {
   #quarto-content figure { margin: 1.4rem -.25rem; padding: .45rem; border-radius: 10px; }
   #quarto-content table th, #quarto-content table td { padding: .5rem .55rem; }
   #quarto-content h2 { margin-top: 2.3rem; }
