@@ -51,7 +51,7 @@ jobs:
           mkdir -p "$preview_dir"
           cp editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd "$preview_source"
           trap 'rm -f "$preview_source"' EXIT
-          quarto render "$preview_source" --to html --output-dir "$preview_dir"
+          quarto render "$preview_source" --to html --output "$preview_dir/day-01-editorial-preview.html"
           test -s "$preview_dir/day-01-editorial-preview.html"
           grep -q 'Du construit à la cible individuelle du modèle' "$preview_dir/day-01-editorial-preview.html"
           grep -q 'La capture de valeur peut transformer un proxy' "$preview_dir/day-01-editorial-preview.html"
