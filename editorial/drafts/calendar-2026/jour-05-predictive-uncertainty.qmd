@@ -31,29 +31,29 @@ L'entropie répond à la première question. L'information mutuelle peut éclair
 
 ## 1. Mesurer la dispersion avec l'entropie
 
-Considérons une variable binaire (Y), qui peut prendre les valeurs A ou B. Si (p=P(Y=A)), sa distribution est ((p,1-p)).
+Considérons une variable binaire $Y$, qui peut prendre les valeurs A ou B. Si $p=P(Y=A)$, sa distribution est $(p,1-p)$.
 
-La surprise associée à une issue de probabilité (p(y)>0) est :
+La surprise associée à une issue de probabilité $p(y)>0$ est :
 
-[
-I(y)=-log_2 p(y).
-]
+$$
+I(y)=-\log_2 p(y).
+$$
 
-Une issue de probabilité (1/2) apporte 1 bit de surprise ; une issue de probabilité (1/8), 3 bits. Une issue rare est plus surprenante lorsqu'elle se produit.
+Une issue de probabilité $1/2$ apporte 1 bit de surprise ; une issue de probabilité $1/8$, 3 bits. Une issue rare est plus surprenante lorsqu'elle se produit.
 
 Avant d'observer l'issue, la surprise moyenne attendue est l'entropie :
 
-[
-H(Y)=-sum_y p(y)log_2 p(y).
-]
+$$
+H(Y)=-\sum_y p(y)\log_2 p(y).
+$$
 
 Pour une variable binaire, on note :
 
-[
-h(p)=-plog_2(p)-(1-p)log_2(1-p).
-]
+$$
+h(p)=-p\log_2(p)-(1-p)\log_2(1-p).
+$$
 
-On adopte la convention (0log_2(0)=0), définie par continuité.
+On adopte la convention $0\log_2(0)=0$, définie par continuité.
 
 | Probabilité de A | Distribution | Entropie |
 |---:|---:|---:|
@@ -100,47 +100,47 @@ La moyenne seule a effacé cette différence. Pour la retrouver, il faut mesurer
 
 ## 3. Quantifier le désaccord avec l'information mutuelle
 
-Notons (M) le modèle choisi et (Y) la classe tirée selon la distribution prédite par ce modèle. L'entropie conditionnelle mesure l'incertitude moyenne qui subsiste lorsque le modèle est connu :
+Notons $M$ le modèle choisi et $Y$ la classe tirée selon la distribution prédite par ce modèle. L'entropie conditionnelle mesure l'incertitude moyenne qui subsiste lorsque le modèle est connu :
 
-[
-H(Ymid M)=sum_m P(M=m)H(Ymid M=m).
-]
+$$
+H(Y\mid M)=\sum_m P(M=m)H(Y\mid M=m).
+$$
 
 L'information mutuelle est définie par :
 
-[
-I(Y;M)=H(Y)-H(Ymid M).
-]
+$$
+I(Y;M)=H(Y)-H(Y\mid M).
+$$
 
-Elle mesure la réduction moyenne d'incertitude sur (Y) apportée par la connaissance de (M). Elle est toujours non négative et vaut zéro si (Y) et (M) sont indépendants.
+Elle mesure la réduction moyenne d'incertitude sur $Y$ apportée par la connaissance de $M$. Elle est toujours non négative et vaut zéro si $Y$ et $M$ sont indépendants.
 
 ### Cas A — Les modèles sont en désaccord
 
-Les deux modèles ont le même poids et prédisent respectivement ((0,99;0,01)) et ((0,01;0,99)).
+Les deux modèles ont le même poids et prédisent respectivement $(0.99,0.01)$ et $(0.01,0.99)$.
 
 L'entropie de chaque distribution est :
 
-[
-h(0{,}99)
-=-0{,}99log_2(0{,}99)-0{,}01log_2(0{,}01)
-approx 0{,}081	ext{ bit}.
-]
+$$
+h(0.99)
+=-0.99\log_2(0.99)-0.01\log_2(0.01)
+\approx 0.081\text{ bit}.
+$$
 
-La moyenne des deux distributions est ((0,5;0,5)), donc (H(Y)=1) bit. L'entropie conditionnelle moyenne vaut environ 0,081 bit :
+La moyenne des deux distributions est $(0.5,0.5)$, donc $H(Y)=1$ bit. L'entropie conditionnelle moyenne vaut environ 0,081 bit :
 
-[
-I(Y;M)=1-0{,}081=0{,}919	ext{ bit}.
-]
+$$
+I(Y;M)=1-0.081=0.919\text{ bit}.
+$$
 
 Connaître le modèle réduit fortement l'incertitude sur la classe tirée : le résultat dépend du modèle retenu.
 
 ### Cas B — Les modèles partagent la même incertitude
 
-Les deux modèles prédisent ((0,5;0,5)). La moyenne a toujours une entropie de 1 bit, mais l'entropie conditionnelle vaut elle aussi 1 bit :
+Les deux modèles prédisent $(0.5,0.5)$. La moyenne a toujours une entropie de 1 bit, mais l'entropie conditionnelle vaut elle aussi 1 bit :
 
-[
+$$
 I(Y;M)=1-1=0.
-]
+$$
 
 Connaître le modèle ne change pas la distribution. Les modèles s'accordent sur leur incertitude.
 
@@ -148,15 +148,15 @@ Dans cet exemple, l'information mutuelle quantifie donc le désaccord entre les 
 
 ## 4. Désaccord et incertitude ne sont pas des preuves d'erreur
 
-Dans un cadre bayésien, on peut remplacer l'identité du modèle par ses paramètres (	heta), dont l'incertitude est représentée par une distribution a posteriori après observation des données d'entraînement (D) :
+Dans un cadre bayésien, on peut remplacer l'identité du modèle par ses paramètres $\theta$, dont l'incertitude est représentée par une distribution a posteriori après observation des données d'entraînement $D$ :
 
-[
-H(Ymid x,D)
+$$
+H(Y\mid x,D)
 =
-mathbb E_{	hetamid D}[H(Ymid x,	heta)]
+\mathbb E_{\theta\mid D}[H(Y\mid x,\theta)]
 +
-I(Y;	hetamid x,D).
-]
+I(Y;\theta\mid x,D).
+$$
 
 Le premier terme est l'incertitude moyenne conditionnelle aux paramètres ; le second mesure la dépendance de la prédiction aux paramètres plausibles. On associe souvent ces termes, respectivement, aux incertitudes dites *aléatoire* (*aleatoric*) et *épistémique* (*epistemic*).
 
@@ -176,10 +176,10 @@ On peut aussi calculer deux scores probabilistes sur ces 100 observations.
 
 Le score de Brier moyen est la moyenne des erreurs quadratiques entre la probabilité annoncée et l'indicateur de l'issue positive :
 
-[
-mathrm{Brier}
-=rac{1}{100}sum_{i=1}^{100}(p_i-y_i)^2.
-]
+$$
+\mathrm{Brier}
+=\frac{1}{100}\sum_{i=1}^{100}(p_i-y_i)^2.
+$$
 
 Ici :
 
@@ -193,17 +193,17 @@ Un modèle qui aurait annoncé 0,5 pour chaque observation aurait obtenu un scor
 
 La log-loss moyenne, en logarithmes naturels, vaut :
 
-[
--rac{1}{100}sum_{i=1}^{100}
-[y_iln(p_i)+(1-y_i)ln(1-p_i)]
-]
+$$
+-\frac{1}{100}\sum_{i=1}^{100}
+[y_i\ln(p_i)+(1-y_i)\ln(1-p_i)]
+$$
 
-[
-=-0{,}5ln(0{,}9)-0{,}5ln(0{,}1)
-approx 1{,}204.
-]
+$$
+=-0.5\ln(0.9)-0.5\ln(0.1)
+\approx 1.204.
+$$
 
-Pour des prédictions constantes à 0,5, elle vaudrait (ln 2approx0{,}693). Ici encore, la distribution plus concentrée obtient un score moins bon.
+Pour des prédictions constantes à 0,5, elle vaudrait $\ln 2\approx0.693$. Ici encore, la distribution plus concentrée obtient un score moins bon.
 
 Cet exemple ne suffit pas à évaluer un modèle en général : il illustre un groupe de prédictions et une fréquence observée. En pratique, la calibration doit être examinée sur des données de validation représentatives, avec assez d'observations par groupe de probabilité. Une bonne calibration ne garantit pas à elle seule une bonne discrimination, et inversement.
 
