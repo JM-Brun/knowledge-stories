@@ -135,7 +135,7 @@ jobs:
             exit 1
           fi
           validation_status=0
-          for marker in 'Une prédiction incertaine signifie-t-elle que le modèle ne sait pas' 'Brier moyen' 'information mutuelle' 'tex-chtml-full.js' 'aria-labelledby="entropy-title entropy-desc"'; do
+          for marker in 'Une prédiction incertaine signifie-t-elle que le modèle ne sait pas' 'Brier moyen' 'information mutuelle' 'tex-chtml-full.js' 'aria-labelledby="entropy-title entropy-desc"' 'class="diagram-scroll"' 'tabindex="0"'; do
             if grep -Fiq "$marker" "$preview_html"; then
               echo "PASS: found '$marker'" >> "$GITHUB_STEP_SUMMARY"
             else
