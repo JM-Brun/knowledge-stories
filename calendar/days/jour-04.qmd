@@ -314,7 +314,7 @@ $$
 
 Dans le modèle particulier où toutes les paires d'observations ont la même corrélation $\rho$ (matrice de corrélation échangeable), le facteur de variance est $1+(m-1)\rho$. Il est algébriquement identique au *design effect* de Kish pour des grappes de même taille (Kish, 1965, p. 162). L'analogie porte sur la formule de variance, pas sur le plan d'échantillonnage : les prompts ne constituent pas nécessairement des grappes au sens d'un sondage. Il s'agit ici d'un modèle simplifié de dépendance commune, pas d'une formule universelle pour tout benchmark.
 
-Avec 100 prompts de corrélation moyenne $\rho=0{,}2$, on obtient :
+Avec 100 prompts de même variance et de corrélation commune $\rho=0{,}2$ entre toutes les paires, on obtient :
 
 
 $$

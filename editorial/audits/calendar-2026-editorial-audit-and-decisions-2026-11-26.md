@@ -246,7 +246,7 @@ Cette section actualise les décisions précédentes à partir des brouillons, b
 | J01 — nouveau récit sur les limites des données | Brouillon privé et blueprint présents ; rendu Quarto isolé validé (PR #293) ; ancienne version capteurs archivée (PR #281). La route publique sert toujours l'ancien article. | Inspection visuelle et accessibilité ; revue éditoriale finale ; préparer séparément l'intégration sur la route publique. |
 | J02 — échantillonnage et sélection | Page publique améliorée précédemment (PR #45). | Revue finale des hypothèses de sélection, du support commun, de la stabilité des poids, de la validation ML et des figures rendues. |
 | J03 — résumés, distributions et visualisation | Page publique existante ; audit conceptuel disponible. | Clarifier les niveaux empirique/théorique, consolider le fil de la perte d'information et encadrer l'interprétation des figures. |
-| J04 — covariance et agrégation | Page publique existante ; les recommandations de fond les plus importantes sont déjà présentes. | Faire vérifier le rendu des figures, les sources et la durée ; PR #299 ajoute la provenance Kish et actualise l'audit. Sa branche a divergé de `main` (deux commits de retard au 30 novembre) ; les contrôles de l'ancien head avaient réussi, mais doivent être relancés après synchronisation. |
+| J04 — covariance et agrégation | Page publique existante ; les recommandations de fond les plus importantes sont déjà présentes. | Faire vérifier le rendu des figures, les sources et la durée ; PR #299 ajoute la provenance Kish et actualise l'audit. La branche a été resynchronisée avec `main` le 30 novembre ; les contrôles CI doivent être confirmés sur le nouveau head. |
 | J05 — entropie et incertitude prédictive | Nouveau brouillon privé et blueprint présents (PR #297) ; rendu Quarto isolé et assertions HTML validés ; conteneur de schéma mobile ajouté et fusionné (PR #298). La route publique reste inchangée. | Inspection navigateur et tests clavier/tactile/assistifs ; revue scientifique et éditoriale finale ; mesure de durée ; décision distincte d'intégration. |
 | J06–J24 | Dossiers de conception ou squelettes, non équivalents à des articles validés. | Revue des promesses, des prérequis, de la profondeur scientifique et de la valeur autonome ; rédiger puis auditer chaque article et son rendu. |
 
@@ -284,7 +284,7 @@ L'ordre ci-dessous vise à réduire les dépendances et à terminer les validati
    - Examiner les figures dans le rendu réel, leurs alternatives textuelles et leur comportement mobile/clavier.
    - Vérifier la référence primaire de Kish et la correspondance exacte entre la formule de design effect citée et le modèle équicorrélé simplifié utilisé dans l'exemple.
    - Vérifier les liens externes et la durée de lecture annoncée.
-   - Fusionner la PR #299 uniquement après revue de son diff et confirmation des contrôles ; elle est ouverte et ses contrôles CI ont réussi, mais elle n'est pas encore intégrée à main.
+   - Fusionner la PR #299 uniquement après revue de son diff et confirmation des contrôles CI sur le head synchronisé ; elle reste ouverte et n'est pas encore intégrée à `main`.
 
 6. **Auditer les journées J06–J24 avant leur rédaction finale.**
    - Reprendre les décisions de cadrage du présent audit et les confronter aux squelettes actuels.
