@@ -329,3 +329,48 @@ La lecture du fichier actuel `calendar/days/jour-04.qmd` montre que plusieurs re
 La formule d'effectif équivalent est reliée au *design effect* de Kish pour des grappes de taille égale. La page J04 précise désormais qu'il s'agit d'une analogie algébrique avec le modèle à corrélation échangeable utilisé pour les prompts, et non de l'identité des plans d'échantillonnage. Une source de Statistics Canada confirme la formule et sa référence à Kish (1965, p. 162). La mise en garde précise que ce cas équicorrélé ne constitue pas un estimateur universel pour tout benchmark.
 
 **Conclusion de revue :** pas de réécriture structurelle de J04 à engager à ce stade. Les améliorations restantes sont une vérification du rendu visuel et de l'accessibilité des figures, la mesure de la durée réelle (13–15 minutes annoncées à confirmer), et une revue finale des liens/sources. Le volume source est d'environ 19 400 caractères ; une simple conversion caractères/mots ne remplace pas la mesure sur la page rendue. J04 n'est pas déclarée prête sans ces contrôles.
+
+
+---
+
+## Revue numérique indépendante — J07 (30 novembre 2026)
+
+### Périmètre
+
+Contrôle du jeu synthétique défini dans `editorial/calendar-2026/skeletons/jour-07.md` pour illustrer la quasi-colinéarité. Les calculs ont été reproduits par moindres carrés avec constante ; aucune modification du squelette ni rédaction de l'article n'est incluse dans cette revue.
+
+### Résultats reproduits
+
+Pour les huit observations, avec `x₂=x₁+δz` et `y=5x₁+ε`, les résultats sont :
+
+| δ | Corrélation | β₀ | β₁ | β₂ | RSS |
+|---:|---:|---:|---:|---:|---:|
+| 0,05 | 0,9999884002 | 0,012681 | 9,344203 | −4,347826 | 0,13007246 |
+| 0,005 | 0,9999998839 | 0,012681 | 48,474638 | −43,478261 | 0,13007246 |
+
+Les valeurs du squelette sont correctes à l'arrondi annoncé. Les prédictions ajustées sont identiques à la précision numérique de la reproduction ; la somme β₁+β₂ reste proche de 5 (respectivement 4,996377 et 4,999638), tandis que les coefficients individuels augmentent fortement en valeur absolue.
+
+Le nombre de condition de la matrice de conception augmente d'environ 766 à 7 653 entre les deux configurations, ce qui confirme la dégradation de la stabilité numérique. Cet indicateur peut rester un complément, sans devenir le centre pédagogique.
+
+### Vérifications conceptuelles
+
+- Avec `x₂=x₁`, seul `β₁+β₂` est identifiable dans ce modèle ; l'argument de rang déficient est correct.
+- Dans l'exemple quasi-colinéaire, les prédictions ajustées et la RSS restent pratiquement identiques alors que les coordonnées du vecteur de coefficients changent fortement. Le mécanisme est bien illustré.
+- Le texte distingue correctement colinéarité parfaite et quasi-colinéarité, stabilité des prédictions et stabilité des paramètres.
+- La corrélation paire est ici un indicateur pertinent parce que l'exemple ne comporte que deux prédicteurs quasi redondants. Le squelette précise correctement qu'elle ne constitue pas un diagnostic complet dans des cas multivariés.
+- Le lien entre colinéarité et interprétation causale est bien exclu du périmètre ; la frontière avec J06 est explicite.
+
+### Précisions recommandées avant rédaction
+
+1. Ajouter les valeurs de β₀ dans le tableau ou préciser que la constante est stable et omise, afin que le modèle ajusté soit entièrement traçable.
+2. Fournir un petit script reproductible ou un tableau de données explicite ; ne pas demander au lecteur de reconstruire les valeurs à partir de listes de vecteurs sans protocole de calcul.
+3. Décrire les coefficients comme non identifiables séparément dans le cas parfait et sensibles à la perturbation dans le cas quasi-colinéaire ; éviter de dire que le modèle « ne sait pas » quelle variable est importante sans préciser l'objectif d'interprétation.
+4. Garder la distinction entre stabilité numérique de l'ajustement sur ces huit observations et stabilité des performances hors échantillon : cette expérience ne démontre pas à elle seule une bonne généralisation.
+5. Relier chaque référence bibliographique à la géométrie de la matrice de conception, au rang ou au diagnostic de colinéarité avec un localisateur précis.
+
+### Décision
+
+**Exemple numérique : reproduit et cohérent.** Le squelette dispose d'un mécanisme démonstratif pertinent pour une journée autonome. Il peut passer à une rédaction contrôlée après ajout d'une trace reproductible des données/calculs et vérification des références. Il n'est ni un article rédigé ni un contenu prêt à publier.
+
+Restent à effectuer : vérification du concept canonique dans Wiki Knowledge, source/localisateurs, rédaction novice, mesure de durée, figures accessibles, rendu et revue finale.
+
