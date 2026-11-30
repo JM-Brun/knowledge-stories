@@ -22,6 +22,8 @@ description: "Exercices et corrections pour accompagner le jour 04 du calendrier
 3. Elle rassemble les variances et covariances de toutes les composantes ; les poids déterminent comment elles contribuent à la variance de l'agrégat.
 4. $X$ est uniforme sur $\{-1,0,1\}$ et $Y=X^2$ : $Y$ dépend de $X$, mais leur covariance est nulle.
 
+5. Le facteur d'inflation vaut $1+(100-1)\\times0{,}2=20{,}8$. Donc $m_{\\mathrm{eff}}=100/20{,}8\\approx4{,}81$. Sous ce modèle de corrélation paire-à-paire commune, la variance de la moyenne est celle de seulement 4,81 observations indépendantes de même variance. Ce n'est pas un décompte littéral ni une estimation empirique du benchmark : le résultat dépend de l'égalité des variances et de la corrélation commune supposée.
+
 </details>
 
 ## Retour à l'enquête
