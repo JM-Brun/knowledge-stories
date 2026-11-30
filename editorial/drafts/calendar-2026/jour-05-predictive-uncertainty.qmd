@@ -183,11 +183,11 @@ $$
 
 Ici :
 
-[
-mathrm{Brier}
-=0{,}5(0{,}9-1)^2+0{,}5(0{,}9-0)^2
-=0{,}41.
-]
+$
+\mathrm{Brier}
+=0.5(0.9-1)^2+0.5(0.9-0)^2
+=0.41.
+$
 
 Un modèle qui aurait annoncé 0,5 pour chaque observation aurait obtenu un score de 0,25 sur ce jeu. Le modèle concentré fait donc moins bien selon ce score.
 
