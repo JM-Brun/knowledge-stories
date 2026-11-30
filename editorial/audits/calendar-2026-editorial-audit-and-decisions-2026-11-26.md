@@ -210,7 +210,7 @@ Cette version recentre la journée sur trois questions distinctes :
 2. **Désaccord** entre modèles : entropie conditionnelle et information mutuelle, avec un exemple numérique à deux modèles.
 3. **Fiabilité** des probabilités : calibration et scores probabilistes, avec un exemple de 100 prédictions à 0,9 dont la fréquence positive observée est 0,5.
 
-Les calculs du cas de désaccord donnent (h(0.99)\approx0.080793) bit et (I(Y;M)\approx0.919207) bit. Pour le cas de calibration, le Brier moyen vaut 0,41 et la log-loss moyenne 1,204 nat ; la référence constante à 0,5 donne respectivement 0,25 et 0,693 nat. Ces valeurs sont des exemples illustratifs, pas une évaluation empirique d'un modèle réel.
+Les calculs du cas de désaccord donnent $h(0.99)\approx0.080793$ bit et $I(Y;M)\approx0.919207$ bit. Pour le cas de calibration, le Brier moyen vaut 0,41 et la log-loss moyenne 1,204 nat ; la référence constante à 0,5 donne respectivement 0,25 et 0,693 nat. Ces valeurs sont des exemples illustratifs, pas une évaluation empirique d'un modèle réel.
 
 La nouvelle frontière éditoriale est explicite : J05 ne doit pas devenir un second article sur la calibration ; J18 conserve le traitement approfondi de la fiabilité des probabilités. L'entropie différentielle est laissée hors de cette version, car elle exige un cadre distinct sur les variables continues et la mesure.
 
