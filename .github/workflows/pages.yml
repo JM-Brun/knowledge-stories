@@ -97,7 +97,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: day-01-editorial-preview
-          path: ${{ runner.temp }}/day-01-editorial-preview/
+          path: ${{ runner.temp }}/day-01-editorial-preview/site/
           if-no-files-found: warn
           retention-days: 7
       - name: Verify combined publication
