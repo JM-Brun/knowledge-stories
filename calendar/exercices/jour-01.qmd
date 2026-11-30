@@ -50,6 +50,7 @@ Choisissez un indicateur utilisé dans une organisation (taux de réussite, sati
 - les dimensions laissées de côté ;
 - les personnes qui ont choisi la cible ;
 - les conséquences lorsque l'indicateur devient un objectif ;
+- le risque de *value capture* : l'indicateur finit-il par redéfinir la valeur qu'il devait seulement représenter ?
 - les informations qualitatives ou locales qui pourraient compléter l'analyse.
 
 <details>
@@ -82,7 +83,7 @@ Choisissez un indicateur utilisé dans une organisation (taux de réussite, sati
 
 ### 5. Votre grille d'audit
 
-Une bonne réponse ne consiste pas à déclarer l'indicateur « bon » ou « mauvais ». Elle précise la question à laquelle il répond, les hypothèses nécessaires, les informations qu'il ne contient pas et les conséquences de son utilisation.
+Une bonne réponse ne consiste pas à déclarer l'indicateur « bon » ou « mauvais », ni à laisser la métrique capturer la valeur visée. Elle précise la question à laquelle il répond, les hypothèses nécessaires, les informations qu'il ne contient pas et les conséquences de son utilisation.
 
 </details>
 
