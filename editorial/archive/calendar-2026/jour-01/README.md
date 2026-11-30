@@ -14,6 +14,7 @@ Il ne s'agit pas de déclarer le contenu faux ou inutile. La modélisation sur l
 ## Inventaire conservé
 
 - `article.qmd` : copie complète du texte source, frontmatter et balisage inclus.
+- `atelier-capteurs.qmd` : ancien atelier associé à l'enquête sur les capteurs, conservé avant son remplacement par un atelier cohérent avec le nouvel article.
 - `images/` : illustrations SVG utilisées par l'article.
 - `jour-01-rearchitecture.md` : blueprint antérieur.
 - Le modèle conceptuel canonique reste dans Wiki Knowledge, dans la synthèse référencée ci-dessus.
