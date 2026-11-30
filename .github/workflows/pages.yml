@@ -49,8 +49,6 @@ jobs:
           preview_dir="$RUNNER_TEMP/day-01-editorial-preview"
           preview_source="calendar/day-01-editorial-preview.qmd"
           mkdir -p "$preview_dir"
-          cp editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd "$preview_source"
-          trap 'rm -f "$preview_source"' EXIT
           preview_html="calendar/day-01-editorial-preview.html"
           preview_assets="calendar/day-01-editorial-preview_files"
           cleanup() {
