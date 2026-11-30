@@ -99,8 +99,8 @@ test("published manifest titles match the Quarto article front matter", async ()
 
 test("French and English calendar grids match the manifest", async () => {
   const [fr, en] = await Promise.all([
-    readFile(new URL("../calendar/index.qmd", import.meta.url), "utf8"),
-    readFile(new URL("../calendar/en/index.qmd", import.meta.url), "utf8"),
+    readFile(new URL("../calendar/_generated/fr-doors.qmd", import.meta.url), "utf8"),
+    readFile(new URL("../calendar/_generated/en-doors.qmd", import.meta.url), "utf8"),
   ]);
   const frDoors = extractDoors(fr);
   const enDoors = extractDoors(en);
@@ -122,8 +122,8 @@ test("French and English calendar grids match the manifest", async () => {
 
 test("French and English thematic maps match the manifest", async () => {
   const [fr, en] = await Promise.all([
-    readFile(new URL("../calendar/index.qmd", import.meta.url), "utf8"),
-    readFile(new URL("../calendar/en/index.qmd", import.meta.url), "utf8"),
+    readFile(new URL("../calendar/_generated/fr-themes.qmd", import.meta.url), "utf8"),
+    readFile(new URL("../calendar/_generated/en-themes.qmd", import.meta.url), "utf8"),
   ]);
   const frThemes = extractThemes(fr, "fr");
   const enThemes = extractThemes(en, "en");
