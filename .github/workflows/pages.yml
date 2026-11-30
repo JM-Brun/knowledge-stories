@@ -108,6 +108,15 @@ jobs:
           test -f dist/calendar/days/jour-01.html
           grep -Fq "Ce que les chiffres ne savent pas voir" dist/calendar/days/jour-01.html
           grep -Fq "The Limits of Data" dist/calendar/days/jour-01.html
+          # Day 1 exercise: generated route, return link and revealable correction.
+          test -f dist/calendar/exercices/jour-01.html
+          grep -Fq 'href="../exercices/jour-01.html"' dist/calendar/days/jour-01.html
+          grep -Fq 'href="../days/jour-01.html"' dist/calendar/exercices/jour-01.html
+          grep -Fq "Atelier 01 — Auditer un indicateur" dist/calendar/exercices/jour-01.html
+          grep -Fq "Prédire n'est pas intervenir" dist/calendar/exercices/jour-01.html
+          grep -Fq "Votre grille d'audit" dist/calendar/exercices/jour-01.html
+          grep -Fq "<details" dist/calendar/exercices/jour-01.html
+          grep -Fq "<summary>" dist/calendar/exercices/jour-01.html
           test -f dist/calendar/days/jour-05.html
           test -f dist/atelier/index.html
           test -f dist/atelier/karatsuba-multiplication/index.html
