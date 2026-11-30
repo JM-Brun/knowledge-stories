@@ -96,7 +96,7 @@ Revenons aux quatre équipes. Leur jeu de données est le célèbre **quartette 
 
 Les quatre jeux partagent, à l'arrondi près, les mêmes statistiques descriptives usuelles :
 
-| Statistique | Valeur approximative commune |
+| Statistique | Valeur / intervalle observé |
 |---|---:|
 | Moyenne de $x$ | 9 |
 | Moyenne de $y$ | 7,5 |
