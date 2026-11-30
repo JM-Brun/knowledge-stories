@@ -312,6 +312,8 @@ m_{\mathrm{eff}}=\frac{m}{1+(m-1)\rho}.
 $$
 
 
+Cette expression reprend la forme du *design effect* de Kish pour un échantillon en grappes de taille égale (Kish, 1965, p. 162). On l'utilise ici comme modèle simplifié d'une dépendance commune entre observations ; ce n'est pas une formule universelle pour tout benchmark.
+
 Avec 100 prompts de corrélation moyenne $\rho=0{,}2$, on obtient :
 
 
@@ -340,6 +342,7 @@ Les questions de réflexion et les exercices corrigés sont regroupés dans un [
 
 - OpenStax, *Introductory Statistics 2e* — covariance et variance des combinaisons linéaires.
 - NIST/SEMATECH, *e-Handbook of Statistical Methods* — propagation de l'incertitude et analyse de dépendance : https://www.itl.nist.gov/div898/handbook/
+- L. Kish (1965), *Survey Sampling*, John Wiley & Sons, pp. 162, 259 — effet de plan lié à la corrélation intraclasse et notion d'effectif d'échantillon équivalent : [notice Google Books](https://books.google.com/books?id=yoppAAAAMAAJ).
 
 ## Connexions utiles
 
