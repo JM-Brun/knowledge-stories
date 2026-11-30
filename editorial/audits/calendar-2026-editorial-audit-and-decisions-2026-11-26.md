@@ -329,3 +329,59 @@ La lecture du fichier actuel `calendar/days/jour-04.qmd` montre que plusieurs re
 La formule d'effectif équivalent est reliée au *design effect* de Kish pour des grappes de taille égale. La page J04 précise désormais qu'il s'agit d'une analogie algébrique avec le modèle à corrélation échangeable utilisé pour les prompts, et non de l'identité des plans d'échantillonnage. Une source de Statistics Canada confirme la formule et sa référence à Kish (1965, p. 162). La mise en garde précise que ce cas équicorrélé ne constitue pas un estimateur universel pour tout benchmark.
 
 **Conclusion de revue :** pas de réécriture structurelle de J04 à engager à ce stade. Les améliorations restantes sont une vérification du rendu visuel et de l'accessibilité des figures, la mesure de la durée réelle (13–15 minutes annoncées à confirmer), et une revue finale des liens/sources. Le volume source est d'environ 19 400 caractères ; une simple conversion caractères/mots ne remplace pas la mesure sur la page rendue. J04 n'est pas déclarée prête sans ces contrôles.
+
+
+---
+
+## Revue scientifique indépendante — J05 (30 novembre 2026)
+
+### Périmètre et méthode
+
+Relecture du brouillon `editorial/drafts/calendar-2026/jour-05-predictive-uncertainty.qmd` et de son blueprint, avec recalcul indépendant des valeurs numériques. Cette revue porte sur le contenu source courant ; elle ne constitue ni une validation du rendu navigateur, ni une validation éditoriale novice, ni une autorisation d'intégration publique.
+
+### Résultats vérifiés
+
+Les calculs sont cohérents avec les formules et conventions annoncées :
+
+| Quantité | Valeur recalculée | Valeur du brouillon |
+|---|---:|---:|
+| Entropie binaire h(0,5) | 1 bit | 1 bit |
+| Entropie binaire h(0,9) | 0,468996 bit | ≈ 0,469 bit |
+| Entropie binaire h(0,99) | 0,080793 bit | ≈ 0,081 bit |
+| Information mutuelle du cas 0,99 / 0,01 équipondéré | 0,919207 bit | ≈ 0,919 bit |
+| Score de Brier moyen (50 % positifs, prédiction 0,9) | 0,41 | 0,41 |
+| Log-loss moyenne (mêmes données, logarithme naturel) | 1,203973 nat | ≈ 1,204 |
+| Brier de la référence constante 0,5 | 0,25 | 0,25 |
+| Log-loss de la référence constante 0,5 | 0,693147 nat | ≈ 0,693 |
+
+Aucune erreur arithmétique n'a été détectée. Les conversions bits/nats sont cohérentes : l'entropie utilise explicitement log₂, tandis que la log-loss utilise ln.
+
+### Vérification conceptuelle et bibliographique
+
+- L'identité `I(Y;M)=H(Y)-H(Y|M)` est correctement appliquée au modèle aléatoire `M` et à une issue `Y` tirée selon sa distribution prédictive. Pour deux modèles équiprobables, elle correspond à la divergence de Jensen–Shannon entre les deux distributions prédictives. Cette précision pourrait être ajoutée pour relier l'exemple à une notion standard.
+- La décomposition bayésienne entre entropie prédictive, entropie conditionnelle moyenne et information mutuelle est correcte lorsque l'espérance est prise sous la distribution a posteriori des paramètres. Hüllermeier & Waegeman (2021), notamment les équations (19)–(21), fournissent une source directement pertinente. Leur article insiste également sur le caractère dépendant du cadre de la distinction aléatoire/épistémique.
+- La séparation entre entropie, désaccord et calibration est juste. L'accord d'un ensemble ne garantit pas la justesse ; l'information mutuelle dépend de l'ensemble d'hypothèses et de ses poids.
+- L'exemple de calibration est arithmétiquement correct, mais la fréquence 0,5 est une fréquence empirique sur 100 observations, pas la fréquence de la population connue sans incertitude. Formulation recommandée : « dans cet échantillon, la fréquence observée est de 50 % ; si ce groupe est représentatif et suffisamment documenté, cet écart constitue un signal de mauvaise calibration ». Cela évite de transformer une observation finie en propriété certaine du processus.
+- Les scores de Brier et log-loss sont correctement calculés sur l'échantillon décrit. La comparaison à la référence 0,5 doit rester présentée comme une comparaison empirique sur ce même échantillon, non comme une supériorité générale.
+- Le passage « l'entropie répond à la concentration » gagnerait à rappeler qu'il s'agit d'une mesure d'incertitude/distribution, pas d'une distance géométrique ou d'une dispersion au sens de la variance.
+
+### Modifications éditoriales recommandées
+
+1. Ajouter une phrase reliant explicitement l'information mutuelle de l'ensemble fini à la divergence de Jensen–Shannon, en précisant que les poids des modèles déterminent la moyenne.
+2. Nuancer la conclusion de l'exemple à 0,9 : distinguer fréquence empirique observée, calibration de population et incertitude d'échantillonnage.
+3. Indiquer explicitement que la log-loss est exprimée en nats dans le passage de calcul, comme le fait déjà le blueprint.
+4. Ajouter des références contextuelles dans les sections concernées, plutôt que de laisser les références scientifiques uniquement dans « Pour aller plus loin » : Shannon pour l'entropie, Cover & Thomas pour l'information mutuelle, Hüllermeier & Waegeman pour la décomposition et ses limites, Gneiting & Raftery pour les scores propres.
+5. Conserver la frontière J05/J18 : J05 explique concentration et désaccord ; J18 doit traiter la calibration et ses diagnostics de façon approfondie.
+
+### Décision
+
+**Fond mathématique : vérifié sur les calculs présentés. Fond conceptuel : globalement cohérent, avec deux précisions éditoriales recommandées avant validation.** Aucun motif de réécriture structurelle n'a été identifié dans cette passe. J05 reste `draft` et hors de la route publique.
+
+Restent indépendamment à effectuer : relecture novice complète, vérification des références et localisateurs, mesure de durée sur le HTML, inspection visuelle desktop/mobile, clavier et technologies d'assistance, puis décision humaine explicite d'intégration.
+
+### Références de contrôle
+
+- Shannon, C. E. (1948), « A Mathematical Theory of Communication », *Bell System Technical Journal*, 27(3), 379–423 et 27(4), 623–656. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
+- Cover, T. M. & Thomas, J. A., *Elements of Information Theory*, 2e éd., Wiley (2006), chapitres sur l'entropie et l'information mutuelle.
+- Hüllermeier, E. & Waegeman, W. (2021), « Aleatoric and epistemic uncertainty in machine learning: an introduction to concepts and methods », *Machine Learning*, 110, 457–506. https://doi.org/10.1007/s10994-021-05946-3
+- Gneiting, T. & Raftery, A. E. (2007), « Strictly Proper Scoring Rules, Prediction, and Estimation », *Journal of the American Statistical Association*, 102(477), 359–378. https://doi.org/10.1198/016214506000001437
