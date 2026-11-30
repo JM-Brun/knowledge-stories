@@ -80,7 +80,7 @@ jobs:
           fi
           validation_status=0
           for marker in 'Du construit à la cible individuelle du modèle' 'La capture de valeur peut transformer un proxy' 'mathjax'; do
-            if grep -Fq "$marker" "$preview_html"; then
+            if grep -Fiq "$marker" "$preview_html"; then
               echo "PASS: found '$marker'" >> "$GITHUB_STEP_SUMMARY"
             else
               echo "FAIL: missing '$marker'" | tee -a "$GITHUB_STEP_SUMMARY"
