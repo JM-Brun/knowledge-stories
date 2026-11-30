@@ -117,9 +117,9 @@ $$
 
 Avec $\tau=0{,}8$, le minimiseur est le quantile empirique d'ordre 0,8. En définissant explicitement $Q_n(\tau)=\inf\{y:F_n(y)\geq\tau\}$, on obtient ici :
 
-$
+$$
 \widehat a_{0{,}8}=10.
-$
+$$
 
 | Critère | Prédiction minimisant la perte | Quantité ciblée |
 |---|---:|---|
@@ -137,13 +137,13 @@ Les valeurs sont construites pour rendre le mécanisme visible. Le quantile empi
 
 Pour une entrée $X=x$, la même logique s'applique au risque conditionnel :
 
-$
+$$
 a_2^*(x)=\mathbb E[Y\mid X=x],
 \qquad
 a_1^*(x)\in\operatorname{Med}(Y\mid X=x),
 \qquad
 a_\tau^*(x)=Q_\tau(Y\mid X=x).
-$
+$$
 
 Autrement dit, sous les conditions usuelles d'existence, minimiser l'espérance de la perte quadratique cible la moyenne conditionnelle ; minimiser l'espérance de la perte absolue cible une médiane conditionnelle ; minimiser la perte pinball cible le quantile conditionnel d'ordre $\tau$.
 
