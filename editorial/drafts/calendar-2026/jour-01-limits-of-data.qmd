@@ -30,7 +30,7 @@ Cela ne signifie pas que la note est inutile. Elle peut répondre à une questio
 **Une donnée n'est pas le phénomène lui-même.** C'est une représentation construite pour un usage. Sa qualité dépend donc aussi de la question à laquelle on veut répondre. ([Nguyen, « Decontextualization », lignes 37–48](https://issues.org/limits-of-data-nguyen/))
 
 <figure class="knowledge-diagram">
-<div style="overflow-x:auto" role="region" tabindex="0" aria-label="Schéma défilable : étapes de production des données">
+<div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : étapes de production des données">
 <svg viewBox="0 0 1080 190" width="100%" role="img" aria-labelledby="p-title p-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="p-title">La production de données transforme la réalité en information comparable</title>
 <desc id="p-desc">Six étapes : réalité locale, observation, catégories, indicateurs, agrégation, décision. Chaque transformation facilite la coordination mais filtre une partie du contexte.</desc>
@@ -94,7 +94,7 @@ C'est ici qu'il faut distinguer quatre objets :
 4. **La cible du modèle** : la variable précise que l'algorithme apprend à prédire ou à optimiser, par exemple le statut individuel d'obtention du diplôme. Le modèle peut ensuite produire une probabilité estimée pour chaque étudiant.
 
 <figure class="knowledge-diagram">
-<div style="overflow-x:auto" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
+<div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
 <svg viewBox="0 0 1200 190" width="100%" role="img" aria-labelledby="c-title c-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="c-title">Du construit à la cible individuelle du modèle</title>
 <desc id="c-desc">Quatre objets distincts : la réussite éducative comme construit, le statut individuel d'obtention du diplôme comme variable observée, ce statut utilisé comme proxy partiel de réussite, puis le statut d'obtention du diplôme comme cible d'apprentissage. Le modèle peut produire une probabilité estimée ; le taux de diplomation est l'agrégation des statuts à l'échelle d'une cohorte.</desc>
@@ -117,7 +117,7 @@ Le taux de diplomation peut être utile pour suivre une cohorte. Dans un modèle
 Lorsque le score guide les ressources et les pratiques, les acteurs peuvent adapter leur comportement à ce qui est mesuré. L'indicateur risque alors de devenir la définition pratique du succès, tandis que la valeur initialement visée pèse moins dans les décisions.
 
 <figure class="knowledge-diagram">
-<div style="overflow-x:auto" role="region" tabindex="0" aria-label="Schéma défilable : boucle de capture de valeur">
+<div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : boucle de capture de valeur">
 <svg viewBox="0 0 1080 205" width="100%" role="img" aria-labelledby="v-title v-desc" xmlns="http://www.w3.org/2000/svg">
 <title id="v-title">La capture de valeur peut transformer un proxy en définition pratique du succès</title>
 <desc id="v-desc">Valeur visée, proxy, adoption institutionnelle, optimisation, adaptation des comportements, puis définition pratique du succès. Une flèche revient de la définition au proxy : son statut est renforcé.</desc>
