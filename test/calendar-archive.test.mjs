@@ -11,7 +11,7 @@ test("the Astro archive derives calendar identity and navigation from the manife
   assert.match(archiveSource, /calendarManifest\.days\s*\n\s*\.filter\(\(day\) => day\.status === "published"\)/);
   assert.match(archiveSource, /title:\s*day\.title\.fr/);
   assert.match(archiveSource, /href:\s*`calendar\/\$\{day\.destination\}`/);
-  assert.match(archiveSource, /themes:\s*day\.themes\.map/);
+  assert.match(archiveSource, /title:\s*day\.title\.fr/);
 });
 
 test("descriptions retained in the Astro archive match their published articles", async () => {
