@@ -206,7 +206,7 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 - [x] Contrôle statique des couples texte/fond utilisés dans les SVG : les contrastes vérifiés dépassent 4,5:1.
 - [x] Appliquer aux schémas une largeur minimale mobile de 1 200 px pour préserver la taille native des libellés, avec défilement horizontal.
 - [ ] Contrôle visuel navigateur sur desktop et mobile, vérification du défilement réel, du clavier et des technologies d'assistance.
-- [x] Les PR #281, #282, #283, #285, #287 et #288 sont fusionnées ; l'ancienne version sur les capteurs est archivée.
+- [x] Les PR #281, #282, #283, #285, #287, #288, #290, #291, #292 et #293 sont fusionnées ; l'ancienne version sur les capteurs est archivée.
 - [x] Les contrôles CI et le build de validation du calendrier Quarto sont passés sur la PR #288.
 - [x] Effectuer un rendu Quarto spécifique du nouveau brouillon et vérifier la langue française, les titres, les schémas, les ancrages internes et l'absence d'inclusion dans le site publié.
 - [ ] Vérifier la durée de lecture sur le rendu final et les liens externes lors de la relecture éditoriale.
