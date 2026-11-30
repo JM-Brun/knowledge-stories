@@ -2,7 +2,7 @@
 
 **Statut :** blueprint v2 — modélisation éditoriale et pédagogique ; pas encore un article publiable.
 
-**État de production (2026-11-30) :** premier article rédigé dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd` (environ 1 465 mots de prose hors sources et visuels). Les trois schémas prévus sont intégrés au brouillon : pipeline de production, construit/proxy/cible, boucle de capture de valeur. Le brouillon reste hors du site public ; revue scientifique, vérification du rendu réel et contrôle d'accessibilité restent à faire.
+**État de production (2026-11-30) :** l'ancienne version est archivée sous `editorial/archive/calendar-2026/jour-01/` (PR #281). Le nouveau brouillon est rédigé dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd` ; il contient environ 1 550 mots de prose, hors sources et visuels. Les trois schémas sont intégrés (PR #285) et la formulation de la cible du modèle a été corrigée (PR #287). Les sources principales ont fait l'objet d'un premier contrôle croisé. Le brouillon reste hors du site public ; le rendu réel, la durée de lecture et l'accessibilité restent à valider.
 **Sources principales :** C. Thi Nguyen, “The Limits of Data”, *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024, https://issues.org/limits-of-data-nguyen/ ; Sina Fazelpour et David Danks, “Algorithmic bias: Senses, sources, solutions”, *Philosophy Compass*, 16(8), e12760, 2021, https://doi.org/10.1111/phc3.12760
 **Modèle documentaire :** [Wiki Knowledge — limits-of-data-and-value-capture](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/syntheses/limits-of-data-and-value-capture.md)
 **Fiches source :** [Nguyen](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/nguyen-the-limits-of-data-2024.md) ; [Fazelpour & Danks](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/fazelpour-danks-algorithmic-bias-2021.md)
@@ -63,11 +63,11 @@ L'exemple de la réussite étudiante est le meilleur lien avec les lecteurs int�
 ### Décomposition
 
 - **Valeur visée :** permettre aux étudiants de réussir une expérience éducative riche et bénéfique.
-- **Cibles institutionnelles rapportées :** taux de diplomation et taux d'abandon.
+- **Cibles institutionnelles rapportées par Nguyen :** taux de diplomation et taux d'abandon. À l'échelle individuelle, un modèle peut prendre pour cible le statut d'obtention du diplôme ou d'abandon ; un taux est ensuite un indicateur agrégé à l'échelle d'une cohorte.
 - **Autres dimensions mentionnées par Nguyen :** santé mentale et richesse des expériences sociales.
 - **Choix de cible :** Fazelpour et Danks montrent que les universités peuvent poursuivre plusieurs objectifs (aider les étudiants, réduire les coûts d'abandon, améliorer leur réputation, obtenir des financements) et que la traduction de « réussite » en variables cibles (notes, respect des pairs, prestige de l'employeur, salaire après diplôme) demande des arbitrages entre parties prenantes.
 - **Détail rapporté par Nguyen :** des cibles administratives comme diplomation et abandon auraient été privilégiées par rapport à la santé mentale ou l'expérience sociale, et définies par les administrateurs plutôt que les étudiants. La revue de Fazelpour et Danks consultée confirme le problème général de pluralité des objectifs et de spécification des cibles, mais pas explicitement ces détails précis.
-- **Conséquence algorithmique :** un modèle entraîné à prédire une cible apprend à prédire cette opérationnalisation ; il ne découvre pas une définition neutre de la réussite.
+- **Conséquence algorithmique :** la cible d'apprentissage est une variable définie en amont. Dans un exemple individuel, le modèle peut estimer la probabilité d'obtenir un diplôme ; le taux de diplomation agrégé reste un indicateur distinct. Le modèle ne découvre pas une définition neutre de la réussite.
 - **Risque de value capture :** si les indicateurs guident les ressources et les comportements, ils peuvent devenir la définition pratique du succès.
 - **Limite supplémentaire :** une variable prédictive n'est pas nécessairement une cause sur laquelle agir ; ne pas passer d'un score de risque à une intervention sans raisonnement causal.
 
@@ -147,7 +147,7 @@ Les relations doivent être ajoutées aux pages canoniques uniquement après rev
 Limiter à trois visuels, chacun avec une question précise.
 
 1. **Pipeline de production des données** : réalité → observation → catégories → indicateurs → agrégation → décision. Sous chaque étape, montrer le gain et l'information filtrée. Fonction : rendre visible la décontextualisation.
-2. **Construit / proxy / cible** : réussite éducative, taux de diplomation, cible du modèle. Utiliser trois blocs distincts, sans flèche d'équivalence. Fonction : empêcher la confusion sémantique.
+2. **Construit / variable / proxy / cible** : distinguer la réussite éducative, le statut individuel d'obtention du diplôme, son rôle de proxy partiel et la cible prédite (par exemple une probabilité individuelle). Rappeler que le taux de diplomation est une agrégation à l'échelle d'une cohorte. Fonction : empêcher la confusion entre construit, mesure, indicateur agrégé et cible d'apprentissage.
 3. **Boucle de value capture** : valeur visée → proxy → adoption → optimisation → adaptation → proxy comme définition pratique du succès. Fonction : montrer la dynamique, pas seulement la perte d'information.
 
 Les visuels doivent rester lisibles sur mobile, comporter une légende explicative et une alternative textuelle. Ne pas illustrer les chiffres de manière décorative.
@@ -193,11 +193,11 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 - [ ] Le bénéfice de la standardisation est expliqué avant ses coûts.
 - [ ] Chaque section répond à une question née de la précédente.
 - [ ] Le cas étudiant/ML donne une continuité à la seconde moitié.
-- [ ] Le lecteur peut distinguer construit, variable, proxy et cible à la fin.
+- [x] Le brouillon distingue construit, variable, proxy et cible ; la cohérence du schéma et de l'exemple individuel doit encore être confirmée à la relecture.
 - [ ] Le transfert final est réalisable sans connaissances spécialisées.
 
 ### Édition et publication
-- [ ] 1 300–1 600 mots environ, 10–13 minutes.
+- [ ] Environ 1 500–1 600 mots, 10–13 minutes à confirmer avec le calculateur de lecture du site.
 - [ ] Trois visuels maximum, tous fonctionnels et accessibles.
 - [ ] Relecture scientifique indépendante et contrôle des sources secondaires.
 - [ ] Build, liens, formules, navigation, rendu desktop/mobile et accessibilité vérifiés.
@@ -205,14 +205,14 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 
 ## 12. État de production et prochaines validations
 
-Le premier brouillon et les trois visuels sont maintenant disponibles dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. La prose est dans la cible de longueur initiale (environ 1 465 mots, hors sources et visuels). Cette estimation doit être recalculée avec le mécanisme de lecture du site avant publication.
+Le premier brouillon et les trois visuels sont disponibles dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. Un comptage local du texte hors sources et blocs SVG donne environ 1 550 mots de prose ; le calculateur du site doit encore confirmer la durée de lecture réelle. L'ancienne version est conservée dans `editorial/archive/calendar-2026/jour-01/`. Les PR #281, #282, #283, #285 et #287 sont fusionnées dans `main`.
 
 Restent à effectuer, dans cet ordre :
 
-1. **Revue scientifique** : vérifier les affirmations et leurs localisateurs, en particulier le cas étudiant et la distinction entre prédiction et intervention.
-2. **Revue éditoriale** : tester la progression pour un lecteur novice, réduire toute répétition et confirmer que l'exemple étudiant porte bien la seconde moitié.
-3. **Validation des visuels** : contrôler le rendu SVG dans le pipeline réel, la lisibilité mobile, le contraste, les alternatives textuelles et l'absence de débordement.
-4. **Validation technique** : build du site, liens, métadonnées, temps de lecture et absence d'inclusion accidentelle du brouillon dans les collections publiques.
-5. **Décision de publication** : ne remplacer la route publique du jour 1 qu'après validation documentaire, pédagogique et technique.
+1. **Revue scientifique finale** : le contrôle croisé initial de Nguyen et de Fazelpour & Danks confirme le cadrage des cibles, des objectifs multiples et de la distinction prédiction/intervention. Reprendre chaque claim du brouillon contre son localisateur exact, et conserver explicitement l'attribution à Nguyen des détails qu'il rapporte sans corroboration indépendante.
+2. **Revue éditoriale** : tester la progression pour un lecteur novice, réduire les répétitions et vérifier que l'exemple étudiant porte bien la seconde moitié. Vérifier en particulier la cohérence construit → variable observée → proxy → cible individuelle, sans confondre celle-ci avec un taux agrégé.
+3. **Validation des visuels** : contrôler le rendu SVG dans le pipeline réel, la lisibilité mobile, le contraste, les alternatives textuelles et l'absence de débordement. Vérifier que les trois schémas restent distincts : transformation informationnelle, représentation sémantique et rétroaction institutionnelle.
+4. **Validation technique** : build du site, liens, métadonnées, durée de lecture calculée et absence d'inclusion accidentelle du brouillon dans les collections publiques.
+5. **Décision de publication** : remplacer la route publique du jour 1 seulement après validation documentaire, pédagogique et technique ; vérifier alors le titre et la description dans les index FR/EN et la page du calendrier.
 
 La structure reste celle recommandée : une accroche courte, un bénéfice de standardisation expliqué avant ses coûts, puis le cas étudiant comme fil conducteur vers la capture de valeur et une grille de transfert.
