@@ -1,8 +1,8 @@
 # Story blueprint — Jour 1 : ce que les chiffres ne savent pas voir
 
-**Statut :** blueprint v2 — modélisation éditoriale et pédagogique ; pas encore un article publiable.
+**Statut :** blueprint v2 — référence éditoriale et pédagogique de la page publiée ; à maintenir synchronisée lors des révisions. Ce document n'est pas, à lui seul, une autorisation de publication.
 
-**État de production (2026-11-30) :** l'ancienne version est archivée sous `editorial/archive/calendar-2026/jour-01/` (PR #281). Le nouveau brouillon est rédigé dans `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd` ; il contient environ 2 111 mots selon un comptage mécanique du brouillon (balises et URL exclues ; texte SVG, légendes et sources inclus). Les trois schémas sont intégrés (PR #285) et la distinction proxy/cible et la sémantique du schéma ont été précisées (PR #287 et #288). Les affirmations principales ont été contrôlées directement contre Nguyen et Fazelpour & Danks (2026-11-30) ; une seconde revue éditoriale et les validations de rendu restent nécessaires. Le brouillon reste hors du site public ; le rendu réel, la durée de lecture et l'accessibilité restent à valider.
+**État de production (2026-11-30) :** la version dérivée de Nguyen est désormais présente dans `calendar/days/jour-01.qmd` et le manifeste `calendar/data/calendar-2026.json` la déclare `published` (destination `days/jour-01.html`). L'ancienne version consacrée aux capteurs reste archivée sous `editorial/archive/calendar-2026/jour-01/`. La page contient trois schémas SVG ; après exclusion des blocs de code, balises et URL selon `countReadableWords`, le corps représente environ 2 268 mots, soit 13 minutes à 180 mots/minute. Les affirmations principales ont été confrontées aux pages de Nguyen et de Fazelpour & Danks. La présente passe corrige l'accroche Netflix et aligne le temps annoncé ; l'inspection visuelle finale du HTML publié et l'accessibilité réelle restent à vérifier.
 **Sources principales :** C. Thi Nguyen, “The Limits of Data”, *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024, https://issues.org/limits-of-data-nguyen/ ; Sina Fazelpour et David Danks, “Algorithmic bias: Senses, sources, solutions”, *Philosophy Compass*, 16(8), e12760, 2021, https://doi.org/10.1111/phc3.12760
 **Modèle documentaire :** [Wiki Knowledge — limits-of-data-and-value-capture](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/syntheses/limits-of-data-and-value-capture.md)
 **Fiches source :** [Nguyen](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/nguyen-the-limits-of-data-2024.md) ; [Fazelpour & Danks](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/fazelpour-danks-algorithmic-bias-2021.md)
@@ -14,7 +14,7 @@
 - **Question directrice :** Que perd-on lorsqu'on transforme une réalité complexe en données comparables, puis ces données en critères de décision ?
 - **Promesse lecteur :** comprendre comment la standardisation rend les données puissantes à grande échelle, pourquoi elle filtre certains aspects du réel, et comment les indicateurs peuvent finir par redéfinir ce qu'une institution appelle une réussite.
 - **Public :** lecteur curieux, sans prérequis technique.
-- **Durée :** 12 minutes estimées selon le compteur du site (180 mots/minute ; durée à confirmer au rendu Quarto).
+- **Durée :** 13 minutes estimées selon le compteur partagé du site (180 mots/minute ; à confirmer sur le rendu final).
 - **Rôle dans le calendrier :** ouverture transversale ; installer une grille critique qui sera réutilisable dans les articles suivants, sans en faire un prérequis technique.
 - **Ton :** enquête intellectuelle, concret, non polémique. Ne pas adopter une posture anti-data ou anti-IA.
 
@@ -44,17 +44,18 @@ Les données à grande échelle sont puissantes parce qu'elles sont portables, s
 
 Le récit utilise une accroche courte, puis un fil d'application principal sur la définition du « succès étudiant » dans un système prédictif. Les autres exemples sont des éclairages ponctuels, pas une succession de mini-essais.
 
-| Partie | Question / tension | Fonction narrative | Contenu et preuve | Budget |
+| Section de la page | Question / tension | Fonction narrative | Contenu et preuve | Volume observé |
 |---|---|---|---|---:|
-| 0. Une œuvre est-elle bonne parce qu'on la regarde longtemps ? | Les heures d'engagement peuvent-elles représenter la qualité artistique ? | Accroche qui rend immédiatement visible l'écart entre valeur et indicateur | Anecdote rapportée par Nguyen ; signaler explicitement qu'il s'agit d'une conversation, pas d'un audit de Netflix | 120 mots |
-| 1. Pourquoi les données doivent-elles voyager ? | Pourquoi ne pas conserver toute la richesse du contexte ? | Faire comprendre le bénéfice avant le coût | Note et commentaire professoral ; portabilité et agrégabilité | 230 mots |
-| 2. Le prix de la reproductibilité | Une procédure identique pour tous est-elle nécessairement la plus exacte ? | Introduire l'objectivité mécanique comme mécanisme institutionnel de la décontextualisation | Définition de Nguyen ; seuil d'alcoolémie ou âge légal, un seul exemple développé | 180 mots |
-| 3. Les cases décident aussi de ce qu'on oublie | Qui choisit les catégories ? | Montrer que le filtre est aussi classificatoire et politique | Catégories du recensement ; granularité de l'ICD en exemple bref | 220 mots |
-| 4. Quand la mesure devient la définition du succès | Que se passe-t-il quand l'indicateur pilote les décisions ? | Point culminant : passer de la représentation à la transformation des valeurs | Cas de réussite étudiante et objectifs ML rapporté par Nguyen via Fazelpour et Danks ; définir *value capture* | 300 mots |
-| 5. Réintroduire ce que les chiffres ne voient pas | Faut-il abandonner les données ? | Résolution nuancée et grille de transfert | Questions de provenance/catégories/intérêts et pluralisme méthodologique | 220 mots |
-| Conclusion | Que faire la prochaine fois qu'un score prétend résumer une réalité ? | Donner un outil mental mémorisable | 5 questions d'audit | 100 mots |
+| Accroche artistique | Les heures d'engagement représentent-elles la qualité artistique ? | Rendre visible l'écart entre valeur et indicateur | Anecdote rapportée par Nguyen ; préciser qu'il s'agit d'une conversation avec un chercheur développant une IA créative, pas d'un audit de Netflix | 208 mots |
+| Portabilité | Pourquoi les données doivent-elles voyager ? | Faire comprendre le bénéfice avant le coût | Note et commentaire professoral ; portabilité et agrégabilité | 292 mots |
+| Objectivité mécanique | Une procédure identique pour tous est-elle nécessairement la plus exacte ? | Introduire la reproductibilité institutionnelle comme mécanisme de décontextualisation | Définition de Nguyen ; distinction reproductibilité/exactitude/pertinence | 191 mots |
+| Classification | Qui choisit les catégories et les distinctions conservées ? | Montrer que les catégories sont aussi un filtre institutionnel | Catégories du recensement et granularité des classifications | 194 mots |
+| Métriques et capture de valeur | Que se passe-t-il quand l'indicateur pilote les décisions ? | Point culminant : relier proxy, cible ML et valeur institutionnelle | Cas de réussite étudiante ; quatre objets distincts ; schéma de capture de valeur | 785 mots |
+| Prédiction et intervention | Un score prédictif indique-t-il quelle action entreprendre ? | Poser la limite causale du transfert ML | Distinguer prédiction, cause et intervention | 152 mots |
+| Pluralisme méthodologique | Faut-il abandonner les données ? | Résolution nuancée et grille de transfert | Questions de provenance, catégories, intérêts et méthodes complémentaires | 213 mots |
+| Atelier et sources | Comment mettre la grille à l'épreuve ? | Prolonger l'apprentissage sans alourdir le récit | Lien vers l'atelier et références bibliographiques | 114 mots |
 
-Les budgets sont des ordres de grandeur ; conserver la durée cible plutôt que remplir artificiellement chaque section.
+Les volumes sont ceux du fichier publié, estimés par le compteur partagé du site (180 mots/minute) ; ils incluent titres, légendes et éléments textuels des figures. Ils décrivent le contenu actuel, pas des quotas à atteindre.
 
 ## 4. Fil conducteur : le succès étudiant dans un système prédictif
 
@@ -193,40 +194,54 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 - [x] Le bénéfice de la standardisation est expliqué avant ses coûts.
 - [x] La progression relie portabilité, procédures, catégories, métriques et conséquences décisionnelles.
 - [x] Le cas étudiant/ML porte la seconde moitié du récit.
-- [x] Le brouillon distingue construit, variable observée, proxy et cible ; une même variable observée peut remplir les rôles de proxy et de cible.
+- [x] La page distingue construit, variable observée, proxy et cible ; une même variable observée peut remplir les rôles de proxy et de cible.
 - [x] La cible individuelle est distinguée de la probabilité prédite et du taux agrégé.
 - [x] Le schéma de capture de valeur distingue le proxy individuel (statut de diplomation) de l'indicateur institutionnel agrégé (taux de diplomation).
 - [x] Le transfert final propose cinq questions utilisables pour examiner un indicateur sans prérequis spécialisé.
 
 ### Édition et publication
-- [x] Comptage mécanique du brouillon : 2 111 mots, environ 12 minutes à 180 mots/minute ; durée à confirmer sur le rendu final.
-- [x] Trois visuels sont intégrés au brouillon, avec titres, descriptions et légendes.
-- [x] Rendu Quarto dédié dans un projet temporaire isolé, sans inclusion dans `dist` ni dans l'artefact Pages.
-- [x] Vérifier dans le HTML rendu les trois SVG, leurs titres/descriptions accessibles, leurs éléments graphiques et les trois régions de défilement focusables ; aucun lien d'ancrage interne cassé.
-- [x] Contrôle statique des couples texte/fond utilisés dans les SVG : les contrastes vérifiés dépassent 4,5:1.
-- [x] Appliquer aux schémas une largeur minimale mobile de 1 200 px pour préserver la taille native des libellés, avec défilement horizontal.
-- [ ] Contrôle visuel navigateur sur desktop et mobile, vérification du défilement réel, du clavier et des technologies d'assistance.
+- [x] Comptage mécanique de la page publiée : 2 268 mots, environ 13 minutes à 180 mots/minute ; le rendu final doit encore être chronométré visuellement.
+- [x] Trois visuels sont intégrés à la page publiée, avec titres, descriptions et légendes.
+- [x] Rendu Quarto dédié de la version de travail dans un projet temporaire isolé ; cette validation est historique et ne remplace pas un contrôle du rendu courant.
+- [x] Les contrôles DOM antérieurs ont vérifié les trois SVG, leurs titres/descriptions, les régions de défilement focusables et les ancres ; ils portaient sur la version de travail.
+- [x] Contrôle statique antérieur des couples texte/fond des SVG : les contrastes testés dépassaient 4,5:1.
+- [x] Les schémas ont une largeur minimale mobile de 1 200 px pour préserver la taille native des libellés, avec défilement horizontal.
+- [ ] Contrôle visuel navigateur de la version courante sur desktop et mobile ; vérifier le défilement réel, le clavier et les technologies d'assistance.
 - [x] Les PR #281, #282, #283, #285, #287, #288, #290, #291, #292 et #293 sont fusionnées ; l'ancienne version sur les capteurs est archivée.
-- [x] Les contrôles CI et le build de validation du calendrier Quarto sont passés sur la PR #288.
-- [x] Effectuer un rendu Quarto spécifique du nouveau brouillon et vérifier la langue française, les titres, les schémas, les ancrages internes et l'absence d'inclusion dans le site publié.
-- [ ] Vérifier la durée de lecture sur le rendu final et les liens externes lors de la relecture éditoriale.
-- [ ] Adapter le contenu au format de la route publique du calendrier, puis vérifier navigation, index FR/EN et liens entre journées.
-- [ ] Ne remplacer la page publique du jour 1 qu'après validation documentaire, pédagogique et technique.
+- [x] Les contrôles CI et le build de validation du calendrier Quarto sont passés sur la PR #288 ; cela ne valide pas les modifications de cette passe.
+- [x] Le contenu est adapté à la route publique du calendrier et le manifeste la déclare publiée.
+- [ ] Refaire le rendu Quarto et vérifier les liens externes, la durée, la navigation, les index FR/EN et l'exercice associé.
+- [ ] Valider l'accessibilité réelle avant de considérer la page complètement auditée.
 
 ## 12. État de production et prochaines validations
 
-Le brouillon courant est `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd`. Il comporte trois schémas SVG et environ 2 111 mots selon le comptage mécanique (balises et URL exclues, texte SVG, légendes et sources inclus), soit environ 12 minutes à 180 mots/minute. Cette durée n'a pas encore été confirmée sur le rendu final.
+La version publiée est `calendar/days/jour-01.qmd`. Le manifeste public `calendar/data/calendar-2026.json` identifie l'entrée `day-01`, sa date, son statut `published`, son titre bilingue, son résumé et sa destination. L'ancienne histoire consacrée aux capteurs reste conservée dans `editorial/archive/calendar-2026/jour-01/` ; elle n'est pas supprimée du corpus.
 
-L'ancienne version consacrée aux capteurs est conservée dans `editorial/archive/calendar-2026/jour-01/`. Les PR #281, #282, #283, #285, #287, #288, #290, #291, #292 et #293 sont fusionnées dans `main`. La PR #288 a corrigé la sémantique du construit, de la variable observée, du proxy et de la cible. La PR #290 a synchronisé le présent blueprint avec l'état réel du travail. La PR #291 a corrigé une incohérence résiduelle dans le schéma de capture de valeur : le proxy est le statut individuel, tandis que le taux de diplomation est l'indicateur agrégé suivi par l'institution. Les contrôles qualité et les builds de validation (Astro, Knowledge Stories et rendu du calendrier Quarto) des PR #288, #291 et #293 ont réussi. La PR #293 ajoute un rendu privé automatisé du brouillon ; ce rendu a révélé puis corrigé la troncature du deuxième SVG, causée par une ligne vide dans le bloc HTML brut. Le fichier rendu contient désormais les trois SVG complets et accessibles. La PR #293 applique aussi une largeur minimale de 1 200 px aux schémas sur mobile. Le job de déploiement a été ignoré parce qu'il s'agissait d'un événement de pull request : cela ne constitue pas une publication du nouveau brouillon.
+La présente révision corrige la description de l'anecdote Netflix : Nguyen rapporte un échange avec un chercheur développant une IA créative, et non un système de classement opéré par Netflix. Elle rend aussi le schéma initial plus explicite sur le rôle de la portabilité, des catégories et des métriques. La durée annoncée est recalculée à partir du compteur partagé (180 mots/minute), plutôt que déduite du nombre de schémas ou de la longueur brute du fichier.
 
-La route publique `calendar/days/jour-01.qmd` contient toujours l'enquête sur les capteurs. Le nouveau texte n'a pas encore été substitué à cette page. Le fond documentaire, la structure du brouillon et son rendu Quarto isolé ont été contrôlés. Le HTML de prévisualisation a été archivé comme artefact GitHub Actions (run `46434919824`, artefact `15385283712`, expiration le 7 décembre 2026) : https://github.com/JM-Brun/knowledge-stories/actions/runs/46434919824/artifacts/15385283712. Le contrôle DOM confirme trois SVG complets, chacun avec titre et description, trois régions focusables et aucun ancrage interne cassé. Les contrastes des couples testés dépassent 4,5:1. Le contrôle visuel réel dans un navigateur, le défilement sur appareil mobile et l'essai avec des technologies d'assistance restent à faire.
+Les validations précédentes des PR #288, #291 et #293 sont conservées comme historique de travail. Elles ne prouvent pas que la version actuelle de `calendar/days/jour-01.qmd` a été inspectée visuellement après sa mise à jour. L'URL publique est déclarée publiée dans le manifeste, mais son rendu HTML n'a pas pu être inspecté dans un navigateur pendant cette passe.
 
 Restent à effectuer, dans cet ordre :
 
-1. **Contrôle visuel et accessibilité** : ouvrir l'artefact privé sur desktop et mobile ; vérifier les dimensions réelles, le défilement horizontal, le focus clavier et les alternatives avec les technologies d'assistance. Les contrôles statiques et le rendu Quarto sont passés, mais ils ne remplacent pas cette inspection.
-2. **Contrôle éditorial final** : relire le rendu, vérifier les transitions, la cohérence des exemples, les liens externes et la durée de lecture effective ; corriger uniquement les problèmes observés, sans ajouter de développements qui alourdiraient le récit.
-3. **Adaptation au calendrier** : préparer une modification distincte de `calendar/days/jour-01.qmd`, en respectant ses composants, métadonnées, références, exercices, navigation et liens. Conserver l'ancienne version archivée et ne pas supprimer de contenu utile lors de l'adaptation.
-4. **Validation d'intégration** : vérifier les index FR/EN, le calendrier, les liens entre journées, les exercices et les contrôles de publication. Les autres journées du calendrier ne sont pas considérées comme prêtes : elles devront faire l'objet de leurs propres audits et améliorations. Leur état ne doit pas être masqué par la validation du jour 1.
-5. **Décision de publication** : publier le nouveau jour 1 uniquement après validation de son rendu, de son contenu et de son intégration ; cette décision ne vaut pas validation des autres journées.
+1. **Rendu et inspection visuelle** : reconstruire le calendrier Quarto et vérifier les trois schémas, les équations, les ancres et la navigation sur desktop et mobile.
+2. **Accessibilité** : tester le parcours clavier, les régions défilables, les descriptions SVG, les contrastes et l'usage avec un lecteur d'écran ; les contrôles statiques ne remplacent pas ces essais.
+3. **Relecture éditoriale finale** : vérifier les transitions, la précision des exemples et la cohérence entre la promesse, les acquis annoncés et l'atelier.
+4. **Intégration** : vérifier le manifeste, les fragments générés, les vues FR/EN, le lien vers le jour 2 et l'exercice du jour 1. Le manifeste ne doit pas être enrichi d'une seconde ontologie.
+5. **Calendrier complet** : les autres journées ne sont pas considérées comme prêtes. Elles nécessitent leurs propres audits de sources, de progression, de rendu et d'accessibilité.
 
-La ligne éditoriale reste inchangée : une accroche courte, le bénéfice de la standardisation avant ses coûts, puis le cas étudiant comme fil conducteur vers la capture de valeur et une grille de transfert.
+La ligne éditoriale reste inchangée : une accroche courte et fidèle à Nguyen, le bénéfice de la standardisation avant ses coûts, puis le cas étudiant comme fil conducteur vers la capture de valeur et une grille de transfert.
+
+## 13. Modélisation documentaire et éditoriale
+
+La séparation des métadonnées est volontaire et doit être préservée :
+
+| Couche | Objet canonique | Métadonnées attendues | Ce qu'elle ne doit pas porter |
+|---|---|---|---|
+| Wiki Knowledge | Fiches de sources et synthèse documentaire | Identifiants sémantiques, type, langue, cycle de vie, URL canonique, métadonnées bibliographiques, provenance, tags, topics, relations et références | Statut de publication du calendrier ou navigation du site |
+| Knowledge Stories — manifeste | Entrée `day-01` | Identifiant de jour, numéro, date, statut de publication, titres, destination, résumé et appartenance aux thèmes via `themes[].days` | Concepts canoniques, claims, IDs privés ou graphe de preuves |
+| Knowledge Stories — page Quarto | `calendar/days/jour-01.qmd` | Front matter éditorial : titre, sous-titre et description ; sources et limites citées dans le corps | Copie des identifiants internes ou second registre de concepts |
+| Knowledge Stories — blueprint | Ce document | Question, public, objectifs, progression, garde-fous, sources publiques et liens vers les objets documentaires | Autorité sur les faits source ou remplacement des registres |
+
+La chaîne de traçabilité est donc : **source primaire Nguyen + source complémentaire Fazelpour & Danks → synthèse documentaire Wiki Knowledge → blueprint pédagogique → page publiée du jour 1**. La synthèse Wiki Knowledge pointe désormais vers la page publiée ; le blueprint conserve la justification éditoriale et les relations utiles. Les liens conceptuels canoniques restent dans Wiki Knowledge.
+
+Le fichier `calendar/data/README.md` confirme que le manifeste est un contrat public minimal de publication et de navigation, distinct de l'ontologie. Le gabarit `calendar/templates/day-template.qmd` confirme que le front matter public reste éditorial et que les identifiants et relations conceptuelles vivent dans Wiki Knowledge. Il ne faut donc pas ajouter arbitrairement `sources`, `concepts` ou des identifiants privés au manifeste ou au front matter de la page.
