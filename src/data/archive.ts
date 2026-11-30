@@ -17,8 +17,8 @@ export type ArchiveStory = {
  */
 export const calendarStories: ArchiveStory[] = [
   {
-    title: "Une mesure précise peut-elle être fausse ?",
-    description: "Distinguer répétabilité, justesse et biais à partir de deux capteurs.",
+    title: "Le modèle voit-il le bâtiment ou le capteur ?",
+    description: "Deux bâtiments semblent différer. Mais si chacun utilise un capteur différent, les données permettent-elles vraiment d'attribuer l'écart au bâtiment ?",
     href: "calendar/days/jour-01.html",
     year: 2026,
     calendar: "Data Science & Machine Learning",
@@ -29,7 +29,7 @@ export const calendarStories: ArchiveStory[] = [
   },
   {
     title: "50 000 réponses valent-elles mieux que 1 000 ?",
-    description: "Comprendre pourquoi la taille d'un échantillon ne corrige pas un biais de sélection.",
+    description: "Une enquête fictive montre pourquoi un échantillon massif peut décrire précisément la mauvaise population, et comment diagnostiquer les mécanismes de sélection.",
     href: "calendar/days/jour-02.html",
     year: 2026,
     calendar: "Data Science & Machine Learning",
@@ -39,8 +39,8 @@ export const calendarStories: ArchiveStory[] = [
     tags: ["échantillonnage", "représentativité", "biais de sélection"],
   },
   {
-    title: "Trois distributions, une même moyenne",
-    description: "Voir pourquoi une moyenne ne suffit pas à décrire une distribution.",
+    title: "Quatre jeux, une même droite",
+    description: "Le quartette d’Anscombe révèle comment des données très différentes peuvent produire les mêmes statistiques et la même droite de régression.",
     href: "calendar/days/jour-03.html",
     year: 2026,
     calendar: "Data Science & Machine Learning",
@@ -51,7 +51,7 @@ export const calendarStories: ArchiveStory[] = [
   },
   {
     title: "Quand la covariance change-t-elle la variance d'une somme ?",
-    description: "Relier dépendance entre variables et variabilité d'une somme.",
+    description: "Comprendre comment la dépendance modifie l'incertitude d'un agrégat, d'une moyenne ou d'un portefeuille de mesures.",
     href: "calendar/days/jour-04.html",
     year: 2026,
     calendar: "Data Science & Machine Learning",
@@ -61,8 +61,8 @@ export const calendarStories: ArchiveStory[] = [
     tags: ["variance", "covariance", "corrélation"],
   },
   {
-    title: "Quelle distribution est la plus incertaine ?",
-    description: "Comparer des distributions à l'aide d'une mesure d'incertitude.",
+    title: "Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?",
+    description: "Pourquoi une distribution prédictive diffuse ne suffit pas à diagnostiquer ce qu'un modèle ignore : entropie, entropie conditionnelle et information mutuelle.",
     href: "calendar/days/jour-05.html",
     year: 2026,
     calendar: "Data Science & Machine Learning",
