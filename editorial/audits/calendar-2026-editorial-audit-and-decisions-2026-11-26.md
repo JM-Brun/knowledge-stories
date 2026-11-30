@@ -215,3 +215,19 @@ Les calculs du cas de désaccord donnent $h(0.99)\approx0.080793$ bit et $I(Y;M)
 La nouvelle frontière éditoriale est explicite : J05 ne doit pas devenir un second article sur la calibration ; J18 conserve le traitement approfondi de la fiabilité des probabilités. L'entropie différentielle est laissée hors de cette version, car elle exige un cadre distinct sur les variables continues et la mesure.
 
 **État :** brouillon rédigé, non validé. La page publique `calendar/days/jour-05.qmd` n'a pas été modifiée. Restent à faire : vérification indépendante des calculs, revue des sources et de la décomposition bayésienne, rendu Quarto isolé, contrôle desktop/mobile/clavier, mesure de durée et revue éditoriale. Aucune journée supplémentaire n'est déclarée prête à publier.
+
+
+### Suivi J05 — rendu privé initial
+
+La PR #297 a été fusionnée avec le brouillon privé et son blueprint. Le fichier public `calendar/days/jour-05.qmd` n'a pas été modifié. Le rendu Quarto isolé a réussi dans le run [46439498762](https://github.com/JM-Brun/knowledge-stories/actions/runs/46439498762) ; l'artefact [day-05-editorial-preview](https://github.com/JM-Brun/knowledge-stories/actions/runs/46439498762/artifacts/15388903064) expire le 7 décembre 2026. Le HTML contient le français, MathJax, 12 blocs mathématiques affichés, 21 expressions inline et un SVG doté d'un titre et d'une description.
+
+Une amélioration supplémentaire rend le schéma défilable et focalisable sur mobile (`.diagram-scroll`, `role="region"`, `tabindex="0"`). Sa validation Quarto est en cours dans une PR distincte. L'inspection visuelle navigateur, le test réel du défilement, la navigation clavier et les technologies d'assistance ne sont pas encore validés. J05 reste un brouillon ; aucune journée n'est déclarée prête à publier.
+
+
+### Résultat de la validation J05 — version avec schéma mobile
+
+La PR #298 a ajouté le conteneur défilable et focalisable au schéma d'entropie, puis a étendu les assertions du workflow Pages existant. Le rendu Quarto et les contrôles qualité ont réussi dans le run [46440374892](https://github.com/JM-Brun/knowledge-stories/actions/runs/46440374892). L'artefact privé [day-05-editorial-preview](https://github.com/JM-Brun/knowledge-stories/actions/runs/46440374892/artifacts/15388014533) expire le 7 décembre 2026.
+
+Les assertions et l'inspection du HTML confirment la locale française, MathJax, 12 blocs mathématiques affichés, 21 expressions inline, un SVG titré et décrit, et un conteneur `.diagram-scroll` avec rôle de région et focus clavier. Les calculs du Brier, de la log-loss et de l'information mutuelle sont présents dans le rendu.
+
+Cela ne valide pas encore le comportement réel dans un navigateur mobile : défilement tactile, navigation clavier et technologies d'assistance restent à effectuer. Le contenu J05 reste hors de la route publique ; aucune page publique n'a été remplacée.

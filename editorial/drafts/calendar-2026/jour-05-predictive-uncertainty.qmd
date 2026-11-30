@@ -7,6 +7,8 @@ category: "Data Science"
 status: "draft"
 ---
 
+> **Durée estimée : 10 à 12 minutes** — estimation à confirmer après mesure du texte rendu.
+>
 > **Question de départ** — Deux modèles annoncent-ils la même incertitude lorsqu'ils donnent tous deux 50 % à chaque classe ? Et une prédiction à 99 % est-elle nécessairement plus fiable ?
 >
 > **Prérequis** — Probabilités élémentaires et logarithmes. Les notions utiles sont rappelées au fil du texte.
@@ -65,6 +67,7 @@ On adopte la convention $0\log_2(0)=0$, définie par continuité.
 L'entropie est maximale lorsque les deux issues sont équiprobables. Elle est nulle lorsqu'une issue est certaine selon la distribution considérée.
 
 <figure>
+<div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : entropie binaire">
 <svg viewBox="0 0 760 300" role="img" aria-labelledby="entropy-title entropy-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
   <title id="entropy-title">Entropie binaire en fonction de la probabilité d'une classe</title>
   <desc id="entropy-desc">La courbe est symétrique, nulle aux probabilités zéro et un, et maximale à un demi avec une valeur d'un bit. Les points indiquent les entropies pour 0,5, 0,9 et 0,99.</desc>
@@ -77,6 +80,7 @@ L'entropie est maximale lorsque les deux issues sont équiprobables. Elle est nu
   <g fill="#b45309" stroke="#fff" stroke-width="2"><circle cx="388" cy="55" r="7"/><circle cx="630" cy="151" r="7"/><circle cx="684" cy="216" r="7"/></g>
   <g fill="#92400e" font-size="12" font-weight="700"><text x="400" y="43">0,5 : 1 bit</text><text x="540" y="140">0,9 : 0,469</text><text x="570" y="207">0,99 : 0,081</text></g>
 </svg>
+</div>
 <figcaption>La courbe est schématique ; l'entropie binaire exacte est définie par la formule ci-dessus. Les points et les valeurs indiquées illustrent la concentration croissante de la distribution.</figcaption>
 </figure>
 
