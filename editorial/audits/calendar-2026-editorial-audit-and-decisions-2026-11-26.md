@@ -329,3 +329,46 @@ La lecture du fichier actuel `calendar/days/jour-04.qmd` montre que plusieurs re
 La formule d'effectif équivalent est reliée au *design effect* de Kish pour des grappes de taille égale. La page J04 précise désormais qu'il s'agit d'une analogie algébrique avec le modèle à corrélation échangeable utilisé pour les prompts, et non de l'identité des plans d'échantillonnage. Une source de Statistics Canada confirme la formule et sa référence à Kish (1965, p. 162). La mise en garde précise que ce cas équicorrélé ne constitue pas un estimateur universel pour tout benchmark.
 
 **Conclusion de revue :** pas de réécriture structurelle de J04 à engager à ce stade. Les améliorations restantes sont une vérification du rendu visuel et de l'accessibilité des figures, la mesure de la durée réelle (13–15 minutes annoncées à confirmer), et une revue finale des liens/sources. Le volume source est d'environ 19 400 caractères ; une simple conversion caractères/mots ne remplace pas la mesure sur la page rendue. J04 n'est pas déclarée prête sans ces contrôles.
+
+
+---
+
+## Revue quantitative indépendante — J08 (30 novembre 2026)
+
+### Périmètre
+
+Contrôle du squelette `editorial/calendar-2026/skeletons/jour-08.md`, en particulier l'estimateur du maximum de vraisemblance, les rapports de vraisemblance et les p-values binomiales exactes. Les résultats ci-dessous ont été recalculés indépendamment ; le dossier reste un squelette et n'est pas un article validé.
+
+### Résultats numériques
+
+Sous le modèle binomial `X ~ Bin(n, 0.5)`, avec alternative bilatérale, les valeurs indiquées sont correctes selon la convention de probabilité ordonnée (somme des probabilités des résultats dont la masse sous H0 est inférieure ou égale à celle du résultat observé) :
+
+| Observations | Estimation MV | Rapport L(p̂)/L(0,5) | p-value exacte bilatérale |
+|---|---:|---:|---:|
+| 7/10 | 0,7 | 2,2769317 | 0,34375 |
+| 70/100 | 0,7 | 3 745,4155 | 0,0000785014 |
+
+La p-value de 7/10 correspond également à deux fois la probabilité de queue supérieure ; celle de 70/100 est calculée selon la même convention bilatérale. La log-vraisemblance et les rapports ont été recalculés à partir de la vraisemblance binomiale ; le facteur combinatoire s'annule bien dans le rapport pour une même observation.
+
+### Point de terminologie à corriger avant rédaction
+
+Le squelette définit `R=L(p̂)/L(0,5)`. Cette quantité est le rapport de la vraisemblance maximisée à celle de l'hypothèse nulle. Dans la terminologie usuelle du test du rapport de vraisemblance, la statistique est souvent définie dans le sens inverse :
+`Λ=L(0,5)/L(p̂) ≤ 1`.
+
+Il ne s'agit pas d'une erreur de calcul, mais le nom et le sens du rapport doivent être explicites. Recommandation : appeler `R_max/0` « rapport de vraisemblance maximisée à la vraisemblance sous H₀ », ou définir explicitement `R=1/Λ`. Éviter de présenter ce nombre comme un facteur de Bayes ou comme une probabilité que l'hypothèse alternative soit vraie.
+
+### Vérifications conceptuelles
+
+- L'estimateur `p̂=k/n` est correct pour le modèle Bernoulli indépendant à probabilité constante ; les cas limites `k=0` et `k=n` sont correctement signalés.
+- Le facteur binomial `C(n,k)` ne dépend pas de `p` et s'annule dans le rapport de vraisemblance.
+- La comparaison 7/10 et 70/100 illustre correctement qu'une même fréquence observée ne fournit pas la même précision ni la même évidence contre `p=0,5` lorsque `n` change.
+- La p-value ne doit pas être interprétée comme la probabilité que H₀ soit vraie. Le squelette formule correctement cette précaution.
+- La convention de test bilatéral doit être annoncée avant les valeurs numériques. Pour une loi binomiale symétrique sous `p=0,5`, les conventions usuelles par queues égales et par masses aussi ou moins probables coïncident ici ; ne pas généraliser cette équivalence à toute loi discrète ou toute hypothèse nulle.
+- Le texte doit maintenir la distinction entre estimation ponctuelle, test d'hypothèse, intervalle d'incertitude et décision pratique. Le choix de H₀ et de l'alternative ne remplace pas la définition d'un seuil de biais pertinent.
+
+### Décision
+
+**Calculs contrôlés : corrects.** Le squelette a une question directrice solide et une progression adaptée à une journée autonome. Une correction terminologique du rapport de vraisemblance et une explicitation de la convention bilatérale sont nécessaires avant rédaction finale. Aucun article ne doit être généré ni publié automatiquement à partir de ce contrôle.
+
+Restent à effectuer : vérification des références avec localisateurs précis, contrôle de l'implémentation du test exact retenu, rédaction autonome, relecture novice, transfert DS sans détour en cours général de tests, durée réelle, rendu et accessibilité.
+
