@@ -210,7 +210,9 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 - [x] Les PR #281, #282, #283, #285, #287, #288, #290, #291, #292 et #293 sont fusionnées ; l'ancienne version sur les capteurs est archivée.
 - [x] Les contrôles CI et le build de validation du calendrier Quarto sont passés sur la PR #288 ; cela ne valide pas les modifications de cette passe.
 - [x] Le contenu est adapté à la route publique du calendrier et le manifeste la déclare publiée.
-- [ ] Refaire le rendu Quarto et vérifier les liens externes, la durée, la navigation, les index FR/EN et l'exercice associé.
+- [x] Relire le contenu source de l'atelier `calendar/exercices/jour-01.qmd`, ses cinq exercices et son corrigé raisonné ; vérifier l'alignement avec les acquis de l'article.
+- [x] Vérifier les chemins relatifs croisés entre l'article et l'atelier dans les sources Quarto (`../exercices/jour-01.html` et `../days/jour-01.html`).
+- [ ] Refaire le rendu Quarto après la revue de l'atelier et inspecter les liens rendus, la durée, la navigation et les index FR/EN.
 - [ ] Valider l'accessibilité réelle avant de considérer la page complètement auditée.
 
 ## 12. État de production et prochaines validations
@@ -226,10 +228,12 @@ Restent à effectuer, dans cet ordre :
 1. **Rendu et inspection visuelle** : reconstruire le calendrier Quarto et vérifier les trois schémas, les équations, les ancres et la navigation sur desktop et mobile.
 2. **Accessibilité** : tester le parcours clavier, les régions défilables, les descriptions SVG, les contrastes et l'usage avec un lecteur d'écran ; les contrôles statiques ne remplacent pas ces essais.
 3. **Relecture éditoriale finale** : vérifier les transitions, la précision des exemples et la cohérence entre la promesse, les acquis annoncés et l'atelier.
-4. **Intégration** : vérifier le manifeste, les fragments générés, les vues FR/EN, le lien vers le jour 2 et l'exercice du jour 1. Le manifeste ne doit pas être enrichi d'une seconde ontologie.
+4. **Intégration** : vérifier les fragments générés, les vues FR/EN et le lien vers le jour 2. Le contenu de l'exercice du jour 1 a été relu ; son rendu reste à contrôler. Le manifeste ne doit pas être enrichi d'une seconde ontologie.
 5. **Calendrier complet** : les autres journées ne sont pas considérées comme prêtes. Elles nécessitent leurs propres audits de sources, de progression, de rendu et d'accessibilité.
 
 La ligne éditoriale reste inchangée : une accroche courte et fidèle à Nguyen, le bénéfice de la standardisation avant ses coûts, puis le cas étudiant comme fil conducteur vers la capture de valeur et une grille de transfert.
+
+L'atelier associé est `calendar/exercices/jour-01.qmd` (8–10 minutes). Sa revue de contenu confirme cinq exercices progressifs et un corrigé raisonné : opérationnalisation artistique, cible de réussite étudiante, classification, prédiction versus intervention, puis audit d'un indicateur choisi par le lecteur. Les liens source entre l'article et l'atelier sont cohérents ; le rendu HTML et l'accessibilité de l'élément de correction restent à vérifier.
 
 ## 13. Modélisation documentaire et éditoriale
 
