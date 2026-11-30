@@ -10,7 +10,7 @@ description: "Deux bâtiments semblent différer. Mais si chacun utilise un capt
 
 <div class="story-promise">
 <strong>L'alerte est tombée à 9 h 12 : le bâtiment B est plus froid que le bâtiment A.</strong>
-<p>L'équipe s'apprête à modifier le chauffage. Mais les deux bâtiments n'utilisent pas le même capteur, et personne ne peut encore dire ce que le modèle a réellement mesuré : un bâtiment plus froid, ou un capteur qui affiche une température plus basse. Les données permettent-elles de trancher ?</p>
+<p>L'équipe s'apprête à modifier le chauffage. Mais les deux bâtiments n'utilisent pas le même capteur, et personne ne sait encore ce qui explique l'écart signalé par le modèle : une température réellement plus basse dans le bâtiment B, ou un décalage entre les indications des deux capteurs. Les données permettent-elles de trancher ?</p>
 </div>
 
 <nav class="story-route" aria-label="Les quatre étapes de l'enquête">
