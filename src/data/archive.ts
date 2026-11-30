@@ -43,7 +43,7 @@ export const calendarStories: ArchiveStory[] = calendarManifest.days
     year: calendarManifest.edition,
     calendar: calendarManifest.calendar,
     day: day.day,
-    status: "published",
+    status: "published" as const,
     themes: day.themes.map((themeId) =>
       calendarManifest.themes.find((theme) => theme.id === themeId)?.title.fr ?? themeId
     ),
