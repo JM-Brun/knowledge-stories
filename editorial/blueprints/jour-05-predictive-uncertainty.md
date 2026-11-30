@@ -10,7 +10,7 @@
 - **Question directrice :** Que peut-on réellement conclure d'une distribution prédictive diffuse ou concentrée ?
 - **Promesse :** distinguer concentration d'une distribution, désaccord entre modèles et fiabilité empirique des probabilités.
 - **Public :** data scientists et lecteurs ayant les bases des probabilités.
-- **Durée cible :** 10–13 minutes, à mesurer après rendu Quarto.
+- **Durée cible :** 10–12 minutes, estimation provisoire fondée sur le volume du brouillon ; à confirmer sur le texte rendu.
 - **Fichier de travail :** `editorial/drafts/calendar-2026/jour-05-predictive-uncertainty.qmd`.
 - **Page publique actuelle :** `calendar/days/jour-05.qmd`, à ne pas remplacer avant revue et décision explicite d'intégration.
 
