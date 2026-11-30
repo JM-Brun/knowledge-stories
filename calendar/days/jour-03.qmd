@@ -101,11 +101,13 @@ Les quatre jeux partagent, à l'arrondi près, les mêmes statistiques descripti
 | Moyenne de $x$ | 9 |
 | Moyenne de $y$ | 7,5 |
 | Variance d'échantillon de $x$ | 11 |
-| Variance d'échantillon de $y$ | 4,12 |
-| Corrélation | 0,816 |
-| Droite de régression | $\widehat y=3+0{,}5x$ |
+| Variance d'échantillon de $y$ | 4,12–4,13 |
+| Corrélation | 0,816–0,817 |
+| Droite de régression | $\widehat y\approx 3+0{,}5x$ |
 
 Et pourtant, leurs nuages de points ne racontent pas la même histoire.
+
+Les valeurs de variance et de corrélation varient légèrement entre les quatre jeux : les intervalles ci-dessus rendent visibles les arrondis plutôt que de suggérer une égalité exacte. Les quatre droites ajustées sont presque confondues.
 
 <details class="story-pause">
 <summary>Avant de voir les figures : imaginez les quatre nuages</summary>
@@ -150,9 +152,9 @@ C'est le point subtil du quartette : **l'égalité des résultats d'un calcul ne
 <g><rect x="388" y="10" width="360" height="168" rx="9" fill="#ffffff" stroke="#cbd5e1"/><text x="400" y="32" font-size="13" font-weight="700" fill="#0f172a">Jeu II</text><g stroke="#e2e8f0" stroke-width="1"><line x1="422" y1="44" x2="422" y2="148"/><line x1="422" y1="148" x2="722" y2="148"/><line x1="422" y1="96" x2="722" y2="96"/></g><g fill="#64748b" font-size="10"><text x="422.0" y="163" text-anchor="middle">3</text><text x="545.5" y="163" text-anchor="middle">10</text><text x="722.0" y="163" text-anchor="middle">20</text><text x="412" y="152.0" text-anchor="end">2</text><text x="412" y="100.0" text-anchor="end">8</text><text x="412" y="48.0" text-anchor="end">14</text></g><line x1="422.0" y1="126.3" x2="722.0" y2="52.7" stroke="#b45309" stroke-width="1.7" stroke-dasharray="5 4"/><g fill="#0f766e" stroke="#ffffff" stroke-width="1"><circle cx="545.5" cy="86.1" r="3.8"/><circle cx="510.2" cy="94.8" r="3.8"/><circle cx="598.5" cy="89.6" r="3.8"/><circle cx="527.9" cy="89.3" r="3.8"/><circle cx="563.2" cy="85.1" r="3.8"/><circle cx="616.1" cy="95.1" r="3.8"/><circle cx="474.9" cy="112.2" r="3.8"/><circle cx="439.6" cy="138.5" r="3.8"/><circle cx="580.8" cy="86.2" r="3.8"/><circle cx="492.6" cy="102.4" r="3.8"/><circle cx="457.3" cy="124.3" r="3.8"/></g></g>
 <g><rect x="12" y="185" width="360" height="168" rx="9" fill="#ffffff" stroke="#cbd5e1"/><text x="24" y="207" font-size="13" font-weight="700" fill="#0f172a">Jeu III</text><g stroke="#e2e8f0" stroke-width="1"><line x1="46" y1="219" x2="46" y2="323"/><line x1="46" y1="323" x2="346" y2="323"/><line x1="46" y1="271" x2="346" y2="271"/></g><g fill="#64748b" font-size="10"><text x="46.0" y="338" text-anchor="middle">3</text><text x="169.5" y="338" text-anchor="middle">10</text><text x="346.0" y="338" text-anchor="middle">20</text><text x="36" y="327.0" text-anchor="end">2</text><text x="36" y="275.0" text-anchor="end">8</text><text x="36" y="223.0" text-anchor="end">14</text></g><line x1="46.0" y1="301.3" x2="346.0" y2="227.7" stroke="#b45309" stroke-width="1.7" stroke-dasharray="5 4"/><g fill="#0f766e" stroke="#ffffff" stroke-width="1"><circle cx="169.5" cy="275.7" r="3.8"/><circle cx="134.2" cy="281.7" r="3.8"/><circle cx="222.5" cy="229.9" r="3.8"/><circle cx="151.9" cy="278.7" r="3.8"/><circle cx="187.2" cy="272.6" r="3.8"/><circle cx="240.1" cy="263.7" r="3.8"/><circle cx="98.9" cy="287.6" r="3.8"/><circle cx="63.6" cy="293.6" r="3.8"/><circle cx="204.8" cy="269.7" r="3.8"/><circle cx="116.6" cy="284.7" r="3.8"/><circle cx="81.3" cy="290.7" r="3.8"/></g></g>
 <g><rect x="388" y="185" width="360" height="168" rx="9" fill="#ffffff" stroke="#cbd5e1"/><text x="400" y="207" font-size="13" font-weight="700" fill="#0f172a">Jeu IV</text><g stroke="#e2e8f0" stroke-width="1"><line x1="422" y1="219" x2="422" y2="323"/><line x1="422" y1="323" x2="722" y2="323"/><line x1="422" y1="271" x2="722" y2="271"/></g><g fill="#64748b" font-size="10"><text x="422.0" y="338" text-anchor="middle">3</text><text x="545.5" y="338" text-anchor="middle">10</text><text x="722.0" y="338" text-anchor="middle">20</text><text x="412" y="327.0" text-anchor="end">2</text><text x="412" y="275.0" text-anchor="end">8</text><text x="412" y="223.0" text-anchor="end">14</text></g><line x1="422.0" y1="301.3" x2="722.0" y2="227.7" stroke="#b45309" stroke-width="1.7" stroke-dasharray="5 4"/><g fill="#0f766e" stroke="#ffffff" stroke-width="1"><circle cx="510.2" cy="283.3" r="3.8"/><circle cx="510.2" cy="290.4" r="3.8"/><circle cx="510.2" cy="273.5" r="3.8"/><circle cx="510.2" cy="263.7" r="3.8"/><circle cx="510.2" cy="266.9" r="3.8"/><circle cx="510.2" cy="279.3" r="3.8"/><circle cx="510.2" cy="294.8" r="3.8"/><circle cx="704.4" cy="232.0" r="3.8"/><circle cx="510.2" cy="292.1" r="3.8"/><circle cx="510.2" cy="271.8" r="3.8"/><circle cx="510.2" cy="280.6" r="3.8"/></g></g>
-<text x="380" y="354" text-anchor="middle" font-size="10" fill="#64748b">Même droite ajustée en pointillés · x et y partagent les mêmes échelles dans les quatre panneaux</text>
+<text x="380" y="354" text-anchor="middle" font-size="10" fill="#64748b">Droite de référence 3 + 0,5x · les quatre ajustements sont presque confondus</text>
 </svg>
-<figcaption>Quartette d'Anscombe : les résumés statistiques sont proches, mais les structures visibles diffèrent. La droite commune ne suffit pas à décrire les quatre jeux.</figcaption>
+<figcaption>Quartette d'Anscombe : les résumés statistiques sont proches, mais les structures visibles diffèrent. Les quatre droites ajustées sont presque confondues ; elles ne suffisent pas à décrire les quatre jeux.</figcaption>
 </figure>
 
 Dans le premier jeu, une relation linéaire est plausible. Dans le deuxième, les points suivent une courbe : la droite manque la structure. Dans le troisième, un point atypique vertical perturbe l'ajustement. Dans le quatrième, presque tous les points ont la même abscisse ; un seul point éloigné possède un fort levier et détermine largement la droite.
@@ -175,7 +177,7 @@ Si l'on ajuste une droite, on suppose qu'une relation linéaire est une approxim
 | Le phénomène change-t-il au cours du temps ? | Série temporelle | Tendance, rupture, saisonnalité, dérive |
 | La relation est-elle homogène ? | Graphiques stratifiés | Sous-populations et effets masqués |
 
-Le quartette d'Anscombe illustre aussi pourquoi il faut distinguer levier et résidu. Un point peut être très éloigné sur l'axe des entrées (fort levier) sans avoir un résidu important dans le modèle ajusté ; inversement, un point peut avoir un grand résidu sans être très influent. Ces diagnostics ne sont pas interchangeables.
+Le quartette d'Anscombe illustre aussi pourquoi il faut distinguer levier et résidu ([NIST, *Regression Diagnostics*](https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/regrdiag.htm)). Un point peut être très éloigné sur l'axe des entrées (fort levier) sans avoir un résidu important dans le modèle ajusté ; inversement, un point peut avoir un grand résidu sans être très influent. Ces diagnostics ne sont pas interchangeables.
 
 Aucun graphique n'est une preuve automatique. Les échelles, les classes d'un histogramme, le lissage et le choix des sous-groupes influencent ce que l'on voit. Une anomalie visuelle doit conduire à une question, puis à une vérification.
 
