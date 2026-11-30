@@ -7,6 +7,8 @@ category: "Data Science"
 status: "draft"
 ---
 
+> **Durée estimée : 10 à 12 minutes** — estimation à confirmer après mesure du texte rendu.
+>
 > **Question de départ** — Deux modèles annoncent-ils la même incertitude lorsqu'ils donnent tous deux 50 % à chaque classe ? Et une prédiction à 99 % est-elle nécessairement plus fiable ?
 >
 > **Prérequis** — Probabilités élémentaires et logarithmes. Les notions utiles sont rappelées au fil du texte.
