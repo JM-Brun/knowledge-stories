@@ -74,9 +74,10 @@ test("calendar themes reference existing days and every day has a theme", () => 
     for (const day of theme.days) assert.ok(dayNumbers.has(day), `${theme.id} references missing day ${day}`);
   }
 
-  for (const day of manifest.days) {
-    assert.ok(day.themes.length > 0, `${day.id} must belong to at least one theme`);
-    for (const themeId of day.themes) assert.ok(themeIds.has(themeId), `${day.id} references unknown theme ${themeId}`);
+  const coveredDays = new Set(manifest.themes.flatMap(({ days }) => days));
+  assert.deepEqual([...coveredDays].sort((a, b) => a - b), [...dayNumbers].sort((a, b) => a - b));
+  for (const theme of manifest.themes) {
+    assert.equal(new Set(theme.days).size, theme.days.length, `${theme.id} must not repeat a day`);
   }
 });
 
