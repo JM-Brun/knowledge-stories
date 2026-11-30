@@ -53,11 +53,11 @@ Deux situations regroupées dans une même catégorie deviennent indiscernables 
 
 La classification ne se contente donc pas de ranger une réalité déjà découpée. Elle contribue à fixer les distinctions que l'institution saura reconnaître. Nguyen s'appuie notamment sur les travaux de Geoffrey Bowker et Susan Leigh Star pour souligner les conséquences sociales des systèmes de catégories. ([Nguyen, « The politics of classification », lignes 69–87](https://issues.org/limits-of-data-nguyen/))
 
-Il ne s'agit pas de supprimer les classifications : sans elles, beaucoup de comparaisons seraient impossibles. Il s'agit de se demander qui les définit, pour quel usage, à quelle échelle et avec quelles conséquences pour les personnes ou les phénomènes qui ne correspondent pas bien aux catégories retenues.
+Il ne s'agit pas de supprimer les classifications, mais de demander qui les définit, pour quel usage et avec quelles conséquences pour les situations mal représentées.
 
 ## Quand l'indicateur devient la définition du succès
 
-Le problème devient plus profond lorsque l'indicateur ne sert plus seulement à décrire une situation, mais guide les décisions, les ressources et les comportements. Nguyen nomme *value capture* le processus par lequel des valeurs importantes sont capturées par des métriques institutionnelles, puis diluées ou déformées. ([Nguyen, « Metrics and values », lignes 98–100](https://issues.org/limits-of-data-nguyen/))
+Le problème s'aggrave lorsque l'indicateur guide les décisions, les ressources et les comportements. Nguyen nomme *value capture* le processus par lequel des valeurs importantes sont capturées par des métriques institutionnelles, puis diluées ou déformées. ([Nguyen, « Metrics and values », lignes 98–100](https://issues.org/limits-of-data-nguyen/))
 
 Prenons la réussite étudiante. Que signifie « réussir » à l'université ? Obtenir un diplôme ? Acquérir des connaissances ? Développer une capacité à travailler avec les autres ? Trouver un emploi ? Préserver sa santé et construire une expérience sociale enrichissante ?
 
@@ -65,7 +65,7 @@ Ces dimensions ne sont pas interchangeables. Pour suivre des milliers de parcour
 
 Nguyen rapporte l'exemple d'un système de prédiction du succès étudiant dans lequel des objectifs administratifs comme la diplomation ou l'abandon auraient été privilégiés par rapport à la santé mentale et à la richesse de l'expérience sociale, avec des cibles définies par les administrateurs plutôt que par les étudiants. Il faut conserver cette attribution : la revue de Sina Fazelpour et David Danks, que Nguyen cite, confirme le problème général des objectifs institutionnels multiples et des choix de cibles, mais ne corrobore pas explicitement ces détails précis. ([Nguyen, « Metrics and values », lignes 100–107](https://issues.org/limits-of-data-nguyen/))
 
-Fazelpour et Danks montrent que la spécification de la cible est déjà une décision substantielle. Une université peut vouloir aider les étudiants, réduire les coûts d'abandon, améliorer sa réputation ou obtenir des financements. Ces objectifs conduisent à des indicateurs différents. Traduire la réussite en variables — notes, reconnaissance des pairs, prestige de l'employeur ou salaire — exige donc des arbitrages. ([Fazelpour & Danks, section 1, lignes 117–120 et section 3.1, lignes 150–159](https://doi.org/10.1111/phc3.12760))
+Fazelpour et Danks montrent que la spécification de la cible est déjà une décision substantielle. Une université peut vouloir aider les étudiants, réduire les coûts d'abandon ou améliorer sa réputation. Ces objectifs conduisent à des indicateurs différents ; traduire la réussite en variables — notes, reconnaissance des pairs ou salaire — exige des arbitrages. ([Fazelpour & Danks, section 1, lignes 117–120 et section 3.1, lignes 150–159](https://doi.org/10.1111/phc3.12760))
 
 C'est ici qu'il faut distinguer quatre objets :
 
