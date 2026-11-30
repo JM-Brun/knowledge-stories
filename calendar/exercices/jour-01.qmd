@@ -25,7 +25,7 @@ Une université souhaite « améliorer la réussite ». Elle dispose du statut i
 2. Le statut individuel et le taux de diplomation sont-ils la même variable ? Expliquez le passage de l'un à l'autre.
 3. Le modèle apprend-il à prédire la réussite éducative dans toutes ses dimensions ?
 
-### 3. Catégories et information perdue
+### 3. Classification : catégories et information perdue
 
 Un service classe les demandes d'aide dans quatre catégories : « logement », « emploi », « santé » et « autre ». Les situations combinant plusieurs difficultés doivent être rangées dans une seule catégorie.
 
