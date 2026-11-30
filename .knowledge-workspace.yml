@@ -4,4 +4,4 @@ capabilities:
   - id: tests.unit
     description: Run the Node.js test suite; requires project dependencies to be installed.
     operation: read_only
-    command: [npm, test]
+    command: [node, --test]
