@@ -275,7 +275,7 @@ Les questions de réflexion et les exercices corrigés sont regroupés dans un [
 
 ## Connexions utiles
 
-- [Jour 1 — Le modèle voit-il le bâtiment ou le capteur ?](jour-01.html) : distinguer erreur de mesure et variabilité.
+- [Jour 1 — Ce que les chiffres ne savent pas voir](jour-01.html) : examiner ce que les indicateurs laissent hors champ avant de généraliser.
 - [Jour 2 — 50 000 réponses valent-elles mieux que 1 000 ?](jour-02.html) : vérifier si les observations permettent de parler de la population cible.
 
 <nav class="day-nav" aria-label="Navigation du calendrier">
