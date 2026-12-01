@@ -18,23 +18,23 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 <a href="#contrepoids"><span>05</span><strong>Les contrepoids</strong></a>
 </nav>
 
-> **Question de départ** — Si un indicateur augmente, la valeur que nous cherchons à améliorer augmente-t-elle nécessairement avec lui ?
+> **Question de départ** — Une ville annonce que ses bus sont plus ponctuels. Les déplacements sont-ils pour autant devenus plus faciles pour tous les habitants ? La réponse dépend de ce que le taux de ponctualité mesure — et de ce qu’il ne mesure pas.
 
 ## Une œuvre est-elle bonne parce qu'on la regarde longtemps ? {#exemple-engagement}
 
 Nguyen raconte avoir interrogé un chercheur qui développait une intelligence artificielle créative destinée à produire de « bonnes œuvres ». À la question de savoir comment la qualité artistique était opérationnalisée dans les données d'entraînement, le chercheur répondit : avec les heures d'engagement issues de données Netflix. L'anecdote ne décrit pas un système de classement de Netflix et ne constitue pas un audit de la plateforme. Elle montre un choix d'opérationnalisation : utiliser une mesure de comportement — la durée d'engagement — pour représenter une valeur plus riche. Une œuvre peut émouvoir, instruire ou bouleverser sans maximiser le temps passé ; optimiser l'engagement pourrait même favoriser l'addictivité plutôt que la qualité artistique. ([Nguyen, ouverture, lignes 19–21](https://issues.org/limits-of-data-nguyen/))
 
-La difficulté ne vient pas seulement d'une erreur de calcul. Elle apparaît dès que nous choisissons ce que nous allons observer, les catégories dans lesquelles nous allons le ranger et l'indicateur auquel nous allons confier une décision. On peut organiser cette réflexion en trois filtres : décontextualiser les observations pour les rendre portables, les classer dans des catégories, puis convertir des valeurs en métriques. C'est l'architecture de l'argument de Nguyen, pas une taxonomie universelle de tous les problèmes de données.
+La difficulté ne commence pas au moment où un tableur contient une erreur. Elle apparaît bien avant le calcul : lorsqu'on décide quelles observations recueillir, quelles différences conserver et quelle dimension résumera le résultat. Trois opérations méritent d'être examinées séparément : rendre l'information transportable, la faire entrer dans des catégories, puis retenir des métriques pour évaluer un résultat. Elles structurent le raisonnement de C. Thi Nguyen dans l'article qui inspire cette enquête ; elles ne constituent pas une loi générale décrivant toute production de données.
 
 ## Pourquoi transformer le monde en nombres ? {#donnees-portables}
 
-Une institution doit comparer des situations nombreuses et hétérogènes : parcours étudiants, services hospitaliers ou territoires. Pour coordonner ces activités, elle a besoin d'informations qui circulent.
+Pourquoi une institution transforme-t-elle des situations complexes en nombres ? Parce qu'elle doit souvent comparer des milliers de cas, répartir des ressources et rendre compte de ses décisions. Un indicateur commun permet à des équipes éloignées de parler du même objet — au moins en apparence.
 
 Une note se compare plus facilement qu'un commentaire ; un taux se suit dans le temps et s'agrège. La standardisation rend possibles coordination et contrôle à grande échelle.
 
 Une information portable est détachée d'une partie de son contexte. Une note ne transporte pas nécessairement les explications de l'enseignant ou les circonstances de l'évaluation : deux notes identiques peuvent recouvrir des situations différentes.
 
-Cela ne signifie pas que la note est inutile. Elle peut répondre à une question précise, par exemple comparer des résultats selon un protocole donné. Le problème commence lorsqu'on lui demande de représenter tout ce que l'on voulait initialement comprendre.
+La note n'est pas pour autant une mauvaise mesure. Si la question est de comparer des résultats obtenus lors d'une épreuve commune, elle peut être pertinente. Elle devient trompeuse lorsqu'on lui demande de résumer, à elle seule, la compréhension, la créativité, les progrès et les conditions de travail d'un étudiant. Le défaut n'est alors pas nécessairement dans la note : il est dans l'extension silencieuse de son interprétation.
 
 **Une donnée n'est pas le phénomène lui-même.** C'est une représentation construite pour un usage. Sa qualité dépend donc aussi de la question à laquelle on veut répondre. ([Nguyen, « Decontextualization », lignes 37–48](https://issues.org/limits-of-data-nguyen/))
 
@@ -69,7 +69,7 @@ Mais trois propriétés doivent rester distinctes :
 - **Exactitude** : le résultat est-il proche de la valeur ou de la réalité que l'on cherche à caractériser ?
 - **Pertinence** : la mesure porte-t-elle sur la bonne propriété pour la décision envisagée ?
 
-Une règle d'âge légal est simple à appliquer et rend la décision uniforme ; elle ne mesure pas pour autant la maturité de chaque individu. Ce choix peut être justifié par des raisons pratiques ou juridiques. Il faut seulement éviter de confondre stabilité de la procédure et vérité exhaustive sur les personnes.
+Prenons une règle d'âge légal. Elle permet à une administration d'appliquer un seuil identique à tous, sans devoir évaluer individuellement la maturité de chaque personne. Cette uniformité peut être indispensable à une règle de droit. Mais elle ne transforme pas l'âge en mesure exhaustive de la maturité : elle définit un critère opératoire pour une décision donnée. La procédure est reproductible ; la propriété qu'elle représente reste plus large.
 
 ## Les catégories décident aussi de ce qui reste visible {#categories}
 
@@ -77,13 +77,13 @@ Avant de calculer un indicateur, il faut décider quelles catégories utiliser. 
 
 Ici, « classification » désigne d'abord ce choix institutionnel des catégories avant le comptage : quelles situations seront reconnues, regroupées ou laissées sans case adaptée. Ce n'est pas la classification statistique qui consiste à prédire l'appartenance d'une observation à une classe à partir de variables.
 
-Les catégories du recensement rendent certaines caractéristiques comptables ; une nomenclature médicale regroupe des diagnostics. Ces classifications rendent un travail collectif possible, mais leur granularité détermine aussi ce qui sera distingué, regroupé ou laissé sans case adaptée.
+Une nomenclature médicale permet, par exemple, de comparer des diagnostics entre établissements. Mais si une catégorie regroupe plusieurs situations cliniques qui appellent des prises en charge différentes, les tableaux ne permettront plus de les distinguer. À l'inverse, une catégorie trop détaillée peut être rarement renseignée et devenir inutilisable pour les comparaisons. Le niveau de détail n'est donc pas un simple choix de présentation : il détermine quelles différences survivront à l'enregistrement.
 
 Deux situations regroupées dans une même catégorie deviennent indiscernables dans les tableaux ; une situation sans case adaptée risque d'être mal décrite ou de ne pas être enregistrée.
 
 La classification ne se contente donc pas de ranger une réalité déjà découpée. Elle contribue à fixer les distinctions que l'institution saura reconnaître. Nguyen s'appuie notamment sur les travaux de Geoffrey Bowker et Susan Leigh Star pour souligner les conséquences sociales des systèmes de catégories. ([Nguyen, « The politics of classification », lignes 69–87](https://issues.org/limits-of-data-nguyen/))
 
-Il ne s'agit pas de supprimer les classifications, mais de demander qui les définit, pour quel usage et avec quelles conséquences pour les situations mal représentées.
+Une catégorie n'est ni vraie ni fausse dans l'absolu. Elle est plus ou moins adaptée à une question, à une population et à une décision. L'enjeu n'est pas de supprimer les classifications — sans elles, beaucoup de comparaisons seraient impossibles — mais de rendre leurs choix visibles et de repérer les situations qu'elles décrivent mal.
 
 ## Quand l'indicateur devient la définition du succès {#capture-valeur}
 
@@ -91,7 +91,7 @@ Le problème s'aggrave lorsque l'indicateur guide les décisions, les ressources
 
 Nguyen illustre cette tension avec Charity Navigator et l'usage public du ratio de frais généraux. Un ratio simple facilite la comparaison des associations, mais peut pénaliser une organisation qui investit dans l'expertise nécessaire à sa mission — par exemple un spécialiste des bactéries hydriques — ou dans une base de données interne permettant de suivre à long terme l'utilisation de ses équipements. Ces dépenses sont comptées comme des coûts internes, alors qu'elles peuvent améliorer l'efficacité réelle de l'action. L'indicateur rend une dimension visible et comparable, mais ne suffit pas à juger la qualité globale du travail d'une organisation. ([Nguyen, « Metrics and values », lignes 88–97](https://issues.org/limits-of-data-nguyen/))
 
-Prenons la réussite étudiante. Que signifie « réussir » à l'université ? Obtenir un diplôme ? Acquérir des connaissances ? Développer une capacité à travailler avec les autres ? Trouver un emploi ? Préserver sa santé et construire une expérience sociale enrichissante ?
+Le même problème se pose dès qu'une institution doit définir la réussite. À l'université, obtenir un diplôme est observable ; apprendre à raisonner, gagner en autonomie, préserver sa santé ou construire des relations durables le sont beaucoup moins facilement. Ces dimensions comptent pourtant toutes dans l'idée que l'on peut se faire d'un parcours réussi. Réduire cette notion à un taux de diplomation ne constitue pas une découverte statistique : c'est un choix de définition.
 
 Ces dimensions ne sont pas interchangeables. Pour suivre des milliers de parcours, un établissement doit choisir des variables observables.
 
@@ -126,7 +126,7 @@ C'est ici qu'il faut distinguer quatre objets :
 
 Le taux de diplomation peut être utile pour suivre une cohorte. Dans un modèle individuel, la cible peut plutôt être le statut d'obtention du diplôme (oui/non), dont le score estime la probabilité. Dans les deux cas, la cible est définie en amont : le modèle ne découvre pas une définition neutre de la réussite.
 
-Lorsque le score guide les ressources et les pratiques, les acteurs peuvent adapter leur comportement à ce qui est mesuré. L'indicateur risque alors de devenir la définition pratique du succès, tandis que la valeur initialement visée pèse moins dans les décisions.
+Un indicateur change de statut lorsqu'il ne sert plus seulement à décrire, mais qu'il conditionne les moyens, les récompenses ou les sanctions. Les équipes ont alors intérêt à améliorer ce qui est compté. Elles peuvent y parvenir sans améliorer dans la même proportion la réalité que l'indicateur devait représenter. Le taux de diplomation peut ainsi devenir l'objectif opérationnel, même si la qualité des apprentissages, l'autonomie ou la santé des étudiants restent les finalités affichées.
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : boucle de capture de valeur">
@@ -154,7 +154,7 @@ En machine learning, prédire un résultat ne dit pas comment le modifier. Un mo
 
 Fazelpour et Danks insistent sur cette différence entre prédiction et intervention. Le déploiement ajoute une autre difficulté : une décision prise à partir d'un score peut modifier les comportements et les données qui seront observés ensuite. Le modèle n'est plus seulement un observateur extérieur ; son usage participe à transformer la situation. ([Fazelpour & Danks, section 3.4, lignes 184–198](https://doi.org/10.1111/phc3.12760))
 
-Il faut examiner ce qui est mesuré, la cible choisie, la décision prise et ses effets. La performance prédictive seule ne suffit pas à juger un système institutionnel.
+Un score de risque peut aider à repérer les étudiants auxquels proposer un entretien ou un accompagnement. Il ne démontre ni que les variables associées au risque en sont les causes, ni qu'une intervention donnée améliorera leur situation. Pour passer de la prédiction à l'action, il faut une hypothèse causale, une intervention définie et une évaluation de ses effets. La qualité prédictive répond à une question — qui risque de connaître tel résultat ? — et non à toutes les questions de décision.
 
 ## Réintroduire ce que les chiffres ne montrent pas {#contrepoids}
 
@@ -170,11 +170,19 @@ Face à un indicateur, cinq questions permettent de commencer cet examen :
 
 Ces questions ne rendent pas une mesure parfaite ; elles précisent ce qu'elle établit et jusqu'où il est raisonnable de l'utiliser.
 
-Les chiffres sont puissants parce qu'ils simplifient le monde assez pour le rendre comparable et gouvernable. Cette simplification est une réussite technique. Elle devient une erreur de raisonnement lorsque nous oublions qu'elle a eu lieu — et que nous prenons la représentation pour la réalité entière.
+Un taux de ponctualité peut s'améliorer alors que les bus restent trop rares le soir, que certains quartiers sont mal desservis ou que les correspondances demeurent impossibles. Ce n'est pas une raison pour renoncer au taux : il renseigne utilement sur la régularité des passages. C'est une raison pour ne pas lui faire dire davantage. Une mesure devient fiable pour la décision lorsqu'on sait précisément ce qu'elle décrit, ce qu'elle laisse de côté et quelles autres informations doivent la compléter.
 
 ## Mettre l'analyse à l'épreuve {#atelier}
 
 L'[atelier 01 — Auditer un indicateur](../exercices/jour-01.html) propose des situations courtes pour appliquer ces distinctions à des cas concrets.
+
+## Point de départ et prolongements
+
+Cette enquête s'inspire fortement de l'article de C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), publié dans *Issues in Science and Technology* (Winter 2024). L'article fournit le cadre intellectuel initial : la portabilité des données a un coût contextuel ; les catégories organisent autant l'information qu'elles en écartent ; les métriques peuvent finir par remodeler les valeurs qu'elles étaient censées servir.
+
+Le texte ne cherche pas à résumer l'article ni à en reprendre simplement les exemples. Il transpose ses questions à d'autres situations — notamment la mesure de la desserte par les transports publics et le niveau de détail d'une nomenclature médicale — afin de montrer comment ces mécanismes interviennent dans des décisions ordinaires. Les exemples explicitement attribués à Nguyen restent signalés comme tels ; le scénario des transports est une illustration pédagogique, et non une étude de cas empirique.
+
+La dette intellectuelle porte donc sur le cadre d'analyse et sur l'impulsion initiale. La sélection des situations, leur mise en relation avec les notions de mesure et de machine learning, ainsi que la progression pédagogique constituent le travail propre de cette enquête.
 
 ## Sources
 
