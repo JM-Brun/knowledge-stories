@@ -8,6 +8,8 @@ project:
     - en/index.qmd
     - days/*.qmd
     - exercices/*.qmd
+  resources:
+    - assets/jour-01/*.svg
 
 website:
   title: "Calendrier Data Science & ML 2026"
