@@ -4,7 +4,7 @@ subtitle: "Jour 1 · Pourquoi rendre le monde mesurable, c'est aussi choisir ce 
 description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté."
 ---
 
-> **Environ 13 minutes** — Comprendre pourquoi la portabilité des données a un coût, comment les catégories filtrent l'information et pourquoi un indicateur peut finir par remplacer la valeur qu'il devait représenter.
+> **Environ 15 minutes** — Comprendre ce que la mise en données rend comparable, ce que les catégories écartent et comment un indicateur peut finir par remplacer la valeur qu'il devait représenter.
 >
 > **Prérequis** — Aucun. Les notions de donnée, d'indicateur, de proxy et de cible de modèle sont introduites dans le récit.
 >
@@ -13,30 +13,32 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 <nav class="story-route" aria-label="Les étapes de l'enquête">
 <a href="#exemple-engagement"><span>01</span><strong>L'exemple</strong></a>
 <a href="#donnees-portables"><span>02</span><strong>La portabilité</strong></a>
-<a href="#categories"><span>03</span><strong>Les catégories</strong></a>
-<a href="#capture-valeur"><span>04</span><strong>La capture</strong></a>
-<a href="#contrepoids"><span>05</span><strong>Les contrepoids</strong></a>
+<a href="#objectivite-mecanique"><span>03</span><strong>Les règles</strong></a>
+<a href="#categories"><span>04</span><strong>Les catégories</strong></a>
+<a href="#capture-valeur"><span>05</span><strong>Les métriques</strong></a>
+<a href="#prediction-intervention"><span>06</span><strong>Prédire et agir</strong></a>
+<a href="#contrepoids"><span>07</span><strong>Les contrepoids</strong></a>
 </nav>
 
-> **Question de départ** — Si un indicateur augmente, la valeur que nous cherchons à améliorer augmente-t-elle nécessairement avec lui ?
+## Point de départ et prolongements
+
+Cette enquête prend pour point de départ l'article de C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), publié dans *Issues in Science and Technology* (Winter 2024). J'en reprends le cadre d'analyse — portabilité, catégories et métriques — mais pas seulement les exemples. Les situations des transports publics et des urgences sont des prolongements pédagogiques originaux, fictifs et non des études empiriques. La progression et les liens avec le machine learning sont également développés ici.
+
+> **Question de départ** — Si une œuvre retient longtemps son public, est-elle nécessairement bonne ? Et si ce n’est pas le cas, que mesure réellement un indicateur d'engagement ?
 
 ## Une œuvre est-elle bonne parce qu'on la regarde longtemps ? {#exemple-engagement}
 
-Nguyen raconte avoir interrogé un chercheur qui développait une intelligence artificielle créative destinée à produire de « bonnes œuvres ». À la question de savoir comment la qualité artistique était opérationnalisée dans les données d'entraînement, le chercheur répondit : avec les heures d'engagement issues de données Netflix. L'anecdote ne décrit pas un système de classement de Netflix et ne constitue pas un audit de la plateforme. Elle montre un choix d'opérationnalisation : utiliser une mesure de comportement — la durée d'engagement — pour représenter une valeur plus riche. Une œuvre peut émouvoir, instruire ou bouleverser sans maximiser le temps passé ; optimiser l'engagement pourrait même favoriser l'addictivité plutôt que la qualité artistique. ([Nguyen, ouverture, lignes 19–21](https://issues.org/limits-of-data-nguyen/))
+Nguyen rapporte la réponse d'un chercheur qui voulait entraîner une IA à produire de « bonnes œuvres » : la qualité artistique serait représentée par les heures d'engagement issues de données Netflix. L'anecdote ne décrit pas un classement de Netflix ; elle révèle un choix d'opérationnalisation. Une durée de visionnage mesure un comportement, pas la qualité d'une œuvre : émouvoir, instruire ou bouleverser ne revient pas nécessairement à retenir longtemps son public. ([Nguyen, ouverture](https://issues.org/limits-of-data-nguyen/))
 
-La difficulté ne vient pas seulement d'une erreur de calcul. Elle apparaît dès que nous choisissons ce que nous allons observer, les catégories dans lesquelles nous allons le ranger et l'indicateur auquel nous allons confier une décision. On peut organiser cette réflexion en trois filtres : décontextualiser les observations pour les rendre portables, les classer dans des catégories, puis convertir des valeurs en métriques. C'est l'architecture de l'argument de Nguyen, pas une taxonomie universelle de tous les problèmes de données.
+La difficulté apparaît avant même le calcul : quelles observations recueillir, quelles différences conserver et quelle dimension retenir ? Les trois choix étudiés sont de décontextualiser les observations, de les classer dans des catégories et de convertir des valeurs en métriques. C'est le cadre d'analyse proposé par Nguyen, pas une taxonomie universelle de la production de données.
 
 ## Pourquoi transformer le monde en nombres ? {#donnees-portables}
 
-Une institution doit comparer des situations nombreuses et hétérogènes : parcours étudiants, services hospitaliers ou territoires. Pour coordonner ces activités, elle a besoin d'informations qui circulent.
+Les institutions convertissent des situations complexes en nombres pour comparer des cas, répartir des ressources et rendre compte de leurs décisions. Une note se compare plus facilement qu'un commentaire ; un taux s'agrège et se suit dans le temps. La standardisation rend donc la coordination possible.
 
-Une note se compare plus facilement qu'un commentaire ; un taux se suit dans le temps et s'agrège. La standardisation rend possibles coordination et contrôle à grande échelle.
+La portabilité suppose de décontextualiser les observations : une donnée portable perd une part de son contexte. Deux notes identiques peuvent recouvrir des situations différentes. La note reste pertinente pour comparer les résultats d'une épreuve commune ; elle ne résume pas à elle seule la compréhension, la créativité ou les conditions de travail.
 
-Une information portable est détachée d'une partie de son contexte. Une note ne transporte pas nécessairement les explications de l'enseignant ou les circonstances de l'évaluation : deux notes identiques peuvent recouvrir des situations différentes.
-
-Cela ne signifie pas que la note est inutile. Elle peut répondre à une question précise, par exemple comparer des résultats selon un protocole donné. Le problème commence lorsqu'on lui demande de représenter tout ce que l'on voulait initialement comprendre.
-
-**Une donnée n'est pas le phénomène lui-même.** C'est une représentation construite pour un usage. Sa qualité dépend donc aussi de la question à laquelle on veut répondre. ([Nguyen, « Decontextualization », lignes 37–48](https://issues.org/limits-of-data-nguyen/))
+**Une donnée n'est pas le phénomène lui-même** : c'est une représentation construite pour un usage. Sa qualité dépend de la question posée. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : étapes de production des données">
@@ -57,11 +59,9 @@ Cela ne signifie pas que la note est inutile. Elle peut répondre à une questio
 </figure>
 
 
-## Une règle reproductible est-elle nécessairement juste ?
+## Une règle reproductible est-elle nécessairement juste ? {#objectivite-mecanique}
 
-La standardisation ne concerne pas seulement les formats de données. Elle concerne aussi les procédures qui produisent les mesures.
-
-Nguyen reprend l'idée d'**objectivité mécanique** : plusieurs opérateurs formés appliquent les mêmes règles et obtiennent des résultats comparables. Cette reproductibilité réduit la dépendance à l'appréciation personnelle et facilite les contrôles. Il ne s'agit pas d'un quatrième filtre indépendant : c'est un mécanisme institutionnel lié à la décontextualisation. ([Nguyen, « Decontextualization », lignes 58–67](https://issues.org/limits-of-data-nguyen/))
+La standardisation porte aussi sur les procédures. Nguyen décrit l'**objectivité mécanique** : des opérateurs appliquent les mêmes règles pour obtenir des résultats comparables. Cela réduit la dépendance au jugement individuel, sans garantir que la mesure soit pertinente. Ce mécanisme accompagne la décontextualisation plutôt qu'il ne constitue un filtre indépendant. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
 Mais trois propriétés doivent rester distinctes :
 
@@ -69,35 +69,33 @@ Mais trois propriétés doivent rester distinctes :
 - **Exactitude** : le résultat est-il proche de la valeur ou de la réalité que l'on cherche à caractériser ?
 - **Pertinence** : la mesure porte-t-elle sur la bonne propriété pour la décision envisagée ?
 
-Une règle d'âge légal est simple à appliquer et rend la décision uniforme ; elle ne mesure pas pour autant la maturité de chaque individu. Ce choix peut être justifié par des raisons pratiques ou juridiques. Il faut seulement éviter de confondre stabilité de la procédure et vérité exhaustive sur les personnes.
+Un seuil d'âge légal illustre cette distinction : il permet d'appliquer une règle uniforme sans évaluer la maturité de chacun. Cette procédure peut être nécessaire au droit, mais l'âge ne mesure pas toute la maturité. La règle est reproductible ; la propriété représentée est plus large.
 
 ## Les catégories décident aussi de ce qui reste visible {#categories}
 
-Avant de calculer un indicateur, il faut décider quelles catégories utiliser. Cette étape semble parfois purement technique : choisir des libellés, définir des classes, organiser une nomenclature. Pourtant, ces choix déterminent les différences que les données pourront conserver.
+Avant le comptage, il faut choisir des catégories. Par « classification », on entend ici ce découpage institutionnel — quelles situations seront reconnues, regroupées ou laissées sans case — et non la classification statistique qui prédit une classe à partir de variables.
 
-Ici, « classification » désigne d'abord ce choix institutionnel des catégories avant le comptage : quelles situations seront reconnues, regroupées ou laissées sans case adaptée. Ce n'est pas la classification statistique qui consiste à prédire l'appartenance d'une observation à une classe à partir de variables.
+Une nomenclature médicale facilite la comparaison entre établissements. Mais si une catégorie regroupe des situations cliniques appelant des traitements différents, cette distinction disparaît des tableaux. À l'inverse, des catégories trop fines peuvent être rarement renseignées. Une situation sans case adaptée risque, elle, d'être mal décrite ou omise.
 
-Les catégories du recensement rendent certaines caractéristiques comptables ; une nomenclature médicale regroupe des diagnostics. Ces classifications rendent un travail collectif possible, mais leur granularité détermine aussi ce qui sera distingué, regroupé ou laissé sans case adaptée.
+La classification ne range donc pas seulement une réalité préexistante : elle détermine les différences que l'institution saura reconnaître. Nguyen mobilise notamment les travaux de Geoffrey Bowker et Susan Leigh Star sur les conséquences sociales de ces choix. ([Nguyen, « The politics of classification »](https://issues.org/limits-of-data-nguyen/))
 
-Deux situations regroupées dans une même catégorie deviennent indiscernables dans les tableaux ; une situation sans case adaptée risque d'être mal décrite ou de ne pas être enregistrée.
-
-La classification ne se contente donc pas de ranger une réalité déjà découpée. Elle contribue à fixer les distinctions que l'institution saura reconnaître. Nguyen s'appuie notamment sur les travaux de Geoffrey Bowker et Susan Leigh Star pour souligner les conséquences sociales des systèmes de catégories. ([Nguyen, « The politics of classification », lignes 69–87](https://issues.org/limits-of-data-nguyen/))
-
-Il ne s'agit pas de supprimer les classifications, mais de demander qui les définit, pour quel usage et avec quelles conséquences pour les situations mal représentées.
+Une catégorie est adaptée — ou non — à une question, une population et une décision. L'enjeu n'est pas de supprimer les classifications, mais de rendre leurs choix visibles et d'identifier leurs angles morts.
 
 ## Quand l'indicateur devient la définition du succès {#capture-valeur}
 
-Le problème s'aggrave lorsque l'indicateur guide les décisions, les ressources et les comportements. Nguyen nomme *value capture* le processus par lequel des valeurs importantes sont capturées par des métriques institutionnelles, puis diluées ou déformées. ([Nguyen, « Metrics and values », lignes 98–100](https://issues.org/limits-of-data-nguyen/))
+Le risque augmente quand l'indicateur guide les décisions et les ressources. Nguyen appelle *value capture* la réduction de valeurs complexes à des métriques institutionnelles qui finissent par les déformer. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
 
-Nguyen illustre cette tension avec Charity Navigator et l'usage public du ratio de frais généraux. Un ratio simple facilite la comparaison des associations, mais peut pénaliser une organisation qui investit dans l'expertise nécessaire à sa mission — par exemple un spécialiste des bactéries hydriques — ou dans une base de données interne permettant de suivre à long terme l'utilisation de ses équipements. Ces dépenses sont comptées comme des coûts internes, alors qu'elles peuvent améliorer l'efficacité réelle de l'action. L'indicateur rend une dimension visible et comparable, mais ne suffit pas à juger la qualité globale du travail d'une organisation. ([Nguyen, « Metrics and values », lignes 88–97](https://issues.org/limits-of-data-nguyen/))
+Nguyen prend l'exemple de Charity Navigator et du ratio de frais généraux. Cet indicateur facilite la comparaison des associations, mais peut pénaliser celles qui investissent dans une expertise spécialisée ou des outils de suivi pourtant utiles à leur mission. Il mesure une structure de coûts, pas la qualité globale de l'action. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
 
-Prenons la réussite étudiante. Que signifie « réussir » à l'université ? Obtenir un diplôme ? Acquérir des connaissances ? Développer une capacité à travailler avec les autres ? Trouver un emploi ? Préserver sa santé et construire une expérience sociale enrichissante ?
+Un autre exemple, fictif mais plausible, permet de voir le rôle du dénominateur. Supposons qu'un service d'urgences publie le délai moyen entre l'arrivée et le premier examen médical, calculé uniquement pour les patients effectivement examinés. D'un mois à l'autre, ce délai passe de 42 à 30 minutes. Pris isolément, le résultat semble positif. Mais si, dans le même temps, la proportion de patients repartis sans avoir été examinés augmente de 3 % à 11 %, le premier indicateur ne décrit qu'une partie de l'expérience : les personnes qui ont attendu sans accéder aux soins ne figurent pas dans son calcul. Le délai moyen s'améliore parmi les patients examinés, tandis que l'accès global peut se dégrader.
 
-Ces dimensions ne sont pas interchangeables. Pour suivre des milliers de parcours, un établissement doit choisir des variables observables.
+Un chiffre supplémentaire ne suffit pas : il faut publier le délai avec la proportion de patients non examinés, la distribution des attentes et les résultats par niveau d'urgence. Définitions et dénominateurs doivent être explicites. Avant d'interpréter une variation, demandons quelles observations entrent dans le calcul — et lesquelles en sont exclues.
 
-Nguyen rapporte l'exemple d'un système de prédiction du succès étudiant dans lequel des objectifs administratifs comme la diplomation ou l'abandon auraient été privilégiés par rapport à la santé mentale et à la richesse de l'expérience sociale, avec des cibles définies par les administrateurs plutôt que par les étudiants. Il faut conserver cette attribution : la revue de Sina Fazelpour et David Danks, que Nguyen cite, confirme le problème général des objectifs institutionnels multiples et des choix de cibles, mais ne corrobore pas explicitement ces détails précis. ([Nguyen, « Metrics and values », lignes 100–107](https://issues.org/limits-of-data-nguyen/))
+À l'université, obtenir un diplôme est observable ; apprendre à raisonner, gagner en autonomie ou préserver sa santé l'est moins facilement. Réduire la réussite à un taux de diplomation est donc un choix de définition, pas une découverte statistique.
 
-Fazelpour et Danks montrent que la spécification de la cible est déjà une décision substantielle. Une université peut vouloir aider les étudiants, réduire les coûts d'abandon ou améliorer sa réputation. Ces objectifs conduisent à des indicateurs différents ; traduire la réussite en variables — notes, reconnaissance des pairs ou salaire — exige des arbitrages. ([Fazelpour & Danks, section 1, lignes 117–120 et section 3.1, lignes 150–159](https://doi.org/10.1111/phc3.12760))
+Nguyen rapporte un système où les objectifs administratifs — diplomation ou abandon — auraient primé sur la santé mentale et la richesse de l'expérience sociale, les cibles étant définies par les administrateurs plutôt que les étudiants. Ces détails sont attribués à Nguyen : l'article de Fazelpour et Danks confirme le problème général des objectifs multiples, pas ces exemples précis. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
+
+Fazelpour et Danks soulignent que définir la cible est déjà un arbitrage : aider les étudiants, réduire les abandons ou améliorer la réputation ne conduit pas aux mêmes indicateurs. Traduire la réussite en notes, reconnaissance des pairs ou salaire suppose donc de choisir ce qui compte. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
 
 C'est ici qu'il faut distinguer quatre objets :
 
@@ -124,9 +122,9 @@ C'est ici qu'il faut distinguer quatre objets :
 </figure>
 
 
-Le taux de diplomation peut être utile pour suivre une cohorte. Dans un modèle individuel, la cible peut plutôt être le statut d'obtention du diplôme (oui/non), dont le score estime la probabilité. Dans les deux cas, la cible est définie en amont : le modèle ne découvre pas une définition neutre de la réussite.
+Le taux de diplomation peut suivre une cohorte ; un modèle individuel peut prédire le statut (oui/non) et en estimer la probabilité. Dans les deux cas, la cible est définie en amont : le modèle ne découvre pas une définition neutre de la réussite.
 
-Lorsque le score guide les ressources et les pratiques, les acteurs peuvent adapter leur comportement à ce qui est mesuré. L'indicateur risque alors de devenir la définition pratique du succès, tandis que la valeur initialement visée pèse moins dans les décisions.
+Lorsque l'indicateur conditionne les moyens ou les récompenses, les équipes ont intérêt à améliorer ce qui est compté. Elles peuvent alors faire progresser le taux sans améliorer autant les apprentissages, l'autonomie ou la santé des étudiants.
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : boucle de capture de valeur">
@@ -148,17 +146,15 @@ Lorsque le score guide les ressources et les pratiques, les acteurs peuvent adap
 </figure>
 
 
-## Un score prédictif ne dit pas quelle action entreprendre
+## Un score prédictif ne dit pas quelle action entreprendre {#prediction-intervention}
 
-En machine learning, prédire un résultat ne dit pas comment le modifier. Un modèle peut estimer qu'un étudiant présente un risque élevé d'abandon et aider à repérer une situation à examiner. Mais une variable associée au risque n'est pas nécessairement une cause sur laquelle agir : modifier un prédicteur ne réduit pas automatiquement le risque.
+En machine learning, prédire n'est pas expliquer comment agir. Un score peut repérer un étudiant exposé à un risque d'abandon, mais les variables prédictives ne sont pas nécessairement des causes : les modifier ne réduit pas automatiquement le risque.
 
-Fazelpour et Danks insistent sur cette différence entre prédiction et intervention. Le déploiement ajoute une autre difficulté : une décision prise à partir d'un score peut modifier les comportements et les données qui seront observés ensuite. Le modèle n'est plus seulement un observateur extérieur ; son usage participe à transformer la situation. ([Fazelpour & Danks, section 3.4, lignes 184–198](https://doi.org/10.1111/phc3.12760))
-
-Il faut examiner ce qui est mesuré, la cible choisie, la décision prise et ses effets. La performance prédictive seule ne suffit pas à juger un système institutionnel.
+De plus, une décision fondée sur le score peut transformer les comportements et les données futures. Le modèle participe alors à la situation qu'il mesure. Pour passer de la prédiction à l'intervention, il faut une hypothèse causale, une action définie et une évaluation de ses effets. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
 
 ## Réintroduire ce que les chiffres ne montrent pas {#contrepoids}
 
-Il ne s'agit pas d'abandonner les données ni de remplacer les nombres par des impressions. Les méthodes qualitatives et l'expertise locale ont aussi leurs biais. Nguyen recommande plutôt d'examiner les choix qui rendent les données possibles et de confronter des méthodes aux limites différentes. ([Nguyen, « What can we do? », lignes 108–120](https://issues.org/limits-of-data-nguyen/))
+Il ne s'agit pas d'abandonner les données au profit d'impressions : les méthodes qualitatives et l'expertise locale ont aussi leurs biais. Nguyen propose plutôt de confronter des méthodes dont les limites diffèrent. ([Nguyen, « What can we do? »](https://issues.org/limits-of-data-nguyen/))
 
 Face à un indicateur, cinq questions permettent de commencer cet examen :
 
@@ -168,9 +164,9 @@ Face à un indicateur, cinq questions permettent de commencer cet examen :
 4. **Qui a choisi la cible, et que se passe-t-il si elle devient un objectif assorti de conséquences ?**
 5. **Quelle autre source d'information — qualitative, locale ou experte — pourrait révéler un angle mort ?**
 
-Ces questions ne rendent pas une mesure parfaite ; elles précisent ce qu'elle établit et jusqu'où il est raisonnable de l'utiliser.
+Ces questions ne rendent pas une mesure parfaite ; elles délimitent ce qu'elle permet d'affirmer.
 
-Les chiffres sont puissants parce qu'ils simplifient le monde assez pour le rendre comparable et gouvernable. Cette simplification est une réussite technique. Elle devient une erreur de raisonnement lorsque nous oublions qu'elle a eu lieu — et que nous prenons la représentation pour la réalité entière.
+Un réseau de bus peut gagner en ponctualité sans devenir plus accessible : fréquence insuffisante le soir, quartiers mal desservis ou correspondances difficiles. La ponctualité mesure la régularité des passages, pas l'accessibilité globale. Pour décider, il faut aussi examiner fréquence, couverture territoriale, amplitudes horaires et correspondances.
 
 ## Mettre l'analyse à l'épreuve {#atelier}
 
