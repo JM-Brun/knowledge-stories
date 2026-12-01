@@ -112,6 +112,13 @@ La portabilité suppose de décontextualiser les observations : une donnée port
 <figcaption>Schéma de lecture, pas pipeline universel. Les trois filtres peuvent intervenir à différents moments et se renforcer mutuellement. Les décisions peuvent aussi rétroagir sur les pratiques, les observations et les catégories qui alimenteront les mesures suivantes.</figcaption>
 </figure>
 
+<details class="story-pause">
+<summary>Arrêt sur image — qu'est-ce qui disparaît quand une appréciation devient une note ?</summary>
+<div class="pause-content">
+<p>La note rend les copies comparables et permet de calculer une moyenne. Elle ne conserve généralement ni les objectifs propres à l'étudiant, ni les commentaires détaillés, ni le contexte dans lequel le travail a été produit.</p>
+<p>La bonne question n'est pas de choisir entre note et commentaire : c'est de savoir quelle décision la note peut raisonnablement soutenir, et quelles informations doivent l'accompagner.</p>
+</div>
+</details>
 
 ## Une règle reproductible est-elle nécessairement juste ? {#objectivite-mecanique}
 
@@ -135,6 +142,14 @@ La classification ne range donc pas seulement une réalité préexistante : elle
 
 Une catégorie est adaptée — ou non — à une question, une population et une décision. L'enjeu n'est pas de supprimer les classifications, mais de rendre leurs choix visibles et d'identifier leurs angles morts.
 
+<details class="story-pause">
+<summary>À vous de choisir — comment classer une demande qui concerne à la fois le logement et la santé ?</summary>
+<div class="pause-content">
+<p>Forcer une catégorie unique simplifie le comptage, mais efface une partie de la situation. Autoriser plusieurs étiquettes, distinguer un motif principal des motifs associés ou conserver un champ de contexte sont des compromis possibles.</p>
+<p>Chaque option a un coût : complexité de saisie, règles de comptage, catégories qui se chevauchent. Il faut donc documenter le choix plutôt que supposer qu'une nomenclature est neutre.</p>
+</div>
+</details>
+
 ## Quand l'indicateur devient la définition du succès {#capture-valeur}
 
 Le risque augmente quand l'indicateur guide les décisions et les ressources. Nguyen appelle *value capture* la réduction de valeurs complexes à des métriques institutionnelles qui finissent par les déformer. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
@@ -144,6 +159,14 @@ Nguyen prend l'exemple de Charity Navigator et du ratio de frais généraux. Cet
 Un autre exemple, fictif mais plausible, permet de voir le rôle du dénominateur. Supposons qu'un service d'urgences publie le délai moyen entre l'arrivée et le premier examen médical, calculé uniquement pour les patients effectivement examinés. D'un mois à l'autre, ce délai passe de 42 à 30 minutes. Pris isolément, le résultat semble positif. Mais si, dans le même temps, la proportion de patients repartis sans avoir été examinés augmente de 3 % à 11 %, le premier indicateur ne décrit qu'une partie de l'expérience : les personnes qui ont attendu sans accéder aux soins ne figurent pas dans son calcul. Le délai moyen s'améliore parmi les patients examinés, tandis que l'accès global peut se dégrader.
 
 Pour interpréter le résultat, il faut au minimum publier le délai avec la proportion de patients non examinés, la distribution des attentes et les résultats par niveau d'urgence. Définitions et dénominateurs doivent être explicites : avant d'interpréter une variation, demandons quelles observations entrent dans le calcul — et lesquelles en sont exclues.
+
+<details class="story-pause">
+<summary>Vérification — le délai moyen baisse, mais qui n'est plus dans le calcul ?</summary>
+<div class="pause-content">
+<p>Les patients repartis sans examen sont exclus du délai moyen calculé parmi les patients examinés. Une baisse de la moyenne peut donc coexister avec une dégradation de l'accès aux soins.</p>
+<p>Il faut suivre simultanément le délai, la part de patients non examinés et la distribution des attentes. Une moyenne isolée ne suffit pas à décrire le service rendu.</p>
+</div>
+</details>
 
 À l'université, obtenir un diplôme est observable ; apprendre à raisonner, gagner en autonomie ou préserver sa santé l'est moins facilement. Réduire la réussite à un taux de diplomation est donc un choix de définition, pas une découverte statistique.
 
@@ -203,6 +226,14 @@ Lorsque l'indicateur conditionne les moyens ou les récompenses, les équipes on
 ## Un score prédictif ne dit pas quelle action entreprendre {#prediction-intervention}
 
 En machine learning, prédire n'est pas expliquer comment agir. Un score peut repérer un étudiant exposé à un risque d'abandon, mais les variables prédictives ne sont pas nécessairement des causes : les modifier ne réduit pas automatiquement le risque.
+
+<details class="story-pause">
+<summary>Question de méthode — un score de risque élevé indique-t-il quelle aide sera efficace ?</summary>
+<div class="pause-content">
+<p>Non. Le score estime un risque selon les régularités apprises dans les données. Il ne compare pas, à lui seul, ce qui arriverait au même étudiant avec ou sans accompagnement.</p>
+<p>Évaluer une aide exige de définir l'intervention et son résultat, puis de construire une comparaison causale crédible — par exemple un essai randomisé lorsque c'est éthique et faisable, ou un dispositif quasi expérimental justifié.</p>
+</div>
+</details>
 
 De plus, une décision fondée sur le score peut transformer les comportements et les données futures. Le modèle participe alors à la situation qu'il mesure. Pour passer de la prédiction à l'intervention, il faut une hypothèse causale, une action définie et une évaluation de ses effets. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
 
