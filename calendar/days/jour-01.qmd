@@ -30,7 +30,7 @@ Cette enquête prend pour point de départ l'article de C. Thi Nguyen, [« The L
 
 Nguyen rapporte la réponse d'un chercheur qui voulait entraîner une IA à produire de « bonnes œuvres » : la qualité artistique serait représentée par les heures d'engagement issues de données Netflix. L'anecdote ne décrit pas un classement de Netflix ; elle révèle un choix d'opérationnalisation. Une durée de visionnage mesure un comportement, pas la qualité d'une œuvre : émouvoir, instruire ou bouleverser ne revient pas nécessairement à retenir longtemps son public. ([Nguyen, ouverture](https://issues.org/limits-of-data-nguyen/))
 
-La difficulté apparaît avant même le calcul : quelles observations recueillir, quelles différences conserver et quelle dimension retenir ? Nous examinerons trois choix : rendre l'information transportable, la classer, puis la résumer par des métriques. Ce cadre d'analyse, proposé par Nguyen, n'est pas une loi universelle de la production de données.
+La difficulté apparaît avant même le calcul : quelles observations recueillir, quelles différences conserver et quelle dimension retenir ? Les trois choix étudiés sont de décontextualiser les observations, de les classer dans des catégories et de convertir des valeurs en métriques. C'est le cadre d'analyse proposé par Nguyen, pas une taxonomie universelle de la production de données.
 
 ## Pourquoi transformer le monde en nombres ? {#donnees-portables}
 
