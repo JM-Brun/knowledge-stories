@@ -1,0 +1,128 @@
+---
+title: "Le cerveau prédit-il ce qu’il va percevoir ?"
+description: "Une introduction au principe d’énergie libre : surprise, modèle génératif et inférence bayésienne, sans confondre énergie informationnelle et énergie physique."
+date: 2026-12-01
+category: "Intelligence artificielle"
+discipline: "Informatique"
+domain: "computing"
+themes: ["Neurosciences computationnelles", "Inférence et modèles génératifs"]
+tags: ["principe d’énergie libre", "inférence active", "inférence bayésienne", "codage prédictif"]
+labels: ["Inférence bayésienne", "Neurosciences"]
+series: "energie-libre-et-inference-active"
+seriesOrder: 0
+difficulty: "introductory"
+articleType: "conceptual"
+learningObjectives:
+  - "Distinguer surprise, entropie et énergie libre variationnelle."
+  - "Expliquer le rôle d’un modèle génératif dans l’inférence perceptive."
+  - "Interpréter l’énergie libre comme une borne variationnelle et non comme une énergie physique."
+concepts: ["inference-active-et-energie-libre"]
+readingTime: 8
+status: "review"
+featured: false
+sources:
+  - title: "Karl Friston (2010), The free-energy principle: a unified brain theory?"
+    url: "https://doi.org/10.1038/nrn2787"
+    kind: "primary"
+    accessed: 2026-12-01
+  - title: "Parr, Pezzulo & Friston (2022), A step-by-step tutorial on active inference and its application to empirical data"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8956124/"
+    kind: "primary"
+    accessed: 2026-12-01
+  - title: "Wikipédia — Principe de l’énergie libre"
+    url: "https://fr.wikipedia.org/wiki/Principe_de_l'%C3%A9nergie_libre"
+    kind: "secondary"
+    accessed: 2026-12-01
+relatedArticles: ["energie-libre-borne-variationnelle", "inference-perception-apprentissage", "inference-active-choisir-ses-observations", "principe-energie-libre-limites-et-tests"]
+---
+
+Imaginez que vous entrez dans une pièce et que vous entendez un bruit bref. Vous ne recevez pas seulement une vibration sonore : vous cherchez immédiatement ce qui l’a produite. Une porte, un objet tombé, un animal ? Votre perception dépend de ce que vous attendiez, du contexte et de ce que vous apprenez de l’écart entre l’attendu et l’observé.
+
+Le **principe d’énergie libre**, associé aux travaux de Karl Friston, propose un cadre mathématique pour relier cette inférence, l’apprentissage et l’action. Son idée centrale est ambitieuse : un agent peut être décrit comme maintenant un modèle probabiliste des causes de ses sensations et en ajustant ses croyances — ou ses échanges avec l’environnement — de manière à limiter la surprise sous ce modèle.
+
+Cette phrase est une intuition de départ, pas encore une explication. Pour comprendre ce que le principe affirme réellement, il faut d’abord distinguer trois objets.
+
+## Une observation peut être surprenante sans être impossible
+
+Un modèle probabiliste attribue une probabilité aux observations qu’il pourrait produire. Si une observation (o) reçoit une faible probabilité (p(o)), sa **surprise** est élevée :
+
+\[
+\mathcal{S}(o)=-\log p(o).
+\]
+
+La surprise est donc une quantité associée à une observation particulière, relativement à un modèle. Elle n’est ni une émotion, ni une mesure universelle de l’inattendu : elle dépend des probabilités que le modèle attribue aux événements.
+
+L’**entropie**, elle, est une surprise moyenne sous une distribution :
+
+\[
+H(O)=\mathbb{E}_{p(o)}[-\log p(o)].
+\]
+
+Une observation rare peut être très surprenante ; l’entropie décrit l’incertitude moyenne avant de savoir quelle observation sera réalisée. Confondre les deux revient à confondre un résultat particulier et une moyenne sur les résultats possibles.
+
+## Inférer les causes cachées
+
+Nos sensations ne donnent pas directement accès à leurs causes. Un modèle génératif formalise une hypothèse sur la manière dont des états du monde produisent des observations. Notons (s) un état latent — par exemple la cause possible du bruit — et (o) l’observation.
+
+Le modèle conjoint (p(o,s)) permet de calculer, en principe, la distribution a posteriori :
+
+\[
+p(s\mid o)=\frac{p(o,s)}{p(o)}.
+\]
+
+Cette distribution exprime ce que l’observation change dans nos croyances sur sa cause. Mais le calcul exact peut être difficile, notamment lorsque les états latents sont nombreux ou continus. L'inférence variationnelle remplace alors le posterior par une distribution plus maniable (q(s)), choisie dans une famille paramétrique.
+
+C’est ici qu’apparaît l’énergie libre variationnelle.
+
+## Une borne calculable sur la surprise
+
+Pour une observation (o) fixée, définissons :
+
+\[
+F[q;o]=\mathbb{E}_{q(s)}[-\log p(o,s)]-H[q].
+\]
+
+Cette expression combine deux contributions : le coût moyen attribué par le modèle conjoint aux causes et observations, et l’entropie de la distribution approximative. Elle peut aussi s’écrire :
+
+\[
+F[q;o]=-\log p(o)+D_{\mathrm{KL}}\big(q(s)\,\|\,p(s\mid o)\big).
+\]
+
+La divergence de Kullback–Leibler est toujours positive ou nulle. Il en découle :
+
+\[
+F[q;o]\geq-\log p(o).
+\]
+
+L’énergie libre variationnelle est donc une **borne supérieure de la surprise**. Lorsque (q(s)) coïncide avec le posterior exact, la divergence s’annule et la borne est atteinte.
+
+La minimiser par rapport à (q), dans une famille donnée, revient à rapprocher l’approximation du posterior. C’est une manière de transformer un problème d’inférence probabiliste en problème d’optimisation.
+
+## Pourquoi le mot « énergie » prête-t-il à confusion ?
+
+Ici, l’énergie libre est une fonctionnelle variationnelle, liée à l’évidence probabiliste et à la théorie de l’information. Elle ne se mesure pas comme une énergie mécanique ou thermique. Elle ne doit pas non plus être confondue avec l’énergie libre de Helmholtz en thermodynamique.
+
+Le vocabulaire a une histoire et des liens formels avec la physique statistique, mais une analogie ou une relation mathématique ne rend pas deux grandeurs identiques. La distinction est essentielle : sans elle, on pourrait croire que le cerveau « économise de l’énergie » au sens physique en minimisant cette fonctionnelle. Ce n’est pas ce que démontre l’équation.
+
+## Le fil de la série
+
+Cette première étape établit le socle probabiliste. La suite devra construire les autres niveaux sans les fusionner :
+
+1. **Dériver la borne variationnelle** : passer de l'évidence marginale à l'espérance d'énergie et à l'entropie ; comprendre le compromis entre précision et complexité.
+2. **Percevoir et apprendre** : distinguer mise à jour des croyances, apprentissage des paramètres et modification du modèle génératif ; situer le codage prédictif.
+3. **Agir pour explorer** : introduire l'énergie libre attendue, les politiques d'action, les préférences et la valeur épistémique.
+4. **Que prouve réellement le principe ?** : examiner les hypothèses, les modèles empiriques, les applications et les critiques de sa prétention à l'universalité.
+
+Ces chapitres ne seront pas quatre reformulations de la même idée. Ils répondront à des questions distinctes : comment approximer une inférence, comment apprendre un modèle, comment choisir une action et comment évaluer une théorie.
+
+## Ce que cette introduction n'établit pas
+
+La borne variationnelle est une identité mathématique sous les distributions définies plus haut. Elle ne prouve pas à elle seule que tout cerveau calcule explicitement cette quantité, que tout comportement biologique la minimise, ni que l'inférence active explique toute forme de cognition. Ces propositions exigent des modèles plus précis et des tests empiriques.
+
+Le principe est donc à aborder à deux niveaux : comme un outil formel pour construire et optimiser des modèles probabilistes, et comme un programme théorique plus large dont la portée explicative doit être examinée séparément.
+
+## Références
+
+- Friston (2010), [The free-energy principle: a unified brain theory?](https://doi.org/10.1038/nrn2787).
+- Parr, Pezzulo & Friston (2022), [A step-by-step tutorial on active inference and its application to empirical data](https://pmc.ncbi.nlm.nih.gov/articles/PMC8956124/).
+- [Principe de l’énergie libre — Wikipédia](https://fr.wikipedia.org/wiki/Principe_de_l'%C3%A9nergie_libre), consulté le 1 décembre 2026 ; utilisé comme point d'entrée encyclopédique, les formulations sont contrôlées auprès des sources scientifiques.
