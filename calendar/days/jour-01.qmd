@@ -13,20 +13,22 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 <nav class="story-route" aria-label="Les étapes de l'enquête">
 <a href="#exemple-engagement"><span>01</span><strong>L'exemple</strong></a>
 <a href="#donnees-portables"><span>02</span><strong>La portabilité</strong></a>
-<a href="#categories"><span>03</span><strong>Les catégories</strong></a>
-<a href="#capture-valeur"><span>04</span><strong>La capture</strong></a>
-<a href="#contrepoids"><span>05</span><strong>Les contrepoids</strong></a>
+<a href="#objectivite-mecanique"><span>03</span><strong>Les règles</strong></a>
+<a href="#categories"><span>04</span><strong>Les catégories</strong></a>
+<a href="#capture-valeur"><span>05</span><strong>Les métriques</strong></a>
+<a href="#prediction-intervention"><span>06</span><strong>Prédire et agir</strong></a>
+<a href="#contrepoids"><span>07</span><strong>Les contrepoids</strong></a>
 </nav>
 
 ## Point de départ et prolongements
 
 Cette enquête s'inspire fortement de l'article de C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), publié dans *Issues in Science and Technology* (Winter 2024). L'article fournit le cadre intellectuel initial : la portabilité des données a un coût contextuel ; les catégories organisent autant l'information qu'elles en écartent ; les métriques peuvent finir par remodeler les valeurs qu'elles étaient censées servir.
 
-Le texte ne cherche pas à résumer l'article ni à en reprendre simplement les exemples. Il transpose ses questions à d'autres situations — notamment la mesure de la desserte par les transports publics et le niveau de détail d'une nomenclature médicale — afin de montrer comment ces mécanismes interviennent dans des décisions ordinaires. Les exemples explicitement attribués à Nguyen restent signalés comme tels ; le scénario des transports est une illustration pédagogique, et non une étude de cas empirique.
+Le texte ne cherche pas à résumer l'article ni à en reprendre simplement les exemples. Il transpose ses questions à d'autres situations — notamment la mesure de la desserte par les transports publics et le calcul des délais aux urgences — afin de montrer comment ces mécanismes interviennent dans des décisions ordinaires. Les exemples explicitement attribués à Nguyen restent signalés comme tels ; les scénarios de transport et d'urgences sont des illustrations pédagogiques, et non des études de cas empiriques.
 
 La dette intellectuelle porte donc sur le cadre d'analyse et sur l'impulsion initiale. La sélection des situations, leur mise en relation avec les notions de mesure et de machine learning, ainsi que la progression pédagogique constituent le travail propre de cette enquête.
 
-> **Question de départ** — Une ville annonce que ses bus sont plus ponctuels. Les déplacements sont-ils pour autant devenus plus faciles pour tous les habitants ? La réponse dépend de ce que le taux de ponctualité mesure — et de ce qu’il ne mesure pas.
+> **Question de départ** — Si une œuvre retient longtemps son public, est-elle nécessairement bonne ? Et si ce n’est pas le cas, que mesure réellement un indicateur d'engagement ?
 
 ## Une œuvre est-elle bonne parce qu'on la regarde longtemps ? {#exemple-engagement}
 
@@ -65,7 +67,7 @@ La note n'est pas pour autant une mauvaise mesure. Si la question est de compare
 </figure>
 
 
-## Une règle reproductible est-elle nécessairement juste ?
+## Une règle reproductible est-elle nécessairement juste ? {#objectivite-mecanique}
 
 La standardisation ne concerne pas seulement les formats de données. Elle concerne aussi les procédures qui produisent les mesures.
 
@@ -98,6 +100,10 @@ Une catégorie n'est ni vraie ni fausse dans l'absolu. Elle est plus ou moins ad
 Le problème s'aggrave lorsque l'indicateur guide les décisions, les ressources et les comportements. Nguyen nomme *value capture* le processus par lequel des valeurs importantes sont capturées par des métriques institutionnelles, puis diluées ou déformées. ([Nguyen, « Metrics and values », lignes 98–100](https://issues.org/limits-of-data-nguyen/))
 
 Nguyen illustre cette tension avec Charity Navigator et l'usage public du ratio de frais généraux. Un ratio simple facilite la comparaison des associations, mais peut pénaliser une organisation qui investit dans l'expertise nécessaire à sa mission — par exemple un spécialiste des bactéries hydriques — ou dans une base de données interne permettant de suivre à long terme l'utilisation de ses équipements. Ces dépenses sont comptées comme des coûts internes, alors qu'elles peuvent améliorer l'efficacité réelle de l'action. L'indicateur rend une dimension visible et comparable, mais ne suffit pas à juger la qualité globale du travail d'une organisation. ([Nguyen, « Metrics and values », lignes 88–97](https://issues.org/limits-of-data-nguyen/))
+
+Un autre exemple, fictif mais plausible, permet de voir le rôle du dénominateur. Supposons qu'un service d'urgences publie le délai moyen entre l'arrivée et le premier examen médical, calculé uniquement pour les patients effectivement examinés. D'un mois à l'autre, ce délai passe de 42 à 30 minutes. Pris isolément, le résultat semble positif. Mais si, dans le même temps, la proportion de patients repartis sans avoir été examinés augmente de 3 % à 11 %, le premier indicateur ne décrit qu'une partie de l'expérience : les personnes qui ont attendu sans accéder aux soins ne figurent pas dans son calcul. Le délai moyen s'améliore parmi les patients examinés, tandis que l'accès global peut se dégrader.
+
+Le problème ne se résout pas en remplaçant un chiffre par un autre. Il faut publier ensemble des mesures complémentaires — délai, proportion de patients non examinés, distribution des temps d'attente et résultats par niveau d'urgence — puis vérifier que leurs définitions et leurs dénominateurs sont explicites. Cet exemple illustre un point général : avant d'interpréter une variation, il faut savoir exactement quelles observations entrent dans le calcul et lesquelles en sont exclues.
 
 Le même problème se pose dès qu'une institution doit définir la réussite. À l'université, obtenir un diplôme est observable ; apprendre à raisonner, gagner en autonomie, préserver sa santé ou construire des relations durables le sont beaucoup moins facilement. Ces dimensions comptent pourtant toutes dans l'idée que l'on peut se faire d'un parcours réussi. Réduire cette notion à un taux de diplomation ne constitue pas une découverte statistique : c'est un choix de définition.
 
@@ -156,7 +162,7 @@ Un indicateur change de statut lorsqu'il ne sert plus seulement à décrire, mai
 </figure>
 
 
-## Un score prédictif ne dit pas quelle action entreprendre
+## Un score prédictif ne dit pas quelle action entreprendre {#prediction-intervention}
 
 En machine learning, prédire un résultat ne dit pas comment le modifier. Un modèle peut estimer qu'un étudiant présente un risque élevé d'abandon et aider à repérer une situation à examiner. Mais une variable associée au risque n'est pas nécessairement une cause sur laquelle agir : modifier un prédicteur ne réduit pas automatiquement le risque.
 
@@ -178,7 +184,7 @@ Face à un indicateur, cinq questions permettent de commencer cet examen :
 
 Ces questions ne rendent pas une mesure parfaite ; elles précisent ce qu'elle établit et jusqu'où il est raisonnable de l'utiliser.
 
-Un taux de ponctualité peut s'améliorer alors que les bus restent trop rares le soir, que certains quartiers sont mal desservis ou que les correspondances demeurent impossibles. Ce n'est pas une raison pour renoncer au taux : il renseigne utilement sur la régularité des passages. C'est une raison pour ne pas lui faire dire davantage. Une mesure devient fiable pour la décision lorsqu'on sait précisément ce qu'elle décrit, ce qu'elle laisse de côté et quelles autres informations doivent la compléter.
+Reprenons enfin les transports publics. Un réseau peut afficher une ponctualité en hausse sans que les déplacements deviennent plus faciles : les bus peuvent rester trop rares le soir, certains quartiers mal desservis et les correspondances difficiles. La ponctualité renseigne sur la régularité des passages, pas sur l'accessibilité du réseau dans son ensemble. Pour décider d'une amélioration, il faut donc la compléter par des informations sur la fréquence, la couverture territoriale, les amplitudes horaires et les possibilités de correspondance. La bonne question n'est pas « quel indicateur résume tout ? », mais « quelles dimensions de la situation devons-nous observer ensemble pour prendre cette décision ? »
 
 ## Mettre l'analyse à l'épreuve {#atelier}
 
