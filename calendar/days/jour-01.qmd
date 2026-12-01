@@ -57,6 +57,30 @@ Gardons en tête une situation qui reviendra à la fin : une ville veut rendre s
 
 Nguyen rapporte la réponse d'un chercheur qui voulait entraîner une IA à produire de « bonnes œuvres » : la qualité artistique serait représentée par les heures d'engagement issues de données Netflix. L'anecdote ne décrit pas un classement de Netflix ; elle révèle un choix d'opérationnalisation. Une durée de visionnage mesure un comportement, pas la qualité d'une œuvre : émouvoir, instruire ou bouleverser ne revient pas nécessairement à retenir longtemps son public. ([Nguyen, ouverture](https://issues.org/limits-of-data-nguyen/))
 
+<figure class="story-hero" aria-label="Contraste entre la valeur visée et la mesure utilisée">
+  <div class="story-hero-top">
+    <span class="eyebrow">LE PREMIER DÉCALAGE</span>
+    <span class="status-pill">Proxy ≠ valeur</span>
+  </div>
+  <div class="story-hero-grid">
+    <div class="story-building">
+      <span class="building-label">CE QUE L'ON VEUT APPROCHER</span>
+      <strong>Qualité artistique</strong>
+      <span class="sensor-tag">Émotion · originalité · profondeur · beauté</span>
+    </div>
+    <div class="story-building flagged">
+      <span class="building-label">CE QUE L'ON OBSERVE</span>
+      <strong>Durée</strong>
+      <span class="sensor-tag">Temps de visionnage ou d'engagement</span>
+    </div>
+  </div>
+  <div class="story-hero-verdict">
+    <span>≠</span>
+    <span>Une mesure comportementale peut renseigner une dimension de la valeur sans la définir.</span>
+  </div>
+  <figcaption>Schéma conceptuel : il oppose le construit revendiqué à la variable effectivement observée. Il ne décrit pas un système réel de Netflix.</figcaption>
+</figure>
+
 La difficulté apparaît avant même le calcul : quelles observations recueillir, quelles différences conserver et quelle dimension retenir ? Nguyen distingue trois filtres : décontextualiser les observations, les classer dans des catégories et convertir des valeurs en métriques. Ils éclairent des choix récurrents ; ce cadre n'est pas une taxonomie universelle de la production de données ni une séquence obligatoire.
 
 <div class="editorial-note">Point de méthode — L'exemple Netflix est une anecdote rapportée par Nguyen. Il illustre un choix d'opérationnalisation ; il ne constitue ni une description du système de recommandation de Netflix ni une preuve empirique sur la qualité des œuvres.</div>
