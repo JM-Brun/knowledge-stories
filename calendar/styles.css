@@ -70,15 +70,14 @@ main.content, #quarto-content main { max-width: 76rem; }
 #quarto-content .diagram-scroll:focus-visible { outline: 2px solid var(--calendar-green); outline-offset: 3px; border-radius: 4px; }
 @media (max-width: 700px) {
   #quarto-content .diagram-scroll svg { min-width: 620px; }
-  /* The Day 1 diagrams are external SVG images, not inline <svg> elements.
-     Give them the same readable canvas and horizontal-scroll behavior. */
   #quarto-content figure.design-figure .diagram-scroll img { min-width: 620px; }
-}
-@media (max-width: 700px) {
-  /* Knowledge diagrams use 1080–1200 unit viewBoxes and 11px labels.
-     Preserve their native label scale and scroll horizontally instead of
-     shrinking the text to roughly 6px on a phone. */
-  #quarto-content figure.knowledge-diagram .diagram-scroll svg { min-width: 1200px; }
+  /* The three Day 1 diagrams retain their 11–13px labels and scroll inside
+     the keyboard-focusable region instead of being compressed on phones. */
+  #quarto-content figure.knowledge-diagram .diagram-scroll img {
+    width: 1200px;
+    min-width: 1200px;
+    max-width: none;
+  }
 }
 @media (max-width: 700px) {
   #quarto-content figure { margin: 1.4rem -.25rem; padding: .45rem; border-radius: 10px; }
@@ -508,16 +507,13 @@ main.content, #quarto-content main { max-width: 76rem; }
 }
 
 
-/* Day 1 diagrams are external SVG assets so Pandoc cannot lowercase the
-   case-sensitive SVG viewBox attribute while serializing raw inline SVG. */
+/* External SVG images preserve the case-sensitive viewBox attribute that
+   Pandoc lowercases when it serializes inline SVG inside raw HTML. */
 #quarto-content .diagram-scroll img {
   display: block;
   width: 100%;
   min-width: 0;
   height: auto;
-}
-@media (max-width: 700px) {
-  #quarto-content .diagram-scroll img { min-width: 620px; }
 }
 
 /* Day 1 — second editorial pass: reader predictions, evidence checkpoints,
