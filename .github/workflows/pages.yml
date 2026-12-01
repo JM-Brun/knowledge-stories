@@ -108,6 +108,18 @@ jobs:
           test -f dist/calendar/days/jour-01.html
           grep -Fq "Ce que les chiffres ne savent pas voir" dist/calendar/days/jour-01.html
           grep -Fq "The Limits of Data" dist/calendar/days/jour-01.html
+          # Day 1 diagrams must be external SVG images: raw inline SVG is
+          # serialized by Pandoc with a lowercased viewbox attribute.
+          for diagram in production-donnees construit-proxy-cible boucle-capture-valeur; do
+            asset="dist/calendar/assets/jour-01/$diagram.svg"
+            test -f "$asset"
+            grep -Fq 'viewBox=' "$asset"
+            grep -Fq "assets/jour-01/$diagram.svg" dist/calendar/days/jour-01.html
+          done
+          if grep -Eiq '<svg[^>]*viewbox=' dist/calendar/days/jour-01.html; then
+            echo "ERROR: Day 1 contains inline SVG with a case-damaged viewbox attribute." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           # Day 1 exercise: generated route, return link and revealable correction.
           exercise_html="dist/calendar/exercices/jour-01.html"
           test -f "$exercise_html"
