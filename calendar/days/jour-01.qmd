@@ -4,7 +4,7 @@ subtitle: "Jour 1 · Pourquoi rendre le monde mesurable, c'est aussi choisir ce 
 description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté."
 ---
 
-> **Environ 18 minutes** — Comprendre pourquoi la portabilité des données a un coût, comment les catégories filtrent l'information et pourquoi un indicateur peut finir par remplacer la valeur qu'il devait représenter.
+> **Environ 20 minutes** — Comprendre pourquoi la portabilité des données a un coût, comment les catégories filtrent l'information et pourquoi un indicateur peut finir par remplacer la valeur qu'il devait représenter.
 >
 > **Prérequis** — Aucun. Les notions de donnée, d'indicateur, de proxy et de cible de modèle sont introduites dans le récit.
 >
