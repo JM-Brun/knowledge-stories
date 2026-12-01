@@ -39,6 +39,7 @@ const karatsubaSeriesRoles: Record<string, string> = {
 };
 
 const freeEnergySeriesRoles: Record<string, string> = {
+  "cerveau-predit-perception-energie-libre": "Comprendre la surprise",
   "energie-libre-intuition-et-surprise": "Comprendre la surprise",
   "energie-libre-borne-variationnelle": "Dériver la borne variationnelle",
   "inference-perception-apprentissage": "Relier perception et apprentissage",
