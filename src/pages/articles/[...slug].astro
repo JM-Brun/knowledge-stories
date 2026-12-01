@@ -15,6 +15,7 @@ const sections = headings.filter(({ depth }) => depth === 2);
 const seriesTitles = {
   "multiplication-karatsuba": "Multiplication de Karatsuba",
   "paradoxe-des-jumeaux": "Paradoxe des jumeaux",
+  "energie-libre-et-inference-active": "Énergie libre et inférence active",
 } as const;
 const seriesArticles = article.data.series
   ? (await getCollection("articles", ({ data }) => data.status === "published" && data.series === article.data.series))
