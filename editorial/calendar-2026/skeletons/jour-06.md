@@ -4,7 +4,7 @@ day: 6
 calendar: "2026"
 status: "skeleton"
 readingTimeTarget: "12–18 min"
-canonicalConcept: "Corrélation et causalité (`correlation-and-causation`) — concept canonique à relire"
+canonicalConcept: "Corrélation et causalité (`correlation-and-causation`) — concept Wiki Knowledge existant, statut draft au 2026-12-01"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -16,14 +16,14 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 - Cible : 7 à 20 minutes de lecture réelle ; enrichir par un raisonnement ou fusionner si le noyau reste inférieur à 7 minutes, hiérarchiser ou scinder au-delà de 20 minutes sans perte d'information.
 - Le concept canonique est la source de vérité ; ne pas recopier sa page. Les liens internes ci-dessous sont des repères de travail, jamais une dépendance du futur article public.
 - Knowledge Stories reste généraliste. Les exemples principaux sont non-LLM ; tokenisation, embeddings, attention/QKV, Transformers et génération autorégressive restent dans LLM Lab.
-- Ne pas inventer de source, de chiffre, de statut de concept ou de résultat. Les références listées sont des pistes à vérifier avant rédaction.
+- Ne pas inventer de source, de chiffre, de statut de concept ou de résultat. Les références bibliographiques et localisateurs consignés en section 10 ont été vérifiés ; la pertinence de chaque citation devra encore être contrôlée pendant la rédaction.
 - La progression du calendrier est éditoriale : les connexions ne sont pas automatiquement des prérequis.
 - Chaque article doit rester autonome et expliquer les hypothèses, notations, unités, limites et implications pratiques.
 
 ## État
 
-- [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
-- [ ] Sources primaires et références vérifiées.
+- [x] Concept canonique `correlation-and-causation` repéré dans Wiki Knowledge ; statut `draft`, donc référence de travail et non dépendance publiée.
+- [x] Références bibliographiques et localisateurs de base vérifiés ; rattachement précis des affirmations à chaque source à finaliser dans l’article.
 - [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
 - [ ] Angle distinctif et contribution pédagogique formulés.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
@@ -60,7 +60,7 @@ L'article ne doit pas s'arrêter à la morale « corrélation n'est pas causalit
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** paradoxe de Simpson, agrégation et stratification, reliés au concept canonique « Corrélation et causalité » (`correlation-and-causation`).
+**Concept pivot :** paradoxe de Simpson, agrégation et stratification. Le concept Wiki Knowledge « Corrélation et causalité » (`correlation-and-causation`, statut `draft` au 2026-12-01) fournit un cadre connexe pour association, résultats potentiels et hypothèses d’identification ; il ne définit pas le paradoxe de Simpson et ne doit pas être présenté comme une dépendance publiée.
 
 **Notions indispensables :**
 - taux conditionnel et taux marginal ;
@@ -165,13 +165,15 @@ La correction devra montrer les calculs et distinguer explicitement conclusion d
 
 Ces renvois sont facultatifs. L'article doit définir lui-même les termes nécessaires.
 
-## 10. Sources à vérifier
+## 10. Sources vérifiées et portée des citations
 
-- Hernán & Robins, *Causal Inference: What If* : confounding, exchangeability, standardization et DAGs ; relever les chapitres et sections exacts.
-- Simpson (1951), « The Interpretation of Interaction in Contingency Tables » : source historique du phénomène ; vérifier la référence bibliographique.
-- Une référence pédagogique/statistique sur l'agrégation des taux et le paradoxe de Simpson, à sélectionner après comparaison avec les sources canoniques.
+- **Simpson (1951)** — E. H. Simpson, “The Interpretation of Interaction in Contingency Tables”, *Journal of the Royal Statistical Society: Series B*, 13(2), 238–241. DOI : https://doi.org/10.1111/j.2517-6161.1951.tb00088.x ; notice éditeur : https://academic.oup.com/jrsssb/article/13/2/238/7026675. Cette contribution historique traite de l’interprétation de l’interaction dans les tableaux de contingence 2×2×2 et met en garde contre une lecture mécanique des tableaux conditionnels. Ne pas lui attribuer seule la définition pédagogique moderne du « paradoxe de Simpson », ni l’exemple numérique construit ici.
 
-Pour chaque source retenue, noter l'édition/version, le localisateur exact et les affirmations soutenues. L'exemple numérique construit ne doit pas être attribué à une source externe.
+- **Hernán & Robins (2020)** — *Causal Inference: What If*, version PDF consultée du 2 janvier 2024 : https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/01/hernanrobins_WhatIf_2jan24.pdf ; page officielle : https://miguelhernan.org/whatifbook. Localisateurs imprimés : §2.3 « Standardization », pp. 19–20, pour la moyenne des risques conditionnels selon la distribution de la population cible ; §§3.1–3.4, pp. 27–33, pour les conditions d’identification, l’échangeabilité, la positivité et la cohérence. Utiliser ces sections pour qualifier les limites de l’interprétation causale ; la standardisation descriptive ne suffit pas à elle seule à identifier un effet.
+
+- **Greenland, Pearl & Robins (1999)** — “Causal Diagrams for Epidemiologic Research”, *Epidemiology*, 10(1), 37–48. DOI : https://doi.org/10.1097/00001648-199901000-00008 ; PMID : https://pubmed.ncbi.nlm.nih.gov/9888278/ ; copie consultable : https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/7/36891/files/2020/01/Greenland-Pearl-and-Robins-1999.pdf. Localisateurs utiles : pp. 40–43 sur chemins ouverts, causes communes et ajustement ; p. 43, figure 6 et texte associé, pour l’ajustement sur un effet commun/collider. Cette source soutient le raisonnement par DAG et la réserve contre l’ajustement automatique.
+
+Pour la rédaction, associer chaque affirmation à un localisateur précis et vérifier le contexte dans le texte intégral. L’exemple numérique construit ne doit pas être attribué à une source externe.
 
 ## 11. Plan d'article pressenti
 
