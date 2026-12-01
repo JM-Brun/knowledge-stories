@@ -134,9 +134,9 @@ Ne pas créer une page canonique par terme extrait. La synthèse porte le modèl
 | Observation et mesure | Réutiliser `data-observation-and-measurement` | fondement de → décontextualisation |
 | Décontextualisation | Garder comme mécanisme dans la synthèse | facilite → portabilité ; réduit → sensibilité au contexte |
 | Objectivité mécanique | Garder comme notion liée à la décontextualisation | favorise → reproductibilité ; ne garantit pas → exactitude |
-| Classification statistique (CONCEPT-002) | Lien de contraste seulement | distinction avec → politique des catégories |
+| Régression logistique | Lien de contraste seulement ; modèle statistique prédictif distinct de la classification institutionnelle | distinction avec → politique des catégories |
 | Politique des systèmes de classification | Garder dans la synthèse en attendant des sources primaires | sélectionne → distinctions mémorisées |
-| Métriques de classification / évaluation ML (CONCEPT-004, CONCEPT-006) | Réutiliser sans les confondre avec la valeur sociale visée | mesure → propriété opérationnelle du modèle |
+| Calibration probabiliste, métriques de classification et évaluation des LLM | Hors du modèle conceptuel de Nguyen ; notions techniques distinctes, à ne mobiliser qu'en contrepoint si nécessaire | Aucun lien canonique direct avec la politique des catégories ou la capture des valeurs |
 | Validité de construit / proxy | Relier aux pages mesure et évaluation ; vérifier avant nouvelle page | approxime → construit |
 | Value capture | Garder dans la synthèse jusqu'à ingestion complémentaire | transforme → définition pratique de la valeur |
 | Pluralisme méthodologique | Conclusion transversale, pas de page autonome immédiate | complète / met en tension → méthodes quantitatives |
@@ -249,3 +249,16 @@ La séparation des métadonnées est volontaire et doit être préservée :
 La chaîne de traçabilité est donc : **source primaire Nguyen + source complémentaire Fazelpour & Danks → synthèse documentaire Wiki Knowledge → blueprint pédagogique → page publiée du jour 1**. La synthèse Wiki Knowledge pointe désormais vers la page publiée ; le blueprint conserve la justification éditoriale et les relations utiles. Les liens conceptuels canoniques restent dans Wiki Knowledge.
 
 Le fichier `calendar/data/README.md` confirme que le manifeste est un contrat public minimal de publication et de navigation, distinct de l'ontologie. Le gabarit `calendar/templates/day-template.qmd` confirme que le front matter public reste éditorial et que les identifiants et relations conceptuelles vivent dans Wiki Knowledge. Il ne faut donc pas ajouter arbitrairement `sources`, `concepts` ou des identifiants privés au manifeste ou au front matter de la page.
+
+
+## 14. Revue comparative de la modélisation source et de la story
+
+La modélisation de Nguyen dans Wiki Knowledge doit rester fidèle à l'architecture argumentative de l'article original : décontextualisation et portabilité, politique des classifications, métriques et valeurs, puis pluralisme méthodologique. La synthèse ajoute une reconstruction explicative en trois filtres, une chaîne de production des données et une boucle de *value capture*. Ces schémas sont des outils de synthèse et d'enseignement ; ils ne doivent pas être attribués à Nguyen comme des modèles formels qu'il aurait lui-même proposés.
+
+La distinction entre classification institutionnelle et classification statistique est essentielle pour un lectorat data/ML. Chez Nguyen, la classification désigne d'abord le choix institutionnel des catégories qui déterminent ce qui sera enregistré, regroupé ou oublié. La régression logistique, les métriques de classification et la calibration probabiliste relèvent d'autres problèmes techniques. Elles peuvent fournir des contrepoints, mais ne sont pas des concepts canoniques directement mobilisés pour représenter la politique des catégories.
+
+La story reprend le cas de la métrique publique de Charity Navigator : le ratio de frais généraux peut rendre les organisations comparables, mais risque de pénaliser des investissements internes utiles à leur mission. Cet exemple renforce le propos de Nguyen sur la tension entre indicateur public simple et jugement expert. Il ne faut pas en déduire que tout indicateur de frais généraux est inutile ou que toutes les organisations sont affectées de la même façon.
+
+Fazelpour et Danks complètent Nguyen sur la pluralité des objectifs institutionnels, la spécification des cibles et la distinction entre prédiction et intervention. Les détails relatifs aux administrateurs, à la santé mentale et à l'expérience sociale restent attribués à Nguyen lorsqu'ils ne sont pas explicitement corroborés par la revue primaire consultée.
+
+La page publique ne doit pas reprendre les identifiants internes du Wiki. Les noms des notions suffisent dans le blueprint ; les identifiants canoniques, relations et preuves restent gérés dans Wiki Knowledge.
