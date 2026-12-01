@@ -4,11 +4,27 @@ subtitle: "Jour 1 · Pourquoi rendre le monde mesurable, c'est aussi choisir ce 
 description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté."
 ---
 
-> **Environ 15 minutes** — Comprendre ce que la mise en données rend comparable, ce que les catégories écartent et comment un indicateur peut finir par remplacer la valeur qu'il devait représenter.
->
-> **Prérequis** — Aucun. Les notions de donnée, d'indicateur, de proxy et de cible de modèle sont introduites dans le récit.
->
-> **À la fin** — Vous saurez distinguer décontextualisation, classification et métrique, différencier construit, proxy et cible d'apprentissage, et formuler les questions nécessaires avant d'utiliser un score pour décider.
+<div class="story-meta" aria-label="Repères de lecture">
+  <span>Jour 01 · Mesure et décision</span>
+  <span>14 min de lecture</span>
+  <span>Sans prérequis</span>
+  <span>Data science · Épistémologie</span>
+</div>
+
+<div class="story-promise">
+  <strong>Une mesure peut être exacte et pourtant répondre à la mauvaise question.</strong>
+  <p>En suivant le parcours d'un indicateur — de l'observation à la décision — vous verrez comment le contexte se perd, comment les catégories rendent certaines réalités invisibles et comment un proxy peut finir par définir le succès qu'il devait seulement représenter.</p>
+</div>
+
+<div class="story-question">
+  <span class="story-question-mark" aria-hidden="true">?</span>
+  <div>
+    **La question directrice**
+    <p>Si un indicateur s'améliore, la valeur que nous cherchons à améliorer progresse-t-elle nécessairement avec lui ?</p>
+  </div>
+</div>
+
+> **À la fin** — Vous saurez distinguer décontextualisation, classification et métrique ; différencier construit, variable observée, proxy et cible d'apprentissage ; et auditer les limites d'un score avant de l'utiliser pour décider.
 
 <nav class="story-route" aria-label="Les étapes de l'enquête">
 <a href="#exemple-engagement"><span>01</span><strong>L'exemple</strong></a>
@@ -20,19 +36,54 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 <a href="#contrepoids"><span>07</span><strong>Les contrepoids</strong></a>
 </nav>
 
-## Point de départ et prolongements
+## L'idée en une minute
 
-Cette enquête prend pour point de départ l'article de C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), publié dans *Issues in Science and Technology* (Winter 2024). J'en reprends le cadre d'analyse — portabilité, catégories et métriques — mais pas seulement les exemples. Les situations des transports publics et des urgences sont des prolongements pédagogiques originaux, fictifs et non des études empiriques. La progression et les liens avec le machine learning sont également développés ici.
+Une donnée n'est jamais le phénomène lui-même : c'est une représentation construite pour un usage. Trois opérations structurent sa mise en données ; leurs résultats peuvent ensuite orienter les décisions :
 
-> **Question de départ** — Si une œuvre retient longtemps son public, est-elle nécessairement bonne ? Et si ce n’est pas le cas, que mesure réellement un indicateur d'engagement ?
->
-> Gardons en tête une seconde situation, qui reviendra à la fin : une ville veut rendre son réseau de bus « plus performant ». Selon qu'elle mesure la ponctualité, la fréquence ou l'accès aux destinations, elle ne décrira ni le même problème ni les mêmes progrès.
+<div class="story-insight">
+  <div class="insight-pair">
+    <div><strong class="insight-positive">1 · Décontextualiser</strong><p>Rendre une observation portable facilite sa circulation, mais retire une partie de son contexte.</p></div>
+    <div><strong class="insight-positive">2 · Classer</strong><p>Les catégories rendent les situations comptables, mais fixent les différences qui resteront visibles.</p></div>
+    <div><strong class="insight-positive">3 · Mesurer</strong><p>Un indicateur rend une dimension comparable, sans représenter toute la valeur visée.</p></div>
+    <div><strong class="insight-bad">4 · Décider</strong><p>Quand la mesure devient une cible, les comportements peuvent s'adapter à ce qui est compté.</p></div>
+  </div>
+</div>
+
+Cette enquête prend pour point de départ l'article de C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), publié dans *Issues in Science and Technology* (Winter 2024). Elle reprend son cadre d'analyse — portabilité, catégories et métriques — puis le prolonge par des cas pédagogiques fictifs et des connexions avec le machine learning.
+
+Gardons en tête une situation qui reviendra à la fin : une ville veut rendre son réseau de bus « plus performant ». Selon qu'elle mesure la ponctualité, la fréquence ou l'accès aux destinations, elle ne décrira ni le même problème ni les mêmes progrès.
 
 ## Une œuvre est-elle bonne parce qu'on la regarde longtemps ? {#exemple-engagement}
 
 Nguyen rapporte la réponse d'un chercheur qui voulait entraîner une IA à produire de « bonnes œuvres » : la qualité artistique serait représentée par les heures d'engagement issues de données Netflix. L'anecdote ne décrit pas un classement de Netflix ; elle révèle un choix d'opérationnalisation. Une durée de visionnage mesure un comportement, pas la qualité d'une œuvre : émouvoir, instruire ou bouleverser ne revient pas nécessairement à retenir longtemps son public. ([Nguyen, ouverture](https://issues.org/limits-of-data-nguyen/))
 
+<figure class="story-hero" aria-label="Contraste entre la valeur visée et la mesure utilisée">
+  <div class="story-hero-top">
+    <span class="eyebrow">LE PREMIER DÉCALAGE</span>
+    <span class="status-pill">Proxy ≠ valeur</span>
+  </div>
+  <div class="story-hero-grid">
+    <div class="story-building">
+      <span class="building-label">CE QUE L'ON VEUT APPROCHER</span>
+      <strong>Qualité artistique</strong>
+      <span class="sensor-tag">Émotion · originalité · profondeur · beauté</span>
+    </div>
+    <div class="story-building flagged">
+      <span class="building-label">CE QUE L'ON OBSERVE</span>
+      <strong>Durée</strong>
+      <span class="sensor-tag">Temps de visionnage ou d'engagement</span>
+    </div>
+  </div>
+  <div class="story-hero-verdict">
+    <span>≠</span>
+    <span>Une mesure comportementale peut renseigner une dimension de la valeur sans la définir.</span>
+  </div>
+  <figcaption>Schéma conceptuel : il oppose le construit revendiqué à la variable effectivement observée. Il ne décrit pas un système réel de Netflix.</figcaption>
+</figure>
+
 La difficulté apparaît avant même le calcul : quelles observations recueillir, quelles différences conserver et quelle dimension retenir ? Nguyen distingue trois filtres : décontextualiser les observations, les classer dans des catégories et convertir des valeurs en métriques. Ils éclairent des choix récurrents ; ce cadre n'est pas une taxonomie universelle de la production de données ni une séquence obligatoire.
+
+<div class="editorial-note">Point de méthode — L'exemple Netflix est une anecdote rapportée par Nguyen. Il illustre un choix d'opérationnalisation ; il ne constitue ni une description du système de recommandation de Netflix ni une preuve empirique sur la qualité des œuvres.</div>
 
 ## Pourquoi transformer le monde en nombres ? {#donnees-portables}
 
@@ -61,6 +112,13 @@ La portabilité suppose de décontextualiser les observations : une donnée port
 <figcaption>Schéma de lecture, pas pipeline universel. Les trois filtres peuvent intervenir à différents moments et se renforcer mutuellement. Les décisions peuvent aussi rétroagir sur les pratiques, les observations et les catégories qui alimenteront les mesures suivantes.</figcaption>
 </figure>
 
+<details class="story-pause">
+<summary>Arrêt sur image — qu'est-ce qui disparaît quand une appréciation devient une note ?</summary>
+<div class="pause-content">
+<p>La note rend les copies comparables et permet de calculer une moyenne. Elle ne conserve généralement ni les objectifs propres à l'étudiant, ni les commentaires détaillés, ni le contexte dans lequel le travail a été produit.</p>
+<p>La bonne question n'est pas de choisir entre note et commentaire : c'est de savoir quelle décision la note peut raisonnablement soutenir, et quelles informations doivent l'accompagner.</p>
+</div>
+</details>
 
 ## Une règle reproductible est-elle nécessairement juste ? {#objectivite-mecanique}
 
@@ -84,6 +142,14 @@ La classification ne range donc pas seulement une réalité préexistante : elle
 
 Une catégorie est adaptée — ou non — à une question, une population et une décision. L'enjeu n'est pas de supprimer les classifications, mais de rendre leurs choix visibles et d'identifier leurs angles morts.
 
+<details class="story-pause">
+<summary>À vous de choisir — comment classer une demande qui concerne à la fois le logement et la santé ?</summary>
+<div class="pause-content">
+<p>Forcer une catégorie unique simplifie le comptage, mais efface une partie de la situation. Autoriser plusieurs étiquettes, distinguer un motif principal des motifs associés ou conserver un champ de contexte sont des compromis possibles.</p>
+<p>Chaque option a un coût : complexité de saisie, règles de comptage, catégories qui se chevauchent. Il faut donc documenter le choix plutôt que supposer qu'une nomenclature est neutre.</p>
+</div>
+</details>
+
 ## Quand l'indicateur devient la définition du succès {#capture-valeur}
 
 Le risque augmente quand l'indicateur guide les décisions et les ressources. Nguyen appelle *value capture* la réduction de valeurs complexes à des métriques institutionnelles qui finissent par les déformer. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
@@ -93,6 +159,14 @@ Nguyen prend l'exemple de Charity Navigator et du ratio de frais généraux. Cet
 Un autre exemple, fictif mais plausible, permet de voir le rôle du dénominateur. Supposons qu'un service d'urgences publie le délai moyen entre l'arrivée et le premier examen médical, calculé uniquement pour les patients effectivement examinés. D'un mois à l'autre, ce délai passe de 42 à 30 minutes. Pris isolément, le résultat semble positif. Mais si, dans le même temps, la proportion de patients repartis sans avoir été examinés augmente de 3 % à 11 %, le premier indicateur ne décrit qu'une partie de l'expérience : les personnes qui ont attendu sans accéder aux soins ne figurent pas dans son calcul. Le délai moyen s'améliore parmi les patients examinés, tandis que l'accès global peut se dégrader.
 
 Pour interpréter le résultat, il faut au minimum publier le délai avec la proportion de patients non examinés, la distribution des attentes et les résultats par niveau d'urgence. Définitions et dénominateurs doivent être explicites : avant d'interpréter une variation, demandons quelles observations entrent dans le calcul — et lesquelles en sont exclues.
+
+<details class="story-pause">
+<summary>Vérification — le délai moyen baisse, mais qui n'est plus dans le calcul ?</summary>
+<div class="pause-content">
+<p>Les patients repartis sans examen sont exclus du délai moyen calculé parmi les patients examinés. Une baisse de la moyenne peut donc coexister avec une dégradation de l'accès aux soins.</p>
+<p>Il faut suivre simultanément le délai, la part de patients non examinés et la distribution des attentes. Une moyenne isolée ne suffit pas à décrire le service rendu.</p>
+</div>
+</details>
 
 À l'université, obtenir un diplôme est observable ; apprendre à raisonner, gagner en autonomie ou préserver sa santé l'est moins facilement. Réduire la réussite à un taux de diplomation est donc un choix de définition, pas une découverte statistique.
 
@@ -153,6 +227,14 @@ Lorsque l'indicateur conditionne les moyens ou les récompenses, les équipes on
 
 En machine learning, prédire n'est pas expliquer comment agir. Un score peut repérer un étudiant exposé à un risque d'abandon, mais les variables prédictives ne sont pas nécessairement des causes : les modifier ne réduit pas automatiquement le risque.
 
+<details class="story-pause">
+<summary>Question de méthode — un score de risque élevé indique-t-il quelle aide sera efficace ?</summary>
+<div class="pause-content">
+<p>Non. Le score estime un risque selon les régularités apprises dans les données. Il ne compare pas, à lui seul, ce qui arriverait au même étudiant avec ou sans accompagnement.</p>
+<p>Évaluer une aide exige de définir l'intervention et son résultat, puis de construire une comparaison causale crédible — par exemple un essai randomisé lorsque c'est éthique et faisable, ou un dispositif quasi expérimental justifié.</p>
+</div>
+</details>
+
 De plus, une décision fondée sur le score peut transformer les comportements et les données futures. Le modèle participe alors à la situation qu'il mesure. Pour passer de la prédiction à l'intervention, il faut une hypothèse causale, une action définie et une évaluation de ses effets. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
 
 ## Réintroduire ce que les chiffres ne montrent pas {#contrepoids}
@@ -170,6 +252,16 @@ Face à un indicateur, cinq questions permettent de commencer cet examen :
 Ces questions ne rendent pas une mesure parfaite ; elles délimitent ce qu'elle permet d'affirmer.
 
 Reprenons le réseau de bus annoncé au début. Il peut gagner en ponctualité sans devenir plus accessible : fréquence insuffisante le soir, quartiers mal desservis ou correspondances difficiles. La ponctualité mesure la régularité des passages, pas l'accès effectif aux destinations. Le bon indicateur dépend donc de la question : fréquence, couverture territoriale, amplitudes horaires et correspondances peuvent être tout aussi décisives.
+
+<div class="story-conclusion">
+  <span class="eyebrow">Le résultat de l'enquête</span>
+  <p class="conclusion-line">Un indicateur n'est pas une définition de la réalité. C'est une réponse partielle à une question qu'il faut rendre explicite.</p>
+  <ul>
+    <li>Interpréter une mesure exige de connaître ce qu'elle inclut et ce qu'elle laisse hors champ.</li>
+    <li>Un proxy peut être utile sans être équivalent au construit qu'il représente.</li>
+    <li>Quand une métrique devient une cible, il faut surveiller les comportements et les effets qu'elle induit.</li>
+  </ul>
+</div>
 
 ## Mettre l'analyse à l'épreuve {#atelier}
 

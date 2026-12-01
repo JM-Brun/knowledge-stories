@@ -46,7 +46,7 @@ Cette phrase est une intuition de départ, pas encore une explication. Pour comp
 Un modèle probabiliste attribue une probabilité aux observations qu’il pourrait produire. Si une observation (o) reçoit une faible probabilité (p(o)), sa **surprise** est élevée :
 
 \[
-\mathcal{S}(o)=-\log p(o).
+\mathcal&#123;S&#125;(o)=-\log p(o).
 \]
 
 La surprise est donc une quantité associée à une observation particulière, relativement à un modèle. Elle n’est ni une émotion, ni une mesure universelle de l’inattendu : elle dépend des probabilités que le modèle attribue aux événements.
@@ -54,7 +54,7 @@ La surprise est donc une quantité associée à une observation particulière, r
 L’**entropie**, elle, est une surprise moyenne sous une distribution :
 
 \[
-H(O)=\mathbb{E}_{p(o)}[-\log p(o)].
+H(O)=\mathbb&#123;E&#125;_&#123;p(o)&#125;[-\log p(o)].
 \]
 
 Une observation rare peut être très surprenante ; l’entropie décrit l’incertitude moyenne avant de savoir quelle observation sera réalisée. Confondre les deux revient à confondre un résultat particulier et une moyenne sur les résultats possibles.
@@ -66,7 +66,7 @@ Nos sensations ne donnent pas directement accès à leurs causes. Un modèle gé
 Le modèle conjoint (p(o,s)) permet de calculer, en principe, la distribution a posteriori :
 
 \[
-p(s\mid o)=\frac{p(o,s)}{p(o)}.
+p(s\mid o)=\frac&#123;p(o,s)&#125;&#123;p(o)&#125;.
 \]
 
 Cette distribution exprime ce que l’observation change dans nos croyances sur sa cause. Mais le calcul exact peut être difficile, notamment lorsque les états latents sont nombreux ou continus. L'inférence variationnelle remplace alors le posterior par une distribution plus maniable (q(s)), choisie dans une famille paramétrique.
@@ -78,13 +78,13 @@ C’est ici qu’apparaît l’énergie libre variationnelle.
 Pour une observation (o) fixée, définissons :
 
 \[
-F[q;o]=\mathbb{E}_{q(s)}[-\log p(o,s)]-H[q].
+F[q;o]=\mathbb&#123;E&#125;_&#123;q(s)&#125;[-\log p(o,s)]-H[q].
 \]
 
 Cette expression combine deux contributions : le coût moyen attribué par le modèle conjoint aux causes et observations, et l’entropie de la distribution approximative. Elle peut aussi s’écrire :
 
 \[
-F[q;o]=-\log p(o)+D_{\mathrm{KL}}\big(q(s)\,\|\,p(s\mid o)\big).
+F[q;o]=-\log p(o)+D_&#123;\mathrm&#123;KL&#125;&#125;\big(q(s)\,\Vert\,p(s\mid o)\big).
 \]
 
 La divergence de Kullback–Leibler est toujours positive ou nulle. Il en découle :
