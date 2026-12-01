@@ -95,20 +95,7 @@ La portabilité suppose de décontextualiser les observations : une donnée port
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : étapes de production des données">
-<svg viewBox="0 0 1080 205" width="100%" role="img" aria-labelledby="p-title p-desc" xmlns="http://www.w3.org/2000/svg">
-<title id="p-title">La production de données transforme la réalité en information comparable</title>
-<desc id="p-desc">La représentation passe de situations locales à des données portables, des catégories, des métriques, des agrégats et des décisions. Les opérations peuvent se chevaucher et les décisions rétroagir sur les observations futures.</desc>
-<defs><marker id="p-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#587565" stroke-width="1.3"/></marker></defs>
-<g font-family="system-ui,sans-serif">
-<g transform="translate(8 20)"><rect width="164" height="140" rx="9" fill="#eef4ef" stroke="#789b84"/><text x="82" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#244637">Réalité locale</text><text x="10" y="56" font-size="11" fill="#315d49">Gain : contexte riche</text><text x="10" y="103" font-size="11" fill="#8a4c32">Filtré : —</text></g>
-<g transform="translate(188 20)"><rect width="164" height="140" rx="9" fill="#eef4ef" stroke="#789b84"/><text x="82" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#244637">Donnée portable</text><text x="10" y="56" font-size="11" fill="#315d49">Gain : échange facile</text><text x="10" y="103" font-size="11" fill="#8a4c32">Filtré : contexte local</text></g>
-<g transform="translate(368 20)"><rect width="164" height="140" rx="9" fill="#eef4ef" stroke="#789b84"/><text x="82" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#244637">Catégories</text><text x="10" y="56" font-size="11" fill="#315d49">Gain : cas classables</text><text x="10" y="103" font-size="11" fill="#8a4c32">Filtré : écarts internes</text></g>
-<g transform="translate(548 20)"><rect width="164" height="140" rx="9" fill="#eef4ef" stroke="#789b84"/><text x="82" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#244637">Métriques</text><text x="10" y="56" font-size="11" fill="#315d49">Gain : suivi mesurable</text><text x="10" y="103" font-size="11" fill="#8a4c32">Filtré : hors-score</text></g>
-<g transform="translate(728 20)"><rect width="164" height="140" rx="9" fill="#eef4ef" stroke="#789b84"/><text x="82" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#244637">Agrégation</text><text x="10" y="56" font-size="11" fill="#315d49">Gain : comparaison</text><text x="10" y="103" font-size="11" fill="#8a4c32">Filtré : écarts locaux</text></g>
-<g transform="translate(908 20)"><rect width="164" height="140" rx="9" fill="#e5eee8" stroke="#587565" stroke-width="1.5"/><text x="82" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#244637">Décision</text><text x="10" y="56" font-size="11" fill="#315d49">Gain : action coordonnée</text><text x="10" y="103" font-size="11" fill="#8a4c32">Filtré : cas atypiques</text></g>
-<g stroke="#587565" stroke-width="1.8" fill="none" marker-end="url(#p-arrow)"><path d="M173 90 H183"/><path d="M353 90 H363"/><path d="M533 90 H543"/><path d="M713 90 H723"/><path d="M893 90 H903"/><path d="M990 164 V178 H270 V164"/></g>
-<text x="630" y="198" text-anchor="middle" font-size="10" fill="#587565">Les décisions peuvent modifier les observations et les catégories futures.</text>
-</g></svg></div>
+<img src="../assets/jour-01/production-donnees.svg" alt="Schéma du passage des situations locales aux données portables, catégories, métriques, agrégats et décisions, avec une boucle de rétroaction."></div>
 <figcaption>Schéma de lecture, pas pipeline universel. Les trois filtres peuvent intervenir à différents moments et se renforcer mutuellement. Les décisions peuvent aussi rétroagir sur les pratiques, les observations et les catégories qui alimenteront les mesures suivantes.</figcaption>
 </figure>
 
@@ -186,18 +173,7 @@ Pour ne pas confondre ces choix, distinguons maintenant quatre objets. Ils peuve
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
-<svg viewBox="0 0 1200 190" width="100%" role="img" aria-labelledby="c-title c-desc" xmlns="http://www.w3.org/2000/svg">
-<title id="c-title">Du construit à la cible individuelle du modèle</title>
-<desc id="c-desc">Quatre objets distincts : la réussite éducative comme construit, le statut individuel d'obtention du diplôme comme variable observée, ce statut utilisé comme proxy partiel de réussite, puis le statut d'obtention du diplôme comme cible d'apprentissage. Le modèle peut produire une probabilité estimée ; le taux de diplomation est l'agrégation des statuts à l'échelle d'une cohorte.</desc>
-<defs><marker id="c-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#587565" stroke-width="1.3"/></marker></defs>
-<g font-family="system-ui,sans-serif">
-<rect x="10" y="20" width="270" height="115" rx="10" fill="#e9f1eb" stroke="#789b84" stroke-width="1.5"/><text x="145" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#244637">Construit / valeur</text><text x="145" y="76" text-anchor="middle" font-size="13" fill="#244637">Réussite éducative</text><text x="145" y="102" text-anchor="middle" font-size="11" fill="#315d49">Concept multidimensionnel</text>
-<rect x="310" y="20" width="270" height="115" rx="10" fill="#eef2f8" stroke="#8195b5" stroke-width="1.5"/><text x="445" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#344b6b">Variable observée</text><text x="445" y="76" text-anchor="middle" font-size="13" fill="#344b6b">Diplôme obtenu ?</text><text x="445" y="102" text-anchor="middle" font-size="11" fill="#425d7e">Oui / non, par étudiant</text>
-<rect x="610" y="20" width="270" height="115" rx="10" fill="#f7f0e5" stroke="#b48b52" stroke-width="1.5"/><text x="745" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#654b2b">Proxy retenu</text><text x="745" y="76" text-anchor="middle" font-size="13" fill="#654b2b">Diplomation</text><text x="745" y="102" text-anchor="middle" font-size="11" fill="#765d3d">Indice partiel de réussite</text>
-<rect x="910" y="20" width="270" height="115" rx="10" fill="#eee9f8" stroke="#9c8ac2" stroke-width="1.5"/><text x="1045" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="#51416f">Cible d'apprentissage</text><text x="1045" y="76" text-anchor="middle" font-size="13" fill="#51416f">Diplôme obtenu</text><text x="1045" y="102" text-anchor="middle" font-size="11" fill="#62527e">Oui / non</text>
-<g stroke="#587565" stroke-width="1.8" fill="none" marker-end="url(#c-arrow)"><path d="M283 78 H303"/><path d="M583 78 H603"/><path d="M883 78 H903"/></g>
-<text x="600" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#8a4c32">Le taux de diplomation agrège les statuts individuels à l'échelle d'une cohorte.</text>
-</g></svg></div>
+<img src="../assets/jour-01/construit-proxy-cible.svg" alt="Schéma distinguant le construit de réussite éducative, la variable observée, son usage comme proxy et la cible d'apprentissage du modèle."></div>
 <figcaption>Les flèches représentent des choix, pas des équivalences. Le statut individuel observé joue ici deux rôles : il sert de proxy partiel pour la réussite éducative et devient la cible d'apprentissage du modèle. Ce ne sont pas deux variables différentes, mais deux fonctions attribuées à la même variable. Le modèle estime ensuite la probabilité de ce statut ; le taux de diplomation est un indicateur agrégé distinct.</figcaption>
 </figure>
 
@@ -208,20 +184,7 @@ Lorsque l'indicateur conditionne les moyens ou les récompenses, les équipes on
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : boucle de capture de valeur">
-<svg viewBox="0 0 1080 205" width="100%" role="img" aria-labelledby="v-title v-desc" xmlns="http://www.w3.org/2000/svg">
-<title id="v-title">La capture de valeur peut transformer un proxy en définition pratique du succès</title>
-<desc id="v-desc">Valeur visée, proxy, adoption institutionnelle, optimisation, adaptation des comportements, puis définition pratique du succès. Une flèche revient de la définition au proxy : son statut est renforcé.</desc>
-<defs><marker id="v-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#587565" stroke-width="1.3"/></marker></defs>
-<g font-family="system-ui,sans-serif">
-<g transform="translate(8 24)"><rect width="164" height="92" rx="9" fill="#e9f1eb" stroke="#789b84"/><text x="82" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#244637">Valeur visée</text><text x="82" y="57" text-anchor="middle" font-size="11" fill="#315d49">Réussite riche</text></g>
-<g transform="translate(188 24)"><rect width="164" height="92" rx="9" fill="#f7f0e5" stroke="#b48b52"/><text x="82" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#654b2b">Proxy</text><text x="82" y="57" text-anchor="middle" font-size="11" fill="#765d3d">Statut individuel</text></g>
-<g transform="translate(368 24)"><rect width="164" height="92" rx="9" fill="#f7f0e5" stroke="#b48b52"/><text x="82" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#654b2b">Adoption</text><text x="82" y="57" text-anchor="middle" font-size="11" fill="#765d3d">Taux de diplomation</text></g>
-<g transform="translate(548 24)"><rect width="164" height="92" rx="9" fill="#eee9f8" stroke="#9c8ac2"/><text x="82" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#51416f">Optimisation</text><text x="82" y="57" text-anchor="middle" font-size="11" fill="#62527e">Ressources / objectifs</text></g>
-<g transform="translate(728 24)"><rect width="164" height="92" rx="9" fill="#eee9f8" stroke="#9c8ac2"/><text x="82" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#51416f">Adaptation</text><text x="82" y="57" text-anchor="middle" font-size="11" fill="#62527e">Comportements modifiés</text></g>
-<g transform="translate(908 24)"><rect width="164" height="92" rx="9" fill="#f4e9e4" stroke="#b47b65" stroke-width="1.5"/><text x="82" y="31" text-anchor="middle" font-size="13" font-weight="700" fill="#713f2f">Définition</text><text x="82" y="57" text-anchor="middle" font-size="11" fill="#713f2f">Proxy = succès pratique</text></g>
-<g stroke="#587565" stroke-width="1.8" fill="none" marker-end="url(#v-arrow)"><path d="M173 70 H183"/><path d="M353 70 H363"/><path d="M533 70 H543"/><path d="M713 70 H723"/><path d="M893 70 H903"/><path d="M990 119 V166 H270 V121"/></g>
-<text x="630" y="188" text-anchor="middle" font-size="11" fill="#8a4c32">La définition pratique renforce le choix du proxy et la priorité qui lui est accordée</text>
-</g></svg></div>
+<img src="../assets/jour-01/boucle-capture-valeur.svg" alt="Schéma de la boucle de capture de valeur : le proxy adopté par une institution devient une cible d'optimisation et finit par définir pratiquement le succès."></div>
 <figcaption>Dans cet exemple, le proxy est le statut individuel d'obtention du diplôme ; son agrégation produit le taux de diplomation suivi par l'institution. La boucle décrit une dynamique possible lorsque cet indicateur guide les décisions et les comportements ; elle n'est pas automatique.</figcaption>
 </figure>
 
