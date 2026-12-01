@@ -75,6 +75,8 @@ Une règle d'âge légal est simple à appliquer et rend la décision uniforme ;
 
 Avant de calculer un indicateur, il faut décider quelles catégories utiliser. Cette étape semble parfois purement technique : choisir des libellés, définir des classes, organiser une nomenclature. Pourtant, ces choix déterminent les différences que les données pourront conserver.
 
+Ici, « classification » désigne d'abord ce choix institutionnel des catégories avant le comptage : quelles situations seront reconnues, regroupées ou laissées sans case adaptée. Ce n'est pas la classification statistique qui consiste à prédire l'appartenance d'une observation à une classe à partir de variables.
+
 Les catégories du recensement rendent certaines caractéristiques comptables ; une nomenclature médicale regroupe des diagnostics. Ces classifications rendent un travail collectif possible, mais leur granularité détermine aussi ce qui sera distingué, regroupé ou laissé sans case adaptée.
 
 Deux situations regroupées dans une même catégorie deviennent indiscernables dans les tableaux ; une situation sans case adaptée risque d'être mal décrite ou de ne pas être enregistrée.
@@ -86,6 +88,8 @@ Il ne s'agit pas de supprimer les classifications, mais de demander qui les déf
 ## Quand l'indicateur devient la définition du succès {#capture-valeur}
 
 Le problème s'aggrave lorsque l'indicateur guide les décisions, les ressources et les comportements. Nguyen nomme *value capture* le processus par lequel des valeurs importantes sont capturées par des métriques institutionnelles, puis diluées ou déformées. ([Nguyen, « Metrics and values », lignes 98–100](https://issues.org/limits-of-data-nguyen/))
+
+Nguyen illustre cette tension avec Charity Navigator et l'usage public du ratio de frais généraux. Un ratio simple facilite la comparaison des associations, mais peut pénaliser celles qui investissent dans leurs capacités internes — par exemple la collecte de fonds ou l'administration — alors que ces dépenses peuvent soutenir leur mission. L'indicateur rend une dimension visible et comparable, mais ne suffit pas à juger la qualité globale du travail d'une organisation. ([Nguyen, « Metrics and values », lignes 88–97](https://issues.org/limits-of-data-nguyen/))
 
 Prenons la réussite étudiante. Que signifie « réussir » à l'université ? Obtenir un diplôme ? Acquérir des connaissances ? Développer une capacité à travailler avec les autres ? Trouver un emploi ? Préserver sa santé et construire une expérience sociale enrichissante ?
 
