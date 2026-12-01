@@ -6,7 +6,7 @@ export const seriesInfo = {
     domain: "mathematics",
     accent: "maths",
   },
-  "paradoxe-des-jumeaux": {
+  "energie-libre-et-inference-active": {\n    title: "Percevoir, agir et apprendre : le principe de l’énergie libre",\n    question: "Comment un agent peut-il interpréter ses sensations, apprendre ce qui les produit et choisir ce qu’il va explorer ?",\n    progression: "Le parcours part de la surprise et des modèles génératifs, construit la borne variationnelle et son lien avec l’inférence bayésienne, puis distingue perception, apprentissage et action. Un dernier volet examine les hypothèses, les usages empiriques et les limites du programme.",\n    domain: "computing",\n    accent: "maths",\n  },\n  "paradoxe-des-jumeaux": {
     title: "Le paradoxe des jumeaux : comparer deux temps vécus",
     question: "De l'addition classique des vitesses au temps propre : construire pas à pas le raisonnement qui lève le paradoxe.",
     domain: "physics",
@@ -31,7 +31,7 @@ const karatsubaSeriesRoles: Record<string, string> = {
   "frontiere-theorique-multiplication-entiere-2026": "Approfondissement théorique · facultatif",
 };
 
-const twinSeriesRoles: Record<string, string> = {
+const freeEnergySeriesRoles: Record<string, string> = {\n  "energie-libre-intuition-et-surprise": "Comprendre la surprise",\n  "energie-libre-borne-variationnelle": "Dériver la borne variationnelle",\n  "inference-perception-apprentissage": "Relier perception et apprentissage",\n  "inference-active-choisir-ses-observations": "Passer de l’inférence à l’action",\n  "principe-energie-libre-limites-et-tests": "Examiner les limites",\n};\n\nconst twinSeriesRoles: Record<string, string> = {
   "composition-vitesses-relativite": "Préparation recommandée",
   "simultaneite-relativite-restreinte": "Parcours essentiel",
   "asymetrie-paradoxe-jumeaux": "Parcours essentiel",
@@ -41,4 +41,4 @@ const twinSeriesRoles: Record<string, string> = {
 };
 
 export const getSeriesRoleLabel = (slug: string, order?: number): string =>
-  karatsubaSeriesRoles[slug] ?? twinSeriesRoles[slug] ?? (order === 0 ? "Introduction" : `Étape ${order ?? "—"}`);
+  karatsubaSeriesRoles[slug] ?? freeEnergySeriesRoles[slug] ?? twinSeriesRoles[slug] ?? (order === 0 ? "Introduction" : `Étape ${order ?? "—"}`);
