@@ -16,6 +16,7 @@ Une plateforme entraîne un modèle à prédire le nombre d'heures pendant lesqu
 2. Quelle variable est observée et quelle variable le modèle apprend-il à prédire ?
 3. Pourquoi le temps de visionnage peut-il être un proxy incomplet de la qualité artistique ?
 4. Citez deux dimensions de la valeur artistique qui peuvent être absentes de cette mesure.
+5. Si le temps de visionnage est mesuré sans erreur, cela suffit-il à en faire une mesure valide de la qualité artistique ? Distinguez exactitude et validité de construit.
 
 ### 2. Réussite étudiante et cible d'apprentissage
 
@@ -62,6 +63,7 @@ Choisissez un indicateur utilisé dans une organisation (taux de réussite, sati
 2. La variable observée est le temps de visionnage. Le modèle apprend à prédire ce temps (ou une transformation définie de celui-ci), pas la qualité artistique elle-même.
 3. Le temps peut refléter l'intérêt, mais aussi la longueur, la difficulté, l'habitude, l'exposition ou la difficulté à interrompre le visionnage. Il ne permet pas à lui seul d'identifier la raison du comportement.
 4. Par exemple : originalité, émotion, beauté, capacité à instruire ou à transformer le regard. Plusieurs réponses sont possibles.
+5. Non. Une mesure peut être exacte pour le temps de visionnage — elle compte correctement les minutes — sans être valide comme mesure de la qualité artistique. L'exactitude porte ici sur la mesure du comportement observé ; la validité de construit porte sur le lien entre ce comportement et la valeur que l'on prétend représenter.
 
 ### 2. Réussite étudiante et cible d'apprentissage
 

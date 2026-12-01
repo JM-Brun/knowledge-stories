@@ -89,7 +89,7 @@ La difficulté apparaît avant même le calcul : quelles observations recueillir
 
 Les institutions convertissent des situations complexes en nombres pour comparer des cas, répartir des ressources et rendre compte de leurs décisions. Une note se compare plus facilement qu'un commentaire ; un taux s'agrège et se suit dans le temps. La standardisation rend donc la coordination possible.
 
-La portabilité suppose de décontextualiser les observations : une donnée portable perd une part de son contexte. Deux notes identiques peuvent recouvrir des situations différentes. La note reste pertinente pour comparer les résultats d'une épreuve commune ; elle ne résume pas à elle seule la compréhension, la créativité ou les conditions de travail.
+La portabilité suppose de décontextualiser les observations : une donnée portable peut perdre une part de son contexte, ou être séparée des informations qui permettraient de l'interpréter. Deux notes identiques peuvent ainsi recouvrir des situations différentes. La note reste pertinente pour comparer les résultats d'une épreuve commune ; elle ne résume pas à elle seule la compréhension, la créativité ou les conditions de travail.
 
 **Une donnée n'est pas le phénomène lui-même** : c'est une représentation construite pour un usage. Sa qualité dépend de la question posée. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
@@ -124,23 +124,26 @@ La portabilité suppose de décontextualiser les observations : une donnée port
 
 La standardisation porte aussi sur les procédures. Nguyen décrit l'**objectivité mécanique** : des opérateurs appliquent les mêmes règles pour obtenir des résultats comparables. Cela limite la part du jugement individuel, mais ne garantit pas que la mesure soit pertinente. L'uniformité de la procédure est une propriété de la méthode ; la validité de ce qu'elle mesure est une autre question. L'objectivité mécanique accompagne ainsi la décontextualisation plutôt qu'elle ne constitue un filtre indépendant. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
-Mais trois propriétés doivent rester distinctes :
+Quatre propriétés doivent être distinguées :
 
 - **Reproductibilité** : la procédure donne-t-elle des résultats comparables lorsqu'elle est répétée dans des conditions spécifiées ?
-- **Exactitude** : le résultat est-il proche de la valeur ou de la réalité que l'on cherche à caractériser ?
-- **Pertinence** : la mesure porte-t-elle sur la bonne propriété pour la décision envisagée ?
+- **Exactitude** : lorsque la valeur de référence est connue, le résultat en est-il proche ?
+- **Validité de construit** : l'opérationnalisation représente-t-elle adéquatement le phénomène que l'on cherche à étudier ?
+- **Pertinence décisionnelle** : même valide pour un construit donné, la mesure apporte-t-elle une information adaptée à la décision envisagée ?
 
-Un seuil d'âge légal illustre cette distinction : il permet d'appliquer une règle uniforme sans évaluer la maturité de chacun. Cette procédure peut être nécessaire au droit, mais l'âge ne mesure pas toute la maturité. La règle est reproductible ; la propriété représentée est plus large.
+Un seuil d'âge légal illustre la différence entre règle uniforme et mesure valide : il permet d'appliquer une règle reproductible sans évaluer la maturité de chacun. L'âge est bien mesurable avec exactitude ; il ne constitue pas pour autant une mesure complète de la maturité. La reproductibilité d'une règle ne démontre donc ni la validité du construit ni la pertinence de son usage.
 
 ## Les catégories décident aussi de ce qui reste visible {#categories}
 
-Avant le comptage, il faut choisir des catégories. Par « classification », on entend ici ce découpage institutionnel — quelles situations seront reconnues, regroupées ou laissées sans case — et non la classification statistique qui prédit une classe à partir de variables.
+Une procédure uniforme ne dit pas encore quels objets elle va traiter. Avant le comptage, il faut décider quelles situations seront reconnues, regroupées ou laissées sans case : c'est le rôle des catégories. Par « classification », on entend ici ce découpage institutionnel — quelles situations seront reconnues, regroupées ou laissées sans case — et non la classification statistique qui prédit une classe à partir de variables.
 
 Une nomenclature médicale facilite la comparaison entre établissements. Mais si une catégorie regroupe des situations cliniques appelant des traitements différents, cette distinction disparaît des tableaux. À l'inverse, des catégories trop fines peuvent être rarement renseignées. Une situation sans case adaptée risque, elle, d'être mal décrite ou omise.
 
 La classification ne range donc pas seulement une réalité préexistante : elle détermine les différences que l'institution saura reconnaître. Nguyen mobilise notamment les travaux de Geoffrey Bowker et Susan Leigh Star sur les conséquences sociales de ces choix. ([Nguyen, « The politics of classification »](https://issues.org/limits-of-data-nguyen/))
 
 Une catégorie est adaptée — ou non — à une question, une population et une décision. L'enjeu n'est pas de supprimer les classifications, mais de rendre leurs choix visibles et d'identifier leurs angles morts.
+
+Une fois les situations classées, une autre question apparaît : quelle dimension va-t-on compter pour comparer les cas ? Une catégorie organise les observations ; une métrique sélectionne une propriété et lui donne une forme mesurable. Les deux choix sont liés, mais ils ne sont pas interchangeables.
 
 <details class="story-pause">
 <summary>À vous de choisir — comment classer une demande qui concerne à la fois le logement et la santé ?</summary>
@@ -174,7 +177,7 @@ Nguyen rapporte un système où les objectifs administratifs — diplomation ou 
 
 Fazelpour et Danks soulignent que définir la cible est déjà un arbitrage : aider les étudiants, réduire les abandons ou améliorer la réputation ne conduit pas aux mêmes indicateurs. Traduire la réussite en notes, reconnaissance des pairs ou salaire suppose donc de choisir ce qui compte. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
 
-C'est ici qu'il faut distinguer quatre objets :
+Pour ne pas confondre ces choix, distinguons maintenant quatre objets. Ils peuvent être liés dans un même dispositif, mais ils ne désignent pas la même chose :
 
 1. **Le construit ou la valeur visée** : ce que l'on souhaite réellement comprendre ou favoriser, par exemple une réussite éducative riche et durable.
 2. **La variable observable** : ce qui est effectivement recueilli, par exemple le statut individuel d'obtention du diplôme (oui/non).
@@ -225,7 +228,7 @@ Lorsque l'indicateur conditionne les moyens ou les récompenses, les équipes on
 
 ## Un score prédictif ne dit pas quelle action entreprendre {#prediction-intervention}
 
-En machine learning, prédire n'est pas expliquer comment agir. Un score peut repérer un étudiant exposé à un risque d'abandon, mais les variables prédictives ne sont pas nécessairement des causes : les modifier ne réduit pas automatiquement le risque.
+En machine learning, prédire n'est pas expliquer comment agir. Un score peut estimer la probabilité d'un abandon à partir de régularités observées, mais les variables prédictives ne sont pas nécessairement des causes. Agir sur l'une d'elles ne réduit donc pas automatiquement le risque : il faut établir que l'intervention modifie effectivement le résultat.
 
 <details class="story-pause">
 <summary>Question de méthode — un score de risque élevé indique-t-il quelle aide sera efficace ?</summary>
@@ -249,7 +252,7 @@ Face à un indicateur, cinq questions permettent de commencer cet examen :
 4. **Qui a choisi la cible, et que se passe-t-il si elle devient un objectif assorti de conséquences ?**
 5. **Quelle autre source d'information — qualitative, locale ou experte — pourrait révéler un angle mort ?**
 
-Ces questions ne rendent pas une mesure parfaite ; elles délimitent ce qu'elle permet d'affirmer.
+Ces questions ne rendent pas une mesure parfaite ; elles délimitent ce qu'elle permet d'affirmer. Elles invitent aussi à revenir sur les quatre niveaux distingués plus haut : la valeur visée, ce qui est observé, le proxy choisi et, le cas échéant, la cible apprise par un modèle. Un désaccord sur un indicateur peut venir de l'un ou l'autre de ces choix.
 
 Reprenons le réseau de bus annoncé au début. Il peut gagner en ponctualité sans devenir plus accessible : fréquence insuffisante le soir, quartiers mal desservis ou correspondances difficiles. La ponctualité mesure la régularité des passages, pas l'accès effectif aux destinations. Le bon indicateur dépend donc de la question : fréquence, couverture territoriale, amplitudes horaires et correspondances peuvent être tout aussi décisives.
 
