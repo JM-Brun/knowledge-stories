@@ -36,7 +36,7 @@ La difficulté apparaît avant même le calcul : quelles observations recueillir
 
 Les institutions convertissent des situations complexes en nombres pour comparer des cas, répartir des ressources et rendre compte de leurs décisions. Une note se compare plus facilement qu'un commentaire ; un taux s'agrège et se suit dans le temps. La standardisation rend donc la coordination possible.
 
-Mais une donnée portable perd une part de son contexte. Deux notes identiques peuvent recouvrir des situations différentes. La note reste pertinente pour comparer les résultats d'une épreuve commune ; elle ne résume pas à elle seule la compréhension, la créativité ou les conditions de travail.
+La portabilité suppose de décontextualiser les observations : une donnée portable perd une part de son contexte. Deux notes identiques peuvent recouvrir des situations différentes. La note reste pertinente pour comparer les résultats d'une épreuve commune ; elle ne résume pas à elle seule la compréhension, la créativité ou les conditions de travail.
 
 **Une donnée n'est pas le phénomène lui-même** : c'est une représentation construite pour un usage. Sa qualité dépend de la question posée. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
