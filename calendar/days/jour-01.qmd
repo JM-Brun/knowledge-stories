@@ -38,7 +38,7 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 
 ## L'idée en une minute
 
-Une donnée n'est jamais le phénomène lui-même : c'est une représentation construite pour un usage. Trois opérations déterminent ce qu'une institution pourra ensuite comparer et décider :
+Une donnée n'est jamais le phénomène lui-même : c'est une représentation construite pour un usage. Trois opérations structurent sa mise en données ; leurs résultats peuvent ensuite orienter les décisions :
 
 <div class="story-insight">
   <div class="insight-pair">
