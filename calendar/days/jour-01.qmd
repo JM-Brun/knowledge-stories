@@ -4,11 +4,27 @@ subtitle: "Jour 1 · Pourquoi rendre le monde mesurable, c'est aussi choisir ce 
 description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté."
 ---
 
-> **Environ 15 minutes** — Comprendre ce que la mise en données rend comparable, ce que les catégories écartent et comment un indicateur peut finir par remplacer la valeur qu'il devait représenter.
->
-> **Prérequis** — Aucun. Les notions de donnée, d'indicateur, de proxy et de cible de modèle sont introduites dans le récit.
->
-> **À la fin** — Vous saurez distinguer décontextualisation, classification et métrique, différencier construit, proxy et cible d'apprentissage, et formuler les questions nécessaires avant d'utiliser un score pour décider.
+<div class="story-meta" aria-label="Repères de lecture">
+  <span>Jour 01 · Mesure et décision</span>
+  <span>14 min de lecture</span>
+  <span>Sans prérequis</span>
+  <span>Data science · Épistémologie</span>
+</div>
+
+<div class="story-promise">
+  <strong>Une mesure peut être exacte et pourtant répondre à la mauvaise question.</strong>
+  <p>En suivant le parcours d'un indicateur — de l'observation à la décision — vous verrez comment le contexte se perd, comment les catégories rendent certaines réalités invisibles et comment un proxy peut finir par définir le succès qu'il devait seulement représenter.</p>
+</div>
+
+<div class="story-question">
+  <span class="story-question-mark" aria-hidden="true">?</span>
+  <div>
+    **La question directrice**
+    <p>Si un indicateur s'améliore, la valeur que nous cherchons à améliorer progresse-t-elle nécessairement avec lui ?</p>
+  </div>
+</div>
+
+> **À la fin** — Vous saurez distinguer décontextualisation, classification et métrique ; différencier construit, variable observée, proxy et cible d'apprentissage ; et auditer les limites d'un score avant de l'utiliser pour décider.
 
 <nav class="story-route" aria-label="Les étapes de l'enquête">
 <a href="#exemple-engagement"><span>01</span><strong>L'exemple</strong></a>
@@ -20,19 +36,30 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 <a href="#contrepoids"><span>07</span><strong>Les contrepoids</strong></a>
 </nav>
 
-## Point de départ et prolongements
+## L'idée en une minute
 
-Cette enquête prend pour point de départ l'article de C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), publié dans *Issues in Science and Technology* (Winter 2024). J'en reprends le cadre d'analyse — portabilité, catégories et métriques — mais pas seulement les exemples. Les situations des transports publics et des urgences sont des prolongements pédagogiques originaux, fictifs et non des études empiriques. La progression et les liens avec le machine learning sont également développés ici.
+Une donnée n'est jamais le phénomène lui-même : c'est une représentation construite pour un usage. Trois opérations déterminent ce qu'une institution pourra ensuite comparer et décider :
 
-> **Question de départ** — Si une œuvre retient longtemps son public, est-elle nécessairement bonne ? Et si ce n’est pas le cas, que mesure réellement un indicateur d'engagement ?
->
-> Gardons en tête une seconde situation, qui reviendra à la fin : une ville veut rendre son réseau de bus « plus performant ». Selon qu'elle mesure la ponctualité, la fréquence ou l'accès aux destinations, elle ne décrira ni le même problème ni les mêmes progrès.
+<div class="story-insight">
+  <div class="insight-pair">
+    <div><strong class="insight-positive">1 · Décontextualiser</strong><p>Rendre une observation portable facilite sa circulation, mais retire une partie de son contexte.</p></div>
+    <div><strong class="insight-positive">2 · Classer</strong><p>Les catégories rendent les situations comptables, mais fixent les différences qui resteront visibles.</p></div>
+    <div><strong class="insight-positive">3 · Mesurer</strong><p>Un indicateur rend une dimension comparable, sans représenter toute la valeur visée.</p></div>
+    <div><strong class="insight-bad">4 · Décider</strong><p>Quand la mesure devient une cible, les comportements peuvent s'adapter à ce qui est compté.</p></div>
+  </div>
+</div>
+
+Cette enquête prend pour point de départ l'article de C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), publié dans *Issues in Science and Technology* (Winter 2024). Elle reprend son cadre d'analyse — portabilité, catégories et métriques — puis le prolonge par des cas pédagogiques fictifs et des connexions avec le machine learning.
+
+Gardons en tête une situation qui reviendra à la fin : une ville veut rendre son réseau de bus « plus performant ». Selon qu'elle mesure la ponctualité, la fréquence ou l'accès aux destinations, elle ne décrira ni le même problème ni les mêmes progrès.
 
 ## Une œuvre est-elle bonne parce qu'on la regarde longtemps ? {#exemple-engagement}
 
 Nguyen rapporte la réponse d'un chercheur qui voulait entraîner une IA à produire de « bonnes œuvres » : la qualité artistique serait représentée par les heures d'engagement issues de données Netflix. L'anecdote ne décrit pas un classement de Netflix ; elle révèle un choix d'opérationnalisation. Une durée de visionnage mesure un comportement, pas la qualité d'une œuvre : émouvoir, instruire ou bouleverser ne revient pas nécessairement à retenir longtemps son public. ([Nguyen, ouverture](https://issues.org/limits-of-data-nguyen/))
 
 La difficulté apparaît avant même le calcul : quelles observations recueillir, quelles différences conserver et quelle dimension retenir ? Nguyen distingue trois filtres : décontextualiser les observations, les classer dans des catégories et convertir des valeurs en métriques. Ils éclairent des choix récurrents ; ce cadre n'est pas une taxonomie universelle de la production de données ni une séquence obligatoire.
+
+<div class="editorial-note">Point de méthode — L'exemple Netflix est une anecdote rapportée par Nguyen. Il illustre un choix d'opérationnalisation ; il ne constitue ni une description du système de recommandation de Netflix ni une preuve empirique sur la qualité des œuvres.</div>
 
 ## Pourquoi transformer le monde en nombres ? {#donnees-portables}
 
@@ -170,6 +197,16 @@ Face à un indicateur, cinq questions permettent de commencer cet examen :
 Ces questions ne rendent pas une mesure parfaite ; elles délimitent ce qu'elle permet d'affirmer.
 
 Reprenons le réseau de bus annoncé au début. Il peut gagner en ponctualité sans devenir plus accessible : fréquence insuffisante le soir, quartiers mal desservis ou correspondances difficiles. La ponctualité mesure la régularité des passages, pas l'accès effectif aux destinations. Le bon indicateur dépend donc de la question : fréquence, couverture territoriale, amplitudes horaires et correspondances peuvent être tout aussi décisives.
+
+<div class="story-conclusion">
+  <span class="eyebrow">Le résultat de l'enquête</span>
+  <p class="conclusion-line">Un indicateur n'est pas une définition de la réalité. C'est une réponse partielle à une question qu'il faut rendre explicite.</p>
+  <ul>
+    <li>Interpréter une mesure exige de connaître ce qu'elle inclut et ce qu'elle laisse hors champ.</li>
+    <li>Un proxy peut être utile sans être équivalent au construit qu'il représente.</li>
+    <li>Quand une métrique devient une cible, il faut surveiller les comportements et les effets qu'elle induit.</li>
+  </ul>
+</div>
 
 ## Mettre l'analyse à l'épreuve {#atelier}
 
