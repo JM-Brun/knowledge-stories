@@ -6,6 +6,13 @@ export const seriesInfo = {
     domain: "mathematics",
     accent: "maths",
   },
+  "energie-libre-et-inference-active": {
+    title: "Percevoir, agir et apprendre : le principe de l’énergie libre",
+    question: "Comment un agent peut-il interpréter ses sensations, apprendre ce qui les produit et choisir ce qu’il va explorer ?",
+    progression: "Le parcours part de la surprise et des modèles génératifs, construit la borne variationnelle et son lien avec l’inférence bayésienne, puis distingue perception, apprentissage et action. Un dernier volet examine les hypothèses, les usages empiriques et les limites du programme.",
+    domain: "computing",
+    accent: "maths",
+  },
   "paradoxe-des-jumeaux": {
     title: "Le paradoxe des jumeaux : comparer deux temps vécus",
     question: "De l'addition classique des vitesses au temps propre : construire pas à pas le raisonnement qui lève le paradoxe.",
@@ -31,6 +38,15 @@ const karatsubaSeriesRoles: Record<string, string> = {
   "frontiere-theorique-multiplication-entiere-2026": "Approfondissement théorique · facultatif",
 };
 
+const freeEnergySeriesRoles: Record<string, string> = {
+  "cerveau-predit-perception-energie-libre": "Comprendre la surprise",
+  "energie-libre-intuition-et-surprise": "Comprendre la surprise",
+  "energie-libre-borne-variationnelle": "Dériver la borne variationnelle",
+  "inference-perception-apprentissage": "Relier perception et apprentissage",
+  "inference-active-choisir-ses-observations": "Passer de l’inférence à l’action",
+  "principe-energie-libre-limites-et-tests": "Examiner les limites",
+};
+
 const twinSeriesRoles: Record<string, string> = {
   "composition-vitesses-relativite": "Préparation recommandée",
   "simultaneite-relativite-restreinte": "Parcours essentiel",
@@ -41,4 +57,4 @@ const twinSeriesRoles: Record<string, string> = {
 };
 
 export const getSeriesRoleLabel = (slug: string, order?: number): string =>
-  karatsubaSeriesRoles[slug] ?? twinSeriesRoles[slug] ?? (order === 0 ? "Introduction" : `Étape ${order ?? "—"}`);
+  karatsubaSeriesRoles[slug] ?? freeEnergySeriesRoles[slug] ?? twinSeriesRoles[slug] ?? (order === 0 ? "Introduction" : `Étape ${order ?? "—"}`);
