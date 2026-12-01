@@ -4,7 +4,7 @@ subtitle: "Jour 1 · Pourquoi rendre le monde mesurable, c'est aussi choisir ce 
 description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté."
 ---
 
-> **Environ 13 minutes** — Comprendre pourquoi la portabilité des données a un coût, comment les catégories filtrent l'information et pourquoi un indicateur peut finir par remplacer la valeur qu'il devait représenter.
+> **Environ 18 minutes** — Comprendre pourquoi la portabilité des données a un coût, comment les catégories filtrent l'information et pourquoi un indicateur peut finir par remplacer la valeur qu'il devait représenter.
 >
 > **Prérequis** — Aucun. Les notions de donnée, d'indicateur, de proxy et de cible de modèle sont introduites dans le récit.
 >
@@ -17,6 +17,14 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 <a href="#capture-valeur"><span>04</span><strong>La capture</strong></a>
 <a href="#contrepoids"><span>05</span><strong>Les contrepoids</strong></a>
 </nav>
+
+## Point de départ et prolongements
+
+Cette enquête s'inspire fortement de l'article de C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), publié dans *Issues in Science and Technology* (Winter 2024). L'article fournit le cadre intellectuel initial : la portabilité des données a un coût contextuel ; les catégories organisent autant l'information qu'elles en écartent ; les métriques peuvent finir par remodeler les valeurs qu'elles étaient censées servir.
+
+Le texte ne cherche pas à résumer l'article ni à en reprendre simplement les exemples. Il transpose ses questions à d'autres situations — notamment la mesure de la desserte par les transports publics et le niveau de détail d'une nomenclature médicale — afin de montrer comment ces mécanismes interviennent dans des décisions ordinaires. Les exemples explicitement attribués à Nguyen restent signalés comme tels ; le scénario des transports est une illustration pédagogique, et non une étude de cas empirique.
+
+La dette intellectuelle porte donc sur le cadre d'analyse et sur l'impulsion initiale. La sélection des situations, leur mise en relation avec les notions de mesure et de machine learning, ainsi que la progression pédagogique constituent le travail propre de cette enquête.
 
 > **Question de départ** — Une ville annonce que ses bus sont plus ponctuels. Les déplacements sont-ils pour autant devenus plus faciles pour tous les habitants ? La réponse dépend de ce que le taux de ponctualité mesure — et de ce qu’il ne mesure pas.
 
@@ -175,14 +183,6 @@ Un taux de ponctualité peut s'améliorer alors que les bus restent trop rares l
 ## Mettre l'analyse à l'épreuve {#atelier}
 
 L'[atelier 01 — Auditer un indicateur](../exercices/jour-01.html) propose des situations courtes pour appliquer ces distinctions à des cas concrets.
-
-## Point de départ et prolongements
-
-Cette enquête s'inspire fortement de l'article de C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), publié dans *Issues in Science and Technology* (Winter 2024). L'article fournit le cadre intellectuel initial : la portabilité des données a un coût contextuel ; les catégories organisent autant l'information qu'elles en écartent ; les métriques peuvent finir par remodeler les valeurs qu'elles étaient censées servir.
-
-Le texte ne cherche pas à résumer l'article ni à en reprendre simplement les exemples. Il transpose ses questions à d'autres situations — notamment la mesure de la desserte par les transports publics et le niveau de détail d'une nomenclature médicale — afin de montrer comment ces mécanismes interviennent dans des décisions ordinaires. Les exemples explicitement attribués à Nguyen restent signalés comme tels ; le scénario des transports est une illustration pédagogique, et non une étude de cas empirique.
-
-La dette intellectuelle porte donc sur le cadre d'analyse et sur l'impulsion initiale. La sélection des situations, leur mise en relation avec les notions de mesure et de machine learning, ainsi que la progression pédagogique constituent le travail propre de cette enquête.
 
 ## Sources
 
