@@ -265,7 +265,7 @@ La lecture des frontmatters de `main` a toutefois révélé que la préparation 
 | 5 | `signaux-doppler-relativiste` | Complément observationnel |
 | 6 | `trois-voyageurs-deux-planetes` | Extension |
 
-La correction ne change ni les textes, ni les relations `relatedArticles`, ni les durées déclarées. Elle aligne uniquement l'ordre de navigation sur la progression pédagogique actuellement explicitée dans l'article d'entrée. La vérification du rendu effectif reste à faire après validation des contrôles de build.
+L'ordre numérique sert à ordonner les cartes et le bandeau de navigation ; il ne suffit pas à lui seul à établir un prérequis. Les libellés de rôle (préparation recommandée, parcours essentiel, complément, extension) restent nécessaires pour rendre le statut pédagogique de chaque contenu explicite.\n\nLa correction ne change ni les textes, ni les relations `relatedArticles`, ni les durées déclarées. Elle aligne uniquement l'ordre de navigation sur la progression pédagogique actuellement explicitée dans l'article d'entrée. La vérification du rendu effectif reste à faire après validation des contrôles de build.
 
 ### Conséquence pour les audits antérieurs
 
