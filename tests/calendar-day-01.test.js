@@ -41,8 +41,8 @@ test("the model example distinguishes construct, observed variable, proxy and ta
 });
 
 test("the article preserves source attribution and links to the companion workshop", () => {
-  assert.match(day, /https:\\/\\/issues\\.org\\/limits-of-data-nguyen\\//);
-  assert.match(day, /https:\\/\\/doi\\.org\\/10\\.1111\\/phc3\\.12760/);
+  assert.ok(day.includes("https://issues.org/limits-of-data-nguyen/"));
+  assert.ok(day.includes("https://doi.org/10.1111/phc3.12760"));
   assert.match(day, /atelier 01 — Auditer un indicateur/);
   assert.match(day, /jour-02\\.html/);
 });
