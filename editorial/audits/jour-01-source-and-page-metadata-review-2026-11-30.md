@@ -232,3 +232,97 @@ Cette correction est portée par la branche `docs/jour-01-original-examples`. El
 ### Comptage après adaptation des exemples (2026-12-02)
 
 Le compteur partagé `countReadableWords` appliqué au corps de `calendar/days/jour-01.qmd` donne **3 522 mots**, soit **20 minutes** à 180 mots/minute. Le repère visible reste à 20 min. Cette mesure est un comptage source ; elle ne vaut pas validation du HTML rendu ni de l'accessibilité.
+
+
+## 11. Relecture critique indépendante — dataification, mesure et cohérence conceptuelle (2026-12-02)
+
+### Périmètre et version examinée
+
+Cette passe reprend la revue critique du Jour 1 et la confronte aux sources réellement présentes dans le dépôt au 2 décembre. Elle distingue les constats déjà corrigés dans la branche de revue, les corrections rédactionnelles apportées pendant cette passe et les validations encore nécessaires.
+
+- Version de référence sur `main` au début de la passe : `calendar/days/jour-01.qmd`, blob `ada5e719c7a62ff957adeb7a88bcacf428d04374`.
+- Branche de travail : `fix/jour-01-dataification-editorial-review`, source avant cette passe `5901672be67e2510b5ed16b71686bca885a52000`.
+- Atelier examiné : `calendar/exercices/jour-01.qmd`, blob `f7d4d741874428f26aa440af0522871566fe4a29`.
+- Synthèse documentaire Wiki Knowledge : `limits-of-data-and-value-capture`, blob `7c8d9379f3073ef436a0feda50716687f43e66a6`.
+- La branche était basée sur le `main` courant au moment de la comparaison : 2 commits en avance, 0 en retard. Aucun rendu Quarto ni test navigateur n'a été exécuté pendant cette passe.
+
+### 11.1 Corrections déjà présentes dans la branche avant cette passe
+
+Les points suivants ne doivent pas être présentés comme des défauts encore ouverts :
+
+- L'introduction définit explicitement la **dataification** comme transformation de phénomènes, d'activités et de situations du monde réel en données, et nomme les choix de périmètre, d'enregistrement, de catégories et d'usages.
+- La distinction entre ce qui n'est pas enregistré et ce qui disparaît du monde est formulée correctement : l'information absente disparaît du jeu de données, pas de la réalité.
+- La présentation décrit trois opérations liées — décontextualisation, catégorisation et mesure — puis les conséquences décisionnelles. Elle ne les attribue pas comme une taxonomie formelle de Nguyen.
+- Le schéma de production est explicitement qualifié de non universel et inclut une rétroaction des décisions vers les pratiques et les données futures.
+- L'étude du Louvre est distinguée de l'essai de Nguyen et le résultat de 8,2 % est présenté comme une estimation de couverture, non comme une preuve de représentativité.
+- Les exemples de bibliothèque, d'urgences et de correspondances sont identifiés comme scénarios construits ; le Louvre reste l'exemple empirique indépendant.
+- Le cas ML distingue construit, variable observée, proxy, cible, probabilité prédite et indicateur agrégé. La même variable individuelle peut jouer les rôles de proxy et de cible ; ces rôles ne doivent pas être représentés comme deux variables empiriques distinctes.
+- Le temps annoncé de 20 minutes correspond au comptage source documenté dans l'addendum précédent : 3 522 mots à 180 mots/minute. Il s'agit du plafond éditorial, pas d'une validation du temps réellement vécu.
+
+### 11.2 Corrections apportées pendant cette passe
+
+La branche a été mise à jour pour traiter quatre ambiguïtés précises :
+
+1. **Données et nombres.** Le titre de section « Pourquoi transformer le monde en nombres ? » est remplacé par « Pourquoi mettre le monde en données ? ». Les données ne sont pas nécessairement numériques : elles peuvent aussi prendre la forme de catégories, de textes, d'observations codées ou d'autres représentations.
+2. **Louvre — unité d'observation.** Le texte précise désormais que l'unité directement détectée est un appareil Bluetooth, et non une personne identifiée. Il ajoute le contexte de collecte (huit capteurs dans l'aile Denon, plusieurs périodes entre avril et août 2010) et le nombre de 80 693 appareils uniques après nettoyage. Les trajectoires d'appareils sont utilisées comme approximation des déplacements des visiteurs.
+3. **Catégorisation et classification.** La formulation qui réservait le mot « classification » à la tâche statistique/ML est remplacée. La catégorisation désigne ici l'opération de définition ou d'attribution de catégories ; la classification désigne plus largement l'organisation en classes selon des règles, dont la classification statistique est un cas particulier.
+4. **Répétabilité et reproductibilité.** Les deux termes sont séparés : répétition sous conditions aussi constantes que possible, d'une part ; comparaison lorsque certaines conditions spécifiées changent, d'autre part.
+5. **Alcoolémie.** Le texte distingue l'estimation instrumentale de l'alcoolémie à partir de l'air expiré et le seuil légal utilisé comme critère de décision. Le seuil n'est pas présenté comme une mesure physiologique exhaustive de l'altération individuelle.
+6. **Dénominateur et capture de valeur.** L'exemple des urgences est signalé comme un mécanisme distinct : l'exclusion de personnes du dénominateur d'un indicateur n'est pas, à elle seule, une capture de valeur. Il illustre une limite de périmètre qui peut coexister avec d'autres mécanismes institutionnels.
+
+### 11.3 Points qui restent à surveiller
+
+**P0 — preuve empirique et inférence dans le cas du Louvre**
+
+- Conserver la chaîne explicite : signal Bluetooth détecté → appareil observé → trajectoire d'appareil → approximation d'une présence de visiteur → durée de présence dans une zone.
+- Ne pas remplacer « appareils détectés » par « visiteurs observés » comme si les deux unités étaient équivalentes.
+- Les 8,2 % sont une estimation construite par comparaison entre appareils détectés et ventes de billets. Ce chiffre ne décrit ni la composition démographique des personnes détectables ni la représentativité de l'échantillon.
+- Les durées rapportées dans le texte comprennent deux médianes et une moyenne ; leurs types statistiques doivent rester indiqués à proximité des valeurs. Le graphique simplifié de la branche ne mélange plus ces durées avec l'estimation de couverture.
+- Les résultats portent sur l'aile Denon et le dispositif étudié ; ils ne décrivent pas automatiquement l'ensemble du musée ni tous les visiteurs.
+
+**P1 — portée de la classification**
+
+La distinction catégorisation/classification doit faciliter la lecture, non imposer une opposition artificielle entre sciences sociales et machine learning. Dans les usages disciplinaires, « classification » peut désigner des systèmes institutionnels, administratifs ou scientifiques aussi bien qu'une tâche statistique. Si le texte veut isoler le cas institutionnel, il doit le qualifier (« classification institutionnelle ») plutôt que définir le terme général par exclusion de la classification statistique.
+
+**P1 — métrique, dénominateur et valeur**
+
+Trois mécanismes doivent rester séparables dans l'explication :
+- représentation incomplète ou dénominateur restreint (exemple des urgences) ;
+- capture de valeur lorsqu'un proxy institutionnel devient la définition pratique du succès (exemple de la bibliothèque) ;
+- rétroaction comportementale lorsque les acteurs adaptent leurs pratiques aux indicateurs assortis de conséquences.
+
+L'article peut les relier, mais ne doit pas les traiter comme un seul mécanisme causal.
+
+**P1 — objectivité mécanique et métrologie**
+
+Le cas de l'alcoolémie doit rester un exemple de procédure et de seuil de décision, non une démonstration que l'alcootest mesure directement l'aptitude à conduire. Les définitions de répétabilité et de reproductibilité doivent être cohérentes avec le VIM ; la source normative est déjà reliée au concept Wiki Knowledge `data-observation-and-measurement`. Éviter d'introduire ici un développement complet sur le budget d'incertitude, qui dépasserait la question de la story.
+
+**P2 — densité de la partie ML**
+
+Le passage construit/proxy/cible/probabilité/agrégation est utile et cohérent avec l'atelier. La fuite de données (*target leakage*) est une notion supplémentaire ; la conserver uniquement si elle est définie avec suffisamment de contexte et ne détourne pas le fil principal. Une future ressource peut traiter séparément la disponibilité temporelle des variables et la validation d'un modèle prédictif.
+
+**P2 — durée et charge cognitive**
+
+Le compteur partagé fixe 20 minutes à partir de 3 522 mots et d'une convention de 180 mots/minute. La page atteint donc le plafond éditorial. Les pauses interactives, les figures et la densité conceptuelle peuvent augmenter le temps réel ; ne pas raccourcir artificiellement le badge ni ajouter d'exemples sans retirer ou fusionner un élément de moindre valeur.
+
+### 11.4 Répartition documentaire et décisions
+
+- **Knowledge Stories #286** : arbitrages scientifiques, terminologiques, narratifs et pédagogiques sur l'article et son atelier.
+- **Knowledge Stories #228** : contrôle du HTML réellement servi, chevauchement des repères de lecture, rendu desktop/mobile, clavier, lecteur d'écran, zoom et reflow.
+- **Wiki Knowledge #216** : provenance de Nguyen, claims/localisateurs, résolution des concepts et comparaison inter-sources. La fiche de l'étude du Louvre doit rester la source de l'exemple empirique ; ne pas l'attribuer à Nguyen.
+- **Synthèse Wiki Knowledge `limits-of-data-and-value-capture`** : modèle documentaire de l'essai, distinct de l'adaptation éditoriale. Elle doit expliciter la différence entre les deux filtres de représentation chez Nguyen (décontextualisation et classification) et le traitement en aval des métriques et des valeurs. Le découpage pédagogique en trois opérations de la story ne doit pas devenir une taxonomie attribuée directement à l'auteur.
+
+Aucun concept générique supplémentaire (« non-neutralité des données », « dataification » ou équivalent) ne doit être créé avant recherche d'alias et vérification du périmètre du concept canonique `data-observation-and-measurement`. La définition éditoriale de dataification dans la story ne suffit pas à justifier un nouveau concept canonique.
+
+### 11.5 Sources de contrôle
+
+- C. Thi Nguyen, [“The Limits of Data”](https://issues.org/limits-of-data-nguyen/), *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024 : décontextualisation, objectivité mécanique, classification, métriques et valeurs.
+- Yuji Yoshimura, Anne Krebs & Carlo Ratti, [“Noninvasive Bluetooth Monitoring of Visitors’ Length of Stay at the Louvre”](https://doi.org/10.1109/MPRV.2017.33), *IEEE Pervasive Computing*, 16(2), 26–34, 2017 : protocole Bluetooth, unité détectée, couverture estimée et limites d'interprétation.
+- Sina Fazelpour & David Danks, [“Algorithmic bias: Senses, sources, solutions”](https://doi.org/10.1111/phc3.12760), *Philosophy Compass*, 16(8), e12760, 2021 : spécification des cibles et distinction entre prédiction et intervention.
+- JCGM, *International Vocabulary of Metrology (VIM)*, via la source normative reliée au concept Wiki Knowledge `data-observation-and-measurement` : répétabilité, reproductibilité et vocabulaire métrologique.
+
+### 11.6 État de validation
+
+Les changements ci-dessus sont des corrections de source proposées dans la branche de revue. Ils n'ont pas encore été validés par un rendu Quarto, une comparaison visuelle du HTML ou des tests d'accessibilité comportementale. Le contrôle des badges et du reflow reste dans #228. La revue scientifique/pédagogique et la décision finale restent dans #286.
+
+Ne pas fermer ces issues sur la seule base de ce document, d'un commit ou d'un build. Consigner le commit réellement rendu, les preuves navigateur et la décision humaine.
