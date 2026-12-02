@@ -89,12 +89,7 @@ Ne pas publier d'IDs privés, de liens profonds vers Wiki Knowledge, de captures
 
 Le plan peut être proposé, révisé ou accepté comme plan de rédaction. Cette décision n'est pas une approbation scientifique finale et ne change pas automatiquement le frontmatter du site.
 
-Conserver le cycle de génération déjà défini :
-- `draft` : non généré ;
-- `review` : rendu dans l'Atelier ;
-- `published` : rendu dans le parcours public après approbation humaine explicite.
-
-Ne pas ajouter un statut de contenu pour représenter chaque étape du travail interne. La validation doit être tracée par la revue GitHub ou l'issue associée au commit concerné.
+Le cycle de génération du site (`draft`, `review`, `published`), ses effets sur les routes et la décision humaine préalable à la publication sont définis dans [le modèle éditorial de l'Atelier](atelier-editorial-model.md) et [le workflow de publication](publication-workflow.md). Ce document ne redéfinit pas ces statuts : il précise uniquement qu'un blueprint accepté autorise la rédaction, sans valoir approbation scientifique ni publication.
 
 ## Critères de validation d'un squelette
 
