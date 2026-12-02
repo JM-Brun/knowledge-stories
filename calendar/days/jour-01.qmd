@@ -18,7 +18,7 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 
 > **Source intellectuelle principale — C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), *Issues in Science and Technology*, vol. XL, no 2, Winter 2024.**
 >
-> Cette histoire est une **adaptation pédagogique substantielle** de cet essai : son raisonnement central, ses distinctions et plusieurs exemples structurants en sont issus. Le parcours réorganise ces idées pour l'apprentissage et les prolonge par des cas complémentaires et des distinctions propres au machine learning. La source originale reste la référence à consulter pour l'argument complet.
+> Cette histoire est une **adaptation pédagogique substantielle** de cet essai : elle reprend son cadre argumentatif et plusieurs distinctions centrales, qu'elle réorganise pour construire un parcours autonome. Elle ne cherche pas à reproduire la succession des exemples de Nguyen : les situations retenues ici sont choisies ou construites pour éclairer les mécanismes, et les exemples empiriques complémentaires sont sourcés séparément. Les prolongements propres au machine learning sont signalés comme tels. La source originale reste la référence pour l'argument complet.
 
 <div class="story-question">
 <span class="story-question-mark" aria-hidden="true">?</span>
@@ -57,11 +57,11 @@ Trois filtres structurent l'analyse de Nguyen ; les métriques peuvent ensuite o
 
 Ces trois filtres sont une reconstruction pédagogique des analyses de Nguyen, pas une taxonomie formelle proposée telle quelle par l'auteur. La story les prolonge par un cas empirique et des distinctions propres au machine learning.
 
-## Que mesure le temps passé devant une œuvre ? {#exemple-engagement}
+## Que révèle un temps de présence ? {#exemple-engagement}
 
-Nguyen ouvre son essai par une anecdote : un chercheur travaillant sur une IA créative lui explique que les heures d'engagement issues de données Netflix servent à opérationnaliser la « bonne » œuvre. Nguyen oppose cette mesure comportementale à la pluralité des valeurs artistiques — émotion, apprentissage, originalité ou profondeur. Il s'agit d'un échange rapporté par l'auteur, non d'un audit de Netflix ni de la preuve que la plateforme classe elle-même les œuvres selon ce critère. L'exemple expose le problème central : un proxy disponible ne devient pas, par sa seule mesurabilité, une définition adéquate de la valeur.
+Un temps de présence est une mesure simple : il indique combien de temps un appareil détecté reste dans une zone. Mais l'interprétation de cette durée dépend de ce que la personne y fait, de la configuration du lieu et de la manière dont les observations sont recueillies. Une durée longue n'est pas, à elle seule, une mesure d'attention, d'intérêt ou de satisfaction.
 
-### Un contrepoint empirique : les temps de présence au Louvre
+### Un exemple empirique indépendant : les temps de présence au Louvre
 
 Au Louvre, le temps passé dans une zone semble, à première vue, fournir un indice d'intérêt. Une étude de Yoshimura, Krebs et Ratti a suivi les signaux Bluetooth détectés par huit capteurs dans l'aile Denon. La médiane du temps de présence atteignait 19 min 03 s près de la Victoire de Samothrace et 16 min 29 s près du guichet ; dans les autres zones étudiées, la durée moyenne était d'environ 3 min 14 s. Les auteurs avancent des explications propres à ces lieux : les visiteurs peuvent contempler la sculpture ou se reposer sur les marches qui y conduisent ; près du guichet, ils peuvent attendre pour acheter leur billet. La même variable — le temps de présence — recouvre donc des activités différentes. Elle décrit une présence dans une zone, pas l'attention portée à l'œuvre ni son appréciation esthétique. ([Yoshimura, Krebs & Ratti, étude originale](https://doi.org/10.1109/MPRV.2017.33)).
 
@@ -90,8 +90,8 @@ La couverture reste partielle : les auteurs estiment qu'en moyenne 8,2 % des vis
 <div class="story-hero-grid">
 <div class="story-building">
 <span class="building-label">CE QUE L'ON VEUT APPROCHER</span>
-<strong>Qualité artistique</strong>
-<span class="sensor-tag">Émotion · originalité · profondeur · beauté</span>
+<strong>Qualité de l'expérience de visite</strong>
+<span class="sensor-tag">Attention · compréhension · intérêt · appréciation</span>
 </div>
 <div class="story-building flagged">
 <span class="building-label">CE QUE L'ON OBSERVE</span>
@@ -103,7 +103,7 @@ La couverture reste partielle : les auteurs estiment qu'en moyenne 8,2 % des vis
 <span>≠</span>
 <span>Une mesure comportementale peut renseigner une dimension de la valeur sans la définir.</span>
 </div>
-<figcaption>Schéma conceptuel : il oppose la valeur esthétique visée à la variable comportementale observée. Le temps de présence renseigne une situation de visite ; il ne mesure pas directement la qualité d'une œuvre.</figcaption>
+<figcaption>Schéma conceptuel : il oppose une expérience de visite multidimensionnelle à une durée de présence observée. Cette durée renseigne un comportement situé ; elle ne mesure directement ni l'attention, ni la compréhension, ni l'appréciation.</figcaption>
 </figure>
 
 <div class="editorial-note">Point de méthode — L'étude du Louvre porte sur des comportements de visite estimés à partir de signaux Bluetooth, pas sur la qualité des œuvres ni sur l'expérience esthétique elle-même. Les durées rapportées sont des indices de fréquentation situés, à interpréter avec les conditions de circulation et d'occupation des espaces.</div>
@@ -151,7 +151,7 @@ Le seuil de 18 ans retenu aux États-Unis pour le droit de vote illustre la diff
 
 Une procédure uniforme ne dit pas encore quels objets elle va traiter. Avant le comptage, il faut décider quelles situations seront reconnues, regroupées ou laissées sans case : c'est le rôle des catégories. Par « classification », on entend ici ce découpage institutionnel — quelles situations seront reconnues, regroupées ou laissées sans case — et non la classification statistique qui prédit une classe à partir de variables.
 
-La Classification internationale des maladies illustre ces choix de granularité. Elle distingue les chutes depuis un équipement de jeu, une chaise, un fauteuil roulant, un lit ou une commode ; pour les chutes dans la nature, elle distingue notamment celles depuis une falaise et regroupe les autres dans une catégorie résiduelle. Cette asymétrie ne signifie pas que les premières situations seraient intrinsèquement plus importantes : elle reflète aussi l'histoire et les usages du système de classification. Certaines différences deviennent faciles à compter, tandis que d'autres sont agrégées dans une même rubrique. ([Nguyen, à partir des travaux de Bowker et Star](https://issues.org/limits-of-data-nguyen/)).
+Imaginons qu'un réseau de transport classe les réclamations en quatre catégories : « retard », « annulation », « correspondance manquée » et « accessibilité ». Une personne en fauteuil roulant qui manque une correspondance à cause d'un ascenseur en panne relève pourtant de plusieurs catégories à la fois. Si le formulaire impose une seule case, le motif retenu dépendra de la règle de saisie ; les autres dimensions disparaîtront des statistiques principales. Ce cas construit montre qu'une nomenclature facilite le comptage tout en déterminant quelles combinaisons de problèmes l'organisation saura reconnaître.
 
 La classification ne range donc pas seulement une réalité préexistante : elle détermine les différences que l'institution saura reconnaître. Nguyen mobilise notamment les travaux de Geoffrey Bowker et Susan Leigh Star sur les conséquences sociales de ces choix. ([Nguyen, « The politics of classification »](https://issues.org/limits-of-data-nguyen/))
 
@@ -171,7 +171,7 @@ Une fois les situations classées, une autre question apparaît : quelle dimensi
 
 Le risque augmente quand l'indicateur guide les décisions et les ressources. Nguyen appelle *value capture* la réduction de valeurs complexes à des métriques institutionnelles qui finissent par les déformer. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
 
-Nguyen prend l'exemple de Charity Navigator et du ratio de frais généraux. Cet indicateur facilite la comparaison des associations, mais peut pénaliser celles qui investissent dans une expertise spécialisée ou des outils de suivi pourtant utiles à leur mission. Il mesure une structure de coûts, pas la qualité globale de l'action. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
+Considérons une bibliothèque qui suit principalement le nombre de prêts et la fréquentation de ses animations pour évaluer son utilité. Ces indicateurs sont faciles à compter et à comparer. Mais ils rendent moins visibles l'aide apportée à une personne dans ses démarches numériques, l'accès à un espace calme, l'accompagnement d'un lecteur débutant ou la disponibilité de ressources peu empruntées mais essentielles à certains publics. Si les moyens sont ensuite distribués selon les seuls volumes, les équipes sont incitées à privilégier les activités qui augmentent ces compteurs. Le problème n'est pas que les prêts ou les visites seraient inutiles : c'est qu'ils ne résument pas la mission d'une bibliothèque.
 
 Un autre exemple, fictif mais plausible, permet de voir le rôle du dénominateur. Supposons qu'un service d'urgences publie le délai moyen entre l'arrivée et le premier examen médical, calculé uniquement pour les patients effectivement examinés. D'un mois à l'autre, ce délai passe de 42 à 30 minutes. Pris isolément, le résultat semble positif. Mais si, dans le même temps, la proportion de patients repartis sans avoir été examinés augmente de 3 % à 11 %, le premier indicateur ne décrit qu'une partie de l'expérience : les personnes qui ont attendu sans accéder aux soins ne figurent pas dans son calcul. Le délai moyen s'améliore parmi les patients examinés, tandis que l'accès global peut se dégrader.
 
@@ -185,18 +185,14 @@ Pour interpréter le résultat, il faut au minimum publier le délai avec la pro
 </div>
 </details>
 
-À l'université, obtenir un diplôme est observable ; apprendre à raisonner, gagner en autonomie ou préserver sa santé l'est moins facilement. Réduire la réussite à un taux de diplomation est donc un choix de définition, pas une découverte statistique.
+Un réseau de transport peut vouloir améliorer la **fiabilité réelle des déplacements** : permettre aux voyageurs d'atteindre leur destination, avec des correspondances praticables et des temps d'attente acceptables. Un événement observable est la correspondance manquée (oui/non) pour un itinéraire donné. Cette variable peut servir de proxy partiel de la fiabilité du réseau, puis devenir la cible d'un modèle qui estime le risque de correspondance manquée pour chaque trajet.
 
-Nguyen rapporte que, dans ces dispositifs, les cibles étaient définies par les administrateurs plutôt que par les étudiants, et privilégiaient la diplomation ou l'abandon au détriment de dimensions comme la santé mentale et la richesse de l'expérience sociale. Fazelpour et Danks documentent plus largement la pluralité des objectifs institutionnels, sans détailler ces dimensions précises. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
+Quatre objets doivent rester distincts :
 
-Fazelpour et Danks soulignent que définir la cible est déjà un arbitrage : aider les étudiants, réduire les abandons ou améliorer la réputation ne conduit pas aux mêmes indicateurs. Traduire la réussite en notes, reconnaissance des pairs ou salaire suppose donc de choisir ce qui compte. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
-
-Pour ne pas confondre ces choix, distinguons maintenant quatre objets. Ils peuvent être liés dans un même dispositif, mais ils ne désignent pas la même chose :
-
-1. **Le construit ou la valeur visée** : ce que l'on souhaite réellement comprendre ou favoriser, par exemple une réussite éducative riche et durable.
-2. **La variable observable** : ce qui est effectivement recueilli, par exemple le statut individuel d'obtention du diplôme (oui/non).
-3. **Le proxy** : une variable retenue pour renseigner indirectement le construit. Le statut d'obtention du diplôme peut servir de proxy partiel de réussite ; agrégé à l'échelle d'une cohorte, il contribue au taux de diplomation.
-4. **La cible du modèle** : la variable précise que l'algorithme apprend à prédire ou à optimiser, par exemple le statut individuel d'obtention du diplôme. Le modèle peut ensuite produire, pour chaque étudiant, une probabilité estimée d'obtenir ce statut.
+1. **Le construit ou la valeur visée** : la fiabilité et l'accessibilité du déplacement, qui dépendent aussi des horaires, de la couverture, de l'accessibilité physique et des besoins des voyageurs.
+2. **La variable observable** : la correspondance manquée ou réussie pour un trajet donné.
+3. **Le proxy** : le taux de correspondances manquées peut renseigner une partie de la fiabilité, sans représenter toute l'expérience de mobilité.
+4. **La cible du modèle** : le statut individuel « correspondance manquée / réussie », que le modèle apprend à prédire. Il peut ensuite produire une probabilité estimée de manquer la correspondance.
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
