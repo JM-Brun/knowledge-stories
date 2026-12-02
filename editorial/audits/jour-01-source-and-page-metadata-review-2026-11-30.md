@@ -151,3 +151,47 @@ Le proxy et la cible sont ici deux rôles attribués à une même variable obser
 Aucune erreur d'attribution ou de fond n'a été identifiée dans les affirmations examinées. La page distingue correctement l'anecdote rapportée, l'argument général de Nguyen et l'appui conceptuel complémentaire de Fazelpour & Danks. Aucun changement de contenu public n'est proposé sur la base de cette seule passe.
 
 Restent hors de son périmètre : relecture novice de bout en bout, vérification exhaustive des exercices de l'atelier, rendu navigateur desktop/mobile, clavier, lecteur d'écran et décision humaine de clôture. Ces validations ne sont pas déduites de la concordance documentaire.
+
+
+## 9. Addendum — comparaison explicite à la source originale (2026-12-02)
+
+### Résultat principal
+
+La page est une **adaptation pédagogique substantielle** de C. Thi Nguyen, « The Limits of Data », *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024. Le lien vers l'essai et cette qualification figurent désormais dès l'ouverture de la page, et non uniquement dans la liste finale des sources. L'article restitue également l'anecdote d'ouverture de Nguyen sur les heures d'engagement Netflix, avec une attribution explicite et une réserve : il s'agit d'un échange rapporté par l'auteur, pas d'un audit de Netflix ni d'une preuve sur le fonctionnement de ses systèmes.
+
+### Concordance argumentative
+
+| Source originale | Éléments repris dans la page | Évaluation |
+|---|---|---|
+| Ouverture, lignes 19–36 | Anecdote Netflix, écart entre proxy d'engagement et qualité artistique, limites structurelles des données | Fidèle, paraphrase désormais attribuée au début |
+| « Decontextualization », lignes 37–68 | Portabilité, agrégation, perte de contexte, note/commentaire, objectivité mécanique | Fidèle ; l'objectivité mécanique reste un mécanisme institutionnel lié à la décontextualisation |
+| « The politics of classification », lignes 69–87 | Catégories, granularité, oubli institutionnel, exemple ICD | Fidèle ; la story sélectionne l'exemple ICD et ne prétend pas reprendre tous les exemples de Nguyen |
+| « Metrics and values », lignes 88–107 | Charity Navigator, *value capture*, choix des cibles de réussite étudiante | Fidèle ; le cas étudiant reste attribué à Nguyen rapportant les travaux de Fazelpour et Danks |
+| « What can we do? », lignes 108–120 | Questions sur provenance, catégories et intérêts ; pluralisme méthodologique | Fidèle ; la grille en cinq questions est une reformulation pédagogique |
+
+La reconstruction en trois filtres, la chaîne de production des données et la boucle de capture de valeur sont des outils de synthèse et d'enseignement. Ils ne doivent pas être présentés comme des diagrammes formels fournis par Nguyen. La page conserve cette distinction.
+
+### Extensions propres à la story
+
+- **Louvre :** l'étude de Yoshimura, Krebs et Ratti (2017) est un exemple empirique indépendant ajouté pour illustrer l'ambiguïté d'une durée de présence. Elle n'est pas attribuée à Nguyen. Sa fiche source est maintenant enregistrée dans Wiki Knowledge sous `src-yoshimura-krebs-ratti-louvre-bluetooth-2017`, et reliée à la fiche Nguyen comme source complémentaire.
+- **Scénario des urgences :** exemple fictif construit pour expliquer l'effet du dénominateur et l'exclusion des patients non examinés. Il doit rester explicitement signalé comme fictif ; il ne constitue pas une étude citée.
+- **Machine learning :** les distinctions construit, variable observée, proxy, cible, probabilité prédite et taux agrégé explicitent les conséquences pour un lectorat data/ML. Elles ne doivent pas être attribuées mot pour mot à Nguyen.
+- **Fazelpour & Danks :** source complémentaire pour la spécification des cibles et la distinction entre prédiction et intervention. Elle ne corrobore pas indépendamment les détails administrateurs/étudiants rapportés par Nguyen.
+- **John Cage / MoMA :** la référence a été retirée de la page et de sa liste de sources pour éviter un détour supplémentaire qui n'améliorait pas la progression.
+
+### Métadonnées et traçabilité
+
+- La fiche Nguyen reste la source intellectuelle principale ; ses métadonnées bibliographiques (titre, auteur, éditeur, langue, période Winter 2024 et URL canonique) restent dans Wiki Knowledge.
+- La fiche Yoshimura est ajoutée au registre et reliée à la fiche Nguyen. Elle n'est pas ajoutée aux sources de la synthèse, car elle étaye un exemple de la story et non la synthèse conceptuelle elle-même.
+- La synthèse conserve son statut documentaire `draft`. La publication de la story ne valide pas automatiquement la synthèse.
+- Le manifeste du calendrier et le front matter Quarto restent éditoriaux ; aucun identifiant conceptuel ou registre parallèle de sources n'est ajouté à la page publique.
+
+### Durée et décision éditoriale
+
+Après resserrement éditorial, le compteur partagé du site donne **3 560 mots, soit 20 minutes à 180 mots/minute**. Le repère visible de la page est synchronisé sur cette valeur, qui atteint le plafond éditorial retenu. Ne pas afficher une durée inférieure sans nouveau comptage.
+
+### Travail restant
+
+1. Préserver le plafond de 20 minutes lors des prochaines révisions, tout en conservant les acquis centraux et les réserves de provenance.
+2. Reconstruire Quarto et vérifier les liens, le manifeste, la navigation et les trois schémas.
+3. Inspecter le HTML dans un navigateur sur desktop et mobile ; tester clavier, lecteur d'écran, zoom et zones défilables. Un build réussi ne remplace pas ces validations.
