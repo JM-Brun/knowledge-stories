@@ -2,7 +2,7 @@
 
 **Statut :** blueprint v2 — référence éditoriale et pédagogique de la page publiée ; à maintenir synchronisée lors des révisions. Ce document n'est pas, à lui seul, une autorisation de publication.
 
-**État de production (2026-11-30) :** la version dérivée de Nguyen est désormais présente dans `calendar/days/jour-01.qmd` et le manifeste `calendar/data/calendar-2026.json` la déclare `published` (destination `days/jour-01.html`). L'ancienne version consacrée aux capteurs reste archivée sous `editorial/archive/calendar-2026/jour-01/`. La page contient trois schémas SVG ; après exclusion des blocs de code, balises et URL selon `countReadableWords`, le corps représente environ 2 268 mots, soit 13 minutes à 180 mots/minute. Les affirmations principales ont été confrontées aux pages de Nguyen et de Fazelpour & Danks. La présente passe corrige l'accroche Netflix et aligne le temps annoncé ; l'inspection visuelle finale du HTML publié et l'accessibilité réelle restent à vérifier.
+**État de production (2026-11-30) :** la version dérivée de Nguyen est désormais présente dans `calendar/days/jour-01.qmd` et le manifeste `calendar/data/calendar-2026.json` la déclare `published` (destination `days/jour-01.html`). L'ancienne version consacrée aux capteurs reste archivée sous `editorial/archive/calendar-2026/jour-01/`. La page contient trois schémas SVG ; après exclusion des blocs de code, balises et URL selon `countReadableWords`, la version publiée examinée le 2026-12-02 représente 4 045 mots, soit 23 minutes à 180 mots/minute. Les affirmations principales ont été confrontées aux pages de Nguyen et de Fazelpour & Danks. La présente passe corrige l'accroche Netflix et aligne le temps annoncé ; l'inspection visuelle finale du HTML publié et l'accessibilité réelle restent à vérifier.
 **Sources principales :** C. Thi Nguyen, “The Limits of Data”, *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024, https://issues.org/limits-of-data-nguyen/ ; Sina Fazelpour et David Danks, “Algorithmic bias: Senses, sources, solutions”, *Philosophy Compass*, 16(8), e12760, 2021, https://doi.org/10.1111/phc3.12760
 **Provenance documentaire :** le dossier de synthèse et les fiches de source détaillées sont conservés dans l'espace documentaire interne. Le présent blueprint ne publie aucun lien profond vers ces ressources ; les références publiques utilisées par l'article sont indiquées ci-dessus.
 
@@ -13,7 +13,7 @@
 - **Question directrice :** Que perd-on lorsqu'on transforme une réalité complexe en données comparables, puis ces données en critères de décision ?
 - **Promesse lecteur :** comprendre comment la standardisation rend les données puissantes à grande échelle, pourquoi elle filtre certains aspects du réel, et comment les indicateurs peuvent finir par redéfinir ce qu'une institution appelle une réussite.
 - **Public :** lecteur curieux, sans prérequis technique.
-- **Durée :** 13 minutes estimées selon le compteur partagé du site (180 mots/minute ; à confirmer sur le rendu final).
+- **Durée :** 23 minutes estimées selon le compteur partagé du site (4 045 mots à 180 mots/minute). Cette durée dépasse le plafond éditorial habituel de 20 minutes ; une réduction ciblée reste souhaitable.
 - **Rôle dans le calendrier :** ouverture transversale ; installer une grille critique qui sera réutilisable dans les articles suivants, sans en faire un prérequis technique.
 - **Ton :** enquête intellectuelle, concret, non polémique. Ne pas adopter une posture anti-data ou anti-IA.
 
@@ -199,7 +199,7 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 - [x] Le transfert final propose cinq questions utilisables pour examiner un indicateur sans prérequis spécialisé.
 
 ### Édition et publication
-- [x] Comptage mécanique de la page publiée : 2 268 mots, environ 13 minutes à 180 mots/minute ; le rendu final doit encore être chronométré visuellement.
+- [x] Comptage mécanique de la page publiée : 4 045 mots, environ 23 minutes à 180 mots/minute ; la valeur affichée dans la page est synchronisée. La story dépasse encore le plafond éditorial de 20 minutes et devra être resserrée.
 - [x] Trois visuels sont intégrés à la page publiée, avec titres, descriptions et légendes.
 - [x] Rendu Quarto dédié de la version de travail dans un projet temporaire isolé ; cette validation est historique et ne remplace pas un contrôle du rendu courant.
 - [x] Les contrôles DOM antérieurs ont vérifié les trois SVG, leurs titres/descriptions, les régions de défilement focusables et les ancres ; ils portaient sur la version de travail.
@@ -261,3 +261,43 @@ La story reprend le cas de la métrique publique de Charity Navigator : le ratio
 Fazelpour et Danks complètent Nguyen sur la pluralité des objectifs institutionnels, la spécification des cibles et la distinction entre prédiction et intervention. Les détails relatifs aux administrateurs, à la santé mentale et à l'expérience sociale restent attribués à Nguyen lorsqu'ils ne sont pas explicitement corroborés par la revue primaire consultée.
 
 La page publique ne doit pas reprendre les identifiants internes du Wiki. Les noms des notions suffisent dans le blueprint ; les identifiants canoniques, relations et preuves restent gérés dans Wiki Knowledge.
+
+
+## 15. Addendum — attribution et comparaison à la source originale (2026-12-02)
+
+### Statut intellectuel de la publication
+
+La page publiée est une **adaptation pédagogique substantielle** de C. Thi Nguyen, « The Limits of Data » (*Issues in Science and Technology*, vol. XL, no. 2, Winter 2024). Les idées structurantes, les distinctions et plusieurs exemples proviennent de cet essai. La page doit donc être présentée comme une déclinaison pédagogique de Nguyen, et non comme un article autonome dont le cadre aurait été conçu indépendamment.
+
+La page porte désormais cette attribution dès son ouverture, avec un lien direct vers l'essai original et une formulation explicite de la dette intellectuelle. L'accroche de l'essai — l'anecdote rapportée par Nguyen sur l'usage des heures d'engagement Netflix pour opérationnaliser la « bonne » œuvre — est restituée et clairement attribuée. La formulation précise qu'il s'agit d'un échange raconté par Nguyen, pas d'un audit de Netflix ni d'une description d'un système de classement de la plateforme.
+
+### Correspondance entre l'essai et la story
+
+| Source originale de Nguyen | Déclinaison dans la story | Statut |
+|---|---|---|
+| Ouverture, lignes 19–36 : engagement et qualité artistique ; limites structurelles des données | Accroche Netflix, puis question du proxy artistique | Paraphrase attribuée et contextualisée |
+| « Decontextualization », lignes 37–68 : portabilité, agrégation, perte de contexte, objectivité mécanique | Note/commentaire, portabilité, reproductibilité et exactitude | Argument repris et réorganisé |
+| « The politics of classification », lignes 69–87 : catégories et oubli institutionnel | Classification institutionnelle et exemple ICD | Argument repris ; exemple source attribué à Nguyen/Bowker/Star |
+| « Metrics and values », lignes 88–107 : métriques publiques, Charity Navigator, value capture et cibles ML | Ratio de frais généraux, exemple fictif des urgences, réussite étudiante, construit/proxy/cible | Mélange explicite d'exemples de Nguyen, d'un scénario pédagogique original et d'une formalisation ML |
+| « What can we do? », lignes 108–120 : provenance, intérêts, pluralisme méthodologique | Cinq questions de transfert et complémentarité des méthodes | Reprise de la réponse méthodologique |
+
+Les trois filtres et les schémas de production/capture restent des reconstructions pédagogiques de la story et de la synthèse Wiki Knowledge ; ils ne sont pas présentés comme une taxonomie formelle publiée telle quelle par Nguyen. L'objectivité mécanique reste correctement située dans la décontextualisation.
+
+### Sources complémentaires et séparation de provenance
+
+L'étude de Yoshimura, Krebs et Ratti sur les signaux Bluetooth au Louvre est un **exemple empirique indépendant** ajouté pour illustrer les limites d'une durée de présence. Elle n'est ni un exemple de Nguyen ni une preuve de son argument général. Sa fiche est enregistrée dans Wiki Knowledge sous `src-yoshimura-krebs-ratti-louvre-bluetooth-2017` et reliée à la fiche Nguyen comme source complémentaire. La composition de John Cage, auparavant citée comme détour illustratif, a été retirée de la story afin de resserrer l'accroche autour de la source principale.
+
+Fazelpour et Danks restent une source complémentaire pour la spécification des cibles et les enjeux algorithmiques. Les détails du cas administrateurs/étudiants et santé mentale/expérience sociale restent attribués à Nguyen, car la revue de Fazelpour et Danks ne les corrobore pas explicitement.
+
+### Durée et métadonnées
+
+- Le compteur partagé du site donne **4 045 mots / 23 minutes** à 180 mots/minute ; le repère visible de la page a été synchronisé.
+- La durée dépasse le plafond éditorial habituel de 20 minutes. Une réduction ciblée est à planifier ; ne pas falsifier la durée pour la faire entrer dans la cible.
+- Le front matter Quarto reste éditorial. Le manifeste public conserve son contrat minimal de publication et de navigation.
+- La fiche source Nguyen conserve ses métadonnées bibliographiques ; la fiche Yoshimura est ajoutée au registre Wiki Knowledge. La synthèse reste `draft` tant que son propre cycle de validation documentaire n'est pas clos.
+
+### Travail restant
+
+1. Réduire la story à 20 minutes maximum sans supprimer les distinctions construit/variable/proxy/cible, ni la distinction prédiction/intervention.
+2. Reconstruire Quarto et vérifier le rendu publié, la navigation, les liens et les schémas.
+3. Conserver l'inspection desktop/mobile et les essais d'accessibilité comme validations distinctes du build.
