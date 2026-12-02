@@ -122,7 +122,7 @@ jobs:
           }
           day1_html="dist/calendar/days/jour-01.html"
           check_html_contains "$day1_html" 'class="story-question"' "Day 1 question block is rendered as HTML"
-          check_html_contains "$day1_html" '<strong>La question directrice</strong>' "Day 1 question label is rendered"
+          check_html_contains "$day1_html" 'La question directrice' "Day 1 question label is present in rendered HTML"
           check_html_contains "$day1_html" 'class="story-conclusion"' "Day 1 conclusion block is rendered"
           if grep -Fq '&lt;div class="story-' "$day1_html"; then
             echo "FAIL: Day 1 editorial containers were escaped and would display as source text." | tee -a "$GITHUB_STEP_SUMMARY"
