@@ -38,7 +38,7 @@
 - Développement sur les splits temporels ou par groupes, traité dans les journées sur l'évaluation.
 - Analogie LLM/annotateurs sans exemple empirique quantifié.
 
-Ces éléments sont à conserver dans Wiki Knowledge ou dans un futur backlog de série sur les erreurs, sans créer de nouvelle journée au calendrier 2026.
+Ces éléments relèvent du dossier documentaire de Wiki Knowledge ou du réservoir d'idées éditoriales pour une éventuelle série sur les erreurs ; ils ne constituent pas une tâche ni une nouvelle journée du calendrier 2026.
 
 ## Contrôles avant validation
 
