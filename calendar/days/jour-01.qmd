@@ -6,7 +6,7 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 
 <div class="story-meta" aria-label="Repères de lecture">
 <span>Jour 01 · Mesure et décision</span>
-<span>23 min de lecture</span>
+<span>22 min de lecture</span>
 <span>Sans prérequis</span>
 <span>Data science · Épistémologie</span>
 </div>
@@ -109,8 +109,6 @@ La couverture reste partielle : les auteurs estiment qu'en moyenne 8,2 % des vis
 </div>
 <figcaption>Schéma conceptuel : il oppose la valeur esthétique visée à la variable comportementale observée. Le temps de présence renseigne une situation de visite ; il ne mesure pas directement la qualité d'une œuvre.</figcaption>
 </figure>
-
-La difficulté apparaît avant même le calcul : quelles observations recueillir, quelles différences conserver et quelle dimension retenir ? Le cas du Louvre le montre concrètement : le temps de présence n'a pas le même sens près d'une œuvre, d'un escalier où l'on se repose ou d'un guichet. Il faut donc documenter le contexte avant d'interpréter la mesure. Nguyen distingue trois opérations récurrentes : décontextualiser les observations, les classer dans des catégories et convertir des valeurs en métriques. Ce cadre éclaire des choix fréquents ; ce n'est pas une taxonomie universelle de la production de données ni une séquence obligatoire.
 
 <div class="editorial-note">Point de méthode — L'étude du Louvre porte sur des comportements de visite estimés à partir de signaux Bluetooth, pas sur la qualité des œuvres ni sur l'expérience esthétique elle-même. Les durées rapportées sont des indices de fréquentation situés, à interpréter avec les conditions de circulation et d'occupation des espaces.</div>
 
