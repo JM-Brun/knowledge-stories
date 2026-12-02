@@ -8,23 +8,23 @@ description: "Exercices et corrections pour accompagner le jour 01 du calendrier
 
 ## Exercices
 
-### 1. Temps de visionnage et qualité artistique
+### 1. Temps de présence et expérience de visite
 
-Une plateforme entraîne un modèle à prédire le nombre d'heures pendant lesquelles une œuvre sera regardée. L'équipe présente ensuite ce score comme une estimation de la « qualité » de l'œuvre.
+Un musée utilise des capteurs pour estimer le temps passé par les visiteurs dans différentes zones. Une équipe propose d'utiliser la durée de présence comme indicateur de l'intérêt suscité par les œuvres.
 
-1. Quel est le construit que l'équipe prétend approcher ?
-2. Quelle variable est observée et quelle variable le modèle apprend-il à prédire ?
-3. Pourquoi le temps de visionnage peut-il être un proxy incomplet de la qualité artistique ?
-4. Citez deux dimensions de la valeur artistique qui peuvent être absentes de cette mesure.
-5. Si le temps de visionnage est mesuré sans erreur, cela suffit-il à en faire une mesure valide de la qualité artistique ? Distinguez exactitude et validité de construit.
+1. Quel est le construit que l'équipe cherche à approcher ?
+2. Quelle variable est effectivement observée ?
+3. Pourquoi la durée de présence peut-elle être un proxy incomplet de l'intérêt ou de l'appréciation ?
+4. Citez deux situations qui peuvent augmenter le temps passé dans une zone sans traduire un intérêt accru pour l'œuvre.
+5. Si la durée est mesurée sans erreur, cela suffit-il à en faire une mesure valide de l'intérêt ? Distinguez exactitude et validité de construit.
 
-### 2. Réussite étudiante et cible d'apprentissage
+### 2. Fiabilité des correspondances et cible d'apprentissage
 
-Une université souhaite « améliorer la réussite ». Elle dispose du statut individuel d'obtention du diplôme (oui/non), puis calcule le taux de diplomation de chaque cohorte. Un modèle individuel est entraîné à prédire ce statut.
+Un réseau de transport souhaite améliorer la fiabilité des déplacements. Il dispose du statut de chaque correspondance (manquée/réussie), puis calcule un taux de correspondances manquées par ligne et par période. Un modèle est entraîné à prédire ce statut pour chaque itinéraire.
 
 1. Distinguez le construit, la variable observée, le proxy et la cible du modèle.
-2. Le statut individuel et le taux de diplomation sont-ils la même variable ? Expliquez le passage de l'un à l'autre.
-3. Le modèle apprend-il à prédire la réussite éducative dans toutes ses dimensions ?
+2. Le statut d'une correspondance et le taux de correspondances manquées sont-ils la même variable ? Expliquez le passage de l'un à l'autre.
+3. Le modèle apprend-il à prédire toute la fiabilité et l'accessibilité du réseau ?
 
 ### 3. Classification : catégories et information perdue
 
@@ -36,7 +36,7 @@ Un service classe les demandes d'aide dans quatre catégories : « logement », 
 
 ### 4. Prédire n'est pas intervenir
 
-Un modèle estime le risque d'abandon d'un étudiant. Le score est utilisé pour décider qui recevra un accompagnement renforcé.
+Un modèle estime le risque qu'un voyageur manque une correspondance. Le réseau envisage de modifier les horaires ou de retenir certains véhicules lorsque le score est élevé.
 
 1. Pourquoi une variable associée au risque n'est-elle pas nécessairement une cause de l'abandon ?
 2. Pourquoi ne peut-on pas conclure qu'une action sur un prédicteur réduira le risque ?
@@ -57,19 +57,19 @@ Choisissez un indicateur utilisé dans une organisation (taux de réussite, sati
 <details>
 <summary>Afficher la correction raisonnée</summary>
 
-### 1. Temps de visionnage et qualité artistique
+### 1. Temps de présence et expérience de visite
 
-1. Le construit est la qualité artistique, notion multidimensionnelle qui peut inclure émotion, originalité, profondeur, apprentissage ou beauté.
-2. La variable observée est le temps de visionnage. Le modèle apprend à prédire ce temps (ou une transformation définie de celui-ci), pas la qualité artistique elle-même.
-3. Le temps peut refléter l'intérêt, mais aussi la longueur, la difficulté, l'habitude, l'exposition ou la difficulté à interrompre le visionnage. Il ne permet pas à lui seul d'identifier la raison du comportement.
-4. Par exemple : originalité, émotion, beauté, capacité à instruire ou à transformer le regard. Plusieurs réponses sont possibles.
-5. Non. Une mesure peut être exacte pour le temps de visionnage — elle compte correctement les minutes — sans être valide comme mesure de la qualité artistique. L'exactitude porte ici sur la mesure du comportement observé ; la validité de construit porte sur le lien entre ce comportement et la valeur que l'on prétend représenter.
+1. Le construit est l'intérêt ou la qualité de l'expérience de visite, qui peut inclure attention, compréhension, émotion, apprentissage et appréciation.
+2. La variable observée est une durée de présence estimée à partir des appareils détectés dans une zone.
+3. La durée peut refléter l'intérêt, mais aussi l'attente, la congestion, le repos, l'orientation ou la configuration des lieux.
+4. Par exemple : attendre un proche ou patienter dans une file ; s'asseoir pour se reposer. D'autres réponses sont possibles.
+5. Non. Une mesure peut être exacte pour la durée observée sans être valide comme mesure de l'intérêt. L'exactitude concerne le temps mesuré ; la validité de construit concerne le lien entre ce temps et l'expérience que l'on prétend représenter.
 
-### 2. Réussite étudiante et cible d'apprentissage
+### 2. Fiabilité des correspondances et cible d'apprentissage
 
-1. Le construit est la réussite éducative ; la variable observée est le statut individuel d'obtention du diplôme ; ce statut est choisi comme proxy partiel du construit ; il devient la cible du modèle.
-2. Non. Le statut est une variable binaire par étudiant. Le taux de diplomation agrège ces statuts sur une cohorte, selon un dénominateur et une période définis.
-3. Non. Il apprend à estimer la probabilité d'obtenir le diplôme selon les données et la définition retenues. Il n'apprend pas directement la santé mentale, les apprentissages, l'expérience sociale ou toutes les dimensions de la réussite.
+1. Le construit est la fiabilité et l'accessibilité des déplacements. La variable observée est le statut individuel d'une correspondance ; ce statut sert de proxy partiel et devient la cible binaire du modèle.
+2. Non. Le statut est une variable binaire par trajet. Le taux agrège ces statuts sur une ligne, une population et une période définies.
+3. Non. Le modèle estime la probabilité de manquer une correspondance selon les variables et la définition retenues. Il n'apprend pas directement la couverture du réseau, l'accessibilité physique, le confort ou l'adéquation des horaires.
 
 ### 3. Catégories et information perdue
 
@@ -80,8 +80,8 @@ Choisissez un indicateur utilisé dans une organisation (taux de réussite, sati
 ### 4. Prédire n'est pas intervenir
 
 1. Une association prédictive peut provenir d'une cause commune, d'une variable intermédiaire ou d'un facteur de confusion. Elle n'établit pas à elle seule une relation causale.
-2. Modifier une variable associée au résultat ne garantit pas de modifier le mécanisme qui produit ce résultat. La prédiction estime un résultat sous les conditions observées ; l'intervention pose une autre question.
-3. Il faut définir l'intervention, le résultat, la population et l'horizon temporel, puis comparer les résultats sous un protocole crédible (idéalement une randomisation lorsque c'est éthique et faisable, sinon un plan quasi-expérimental avec hypothèses explicites).
+2. Modifier un horaire ou retenir un véhicule ne garantit pas d'améliorer la correspondance : cela peut retarder d'autres voyageurs ou déplacer le problème sur une autre ligne. La prédiction estime un risque sous les conditions observées ; l'intervention pose une autre question.
+3. Il faut définir l'action (par exemple retenir un véhicule), le résultat (correspondance réussie), la population et l'horizon temporel, puis comparer les résultats sous un protocole crédible, en tenant compte des effets sur les autres lignes et voyageurs.
 
 ### 5. Votre grille d'audit
 

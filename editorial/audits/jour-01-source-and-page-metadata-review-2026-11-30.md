@@ -195,3 +195,40 @@ Après resserrement éditorial, le compteur partagé du site donne **3 560 mots,
 1. Préserver le plafond de 20 minutes lors des prochaines révisions, tout en conservant les acquis centraux et les réserves de provenance.
 2. Reconstruire Quarto et vérifier les liens, le manifeste, la navigation et les trois schémas.
 3. Inspecter le HTML dans un navigateur sur desktop et mobile ; tester clavier, lecteur d'écran, zoom et zones défilables. Un build réussi ne remplace pas ces validations.
+
+
+## 10. Addendum correctif — attribution forte, exemples autonomes (2026-12-02)
+
+### Correction de la décision précédente
+
+La comparaison initiale à la source a correctement identifié Nguyen comme source intellectuelle principale, mais elle a pris la fidélité aux exemples originaux comme un objectif implicite. Ce n'est pas le bon critère éditorial. L'objectif est d'être transparent sur l'influence intellectuelle substantielle tout en construisant, chaque fois que cela améliore la pédagogie, un parcours illustratif distinct. La story ne doit pas devenir une paraphrase accompagnée des mêmes cas.
+
+La PR #350 a été fusionnée avant cette clarification. Le présent addendum documente la correction éditoriale apportée ensuite sur une branche dédiée ; il ne réécrit pas l'historique de la décision précédente.
+
+### Règle de provenance retenue
+
+- **Nguyen** : source principale du cadre argumentatif et des distinctions sur décontextualisation, classification, objectivité mécanique, métriques, *value capture* et pluralisme méthodologique. L'attribution visible au début de la page est conservée et renforcée dans sa formulation.
+- **Exemples originaux de Nguyen** : ne pas les reprendre par défaut. Netflix, l'ICD, Charity Navigator et le cas de réussite étudiante sont retirés de la version révisée. Leur retrait ne diminue pas la dette intellectuelle envers l'essai.
+- **Exemples autonomes** : Louvre (étude empirique indépendante de Yoshimura et al., 2017), scénario de bibliothèque (construit), service d'urgences (construit), réseau de transport (construit). Leur statut doit rester explicite.
+- **Fazelpour & Danks** : référence complémentaire conservée pour les enjeux de spécification des cibles et de distinction prédiction/intervention ; ne pas lui attribuer les détails des exemples propres à Nguyen.
+- **Schémas** : reconstructions pédagogiques originales dérivées de la synthèse, pas des figures reproduites de Nguyen.
+
+### Modifications de contenu à vérifier dans la branche corrective
+
+- L'ouverture explicite désormais que l'adaptation reprend le cadre argumentatif, sans reproduire la succession des exemples.
+- Le cas Netflix est remplacé par l'étude indépendante du Louvre comme première situation empirique.
+- L'exemple ICD est remplacé par un scénario construit de catégorisation de réclamations dans un réseau de transport.
+- Charity Navigator est remplacé par un scénario construit de mesure de l'utilité d'une bibliothèque.
+- Le cas de réussite étudiante est remplacé par un exemple de fiabilité des correspondances, y compris dans le schéma construit/proxy/cible et l'atelier associé.
+- Le scénario d'urgences demeure un exemple construit explicitement signalé comme tel.
+
+### Critère de validation
+
+La page doit être honnête sur sa dépendance conceptuelle à Nguyen, mais autonome dans sa pédagogie. Vérifier qu'aucun exemple de Nguyen ne subsiste par inadvertance dans le texte, les figures, les exercices, le blueprint ou les résumés ; vérifier également que les exemples ajoutés ne sont pas présentés comme des résultats empiriques lorsqu'ils sont fictifs. La longueur, la qualité des transitions et l'utilité de chaque exemple priment sur la couverture exhaustive de l'essai.
+
+Cette correction est portée par la branche `docs/jour-01-original-examples`. Elle reste à valider par un comptage de mots, un rendu Quarto et une revue visuelle avant toute fusion.
+
+
+### Comptage après adaptation des exemples (2026-12-02)
+
+Le compteur partagé `countReadableWords` appliqué au corps de `calendar/days/jour-01.qmd` donne **3 522 mots**, soit **20 minutes** à 180 mots/minute. Le repère visible reste à 20 min. Cette mesure est un comptage source ; elle ne vaut pas validation du HTML rendu ni de l'accessibilité.
