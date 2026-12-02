@@ -49,15 +49,15 @@ La transformation du réel en données peut être examinée à travers trois op�
 <div class="story-insight">
 <div class="insight-pair">
 <div><strong class="insight-positive">1 · Décontextualiser</strong><p>Rendre une observation portable facilite sa circulation, mais retire une partie de son contexte.</p></div>
-<div><strong class="insight-positive">2 · Classer</strong><p>Les catégories rendent les situations comptables, mais fixent les différences qui resteront visibles.</p></div>
+<div><strong class="insight-positive">2 · Catégoriser</strong><p>Les catégories rendent les situations comptables, mais fixent les différences qui resteront visibles.</p></div>
 <div><strong class="insight-positive">3 · Mesurer</strong><p>Un indicateur rend une dimension comparable, sans représenter toute la valeur visée.</p></div>
-<div><strong class="insight-bad">4 · Décider</strong><p>Quand la mesure devient une cible, les comportements peuvent s’adapter à ce qui est compté.</p></div>
+<div><strong class="insight-bad">En aval · Orienter les décisions</strong><p>Quand la mesure devient une cible, les comportements peuvent s’adapter à ce qui est compté.</p></div>
 </div>
 </div>
 
 ## Que révèle un temps de présence ? {#exemple-engagement}
 
-Un temps de présence est une mesure simple : le capteur enregistre l'apparition puis la disparition du signal d'un appareil Bluetooth dans une zone, et la durée entre ces deux instants. Cette durée est ensuite utilisée comme indice de présence d'un visiteur. Mais elle ne dit pas ce que la personne fait dans la zone : une durée longue n'est pas, à elle seule, une mesure d'attention, d'intérêt ou de satisfaction.
+Le capteur enregistre l'apparition puis la disparition du signal d'un appareil Bluetooth dans une zone. La durée mesurée est celle de la détection de cet appareil ; elle sert ensuite d'approximation de la durée de présence d'un visiteur. Mais elle ne dit pas ce que la personne fait dans la zone : une durée longue n'est pas, à elle seule, une mesure d'attention, d'intérêt ou de satisfaction.
 
 ### Un exemple empirique indépendant : les temps de présence au Louvre
 
@@ -108,7 +108,7 @@ Une seconde limite, indépendante de cette sélection, concerne **ce qui est eff
 
 ## Pourquoi mettre le monde en données ? {#donnees-portables}
 
-Les institutions convertissent des situations complexes en nombres pour comparer des cas, répartir des ressources et rendre compte de leurs décisions. Une note se compare plus facilement qu'un commentaire ; un taux s'agrège et se suit dans le temps. La standardisation rend donc la coordination possible.
+Les institutions convertissent des situations complexes en données structurées et, souvent, en nombres pour comparer des cas, répartir des ressources et rendre compte de leurs décisions. Une note se compare plus facilement qu'un commentaire ; un taux s'agrège et se suit dans le temps. La standardisation rend donc la coordination possible.
 
 Mais cette lisibilité institutionnelle a un revers : les dimensions difficiles à quantifier risquent de perdre leur place dans les arbitrages. Une politique de santé peut suivre les infarctus et l'espérance de vie tout en prêtant moins attention au plaisir de manger, aux traditions culinaires ou aux liens sociaux associés à un repas. Un calcul coût-bénéfice peut estimer les gains de circulation d'un nouvel échangeur plus facilement que la perte d'un paysage, le bruit subi par les riverains ou la coupure d'un quartier. Ces dimensions ne sont pas irréelles ou insignifiantes parce qu'elles résistent à la mesure ; elles sont simplement moins bien représentées par les instruments retenus. Nguyen insiste précisément sur ce glissement : ce qui est difficile à rendre mesurable peut finir par devenir difficile à faire compter dans la décision. ([Nguyen, « The Limits of Data »](https://issues.org/limits-of-data-nguyen/))
 
@@ -136,7 +136,7 @@ Cette perte n'est pas toujours une faute de conception. Pour comparer des millie
 
 La standardisation porte aussi sur les procédures. Nguyen décrit l'**objectivité mécanique** : des opérateurs appliquent les mêmes règles pour obtenir des résultats comparables. Cela limite la part du jugement individuel, mais ne garantit pas que la mesure soit pertinente. L'uniformité de la procédure est une propriété de la méthode ; la validité de ce qu'elle mesure est une autre question. L'objectivité mécanique accompagne ainsi la décontextualisation plutôt qu'elle ne constitue un filtre indépendant. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
-Pour auditer une mesure, distinguons quatre questions :
+Pour auditer une mesure, distinguons cinq questions :
 
 - **Répétabilité** : la procédure donne-t-elle des résultats comparables lorsque les mesures sont répétées dans des conditions aussi constantes que possible ?
 - **Reproductibilité** : les résultats restent-ils comparables lorsque certaines conditions spécifiées changent, par exemple l'opérateur, l'équipement ou le lieu ?
