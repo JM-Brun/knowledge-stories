@@ -6,7 +6,7 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 
 <div class="story-meta" aria-label="Repères de lecture">
 <span>Jour 01 · Mesure et décision</span>
-<span>22 min de lecture</span>
+<span>20 min de lecture</span>
 <span>Sans prérequis</span>
 <span>Data science · Épistémologie</span>
 </div>
@@ -42,24 +42,20 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 
 ## L'idée en une minute
 
-Les données ne sont pas une fenêtre transparente ouverte sur le réel. Elles sont produites à partir de questions, de dispositifs, de catégories et de conventions. Ce qui n'est pas enregistré ne disparaît pas du monde ; cela disparaît seulement du champ de ce jeu de données. Et ce qui est facile à compter n'est pas nécessairement ce qui importe le plus.
+Les données sont construites à partir de questions, de dispositifs et de conventions. Elles rendent les observations comparables et agrégeables, mais ce qui n'est pas enregistré disparaît du jeu de données, pas du monde. Une mesure peut être exacte tout en restant incomplète.
 
-Cette limite ne se réduit pas aux erreurs de mesure ou aux biais d'échantillonnage que l'on pourrait parfois atténuer en rééquilibrant un échantillon. Les données fournissent une grille de lecture : elles rendent le monde plus lisible en ramenant des situations singulières à des variables, des catégories et des relations que l'on peut comparer ou calculer. Cette simplification est féconde, à condition de ne pas confondre le modèle et le phénomène. Les mathématiques permettent de formaliser des relations, de tester des hypothèses et de construire des modèles puissants ; elles ne garantissent pas qu'un phénomène soit intégralement représenté par les variables retenues. Une représentation peut être rigoureuse dans son domaine de validité tout en laissant hors champ des dimensions essentielles de l'expérience. La standardisation peut donc entraîner une perte de contexte, de nuance et de dimensions qui ne trouvent pas de représentation adéquate dans les données retenues.
-
-Trois opérations façonnent la représentation des situations. En aval, les métriques peuvent aussi devenir des repères de décision — voire des objectifs à optimiser :
+Trois filtres structurent l'analyse de Nguyen ; les métriques peuvent ensuite orienter les décisions :
 
 <div class="story-insight">
 <div class="insight-pair">
 <div><strong class="insight-positive">1 · Décontextualiser</strong><p>Rendre une observation portable facilite sa circulation, mais retire une partie de son contexte.</p></div>
 <div><strong class="insight-positive">2 · Classer</strong><p>Les catégories rendent les situations comptables, mais fixent les différences qui resteront visibles.</p></div>
 <div><strong class="insight-positive">3 · Mesurer</strong><p>Un indicateur rend une dimension comparable, sans représenter toute la valeur visée.</p></div>
-<div><strong class="insight-bad">4 · Décider</strong><p>Quand la mesure devient une cible, les comportements peuvent s'adapter à ce qui est compté.</p></div>
+<div><strong class="insight-bad">4 · Décider</strong><p>Quand la mesure devient une cible, les comportements peuvent s’adapter à ce qui est compté.</p></div>
 </div>
 </div>
 
-Cet article prend pour point de départ le texte de C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), publié dans *Issues in Science and Technology* (Winter 2024). Il reprend son cadre d'analyse — portabilité des données, catégorisation et métriques — en soulignant que ces opérations ne sont jamais neutres : elles privilégient certains usages, certaines distinctions et certaines conceptions de la valeur. Le propos est ensuite prolongé par des cas pédagogiques et des liens avec le machine learning.
-
-Gardons en tête une situation qui reviendra à la fin : une ville veut rendre son réseau de bus « plus performant ». Selon qu'elle mesure la ponctualité, la fréquence ou l'accès aux destinations, elle ne décrira ni le même problème ni les mêmes progrès.
+Ces trois filtres sont une reconstruction pédagogique des analyses de Nguyen, pas une taxonomie formelle proposée telle quelle par l'auteur. La story les prolonge par un cas empirique et des distinctions propres au machine learning.
 
 ## Que mesure le temps passé devant une œuvre ? {#exemple-engagement}
 
@@ -209,8 +205,6 @@ Pour ne pas confondre ces choix, distinguons maintenant quatre objets. Ils peuve
 </figure>
 
 
-On peut suivre un indicateur agrégé — le taux de diplomation d'une cohorte — ou entraîner un modèle à prédire, pour chaque personne, le statut individuel (oui/non) et sa probabilité. Le premier résume une population ; le second estime un résultat individuel à partir des variables disponibles. Ni l'un ni l'autre ne transforme le diplôme en définition exhaustive de la réussite éducative.
-
 Lorsque l'indicateur conditionne les moyens ou les récompenses, les équipes ont intérêt à améliorer ce qui est compté. Elles peuvent alors faire progresser le taux sans améliorer autant les apprentissages, l'autonomie ou la santé des étudiants.
 
 <figure class="knowledge-diagram">
@@ -246,9 +240,9 @@ Face à un indicateur, cinq questions permettent de commencer cet examen :
 4. **Qui a choisi la cible, et que se passe-t-il si elle devient un objectif assorti de conséquences ?**
 5. **Quelle autre source d'information — qualitative, locale ou experte — pourrait révéler un angle mort ?**
 
-Ces questions ne rendent pas une mesure parfaite ; elles délimitent ce qu'elle permet d'affirmer. Elles invitent aussi à revenir sur les quatre niveaux distingués plus haut : la valeur visée, ce qui est observé, le proxy choisi et, le cas échéant, la cible apprise par un modèle. Un désaccord sur un indicateur peut venir de l'un ou l'autre de ces choix.
+Ces questions ne rendent pas une mesure parfaite ; elles délimitent ce qu'elle permet d'affirmer. Elles invitent à distinguer la valeur visée, ce qui est observé, le proxy choisi et la cible apprise par un modèle.
 
-Reprenons le réseau de bus annoncé au début. Il peut gagner en ponctualité sans devenir plus accessible : fréquence insuffisante le soir, quartiers mal desservis ou correspondances difficiles. La ponctualité mesure la régularité des passages, pas l'accès effectif aux destinations. Le bon indicateur dépend donc de la question : fréquence, couverture territoriale, amplitudes horaires et correspondances peuvent être tout aussi décisives.
+Un réseau de bus peut gagner en ponctualité sans devenir plus accessible : fréquence, couverture territoriale, amplitudes horaires et correspondances sont d'autres dimensions à suivre.
 
 <div class="story-conclusion">
 <span class="eyebrow">Ce que montre l'article</span>
