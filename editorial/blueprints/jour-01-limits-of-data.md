@@ -312,3 +312,8 @@ La version révisée privilégie des exemples autonomes : étude empirique indé
 Les exemples repris directement de l'essai (Netflix, ICD, Charity Navigator et le cas de réussite étudiante) ont été retirés du parcours public. L'objectivité mécanique, la décontextualisation, les catégories, la *value capture* et le pluralisme méthodologique restent attribués à Nguyen, car ce sont les apports conceptuels qui structurent la story. Les schémas sont des reconstructions pédagogiques ; ils ne sont pas présentés comme des figures originales de Nguyen.
 
 Règle éditoriale pour la suite : **attribuer les idées empruntées, mais choisir les situations pédagogiques pour leur valeur propre**. Une reprise d'exemple n'est justifiée que si elle est indispensable à la compréhension ou à la discussion critique, et doit alors être explicitement attribuée. Ne pas confondre fidélité intellectuelle et reproduction illustrative.
+
+
+### Vérification après adaptation des exemples (2026-12-02)
+
+Le compteur partagé `countReadableWords` donne **3 522 mots**, soit **20 minutes** à 180 mots/minute. Le repère public reste donc à 20 min. Ce comptage porte sur le texte de la story et ne remplace pas un nouveau contrôle après rendu Quarto.
