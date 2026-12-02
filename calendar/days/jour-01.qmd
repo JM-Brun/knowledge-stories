@@ -6,7 +6,7 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 
 <div class="story-meta" aria-label="Repères de lecture" style="display:flex; flex-wrap:wrap; gap:0.4rem 0.6rem;">
 <span>Jour 01 · Mesure et décision</span>
-<span>20 min de lecture</span>
+<span>23 min de lecture</span>
 <span>Sans prérequis</span>
 <span>Data science · Épistémologie</span>
 </div>
