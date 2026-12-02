@@ -408,3 +408,38 @@ Les formulations suivantes peuvent être supprimées ou absorbées sans perte co
 6. Recompter avec le compteur officiel ; ne pas annoncer de nouveau temps de lecture avant le recalcul.
 
 **Décision de cette passe :** aucun passage n'est supprimé dans cet addendum. Il constitue la liste de contrôle de la réécriture suivante ; les coupes devront être faites par blocs cohérents, avec vérification que chaque distinction conceptuelle et chaque réserve empirique reste présente une seule fois, au bon endroit.
+
+
+### 11.9 Révision contrôlée des redondances — 2 décembre 2026
+
+La passe d'édition a été appliquée à `calendar/days/jour-01.qmd` sur la branche `fix/jour-01-editorial-rationalization`, à partir de la version examinée en 11.8. Elle vise les répétitions de formulation, non les distinctions conceptuelles.
+
+#### Résultat quantitatif
+
+- Comptage avec l'algorithme partagé `countReadableWords` : **3 368 mots**, soit **19 minutes** à 180 mots/minute (arrondi supérieur).
+- Version de départ examinée : **3 965 mots**, soit **23 minutes**.
+- Réduction nette : **632 mots** (environ 16 %).
+- Le badge de lecture de la page source est ajusté à **19 min**.
+- Le comptage porte sur le fichier source selon l'algorithme du dépôt ; il ne remplace ni le rendu Quarto, ni l'inspection navigateur, ni une mesure du temps réel de lecture.
+
+#### Modifications effectuées
+
+1. **Ouverture et résumé minute** — la définition complète de la dataification reste dans l'ouverture. Le résumé minute ne redéfinit plus les données comme représentation partielle ; il annonce directement les trois opérations et leur conséquence en aval.
+2. **Louvre** — la chaîne signal Bluetooth → appareil détecté → approximation de présence est explicitée une seule fois à l'entrée de l'exemple. Les détails empiriques sont conservés : huit capteurs, aile Denon, périodes de collecte, 80 693 appareils uniques, deux médianes, moyenne des autres zones, explications possibles des durées et référence primaire.
+3. **Couverture et représentativité** — la légende de la figure 8,2 % est raccourcie ; le calcul par comparaison aux ventes de billets et la réserve sur la représentativité restent exposés dans le corps du texte. La distinction entre sélection des appareils et contenu de la mesure est maintenue.
+4. **Portabilité** — les paragraphes qui reformulaient le compromis entre forme commune, circulation et perte de contexte sont fusionnés. Les deux exemples (santé et échangeur), le cas des notes, l'argument de Nguyen et la conclusion sur la représentation partielle sont conservés.
+5. **Objectivité mécanique** — la conclusion sur la différence entre procédure uniforme, aptitude individuelle et exactitude est condensée sans retirer les cinq critères d'audit ni le détail sur le seuil légal et la mesure instrumentale.
+6. **Catégories et métriques** — deux conclusions successives sur les angles morts des catégories sont fusionnées. La définition de catégorisation/classification, le scénario des réclamations multi-catégories, la référence à Bowker et Star et la distinction catégorie/métrique sont conservés. Le bloc interactif sur les choix de classement est maintenu, car il apporte des compromis opérationnels non exposés ailleurs.
+7. **Bibliothèque** — la définition de la capture de valeur et ses effets incitatifs sont réunis. Les services rendus moins visibles, le rôle de l'allocation des moyens et la possibilité d'une réorientation sans intention malveillante sont conservés.
+8. **Urgences** — le bloc « Vérification » répétait l'explication immédiatement donnée dans le scénario ; il est retiré. Le scénario conserve les valeurs 42→30 minutes et 3→11 %, les deux dénominateurs, les exclusions et les indicateurs complémentaires à publier. La distinction avec la capture de valeur reste explicite.
+9. **Transport / construit-proxy-cible** — la légende du schéma ne répète plus les quatre définitions ; elle explicite uniquement le double rôle du statut observé, la probabilité individuelle et le taux agrégé. Les quatre niveaux, la cible binaire, le risque de *target leakage* et les éléments du construit (horaires, couverture, accessibilité, besoins) restent dans le texte.
+10. **Prédiction et intervention** — l'introduction et la conclusion sont resserrées. Le bloc méthodologique est conservé, car il ajoute le raisonnement contrefactuel et les options d'évaluation (essai opérationnel contrôlé ou dispositif quasi expérimental). La boucle de rétroaction sur les données futures reste explicitée.
+11. **Conclusion et transition** — la phrase générique sur la perfection d'une mesure et l'exemple supplémentaire de ponctualité des bus sont remplacés par une transition vers le jour 2, centrée sur l'inférence à partir d'un échantillon. La conclusion est réduite à trois acquis non redondants.
+
+#### Information conservée et limites de la passe
+
+Le bloc interactif sur la note a été retiré comme bloc séparé, mais ses éléments non redondants (objectifs de l'étudiant, commentaires détaillés, contexte de production et nécessité de relier la note à une décision précise) ont été réintégrés dans le paragraphe sur la portabilité. Le bloc sur les urgences, lui, ne contenait que des reformulations du scénario et des indicateurs déjà explicités. La réduction ne supprime aucun des trois cas structurants : Louvre (empirique), bibliothèque (scénario construit) et transport (scénario construit). Le scénario des urgences est également conservé. Les références bibliographiques et les citations restent présentes.
+
+Les distinctions suivantes sont explicitement préservées : couverture vs représentativité ; sélection des appareils vs contenu de la mesure ; répétabilité vs reproductibilité ; exactitude vs validité de construit vs pertinence décisionnelle ; catégorisation vs classification ; catégorie vs métrique ; capture de valeur vs restriction de dénominateur ; construit vs variable observée vs proxy vs cible vs probabilité prédite vs agrégat ; prédiction vs effet causal ; mesure vs décision.
+
+**Contrôles non effectués :** aucun rendu Quarto, test navigateur, contrôle de liens générés, vérification responsive ou test d'accessibilité comportementale n'a été exécuté pendant cette édition. La validation visuelle et d'accessibilité reste portée par l'issue #228 ; la revue scientifique et pédagogique finale reste portée par #286. Ne pas considérer le comptage lexical comme une preuve de qualité du rendu.
