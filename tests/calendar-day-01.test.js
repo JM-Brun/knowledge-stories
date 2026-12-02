@@ -24,7 +24,7 @@ test("published day 1 title and description match the canonical manifest", () =>
 test("the story explains Nguyen's three filters without presenting them as a universal taxonomy", () => {
   assert.match(day, /décontextualiser les observations/);
   assert.match(day, /Les catégories rendent les situations comptables/);
-  assert.match(day, /convertir des valeurs en métriques/);
+  assert.match(day, /Un indicateur rend une dimension comparable/);
   assert.match(day, /pas une taxonomie formelle proposée telle quelle par l'auteur/);
   assert.match(day, /objectivité mécanique/);
   assert.match(day, /classification/);
