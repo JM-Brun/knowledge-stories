@@ -349,3 +349,62 @@ Le compteur officiel du dépôt est défini dans `src/utils/reading-time.mjs` : 
 #### Validation non effectuée
 
 Cette passe reste une revue de source. Elle ne constitue pas un contrôle du rendu HTML, de la navigation clavier, du lecteur d'écran, du zoom ou du reflow mobile. Ces preuves relèvent de l'issue #228. La vérification Quarto complète n'a pas été lancée afin de ne pas déclencher de CI non nécessaire.
+
+
+### 11.8 Audit ciblé des redondances et formulations « captain obvious » — 2 décembre 2026
+
+**Périmètre.** Lecture de la version courante de `calendar/days/jour-01.qmd` sur la branche `fix/jour-01-dataification-editorial-review`. Cette passe identifie les suppressions/fusions candidates ; elle ne supprime pas encore de contenu. Le critère est l'apport marginal de chaque occurrence : nouvelle preuve, distinction, conséquence, transition ou rappel réellement utile au lecteur.
+
+#### Redondances à traiter en priorité
+
+| Priorité | Zone | Répétition observée | Traitement éditorial proposé |
+|---|---|---|---|
+| P0 | Ouverture / « L'idée en une minute » / « Pourquoi mettre le monde en données ? » | L'idée que les données sont une représentation partielle, construite, qui rend certains aspects visibles et en laisse d'autres hors champ est énoncée dans la promesse, le résumé minute, puis redéveloppée au début de la section sur la portabilité. | Garder une définition nette dans l'ouverture ; faire du résumé minute une vraie carte de progression (trois opérations + effet en aval), sans redéfinir la thèse ; réserver les explications et exemples à la section de portabilité. |
+| P0 | Introduction du Louvre / premier paragraphe de l'étude | L'unité directement détectée (appareil Bluetooth, non personne) et l'usage de la durée comme approximation de présence sont expliqués juste avant, puis réintroduits dans la présentation de l'étude. | Fusionner l'introduction et l'entrée de l'étude. Une seule chaîne explicite suffit : signal détecté → appareil → approximation de présence ; conserver ensuite les résultats empiriques. |
+| P0 | Louvre / figure de couverture 8,2 % | Le texte explique déjà que les 8,2 % sont estimés par comparaison avec les ventes de billets et ne démontrent pas la représentativité ; la légende de la figure réexplique presque entièrement le même calcul et la même réserve. | Garder le détail méthodologique dans le texte ; réduire la légende à l'interprétation visuelle et à la limite principale, sans refaire le paragraphe. Ne pas supprimer la réserve sur la représentativité. |
+| P0 | Transport / liste construit-variable-proxy-cible / légende du schéma | La liste distingue les quatre niveaux ; la légende reprend ensuite presque toute la distinction, y compris le fait que proxy et cible sont deux rôles de la même variable et que l'agrégation produit un indicateur différent. | Garder les définitions dans la liste ; raccourcir la légende à la lecture des flèches et à la seule relation que le schéma rend difficile à voir. Éviter de répéter les définitions en prose, liste et légende. |
+| P1 | Section de portabilité | Le paragraphe sur les formats communs, puis celui sur la perte de singularité, puis la phrase en gras « Une donnée n'est pas le phénomène lui-même » reformulent successivement le même compromis. | Conserver le contraste concret (note/commentaire ou autre exemple), condenser le paragraphe explicatif et intégrer la phrase de synthèse à la transition ; éviter une troisième reformulation abstraite. |
+| P1 | Objectivité mécanique / alcoolémie | Le texte affirme d'abord que procédure uniforme et validité sont deux questions distinctes, puis conclut à nouveau que la règle uniforme ne mesure pas exhaustivement l'aptitude individuelle et que l'objectivité mécanique diffère de l'exactitude. | Préserver les cinq dimensions d'audit et le cas qui les illustre ; supprimer une des deux phrases de conclusion qui répètent la distinction procédure/validité/exactitude. |
+| P1 | Catégories | Le paragraphe du scénario montre déjà que la case unique efface des dimensions ; les deux paragraphes suivants réexpliquent que les catégories déterminent les différences reconnues et qu'une nomenclature a des angles morts. | Fusionner la généralisation et la conséquence institutionnelle en une seule conclusion après le scénario. Conserver la distinction catégorisation/classification, nécessaire à la précision terminologique. |
+| P1 | Capture de valeur / bibliothèque | La définition de *value capture* est suivie du cas de bibliothèque, puis d'un paragraphe qui reformule que les équipes réorientent leur travail vers les activités récompensées et que la métrique redéfinit la valeur. | Incorporer l'idée de rétroaction directement à la fin du scénario ; garder une phrase sur l'absence de fraude ou d'intention malveillante uniquement si elle sert à éviter une interprétation morale erronée. |
+| P1 | Urgences | Le texte explique le changement de dénominateur dans le scénario, le reformule dans le paragraphe suivant, puis le répète dans le bloc « Vérification ». | Le scénario doit porter les chiffres et le dénominateur ; le bloc interactif doit poser une question ou apporter un test de transfert réellement différent. Sinon supprimer le bloc, qui répète presque mot pour mot l'explication précédente. |
+| P1 | Prédiction / intervention | Le premier paragraphe distingue score prédictif, cause et action ; le bloc « Question de méthode » répète que le score ne compare pas les résultats potentiels ; le paragraphe final répète qu'une intervention exige une hypothèse causale et une évaluation. | Réunir la distinction et le critère d'action dans une explication compacte. Garder le bloc seulement s'il fait appliquer le raisonnement à une décision concrète, pas s'il paraphrase la réponse immédiatement donnée. |
+| P2 | Contrepoids / conclusion | Les cinq questions d'audit sont suivies d'un résumé en quatre puces qui reprend les mêmes idées (périmètre, proxy, cible, effets des métriques). | Choisir une fonction : soit la grille constitue la synthèse opérationnelle et la conclusion se limite à une thèse mémorable, soit la conclusion conserve les acquis et la grille est raccourcie. Éviter deux listes récapitulatives consécutives. |
+| P2 | Transition vers le jour 2 | La dernière phrase sur le réseau de bus ajoute un exemple après la grille et avant la conclusion, alors que le même exemple de transport a déjà servi au proxy, à la cible et à l'intervention. | Supprimer cette phrase ou la transformer en transition explicite vers la question du jour 2 sur la taille et la qualité d'un échantillon. Ne pas introduire un quatrième usage du réseau de transport à cet endroit. |
+
+#### Formulations à faible valeur informative (« captain obvious »)
+
+Les formulations suivantes peuvent être supprimées ou absorbées sans perte conceptuelle, sous réserve de préserver les nuances associées :
+
+- « Une mesure peut être exacte tout en restant incomplète. » — slogan déjà démontré par le Louvre et annoncé dans la promesse ; à conserver seulement si cette phrase devient l'unique conclusion de la section.
+- « Il ne s'agit donc pas d'un autre biais d'échantillonnage, mais d'une limite du contenu de la mesure… » — distinction correcte, mais la phrase précédente a déjà posé que la présence dans une zone ne révèle ni regard ni motivation. La réduire à une courte transition « C'est une limite de ce qui est observé, non de la sélection des appareils. »
+- « La standardisation rend donc la coordination possible. » — conséquence attendue après la phrase sur comparer, répartir et rendre compte ; fusionner avec celle-ci.
+- « La question n'est donc pas de choisir une fois pour toutes entre nombres et récits… » — formulation générale qui répète le compromis déjà illustré ; supprimer si aucun arbitrage nouveau ne suit.
+- « L'enjeu n'est pas de supprimer les catégories ou les nomenclatures… » — précaution évidente et non contestée dans le texte ; remplacer par une conséquence opérationnelle concrète ou supprimer.
+- « Une catégorie est adaptée — ou non — à une question, une population et une décision. » — principe générique ; le scénario et la phrase précédente l'établissent déjà.
+- « Le problème n'est pas que les prêts ou les visites seraient inutiles… » — défense anticipée d'un point que le lecteur n'a pas nécessairement contesté ; intégrer la nuance à la définition de l'indicateur plutôt que lui consacrer une phrase.
+- « Ce mécanisme ne suppose ni fraude ni manipulation délibérée. » — à garder uniquement si la suite analyse explicitement les incitations sans intention ; sinon le paragraphe suivant peut être fusionné au scénario.
+- « Il ne s'agit pas d'abandonner les données au profit d'impressions… » — faux dilemme non introduit auparavant ; supprimer ou remplacer par le principe précis de triangulation méthodologique.
+- « Ces questions ne rendent pas une mesure parfaite ; elles délimitent ce qu'elle permet d'affirmer. » — commentaire métadiscursif évident après une grille d'audit ; peut devenir la phrase de conclusion, mais ne doit pas être suivie d'un second résumé équivalent.
+
+#### Éléments à ne pas couper comme de simples répétitions
+
+- La distinction entre **couverture** de la collecte et **représentativité** de l'échantillon au Louvre : elle est structurante et ne doit pas être aplatie.
+- La distinction entre **sélection des appareils** et **contenu de la mesure** : deux limites différentes, même si leur explication peut être resserrée.
+- Les cinq dimensions métrologiques (répétabilité, reproductibilité, exactitude, validité de construit, pertinence décisionnelle) : elles ne sont pas synonymes.
+- La distinction entre **catégorisation** et **classification** au sens large/statistique : utile pour éviter une définition disciplinaire trop étroite.
+- La séparation entre **capture de valeur** (bibliothèque) et **exclusion du dénominateur** (urgences) : mécanismes distincts.
+- La chaîne **construit → variable observée → proxy → cible → probabilité prédite → indicateur agrégé** dans l'exemple de transport : elle est dense, mais constitue l'acquis technique central ; supprimer les doublons autour de cette chaîne, pas ses niveaux.
+- La distinction **prédiction / intervention causale** : indispensable, mais peut être expliquée une seule fois.
+- Les trois cas ancrés (Louvre empirique, bibliothèque construite, transport construit) : les conserver ; réduire plutôt les redites et les micro-exemples périphériques.
+
+#### Ordre recommandé de révision
+
+1. Fusionner les répétitions d'ouverture et l'entrée du Louvre.
+2. Alléger les légendes des figures pour qu'elles interprètent le visuel au lieu de paraphraser le corps du texte.
+3. Supprimer ou transformer les blocs « pause » qui répètent immédiatement l'explication (urgences et prédiction/intervention en premier).
+4. Fusionner les conclusions redondantes dans les sections portabilité, catégories et bibliothèque.
+5. Réduire la double synthèse finale (grille + liste de conclusion) et créer une transition réelle vers le jour 2.
+6. Recompter avec le compteur officiel ; ne pas annoncer de nouveau temps de lecture avant le recalcul.
+
+**Décision de cette passe :** aucun passage n'est supprimé dans cet addendum. Il constitue la liste de contrôle de la réécriture suivante ; les coupes devront être faites par blocs cohérents, avec vérification que chaque distinction conceptuelle et chaque réserve empirique reste présente une seule fois, au bon endroit.
