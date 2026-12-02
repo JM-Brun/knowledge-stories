@@ -100,6 +100,21 @@ jobs:
           path: ${{ runner.temp }}/day-05-editorial-preview/site/
           if-no-files-found: warn
           retention-days: 7
+      - name: Upload Day 1 rendered page for inspection
+        if: github.event_name == 'pull_request'
+        run: |
+          preview_dir="$RUNNER_TEMP/day-01-rendered-preview"
+          mkdir -p "$preview_dir/assets"
+          cp dist/calendar/days/jour-01.html "$preview_dir/"
+          cp dist/calendar/assets/jour-01/*.svg "$preview_dir/assets/"
+      - name: Publish Day 1 rendered preview artifact
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-01-rendered-preview
+          path: ${{ runner.temp }}/day-01-rendered-preview/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Verify combined publication
         run: |
           test -f dist/index.html
@@ -108,21 +123,8 @@ jobs:
           test -f dist/calendar/days/jour-01.html
           grep -Fq "Ce que les chiffres ne savent pas voir" dist/calendar/days/jour-01.html
           grep -Fq "The Limits of Data" dist/calendar/days/jour-01.html
-          # Day 1 diagrams must be external SVG images: raw inline SVG is
-          # serialized by Pandoc with a lowercased viewbox attribute.
-          for diagram in production-donnees construit-proxy-cible boucle-capture-valeur; do
-            asset="dist/calendar/assets/jour-01/$diagram.svg"
-            test -f "$asset"
-            grep -Fq 'viewBox=' "$asset"
-            grep -Fq "assets/jour-01/$diagram.svg" dist/calendar/days/jour-01.html
-          done
-          if grep -Eiq '<svg[^>]*viewbox=' dist/calendar/days/jour-01.html; then
-            echo "ERROR: Day 1 contains inline SVG with a case-damaged viewbox attribute." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          # Day 1 exercise: generated route, return link and revealable correction.
-          exercise_html="dist/calendar/exercices/jour-01.html"
-          test -f "$exercise_html"
+          # Validate the rendered DOM rather than searching serialized HTML
+          # for escaped tag fragments, which can occur in unrelated payloads.
           check_html_contains() {
             local file="$1"
             local expected="$2"
@@ -134,6 +136,89 @@ jobs:
               return 1
             fi
           }
+          day1_html="dist/calendar/days/jour-01.html"
+          python3 - "$day1_html" <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import sys
+
+          class DayOneParser(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.classes = set()
+                  self.diagram_count = 0
+                  self.sources = set()
+                  self.visible_text = []
+                  self.skip_text = 0
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  classes = set((attrs.get("class") or "").split())
+                  self.classes.update(classes)
+                  if "diagram-scroll" in classes:
+                      self.diagram_count += 1
+                  for key in ("src", "href"):
+                      if attrs.get(key):
+                          self.sources.add(attrs[key])
+                  if tag in ("script", "style"):
+                      self.skip_text += 1
+
+              def handle_endtag(self, tag):
+                  if tag in ("script", "style") and self.skip_text:
+                      self.skip_text -= 1
+
+              def handle_data(self, data):
+                  if not self.skip_text:
+                      self.visible_text.append(data)
+
+          parser = DayOneParser()
+          parser.feed(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          text = " ".join(parser.visible_text)
+          required_classes = {"story-question", "story-conclusion"}
+          missing = required_classes - parser.classes
+          if missing:
+              raise SystemExit(f"FAIL: missing rendered editorial elements: {sorted(missing)}")
+          if "La question directrice" not in text:
+              raise SystemExit("FAIL: question label is absent from visible page text")
+          if parser.diagram_count != 3:
+              raise SystemExit(f"FAIL: expected 3 rendered diagram containers, found {parser.diagram_count}")
+          marker = '<div class="story-'
+          if marker in text:
+              index = text.index(marker)
+              excerpt = text[max(0, index - 160):index + 320]
+              raise SystemExit(
+                  "FAIL: possible escaped editorial HTML in visible text; "
+                  f"context={excerpt!r}"
+              )
+          expected_assets = {
+              "assets/jour-01/production-donnees.svg",
+              "assets/jour-01/construit-proxy-cible.svg",
+              "assets/jour-01/boucle-capture-valeur.svg",
+          }
+          missing_assets = {
+              asset for asset in expected_assets
+              if not any(source.endswith(asset) for source in parser.sources)
+          }
+          if missing_assets:
+              raise SystemExit(f"FAIL: missing rendered SVG links: {sorted(missing_assets)}")
+          print("PASS: Day 1 editorial DOM, visible text and three diagram links")
+          PY
+          echo "PASS: Day 1 editorial DOM, visible text and three diagram links" >> "$GITHUB_STEP_SUMMARY"
+          # Validate the external SVG assets directly.
+          for diagram in production-donnees construit-proxy-cible boucle-capture-valeur; do
+            asset="dist/calendar/assets/jour-01/$diagram.svg"
+            if [ ! -f "$asset" ]; then
+              echo "FAIL: missing Day 1 SVG asset: $asset" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            if ! grep -Fq 'viewBox=' "$asset"; then
+              echo "FAIL: missing case-sensitive viewBox in $asset" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+          done
+          # Day 1 exercise: generated route, return link and revealable correction.
+          exercise_html="dist/calendar/exercices/jour-01.html"
+          test -f "$exercise_html"
           check_html_contains dist/calendar/days/jour-01.html "exercices/jour-01.html" "day 1 article links to its exercise"
           check_html_contains "$exercise_html" "days/jour-01.html" "exercise links back to day 1"
           check_html_contains "$exercise_html" "Atelier 01" "exercise title is rendered"

@@ -5,23 +5,23 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 ---
 
 <div class="story-meta" aria-label="Repères de lecture">
-  <span>Jour 01 · Mesure et décision</span>
-  <span>14 min de lecture</span>
-  <span>Sans prérequis</span>
-  <span>Data science · Épistémologie</span>
+<span>Jour 01 · Mesure et décision</span>
+<span>14 min de lecture</span>
+<span>Sans prérequis</span>
+<span>Data science · Épistémologie</span>
 </div>
 
 <div class="story-promise">
-  <strong>Les données ne sont pas le monde : elles en sont une représentation partielle, construite pour certains usages.</strong>
-  <p>Mesurer rend des aspects du réel visibles, comparables et discutables. Mais toute collecte sélectionne : elle conserve certaines informations, en simplifie d'autres et en laisse hors champ. Même exactes et soigneusement traitées, les données ne constituent donc ni un miroir neutre ni une description exhaustive du phénomène. Nous allons suivre ce que cette transformation permet — et ce qu'elle nous empêche parfois de voir.</p>
+<strong>Les données ne sont pas le monde : elles en sont une représentation partielle, construite pour certains usages.</strong>
+<p>Mesurer rend des aspects du réel visibles, comparables et discutables. Mais toute collecte sélectionne : elle conserve certaines informations, en simplifie d'autres et en laisse hors champ. Même exactes et soigneusement traitées, les données ne constituent donc ni un miroir neutre ni une description exhaustive du phénomène. Nous allons suivre ce que cette transformation permet — et ce qu'elle nous empêche parfois de voir.</p>
 </div>
 
 <div class="story-question">
-  <span class="story-question-mark" aria-hidden="true">?</span>
-  <div>
-    **La question directrice**
-    <p>Si un indicateur s'améliore, la valeur que nous cherchons à améliorer progresse-t-elle nécessairement avec lui ?</p>
-  </div>
+<span class="story-question-mark" aria-hidden="true">?</span>
+<div>
+<strong>La question directrice</strong>
+<p>Si un indicateur s'améliore, la valeur que nous cherchons à améliorer progresse-t-elle nécessairement avec lui ?</p>
+</div>
 </div>
 
 > **À la fin** — Vous saurez distinguer décontextualisation, classification et métrique ; différencier construit, variable observée, proxy et cible d'apprentissage ; et auditer les limites d'un score avant de l'utiliser pour décider.
@@ -45,12 +45,12 @@ Cette limite ne se réduit pas aux erreurs de mesure ou aux biais sociaux que l'
 Trois filtres structurent cette mise en données ; les métriques peuvent ensuite orienter les décisions :
 
 <div class="story-insight">
-  <div class="insight-pair">
-    <div><strong class="insight-positive">1 · Décontextualiser</strong><p>Rendre une observation portable facilite sa circulation, mais retire une partie de son contexte.</p></div>
-    <div><strong class="insight-positive">2 · Classer</strong><p>Les catégories rendent les situations comptables, mais fixent les différences qui resteront visibles.</p></div>
-    <div><strong class="insight-positive">3 · Mesurer</strong><p>Un indicateur rend une dimension comparable, sans représenter toute la valeur visée.</p></div>
-    <div><strong class="insight-bad">4 · Décider</strong><p>Quand la mesure devient une cible, les comportements peuvent s'adapter à ce qui est compté.</p></div>
-  </div>
+<div class="insight-pair">
+<div><strong class="insight-positive">1 · Décontextualiser</strong><p>Rendre une observation portable facilite sa circulation, mais retire une partie de son contexte.</p></div>
+<div><strong class="insight-positive">2 · Classer</strong><p>Les catégories rendent les situations comptables, mais fixent les différences qui resteront visibles.</p></div>
+<div><strong class="insight-positive">3 · Mesurer</strong><p>Un indicateur rend une dimension comparable, sans représenter toute la valeur visée.</p></div>
+<div><strong class="insight-bad">4 · Décider</strong><p>Quand la mesure devient une cible, les comportements peuvent s'adapter à ce qui est compté.</p></div>
+</div>
 </div>
 
 Cette enquête prend pour point de départ l'article de C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), publié dans *Issues in Science and Technology* (Winter 2024). Elle reprend son cadre d'analyse — portabilité, catégories et métriques — puis le prolonge par des cas pédagogiques fictifs et des connexions avec le machine learning.
@@ -62,27 +62,27 @@ Gardons en tête une situation qui reviendra à la fin : une ville veut rendre s
 Nguyen rapporte la réponse d'un chercheur qui voulait entraîner une IA à produire de « bonnes œuvres » : la qualité artistique serait représentée par les heures d'engagement issues de données Netflix. L'anecdote ne décrit pas un classement de Netflix ; elle révèle un choix d'opérationnalisation. Une durée de visionnage mesure un comportement, pas la qualité d'une œuvre : émouvoir, instruire ou bouleverser ne revient pas nécessairement à retenir longtemps son public. ([Nguyen, ouverture](https://issues.org/limits-of-data-nguyen/))
 
 <figure class="story-hero" aria-label="Contraste entre la valeur visée et la mesure utilisée">
-  <div class="story-hero-top">
-    <span class="eyebrow">LE PREMIER DÉCALAGE</span>
-    <span class="status-pill">Proxy ≠ valeur</span>
-  </div>
-  <div class="story-hero-grid">
-    <div class="story-building">
-      <span class="building-label">CE QUE L'ON VEUT APPROCHER</span>
-      <strong>Qualité artistique</strong>
-      <span class="sensor-tag">Émotion · originalité · profondeur · beauté</span>
-    </div>
-    <div class="story-building flagged">
-      <span class="building-label">CE QUE L'ON OBSERVE</span>
-      <strong>Durée</strong>
-      <span class="sensor-tag">Temps de visionnage ou d'engagement</span>
-    </div>
-  </div>
-  <div class="story-hero-verdict">
-    <span>≠</span>
-    <span>Une mesure comportementale peut renseigner une dimension de la valeur sans la définir.</span>
-  </div>
-  <figcaption>Schéma conceptuel : il oppose le construit revendiqué à la variable effectivement observée. Il ne décrit pas un système réel de Netflix.</figcaption>
+<div class="story-hero-top">
+<span class="eyebrow">LE PREMIER DÉCALAGE</span>
+<span class="status-pill">Proxy ≠ valeur</span>
+</div>
+<div class="story-hero-grid">
+<div class="story-building">
+<span class="building-label">CE QUE L'ON VEUT APPROCHER</span>
+<strong>Qualité artistique</strong>
+<span class="sensor-tag">Émotion · originalité · profondeur · beauté</span>
+</div>
+<div class="story-building flagged">
+<span class="building-label">CE QUE L'ON OBSERVE</span>
+<strong>Durée</strong>
+<span class="sensor-tag">Temps de visionnage ou d'engagement</span>
+</div>
+</div>
+<div class="story-hero-verdict">
+<span>≠</span>
+<span>Une mesure comportementale peut renseigner une dimension de la valeur sans la définir.</span>
+</div>
+<figcaption>Schéma conceptuel : il oppose le construit revendiqué à la variable effectivement observée. Il ne décrit pas un système réel de Netflix.</figcaption>
 </figure>
 
 La difficulté apparaît avant même le calcul : quelles observations recueillir, quelles différences conserver et quelle dimension retenir ? Nguyen distingue trois filtres : décontextualiser les observations, les classer dans des catégories et convertir des valeurs en métriques. Ils éclairent des choix récurrents ; ce cadre n'est pas une taxonomie universelle de la production de données ni une séquence obligatoire.
@@ -228,14 +228,14 @@ Ces questions ne rendent pas une mesure parfaite ; elles délimitent ce qu'elle 
 Reprenons le réseau de bus annoncé au début. Il peut gagner en ponctualité sans devenir plus accessible : fréquence insuffisante le soir, quartiers mal desservis ou correspondances difficiles. La ponctualité mesure la régularité des passages, pas l'accès effectif aux destinations. Le bon indicateur dépend donc de la question : fréquence, couverture territoriale, amplitudes horaires et correspondances peuvent être tout aussi décisives.
 
 <div class="story-conclusion">
-  <span class="eyebrow">Le résultat de l'enquête</span>
-  <p class="conclusion-line">Les données éclairent le réel sans l'épuiser. Un indicateur n'est pas une définition de la réalité : c'est une réponse partielle à une question construite, avec un périmètre et des angles morts.</p>
-  <ul>
-    <li>Interpréter une mesure exige de connaître ce qu'elle inclut, le contexte qu'elle retire et ce qu'elle laisse hors champ.</li>
-    <li>Un proxy peut être utile sans être équivalent au construit qu'il représente ; une donnée exacte ne garantit pas une interprétation complète.</li>
-    <li>Quand une métrique devient une cible, il faut surveiller les comportements et les effets qu'elle induit.</li>
-    <li>Les informations difficiles à quantifier doivent pouvoir rester présentes dans la délibération, même lorsqu'elles ne se prêtent pas à un indicateur unique.</li>
-  </ul>
+<span class="eyebrow">Le résultat de l'enquête</span>
+<p class="conclusion-line">Les données éclairent le réel sans l'épuiser. Un indicateur n'est pas une définition de la réalité : c'est une réponse partielle à une question construite, avec un périmètre et des angles morts.</p>
+<ul>
+<li>Interpréter une mesure exige de connaître ce qu'elle inclut, le contexte qu'elle retire et ce qu'elle laisse hors champ.</li>
+<li>Un proxy peut être utile sans être équivalent au construit qu'il représente ; une donnée exacte ne garantit pas une interprétation complète.</li>
+<li>Quand une métrique devient une cible, il faut surveiller les comportements et les effets qu'elle induit.</li>
+<li>Les informations difficiles à quantifier doivent pouvoir rester présentes dans la délibération, même lorsqu'elles ne se prêtent pas à un indicateur unique.</li>
+</ul>
 </div>
 
 ## Mettre l'analyse à l'épreuve {#atelier}
