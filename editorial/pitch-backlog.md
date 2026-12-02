@@ -7,6 +7,12 @@
 
 Ce document est un réservoir de propositions, pas une liste d'articles approuvés ni une liste de tâches. Chaque sujet doit faire l'objet d'un dossier documentaire autonome avant rédaction. Les dépôts privés peuvent aider à retrouver le travail déjà effectué, mais aucune donnée ou note privée n'est copiée dans les contenus publics.
 
+## Périmètres conservés dans ce fichier
+
+Les quatre premières propositions constituent le réservoir général d'idées. La section « Calendrier Data Science & Machine Learning 2026 — angles éditoriaux à approfondir » est d'une autre nature : elle conserve la trace détaillée des angles alternatifs ou complémentaires examinés pour les journées J01–J24 du calendrier 2026. Elle documente l'historique de conception de ce calendrier et ne doit pas être interprétée comme une liste de sujets à programmer à nouveau.
+
+Le document [`backlog/future-calendar-ideas.md`](backlog/future-calendar-ideas.md) est un registre dérivé : il extrait et reformule une sélection d'idées issues de ces travaux, en conservant leurs provenances R01–R14 et leurs précautions. Il ne remplace pas les descriptions détaillées J01–J24 ci-dessous. Les deux fichiers peuvent donc se recouper par origine, mais n'ont pas la même granularité ni la même fonction. En cas de réutilisation, vérifier les deux traces et l'état actuel des publications avant de qualifier une idée.
+
 ## 1. Comment Karatsuba multiplie-t-il deux grands nombres avec moins de multiplications ?
 
 - **Domaine :** mathématiques et algorithmique.
