@@ -501,7 +501,7 @@ Les issues [#154](https://github.com/JM-Brun/knowledge-stories/issues/154), [#15
 
 - [#158](https://github.com/JM-Brun/knowledge-stories/issues/158) reste le suivi de J06. Les calculs de taux et de standardisation sont vérifiés ; la définition de la population cible pour les poids 50/50, les hypothèses causales, les références/localisateurs, la rédaction et le rendu restent à finaliser.
 - [#160](https://github.com/JM-Brun/knowledge-stories/issues/160), [#161](https://github.com/JM-Brun/knowledge-stories/issues/161) et [#162](https://github.com/JM-Brun/knowledge-stories/issues/162) portent les validations de J08–J10. Les vérifications numériques déjà consignées ne remplacent pas la vérification des sources, la rédaction autonome, le rendu et la décision humaine.
-- J07 est documenté dans le présent audit et son squelette ; vérifier son propriétaire de suivi avant d'ouvrir une issue supplémentaire. Ne pas créer un doublon uniquement pour recopier le résultat numérique déjà contrôlé.
+- [#159](https://github.com/JM-Brun/knowledge-stories/issues/159) est le suivi individuel de J07. Les calculs de colinéarité sont déjà reproduits ; références/localisateurs, rédaction autonome, figure accessible, rendu et validation humaine restent à effectuer. Ne pas ouvrir une issue supplémentaire pour recopier le résultat numérique déjà contrôlé.
 
 ### Manifestes et contrôles transversaux
 
