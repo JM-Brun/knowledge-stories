@@ -188,7 +188,7 @@ La reconstruction en trois filtres, la chaîne de production des données et la 
 
 ### Durée et décision éditoriale
 
-Le compteur partagé du site donne **4 045 mots, soit 23 minutes à 180 mots/minute**. Le repère de lecture de la page est synchronisé sur cette valeur. Elle dépasse le plafond éditorial habituel de 20 minutes : une réduction ciblée reste nécessaire avant de considérer la longueur comme conforme. Il ne faut pas afficher 13 ou 20 minutes sans recalcul réel.
+Le compteur partagé du site donne **4 049 mots, soit 23 minutes à 180 mots/minute**. Le repère de lecture de la page est synchronisé sur cette valeur. Elle dépasse le plafond éditorial habituel de 20 minutes : une réduction ciblée reste nécessaire avant de considérer la longueur comme conforme. Il ne faut pas afficher 13 ou 20 minutes sans recalcul réel.
 
 ### Travail restant
 
