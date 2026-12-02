@@ -108,7 +108,8 @@ jobs:
           test -f dist/calendar/days/jour-01.html
           grep -Fq "Ce que les chiffres ne savent pas voir" dist/calendar/days/jour-01.html
           grep -Fq "The Limits of Data" dist/calendar/days/jour-01.html
-          # Day 1 editorial HTML must remain markup, not be escaped as visible source.
+          # Validate the rendered DOM rather than searching serialized HTML
+          # for escaped tag fragments, which can occur in unrelated payloads.
           check_html_contains() {
             local file="$1"
             local expected="$2"
@@ -121,24 +122,65 @@ jobs:
             fi
           }
           day1_html="dist/calendar/days/jour-01.html"
-          check_html_contains "$day1_html" 'class="story-question"' "Day 1 question block is rendered as HTML"
-          check_html_contains "$day1_html" 'La question directrice' "Day 1 question label is present in rendered HTML"
-          check_html_contains "$day1_html" 'class="story-conclusion"' "Day 1 conclusion block is rendered"
-          if grep -Fq '&lt;div class="story-' "$day1_html"; then
-            echo "FAIL: Day 1 editorial containers were escaped and would display as source text." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
-          else
-            echo "PASS: Day 1 editorial containers are not escaped" >> "$GITHUB_STEP_SUMMARY"
-          fi
-          diagram_count="$(grep -o 'class="diagram-scroll"' "$day1_html" | wc -l | tr -d ' ')"
-          if [ "$diagram_count" -ne 3 ]; then
-            echo "FAIL: Expected 3 scrollable Day 1 diagrams, found $diagram_count." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
-          else
-            echo "PASS: all 3 Day 1 diagrams have scroll containers" >> "$GITHUB_STEP_SUMMARY"
-          fi
-          # Validate the external SVG assets directly. The page-level check
-          # deliberately does not scan unrelated framework SVG markup.
+          python3 - "$day1_html" <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import sys
+
+          class DayOneParser(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.classes = set()
+                  self.diagram_count = 0
+                  self.sources = set()
+                  self.visible_text = []
+                  self.skip_text = 0
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  classes = set((attrs.get("class") or "").split())
+                  self.classes.update(classes)
+                  if "diagram-scroll" in classes:
+                      self.diagram_count += 1
+                  for key in ("src", "href"):
+                      if attrs.get(key):
+                          self.sources.add(attrs[key])
+                  if tag in ("script", "style"):
+                      self.skip_text += 1
+
+              def handle_endtag(self, tag):
+                  if tag in ("script", "style") and self.skip_text:
+                      self.skip_text -= 1
+
+              def handle_data(self, data):
+                  if not self.skip_text:
+                      self.visible_text.append(data)
+
+          parser = DayOneParser()
+          parser.feed(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          text = " ".join(parser.visible_text)
+          required_classes = {"story-question", "story-conclusion"}
+          missing = required_classes - parser.classes
+          if missing:
+              raise SystemExit(f"FAIL: missing rendered editorial elements: {sorted(missing)}")
+          if "La question directrice" not in text:
+              raise SystemExit("FAIL: question label is absent from visible page text")
+          if parser.diagram_count != 3:
+              raise SystemExit(f"FAIL: expected 3 rendered diagram containers, found {parser.diagram_count}")
+          if '<div class="story-' in text:
+              raise SystemExit("FAIL: escaped editorial HTML is visible as page text")
+          expected_assets = {
+              "assets/jour-01/production-donnees.svg",
+              "assets/jour-01/construit-proxy-cible.svg",
+              "assets/jour-01/boucle-capture-valeur.svg",
+          }
+          missing_assets = expected_assets - parser.sources
+          if missing_assets:
+              raise SystemExit(f"FAIL: missing rendered SVG links: {sorted(missing_assets)}")
+          print("PASS: Day 1 editorial DOM, visible text and three diagram links")
+          PY
+          echo "PASS: Day 1 editorial DOM, visible text and three diagram links" >> "$GITHUB_STEP_SUMMARY"
+          # Validate the external SVG assets directly.
           for diagram in production-donnees construit-proxy-cible boucle-capture-valeur; do
             asset="dist/calendar/assets/jour-01/$diagram.svg"
             if [ ! -f "$asset" ]; then
@@ -149,7 +191,6 @@ jobs:
               echo "FAIL: missing case-sensitive viewBox in $asset" | tee -a "$GITHUB_STEP_SUMMARY"
               exit 1
             fi
-            check_html_contains "$day1_html" "assets/jour-01/$diagram.svg" "Day 1 links to $diagram.svg"
           done
           # Day 1 exercise: generated route, return link and revealable correction.
           exercise_html="dist/calendar/exercices/jour-01.html"
