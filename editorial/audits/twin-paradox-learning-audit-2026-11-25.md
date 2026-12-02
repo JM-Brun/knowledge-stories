@@ -169,3 +169,33 @@ La démonstration de l'article `temps-propre-paradoxe-jumeaux` compare des traje
 da Câmara et al. (2025), § 3 et figure 2, distinguent explicitement le Minkowski simplement connexe d'un espace-temps plat à topologie cylindrique, où plusieurs géodésiques lisses peuvent relier les mêmes événements. La preuve élémentaire par choix d'un référentiel inertiel où les événements ont le même lieu spatial ne doit donc pas être présentée comme un théorème global sur tout espace-temps localement plat.
 
 **Décision éditoriale :** ajouter une seule phrase de périmètre dans l'article sur le temps propre, sans introduire la topologie cylindrique dans le récit principal. Le résultat reste entièrement valable pour le scénario standard de la série. La variante topologique demeure un approfondissement avancé documenté dans [Wiki Knowledge](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/da-camara-lemos-calvao-sasse-2025-twins-relativistic-spacetimes.md).
+
+
+---
+
+## Addendum — réconciliation avec la version courante, 2 décembre 2026
+
+Cet audit reste une trace de la revue du 25 novembre. Plusieurs constats de contenu ont depuis été traités ; ses recommandations de parcours ne doivent pas être recopiées sans tenir compte des décisions postérieures.
+
+### Points désormais traités dans les articles courants
+
+- La page d'entrée précise que le scénario standard se résout en relativité restreinte dans l'espace-temps plat de Minkowski, sans référentiel inertiel absolu ni recours nécessaire à la relativité générale. Elle distingue temps propre, simultanéité attribuée et signaux reçus.
+- L'article sur le temps propre part désormais de l'intervalle de Minkowski, en déduit la formule différentielle puis l'intégrale, établit l'invariance de la durée le long d'une ligne d'univers et donne une preuve élémentaire de maximalité dans le Minkowski standard. Il précise les événements fixés et les limites topologiques de la généralisation.
+- L'article sur l'asymétrie distingue accélération propre, accélération de coordonnées, changement de référentiel et trajectoire globale ; il renvoie aux démonstrations de temps propre et de simultanéité.
+- L'article sur la simultanéité présente la synchronisation opérationnelle, la transformation de Lorentz et les calculs 1,8 / 8,2 ans avec les signes des vitesses aller/retour.
+
+Les constats initiaux des sections 2.2 et 2.3 (temps propre défini avant la géométrie, maximalité seulement affirmée) sont donc supersédés par la version actuelle de `temps-propre-paradoxe-jumeaux.mdx`. Ils restent dans le corps du rapport comme photographie historique.
+
+### Décision de parcours postérieure à l'audit
+
+La page d'entrée a été réécrite dans la PR #127 et définit maintenant : préparation recommandée sur la composition des vitesses, puis parcours essentiel **temps propre → simultanéité → asymétrie**, suivi du complément Doppler et de l'extension des trois voyageurs. Cette décision postérieure remplace la proposition initiale de l'audit qui plaçait le temps propre en conclusion du parcours essentiel.
+
+Les frontmatters de `main` n'étaient pas encore alignés sur cette présentation : la préparation apparaissait après les chapitres essentiels. [La PR #333](https://github.com/JM-Brun/knowledge-stories/pull/333) aligne les `seriesOrder` sur la page d'entrée.
+
+### Point pédagogique encore ouvert
+
+Le socle de relativité restreinte n'est pas entièrement construit depuis les postulats : l'article sur la composition des vitesses utilise les transformations de Lorentz pour dériver la loi de composition, et l'article sur la simultanéité les applique, mais aucun des deux ne dérive ces transformations à partir des postulats d'Einstein. Si la promesse « aucun prérequis mathématique avancé » signifie que le lecteur peut reconstruire les outils depuis zéro, il manque une dérivation courte et guidée ou un prérequis explicite. Ce point reste à arbitrer dans l'issue transversale #121 ; ne pas le considérer comme résolu par la seule présence des formules.
+
+### Vérifications toujours non acquises
+
+Cet addendum est une réconciliation textuelle des fichiers sources. Il ne vaut pas revue du rendu publié, test desktop/mobile, clavier, lecteur d'écran, zoom, contraste, ni chronométrage. Ces contrôles restent à documenter avant toute déclaration de conformité ou clôture des issues.
