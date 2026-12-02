@@ -28,7 +28,7 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 </div>
 </div>
 
-> **À la fin** — Vous saurez repérer les choix de décontextualisation, de classification et de mesure ; distinguer le construit visé, la variable observée, le proxy et la cible d'apprentissage ; puis examiner les limites d'un score avant de l'utiliser pour décider.
+> **À la fin** — Vous saurez repérer les choix de décontextualisation, de catégorisation et de mesure ; distinguer le construit visé, la variable observée, le proxy et la cible d'apprentissage ; puis examiner les limites d'un score avant de l'utiliser pour décider.
 
 <nav class="story-route" aria-label="Les étapes de l'article">
 <a href="#exemple-engagement"><span>01</span><strong>L'exemple</strong></a>
@@ -151,9 +151,9 @@ Une procédure uniforme ne dit pas encore quels objets elle va traiter. Avant le
 
 Imaginons qu'un réseau de transport classe les réclamations en quatre catégories : « retard », « annulation », « correspondance manquée » et « accessibilité ». Une personne en fauteuil roulant qui manque une correspondance à cause d'un ascenseur en panne relève pourtant de plusieurs catégories à la fois. Si le formulaire impose une seule case, le motif retenu dépendra de la règle de saisie ; les autres dimensions disparaîtront des statistiques principales. Ce cas construit montre qu'une nomenclature facilite le comptage tout en déterminant quelles combinaisons de problèmes l'organisation saura reconnaître.
 
-La classification ne range donc pas seulement une réalité préexistante : elle détermine les différences que l'institution saura reconnaître. Nguyen mobilise notamment les travaux de Geoffrey Bowker et Susan Leigh Star sur les conséquences sociales de ces choix. ([Nguyen, « The politics of classification »](https://issues.org/limits-of-data-nguyen/))
+La catégorisation ne range donc pas seulement une réalité préexistante : elle détermine les différences que l'institution saura reconnaître. Nguyen mobilise notamment les travaux de Geoffrey Bowker et Susan Leigh Star sur les conséquences sociales de ces choix. ([Nguyen, « The politics of classification »](https://issues.org/limits-of-data-nguyen/))
 
-Une catégorie est adaptée — ou non — à une question, une population et une décision. L'enjeu n'est pas de supprimer les classifications, mais de rendre leurs choix visibles et d'identifier leurs angles morts.
+Une catégorie est adaptée — ou non — à une question, une population et une décision. L'enjeu n'est pas de supprimer les catégories ou les nomenclatures, mais de rendre leurs choix visibles et d'identifier leurs angles morts.
 
 Une fois les situations classées, une autre question apparaît : quelle dimension va-t-on compter pour comparer les cas ? Une catégorie organise les observations ; une métrique sélectionne une propriété et lui donne une forme mesurable. Les deux choix sont liés, mais ils ne sont pas interchangeables.
 
