@@ -1,4 +1,4 @@
-# Atelier : modèle éditorial et feuille de route
+# Atelier : modèle éditorial
 
 ## Rôle de l'Atelier
 
@@ -62,21 +62,21 @@ Cette estimation est indicative : les équations, figures, tableaux, démonstrat
 
 Les deux pilotes doivent être audités sur leurs contenus réels avant de déclarer leur progression validée.
 
-## Feuille de route
+## Capacités et limites du modèle
 
-### À faire maintenant
-- [x] Centraliser le calcul du temps de lecture et le couvrir par des tests.
-- [x] Documenter le rôle de l'Atelier et les contrats de séries/articles.
-- [x] Clarifier la différence entre workflow de maturité et statuts de génération.
-- [ ] Auditer chaque article des deux séries pilotes et corriger les étapes, transitions et promesses qui ne correspondent pas au contenu.
-- [ ] Vérifier les temps explicites sur les articles longs ou riches en équations/figures.
-- [ ] Vérifier l'affichage mobile, clavier et lecteur d'écran de l'index et des pages individuelles.
+Les capacités déjà établies dans le dépôt sont :
+- le calcul centralisé du temps de lecture, couvert par des tests ;
+- la séparation entre maturité éditoriale et statuts de génération du site ;
+- la représentation commune des articles dans l'espace public et l'Atelier, sans duplication des textes ;
+- les contrats descriptifs des parcours thématiques et des articles autonomes.
 
-### Ensuite
-- [ ] Définir formellement le format de `relatedArticles` et les types de relations avant toute visualisation.
-- [ ] Ajouter un contrôle de cohérence des séries (unicité des ordres, continuité, domaine cohérent, articles orphelins).
-- [ ] Construire une vue de suivi éditorial séparée de l'index de lecture, uniquement lorsque le volume le justifiera.
-- [ ] Envisager une carte de connaissances seulement si les relations sont suffisamment nombreuses et qualifiées.
+Les limites suivantes sont des contraintes de conception à respecter, et non une liste de tâches :
+- les articles des parcours pilotes ne sont considérés comme pédagogiquement validés qu'après examen de leur contenu réel ;
+- les durées automatiques restent indicatives et peuvent nécessiter une valeur explicite ;
+- le format de `relatedArticles` et les types de relations ne doivent pas être exploités automatiquement avant d'être définis et documentés ;
+- aucune relation ou progression ne doit être inférée des seules catégories ou des titres.
+
+Les validations et évolutions opérationnelles sont suivies dans leurs issues GitHub propriétaires. Ce référentiel décrit le modèle et ses limites ; il ne porte ni checklist de travail, ni statut, ni échéance. Le GitHub Project ne fait qu'afficher les issues correspondantes.
 
 ## Hors périmètre
 
