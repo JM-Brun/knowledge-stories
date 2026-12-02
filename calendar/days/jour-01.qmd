@@ -148,7 +148,7 @@ Cette perte n'est pas toujours une faute de conception. Pour comparer des millie
 
 La standardisation porte aussi sur les procédures. Nguyen décrit l'**objectivité mécanique** : des opérateurs appliquent les mêmes règles pour obtenir des résultats comparables. Cela limite la part du jugement individuel, mais ne garantit pas que la mesure soit pertinente. L'uniformité de la procédure est une propriété de la méthode ; la validité de ce qu'elle mesure est une autre question. L'objectivité mécanique accompagne ainsi la décontextualisation plutôt qu'elle ne constitue un filtre indépendant. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
-Quatre propriétés doivent être distinguées :
+Pour auditer une mesure, distinguons quatre questions :
 
 - **Reproductibilité** : la procédure donne-t-elle des résultats comparables lorsqu'elle est répétée dans des conditions spécifiées ?
 - **Exactitude** : lorsque la valeur de référence est connue, le résultat en est-il proche ?
@@ -183,6 +183,8 @@ Le risque augmente quand l'indicateur guide les décisions et les ressources. Ng
 
 Prenons un scénario construit : une bibliothèque suit principalement le nombre de prêts et la fréquentation de ses animations pour évaluer son utilité. Ces indicateurs sont faciles à compter et à comparer. Mais ils rendent moins visibles l'aide apportée à une personne dans ses démarches numériques, l'accès à un espace calme, l'accompagnement d'un lecteur débutant ou la disponibilité de ressources peu empruntées mais essentielles à certains publics. Si les moyens sont ensuite distribués selon les seuls volumes, les équipes sont incitées à privilégier les activités qui augmentent ces compteurs. Le problème n'est pas que les prêts ou les visites seraient inutiles : c'est qu'ils ne résument pas la mission d'une bibliothèque.
 
+Ce mécanisme ne suppose ni fraude ni manipulation délibérée. Les équipes peuvent chercher sincèrement à bien faire tout en réorientant leur travail vers les activités que l'institution récompense et rend visibles : la métrique finit alors par redéfinir la valeur qu'elle devait seulement aider à apprécier.
+
 Un exemple construit permet de voir le rôle du dénominateur. Supposons qu'un service d'urgences publie le délai moyen entre l'arrivée et le premier examen médical, calculé uniquement pour les patients effectivement examinés. D'un mois à l'autre, ce délai passe de 42 à 30 minutes. Pris isolément, le résultat semble positif. Mais si, dans le même temps, la proportion de personnes arrivées aux urgences puis reparties sans examen passe de 3 % à 11 %, le premier indicateur ne décrit qu'une partie de l'expérience : ces personnes sont absentes du calcul du délai moyen. Celui-ci s'améliore parmi les patients examinés, tandis que l'accès global aux soins peut se dégrader.
 
 Pour interpréter le résultat, il faut au minimum publier le délai avec la proportion de personnes non examinées, la distribution des attentes et les résultats par niveau d'urgence. Les dénominateurs doivent être explicites : le délai moyen porte sur les patients examinés, tandis que le taux de départ sans examen porte sur l'ensemble des personnes arrivées. Avant d'interpréter une variation, demandons donc quelles observations entrent dans chaque calcul — et lesquelles en sont exclues.
@@ -211,8 +213,6 @@ Quatre objets doivent rester distincts :
 </figure>
 
 
-Ce mécanisme ne suppose ni fraude ni manipulation délibérée. Les équipes peuvent chercher sincèrement à bien faire tout en réorientant leur travail vers les activités que l'institution récompense et rend visibles : la métrique finit alors par redéfinir la valeur qu'elle devait seulement aider à apprécier.
-
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : boucle de capture de valeur">
 <img src="../assets/jour-01/boucle-capture-valeur.svg" alt="Schéma de la boucle de capture de valeur : les volumes de prêts et de fréquentation deviennent des cibles d'optimisation et finissent par définir pratiquement le succès d'une bibliothèque."></div>
@@ -232,7 +232,7 @@ En machine learning, prédire n'est pas expliquer comment agir. Un score peut es
 </div>
 </details>
 
-De plus, une décision fondée sur le score peut transformer les comportements et les données futures. Le modèle participe alors à la situation qu'il mesure. Pour passer de la prédiction à l'intervention, il faut une hypothèse causale, une action définie et une évaluation de ses effets. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
+De plus, une décision fondée sur le score peut transformer les comportements et les données futures. Par exemple, retenir un bus pour préserver une correspondance modifie aussi les temps d'attente et les correspondances en aval. Les données collectées ensuite reflètent alors, au moins en partie, la politique appliquée. Le modèle participe à la situation qu'il mesure. Pour passer de la prédiction à l'intervention, il faut une hypothèse causale, une action définie et une évaluation de ses effets. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
 
 ## Réintroduire ce que les chiffres ne montrent pas {#contrepoids}
 
