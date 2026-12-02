@@ -35,8 +35,8 @@ Ces documents sont des artefacts de travail. Leur statut doit être évalué sel
 | [blueprints/](blueprints/) | Plans pédagogiques détaillés : [jour 1](blueprints/jour-01-limits-of-data.md), [jour 5](blueprints/jour-05-predictive-uncertainty.md), [paradoxe des jumeaux](blueprints/twin-paradox.md), [vitesse de la lumière](blueprints/vitesse-de-la-lumiere.md), [réarchitecture du jour 1](blueprints/jour-01-rearchitecture.md) | Conserver tant que la story est active ou que ses décisions ne sont pas intégralement transférées |
 | [calendar-2026/skeletons/](calendar-2026/skeletons/) | Squelettes des journées futures du calendrier | Actifs ; vérifier leur correspondance avec le manifeste et les articles réels |
 | [drafts/](drafts/) | Textes en cours de rédaction | Actifs tant qu'ils ne sont ni publiés ni explicitement abandonnés |
-| [backlog/future-calendar-ideas.md](backlog/future-calendar-ideas.md) | Réservoir d'idées de calendrier | Backlog, non normatif |
-| [pitch-backlog.md](pitch-backlog.md) | Propositions éditoriales et sujets possibles | Backlog, à dédupliquer avec les issues et le backlog calendrier avant toute nouvelle planification |
+| [backlog/future-calendar-ideas.md](backlog/future-calendar-ideas.md) | Réservoir de pistes extraites du calendrier 2026 | Idées non qualifiées ; aucune tâche ni priorité opérationnelle |
+| [pitch-backlog.md](pitch-backlog.md) | Réservoir général de questions, angles et expériences candidates | Idées non qualifiées ; à rapprocher du réservoir calendrier, sans suivi de tâches |
 | [notes/](notes/) | Notes de recherche et pistes conceptuelles, notamment la connexion Minkowski/nombres complexes | Matériau de recherche ; ne pas présenter comme règle éditoriale |
 | [paradoxe-des-jumeaux.md](paradoxe-des-jumeaux.md) | Ancien dossier d'entrée sur la série des jumeaux | À comparer au blueprint canonique avant archivage |
 | [benchmark-karatsuba.md](benchmark-karatsuba.md) | Analyse comparative/benchmark autour de Karatsuba | À vérifier comme artefact de recherche distinct des articles et audits |
@@ -64,22 +64,35 @@ Les audits sont des **preuves de revue datées**, pas des spécifications vivant
 
 [archive/](archive/) contient des versions remplacées ou des éléments de production retirés du flux courant. L'archive conserve la provenance ; elle n'est pas un espace de travail actif. Le dossier du jour 1 sur les capteurs est historique et ne doit pas être réintroduit comme version courante du jour 1.
 
-## Plan de rationalisation
+## Suivi du travail restant
 
-La première passe est volontairement non destructive : aucun audit, blueprint ou brouillon n'est supprimé ou déplacé sur la seule base de son ancienneté.
+Le suivi opérationnel est centralisé dans [l'issue #335 — Rationaliser le corpus éditorial sans créer de backlog parallèle](https://github.com/JM-Brun/knowledge-stories/issues/335). Les autres actions déjà attribuées restent dans leurs issues propriétaires (notamment #121, #145, #154–#157, #222, #228, #246, #271 et #286). Cet index n'est pas une seconde checklist : il décrit les catégories documentaires et leurs règles de traitement.
 
-1. **Réconcilier les référentiels** : vérifier les recouvrements entre charte, préparation, publication et modèle de l'Atelier ; supprimer les formulations dupliquées après avoir désigné un document propriétaire.
-2. **Réconcilier les audits avec l'état courant** : comparer chaque action ouverte à l'article, au blueprint, aux issues et aux PR ; marquer comme résolu uniquement avec une preuve vérifiable.
-3. **Consolider le suivi, pas les preuves** : les audits datés restent des traces ; une seule issue ou liste opérationnelle porte chaque action courante.
-4. **Archiver les audits supersédés** : déplacer uniquement les rapports dont les constats ont été intégralement transférés ou rendus obsolètes par une revue plus récente. Garder les références croisées.
-5. **Réduire les backlogs concurrents** : distinguer idées, sujets qualifiés et tâches planifiées ; éviter que pitch-backlog, backlog calendrier et issues deviennent trois sources de vérité.
-6. **Vérifier les références entrantes** avant tout renommage ou déplacement. Préserver les liens GitHub et les liens internes utiles.
+L'issue #335 couvre les travaux transversaux encore nécessaires :
+- réconciliation des référentiels et de leurs frontières ;
+- comparaison des audits J01–J05 avec les pages et issues actuelles ;
+- qualification des audits comme preuves encore utiles, traces historiques ou documents supersédés ;
+- rapprochement des réservoirs d'idées et des dossiers de production ;
+- vérification des références avant tout déplacement ou renommage.
+
+Aucun document ne doit être déplacé ou supprimé sur le seul critère de son ancienneté. Les audits conservent leur valeur de preuve ; les décisions non transférables et leur provenance doivent rester accessibles.
+
+## Gouvernance du backlog
+
+**Une seule source de vérité pour les tâches : GitHub Issues.**
+
+- Une tâche ouverte doit correspondre à une issue identifiable. Si elle existe déjà, on la met à jour au lieu d'en créer une autre.
+- Le GitHub Project est une **vue de pilotage des issues**, pas un deuxième backlog. Toute carte de tâche du Project doit référencer une issue ; ne pas créer d'éléments de travail autonomes ou « draft » dans le Project.
+- Les champs de statut, priorité et itération sont renseignés sur les éléments du Project associés aux issues. Ils ne sont pas recopiés dans les documents Markdown.
+- Les fichiers de ce répertoire peuvent contenir des référentiels, décisions, preuves d'audit, notes de recherche et idées non qualifiées. Ils ne portent pas de statut opérationnel, échéance, assignation ni checklist de tâches.
+- Une idée ne devient planifiée qu'après qualification et création/identification de son issue. Le Project affiche ensuite cette même issue.
+- Les documents nommés historiquement « backlog » sont des **réservoirs d'idées**, pas des listes de travail. Leur contenu ne doit pas être trié ou piloté comme des tâches.
 
 ## Règles de maintenance
 
 - Toute règle durable doit avoir un document propriétaire unique.
 - Tout audit doit préciser son périmètre, sa date et la version examinée.
-- Toute action non résolue doit avoir un propriétaire de suivi unique (issue ou backlog actif).
+- Toute action non résolue doit avoir une issue propriétaire unique ; le Project ne fait qu'en exposer le statut.
 - Un document historique conserve son statut historique ; ne pas réécrire rétrospectivement ses constats comme s'ils décrivaient la version courante.
 - Un déplacement ou une suppression exige une vérification des références et la conservation des décisions non transférables.
 - Ne pas créer de workflow CI par document ou par concept pour maintenir cet index.
