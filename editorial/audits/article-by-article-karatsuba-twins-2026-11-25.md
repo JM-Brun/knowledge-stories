@@ -230,3 +230,43 @@ La série et son ordre doivent rester distincts des relations. Ne pas implément
 L'audit ne sera clos que lorsque chaque constat P1 aura une décision et, si nécessaire, une correction dans l'article ; les transitions auront été suivies sur le site ; les durées auront une observation documentée ou seront explicitement conservées comme estimations ; les pages auront été testées sur desktop et mobile ; les relations typées auront été validées sur les cas concrets avant leur intégration.
 
 **Décision générale :** préserver la richesse scientifique. Améliorer les hypothèses, les rôles des articles et les parcours plutôt que supprimer des explications ou fusionner artificiellement les contenus.
+
+
+---
+
+## Addendum — réconciliation des métadonnées au 2 décembre 2026
+
+Cet addendum distingue les valeurs de la photographie éditoriale du 25 novembre des métadonnées actuellement présentes dans `main`. Il ne réécrit pas les observations historiques sur le contenu des articles.
+
+### Durées déclarées dans les frontmatters actuels
+
+Les valeurs ont été relues directement dans les douze fichiers MDX de `src/content/articles/` concernés :
+
+- **Karatsuba (5 articles)** : 14 + 16 + 10 + 12 + 11 = **63 min**. Le guide général des arbres de récursion reste hors série (11 min).
+- **Paradoxe des jumeaux (7 articles)** : 9 + 7 + 9 + 9 + 12 + 8 + 9 = **63 min**.
+
+Ces sommes décrivent les métadonnées `readingTime`, pas des durées chronométrées. Elles ne doivent pas être interprétées comme la durée d'un parcours obligatoire lorsque la série comprend des préparations, compléments ou extensions facultatifs.
+
+Pour les jumeaux, le parcours essentiel déclaré par les rôles éditoriaux est : entrée (9 min) → simultanéité (9 min) → asymétrie (9 min) → temps propre (12 min), soit **39 min indicatives**. La composition des vitesses (7 min) est une préparation recommandée et facultative pour les lecteurs qui maîtrisent déjà les transformations de Lorentz ; le Doppler (8 min) est un complément observationnel ; les trois voyageurs (9 min) constituent une extension. Le total de 63 min additionne donc des contenus de rôles différents.
+
+### Incohérence de l'ordre des jumeaux et correction
+
+La lecture des frontmatters de `main` a révélé que `temps-propre-paradoxe-jumeaux` était en position 1 et `composition-vitesses-relativite` en position 4. Cet ordre contredisait le parcours essentiel décrit dans cet audit et dans l'audit pédagogique détaillé.
+
+La branche de correction rétablit l'ordre suivant :
+
+| Ordre | Article | Rôle |
+|---:|---|---|
+| 0 | `paradoxe-des-jumeaux` | Entrée |
+| 1 | `composition-vitesses-relativite` | Préparation recommandée |
+| 2 | `simultaneite-relativite-restreinte` | Parcours essentiel |
+| 3 | `asymetrie-paradoxe-jumeaux` | Parcours essentiel |
+| 4 | `temps-propre-paradoxe-jumeaux` | Conclusion du parcours essentiel |
+| 5 | `signaux-doppler-relativiste` | Complément observationnel |
+| 6 | `trois-voyageurs-deux-planetes` | Extension |
+
+La correction ne change ni les textes, ni les relations `relatedArticles`, ni les durées déclarées. Elle aligne uniquement l'ordre de navigation sur la progression pédagogique déjà décidée. La vérification du rendu effectif et des durées affichées reste à faire après validation des contrôles de build.
+
+### Conséquence pour les audits antérieurs
+
+Les valeurs 61 min pour Karatsuba et 58 min pour les jumeaux indiquées dans la photographie du 25 novembre ne correspondent plus aux frontmatters actuels. Les totaux actuels sont 63 min dans les deux cas. Ne pas recopier les anciennes valeurs dans les issues, les pages de série ou les prochains rapports sans vérifier le commit de référence.
