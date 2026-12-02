@@ -236,7 +236,7 @@ L'audit ne sera clos que lorsque chaque constat P1 aura une décision et, si né
 
 ## Addendum — réconciliation des métadonnées au 2 décembre 2026
 
-Cet addendum distingue les valeurs de la photographie éditoriale du 25 novembre des métadonnées actuellement présentes dans `main`. Il ne réécrit pas les observations historiques sur le contenu des articles.
+Cet addendum distingue les constats de la photographie éditoriale du 25 novembre des métadonnées et décisions actuellement présentes dans `main`. Il ne réécrit pas les observations historiques sur le contenu des articles.
 
 ### Durées déclarées dans les frontmatters actuels
 
@@ -245,27 +245,27 @@ Les valeurs ont été relues directement dans les douze fichiers MDX de `src/con
 - **Karatsuba (5 articles)** : 14 + 16 + 10 + 12 + 11 = **63 min**. Le guide général des arbres de récursion reste hors série (11 min).
 - **Paradoxe des jumeaux (7 articles)** : 9 + 7 + 9 + 9 + 12 + 8 + 9 = **63 min**.
 
-Ces sommes décrivent les métadonnées `readingTime`, pas des durées chronométrées. Elles ne doivent pas être interprétées comme la durée d'un parcours obligatoire lorsque la série comprend des préparations, compléments ou extensions facultatifs.
+Ces sommes décrivent les métadonnées `readingTime`, pas des durées chronométrées. Elles ne doivent pas être interprétées comme la durée d'un parcours obligatoire lorsque la série comprend une préparation, un complément et une extension facultatifs.
 
-Pour les jumeaux, le parcours essentiel déclaré par les rôles éditoriaux est : entrée (9 min) → simultanéité (9 min) → asymétrie (9 min) → temps propre (12 min), soit **39 min indicatives**. La composition des vitesses (7 min) est une préparation recommandée et facultative pour les lecteurs qui maîtrisent déjà les transformations de Lorentz ; le Doppler (8 min) est un complément observationnel ; les trois voyageurs (9 min) constituent une extension. Le total de 63 min additionne donc des contenus de rôles différents.
+Pour les jumeaux, la page d'entrée actuellement dans `main` définit explicitement le parcours suivant : préparation recommandée (composition des vitesses, 7 min), puis parcours essentiel : temps propre (12 min) → simultanéité (9 min) → asymétrie (9 min), soit **39 min indicatives** en incluant l'entrée (9 min). Le Doppler (8 min) est un complément observationnel ; les trois voyageurs (9 min) constituent une extension. Le total de 63 min additionne donc des contenus de rôles différents.
 
-### Incohérence de l'ordre des jumeaux et correction
+### Réconciliation de l'ordre des jumeaux
 
-La lecture des frontmatters de `main` a révélé que `temps-propre-paradoxe-jumeaux` était en position 1 et `composition-vitesses-relativite` en position 4. Cet ordre contredisait le parcours essentiel décrit dans cet audit et dans l'audit pédagogique détaillé.
+L'audit initial du 25 novembre proposait de faire du temps propre la conclusion du parcours essentiel. La page d'entrée a ensuite été remaniée dans la PR #127 : elle établit désormais explicitement l'ordre **temps propre → simultanéité → asymétrie**, après la préparation facultative sur la composition des vitesses. Cette décision plus récente est celle à préserver : elle commence par définir la grandeur mesurée par les montres, puis explique la datation des événements distants, avant de réconcilier les points de vue.
 
-La branche de correction rétablit l'ordre suivant :
+La lecture des frontmatters de `main` a toutefois révélé que la préparation sur la composition des vitesses était numériquement placée après les trois chapitres essentiels (`seriesOrder: 4`). La branche de correction aligne les métadonnées sur la page d'entrée :
 
 | Ordre | Article | Rôle |
 |---:|---|---|
 | 0 | `paradoxe-des-jumeaux` | Entrée |
 | 1 | `composition-vitesses-relativite` | Préparation recommandée |
-| 2 | `simultaneite-relativite-restreinte` | Parcours essentiel |
-| 3 | `asymetrie-paradoxe-jumeaux` | Parcours essentiel |
-| 4 | `temps-propre-paradoxe-jumeaux` | Conclusion du parcours essentiel |
+| 2 | `temps-propre-paradoxe-jumeaux` | Parcours essentiel |
+| 3 | `simultaneite-relativite-restreinte` | Parcours essentiel |
+| 4 | `asymetrie-paradoxe-jumeaux` | Parcours essentiel |
 | 5 | `signaux-doppler-relativiste` | Complément observationnel |
 | 6 | `trois-voyageurs-deux-planetes` | Extension |
 
-La correction ne change ni les textes, ni les relations `relatedArticles`, ni les durées déclarées. Elle aligne uniquement l'ordre de navigation sur la progression pédagogique déjà décidée. La vérification du rendu effectif et des durées affichées reste à faire après validation des contrôles de build.
+La correction ne change ni les textes, ni les relations `relatedArticles`, ni les durées déclarées. Elle aligne uniquement l'ordre de navigation sur la progression pédagogique actuellement explicitée dans l'article d'entrée. La vérification du rendu effectif reste à faire après validation des contrôles de build.
 
 ### Conséquence pour les audits antérieurs
 
