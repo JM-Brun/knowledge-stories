@@ -301,3 +301,14 @@ Fazelpour et Danks restent une source complémentaire pour la spécification des
 1. Préserver la limite de 20 minutes lors des prochaines révisions sans supprimer les distinctions construit/variable/proxy/cible, ni la distinction prédiction/intervention.
 2. Reconstruire Quarto et vérifier le rendu publié, la navigation, les liens et les schémas.
 3. Conserver l'inspection desktop/mobile et les essais d'accessibilité comme validations distinctes du build.
+
+
+## Addendum éditorial — distinguer dette intellectuelle et reprise des exemples (2026-12-02)
+
+La relation à C. Thi Nguyen doit être décrite avec précision, sans faire de l'essai un gabarit narratif. La story reprend fortement son cadre argumentatif et plusieurs distinctions centrales ; cette dette intellectuelle justifie l'attribution visible dès l'ouverture et une référence bibliographique complète. Elle n'implique pas de reprendre ses anecdotes, études de cas ou l'ordre de son exposition.
+
+La version révisée privilégie des exemples autonomes : étude empirique indépendante sur les temps de présence au Louvre (Yoshimura, Krebs & Ratti, 2017) ; scénarios construits autour d'un réseau de transport pour la classification, la définition d'un proxy et la prédiction ; bibliothèque pour la capture de valeur ; service d'urgences pour illustrer l'effet du dénominateur. Ces cas doivent être identifiés comme étude indépendante ou comme exemples construits, et ne jamais être attribués à Nguyen.
+
+Les exemples repris directement de l'essai (Netflix, ICD, Charity Navigator et le cas de réussite étudiante) ont été retirés du parcours public. L'objectivité mécanique, la décontextualisation, les catégories, la *value capture* et le pluralisme méthodologique restent attribués à Nguyen, car ce sont les apports conceptuels qui structurent la story. Les schémas sont des reconstructions pédagogiques ; ils ne sont pas présentés comme des figures originales de Nguyen.
+
+Règle éditoriale pour la suite : **attribuer les idées empruntées, mais choisir les situations pédagogiques pour leur valeur propre**. Une reprise d'exemple n'est justifiée que si elle est indispensable à la compréhension ou à la discussion critique, et doit alors être explicitement attribuée. Ne pas confondre fidélité intellectuelle et reproduction illustrative.
