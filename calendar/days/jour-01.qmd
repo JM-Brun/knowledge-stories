@@ -59,26 +59,28 @@ Ces trois filtres sont une reconstruction pédagogique des analyses de Nguyen, p
 
 ## Que révèle un temps de présence ? {#exemple-engagement}
 
-Un temps de présence est une mesure simple : il indique combien de temps un appareil détecté reste dans une zone. Mais l'interprétation de cette durée dépend de ce que la personne y fait, de la configuration du lieu et de la manière dont les observations sont recueillies. Une durée longue n'est pas, à elle seule, une mesure d'attention, d'intérêt ou de satisfaction.
+Un temps de présence est une mesure simple : le capteur enregistre l'apparition puis la disparition du signal d'un appareil Bluetooth dans une zone, et la durée entre ces deux instants. Cette durée est ensuite utilisée comme indice de présence d'un visiteur. Mais elle ne dit pas ce que la personne fait dans la zone : une durée longue n'est pas, à elle seule, une mesure d'attention, d'intérêt ou de satisfaction.
 
 ### Un exemple empirique indépendant : les temps de présence au Louvre
 
 Au Louvre, le temps passé dans une zone semble, à première vue, fournir un indice d'intérêt. Une étude de Yoshimura, Krebs et Ratti a suivi les signaux Bluetooth détectés par huit capteurs dans l'aile Denon. La médiane du temps de présence atteignait 19 min 03 s près de la Victoire de Samothrace et 16 min 29 s près du guichet ; dans les autres zones étudiées, la durée moyenne était d'environ 3 min 14 s. Les auteurs avancent des explications propres à ces lieux : les visiteurs peuvent contempler la sculpture ou se reposer sur les marches qui y conduisent ; près du guichet, ils peuvent attendre pour acheter leur billet. La même variable — le temps de présence — recouvre donc des activités différentes. Elle décrit une présence dans une zone, pas l'attention portée à l'œuvre ni son appréciation esthétique. ([Yoshimura, Krebs & Ratti, étude originale](https://doi.org/10.1109/MPRV.2017.33)).
 
-La couverture reste partielle : les auteurs estiment qu'en moyenne 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone, et signalent que cette sélection peut biaiser la représentativité de l'échantillon. Surtout, les capteurs ne permettent pas de savoir si une personne regarde effectivement une œuvre ni de connaître ses motivations. Le dispositif renseigne des déplacements et des durées de présence ; il ne donne pas directement accès à l'expérience esthétique. ([Yoshimura, Krebs & Ratti](https://doi.org/10.1109/MPRV.2017.33)).
+La première limite concerne **qui peut être observé**. Les capteurs ne détectent que les appareils dont le Bluetooth est activé. En comparant le nombre d'appareils détectés aux ventes de billets, les auteurs estiment qu'environ 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone. Ils avertissent explicitement que cette sélection peut fortement biaiser la représentativité de l'échantillon : les visiteurs détectables peuvent différer des autres, sans que l'étude permette de caractériser précisément ces différences.
 
-<figure class="evidence-panel" aria-label="Quatre repères quantitatifs de l'étude du Louvre">
+Une seconde limite, indépendante de cette sélection, concerne **ce qui est effectivement observé**. Même pour un appareil détecté, le capteur enregistre une présence dans une zone et sa durée ; il ne permet pas de savoir si le visiteur regarde l'œuvre ou se trouve simplement à proximité. Il ne révèle pas non plus ses motivations, ses attentes ou son appréciation. Les auteurs indiquent que des entretiens et des questionnaires peuvent documenter ces dimensions psychographiques, que le suivi Bluetooth ne mesure pas. Il ne s'agit donc pas d'un autre biais d'échantillonnage, mais d'une limite du contenu de la mesure : certaines dimensions de l'expérience ne sont tout simplement pas observées. ([Yoshimura, Krebs & Ratti](https://doi.org/10.1109/MPRV.2017.33)).
+
+<figure class="evidence-panel" aria-label="Durées de présence observées et couverture estimée de l'étude du Louvre">
 <div class="evidence-heading">
-<strong>Ce que les capteurs ont effectivement mesuré</strong>
-<span>Étude · aile Denon · 2017</span>
+<strong>Résultats observés et couverture estimée</strong>
+<span>Yoshimura, Krebs &amp; Ratti · aile Denon · 2017</span>
 </div>
 <div class="evidence-grid">
-<div class="evidence-card"><strong>19 min 03 s</strong><span>Médiane près de la Victoire de Samothrace</span></div>
-<div class="evidence-card"><strong>16 min 29 s</strong><span>Médiane près du guichet</span></div>
-<div class="evidence-card"><strong>3 min 14 s</strong><span>Moyenne des autres points de mesure</span></div>
-<div class="evidence-card is-context"><strong>8,2 %</strong><span>Part estimée des visiteurs avec Bluetooth activé</span></div>
+<div class="evidence-card"><strong>19 min 03 s</strong><span>Médiane de présence près de la Victoire de Samothrace</span></div>
+<div class="evidence-card"><strong>16 min 29 s</strong><span>Médiane de présence près du guichet</span></div>
+<div class="evidence-card"><strong>3 min 14 s</strong><span>Durée moyenne aux autres points de mesure</span></div>
+<div class="evidence-card is-context"><strong>8,2 %</strong><span>Part estimée des visiteurs ayant activé le Bluetooth</span></div>
 </div>
-<figcaption>Les deux premières valeurs sont des médianes, la troisième une moyenne. La couverture Bluetooth limitée rappelle que ces durées décrivent les appareils détectés, pas l'ensemble des visiteurs.</figcaption>
+<figcaption>Les trois durées sont calculées à partir des appareils détectés (deux médianes et une moyenne). Les 8,2 % ne sont pas une quatrième durée ni un comptage direct : c'est une estimation obtenue en comparant les appareils détectés aux ventes de billets. Elle renseigne sur la couverture de la collecte, pas sur la représentativité des visiteurs détectés.</figcaption>
 </figure>
 
 
