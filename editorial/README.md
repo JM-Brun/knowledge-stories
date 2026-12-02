@@ -47,9 +47,9 @@ Les audits sont des **preuves de revue datées**, pas des spécifications vivant
 
 | Document | Périmètre | Traitement à appliquer |
 |---|---|---|
-| [audits/article-by-article-karatsuba-twins-2026-11-25.md](audits/article-by-article-karatsuba-twins-2026-11-25.md) | Revue article par article des deux séries | Audit de référence à réconcilier avec les articles courants et les issues |
+| [audits/article-by-article-karatsuba-twins-2026-11-25.md](audits/article-by-article-karatsuba-twins-2026-11-25.md) | Revue article par article des deux séries | Audit de référence avec addendum du 2 décembre : durées et parcours réconciliés ; les validations visuelles et les actions restantes restent dans #121, #222 et #246 |
 | [audits/accessibility-rigor-depth-existing-stories-2026-11-25.md](audits/accessibility-rigor-depth-existing-stories-2026-11-25.md) | Audit transversal des histoires existantes | Source de constats ; ne pas maintenir en parallèle une seconde checklist opérationnelle |
-| [audits/twin-paradox-learning-audit-2026-11-25.md](audits/twin-paradox-learning-audit-2026-11-25.md) | Progression pédagogique du paradoxe des jumeaux | À rapprocher du blueprint et de l'audit article par article |
+| [audits/twin-paradox-learning-audit-2026-11-25.md](audits/twin-paradox-learning-audit-2026-11-25.md) | Progression pédagogique du paradoxe des jumeaux | Audit historique avec addendum du 2 décembre : les constats déjà corrigés et le socle de Lorentz encore manquant sont distingués ; suivi actif dans #121 |
 | [audits/calendar-2026-editorial-audit-and-decisions-2026-11-26.md](audits/calendar-2026-editorial-audit-and-decisions-2026-11-26.md) | Cadrage transversal et décisions J01–J24, avec mises à jour ultérieures | Dossier de décision principal du calendrier ; extraire les actions courantes dans les issues, conserver la traçabilité |
 | [audits/calendar-2026-article-quality-review-2026-11-25.md](audits/calendar-2026-article-quality-review-2026-11-25.md) | Revue qualité antérieure du calendrier | À comparer au dossier consolidé du 26 novembre |
 | [audits/calendar-days-01-05.md](audits/calendar-days-01-05.md) | Première revue des jours 1 à 5 | À comparer au dossier consolidé ; candidat à l'archive après vérification |
