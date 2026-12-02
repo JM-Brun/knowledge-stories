@@ -2,7 +2,7 @@
 
 **Statut :** blueprint v2 — référence éditoriale et pédagogique de la page publiée ; à maintenir synchronisée lors des révisions. Ce document n'est pas, à lui seul, une autorisation de publication.
 
-**État de production (2026-11-30) :** la version dérivée de Nguyen est désormais présente dans `calendar/days/jour-01.qmd` et le manifeste `calendar/data/calendar-2026.json` la déclare `published` (destination `days/jour-01.html`). L'ancienne version consacrée aux capteurs reste archivée sous `editorial/archive/calendar-2026/jour-01/`. La page contient trois schémas SVG ; après exclusion des blocs de code, balises et URL selon `countReadableWords`, la version publiée examinée le 2026-12-02 représente 4 049 mots, soit 23 minutes à 180 mots/minute. Les affirmations principales ont été confrontées aux pages de Nguyen et de Fazelpour & Danks. La présente passe corrige l'accroche Netflix et aligne le temps annoncé ; l'inspection visuelle finale du HTML publié et l'accessibilité réelle restent à vérifier.
+**État de production (2026-11-30) :** la version dérivée de Nguyen est désormais présente dans `calendar/days/jour-01.qmd` et le manifeste `calendar/data/calendar-2026.json` la déclare `published` (destination `days/jour-01.html`). L'ancienne version consacrée aux capteurs reste archivée sous `editorial/archive/calendar-2026/jour-01/`. La page contient trois schémas SVG ; après exclusion des blocs de code, balises et URL selon `countReadableWords`, la version publiée examinée le 2026-12-02 représente 3 560 mots, soit 20 minutes à 180 mots/minute. Les affirmations principales ont été confrontées aux pages de Nguyen et de Fazelpour & Danks. La présente passe corrige l'accroche Netflix et aligne le temps annoncé ; l'inspection visuelle finale du HTML publié et l'accessibilité réelle restent à vérifier.
 **Sources principales :** C. Thi Nguyen, “The Limits of Data”, *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024, https://issues.org/limits-of-data-nguyen/ ; Sina Fazelpour et David Danks, “Algorithmic bias: Senses, sources, solutions”, *Philosophy Compass*, 16(8), e12760, 2021, https://doi.org/10.1111/phc3.12760
 **Provenance documentaire :** le dossier de synthèse et les fiches de source détaillées sont conservés dans l'espace documentaire interne. Le présent blueprint ne publie aucun lien profond vers ces ressources ; les références publiques utilisées par l'article sont indiquées ci-dessus.
 
@@ -13,7 +13,7 @@
 - **Question directrice :** Que perd-on lorsqu'on transforme une réalité complexe en données comparables, puis ces données en critères de décision ?
 - **Promesse lecteur :** comprendre comment la standardisation rend les données puissantes à grande échelle, pourquoi elle filtre certains aspects du réel, et comment les indicateurs peuvent finir par redéfinir ce qu'une institution appelle une réussite.
 - **Public :** lecteur curieux, sans prérequis technique.
-- **Durée :** 23 minutes estimées selon le compteur partagé du site (4 049 mots à 180 mots/minute). Cette durée dépasse le plafond éditorial habituel de 20 minutes ; une réduction ciblée reste souhaitable.
+- **Durée :** 20 minutes estimées selon le compteur partagé du site (3 560 mots à 180 mots/minute). La durée atteint le plafond éditorial de 20 minutes ; éviter d'allonger la page sans compensation.
 - **Rôle dans le calendrier :** ouverture transversale ; installer une grille critique qui sera réutilisable dans les articles suivants, sans en faire un prérequis technique.
 - **Ton :** enquête intellectuelle, concret, non polémique. Ne pas adopter une posture anti-data ou anti-IA.
 
@@ -199,7 +199,7 @@ Ne pas multiplier les liens dans le corps du récit ; privilégier quelques prol
 - [x] Le transfert final propose cinq questions utilisables pour examiner un indicateur sans prérequis spécialisé.
 
 ### Édition et publication
-- [x] Comptage mécanique de la page publiée : 4 049 mots, environ 23 minutes à 180 mots/minute ; la valeur affichée dans la page est synchronisée. La story dépasse encore le plafond éditorial de 20 minutes et devra être resserrée.
+- [x] Comptage mécanique de la page publiée : 3 560 mots, environ 20 minutes à 180 mots/minute ; la valeur affichée dans la page est synchronisée. La story est désormais au plafond éditorial de 20 minutes.
 - [x] Trois visuels sont intégrés à la page publiée, avec titres, descriptions et légendes.
 - [x] Rendu Quarto dédié de la version de travail dans un projet temporaire isolé ; cette validation est historique et ne remplace pas un contrôle du rendu courant.
 - [x] Les contrôles DOM antérieurs ont vérifié les trois SVG, leurs titres/descriptions, les régions de défilement focusables et les ancres ; ils portaient sur la version de travail.
@@ -291,13 +291,13 @@ Fazelpour et Danks restent une source complémentaire pour la spécification des
 
 ### Durée et métadonnées
 
-- Le compteur partagé du site donne **4 049 mots / 23 minutes** à 180 mots/minute ; le repère visible de la page a été synchronisé.
-- La durée dépasse le plafond éditorial habituel de 20 minutes. Une réduction ciblée est à planifier ; ne pas falsifier la durée pour la faire entrer dans la cible.
+- Le compteur partagé du site donne **3 560 mots / 20 minutes** à 180 mots/minute ; le repère visible de la page a été synchronisé.
+- La durée est ramenée au plafond éditorial de 20 minutes. Ne pas l'arrondir à la baisse : le compteur partagé donne 3 560 mots.
 - Le front matter Quarto reste éditorial. Le manifeste public conserve son contrat minimal de publication et de navigation.
 - La fiche source Nguyen conserve ses métadonnées bibliographiques ; la fiche Yoshimura est ajoutée au registre Wiki Knowledge. La synthèse reste `draft` tant que son propre cycle de validation documentaire n'est pas clos.
 
 ### Travail restant
 
-1. Réduire la story à 20 minutes maximum sans supprimer les distinctions construit/variable/proxy/cible, ni la distinction prédiction/intervention.
+1. Préserver la limite de 20 minutes lors des prochaines révisions sans supprimer les distinctions construit/variable/proxy/cible, ni la distinction prédiction/intervention.
 2. Reconstruire Quarto et vérifier le rendu publié, la navigation, les liens et les schémas.
 3. Conserver l'inspection desktop/mobile et les essais d'accessibilité comme validations distinctes du build.
