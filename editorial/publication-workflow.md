@@ -2,7 +2,7 @@
 
 ## Maturité éditoriale et statut de génération
 
-Le workflow de travail peut suivre les étapes suivantes :
+Le suivi du travail éditorial distingue les étapes de maturité suivantes :
 - **Proposed** : sujet proposé, pas encore qualifié.
 - **Researching** : dossier documentaire en constitution.
 - **Drafting** : rédaction en cours.
@@ -11,14 +11,7 @@ Le workflow de travail peut suivre les étapes suivantes :
 - **Published** : article publié dans les parcours publics.
 - **Needs update** : une source, donnée ou explication doit être réexaminée.
 
-Ces étapes décrivent la maturité du travail. Elles ne sont pas toutes des valeurs du frontmatter : le schéma du site expose uniquement le statut de génération `draft`, `review` ou `published`.
-- `status: draft` : le contenu est conservé dans Git mais n'est pas généré sur le site.
-- `status: review` : une page est générée sous `/atelier/{slug}/` pour relecture, sans lien depuis les pages publiques.
-- `status: published` : la page canonique est générée sous `/articles/{slug}/` et intégrée aux parcours publics.
-
-Le passage à `published` exige une validation humaine explicite préalable ; il ne découle jamais automatiquement de la fin d'une génération. `Approved` est donc une décision de validation, pas un statut de génération supplémentaire. `Needs update` est un signal de maintenance qui peut concerner un article publié comme un article en relecture.
-
-Le modèle, les critères pédagogiques et la feuille de route propres à l'Atelier sont décrits dans [le modèle éditorial de l'Atelier](atelier-editorial-model.md).
+Ces étapes décrivent la maturité du travail ; elles ne constituent pas le schéma de génération du site. La définition canonique des statuts `draft`, `review` et `published`, de leurs routes et de leur comportement appartient au [modèle éditorial de l'Atelier](atelier-editorial-model.md). Ici, le point de contrôle est le suivant : le passage à `published` exige une validation humaine explicite et traçable. **Approved** est une décision, non un statut de génération ; **Needs update** est un signal de maintenance, non un état de publication.
 
 ## Utiliser l'atelier de relecture
 
@@ -73,20 +66,14 @@ Ne pas committer de matériau privé ou sensible dans le dépôt public. Les not
 
 ## Vérifications techniques
 
-La CI de pull request exécute, avec Node.js 22, les commandes suivantes dans cet ordre :
+Deux contrôles sont exécutés sur les pull requests non brouillonnes :
 
-```sh
-npm install
-npm test
-npm run check
-npm run build
-```
+- **`ci.yml` — qualité du code** : Node.js 22, `npm install`, `npm test`, `npm run check` et `npm run build`.
+- **`pages.yml` — publication combinée** : vérifications Astro, build du site, installation de Quarto 1.11.9, rendu du calendrier, rendu isolé d'un aperçu éditorial du jour 5, puis contrôles de présence et de contenu des sorties combinées (site, calendrier et Atelier). L'aperçu du jour 5 est fourni comme artefact de PR ; il n'est pas publié.
 
-- `npm test` lance les tests Node avec `node --test`.
-- `npm run check` exécute la vérification Astro et TypeScript.
-- `npm run build` vérifie la génération du site.
+Une PR prête à être validée doit satisfaire les deux contrôles. Le workflow `pages.yml` ne se limite donc pas à un déploiement : il porte aussi des validations de rendu Quarto et de cohérence de la publication combinée. Le déploiement Pages n'a lieu que sur `main`.
 
-Une validation locale ne remplace pas le contrôle de la CI sur le commit proposé. La réussite de la CI ne remplace pas non plus la revue éditoriale et scientifique.\n\nLa validation complète est répartie entre deux workflows de pull request : `ci.yml` exécute `npm test`, `npm run check` et `npm run build` ; `pages.yml` reconstruit le site Astro, installe Quarto 1.11.9, exécute `quarto render calendar` et vérifie la présence des sorties combinées (site, index du calendrier, pages de jours et pages de l'Atelier). Une PR n'est validée techniquement que lorsque les deux contrôles requis sont verts. Le build Astro seul ne constitue pas un build complet de la publication.
+Une validation locale ne remplace pas le contrôle de la CI sur le commit proposé. La réussite des contrôles techniques ne remplace pas la revue éditoriale et scientifique.
 
 ## Après publication
 
