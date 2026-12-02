@@ -59,11 +59,11 @@ Gardons en tête une situation qui reviendra à la fin : une ville veut rendre s
 
 ## Que mesure le temps passé devant une œuvre ? {#exemple-engagement}
 
-Au Louvre, le temps passé dans une zone semble, à première vue, fournir un indice d'intérêt. Une étude de Yoshimura, Krebs et Ratti a suivi les signaux Bluetooth détectés par huit capteurs dans l'aile Denon. La médiane du temps de présence atteignait 19 min 03 s près de la Victoire de Samothrace et 16 min 29 s près du guichet ; dans les autres zones étudiées, la durée moyenne était d'environ 3 min 14 s. Les auteurs avancent des explications propres à ces lieux : les visiteurs peuvent contempler la sculpture ou se reposer sur les marches qui y conduisent ; près du guichet, ils peuvent attendre pour acheter leur billet. La même variable — le temps de présence — recouvre donc des activités différentes. Elle décrit une présence dans une zone, pas l'attention portée à l'œuvre ni son appréciation esthétique. ([Yoshimura, Krebs & Ratti, étude originale](https://arxiv.org/abs/1605.00108)).
+Au Louvre, le temps passé dans une zone semble, à première vue, fournir un indice d'intérêt. Une étude de Yoshimura, Krebs et Ratti a suivi les signaux Bluetooth détectés par huit capteurs dans l'aile Denon. La médiane du temps de présence atteignait 19 min 03 s près de la Victoire de Samothrace et 16 min 29 s près du guichet ; dans les autres zones étudiées, la durée moyenne était d'environ 3 min 14 s. Les auteurs avancent des explications propres à ces lieux : les visiteurs peuvent contempler la sculpture ou se reposer sur les marches qui y conduisent ; près du guichet, ils peuvent attendre pour acheter leur billet. La même variable — le temps de présence — recouvre donc des activités différentes. Elle décrit une présence dans une zone, pas l'attention portée à l'œuvre ni son appréciation esthétique. ([Yoshimura, Krebs & Ratti, étude originale](https://doi.org/10.1109/MPRV.2017.33)).
+
+La couverture reste partielle : les auteurs estiment qu'en moyenne 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone, et signalent que cette sélection peut biaiser la représentativité de l'échantillon. Surtout, les capteurs ne permettent pas de savoir si une personne regarde effectivement une œuvre ni de connaître ses motivations. Le dispositif renseigne des déplacements et des durées de présence ; il ne donne pas directement accès à l'expérience esthétique. ([Yoshimura, Krebs & Ratti](https://doi.org/10.1109/MPRV.2017.33)).
 
 Le cas de **4′33″**, la composition de John Cage créée en 1952, pousse plus loin la difficulté. Sa durée — quatre minutes et trente-trois secondes — appartient à la partition ; elle ne mesure pas l'attention du public. Selon le lieu, l'interprétation et les conditions de représentation, les sons ambiants, les bruits de la salle et les réactions du public diffèrent. Un chronomètre peut enregistrer la durée de l'exécution, mais il ne décrit pas ce que les auditeurs ont entendu ni ce que l'œuvre leur a fait éprouver. ([MoMA, notice de l'œuvre](https://www.moma.org/collection/works/163616?locale=en&page=1&with_images=true)).
-
-Cette mesure a aussi des limites de couverture : sur la période étudiée, les chercheurs estiment que seuls 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone. Surtout, un capteur ne permet pas de savoir si une personne regarde effectivement l'œuvre, ni de connaître ses motivations ou son expérience. Le dispositif renseigne les déplacements et les durées de présence ; il ne donne pas directement accès à l'expérience esthétique. ([Yoshimura, Krebs & Ratti](https://arxiv.org/abs/1605.00108)).
 
 Ces exemples ne prouvent pas qu'il serait impossible d'étudier la réception des œuvres par des données. Ils montrent plus précisément qu'une durée de présence ou d'écoute ne peut être interprétée sans contexte, et qu'elle ne constitue pas une mesure directe de la qualité artistique. Une mesure comportementale peut renseigner une dimension de l'expérience sans définir la valeur de l'œuvre.
 
@@ -174,7 +174,7 @@ Pour interpréter le résultat, il faut au minimum publier le délai avec la pro
 
 À l'université, obtenir un diplôme est observable ; apprendre à raisonner, gagner en autonomie ou préserver sa santé l'est moins facilement. Réduire la réussite à un taux de diplomation est donc un choix de définition, pas une découverte statistique.
 
-Nguyen rapporte un système où les objectifs administratifs — diplomation ou abandon — auraient primé sur la santé mentale et la richesse de l'expérience sociale, les cibles étant définies par les administrateurs plutôt que les étudiants. Ces détails sont attribués à Nguyen : l'article de Fazelpour et Danks confirme le problème général des objectifs multiples, pas ces exemples précis. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
+Nguyen rapporte que, dans ces dispositifs, les cibles étaient définies par les administrateurs plutôt que par les étudiants, et privilégiaient la diplomation ou l'abandon au détriment de dimensions comme la santé mentale et la richesse de l'expérience sociale. Fazelpour et Danks documentent plus largement la pluralité des objectifs institutionnels, sans détailler ces dimensions précises. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
 
 Fazelpour et Danks soulignent que définir la cible est déjà un arbitrage : aider les étudiants, réduire les abandons ou améliorer la réputation ne conduit pas aux mêmes indicateurs. Traduire la réussite en notes, reconnaissance des pairs ou salaire suppose donc de choisir ce qui compte. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
 
@@ -192,7 +192,7 @@ Pour ne pas confondre ces choix, distinguons maintenant quatre objets. Ils peuve
 </figure>
 
 
-Le taux de diplomation peut suivre une cohorte ; un modèle individuel peut prédire le statut (oui/non) et en estimer la probabilité. Dans les deux cas, la cible est définie en amont : le modèle ne découvre pas une définition neutre de la réussite.
+On peut suivre un indicateur agrégé — le taux de diplomation d'une cohorte — ou entraîner un modèle à prédire, pour chaque personne, le statut individuel (oui/non) et sa probabilité. Le premier résume une population ; le second estime un résultat individuel à partir des variables disponibles. Ni l'un ni l'autre ne transforme le diplôme en définition exhaustive de la réussite éducative.
 
 Lorsque l'indicateur conditionne les moyens ou les récompenses, les équipes ont intérêt à améliorer ce qui est compté. Elles peuvent alors faire progresser le taux sans améliorer autant les apprentissages, l'autonomie ou la santé des étudiants.
 
@@ -251,7 +251,7 @@ L'[atelier 01 — Auditer un indicateur](../exercices/jour-01.html) propose des 
 ## Sources
 
 - C. Thi Nguyen, [“The Limits of Data”](https://issues.org/limits-of-data-nguyen/), *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024. Source principale pour la décontextualisation, la classification, l'objectivité mécanique, les métriques et la *value capture*.
-- Yuji Yoshimura, Anne Krebs et Carlo Ratti, [“An analysis of visitors’ length of stay through noninvasive Bluetooth monitoring in the Louvre Museum”](https://arxiv.org/abs/1605.00108), *IEEE Pervasive Computing*, 16(2), 26–34, 2017. Étude originale sur les durées de présence estimées à partir de capteurs Bluetooth dans l'aile Denon.
+- Yuji Yoshimura, Anne Krebs et Carlo Ratti, [“Noninvasive Bluetooth Monitoring of Visitors’ Length of Stay at the Louvre”](https://doi.org/10.1109/MPRV.2017.33), *IEEE Pervasive Computing*, 16(2), 26–34, 2017. Étude originale sur les durées de présence estimées à partir de capteurs Bluetooth dans l'aile Denon.
 - [John Cage, *4′33″* — notice de la collection du MoMA](https://www.moma.org/collection/works/163616?locale=en&page=1&with_images=true). Référence sur l'œuvre et sa partition.
 - Sina Fazelpour et David Danks, [“Algorithmic bias: Senses, sources, solutions”](https://doi.org/10.1111/phc3.12760), *Philosophy Compass*, 16(8), e12760, 2021. Source complémentaire pour la spécification des cibles, les objectifs des parties prenantes et les enjeux de prédiction et d'intervention.
 
