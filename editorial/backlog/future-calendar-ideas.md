@@ -3,6 +3,8 @@
 Date de constitution : 26 novembre 2026  
 Statut : réservoir d'idées extraites ou écartées du cadrage 2026 ; aucune idée n'est automatiquement programmée. Ce document n'est pas un backlog opérationnel.
 
+Ce registre est une sélection dérivée et reformulée des angles conservés dans [`pitch-backlog.md`](../pitch-backlog.md), notamment des analyses des journées J01–J24. Il conserve une granularité de pistes réutilisables (R01–R14), avec leur provenance, leurs limites et leurs chevauchements. Le fichier source garde les descriptions détaillées des angles du calendrier 2026 ; ce registre ne les remplace pas et n'en constitue pas une copie exhaustive.
+
 ## 1. Rôle de cette réserve
 
 Ce document conserve les idées, mécanismes et angles qui sont apparus pendant la rédaction ou l'audit du calendrier 2026, mais qui ne doivent pas surcharger les articles actuels.
