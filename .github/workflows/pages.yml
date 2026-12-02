@@ -100,6 +100,21 @@ jobs:
           path: ${{ runner.temp }}/day-05-editorial-preview/site/
           if-no-files-found: warn
           retention-days: 7
+      - name: Upload Day 1 rendered page for inspection
+        if: github.event_name == 'pull_request'
+        run: |
+          preview_dir="$RUNNER_TEMP/day-01-rendered-preview"
+          mkdir -p "$preview_dir/assets"
+          cp dist/calendar/days/jour-01.html "$preview_dir/"
+          cp dist/calendar/assets/jour-01/*.svg "$preview_dir/assets/"
+      - name: Publish Day 1 rendered preview artifact
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-01-rendered-preview
+          path: ${{ runner.temp }}/day-01-rendered-preview/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Verify combined publication
         run: |
           test -f dist/index.html
@@ -167,8 +182,14 @@ jobs:
               raise SystemExit("FAIL: question label is absent from visible page text")
           if parser.diagram_count != 3:
               raise SystemExit(f"FAIL: expected 3 rendered diagram containers, found {parser.diagram_count}")
-          if '<div class="story-' in text:
-              raise SystemExit("FAIL: escaped editorial HTML is visible as page text")
+          marker = '<div class="story-'
+          if marker in text:
+              index = text.index(marker)
+              excerpt = text[max(0, index - 160):index + 320]
+              raise SystemExit(
+                  "FAIL: possible escaped editorial HTML in visible text; "
+                  f"context={excerpt!r}"
+              )
           expected_assets = {
               "assets/jour-01/production-donnees.svg",
               "assets/jour-01/construit-proxy-cible.svg",
