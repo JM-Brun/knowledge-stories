@@ -59,26 +59,36 @@ Ces trois filtres sont une reconstruction pédagogique des analyses de Nguyen, p
 
 ## Que révèle un temps de présence ? {#exemple-engagement}
 
-Un temps de présence est une mesure simple : il indique combien de temps un appareil détecté reste dans une zone. Mais l'interprétation de cette durée dépend de ce que la personne y fait, de la configuration du lieu et de la manière dont les observations sont recueillies. Une durée longue n'est pas, à elle seule, une mesure d'attention, d'intérêt ou de satisfaction.
+Un temps de présence est une mesure simple : le capteur enregistre l'apparition puis la disparition du signal d'un appareil Bluetooth dans une zone, et la durée entre ces deux instants. Cette durée est ensuite utilisée comme indice de présence d'un visiteur. Mais elle ne dit pas ce que la personne fait dans la zone : une durée longue n'est pas, à elle seule, une mesure d'attention, d'intérêt ou de satisfaction.
 
 ### Un exemple empirique indépendant : les temps de présence au Louvre
 
 Au Louvre, le temps passé dans une zone semble, à première vue, fournir un indice d'intérêt. Une étude de Yoshimura, Krebs et Ratti a suivi les signaux Bluetooth détectés par huit capteurs dans l'aile Denon. La médiane du temps de présence atteignait 19 min 03 s près de la Victoire de Samothrace et 16 min 29 s près du guichet ; dans les autres zones étudiées, la durée moyenne était d'environ 3 min 14 s. Les auteurs avancent des explications propres à ces lieux : les visiteurs peuvent contempler la sculpture ou se reposer sur les marches qui y conduisent ; près du guichet, ils peuvent attendre pour acheter leur billet. La même variable — le temps de présence — recouvre donc des activités différentes. Elle décrit une présence dans une zone, pas l'attention portée à l'œuvre ni son appréciation esthétique. ([Yoshimura, Krebs & Ratti, étude originale](https://doi.org/10.1109/MPRV.2017.33)).
 
-La couverture reste partielle : les auteurs estiment qu'en moyenne 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone, et signalent que cette sélection peut biaiser la représentativité de l'échantillon. Surtout, les capteurs ne permettent pas de savoir si une personne regarde effectivement une œuvre ni de connaître ses motivations. Le dispositif renseigne des déplacements et des durées de présence ; il ne donne pas directement accès à l'expérience esthétique. ([Yoshimura, Krebs & Ratti](https://doi.org/10.1109/MPRV.2017.33)).
+La première limite concerne **qui peut être observé**. Les capteurs ne détectent que les appareils dont le Bluetooth est activé. En comparant le nombre d'appareils détectés aux ventes de billets, les auteurs estiment qu'environ 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone. Ils avertissent explicitement que cette sélection peut fortement biaiser la représentativité de l'échantillon : les visiteurs détectables peuvent différer des autres, sans que l'étude permette de caractériser précisément ces différences.
 
-<figure class="evidence-panel" aria-label="Quatre repères quantitatifs de l'étude du Louvre">
+Une seconde limite, indépendante de cette sélection, concerne **ce qui est effectivement observé**. Même pour un appareil détecté, le capteur enregistre une présence dans une zone et sa durée ; il ne permet pas de savoir si le visiteur regarde l'œuvre ou se trouve simplement à proximité. Il ne révèle pas non plus les motivations ni les pensées des visiteurs. Les auteurs soulignent que des méthodes qualitatives — entretiens et questionnaires — peuvent éclairer leurs attentes, leurs expériences et leur satisfaction, dimensions que le suivi Bluetooth ne mesure pas. Il ne s'agit donc pas d'un autre biais d'échantillonnage, mais d'une limite du contenu de la mesure : certaines dimensions de l'expérience ne sont tout simplement pas observées. ([Yoshimura, Krebs & Ratti](https://doi.org/10.1109/MPRV.2017.33)).
+
+<figure class="evidence-panel" aria-label="Durées de présence observées et couverture estimée de l'étude du Louvre">
 <div class="evidence-heading">
-<strong>Ce que les capteurs ont effectivement mesuré</strong>
-<span>Étude · aile Denon · 2017</span>
+<strong>Deux résultats de nature différente</strong>
+<span>Yoshimura, Krebs &amp; Ratti · aile Denon · 2017</span>
 </div>
+<div class="evidence-group">
+<strong class="evidence-group-title">Durées calculées à partir des appareils détectés</strong>
 <div class="evidence-grid">
 <div class="evidence-card"><strong>19 min 03 s</strong><span>Médiane près de la Victoire de Samothrace</span></div>
 <div class="evidence-card"><strong>16 min 29 s</strong><span>Médiane près du guichet</span></div>
-<div class="evidence-card"><strong>3 min 14 s</strong><span>Moyenne des autres points de mesure</span></div>
-<div class="evidence-card is-context"><strong>8,2 %</strong><span>Part estimée des visiteurs avec Bluetooth activé</span></div>
+<div class="evidence-card"><strong>3 min 14 s</strong><span>Moyenne aux autres points de mesure</span></div>
 </div>
-<figcaption>Les deux premières valeurs sont des médianes, la troisième une moyenne. La couverture Bluetooth limitée rappelle que ces durées décrivent les appareils détectés, pas l'ensemble des visiteurs.</figcaption>
+</div>
+<div class="evidence-group">
+<strong class="evidence-group-title">Couverture estimée de la collecte</strong>
+<div class="evidence-grid">
+<div class="evidence-card is-context"><strong>8,2 %</strong><span>Part estimée des visiteurs ayant activé le Bluetooth</span></div>
+</div>
+</div>
+<figcaption>Les trois durées sont deux médianes et une moyenne calculées à partir des appareils détectés. Les 8,2 % ne sont pas une quatrième durée ni un comptage direct par les capteurs : cette estimation résulte de la comparaison entre appareils détectés et ventes de billets. Elle renseigne sur la couverture, tandis que le risque de biais de représentativité concerne la composition de la population détectée.</figcaption>
 </figure>
 
 
@@ -106,13 +116,11 @@ La couverture reste partielle : les auteurs estiment qu'en moyenne 8,2 % des vis
 <figcaption>Schéma conceptuel : il oppose une expérience de visite multidimensionnelle à une durée de présence observée. Cette durée renseigne un comportement situé ; elle ne mesure directement ni l'attention, ni la compréhension, ni l'appréciation.</figcaption>
 </figure>
 
-<div class="editorial-note">Point de méthode — L'étude du Louvre porte sur des comportements de visite estimés à partir de signaux Bluetooth, pas sur la qualité des œuvres ni sur l'expérience esthétique elle-même. Les durées rapportées sont des indices de fréquentation situés, à interpréter avec les conditions de circulation et d'occupation des espaces.</div>
-
 ## Pourquoi transformer le monde en nombres ? {#donnees-portables}
 
 Les institutions convertissent des situations complexes en nombres pour comparer des cas, répartir des ressources et rendre compte de leurs décisions. Une note se compare plus facilement qu'un commentaire ; un taux s'agrège et se suit dans le temps. La standardisation rend donc la coordination possible.
 
-Mais cette lisibilité institutionnelle a un revers : les dimensions difficiles à quantifier risquent de perdre leur place dans les arbitrages. Une politique de santé peut suivre les hospitalisations évitées et l'espérance de vie tout en prêtant moins attention au plaisir de manger, aux traditions culinaires ou aux liens sociaux associés à un repas. Un calcul coût-bénéfice peut estimer les gains de circulation d'un nouvel échangeur plus facilement que la perte d'un paysage, le bruit subi par les riverains ou la coupure d'un quartier. Ces dimensions ne sont pas irréelles ou insignifiantes parce qu'elles résistent à la mesure ; elles sont simplement moins bien représentées par les instruments retenus. Nguyen insiste précisément sur ce glissement : ce qui est difficile à rendre mesurable peut finir par devenir difficile à faire compter dans la décision. ([Nguyen, « The Limits of Data »](https://issues.org/limits-of-data-nguyen/))
+Mais cette lisibilité institutionnelle a un revers : les dimensions difficiles à quantifier risquent de perdre leur place dans les arbitrages. Une politique de santé peut suivre les infarctus et l'espérance de vie tout en prêtant moins attention au plaisir de manger, aux traditions culinaires ou aux liens sociaux associés à un repas. Un calcul coût-bénéfice peut estimer les gains de circulation d'un nouvel échangeur plus facilement que la perte d'un paysage, le bruit subi par les riverains ou la coupure d'un quartier. Ces dimensions ne sont pas irréelles ou insignifiantes parce qu'elles résistent à la mesure ; elles sont simplement moins bien représentées par les instruments retenus. Nguyen insiste précisément sur ce glissement : ce qui est difficile à rendre mesurable peut finir par devenir difficile à faire compter dans la décision. ([Nguyen, « The Limits of Data »](https://issues.org/limits-of-data-nguyen/))
 
 La portabilité suppose de décontextualiser les observations : une donnée portable peut perdre une part de son contexte, ou être séparée des informations qui permettraient de l'interpréter. Deux notes identiques peuvent ainsi recouvrir des situations différentes. La note reste pertinente pour comparer les résultats d'une épreuve commune ; elle ne résume pas à elle seule la compréhension, la créativité ou les conditions de travail.
 
@@ -138,14 +146,14 @@ Cette perte n'est pas toujours une faute de conception. Pour comparer des millie
 
 La standardisation porte aussi sur les procédures. Nguyen décrit l'**objectivité mécanique** : des opérateurs appliquent les mêmes règles pour obtenir des résultats comparables. Cela limite la part du jugement individuel, mais ne garantit pas que la mesure soit pertinente. L'uniformité de la procédure est une propriété de la méthode ; la validité de ce qu'elle mesure est une autre question. L'objectivité mécanique accompagne ainsi la décontextualisation plutôt qu'elle ne constitue un filtre indépendant. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
-Quatre propriétés doivent être distinguées :
+Pour auditer une mesure, distinguons quatre questions :
 
 - **Reproductibilité** : la procédure donne-t-elle des résultats comparables lorsqu'elle est répétée dans des conditions spécifiées ?
 - **Exactitude** : lorsque la valeur de référence est connue, le résultat en est-il proche ?
 - **Validité de construit** : l'opérationnalisation représente-t-elle adéquatement le phénomène que l'on cherche à étudier ?
 - **Pertinence décisionnelle** : même valide pour un construit donné, la mesure apporte-t-elle une information adaptée à la décision envisagée ?
 
-Le seuil de 18 ans retenu aux États-Unis pour le droit de vote illustre la différence entre règle uniforme et mesure de la maturité : il permet d'appliquer une règle reproductible sans évaluer les capacités intellectuelles et émotionnelles de chaque personne. L'âge est facile à constater ; il ne constitue pas pour autant une mesure complète de la maturité. La reproductibilité d'une règle ne démontre donc ni la validité du construit ni la pertinence de son usage.
+Le seuil légal de 0,08 % d'alcoolémie utilisé aux États-Unis pour caractériser la conduite sous influence illustre cette distinction. Un alcootest permet d'appliquer une procédure reproductible, mais le seuil ne mesure pas parfaitement l'altération réelle des capacités : certaines personnes peuvent être diminuées en dessous de ce niveau, d'autres moins affectées au-dessus. La règle facilite une décision uniforme à grande échelle ; elle ne constitue pas une mesure exhaustive de l'aptitude individuelle à conduire. Comme le souligne Nguyen, objectivité mécanique et exactitude sont deux propriétés distinctes. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/)).
 
 ## Les catégories décident aussi de ce qui reste visible {#categories}
 
@@ -169,13 +177,15 @@ Une fois les situations classées, une autre question apparaît : quelle dimensi
 
 ## Quand l'indicateur devient la définition du succès {#capture-valeur}
 
-Le risque augmente quand l'indicateur guide les décisions et les ressources. Nguyen appelle *value capture* la réduction de valeurs complexes à des métriques institutionnelles qui finissent par les déformer. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
+Le risque augmente quand un indicateur guide les décisions et les ressources. Nguyen décrit la *value capture* comme le processus par lequel des représentations simplifiées — souvent quantifiées — de nos valeurs prennent le dessus dans la délibération pratique et finissent par réorienter les buts poursuivis. À l'échelle d'une institution, un mécanisme analogue apparaît lorsqu'une métrique devient la définition opérationnelle du succès. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
 
 Prenons un scénario construit : une bibliothèque suit principalement le nombre de prêts et la fréquentation de ses animations pour évaluer son utilité. Ces indicateurs sont faciles à compter et à comparer. Mais ils rendent moins visibles l'aide apportée à une personne dans ses démarches numériques, l'accès à un espace calme, l'accompagnement d'un lecteur débutant ou la disponibilité de ressources peu empruntées mais essentielles à certains publics. Si les moyens sont ensuite distribués selon les seuls volumes, les équipes sont incitées à privilégier les activités qui augmentent ces compteurs. Le problème n'est pas que les prêts ou les visites seraient inutiles : c'est qu'ils ne résument pas la mission d'une bibliothèque.
 
-Un autre exemple, fictif mais plausible, permet de voir le rôle du dénominateur. Supposons qu'un service d'urgences publie le délai moyen entre l'arrivée et le premier examen médical, calculé uniquement pour les patients effectivement examinés. D'un mois à l'autre, ce délai passe de 42 à 30 minutes. Pris isolément, le résultat semble positif. Mais si, dans le même temps, la proportion de patients repartis sans avoir été examinés augmente de 3 % à 11 %, le premier indicateur ne décrit qu'une partie de l'expérience : les personnes qui ont attendu sans accéder aux soins ne figurent pas dans son calcul. Le délai moyen s'améliore parmi les patients examinés, tandis que l'accès global peut se dégrader.
+Ce mécanisme ne suppose ni fraude ni manipulation délibérée. Les équipes peuvent chercher sincèrement à bien faire tout en réorientant leur travail vers les activités que l'institution récompense et rend visibles : la métrique finit alors par redéfinir la valeur qu'elle devait seulement aider à apprécier.
 
-Pour interpréter le résultat, il faut au minimum publier le délai avec la proportion de patients non examinés, la distribution des attentes et les résultats par niveau d'urgence. Définitions et dénominateurs doivent être explicites : avant d'interpréter une variation, demandons quelles observations entrent dans le calcul — et lesquelles en sont exclues.
+Un exemple construit permet de voir le rôle du dénominateur. Supposons qu'un service d'urgences publie le délai moyen entre l'arrivée et le premier examen médical, calculé uniquement pour les patients effectivement examinés. D'un mois à l'autre, ce délai passe de 42 à 30 minutes. Pris isolément, le résultat semble positif. Mais si, dans le même temps, la proportion de personnes arrivées aux urgences puis reparties sans examen passe de 3 % à 11 %, le premier indicateur ne décrit qu'une partie de l'expérience : ces personnes sont absentes du calcul du délai moyen. Celui-ci s'améliore parmi les patients examinés, tandis que l'accès global aux soins peut se dégrader.
+
+Pour interpréter le résultat, il faut au minimum publier le délai avec la proportion de personnes non examinées, la distribution des attentes et les résultats par niveau d'urgence. Les dénominateurs doivent être explicites : le délai moyen porte sur les patients examinés, tandis que le taux de départ sans examen porte sur l'ensemble des personnes arrivées. Avant d'interpréter une variation, demandons donc quelles observations entrent dans chaque calcul — et lesquelles en sont exclues.
 
 <details class="story-pause">
 <summary>Vérification — le délai moyen baisse, mais qui n'est plus dans le calcul ?</summary>
@@ -185,23 +195,21 @@ Pour interpréter le résultat, il faut au minimum publier le délai avec la pro
 </div>
 </details>
 
-Dans un second scénario construit, un réseau de transport cherche à améliorer la **fiabilité réelle des déplacements** : permettre aux voyageurs d'atteindre leur destination, avec des correspondances praticables et des temps d'attente acceptables. Un événement observable est la correspondance manquée (oui/non) pour un itinéraire donné. Cette variable peut servir de proxy partiel de la fiabilité du réseau, puis devenir la cible d'un modèle qui estime le risque de correspondance manquée pour chaque trajet.
+Dans un second scénario construit, un réseau de transport cherche à améliorer la **fiabilité réelle des déplacements** : permettre aux voyageurs d'atteindre leur destination, avec des correspondances praticables et des temps d'attente acceptables. Un événement observable est le statut d'une correspondance (manquée/réussie) pour un itinéraire donné, selon une règle explicite : correspondance prévue, marge de transfert et définition d'un retard entraînant la perte du départ suivant. Cette variable peut servir de proxy partiel de la fiabilité du réseau, puis devenir la cible d'un modèle qui estime le risque de correspondance manquée pour chaque trajet.
 
 Quatre objets doivent rester distincts :
 
 1. **Le construit ou la valeur visée** : la fiabilité et l'accessibilité du déplacement, qui dépendent aussi des horaires, de la couverture, de l'accessibilité physique et des besoins des voyageurs.
 2. **La variable observable** : la correspondance manquée ou réussie pour un trajet donné.
-3. **Le proxy** : le taux de correspondances manquées peut renseigner une partie de la fiabilité, sans représenter toute l'expérience de mobilité.
-4. **La cible du modèle** : le statut individuel « correspondance manquée / réussie », que le modèle apprend à prédire. Il peut ensuite produire une probabilité estimée de manquer la correspondance.
+3. **Le proxy** : le statut « correspondance manquée / réussie » peut servir de proxy partiel de la fiabilité pour un trajet. Agrégé sur un ensemble de trajets, il produit un taux de correspondances manquées, qui reste un indicateur partiel du réseau.
+4. **La cible du modèle** : le statut individuel « correspondance manquée / réussie », que le modèle apprend à prédire. Il peut ensuite produire une probabilité estimée de manquer la correspondance. Pour que cette prédiction soit utilisable, les variables d'entrée doivent être disponibles au moment où la décision est prise ; une information observée seulement après la correspondance constituerait une fuite de données (*target leakage*).
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
 <img src="../assets/jour-01/construit-proxy-cible.svg" alt="Schéma distinguant la fiabilité des déplacements, le statut d'une correspondance, son usage comme proxy et la cible d'apprentissage du modèle."></div>
-<figcaption>Les flèches représentent des choix, pas des équivalences. Le statut observé d'une correspondance joue ici deux rôles : il sert de proxy partiel pour la fiabilité des déplacements et devient la cible d'apprentissage du modèle. Ce ne sont pas deux variables différentes, mais deux fonctions attribuées à la même variable. Le modèle estime ensuite la probabilité de manquer la correspondance ; le taux agrégé reste un indicateur distinct.</figcaption>
+<figcaption>Les flèches représentent des choix, pas des équivalences. Pour un trajet, le statut observé joue deux rôles : proxy partiel de la fiabilité et cible d'apprentissage. Ce ne sont pas deux variables différentes, mais deux fonctions attribuées à la même variable. Le modèle estime ensuite une probabilité individuelle ; l'agrégation des statuts observés en taux fournit un indicateur distinct à l'échelle du réseau.</figcaption>
 </figure>
 
-
-Lorsque l'indicateur conditionne les moyens ou les récompenses, les équipes ont intérêt à améliorer ce qui est compté. Une bibliothèque peut ainsi augmenter les prêts ou la fréquentation de ses animations tout en délaissant des services moins visibles mais essentiels à certains publics.
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : boucle de capture de valeur">
@@ -212,7 +220,7 @@ Lorsque l'indicateur conditionne les moyens ou les récompenses, les équipes on
 
 ## Un score prédictif ne dit pas quelle action entreprendre {#prediction-intervention}
 
-En machine learning, prédire n'est pas expliquer comment agir. Un score peut estimer la probabilité qu'un voyageur manque une correspondance à partir des horaires, des retards amont et des temps de transfert observés. Mais ces variables prédictives ne sont pas nécessairement des causes manipulables. Agir sur l'une d'elles ne réduit donc pas automatiquement le risque : il faut établir que l'intervention modifie effectivement le résultat.
+En machine learning, prédire n'est pas expliquer comment agir. Un score peut estimer, avant le départ ou à un point de décision défini, la probabilité qu'un voyageur manque une correspondance à partir des horaires prévus, des retards déjà constatés en amont et du temps de transfert encore disponible. Mais un prédicteur n'est pas nécessairement une cause ; et une cause n'est pas nécessairement manipulable. Agir sur une variable prédictive ne réduit donc pas automatiquement le risque : il faut établir que l'intervention envisagée modifie effectivement le résultat.
 
 <details class="story-pause">
 <summary>Question de méthode — un score de risque élevé indique-t-il quelle action sera efficace ?</summary>
@@ -222,7 +230,7 @@ En machine learning, prédire n'est pas expliquer comment agir. Un score peut es
 </div>
 </details>
 
-De plus, une décision fondée sur le score peut transformer les comportements et les données futures. Le modèle participe alors à la situation qu'il mesure. Pour passer de la prédiction à l'intervention, il faut une hypothèse causale, une action définie et une évaluation de ses effets. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
+De plus, une décision fondée sur le score peut transformer les comportements et les données futures. Par exemple, retenir un bus pour préserver une correspondance modifie aussi les temps d'attente et les correspondances en aval. Les données collectées ensuite reflètent alors, au moins en partie, la politique appliquée. Le modèle participe à la situation qu'il mesure. Pour passer de la prédiction à l'intervention, il faut une hypothèse causale, une action définie et une évaluation de ses effets. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
 
 ## Réintroduire ce que les chiffres ne montrent pas {#contrepoids}
 
@@ -233,7 +241,7 @@ Face à un indicateur, cinq questions permettent de commencer cet examen :
 1. **Quelle valeur ou quel phénomène cherchons-nous à comprendre ?**
 2. **Quelles observations et quelles catégories ont été retenues pour le représenter ?**
 3. **Quelles dimensions disparaissent lorsque les données sont standardisées ou agrégées ?**
-4. **Qui a choisi la cible, et que se passe-t-il si elle devient un objectif assorti de conséquences ?**
+4. **Qui a collecté les données et défini les catégories ou la cible ? Quels intérêts ces choix servent-ils, et que se passe-t-il si la métrique devient un objectif assorti de conséquences ?**
 5. **Quelle autre source d'information — qualitative, locale ou experte — pourrait révéler un angle mort ?**
 
 Ces questions ne rendent pas une mesure parfaite ; elles délimitent ce qu'elle permet d'affirmer. Elles invitent à distinguer la valeur visée, ce qui est observé, le proxy choisi et la cible apprise par un modèle.

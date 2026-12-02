@@ -23,9 +23,9 @@ test("published day 1 title and description match the canonical manifest", () =>
 
 test("the story explains Nguyen's three filters without presenting them as a universal taxonomy", () => {
   assert.match(day, /décontextualiser les observations/);
-  assert.match(day, /classer dans des catégories/);
-  assert.match(day, /convertir des valeurs en métriques/);
-  assert.match(day, /pas une taxonomie universelle/);
+  assert.match(day, /Les catégories rendent les situations comptables/);
+  assert.match(day, /Un indicateur rend une dimension comparable/);
+  assert.match(day, /pas une taxonomie formelle proposée telle quelle par l'auteur/);
   assert.match(day, /objectivité mécanique/);
   assert.match(day, /classification/);
   assert.match(day, /value capture/);
@@ -37,12 +37,12 @@ test("the model example distinguishes construct, observed variable, proxy and ta
   assert.match(day, /proxy partiel/);
   assert.match(day, /cible du modèle/);
   assert.match(day, /probabilité estimée/);
-  assert.match(day, /taux de diplomation est un indicateur agrégé distinct/);
+  assert.match(day, /taux de correspondances manquées, qui reste un indicateur partiel du réseau/);
 });
 
 test("the article preserves source attribution and links to the companion workshop", () => {
-  assert.match(day, /https:\/\/issues\.org\/limits-of-data-nguyen\//);
-  assert.match(day, /https:\/\/doi\.org\/10\.1111\/phc3\.12760/);
+  assert.ok(day.includes("https://issues.org/limits-of-data-nguyen/"));
+  assert.ok(day.includes("https://doi.org/10.1111/phc3.12760"));
   assert.match(day, /atelier 01 — Auditer un indicateur/);
   assert.match(day, /jour-02\.html/);
 });
