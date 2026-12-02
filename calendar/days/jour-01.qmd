@@ -4,21 +4,21 @@ subtitle: "Jour 1 · Pourquoi rendre le monde mesurable, c'est aussi choisir ce 
 description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté."
 ---
 
-<div class="story-meta" aria-label="Repères de lecture">
+<div class="story-meta" aria-label="Repères de lecture" style="display:flex; flex-wrap:wrap; gap:0.4rem 0.6rem;">
 <span>Jour 01 · Mesure et décision</span>
-<span>20 min de lecture</span>
+<span>23 min de lecture</span>
 <span>Sans prérequis</span>
 <span>Data science · Épistémologie</span>
 </div>
 
 <div class="story-promise">
 <strong>Les données ne sont pas le monde : elles en sont une représentation partielle, construite pour certains usages.</strong>
-<p>Mesurer rend certains aspects du réel visibles, comparables et discutables. Mais une collecte ne fait pas que filtrer : elle définit un périmètre d'observation, fixe les informations à conserver, choisit des catégories et prépare certains usages. Elle transforme ainsi une situation complexe en une représentation exploitable — au prix de dimensions qui ne seront ni enregistrées ni consultables dans le jeu de données. Même exactes et soigneusement traitées, les données ne constituent donc ni un miroir neutre ni une description exhaustive du phénomène.</p>
+<p>Mesurer rend certains aspects du réel visibles, comparables et discutables. Mais la collecte de données ne consiste pas seulement à filtrer des informations déjà disponibles. Dans le processus de **dataification** — la transformation de phénomènes, d'activités et de situations du monde réel en données — il faut définir un périmètre d'observation, choisir ce qui sera enregistré, fixer des catégories et déterminer les usages possibles. Cette transformation produit une représentation exploitable d'une réalité complexe, mais certaines de ses dimensions ne seront ni enregistrées ni consultables dans le jeu de données. Même exactes et soigneusement traitées, les données ne constituent donc ni un miroir neutre ni une description exhaustive du phénomène.</p>
 </div>
 
 > **Source intellectuelle principale — C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), *Issues in Science and Technology*, vol. XL, no 2, Winter 2024.**
 >
-> Cette histoire est une **adaptation pédagogique substantielle** de cet essai : elle reprend son cadre argumentatif et plusieurs distinctions centrales, qu'elle réorganise pour construire un parcours autonome. Elle ne cherche pas à reproduire la succession des exemples de Nguyen : les situations retenues ici sont choisies ou construites pour éclairer les mécanismes, et les exemples empiriques complémentaires sont sourcés séparément. Les prolongements propres au machine learning sont signalés comme tels. La source originale reste la référence pour l'argument complet.
+> Cette histoire reprend et réorganise plusieurs arguments centraux de cet essai. Les exemples empiriques complémentaires sont référencés dans le texte et les prolongements propres au machine learning sont explicités lorsqu'ils interviennent.
 
 <div class="story-question">
 <span class="story-question-mark" aria-hidden="true">?</span>
@@ -28,7 +28,7 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 </div>
 </div>
 
-> **À la fin** — Vous saurez repérer les choix de décontextualisation, de classification et de mesure ; distinguer le construit visé, la variable observée, le proxy et la cible d'apprentissage ; puis examiner les limites d'un score avant de l'utiliser pour décider.
+> **À la fin** — Vous saurez repérer les choix de décontextualisation, de catégorisation et de mesure ; distinguer le construit visé, la variable observée, le proxy et la cible d'apprentissage ; puis examiner les limites d'un score avant de l'utiliser pour décider.
 
 <nav class="story-route" aria-label="Les étapes de l'article">
 <a href="#exemple-engagement"><span>01</span><strong>L'exemple</strong></a>
@@ -44,51 +44,41 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 
 Les données sont construites à partir de questions, de dispositifs et de conventions. Elles rendent les observations comparables et agrégeables, mais ce qui n'est pas enregistré disparaît du jeu de données, pas du monde. Une mesure peut être exacte tout en restant incomplète.
 
-Pour rendre lisible l'argument de Nguyen, cette story organise les mécanismes en trois filtres ; les métriques peuvent ensuite orienter les décisions :
+La transformation du réel en données peut être examinée à travers trois opérations liées ; les métriques qui en résultent peuvent ensuite orienter les décisions :
 
 <div class="story-insight">
 <div class="insight-pair">
 <div><strong class="insight-positive">1 · Décontextualiser</strong><p>Rendre une observation portable facilite sa circulation, mais retire une partie de son contexte.</p></div>
-<div><strong class="insight-positive">2 · Classer</strong><p>Les catégories rendent les situations comptables, mais fixent les différences qui resteront visibles.</p></div>
+<div><strong class="insight-positive">2 · Catégoriser</strong><p>Les catégories rendent les situations comptables, mais fixent les différences qui resteront visibles.</p></div>
 <div><strong class="insight-positive">3 · Mesurer</strong><p>Un indicateur rend une dimension comparable, sans représenter toute la valeur visée.</p></div>
-<div><strong class="insight-bad">4 · Décider</strong><p>Quand la mesure devient une cible, les comportements peuvent s’adapter à ce qui est compté.</p></div>
+<div><strong class="insight-bad">En aval · Orienter les décisions</strong><p>Quand la mesure devient une cible, les comportements peuvent s’adapter à ce qui est compté.</p></div>
 </div>
 </div>
-
-Ces trois filtres sont une reconstruction pédagogique des analyses de Nguyen, pas une taxonomie formelle proposée telle quelle par l'auteur. La story les prolonge par un cas empirique et des distinctions propres au machine learning.
 
 ## Que révèle un temps de présence ? {#exemple-engagement}
 
-Un temps de présence est une mesure simple : le capteur enregistre l'apparition puis la disparition du signal d'un appareil Bluetooth dans une zone, et la durée entre ces deux instants. Cette durée est ensuite utilisée comme indice de présence d'un visiteur. Mais elle ne dit pas ce que la personne fait dans la zone : une durée longue n'est pas, à elle seule, une mesure d'attention, d'intérêt ou de satisfaction.
+Le capteur enregistre l'apparition puis la disparition du signal d'un appareil Bluetooth dans une zone. La durée mesurée est celle de la détection de cet appareil ; elle sert ensuite d'approximation de la durée de présence d'un visiteur. Mais elle ne dit pas ce que la personne fait dans la zone : une durée longue n'est pas, à elle seule, une mesure d'attention, d'intérêt ou de satisfaction.
 
 ### Un exemple empirique indépendant : les temps de présence au Louvre
 
-Au Louvre, le temps passé dans une zone semble, à première vue, fournir un indice d'intérêt. Une étude de Yoshimura, Krebs et Ratti a suivi les signaux Bluetooth détectés par huit capteurs dans l'aile Denon. La médiane du temps de présence atteignait 19 min 03 s près de la Victoire de Samothrace et 16 min 29 s près du guichet ; dans les autres zones étudiées, la durée moyenne était d'environ 3 min 14 s. Les auteurs avancent des explications propres à ces lieux : les visiteurs peuvent contempler la sculpture ou se reposer sur les marches qui y conduisent ; près du guichet, ils peuvent attendre pour acheter leur billet. La même variable — le temps de présence — recouvre donc des activités différentes. Elle décrit une présence dans une zone, pas l'attention portée à l'œuvre ni son appréciation esthétique. ([Yoshimura, Krebs & Ratti, étude originale](https://doi.org/10.1109/MPRV.2017.33)).
+Au Louvre, le temps passé dans une zone semble, à première vue, fournir un indice d'intérêt. Une étude de Yoshimura, Krebs et Ratti a suivi les signaux Bluetooth détectés par huit capteurs dans l'aile Denon, pendant plusieurs périodes entre avril et août 2010. L'unité directement détectée est un appareil Bluetooth, pas une personne identifiée : les auteurs analysent les trajectoires de ces appareils comme approximation des déplacements des visiteurs. Après nettoyage, leur jeu de données comptait 80 693 appareils uniques. La médiane du temps de présence atteignait 19 min 03 s près de la Victoire de Samothrace et 16 min 29 s près du guichet ; dans les autres zones étudiées, la durée moyenne était d'environ 3 min 14 s. Les auteurs avancent des explications propres à ces lieux : les visiteurs peuvent contempler la sculpture ou se reposer sur les marches qui y conduisent ; près du guichet, ils peuvent attendre pour acheter leur billet. La même variable — le temps de présence — recouvre donc des activités différentes. Elle décrit une présence dans une zone, pas l'attention portée à l'œuvre ni son appréciation esthétique. ([Yoshimura, Krebs & Ratti, étude originale](https://doi.org/10.1109/MPRV.2017.33)).
 
 La première limite concerne **qui peut être observé**. Les capteurs ne détectent que les appareils dont le Bluetooth est activé. En comparant le nombre d'appareils détectés aux ventes de billets, les auteurs estiment qu'environ 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone. Ils avertissent explicitement que cette sélection peut fortement biaiser la représentativité de l'échantillon : les visiteurs détectables peuvent différer des autres, sans que l'étude permette de caractériser précisément ces différences.
 
 Une seconde limite, indépendante de cette sélection, concerne **ce qui est effectivement observé**. Même pour un appareil détecté, le capteur enregistre une présence dans une zone et sa durée ; il ne permet pas de savoir si le visiteur regarde l'œuvre ou se trouve simplement à proximité. Il ne révèle pas non plus les motivations ni les pensées des visiteurs. Les auteurs soulignent que des méthodes qualitatives — entretiens et questionnaires — peuvent éclairer leurs attentes, leurs expériences et leur satisfaction, dimensions que le suivi Bluetooth ne mesure pas. Il ne s'agit donc pas d'un autre biais d'échantillonnage, mais d'une limite du contenu de la mesure : certaines dimensions de l'expérience ne sont tout simplement pas observées. ([Yoshimura, Krebs & Ratti](https://doi.org/10.1109/MPRV.2017.33)).
 
-<figure class="evidence-panel" aria-label="Durées de présence observées et couverture estimée de l'étude du Louvre">
+<figure class="evidence-panel" aria-label="Couverture estimée de la collecte Bluetooth au Louvre">
 <div class="evidence-heading">
-<strong>Deux résultats de nature différente</strong>
+<strong>Une collecte à couverture limitée</strong>
 <span>Yoshimura, Krebs &amp; Ratti · aile Denon · 2017</span>
 </div>
 <div class="evidence-group">
-<strong class="evidence-group-title">Durées calculées à partir des appareils détectés</strong>
+<strong class="evidence-group-title">Part estimée des visiteurs détectables</strong>
 <div class="evidence-grid">
-<div class="evidence-card"><strong>19 min 03 s</strong><span>Médiane près de la Victoire de Samothrace</span></div>
-<div class="evidence-card"><strong>16 min 29 s</strong><span>Médiane près du guichet</span></div>
-<div class="evidence-card"><strong>3 min 14 s</strong><span>Moyenne aux autres points de mesure</span></div>
+<div class="evidence-card is-context"><strong>8,2 %</strong><span>Visiteurs estimés comme ayant activé le Bluetooth sur leur téléphone</span></div>
 </div>
 </div>
-<div class="evidence-group">
-<strong class="evidence-group-title">Couverture estimée de la collecte</strong>
-<div class="evidence-grid">
-<div class="evidence-card is-context"><strong>8,2 %</strong><span>Part estimée des visiteurs ayant activé le Bluetooth</span></div>
-</div>
-</div>
-<figcaption>Les trois durées sont deux médianes et une moyenne calculées à partir des appareils détectés. Les 8,2 % ne sont pas une quatrième durée ni un comptage direct par les capteurs : cette estimation résulte de la comparaison entre appareils détectés et ventes de billets. Elle renseigne sur la couverture, tandis que le risque de biais de représentativité concerne la composition de la population détectée.</figcaption>
+<figcaption>Cette estimation, obtenue en comparant les appareils détectés aux ventes de billets, donne un ordre de grandeur de la couverture de la collecte. Elle ne mesure pas directement la représentativité de l'échantillon : elle ne dit ni qui compose les 8,2 %, ni en quoi ces visiteurs diffèrent des autres. Elle justifie donc de traiter les résultats comme ceux d'une population détectable, et non comme une description automatiquement généralisable à tous les visiteurs.</figcaption>
 </figure>
 
 
@@ -116,9 +106,9 @@ Une seconde limite, indépendante de cette sélection, concerne **ce qui est eff
 <figcaption>Schéma conceptuel : il oppose une expérience de visite multidimensionnelle à une durée de présence observée. Cette durée renseigne un comportement situé ; elle ne mesure directement ni l'attention, ni la compréhension, ni l'appréciation.</figcaption>
 </figure>
 
-## Pourquoi transformer le monde en nombres ? {#donnees-portables}
+## Pourquoi mettre le monde en données ? {#donnees-portables}
 
-Les institutions convertissent des situations complexes en nombres pour comparer des cas, répartir des ressources et rendre compte de leurs décisions. Une note se compare plus facilement qu'un commentaire ; un taux s'agrège et se suit dans le temps. La standardisation rend donc la coordination possible.
+Les institutions convertissent des situations complexes en données structurées et, souvent, en nombres pour comparer des cas, répartir des ressources et rendre compte de leurs décisions. Une note se compare plus facilement qu'un commentaire ; un taux s'agrège et se suit dans le temps. La standardisation rend donc la coordination possible.
 
 Mais cette lisibilité institutionnelle a un revers : les dimensions difficiles à quantifier risquent de perdre leur place dans les arbitrages. Une politique de santé peut suivre les infarctus et l'espérance de vie tout en prêtant moins attention au plaisir de manger, aux traditions culinaires ou aux liens sociaux associés à un repas. Un calcul coût-bénéfice peut estimer les gains de circulation d'un nouvel échangeur plus facilement que la perte d'un paysage, le bruit subi par les riverains ou la coupure d'un quartier. Ces dimensions ne sont pas irréelles ou insignifiantes parce qu'elles résistent à la mesure ; elles sont simplement moins bien représentées par les instruments retenus. Nguyen insiste précisément sur ce glissement : ce qui est difficile à rendre mesurable peut finir par devenir difficile à faire compter dans la décision. ([Nguyen, « The Limits of Data »](https://issues.org/limits-of-data-nguyen/))
 
@@ -131,7 +121,7 @@ Cette perte n'est pas toujours une faute de conception. Pour comparer des millie
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : étapes de production des données">
 <img src="../assets/jour-01/production-donnees.svg" alt="Schéma du passage des situations locales aux données portables, catégories, métriques, agrégats et décisions, avec une boucle de rétroaction."></div>
-<figcaption>Schéma de lecture, pas pipeline universel. Les trois filtres peuvent intervenir à différents moments et se renforcer mutuellement. Les décisions peuvent aussi rétroagir sur les pratiques, les observations et les catégories qui alimenteront les mesures suivantes.</figcaption>
+<figcaption>Schéma de lecture, pas pipeline universel. Les opérations de décontextualisation, de catégorisation et de mesure peuvent intervenir à différents moments et se renforcer mutuellement. Les décisions peuvent aussi rétroagir sur les pratiques, les observations et les catégories qui alimenteront les mesures suivantes.</figcaption>
 </figure>
 
 <details class="story-pause">
@@ -146,24 +136,25 @@ Cette perte n'est pas toujours une faute de conception. Pour comparer des millie
 
 La standardisation porte aussi sur les procédures. Nguyen décrit l'**objectivité mécanique** : des opérateurs appliquent les mêmes règles pour obtenir des résultats comparables. Cela limite la part du jugement individuel, mais ne garantit pas que la mesure soit pertinente. L'uniformité de la procédure est une propriété de la méthode ; la validité de ce qu'elle mesure est une autre question. L'objectivité mécanique accompagne ainsi la décontextualisation plutôt qu'elle ne constitue un filtre indépendant. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
-Pour auditer une mesure, distinguons quatre questions :
+Pour auditer une mesure, distinguons cinq questions :
 
-- **Reproductibilité** : la procédure donne-t-elle des résultats comparables lorsqu'elle est répétée dans des conditions spécifiées ?
+- **Répétabilité** : la procédure donne-t-elle des résultats comparables lorsque les mesures sont répétées dans des conditions aussi constantes que possible ?
+- **Reproductibilité** : les résultats restent-ils comparables lorsque certaines conditions spécifiées changent, par exemple l'opérateur, l'équipement ou le lieu ?
 - **Exactitude** : lorsque la valeur de référence est connue, le résultat en est-il proche ?
 - **Validité de construit** : l'opérationnalisation représente-t-elle adéquatement le phénomène que l'on cherche à étudier ?
 - **Pertinence décisionnelle** : même valide pour un construit donné, la mesure apporte-t-elle une information adaptée à la décision envisagée ?
 
-Le seuil légal de 0,08 % d'alcoolémie utilisé aux États-Unis pour caractériser la conduite sous influence illustre cette distinction. Un alcootest permet d'appliquer une procédure reproductible, mais le seuil ne mesure pas parfaitement l'altération réelle des capacités : certaines personnes peuvent être diminuées en dessous de ce niveau, d'autres moins affectées au-dessus. La règle facilite une décision uniforme à grande échelle ; elle ne constitue pas une mesure exhaustive de l'aptitude individuelle à conduire. Comme le souligne Nguyen, objectivité mécanique et exactitude sont deux propriétés distinctes. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/)).
+Le seuil légal de 0,08 % d'alcoolémie utilisé aux États-Unis pour caractériser la conduite sous influence illustre cette distinction. Un éthylomètre estime l'alcoolémie à partir de l'air expiré selon une procédure normalisée ; le seuil légal est ensuite un critère de décision. Ni la mesure instrumentale ni ce seuil ne décrivent parfaitement l'altération individuelle des capacités : certaines personnes peuvent être diminuées en dessous de ce niveau, d'autres moins affectées au-dessus. La règle facilite une décision uniforme à grande échelle ; elle ne constitue pas une mesure exhaustive de l'aptitude individuelle à conduire. Comme le souligne Nguyen, objectivité mécanique et exactitude sont deux propriétés distinctes. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/)).
 
 ## Les catégories décident aussi de ce qui reste visible {#categories}
 
-Une procédure uniforme ne dit pas encore quels objets elle va traiter. Avant le comptage, il faut décider quelles situations seront reconnues, regroupées ou laissées sans case : c'est le rôle des catégories. Par « classification », on entend ici ce découpage institutionnel — quelles situations seront reconnues, regroupées ou laissées sans case — et non la classification statistique qui prédit une classe à partir de variables.
+Une procédure uniforme ne dit pas encore quels objets elle va traiter. Avant le comptage, il faut décider quelles situations seront reconnues, regroupées ou laissées sans case : c'est le rôle des catégories. Ici, **catégorisation** désigne l'opération qui consiste à définir ou attribuer des catégories à des situations. **Classification** désigne plus largement l'organisation d'objets ou d'observations en classes selon des règles ; la classification statistique, notamment en machine learning, en est un cas particulier lorsqu'un modèle attribue une classe à partir de variables.
 
 Imaginons qu'un réseau de transport classe les réclamations en quatre catégories : « retard », « annulation », « correspondance manquée » et « accessibilité ». Une personne en fauteuil roulant qui manque une correspondance à cause d'un ascenseur en panne relève pourtant de plusieurs catégories à la fois. Si le formulaire impose une seule case, le motif retenu dépendra de la règle de saisie ; les autres dimensions disparaîtront des statistiques principales. Ce cas construit montre qu'une nomenclature facilite le comptage tout en déterminant quelles combinaisons de problèmes l'organisation saura reconnaître.
 
-La classification ne range donc pas seulement une réalité préexistante : elle détermine les différences que l'institution saura reconnaître. Nguyen mobilise notamment les travaux de Geoffrey Bowker et Susan Leigh Star sur les conséquences sociales de ces choix. ([Nguyen, « The politics of classification »](https://issues.org/limits-of-data-nguyen/))
+La catégorisation ne range donc pas seulement une réalité préexistante : elle détermine les différences que l'institution saura reconnaître. Nguyen mobilise notamment les travaux de Geoffrey Bowker et Susan Leigh Star sur les conséquences sociales de ces choix. ([Nguyen, « The politics of classification »](https://issues.org/limits-of-data-nguyen/))
 
-Une catégorie est adaptée — ou non — à une question, une population et une décision. L'enjeu n'est pas de supprimer les classifications, mais de rendre leurs choix visibles et d'identifier leurs angles morts.
+Une catégorie est adaptée — ou non — à une question, une population et une décision. L'enjeu n'est pas de supprimer les catégories ou les nomenclatures, mais de rendre leurs choix visibles et d'identifier leurs angles morts.
 
 Une fois les situations classées, une autre question apparaît : quelle dimension va-t-on compter pour comparer les cas ? Une catégorie organise les observations ; une métrique sélectionne une propriété et lui donne une forme mesurable. Les deux choix sont liés, mais ils ne sont pas interchangeables.
 
@@ -183,7 +174,7 @@ Prenons un scénario construit : une bibliothèque suit principalement le nombre
 
 Ce mécanisme ne suppose ni fraude ni manipulation délibérée. Les équipes peuvent chercher sincèrement à bien faire tout en réorientant leur travail vers les activités que l'institution récompense et rend visibles : la métrique finit alors par redéfinir la valeur qu'elle devait seulement aider à apprécier.
 
-Un exemple construit permet de voir le rôle du dénominateur. Supposons qu'un service d'urgences publie le délai moyen entre l'arrivée et le premier examen médical, calculé uniquement pour les patients effectivement examinés. D'un mois à l'autre, ce délai passe de 42 à 30 minutes. Pris isolément, le résultat semble positif. Mais si, dans le même temps, la proportion de personnes arrivées aux urgences puis reparties sans examen passe de 3 % à 11 %, le premier indicateur ne décrit qu'une partie de l'expérience : ces personnes sont absentes du calcul du délai moyen. Celui-ci s'améliore parmi les patients examinés, tandis que l'accès global aux soins peut se dégrader.
+Un mécanisme distinct de la capture de valeur concerne le périmètre du calcul : un indicateur peut exclure une partie de la population sans que l'organisation ait nécessairement modifié ses objectifs. Supposons qu'un service d'urgences publie le délai moyen entre l'arrivée et le premier examen médical, calculé uniquement pour les patients effectivement examinés. D'un mois à l'autre, ce délai passe de 42 à 30 minutes. Pris isolément, le résultat semble positif. Mais si, dans le même temps, la proportion de personnes arrivées aux urgences puis reparties sans examen passe de 3 % à 11 %, le premier indicateur ne décrit qu'une partie de l'expérience : ces personnes sont absentes du calcul du délai moyen. Celui-ci s'améliore parmi les patients examinés, tandis que l'accès global aux soins peut se dégrader.
 
 Pour interpréter le résultat, il faut au minimum publier le délai avec la proportion de personnes non examinées, la distribution des attentes et les résultats par niveau d'urgence. Les dénominateurs doivent être explicites : le délai moyen porte sur les patients examinés, tandis que le taux de départ sans examen porte sur l'ensemble des personnes arrivées. Avant d'interpréter une variation, demandons donc quelles observations entrent dans chaque calcul — et lesquelles en sont exclues.
 
