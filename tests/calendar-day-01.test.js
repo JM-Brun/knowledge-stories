@@ -16,16 +16,16 @@ test("published day 1 title and description match the canonical manifest", () =>
   assert.equal(entry.status, "published");
   assert.equal(entry.title.fr, "Ce que les chiffres ne savent pas voir");
   assert.match(day, /^title: "Ce que les chiffres ne savent pas voir"$/m);
-  assert.match(day, /^description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté\."$/m);
+  assert.match(day, /^description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté\\."$/m);
   assert.match(calendarDoors, /Ce que les chiffres ne savent pas voir/);
   assert.match(englishCalendarDoors, /What the Numbers Cannot See/);
 });
 
 test("the story explains Nguyen's three filters without presenting them as a universal taxonomy", () => {
   assert.match(day, /décontextualiser les observations/);
-  assert.match(day, /classer dans des catégories/);
+  assert.match(day, /Les catégories rendent les situations comptables/);
   assert.match(day, /convertir des valeurs en métriques/);
-  assert.match(day, /pas une taxonomie universelle/);
+  assert.match(day, /pas une taxonomie formelle proposée telle quelle par l'auteur/);
   assert.match(day, /objectivité mécanique/);
   assert.match(day, /classification/);
   assert.match(day, /value capture/);
@@ -37,18 +37,18 @@ test("the model example distinguishes construct, observed variable, proxy and ta
   assert.match(day, /proxy partiel/);
   assert.match(day, /cible du modèle/);
   assert.match(day, /probabilité estimée/);
-  assert.match(day, /taux de diplomation est un indicateur agrégé distinct/);
+  assert.match(day, /taux de correspondances manquées, qui reste un indicateur partiel du réseau/);
 });
 
 test("the article preserves source attribution and links to the companion workshop", () => {
-  assert.match(day, /https:\/\/issues\.org\/limits-of-data-nguyen\//);
-  assert.match(day, /https:\/\/doi\.org\/10\.1111\/phc3\.12760/);
+  assert.match(day, /https:\\/\\/issues\\.org\\/limits-of-data-nguyen\\//);
+  assert.match(day, /https:\\/\\/doi\\.org\\/10\\.1111\\/phc3\\.12760/);
   assert.match(day, /atelier 01 — Auditer un indicateur/);
-  assert.match(day, /jour-02\.html/);
+  assert.match(day, /jour-02\\.html/);
 });
 
 test("the new article no longer loads or refers to the retired sensor experiment", () => {
-  assert.doesNotMatch(day, /jour-01-interactive\.js|jour-01-scene\.svg|capteur S1|bâtiment A/);
+  assert.doesNotMatch(day, /jour-01-interactive\\.js|jour-01-scene\\.svg|capteur S1|bâtiment A/);
 });
 
 test("the replacement workshop practices the new article's central distinctions", () => {
