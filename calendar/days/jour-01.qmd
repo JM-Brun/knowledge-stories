@@ -71,16 +71,24 @@ Une seconde limite, indépendante de cette sélection, concerne **ce qui est eff
 
 <figure class="evidence-panel" aria-label="Durées de présence observées et couverture estimée de l'étude du Louvre">
 <div class="evidence-heading">
-<strong>Résultats observés et couverture estimée</strong>
+<strong>Deux résultats de nature différente</strong>
 <span>Yoshimura, Krebs &amp; Ratti · aile Denon · 2017</span>
 </div>
+<div class="evidence-group">
+<strong class="evidence-group-title">Durées calculées à partir des appareils détectés</strong>
 <div class="evidence-grid">
-<div class="evidence-card"><strong>19 min 03 s</strong><span>Médiane de présence près de la Victoire de Samothrace</span></div>
-<div class="evidence-card"><strong>16 min 29 s</strong><span>Médiane de présence près du guichet</span></div>
-<div class="evidence-card"><strong>3 min 14 s</strong><span>Durée moyenne aux autres points de mesure</span></div>
+<div class="evidence-card"><strong>19 min 03 s</strong><span>Médiane près de la Victoire de Samothrace</span></div>
+<div class="evidence-card"><strong>16 min 29 s</strong><span>Médiane près du guichet</span></div>
+<div class="evidence-card"><strong>3 min 14 s</strong><span>Moyenne aux autres points de mesure</span></div>
+</div>
+</div>
+<div class="evidence-group">
+<strong class="evidence-group-title">Couverture estimée de la collecte</strong>
+<div class="evidence-grid">
 <div class="evidence-card is-context"><strong>8,2 %</strong><span>Part estimée des visiteurs ayant activé le Bluetooth</span></div>
 </div>
-<figcaption>Les trois durées sont calculées à partir des appareils détectés (deux médianes et une moyenne). Les 8,2 % ne sont pas une quatrième durée ni un comptage direct : c'est une estimation obtenue en comparant les appareils détectés aux ventes de billets. Elle renseigne sur la couverture de la collecte, pas sur la représentativité des visiteurs détectés.</figcaption>
+</div>
+<figcaption>Les trois durées sont deux médianes et une moyenne calculées à partir des appareils détectés. Les 8,2 % ne sont pas une quatrième durée ni un comptage direct par les capteurs : cette estimation résulte de la comparaison entre appareils détectés et ventes de billets. Elle renseigne sur la couverture, tandis que le risque de biais de représentativité concerne la composition de la population détectée.</figcaption>
 </figure>
 
 
