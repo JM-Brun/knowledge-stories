@@ -4,7 +4,7 @@ subtitle: "Jour 1 · Pourquoi rendre le monde mesurable, c'est aussi choisir ce 
 description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté."
 ---
 
-<div class="story-meta" aria-label="Repères de lecture">
+<div class="story-meta" aria-label="Repères de lecture" style="display:flex; flex-wrap:wrap; gap:0.4rem 0.6rem;">
 <span>Jour 01 · Mesure et décision</span>
 <span>20 min de lecture</span>
 <span>Sans prérequis</span>
@@ -13,12 +13,12 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 
 <div class="story-promise">
 <strong>Les données ne sont pas le monde : elles en sont une représentation partielle, construite pour certains usages.</strong>
-<p>Mesurer rend certains aspects du réel visibles, comparables et discutables. Mais une collecte ne fait pas que filtrer : elle définit un périmètre d'observation, fixe les informations à conserver, choisit des catégories et prépare certains usages. Elle transforme ainsi une situation complexe en une représentation exploitable — au prix de dimensions qui ne seront ni enregistrées ni consultables dans le jeu de données. Même exactes et soigneusement traitées, les données ne constituent donc ni un miroir neutre ni une description exhaustive du phénomène.</p>
+<p>Mesurer rend certains aspects du réel visibles, comparables et discutables. Mais la collecte de données ne consiste pas seulement à filtrer des informations déjà disponibles. Dans le processus de **dataification** — la transformation de phénomènes, d'activités et de situations du monde réel en données — il faut définir un périmètre d'observation, choisir ce qui sera enregistré, fixer des catégories et déterminer les usages possibles. Cette transformation produit une représentation exploitable d'une réalité complexe, mais certaines de ses dimensions ne seront ni enregistrées ni consultables dans le jeu de données. Même exactes et soigneusement traitées, les données ne constituent donc ni un miroir neutre ni une description exhaustive du phénomène.</p>
 </div>
 
 > **Source intellectuelle principale — C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), *Issues in Science and Technology*, vol. XL, no 2, Winter 2024.**
 >
-> Cette histoire est une **adaptation pédagogique substantielle** de cet essai : elle reprend son cadre argumentatif et plusieurs distinctions centrales, qu'elle réorganise pour construire un parcours autonome. Elle ne cherche pas à reproduire la succession des exemples de Nguyen : les situations retenues ici sont choisies ou construites pour éclairer les mécanismes, et les exemples empiriques complémentaires sont sourcés séparément. Les prolongements propres au machine learning sont signalés comme tels. La source originale reste la référence pour l'argument complet.
+> Cette histoire reprend et réorganise plusieurs arguments centraux de cet essai. Les exemples empiriques complémentaires sont référencés dans le texte et les prolongements propres au machine learning sont explicités lorsqu'ils interviennent.
 
 <div class="story-question">
 <span class="story-question-mark" aria-hidden="true">?</span>
@@ -44,7 +44,7 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 
 Les données sont construites à partir de questions, de dispositifs et de conventions. Elles rendent les observations comparables et agrégeables, mais ce qui n'est pas enregistré disparaît du jeu de données, pas du monde. Une mesure peut être exacte tout en restant incomplète.
 
-Pour rendre lisible l'argument de Nguyen, cette story organise les mécanismes en trois filtres ; les métriques peuvent ensuite orienter les décisions :
+La transformation du réel en données peut être examinée à travers trois opérations liées ; les métriques qui en résultent peuvent ensuite orienter les décisions :
 
 <div class="story-insight">
 <div class="insight-pair">
@@ -54,8 +54,6 @@ Pour rendre lisible l'argument de Nguyen, cette story organise les mécanismes e
 <div><strong class="insight-bad">4 · Décider</strong><p>Quand la mesure devient une cible, les comportements peuvent s’adapter à ce qui est compté.</p></div>
 </div>
 </div>
-
-Ces trois filtres sont une reconstruction pédagogique des analyses de Nguyen, pas une taxonomie formelle proposée telle quelle par l'auteur. La story les prolonge par un cas empirique et des distinctions propres au machine learning.
 
 ## Que révèle un temps de présence ? {#exemple-engagement}
 
@@ -69,26 +67,18 @@ La première limite concerne **qui peut être observé**. Les capteurs ne détec
 
 Une seconde limite, indépendante de cette sélection, concerne **ce qui est effectivement observé**. Même pour un appareil détecté, le capteur enregistre une présence dans une zone et sa durée ; il ne permet pas de savoir si le visiteur regarde l'œuvre ou se trouve simplement à proximité. Il ne révèle pas non plus les motivations ni les pensées des visiteurs. Les auteurs soulignent que des méthodes qualitatives — entretiens et questionnaires — peuvent éclairer leurs attentes, leurs expériences et leur satisfaction, dimensions que le suivi Bluetooth ne mesure pas. Il ne s'agit donc pas d'un autre biais d'échantillonnage, mais d'une limite du contenu de la mesure : certaines dimensions de l'expérience ne sont tout simplement pas observées. ([Yoshimura, Krebs & Ratti](https://doi.org/10.1109/MPRV.2017.33)).
 
-<figure class="evidence-panel" aria-label="Durées de présence observées et couverture estimée de l'étude du Louvre">
+<figure class="evidence-panel" aria-label="Couverture estimée de la collecte Bluetooth au Louvre">
 <div class="evidence-heading">
-<strong>Deux résultats de nature différente</strong>
+<strong>Une collecte à couverture limitée</strong>
 <span>Yoshimura, Krebs &amp; Ratti · aile Denon · 2017</span>
 </div>
 <div class="evidence-group">
-<strong class="evidence-group-title">Durées calculées à partir des appareils détectés</strong>
+<strong class="evidence-group-title">Part estimée des visiteurs détectables</strong>
 <div class="evidence-grid">
-<div class="evidence-card"><strong>19 min 03 s</strong><span>Médiane près de la Victoire de Samothrace</span></div>
-<div class="evidence-card"><strong>16 min 29 s</strong><span>Médiane près du guichet</span></div>
-<div class="evidence-card"><strong>3 min 14 s</strong><span>Moyenne aux autres points de mesure</span></div>
+<div class="evidence-card is-context"><strong>8,2 %</strong><span>Visiteurs estimés comme ayant activé le Bluetooth sur leur téléphone</span></div>
 </div>
 </div>
-<div class="evidence-group">
-<strong class="evidence-group-title">Couverture estimée de la collecte</strong>
-<div class="evidence-grid">
-<div class="evidence-card is-context"><strong>8,2 %</strong><span>Part estimée des visiteurs ayant activé le Bluetooth</span></div>
-</div>
-</div>
-<figcaption>Les trois durées sont deux médianes et une moyenne calculées à partir des appareils détectés. Les 8,2 % ne sont pas une quatrième durée ni un comptage direct par les capteurs : cette estimation résulte de la comparaison entre appareils détectés et ventes de billets. Elle renseigne sur la couverture, tandis que le risque de biais de représentativité concerne la composition de la population détectée.</figcaption>
+<figcaption>Cette estimation, obtenue en comparant les appareils détectés aux ventes de billets, donne un ordre de grandeur de la couverture de la collecte. Elle ne mesure pas directement la représentativité de l'échantillon : elle ne dit ni qui compose les 8,2 %, ni en quoi ces visiteurs diffèrent des autres. Elle justifie donc de traiter les résultats comme ceux d'une population détectable, et non comme une description automatiquement généralisable à tous les visiteurs.</figcaption>
 </figure>
 
 
@@ -157,7 +147,7 @@ Le seuil légal de 0,08 % d'alcoolémie utilisé aux États-Unis pour caractéri
 
 ## Les catégories décident aussi de ce qui reste visible {#categories}
 
-Une procédure uniforme ne dit pas encore quels objets elle va traiter. Avant le comptage, il faut décider quelles situations seront reconnues, regroupées ou laissées sans case : c'est le rôle des catégories. Par « classification », on entend ici ce découpage institutionnel — quelles situations seront reconnues, regroupées ou laissées sans case — et non la classification statistique qui prédit une classe à partir de variables.
+Une procédure uniforme ne dit pas encore quels objets elle va traiter. Avant le comptage, il faut décider quelles situations seront reconnues, regroupées ou laissées sans case : c'est le rôle des catégories. Dans cet article, **catégorisation** désigne le découpage institutionnel qui consiste à reconnaître, regrouper ou laisser sans catégorie certaines situations. Le terme **classification** est réservé, sauf indication contraire, à la tâche statistique qui attribue une classe à partir de variables.
 
 Imaginons qu'un réseau de transport classe les réclamations en quatre catégories : « retard », « annulation », « correspondance manquée » et « accessibilité ». Une personne en fauteuil roulant qui manque une correspondance à cause d'un ascenseur en panne relève pourtant de plusieurs catégories à la fois. Si le formulaire impose une seule case, le motif retenu dépendra de la règle de saisie ; les autres dimensions disparaîtront des statistiques principales. Ce cas construit montre qu'une nomenclature facilite le comptage tout en déterminant quelles combinaisons de problèmes l'organisation saura reconnaître.
 
