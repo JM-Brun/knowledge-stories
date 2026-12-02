@@ -326,3 +326,26 @@ Aucun concept générique supplémentaire (« non-neutralité des données », �
 Les changements ci-dessus sont des corrections de source proposées dans la branche de revue. Ils n'ont pas encore été validés par un rendu Quarto, une comparaison visuelle du HTML ou des tests d'accessibilité comportementale. Le contrôle des badges et du reflow reste dans #228. La revue scientifique/pédagogique et la décision finale restent dans #286.
 
 Ne pas fermer ces issues sur la seule base de ce document, d'un commit ou d'un build. Consigner le commit réellement rendu, les preuves navigateur et la décision humaine.
+
+
+### 11.7 Contrôle de cohérence éditoriale complémentaire — 2 décembre 2026
+
+Une seconde lecture de la source de la PR a relevé plusieurs micro-incohérences qui ne remettaient pas en cause le fond mais pouvaient brouiller l'apprentissage. Elles ont été corrigées dans `calendar/days/jour-01.qmd` :
+
+- Le résumé présentait trois opérations puis une grille de quatre cases qui semblait les mettre au même niveau. La quatrième case est désormais explicitement présentée comme un effet en aval (« Orienter les décisions »), et non comme une quatrième opération de dataification.
+- Le libellé « Classer » est remplacé par « Catégoriser » dans la grille, cohérent avec le vocabulaire explicité dans la section consacrée aux catégories.
+- L'ouverture du cas Louvre distingue désormais directement la durée de détection d'un appareil Bluetooth et son utilisation comme approximation de la durée de présence d'un visiteur. Cela évite de faire glisser trop tôt l'unité observée vers la personne inférée.
+- « Convertissent des situations complexes en nombres » devient « en données structurées et, souvent, en nombres », pour ne pas réduire la dataification aux seules données numériques.
+- La section métrologique annonçait quatre questions alors qu'elle en énumérait cinq ; le décompte est corrigé.
+
+#### Cohérence article–atelier
+
+L'atelier 01 a été relu avec l'article. Il couvre les cinq fonctions pédagogiques principales : mesure/proxy et validité de construit (Louvre), construit/variable/proxy/cible (transport), catégories et perte d'information, prédiction/intervention, puis grille d'audit. Il n'est pas nécessaire de dupliquer dans l'atelier l'explication complète de l'étude empirique du Louvre. Le libellé de l'exercice 3 (« Classification : catégories et information perdue ») peut rester, puisqu'il traite précisément d'une opération de classement ; il ne contredit pas la distinction terminologique de l'article.
+
+#### Durée de lecture
+
+Le comptage indicatif indépendant de la source de la PR est d'environ **3 644 mots** (méthode de comptage par tokens lexicaux, après retrait des balises et destinations de liens). À 180 mots/minute, cela correspond à environ **20,2 minutes**, soit 20–21 minutes selon la règle d'arrondi utilisée par le site. À 150 mots/minute, la lecture continue approche 24,3 minutes, sans compter les pauses, les figures ni les interactions. Le badge « 20 min » est donc une estimation rapide et optimiste ; il ne doit pas être interprété comme une durée réelle garantie. Si l'objectif éditorial reste 7–15 minutes, une réduction substantielle est nécessaire. Si le plafond de 20 minutes demeure acceptable, le badge doit être calculé et arrondi selon la convention globale du site, puis vérifié sur le rendu.
+
+#### Validation non effectuée
+
+Cette passe reste une revue de source. Elle ne constitue pas un contrôle du rendu HTML, de la navigation clavier, du lecteur d'écran, du zoom ou du reflow mobile. Ces preuves relèvent de l'issue #228. La vérification Quarto complète n'a pas été lancée afin de ne pas déclencher de CI non nécessaire.
