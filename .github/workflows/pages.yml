@@ -109,34 +109,6 @@ jobs:
           grep -Fq "Ce que les chiffres ne savent pas voir" dist/calendar/days/jour-01.html
           grep -Fq "The Limits of Data" dist/calendar/days/jour-01.html
           # Day 1 editorial HTML must remain markup, not be escaped as visible source.
-          day1_html="dist/calendar/days/jour-01.html"
-          grep -Fq 'class="story-question"' "$day1_html"
-          grep -Fq '<strong>La question directrice</strong>' "$day1_html"
-          grep -Fq 'class="story-conclusion"' "$day1_html"
-          if grep -Fq '&lt;div class="story-' "$day1_html"; then
-            echo "ERROR: Day 1 editorial containers were escaped and would display as source text." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          diagram_count="$(grep -o 'class="diagram-scroll"' "$day1_html" | wc -l | tr -d ' ')"
-          if [ "$diagram_count" -ne 3 ]; then
-            echo "ERROR: Expected 3 scrollable Day 1 diagrams, found $diagram_count." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          # Day 1 diagrams must be external SVG images: raw inline SVG is
-          # serialized by Pandoc with a lowercased viewbox attribute.
-          for diagram in production-donnees construit-proxy-cible boucle-capture-valeur; do
-            asset="dist/calendar/assets/jour-01/$diagram.svg"
-            test -f "$asset"
-            grep -Fq 'viewBox=' "$asset"
-            grep -Fq "assets/jour-01/$diagram.svg" dist/calendar/days/jour-01.html
-          done
-          if grep -Eiq '<svg[^>]*viewbox=' dist/calendar/days/jour-01.html; then
-            echo "ERROR: Day 1 contains inline SVG with a case-damaged viewbox attribute." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          # Day 1 exercise: generated route, return link and revealable correction.
-          exercise_html="dist/calendar/exercices/jour-01.html"
-          test -f "$exercise_html"
           check_html_contains() {
             local file="$1"
             local expected="$2"
@@ -148,6 +120,40 @@ jobs:
               return 1
             fi
           }
+          day1_html="dist/calendar/days/jour-01.html"
+          check_html_contains "$day1_html" 'class="story-question"' "Day 1 question block is rendered as HTML"
+          check_html_contains "$day1_html" '<strong>La question directrice</strong>' "Day 1 question label is rendered"
+          check_html_contains "$day1_html" 'class="story-conclusion"' "Day 1 conclusion block is rendered"
+          if grep -Fq '&lt;div class="story-' "$day1_html"; then
+            echo "FAIL: Day 1 editorial containers were escaped and would display as source text." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          else
+            echo "PASS: Day 1 editorial containers are not escaped" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          diagram_count="$(grep -o 'class="diagram-scroll"' "$day1_html" | wc -l | tr -d ' ')"
+          if [ "$diagram_count" -ne 3 ]; then
+            echo "FAIL: Expected 3 scrollable Day 1 diagrams, found $diagram_count." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          else
+            echo "PASS: all 3 Day 1 diagrams have scroll containers" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          # Validate the external SVG assets directly. The page-level check
+          # deliberately does not scan unrelated framework SVG markup.
+          for diagram in production-donnees construit-proxy-cible boucle-capture-valeur; do
+            asset="dist/calendar/assets/jour-01/$diagram.svg"
+            if [ ! -f "$asset" ]; then
+              echo "FAIL: missing Day 1 SVG asset: $asset" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            if ! grep -Fq 'viewBox=' "$asset"; then
+              echo "FAIL: missing case-sensitive viewBox in $asset" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            check_html_contains "$day1_html" "assets/jour-01/$diagram.svg" "Day 1 links to $diagram.svg"
+          done
+          # Day 1 exercise: generated route, return link and revealable correction.
+          exercise_html="dist/calendar/exercices/jour-01.html"
+          test -f "$exercise_html"
           check_html_contains dist/calendar/days/jour-01.html "exercices/jour-01.html" "day 1 article links to its exercise"
           check_html_contains "$exercise_html" "days/jour-01.html" "exercise links back to day 1"
           check_html_contains "$exercise_html" "Atelier 01" "exercise title is rendered"
