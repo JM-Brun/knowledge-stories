@@ -24,7 +24,7 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 </div>
 </div>
 
-> **À la fin** — Vous saurez distinguer décontextualisation, classification et métrique ; distinguer le construit visé, la variable observée, le proxy et la cible d'apprentissage ; et auditer les limites d'un score avant de l'utiliser pour décider.
+> **À la fin** — Vous saurez repérer les choix de décontextualisation, de classification et de mesure ; distinguer le construit visé, la variable observée, le proxy et la cible d'apprentissage ; puis examiner les limites d'un score avant de l'utiliser pour décider.
 
 <nav class="story-route" aria-label="Les étapes de l'article">
 <a href="#exemple-engagement"><span>01</span><strong>L'exemple</strong></a>
@@ -40,9 +40,9 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 
 Les données ne sont pas une fenêtre transparente ouverte sur le réel. Elles sont produites à partir de questions, de dispositifs, de catégories et de conventions. Ce qui n'est pas enregistré ne disparaît pas du monde ; cela disparaît seulement du champ de ce jeu de données. Et ce qui est facile à compter n'est pas nécessairement ce qui importe le plus.
 
-Cette limite ne se réduit pas aux erreurs de mesure ou aux biais sociaux que l'on pourrait corriger en rééquilibrant un échantillon. Les données fournissent une grille de lecture : elles rendent le monde plus lisible en ramenant des situations singulières à des variables, des catégories et des relations que l'on peut comparer ou calculer. Cette simplification est féconde, mais elle ne doit jamais être confondue avec le monde lui-même. Tout n'est pas traduisible en variables, et tout ce qui compte dans l'expérience humaine n'est pas intégralement mathématisable. La standardisation peut donc entraîner une perte de contexte, de nuance et de dimensions qui ne trouvent pas de représentation adéquate dans les données retenues.
+Cette limite ne se réduit pas aux erreurs de mesure ou aux biais d'échantillonnage que l'on pourrait parfois atténuer en rééquilibrant un échantillon. Les données fournissent une grille de lecture : elles rendent le monde plus lisible en ramenant des situations singulières à des variables, des catégories et des relations que l'on peut comparer ou calculer. Cette simplification est féconde, à condition de ne pas confondre le modèle et le phénomène. Les mathématiques permettent de formaliser des relations, de tester des hypothèses et de construire des modèles puissants ; elles ne garantissent pas qu'un phénomène soit intégralement représenté par les variables retenues. Une représentation peut être rigoureuse dans son domaine de validité tout en laissant hors champ des dimensions essentielles de l'expérience. La standardisation peut donc entraîner une perte de contexte, de nuance et de dimensions qui ne trouvent pas de représentation adéquate dans les données retenues.
 
-Trois filtres structurent cette mise en données ; les métriques peuvent ensuite orienter les décisions :
+Trois opérations façonnent la représentation des situations. En aval, les métriques peuvent aussi devenir des repères de décision — voire des objectifs à optimiser :
 
 <div class="story-insight">
 <div class="insight-pair">
@@ -59,9 +59,11 @@ Gardons en tête une situation qui reviendra à la fin : une ville veut rendre s
 
 ## Que mesure le temps passé devant une œuvre ? {#exemple-engagement}
 
-Au Louvre, le temps passé devant une œuvre semble, à première vue, fournir un indice d'intérêt. Pourtant, une étude menée à partir de signaux Bluetooth dans l'aile Denon montre combien cette interprétation est fragile : les visiteurs restaient en moyenne environ 19 minutes près de la Victoire de Samothrace — où les marches servent aussi de lieu de repos — et 16 minutes près de la billetterie. Dans les autres zones étudiées, la durée moyenne était d'environ trois minutes. Le temps observé mélange donc contemplation, attente, repos, densité de visiteurs et circulation. Il décrit un comportement situé, pas une appréciation esthétique. ([Yoshimura, Krebs & Ratti, étude sur les flux au Louvre](https://senseable.mit.edu/louvre/); synthèse dans *The Art Newspaper*, [27 mai 2016](https://www.theartnewspaper.com/2016/05/27/study-tracks-the-louvres-hot-spots)).
+Au Louvre, le temps passé dans une zone semble, à première vue, fournir un indice d'intérêt. Une étude de Yoshimura, Krebs et Ratti a suivi les signaux Bluetooth détectés par huit capteurs dans l'aile Denon. La médiane du temps de présence atteignait 19 min 03 s près de la Victoire de Samothrace et 16 min 29 s près du guichet ; dans les autres zones étudiées, la durée moyenne était d'environ 3 min 14 s. Les auteurs avancent des explications propres à ces lieux : les visiteurs peuvent contempler la sculpture ou se reposer sur les marches qui y conduisent ; près du guichet, ils peuvent attendre pour acheter leur billet. La même variable — le temps de présence — recouvre donc des activités différentes. Elle décrit une présence dans une zone, pas l'attention portée à l'œuvre ni son appréciation esthétique. ([Yoshimura, Krebs & Ratti, étude originale](https://arxiv.org/abs/1605.00108)).
 
-Le cas de **4′33″**, la composition de John Cage créée en 1952, pousse plus loin la difficulté. Sa durée — quatre minutes et trente-trois secondes — n'est pas un temps d'attention mesuré après coup : elle fait partie de la forme de l'œuvre. Pendant l'exécution, l'écoute se déplace vers les sons ambiants, les bruits du public et les conditions propres à chaque représentation. Un indicateur de durée ne dirait presque rien de ce qui s'y joue : la même durée chronométrique peut recouvrir des expériences d'écoute radicalement différentes. ([MoMA, notice de l'œuvre](https://www.moma.org/collection/works/163616?locale=en&page=1&with_images=true)).
+Le cas de **4′33″**, la composition de John Cage créée en 1952, pousse plus loin la difficulté. Sa durée — quatre minutes et trente-trois secondes — appartient à la partition ; elle ne mesure pas l'attention du public. Selon le lieu, l'interprétation et les conditions de représentation, les sons ambiants, les bruits de la salle et les réactions du public diffèrent. Un chronomètre peut enregistrer la durée de l'exécution, mais il ne décrit pas ce que les auditeurs ont entendu ni ce que l'œuvre leur a fait éprouver. ([MoMA, notice de l'œuvre](https://www.moma.org/collection/works/163616?locale=en&page=1&with_images=true)).
+
+Cette mesure a aussi des limites de couverture : sur la période étudiée, les chercheurs estiment que seuls 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone. Surtout, un capteur ne permet pas de savoir si une personne regarde effectivement l'œuvre, ni de connaître ses motivations ou son expérience. Le dispositif renseigne les déplacements et les durées de présence ; il ne donne pas directement accès à l'expérience esthétique. ([Yoshimura, Krebs & Ratti](https://arxiv.org/abs/1605.00108)).
 
 Ces exemples ne prouvent pas qu'il serait impossible d'étudier la réception des œuvres par des données. Ils montrent plus précisément qu'une durée de présence ou d'écoute ne peut être interprétée sans contexte, et qu'elle ne constitue pas une mesure directe de la qualité artistique. Une mesure comportementale peut renseigner une dimension de l'expérience sans définir la valeur de l'œuvre.
 
@@ -119,7 +121,7 @@ Cette perte n'est pas toujours une faute de conception. Pour comparer des millie
 </div>
 </details>
 
-## Une règle reproductible est-elle nécessairement juste ? {#objectivite-mecanique}
+## Une règle reproductible mesure-t-elle ce qui compte ? {#objectivite-mecanique}
 
 La standardisation porte aussi sur les procédures. Nguyen décrit l'**objectivité mécanique** : des opérateurs appliquent les mêmes règles pour obtenir des résultats comparables. Cela limite la part du jugement individuel, mais ne garantit pas que la mesure soit pertinente. L'uniformité de la procédure est une propriété de la méthode ; la validité de ce qu'elle mesure est une autre question. L'objectivité mécanique accompagne ainsi la décontextualisation plutôt qu'elle ne constitue un filtre indépendant. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
@@ -130,13 +132,13 @@ Quatre propriétés doivent être distinguées :
 - **Validité de construit** : l'opérationnalisation représente-t-elle adéquatement le phénomène que l'on cherche à étudier ?
 - **Pertinence décisionnelle** : même valide pour un construit donné, la mesure apporte-t-elle une information adaptée à la décision envisagée ?
 
-Un seuil d'âge légal illustre la différence entre règle uniforme et mesure valide : il permet d'appliquer une règle reproductible sans évaluer la maturité de chacun. L'âge est bien mesurable avec exactitude ; il ne constitue pas pour autant une mesure complète de la maturité. La reproductibilité d'une règle ne démontre donc ni la validité du construit ni la pertinence de son usage.
+Le seuil de 18 ans retenu aux États-Unis pour le droit de vote illustre la différence entre règle uniforme et mesure de la maturité : il permet d'appliquer une règle reproductible sans évaluer les capacités intellectuelles et émotionnelles de chaque personne. L'âge est facile à constater ; il ne constitue pas pour autant une mesure complète de la maturité. La reproductibilité d'une règle ne démontre donc ni la validité du construit ni la pertinence de son usage.
 
 ## Les catégories décident aussi de ce qui reste visible {#categories}
 
 Une procédure uniforme ne dit pas encore quels objets elle va traiter. Avant le comptage, il faut décider quelles situations seront reconnues, regroupées ou laissées sans case : c'est le rôle des catégories. Par « classification », on entend ici ce découpage institutionnel — quelles situations seront reconnues, regroupées ou laissées sans case — et non la classification statistique qui prédit une classe à partir de variables.
 
-Une nomenclature médicale facilite la comparaison entre établissements. Mais si une catégorie regroupe des situations cliniques appelant des traitements différents, cette distinction disparaît des tableaux. À l'inverse, des catégories trop fines peuvent être rarement renseignées. Une situation sans case adaptée risque, elle, d'être mal décrite ou omise.
+La Classification internationale des maladies illustre ces choix de granularité. Elle distingue les chutes depuis un équipement de jeu, une chaise, un fauteuil roulant, un lit ou une commode ; pour les chutes dans la nature, elle distingue notamment celles depuis une falaise et regroupe les autres dans une catégorie résiduelle. Cette asymétrie ne signifie pas que les premières situations seraient intrinsèquement plus importantes : elle reflète aussi l'histoire et les usages du système de classification. Certaines différences deviennent faciles à compter, tandis que d'autres sont agrégées dans une même rubrique. ([Nguyen, à partir des travaux de Bowker et Star](https://issues.org/limits-of-data-nguyen/)).
 
 La classification ne range donc pas seulement une réalité préexistante : elle détermine les différences que l'institution saura reconnaître. Nguyen mobilise notamment les travaux de Geoffrey Bowker et Susan Leigh Star sur les conséquences sociales de ces choix. ([Nguyen, « The politics of classification »](https://issues.org/limits-of-data-nguyen/))
 
@@ -181,7 +183,7 @@ Pour ne pas confondre ces choix, distinguons maintenant quatre objets. Ils peuve
 1. **Le construit ou la valeur visée** : ce que l'on souhaite réellement comprendre ou favoriser, par exemple une réussite éducative riche et durable.
 2. **La variable observable** : ce qui est effectivement recueilli, par exemple le statut individuel d'obtention du diplôme (oui/non).
 3. **Le proxy** : une variable retenue pour renseigner indirectement le construit. Le statut d'obtention du diplôme peut servir de proxy partiel de réussite ; agrégé à l'échelle d'une cohorte, il contribue au taux de diplomation.
-4. **La cible du modèle** : la variable précise que l'algorithme apprend à prédire ou à optimiser, par exemple le statut individuel d'obtention du diplôme. Le modèle peut ensuite produire une probabilité estimée pour chaque étudiant.
+4. **La cible du modèle** : la variable précise que l'algorithme apprend à prédire ou à optimiser, par exemple le statut individuel d'obtention du diplôme. Le modèle peut ensuite produire, pour chaque étudiant, une probabilité estimée d'obtenir ce statut.
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
@@ -248,8 +250,10 @@ L'[atelier 01 — Auditer un indicateur](../exercices/jour-01.html) propose des 
 
 ## Sources
 
-- C. Thi Nguyen, [“The Limits of Data”](https://issues.org/limits-of-data-nguyen/), *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024. Source principale pour les trois filtres, l'objectivité mécanique, la *value capture* et la recommandation de pluralisme méthodologique.
-- Sina Fazelpour et David Danks, [“Algorithmic bias: Senses, sources, solutions”](https://doi.org/10.1111/phc3.12760), *Philosophy Compass*, 16(8), e12760, 2021. Source complémentaire pour la spécification des cibles, les objectifs des parties prenantes et la distinction entre prédiction et intervention.
+- C. Thi Nguyen, [“The Limits of Data”](https://issues.org/limits-of-data-nguyen/), *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024. Source principale pour la décontextualisation, la classification, l'objectivité mécanique, les métriques et la *value capture*.
+- Yuji Yoshimura, Anne Krebs et Carlo Ratti, [“An analysis of visitors’ length of stay through noninvasive Bluetooth monitoring in the Louvre Museum”](https://arxiv.org/abs/1605.00108), *IEEE Pervasive Computing*, 16(2), 26–34, 2017. Étude originale sur les durées de présence estimées à partir de capteurs Bluetooth dans l'aile Denon.
+- [John Cage, *4′33″* — notice de la collection du MoMA](https://www.moma.org/collection/works/163616?locale=en&page=1&with_images=true). Référence sur l'œuvre et sa partition.
+- Sina Fazelpour et David Danks, [“Algorithmic bias: Senses, sources, solutions”](https://doi.org/10.1111/phc3.12760), *Philosophy Compass*, 16(8), e12760, 2021. Source complémentaire pour la spécification des cibles, les objectifs des parties prenantes et les enjeux de prédiction et d'intervention.
 
 
 <nav class="day-nav" aria-label="Navigation du calendrier">
