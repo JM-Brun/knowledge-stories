@@ -12,8 +12,8 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 </div>
 
 <div class="story-promise">
-  <strong>Une mesure peut être exacte et pourtant répondre à la mauvaise question.</strong>
-  <p>En suivant le parcours d'un indicateur — de l'observation à la décision — vous verrez comment le contexte se perd, comment les catégories rendent certaines réalités invisibles et comment un proxy peut finir par définir le succès qu'il devait seulement représenter.</p>
+  <strong>Les données ne sont pas le monde : elles en sont une représentation partielle, construite pour certains usages.</strong>
+  <p>Mesurer rend des aspects du réel visibles, comparables et discutables. Mais toute collecte sélectionne : elle conserve certaines informations, en simplifie d'autres et en laisse hors champ. Même exactes et soigneusement traitées, les données ne constituent donc ni un miroir neutre ni une description exhaustive du phénomène. Nous allons suivre ce que cette transformation permet — et ce qu'elle nous empêche parfois de voir.</p>
 </div>
 
 <div class="story-question">
@@ -38,7 +38,11 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 
 ## L'idée en une minute
 
-Une donnée n'est jamais le phénomène lui-même : c'est une représentation construite pour un usage. Trois opérations structurent sa mise en données ; leurs résultats peuvent ensuite orienter les décisions :
+Les données ne sont pas une fenêtre transparente ouverte sur le réel. Elles sont produites à partir de questions, de dispositifs, de catégories et de conventions. Ce qui n'est pas enregistré ne disparaît pas du monde ; cela disparaît seulement du champ de ce jeu de données. Et ce qui est facile à compter n'est pas nécessairement ce qui importe le plus.
+
+Cette limite ne se réduit pas aux erreurs de mesure ou aux biais sociaux que l'on pourrait corriger en rééquilibrant un échantillon. Elle tient aussi à la manière même dont les données sont conçues pour circuler, être agrégées et servir à des décisions à grande échelle. La standardisation est une force réelle, mais elle a un prix : du contexte, de la nuance et parfois des dimensions entières de l'expérience humaine.
+
+Trois filtres structurent cette mise en données ; les métriques peuvent ensuite orienter les décisions :
 
 <div class="story-insight">
   <div class="insight-pair">
@@ -89,9 +93,13 @@ La difficulté apparaît avant même le calcul : quelles observations recueillir
 
 Les institutions convertissent des situations complexes en nombres pour comparer des cas, répartir des ressources et rendre compte de leurs décisions. Une note se compare plus facilement qu'un commentaire ; un taux s'agrège et se suit dans le temps. La standardisation rend donc la coordination possible.
 
+Mais cette lisibilité institutionnelle a un revers : les dimensions difficiles à quantifier risquent de perdre leur place dans les arbitrages. Une politique de santé peut suivre les hospitalisations évitées et l'espérance de vie tout en prêtant moins attention au plaisir de manger, aux traditions culinaires ou aux liens sociaux associés à un repas. Un calcul coût-bénéfice peut estimer les gains de circulation d'un nouvel échangeur plus facilement que la perte d'un paysage, le bruit subi par les riverains ou la coupure d'un quartier. Ces dimensions ne sont pas irréelles ou insignifiantes parce qu'elles résistent à la mesure ; elles sont simplement moins bien représentées par les instruments retenus. Nguyen insiste précisément sur ce glissement : ce qui est difficile à rendre mesurable peut finir par devenir difficile à faire compter dans la décision. ([Nguyen, « The Limits of Data »](https://issues.org/limits-of-data-nguyen/))
+
 La portabilité suppose de décontextualiser les observations : une donnée portable peut perdre une part de son contexte, ou être séparée des informations qui permettraient de l'interpréter. Deux notes identiques peuvent ainsi recouvrir des situations différentes. La note reste pertinente pour comparer les résultats d'une épreuve commune ; elle ne résume pas à elle seule la compréhension, la créativité ou les conditions de travail.
 
-**Une donnée n'est pas le phénomène lui-même** : c'est une représentation construite pour un usage. Sa qualité dépend de la question posée. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
+Cette perte n'est pas toujours une faute de conception. Pour comparer des milliers de situations, il faut une forme commune ; pour produire cette forme commune, il faut renoncer à une partie de ce qui rend chaque situation singulière. Une appréciation détaillée peut être plus riche qu'une note, mais elle circule et s'agrège moins facilement. La question n'est donc pas de choisir une fois pour toutes entre nombres et récits : c'est de savoir ce que chaque format permet de transporter, et ce qu'il laisse derrière lui.
+
+**Une donnée n'est pas le phénomène lui-même** : c'est une représentation construite pour un usage. Sa qualité dépend de la question posée, mais aussi de ce que cette représentation a dû écarter pour devenir portable. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : étapes de production des données">
@@ -221,11 +229,12 @@ Reprenons le réseau de bus annoncé au début. Il peut gagner en ponctualité s
 
 <div class="story-conclusion">
   <span class="eyebrow">Le résultat de l'enquête</span>
-  <p class="conclusion-line">Un indicateur n'est pas une définition de la réalité. C'est une réponse partielle à une question qu'il faut rendre explicite.</p>
+  <p class="conclusion-line">Les données éclairent le réel sans l'épuiser. Un indicateur n'est pas une définition de la réalité : c'est une réponse partielle à une question construite, avec un périmètre et des angles morts.</p>
   <ul>
-    <li>Interpréter une mesure exige de connaître ce qu'elle inclut et ce qu'elle laisse hors champ.</li>
-    <li>Un proxy peut être utile sans être équivalent au construit qu'il représente.</li>
+    <li>Interpréter une mesure exige de connaître ce qu'elle inclut, le contexte qu'elle retire et ce qu'elle laisse hors champ.</li>
+    <li>Un proxy peut être utile sans être équivalent au construit qu'il représente ; une donnée exacte ne garantit pas une interprétation complète.</li>
     <li>Quand une métrique devient une cible, il faut surveiller les comportements et les effets qu'elle induit.</li>
+    <li>Les informations difficiles à quantifier doivent pouvoir rester présentes dans la délibération, même lorsqu'elles ne se prêtent pas à un indicateur unique.</li>
   </ul>
 </div>
 
