@@ -62,3 +62,13 @@ test("the published article no longer depends on archived sensor assets or scrip
   assert.doesNotMatch(article, /jour-01-(?:scene|plan-initial|plan-croise|comparaison-reference)\.svg|jour-01-interactive\.js/);
   assert.match(article, /<figure class="knowledge-diagram">/);
 });
+
+
+test("the Day 1 title and four-stage summary use the editorial hierarchy and semantic contrast", () => {
+  assert.match(styles, /:has\\(\\.story-meta\\) \\.quarto-title-block \\.title/);
+  assert.match(styles, /font-family: "Newsreader", Georgia, serif/);
+  assert.match(styles, /:has\\(\\.story-meta\\) \\.insight-pair > div:nth-child\\(4\\)/);
+  assert.match(styles, /@media \\(max-width: 620px\\)[\\s\\S]*?\\.insight-pair/);
+  assert.match(article, /<div class="story-insight">/);
+  assert.match(article, /4 · Décider/);
+});
