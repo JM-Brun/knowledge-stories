@@ -11,6 +11,8 @@ featured: false
 sources: []
 relatedArticles: []
 ---
+> **Trame indicative :** adapter, fusionner ou supprimer les sections selon la question et la progression nécessaires. La charte éditoriale définit les exigences de qualité ; ce gabarit ne constitue pas un plan obligatoire.
+
 
 > **Question de départ** — Formuler ici le problème concret auquel l'article répond.
 
