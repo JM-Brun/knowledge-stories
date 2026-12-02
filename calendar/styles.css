@@ -1281,3 +1281,37 @@ main.content, #quarto-content main { max-width: 76rem; }
   #quarto-content .evidence-card strong { font-size: 1.5rem; }
   #quarto-content figure.knowledge-diagram { padding: .65rem; }
 }
+
+
+/* Jour 1 — widen the editorial column without turning prose into full-width text.
+   The previous 84ch measure made the page feel narrow beside its generous viewport;
+   visual evidence now uses the full article width while paragraphs stay controlled. */
+#quarto-content:has(.story-meta) main.content {
+  width: 100%;
+  max-width: 100rem;
+  --article-reading-measure: 90ch;
+  padding-inline: clamp(1rem, 2vw, 1.75rem);
+}
+#quarto-content:has(.story-meta) main.content > :where(
+  h1, h2, h3, h4, p, ul, ol, blockquote, table, figure, details,
+  nav, aside, section, div, .cell, .callout
+) {
+  max-width: 100%;
+}
+#quarto-content:has(.story-meta) main.content :where(p, li, blockquote) {
+  max-width: var(--article-reading-measure);
+}
+#quarto-content:has(.story-meta) main.content :where(
+  figure, table, details, nav, .story-promise, .story-insight,
+  .story-question, .story-pause, .story-route, .evidence-panel,
+  .knowledge-diagram, .story-conclusion, .editorial-note
+) {
+  width: 100%;
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  #quarto-content:has(.story-meta) main.content {
+    --article-reading-measure: 100%;
+    padding-inline: clamp(.75rem, 3vw, 1.1rem);
+  }
+}
