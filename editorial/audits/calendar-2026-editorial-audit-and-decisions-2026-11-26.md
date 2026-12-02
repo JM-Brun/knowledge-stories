@@ -489,6 +489,8 @@ Cette note met à jour les renvois opérationnels sans réécrire les décisions
 
 ### J01 — distinguer la revue de fond et la revue du rendu
 
+La source de référence est `calendar/days/jour-01.qmd`. L'ancien chemin de brouillon `editorial/drafts/calendar-2026/jour-01-limits-of-data.qmd` ne doit plus être utilisé comme cible de revue ou de correction.
+
 - [#286](https://github.com/JM-Brun/knowledge-stories/issues/286) porte la validation scientifique et pédagogique du nouveau contenu courant `calendar/days/jour-01.qmd`. Les contrôles de contenu, la revue novice et la cohérence article/atelier sont documentés comme réalisés au niveau des sources ; inspection navigateur, liens rendus et décision humaine restent ouverts.
 - [#228](https://github.com/JM-Brun/knowledge-stories/issues/228) porte exclusivement le HTML effectivement rendu, les viewports desktop/mobile, le clavier et les technologies d'assistance. Les vérifications statiques du QMD et les assertions CI ne valent pas inspection navigateur.
 - [#153](https://github.com/JM-Brun/knowledge-stories/issues/153) concerne l'ancienne version « Le modèle voit-il le bâtiment ou le capteur ? ». Elle est historique ; ne pas y reporter de nouvelles corrections du jour 1 courant. La garder ouverte jusqu'à clôture des suivis #286 et #228 pour préserver la traçabilité.
