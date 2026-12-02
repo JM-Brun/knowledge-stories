@@ -43,7 +43,7 @@ Ces documents sont des artefacts de travail. Leur statut doit être évalué sel
 
 ## Audits et décisions
 
-Les audits sont des **preuves de revue datées**, pas des spécifications vivantes. Une case cochée décrit un constat à la date et sur la version examinées ; elle ne prouve pas l'état courant du site. Une case ouverte ne doit pas être recopiée automatiquement dans le backlog : vérifier d'abord si elle a été traitée depuis.
+Les audits sont des **preuves de revue datées**, pas des spécifications vivantes. Une case cochée décrit un constat à la date et sur la version examinées ; elle ne prouve pas l'état courant du site. Une case ouverte ne doit pas être convertie automatiquement en tâche : vérifier d'abord si elle a été traitée depuis et, si un travail reste nécessaire, utiliser son issue propriétaire.
 
 | Document | Périmètre | Traitement à appliquer |
 |---|---|---|
@@ -77,7 +77,7 @@ L'issue #335 couvre les travaux transversaux encore nécessaires :
 
 Aucun document ne doit être déplacé ou supprimé sur le seul critère de son ancienneté. Les audits conservent leur valeur de preuve ; les décisions non transférables et leur provenance doivent rester accessibles.
 
-## Gouvernance du backlog
+## Gouvernance du suivi
 
 **Une seule source de vérité pour les tâches : GitHub Issues.**
 
@@ -86,7 +86,7 @@ Aucun document ne doit être déplacé ou supprimé sur le seul critère de son 
 - Les champs de statut, priorité et itération sont renseignés sur les éléments du Project associés aux issues. Ils ne sont pas recopiés dans les documents Markdown.
 - Les fichiers de ce répertoire peuvent contenir des référentiels, décisions, preuves d'audit, notes de recherche et idées non qualifiées. Ils ne portent pas de statut opérationnel, échéance, assignation ni checklist de tâches.
 - Une idée ne devient planifiée qu'après qualification et création/identification de son issue. Le Project affiche ensuite cette même issue.
-- Les documents nommés historiquement « backlog » sont des **réservoirs d'idées**, pas des listes de travail. Leur contenu ne doit pas être trié ou piloté comme des tâches.
+- Les documents nommés historiquement « backlog » sont des **réservoirs d'idées**, pas des listes de travail ni des registres de statut. Leur contenu ne doit pas être trié ou piloté comme des tâches.
 
 ## Règles de maintenance
 
