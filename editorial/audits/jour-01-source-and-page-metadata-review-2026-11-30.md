@@ -412,7 +412,7 @@ Les formulations suivantes peuvent être supprimées ou absorbées sans perte co
 
 ### 11.9 Révision contrôlée des redondances — 2 décembre 2026
 
-La passe d'édition a été appliquée à `calendar/days/jour-01.qmd` sur la branche `edit/jour-01-redundancy-pass`, à partir de la version examinée en 11.8. Elle vise les répétitions de formulation, non les distinctions conceptuelles.
+La passe d'édition a été appliquée à `calendar/days/jour-01.qmd` sur la branche `fix/jour-01-editorial-rationalization`, à partir de la version examinée en 11.8. Elle vise les répétitions de formulation, non les distinctions conceptuelles.
 
 #### Résultat quantitatif
 
