@@ -227,3 +227,8 @@ La PR #350 a été fusionnée avant cette clarification. Le présent addendum do
 La page doit être honnête sur sa dépendance conceptuelle à Nguyen, mais autonome dans sa pédagogie. Vérifier qu'aucun exemple de Nguyen ne subsiste par inadvertance dans le texte, les figures, les exercices, le blueprint ou les résumés ; vérifier également que les exemples ajoutés ne sont pas présentés comme des résultats empiriques lorsqu'ils sont fictifs. La longueur, la qualité des transitions et l'utilité de chaque exemple priment sur la couverture exhaustive de l'essai.
 
 Cette correction est portée par la branche `docs/jour-01-original-examples`. Elle reste à valider par un comptage de mots, un rendu Quarto et une revue visuelle avant toute fusion.
+
+
+### Comptage après adaptation des exemples (2026-12-02)
+
+Le compteur partagé `countReadableWords` appliqué au corps de `calendar/days/jour-01.qmd` donne **3 522 mots**, soit **20 minutes** à 180 mots/minute. Le repère visible reste à 20 min. Cette mesure est un comptage source ; elle ne vaut pas validation du HTML rendu ni de l'accessibilité.
