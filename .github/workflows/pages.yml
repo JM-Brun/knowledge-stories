@@ -174,7 +174,10 @@ jobs:
               "assets/jour-01/construit-proxy-cible.svg",
               "assets/jour-01/boucle-capture-valeur.svg",
           }
-          missing_assets = expected_assets - parser.sources
+          missing_assets = {
+              asset for asset in expected_assets
+              if not any(source.endswith(asset) for source in parser.sources)
+          }
           if missing_assets:
               raise SystemExit(f"FAIL: missing rendered SVG links: {sorted(missing_assets)}")
           print("PASS: Day 1 editorial DOM, visible text and three diagram links")
