@@ -1,0 +1,86 @@
+# Editorial — index et statut documentaire
+
+Dernière revue de l'inventaire : 2026-12-02.
+
+Ce répertoire contient à la fois les règles éditoriales, les contrats techniques de publication, les dossiers de production et les traces d'audits. Ces objets n'ont pas le même cycle de vie. Cet index indique leur rôle et évite de traiter toute note ancienne comme une règle encore applicable.
+
+## Référentiels actifs
+
+Ces documents font autorité pour leur périmètre. En cas de divergence, ne pas recopier les règles dans un autre document : corriger le document propriétaire et référencer sa décision.
+
+| Document | Responsabilité | Statut |
+|---|---|---|
+| [editorial-charter.md](editorial-charter.md) | Principes de qualité : rigueur, progression, preuves, contribution distinctive, accessibilité et confidentialité | Référentiel normatif |
+| [knowledge-story-preparation.md](knowledge-story-preparation.md) | Transformation d'un dossier documentaire validé en squelette pédagogique ; frontière de responsabilité avec Wiki Knowledge | Référentiel de préparation |
+| [publication-workflow.md](publication-workflow.md) | Gates de revue, validation humaine, traçabilité et passage vers la publication | Référentiel de publication |
+| [atelier-editorial-model.md](atelier-editorial-model.md) | Modèle des articles/séries, statuts de génération du site, Atelier et temps de lecture | Référentiel du site éditorial |
+| [story-blueprint-template.md](story-blueprint-template.md) | Gabarit détaillé d'un blueprint de story | Modèle actif |
+| [article-template.md](article-template.md) | Gabarit de rédaction d'un article autonome | Modèle actif |
+
+### Frontières à préserver
+
+- La charte définit **ce qu'est un contenu de qualité** ; elle ne décrit pas les étapes opérationnelles.
+- La préparation définit **comment passer de la documentation au plan pédagogique** ; elle s'arrête au squelette validable.
+- Le workflow de publication définit **comment valider, publier et maintenir** un contenu ; il ne remplace pas la préparation.
+- Le modèle de l'Atelier définit **les objets éditoriaux et leur représentation dans le site** ; il ne constitue pas un second workflow de publication.
+- Les templates matérialisent les contrats ci-dessus sans devenir des référentiels concurrents.
+- Wiki Knowledge reste propriétaire de la modélisation documentaire et de la provenance des sources ; Knowledge Stories reste propriétaire du blueprint, de la progression pédagogique et du contenu publié.
+
+## Dossiers de production
+
+Ces documents sont des artefacts de travail. Leur statut doit être évalué selon l'avancement du contenu correspondant, pas selon leur date de modification.
+
+| Emplacement | Contenu | Traitement |
+|---|---|---|
+| [blueprints/](blueprints/) | Plans pédagogiques détaillés, matrices de couverture et traçabilité par story/série | Conserver tant que la story est active ou que ses décisions ne sont pas intégralement transférées |
+| [calendar-2026/skeletons/](calendar-2026/skeletons/) | Squelettes des journées futures du calendrier | Actifs ; vérifier leur correspondance avec le manifeste et les articles réels |
+| [drafts/](drafts/) | Textes en cours de rédaction | Actifs tant qu'ils ne sont ni publiés ni explicitement abandonnés |
+| [backlog/future-calendar-ideas.md](backlog/future-calendar-ideas.md) | Réservoir d'idées de calendrier | Backlog, non normatif |
+| [pitch-backlog.md](pitch-backlog.md) | Propositions éditoriales et sujets possibles | Backlog, à dédupliquer avec les issues et le backlog calendrier avant toute nouvelle planification |
+| [notes/](notes/) | Notes de recherche et pistes conceptuelles, notamment la connexion Minkowski/nombres complexes | Matériau de recherche ; ne pas présenter comme règle éditoriale |
+| [paradoxe-des-jumeaux.md](paradoxe-des-jumeaux.md) | Ancien dossier d'entrée sur la série des jumeaux | À comparer au blueprint canonique avant archivage |
+| [benchmark-karatsuba.md](benchmark-karatsuba.md) | Analyse comparative/benchmark autour de Karatsuba | À vérifier comme artefact de recherche distinct des articles et audits |
+
+## Audits et décisions
+
+Les audits sont des **preuves de revue datées**, pas des spécifications vivantes. Une case cochée décrit un constat à la date et sur la version examinées ; elle ne prouve pas l'état courant du site. Une case ouverte ne doit pas être recopiée automatiquement dans le backlog : vérifier d'abord si elle a été traitée depuis.
+
+| Document | Périmètre | Traitement à appliquer |
+|---|---|---|
+| [audits/article-by-article-karatsuba-twins-2026-11-25.md](audits/article-by-article-karatsuba-twins-2026-11-25.md) | Revue article par article des deux séries | Audit de référence à réconcilier avec les articles courants et les issues |
+| [audits/accessibility-rigor-depth-existing-stories-2026-11-25.md](audits/accessibility-rigor-depth-existing-stories-2026-11-25.md) | Audit transversal des histoires existantes | Source de constats ; ne pas maintenir en parallèle une seconde checklist opérationnelle |
+| [audits/twin-paradox-learning-audit-2026-11-25.md](audits/twin-paradox-learning-audit-2026-11-25.md) | Progression pédagogique du paradoxe des jumeaux | À rapprocher du blueprint et de l'audit article par article |
+| [audits/calendar-2026-editorial-audit-and-decisions-2026-11-26.md](audits/calendar-2026-editorial-audit-and-decisions-2026-11-26.md) | Cadrage transversal et décisions J01–J24, avec mises à jour ultérieures | Dossier de décision principal du calendrier ; extraire les actions courantes dans les issues, conserver la traçabilité |
+| [audits/calendar-2026-article-quality-review-2026-11-25.md](audits/calendar-2026-article-quality-review-2026-11-25.md) | Revue qualité antérieure du calendrier | À comparer au dossier consolidé du 26 novembre |
+| [audits/calendar-days-01-05.md](audits/calendar-days-01-05.md) | Première revue des jours 1 à 5 | À comparer au dossier consolidé ; candidat à l'archive après vérification |
+| [audits/calendar-generalist-boundary-2026-11-24.md](audits/calendar-generalist-boundary-2026-11-24.md) | Frontière entre vulgarisation généraliste et profondeur attendue | Décisions à intégrer à la charte si elles restent normatives ; conserver l'audit comme provenance |
+| [audits/atelier-reading-times-and-series-2026-11-24.md](audits/atelier-reading-times-and-series-2026-11-24.md) | Temps de lecture et modèle des séries | À réconcilier avec atelier-editorial-model.md |
+| [audits/jour-01-critical-review-2026-11-26.md](audits/jour-01-critical-review-2026-11-26.md), [audits/jour-01-visual-proof-2026-11-26.md](audits/jour-01-visual-proof-2026-11-26.md), [audits/jour-01-source-and-page-metadata-review-2026-11-30.md](audits/jour-01-source-and-page-metadata-review-2026-11-30.md) | Revues successives du jour 1 : contenu, preuve visuelle, provenance/métadonnées | Conserver les preuves distinctes ; consolider uniquement le suivi opérationnel et vérifier les constats sur la version courante |
+| [audits/jour-02-sampling-selection-review-2026-11-30.md](audits/jour-02-sampling-selection-review-2026-11-30.md), [audits/jour-03-anscombe-statistical-review-2026-11-30.md](audits/jour-03-anscombe-statistical-review-2026-11-30.md), [audits/jour-04-covariance-effective-sample-size-review-2026-11-30.md](audits/jour-04-covariance-effective-sample-size-review-2026-11-30.md), [audits/jour-05-workshop-alignment-2026-11-30.md](audits/jour-05-workshop-alignment-2026-11-30.md) | Revues ciblées récentes des jours 2 à 5 | Audits récents ; vérifier les actions résiduelles et les issues liées avant clôture |
+| [audits/calendar-days-08-10-content-depth-2026-11-25.md](audits/calendar-days-08-10-content-depth-2026-11-25.md), [audits/calendar-2026-pages-01-05-rewrite-2026-11-26.md](audits/calendar-2026-pages-01-05-rewrite-2026-11-26.md) | Revues ciblées / réécritures de journées | Documents de travail historiques ; vérifier les changements effectivement intégrés |
+| [audits/jour-01-source-and-page-metadata-review-2026-11-30.md](audits/jour-01-source-and-page-metadata-review-2026-11-30.md) | Provenance, modèle de métadonnées et état du jour 1 | Référence récente pour le partage des responsabilités Wiki Knowledge / Knowledge Stories |
+| [review-dossier-2026-11-23.md](review-dossier-2026-11-23.md), [review-arbres-recursion-complexite-2026-11-24.md](review-arbres-recursion-complexite-2026-11-24.md), [roadmap-series-and-minkowski-connection-2026-11-25.md](roadmap-series-and-minkowski-connection-2026-11-25.md), [twin-paradox-misconceptions-audit-2026-11-25.md](twin-paradox-misconceptions-audit-2026-11-25.md) | Dossiers de revue et de réflexion ciblés | Traces historiques à réconcilier avec les décisions et contenus actuels avant déplacement |
+
+## Archives existantes
+
+[archive/](archive/) contient des versions remplacées ou des éléments de production retirés du flux courant. L'archive conserve la provenance ; elle n'est pas un espace de travail actif. Le dossier du jour 1 sur les capteurs est historique et ne doit pas être réintroduit comme version courante du jour 1.
+
+## Plan de rationalisation
+
+La première passe est volontairement non destructive : aucun audit, blueprint ou brouillon n'est supprimé ou déplacé sur la seule base de son ancienneté.
+
+1. **Réconcilier les référentiels** : vérifier les recouvrements entre charte, préparation, publication et modèle de l'Atelier ; supprimer les formulations dupliquées après avoir désigné un document propriétaire.
+2. **Réconcilier les audits avec l'état courant** : comparer chaque action ouverte à l'article, au blueprint, aux issues et aux PR ; marquer comme résolu uniquement avec une preuve vérifiable.
+3. **Consolider le suivi, pas les preuves** : les audits datés restent des traces ; une seule issue ou liste opérationnelle porte chaque action courante.
+4. **Archiver les audits supersédés** : déplacer uniquement les rapports dont les constats ont été intégralement transférés ou rendus obsolètes par une revue plus récente. Garder les références croisées.
+5. **Réduire les backlogs concurrents** : distinguer idées, sujets qualifiés et tâches planifiées ; éviter que pitch-backlog, backlog calendrier et issues deviennent trois sources de vérité.
+6. **Vérifier les références entrantes** avant tout renommage ou déplacement. Préserver les liens GitHub et les liens internes utiles.
+
+## Règles de maintenance
+
+- Toute règle durable doit avoir un document propriétaire unique.
+- Tout audit doit préciser son périmètre, sa date et la version examinée.
+- Toute action non résolue doit avoir un propriétaire de suivi unique (issue ou backlog actif).
+- Un document historique conserve son statut historique ; ne pas réécrire rétrospectivement ses constats comme s'ils décrivaient la version courante.
+- Un déplacement ou une suppression exige une vérification des références et la conservation des décisions non transférables.
+- Ne pas créer de workflow CI par document ou par concept pour maintenir cet index.
