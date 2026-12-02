@@ -19,7 +19,7 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 <div class="story-question">
   <span class="story-question-mark" aria-hidden="true">?</span>
   <div>
-    **La question directrice**
+    <strong>La question directrice</strong>
     <p>Si un indicateur s'améliore, la valeur que nous cherchons à améliorer progresse-t-elle nécessairement avec lui ?</p>
   </div>
 </div>
