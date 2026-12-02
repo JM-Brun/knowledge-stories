@@ -196,29 +196,29 @@ Quatre objets doivent rester distincts :
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
-<img src="../assets/jour-01/construit-proxy-cible.svg" alt="Schéma distinguant le construit de réussite éducative, la variable observée, son usage comme proxy et la cible d'apprentissage du modèle."></div>
-<figcaption>Les flèches représentent des choix, pas des équivalences. Le statut individuel observé joue ici deux rôles : il sert de proxy partiel pour la réussite éducative et devient la cible d'apprentissage du modèle. Ce ne sont pas deux variables différentes, mais deux fonctions attribuées à la même variable. Le modèle estime ensuite la probabilité de ce statut ; le taux de diplomation est un indicateur agrégé distinct.</figcaption>
+<img src="../assets/jour-01/construit-proxy-cible.svg" alt="Schéma distinguant la fiabilité des déplacements, le statut d'une correspondance, son usage comme proxy et la cible d'apprentissage du modèle."></div>
+<figcaption>Les flèches représentent des choix, pas des équivalences. Le statut observé d'une correspondance joue ici deux rôles : il sert de proxy partiel pour la fiabilité des déplacements et devient la cible d'apprentissage du modèle. Ce ne sont pas deux variables différentes, mais deux fonctions attribuées à la même variable. Le modèle estime ensuite la probabilité de manquer la correspondance ; le taux agrégé reste un indicateur distinct.</figcaption>
 </figure>
 
 
-Lorsque l'indicateur conditionne les moyens ou les récompenses, les équipes ont intérêt à améliorer ce qui est compté. Elles peuvent alors faire progresser le taux sans améliorer autant les apprentissages, l'autonomie ou la santé des étudiants.
+Lorsque l'indicateur conditionne les moyens ou les récompenses, les équipes ont intérêt à améliorer ce qui est compté. Une bibliothèque peut ainsi augmenter les prêts ou la fréquentation de ses animations tout en délaissant des services moins visibles mais essentiels à certains publics.
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : boucle de capture de valeur">
-<img src="../assets/jour-01/boucle-capture-valeur.svg" alt="Schéma de la boucle de capture de valeur : le proxy adopté par une institution devient une cible d'optimisation et finit par définir pratiquement le succès."></div>
-<figcaption>Dans cet exemple, le proxy est le statut individuel d'obtention du diplôme ; son agrégation produit le taux de diplomation suivi par l'institution. La boucle décrit une dynamique possible lorsque cet indicateur guide les décisions et les comportements ; elle n'est pas automatique.</figcaption>
+<img src="../assets/jour-01/boucle-capture-valeur.svg" alt="Schéma de la boucle de capture de valeur : les volumes de prêts et de fréquentation deviennent des cibles d'optimisation et finissent par définir pratiquement le succès d'une bibliothèque."></div>
+<figcaption>Dans cet exemple construit, les proxys sont les volumes de prêts et de fréquentation. Lorsqu'ils conditionnent les moyens, ils peuvent devenir des cibles et redéfinir la mission autour des activités les plus comptées. La boucle décrit une dynamique possible, pas un effet automatique.</figcaption>
 </figure>
 
 
 ## Un score prédictif ne dit pas quelle action entreprendre {#prediction-intervention}
 
-En machine learning, prédire n'est pas expliquer comment agir. Un score peut estimer la probabilité d'un abandon à partir de régularités observées, mais les variables prédictives ne sont pas nécessairement des causes. Agir sur l'une d'elles ne réduit donc pas automatiquement le risque : il faut établir que l'intervention modifie effectivement le résultat.
+En machine learning, prédire n'est pas expliquer comment agir. Un score peut estimer la probabilité qu'un voyageur manque une correspondance à partir des horaires, des retards amont et des temps de transfert observés. Mais ces variables prédictives ne sont pas nécessairement des causes manipulables. Agir sur l'une d'elles ne réduit donc pas automatiquement le risque : il faut établir que l'intervention modifie effectivement le résultat.
 
 <details class="story-pause">
-<summary>Question de méthode — un score de risque élevé indique-t-il quelle aide sera efficace ?</summary>
+<summary>Question de méthode — un score de risque élevé indique-t-il quelle action sera efficace ?</summary>
 <div class="pause-content">
-<p>Non. Le score estime un risque selon les régularités apprises dans les données. Il ne compare pas, à lui seul, ce qui arriverait au même étudiant avec ou sans accompagnement.</p>
-<p>Évaluer une aide exige de définir l'intervention et son résultat, puis de construire une comparaison causale crédible — par exemple un essai randomisé lorsque c'est éthique et faisable, ou un dispositif quasi expérimental justifié.</p>
+<p>Non. Le score estime un risque selon les régularités apprises dans les données. Il ne compare pas, à lui seul, ce qui arriverait si le véhicule attendait quelques minutes de plus avec ce qui arriverait sans cette action.</p>
+<p>Évaluer cette mesure exige de définir l'intervention et ses conséquences pour tous les voyageurs concernés, puis de construire une comparaison causale crédible — par exemple un essai opérationnel contrôlé lorsque c'est faisable, ou un dispositif quasi expérimental justifié.</p>
 </div>
 </details>
 
