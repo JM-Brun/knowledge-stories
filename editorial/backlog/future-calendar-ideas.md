@@ -1,7 +1,7 @@
-# Réserve éditoriale — idées pour les prochains calendriers
+# Réservoir éditorial — idées pour les prochains calendriers
 
 Date de constitution : 26 novembre 2026  
-Statut : réserve d'idées extraites ou écartées du cadrage 2026 ; aucune idée n'est automatiquement programmée.
+Statut : réservoir d'idées extraites ou écartées du cadrage 2026 ; aucune idée n'est automatiquement programmée. Ce document n'est pas un backlog opérationnel.
 
 ## 1. Rôle de cette réserve
 
@@ -149,7 +149,7 @@ Ces idées n'ont pas été retirées d'articles publiés ; elles sont apparues c
 - **Intérêt DS :** très élevé.
 - **Précaution :** préserver la distinction entre changement de P(X), de P(Y) et de P(Y|X) ; le calendrier 2026 traite déjà une partie de cette matière en J23.
 
-## 4. Règles de gestion de la réserve
+## 4. Règles de conservation du réservoir
 
 Pour chaque nouvelle idée :
 1. conserver la provenance précise (article, journée, source ou discussion) ;
@@ -167,7 +167,7 @@ Avant réutilisation :
 - réévaluer intérêt, public et durée ;
 - reconstruire une narration adaptée, sans recopier mécaniquement sections ou figures.
 
-## 5. Priorités indicatives
+## 5. Potentiel éditorial indicatif (non opérationnel)
 
 | Idée | Potentiel | Priorité de réexamen |
 |---|---|---|
@@ -182,6 +182,8 @@ Avant réutilisation :
 | R07 — Entropie différentielle | Moyen à élevé | Moyenne |
 | R08 — Proper scoring rules | Très élevé | Conditionnelle à J18 |
 | R14 — Dérive et changement de régime | Très élevé | Conditionnelle à J23 |
+
+Les mentions « maturité » et le tableau de potentiel ci-dessous décrivent uniquement la qualité éditoriale estimée au moment de la collecte. Ils ne définissent ni ordre de réalisation, ni priorité de backlog, ni engagement de publication. Les travaux sélectionnés doivent être suivis dans une issue GitHub existante ou nouvelle ; le Project ne fait qu'afficher cette issue.
 
 ## 6. Traçabilité
 
