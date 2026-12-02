@@ -116,8 +116,6 @@ Une seconde limite, indépendante de cette sélection, concerne **ce qui est eff
 <figcaption>Schéma conceptuel : il oppose une expérience de visite multidimensionnelle à une durée de présence observée. Cette durée renseigne un comportement situé ; elle ne mesure directement ni l'attention, ni la compréhension, ni l'appréciation.</figcaption>
 </figure>
 
-<div class="editorial-note">Point de méthode — L'étude du Louvre porte sur des comportements de visite estimés à partir de signaux Bluetooth, pas sur la qualité des œuvres ni sur l'expérience esthétique elle-même. Les durées rapportées sont des indices de fréquentation situés, à interpréter avec les conditions de circulation et d'occupation des espaces.</div>
-
 ## Pourquoi transformer le monde en nombres ? {#donnees-portables}
 
 Les institutions convertissent des situations complexes en nombres pour comparer des cas, répartir des ressources et rendre compte de leurs décisions. Une note se compare plus facilement qu'un commentaire ; un taux s'agrège et se suit dans le temps. La standardisation rend donc la coordination possible.
@@ -155,7 +153,7 @@ Pour auditer une mesure, distinguons quatre questions :
 - **Validité de construit** : l'opérationnalisation représente-t-elle adéquatement le phénomène que l'on cherche à étudier ?
 - **Pertinence décisionnelle** : même valide pour un construit donné, la mesure apporte-t-elle une information adaptée à la décision envisagée ?
 
-Le seuil légal de 0,08 % d'alcoolémie retenu dans de nombreux États américains pour caractériser la conduite sous influence illustre cette distinction. Un alcootest permet d'appliquer une procédure reproductible, mais le seuil ne mesure pas parfaitement l'altération réelle des capacités : certaines personnes peuvent être diminuées en dessous de ce niveau, d'autres moins affectées au-dessus. La règle facilite une décision uniforme à grande échelle ; elle ne constitue pas une mesure exhaustive de l'aptitude individuelle à conduire. Comme le souligne Nguyen, objectivité mécanique et exactitude sont deux propriétés distinctes. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/)).
+Le seuil légal de 0,08 % d'alcoolémie utilisé aux États-Unis pour caractériser la conduite sous influence illustre cette distinction. Un alcootest permet d'appliquer une procédure reproductible, mais le seuil ne mesure pas parfaitement l'altération réelle des capacités : certaines personnes peuvent être diminuées en dessous de ce niveau, d'autres moins affectées au-dessus. La règle facilite une décision uniforme à grande échelle ; elle ne constitue pas une mesure exhaustive de l'aptitude individuelle à conduire. Comme le souligne Nguyen, objectivité mécanique et exactitude sont deux propriétés distinctes. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/)).
 
 ## Les catégories décident aussi de ce qui reste visible {#categories}
 
@@ -179,7 +177,7 @@ Une fois les situations classées, une autre question apparaît : quelle dimensi
 
 ## Quand l'indicateur devient la définition du succès {#capture-valeur}
 
-Le risque augmente quand l'indicateur guide les décisions et les ressources. Nguyen appelle *value capture* la réduction de valeurs complexes à des métriques institutionnelles qui finissent par les déformer. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
+Le risque augmente quand un indicateur guide les décisions et les ressources. Nguyen décrit la *value capture* comme le processus par lequel des représentations simplifiées — souvent quantifiées — de nos valeurs prennent le dessus dans la délibération pratique et finissent par réorienter les buts poursuivis. À l'échelle d'une institution, un mécanisme analogue apparaît lorsqu'une métrique devient la définition opérationnelle du succès. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
 
 Prenons un scénario construit : une bibliothèque suit principalement le nombre de prêts et la fréquentation de ses animations pour évaluer son utilité. Ces indicateurs sont faciles à compter et à comparer. Mais ils rendent moins visibles l'aide apportée à une personne dans ses démarches numériques, l'accès à un espace calme, l'accompagnement d'un lecteur débutant ou la disponibilité de ressources peu empruntées mais essentielles à certains publics. Si les moyens sont ensuite distribués selon les seuls volumes, les équipes sont incitées à privilégier les activités qui augmentent ces compteurs. Le problème n'est pas que les prêts ou les visites seraient inutiles : c'est qu'ils ne résument pas la mission d'une bibliothèque.
 
