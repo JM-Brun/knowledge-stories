@@ -108,6 +108,20 @@ jobs:
           test -f dist/calendar/days/jour-01.html
           grep -Fq "Ce que les chiffres ne savent pas voir" dist/calendar/days/jour-01.html
           grep -Fq "The Limits of Data" dist/calendar/days/jour-01.html
+          # Day 1 editorial HTML must remain markup, not be escaped as visible source.
+          day1_html="dist/calendar/days/jour-01.html"
+          grep -Fq 'class="story-question"' "$day1_html"
+          grep -Fq '<strong>La question directrice</strong>' "$day1_html"
+          grep -Fq 'class="story-conclusion"' "$day1_html"
+          if grep -Fq '&lt;div class="story-' "$day1_html"; then
+            echo "ERROR: Day 1 editorial containers were escaped and would display as source text." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          diagram_count="$(grep -o 'class="diagram-scroll"' "$day1_html" | wc -l | tr -d ' ')"
+          if [ "$diagram_count" -ne 3 ]; then
+            echo "ERROR: Expected 3 scrollable Day 1 diagrams, found $diagram_count." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           # Day 1 diagrams must be external SVG images: raw inline SVG is
           # serialized by Pandoc with a lowercased viewbox attribute.
           for diagram in production-donnees construit-proxy-cible boucle-capture-valeur; do
