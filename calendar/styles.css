@@ -1058,3 +1058,226 @@ main.content, #quarto-content main { max-width: 76rem; }
 @media (max-width:700px) {
   .day-nav { flex-direction:column; }
 }
+
+
+/* Day 1 — visual system aligned with the editorial quality of the Karatsuba
+   lessons: a clear hierarchy, semantic evidence cards and responsive reading. */
+#quarto-content:has(.story-meta) main.content {
+  max-width: 90rem;
+}
+#quarto-content .story-meta {
+  gap: .5rem;
+  margin: 1.35rem 0 1.1rem;
+}
+#quarto-content .story-meta span {
+  padding: .38rem .62rem;
+  border-radius: 999px;
+  background: #fffefa;
+  box-shadow: 0 1px 2px rgba(32,53,45,.035);
+}
+#quarto-content .story-meta span:first-child {
+  border-color: #315d49;
+  background: #315d49;
+  color: #f8f5e9;
+}
+#quarto-content .story-promise {
+  position: relative;
+  max-width: 72rem;
+  margin: 1rem 0 1.35rem;
+  padding: clamp(1.25rem,2.4vw,2rem) clamp(1.2rem,3vw,2.2rem);
+  border: 1px solid #d2dfd2;
+  border-left: 5px solid #315d49;
+  border-radius: 0 12px 12px 0;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(201,154,88,.13), transparent 25%),
+    linear-gradient(120deg,#e7efe5 0%,#f8f8f1 68%,#fffefa 100%);
+  box-shadow: 0 10px 28px rgba(32,53,45,.055);
+}
+#quarto-content .story-promise strong {
+  max-width: 44ch;
+  margin-bottom: .65rem;
+  font-size: clamp(1.35rem,2.7vw,1.9rem);
+  line-height: 1.16;
+  letter-spacing: -.025em;
+}
+#quarto-content .story-promise p {
+  max-width: 76ch;
+  font-size: .96rem;
+  line-height: 1.7;
+}
+#quarto-content .story-question {
+  max-width: 72rem;
+  align-items: center;
+  margin: 1.2rem 0 1.35rem;
+  padding: 1rem 1.15rem;
+  border-color: #cbd9cc;
+  background: #fffefa;
+  box-shadow: 0 4px 14px rgba(32,53,45,.04);
+}
+#quarto-content .story-question-mark {
+  flex-basis: 2.45rem;
+  height: 2.45rem;
+  font-size: 1.35rem;
+}
+#quarto-content .story-question strong {
+  font: 700 .68rem ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+#quarto-content .story-question p {
+  color: #294b3a;
+  font: 600 clamp(1rem,1.8vw,1.18rem)/1.4 Georgia,serif;
+}
+#quarto-content .story-route {
+  max-width: 72rem;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: .55rem;
+  margin: 1.3rem 0 2.6rem;
+}
+#quarto-content .story-route a {
+  min-height: 3.1rem;
+  padding: .55rem .65rem;
+  background: rgba(255,255,255,.78);
+}
+#quarto-content .story-route a span {
+  flex-basis: 1.85rem;
+  height: 1.85rem;
+  background: #e4ede2;
+}
+#quarto-content .story-route a strong {
+  font-size: .86rem;
+  line-height: 1.25;
+}
+#quarto-content .evidence-panel {
+  max-width: 72rem;
+  margin: 1.45rem 0 1.9rem;
+  padding: 1.05rem 1.1rem .9rem;
+  border: 1px solid #d2ded2;
+  border-radius: 12px;
+  background: linear-gradient(145deg,#f0f5ed 0%,#fffefa 75%);
+  box-shadow: 0 9px 24px rgba(32,53,45,.05);
+}
+#quarto-content .evidence-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  margin-bottom: .8rem;
+}
+#quarto-content .evidence-heading strong {
+  color: #294b3a;
+  font: 600 1.12rem Georgia,serif;
+}
+#quarto-content .evidence-heading span {
+  color: #788579;
+  font: 600 .62rem ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+#quarto-content .evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: .65rem;
+}
+#quarto-content .evidence-card {
+  display: flex;
+  min-width: 0;
+  min-height: 7.4rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .85rem .9rem;
+  border: 1px solid #dce5da;
+  border-top: 3px solid #477b60;
+  border-radius: 8px;
+  background: rgba(255,255,255,.92);
+}
+#quarto-content .evidence-card.is-context {
+  border-color: #dfd1bd;
+  border-top-color: #b17b43;
+  background: #fffaf3;
+}
+#quarto-content .evidence-card strong {
+  color: #294b3a;
+  font: 600 clamp(1.45rem,2.8vw,2rem)/1 Georgia,serif;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+#quarto-content .evidence-card.is-context strong { color: #895b32; }
+#quarto-content .evidence-card span {
+  color: #637168;
+  font-size: .75rem;
+  line-height: 1.4;
+}
+#quarto-content .evidence-panel figcaption {
+  margin: .8rem .1rem 0;
+  color: #68766c;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+#quarto-content .story-insight {
+  border-radius: 12px;
+  box-shadow: 0 7px 20px rgba(32,53,45,.04);
+}
+#quarto-content .insight-pair > div {
+  min-height: 6rem;
+  padding: .9rem 1rem;
+  border: 1px solid #e0e7dc;
+  border-left: 3px solid #7c9b7f;
+  border-radius: 7px;
+  background: #fffefa;
+}
+#quarto-content .insight-pair > div:nth-child(4) {
+  border-left-color: #b17b43;
+  background: #fffaf3;
+}
+#quarto-content figure.knowledge-diagram {
+  max-width: 72rem;
+  padding: 1.15rem 1.2rem .9rem;
+  border-color: #d2ded2;
+  border-radius: 12px;
+  background: linear-gradient(145deg,#fffefa,#f0f5ed);
+  box-shadow: 0 8px 22px rgba(32,53,45,.045);
+}
+#quarto-content figure.knowledge-diagram .diagram-scroll {
+  padding: .35rem;
+  border-radius: 7px;
+  background: rgba(255,255,255,.65);
+}
+#quarto-content .story-conclusion {
+  max-width: 72rem;
+  padding: clamp(1.15rem,2.5vw,1.8rem);
+  border-left: 5px solid #315d49;
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 8px 24px rgba(32,53,45,.045);
+}
+#quarto-content .story-conclusion .eyebrow {
+  display: inline-block;
+  margin-bottom: .4rem;
+  color: #6a806e;
+}
+#quarto-content .story-conclusion li::marker { color: #477b60; }
+#quarto-content .story-pause {
+  max-width: 72rem;
+}
+@media (max-width: 900px) {
+  #quarto-content .evidence-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  #quarto-content .story-route { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  #quarto-content .story-meta { gap: .35rem; }
+  #quarto-content .story-meta span { font-size: .59rem; }
+  #quarto-content .story-promise { margin-inline: -.15rem; padding: 1rem; }
+  #quarto-content .story-question { align-items: flex-start; padding: .8rem; }
+  #quarto-content .story-route { gap: .4rem; }
+  #quarto-content .story-route a { min-height: 2.8rem; padding: .45rem; }
+  #quarto-content .story-route a strong { font-size: .76rem; }
+  #quarto-content .evidence-panel { margin-inline: -.15rem; padding: .75rem; }
+  #quarto-content .evidence-grid { gap: .45rem; }
+  #quarto-content .evidence-card { min-height: 6.2rem; padding: .65rem; }
+  #quarto-content .evidence-card strong { font-size: 1.5rem; }
+  #quarto-content figure.knowledge-diagram { padding: .65rem; }
+}

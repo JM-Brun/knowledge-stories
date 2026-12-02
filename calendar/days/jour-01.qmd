@@ -63,6 +63,21 @@ Au Louvre, le temps passé dans une zone semble, à première vue, fournir un in
 
 La couverture reste partielle : les auteurs estiment qu'en moyenne 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone, et signalent que cette sélection peut biaiser la représentativité de l'échantillon. Surtout, les capteurs ne permettent pas de savoir si une personne regarde effectivement une œuvre ni de connaître ses motivations. Le dispositif renseigne des déplacements et des durées de présence ; il ne donne pas directement accès à l'expérience esthétique. ([Yoshimura, Krebs & Ratti](https://doi.org/10.1109/MPRV.2017.33)).
 
+<figure class="evidence-panel" aria-label="Quatre repères quantitatifs de l'étude du Louvre">
+<div class="evidence-heading">
+<strong>Ce que les capteurs ont effectivement mesuré</strong>
+<span>Étude · aile Denon · 2017</span>
+</div>
+<div class="evidence-grid">
+<div class="evidence-card"><strong>19 min 03 s</strong><span>Médiane près de la Victoire de Samothrace</span></div>
+<div class="evidence-card"><strong>16 min 29 s</strong><span>Médiane près du guichet</span></div>
+<div class="evidence-card"><strong>3 min 14 s</strong><span>Moyenne des autres points de mesure</span></div>
+<div class="evidence-card is-context"><strong>8,2 %</strong><span>Part estimée des visiteurs avec Bluetooth activé</span></div>
+</div>
+<figcaption>Les deux premières valeurs sont des médianes, la troisième une moyenne. La couverture Bluetooth limitée rappelle que ces durées décrivent les appareils détectés, pas l'ensemble des visiteurs.</figcaption>
+</figure>
+
+
 Le cas de **4′33″**, la composition de John Cage créée en 1952, pousse plus loin la difficulté. Sa durée — quatre minutes et trente-trois secondes — appartient à la partition ; elle ne mesure pas l'attention du public. Selon le lieu, l'interprétation et les conditions de représentation, les sons ambiants, les bruits de la salle et les réactions du public diffèrent. Un chronomètre peut enregistrer la durée de l'exécution, mais il ne décrit pas ce que les auditeurs ont entendu ni ce que l'œuvre leur a fait éprouver. ([MoMA, notice de l'œuvre](https://www.moma.org/collection/works/163616?locale=en&page=1&with_images=true)).
 
 Ces exemples ne prouvent pas qu'il serait impossible d'étudier la réception des œuvres par des données. Ils montrent plus précisément qu'une durée de présence ou d'écoute ne peut être interprétée sans contexte, et qu'elle ne constitue pas une mesure directe de la qualité artistique. Une mesure comportementale peut renseigner une dimension de l'expérience sans définir la valeur de l'œuvre.
