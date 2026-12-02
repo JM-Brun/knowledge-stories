@@ -155,7 +155,7 @@ Pour auditer une mesure, distinguons quatre questions :
 - **Validité de construit** : l'opérationnalisation représente-t-elle adéquatement le phénomène que l'on cherche à étudier ?
 - **Pertinence décisionnelle** : même valide pour un construit donné, la mesure apporte-t-elle une information adaptée à la décision envisagée ?
 
-Le seuil de 18 ans retenu aux États-Unis pour le droit de vote illustre la différence entre règle uniforme et mesure de la maturité : il permet d'appliquer une règle reproductible sans évaluer les capacités intellectuelles et émotionnelles de chaque personne. L'âge est facile à constater ; il ne constitue pas pour autant une mesure complète de la maturité. La reproductibilité d'une règle ne démontre donc ni la validité du construit ni la pertinence de son usage.
+Le seuil légal de 0,08 % d'alcoolémie retenu dans de nombreux États américains pour caractériser la conduite sous influence illustre cette distinction. Un alcootest permet d'appliquer une procédure reproductible, mais le seuil ne mesure pas parfaitement l'altération réelle des capacités : certaines personnes peuvent être diminuées en dessous de ce niveau, d'autres moins affectées au-dessus. La règle facilite une décision uniforme à grande échelle ; elle ne constitue pas une mesure exhaustive de l'aptitude individuelle à conduire. Comme le souligne Nguyen, objectivité mécanique et exactitude sont deux propriétés distinctes. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/)).
 
 ## Les catégories décident aussi de ce qui reste visible {#categories}
 
@@ -197,14 +197,14 @@ Pour interpréter le résultat, il faut au minimum publier le délai avec la pro
 </div>
 </details>
 
-Dans un second scénario construit, un réseau de transport cherche à améliorer la **fiabilité réelle des déplacements** : permettre aux voyageurs d'atteindre leur destination, avec des correspondances praticables et des temps d'attente acceptables. Un événement observable est la correspondance manquée (oui/non) pour un itinéraire donné. Cette variable peut servir de proxy partiel de la fiabilité du réseau, puis devenir la cible d'un modèle qui estime le risque de correspondance manquée pour chaque trajet.
+Dans un second scénario construit, un réseau de transport cherche à améliorer la **fiabilité réelle des déplacements** : permettre aux voyageurs d'atteindre leur destination, avec des correspondances praticables et des temps d'attente acceptables. Un événement observable est le statut d'une correspondance (manquée/réussie) pour un itinéraire donné, selon une règle explicite : correspondance prévue, marge de transfert et définition d'un retard entraînant la perte du départ suivant. Cette variable peut servir de proxy partiel de la fiabilité du réseau, puis devenir la cible d'un modèle qui estime le risque de correspondance manquée pour chaque trajet.
 
 Quatre objets doivent rester distincts :
 
 1. **Le construit ou la valeur visée** : la fiabilité et l'accessibilité du déplacement, qui dépendent aussi des horaires, de la couverture, de l'accessibilité physique et des besoins des voyageurs.
 2. **La variable observable** : la correspondance manquée ou réussie pour un trajet donné.
 3. **Le proxy** : le statut « correspondance manquée / réussie » peut servir de proxy partiel de la fiabilité pour un trajet. Agrégé sur un ensemble de trajets, il produit un taux de correspondances manquées, qui reste un indicateur partiel du réseau.
-4. **La cible du modèle** : le statut individuel « correspondance manquée / réussie », que le modèle apprend à prédire. Il peut ensuite produire une probabilité estimée de manquer la correspondance.
+4. **La cible du modèle** : le statut individuel « correspondance manquée / réussie », que le modèle apprend à prédire. Il peut ensuite produire une probabilité estimée de manquer la correspondance. Pour que cette prédiction soit utilisable, les variables d'entrée doivent être disponibles au moment où la décision est prise ; une information observée seulement après la correspondance constituerait une fuite de données (*target leakage*).
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
@@ -222,7 +222,7 @@ Quatre objets doivent rester distincts :
 
 ## Un score prédictif ne dit pas quelle action entreprendre {#prediction-intervention}
 
-En machine learning, prédire n'est pas expliquer comment agir. Un score peut estimer la probabilité qu'un voyageur manque une correspondance à partir des horaires, des retards en amont et des temps de transfert observés. Mais un prédicteur n'est pas nécessairement une cause ; et une cause n'est pas nécessairement manipulable. Agir sur une variable prédictive ne réduit donc pas automatiquement le risque : il faut établir que l'intervention envisagée modifie effectivement le résultat.
+En machine learning, prédire n'est pas expliquer comment agir. Un score peut estimer, avant le départ ou à un point de décision défini, la probabilité qu'un voyageur manque une correspondance à partir des horaires prévus, des retards déjà constatés en amont et du temps de transfert encore disponible. Mais un prédicteur n'est pas nécessairement une cause ; et une cause n'est pas nécessairement manipulable. Agir sur une variable prédictive ne réduit donc pas automatiquement le risque : il faut établir que l'intervention envisagée modifie effectivement le résultat.
 
 <details class="story-pause">
 <summary>Question de méthode — un score de risque élevé indique-t-il quelle action sera efficace ?</summary>
