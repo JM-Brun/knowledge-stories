@@ -75,15 +75,7 @@ Répéter le bloc suivant pour chaque article ou section.
 
 Vérifier les notions seulement mentionnées, les prérequis cachés, les démonstrations redondantes et les objectifs non évalués.
 
-## 7. Comparaison des approches mobilisées
-
-| Source publique | Question et angle | Apport distinctif | Hypothèses / méthode | Limites / désaccords | Usage pédagogique |
-|---|---|---|---|---|---|
-| [Référence] | | | | | |
-
-Ne pas confondre le nombre de sources et le niveau de preuve. Conserver les désaccords non résolus.
-
-## 8. Références publiques et droits
+## 7. Références publiques et droits
 
 Pour chaque source :
 - Référence bibliographique complète :
@@ -97,7 +89,7 @@ Pour chaque source :
 
 Ne conserver ici que des références que le lecteur peut consulter. Les notes privées et identifiants internes restent hors du dépôt public.
 
-## 9. Incertitudes et décisions en attente
+## 8. Incertitudes et décisions en attente
 
 - Questions scientifiques non résolues :
 - Sources à retrouver ou à vérifier :
@@ -106,7 +98,7 @@ Ne conserver ici que des références que le lecteur peut consulter. Les notes p
 - Décisions éditoriales à prendre :
 - Risques de simplification trompeuse :
 
-## 10. Validation du squelette
+## 9. Validation du squelette
 
 - [ ] Question et promesse validées.
 - [ ] Public et prérequis validés.
@@ -128,22 +120,7 @@ Ne conserver ici que des références que le lecteur peut consulter. Les notes p
 **Travail restant avant rédaction :**
 
 
-## 11. Inventaire cognitif et enchaînement des idées
-
-| Élément | Formulation / intuition | Origine ou preuve | Limite / condition | Traitement prévu |
-|---|---|---|---|---|
-| Intuition initiale | | | | construire / tester / corriger |
-| Analogie | | | | conserver / nuancer / écarter |
-| Idée fausse | | | | anticiper / réfuter / exercer |
-| Confusion entre notions | | | | distinguer explicitement |
-| Faux ami / ambiguïté de vocabulaire | | | | définir et comparer |
-| Hypothèse cachée | | | | rendre explicite |
-| Raccourci de raisonnement | | | | reconstruire les étapes |
-| Contre-exemple / cas limite | | | | délimiter le domaine de validité |
-
-Décrire ensuite l'enchaînement minimal des idées, de la question initiale à la conclusion. Distinguer l'ordre suivi par chaque source, l'ordre logique des dépendances et l'ordre pédagogique retenu.
-
-## 12. Déclinaisons pédagogiques (facultatives)
+## 10. Déclinaisons pédagogiques (facultatives)
 
 | Ressource | Objectif cognitif | Public / niveau | Source canonique | Évaluation / contrôle | Statut |
 |---|---|---|---|---|---|
@@ -155,7 +132,7 @@ Décrire ensuite l'enchaînement minimal des idées, de la question initiale à 
 
 Ne produire que les ressources qui apportent une activité distincte. Elles restent dérivées de l'article ou de la série et doivent être révisées lorsque leur source canonique change.
 
-## 13. Traçabilité de bout en bout
+## 11. Traçabilité de bout en bout
 
 | Claim / idée | Source + localisateur | Concept existant / décision | Synthèse / comparaison | Objectif | Section | Activité / évaluation |
 |---|---|---|---|---|---|---|
