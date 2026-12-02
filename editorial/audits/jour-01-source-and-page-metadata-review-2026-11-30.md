@@ -188,10 +188,10 @@ La reconstruction en trois filtres, la chaîne de production des données et la 
 
 ### Durée et décision éditoriale
 
-Le compteur partagé du site donne **4 049 mots, soit 23 minutes à 180 mots/minute**. Le repère de lecture de la page est synchronisé sur cette valeur. Elle dépasse le plafond éditorial habituel de 20 minutes : une réduction ciblée reste nécessaire avant de considérer la longueur comme conforme. Il ne faut pas afficher 13 ou 20 minutes sans recalcul réel.
+Après resserrement éditorial, le compteur partagé du site donne **3 560 mots, soit 20 minutes à 180 mots/minute**. Le repère visible de la page est synchronisé sur cette valeur, qui atteint le plafond éditorial retenu. Ne pas afficher une durée inférieure sans nouveau comptage.
 
 ### Travail restant
 
-1. Réduire la page à 20 minutes maximum tout en conservant les acquis centraux et les réserves de provenance.
+1. Préserver le plafond de 20 minutes lors des prochaines révisions, tout en conservant les acquis centraux et les réserves de provenance.
 2. Reconstruire Quarto et vérifier les liens, le manifeste, la navigation et les trois schémas.
 3. Inspecter le HTML dans un navigateur sur desktop et mobile ; tester clavier, lecteur d'écran, zoom et zones défilables. Un build réussi ne remplace pas ces validations.
