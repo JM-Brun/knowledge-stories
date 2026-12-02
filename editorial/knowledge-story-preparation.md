@@ -110,58 +110,22 @@ Le cycle de génération du site (`draft`, `review`, `published`), ses effets su
 Utiliser `editorial/story-blueprint-template.md` pour chaque proposition d'article ou de série. Ne pas remplir les sections avec des informations supposées : marquer explicitement les lacunes et les décisions en attente.
 
 
-## Chaîne complète : du dossier documentaire à la publication
+## Interface avec le dossier documentaire
 
-Le workflow éditorial s'inscrit dans une chaîne de travail en amont et en aval. Les étapes documentaires et la modélisation des connaissances sont réalisées dans le référentiel de recherche ; Knowledge Stories reçoit une sélection publique, vérifiable et reconstruite. Les sept étapes ci-dessous constituent un contrat de complétude, pas sept outils ou workflows indépendants.
+Les opérations d'ingestion, de capture, d'extraction par source, de résolution des concepts et de comparaison inter-sources appartiennent à Wiki Knowledge. Leur procédure et leurs modèles ne sont pas redéfinis dans ce dépôt.
 
-| Étape | Entrée | Travail attendu | Sortie vérifiable | Gate |
-|---|---|---|---|---|
-| 1. Ingestion | Question, corpus existant, sources candidates | Dédupliquer, qualifier l'accès, identifier les sources primaires et secondaires, capturer les versions et localisateurs | Inventaire des sources retenues/écartées et dossier de preuves | Sources identifiées, accessibles et pertinentes |
-| 2. Métadonnées et extraction | Sources retenues | Décrire identité, version, auteur, date, type, langue, droits, périmètre, méthode et limites ; extraire les connaissances atomiques | Fiches de sources, claims localisés, concepts candidats, exemples et actifs pédagogiques | Provenance et couverture explicites |
-| 3. Compilation et synthèse | Extractions par source | Comparer les approches sur des dimensions communes ; repérer convergences, complémentarités, alternatives, divergences et lacunes ; inventorier intuitions, idées fausses, confusions et enchaînements | Synthèse comparative, carte des idées et registre des points à clarifier | Les désaccords et incertitudes ne sont pas effacés |
-| 4. Modélisation | Synthèse, concepts et graphe existants | Résoudre les concepts, comparer aux modèles existants, construire le graphe conceptuel minimal puis la progression pédagogique ; choisir article ou série | StoryBlueprint avec couverture concepts/claims/objectifs/sections | Identités, dépendances et format justifiés |
-| 5. Rédaction | Blueprint accepté | Construire une explication autonome, les démonstrations, exemples, calculs, figures et transitions ; maintenir le fil rouge d'une série | Article(s) en brouillon reliés au plan | Claims et objectifs restent couverts |
-| 6. Déclinaisons pédagogiques | Article(s) relus et stabilisés | Produire séparément synthèse, flashcards, exercices, corrigés et approfondissements si utiles | Ressources dérivées identifiées et reliées à leur contenu source | Pas de divergence ni de duplication canonique |
-| 7. Validation | Ensemble des livrables | Contrôler science, pédagogie, liens, métadonnées, accessibilité, droits, confidentialité, tests, build Astro et rendu Quarto complet | Rapport de validation et décision humaine traçable | Aucun défaut bloquant ; publication explicitement autorisée |
+Knowledge Stories consomme un dossier documentaire validé ou explicitement provisoire. Le transfert doit fournir, au niveau nécessaire au sujet :
 
-### Métadonnées : distinguer qualité, preuve et couverture
+- la question éditoriale, le lectorat, le périmètre et les exclusions ;
+- les sources publiques retenues, leurs versions/dates et les conditions de réutilisation ;
+- les affirmations importantes avec leurs preuves et localisateurs vérifiables ;
+- les concepts nécessaires, leurs dépendances et les distinctions à préserver ;
+- les convergences, complémentarités, désaccords, limites et lacunes ;
+- les exemples, contre-exemples et ressources pédagogiques réutilisables.
 
-Ne pas réduire la qualité d'une source à une note unique. Documenter un profil argumenté, avec au minimum :
+Ce dépôt est propriétaire de la reconstruction pédagogique publique : choix du format, promesse, objectifs observables, ordre des sections/articles, transitions, explications, démonstrations, médias et rédaction. Il ne doit pas recopier les identifiants, captures, graphes ou notes internes de Wiki Knowledge. Une synthèse documentaire ne remplace jamais la vérification des sources publiques avant publication.
 
-- **Identité et version** : référence, auteur/organisme, publication, version/date consultée, URL ou DOI, empreinte si disponible.
-- **Nature et rôle** : primaire, secondaire, documentation, données, témoignage, démonstration, source historique ; rôle dans le dossier.
-- **Pertinence** : question traitée, proximité avec la question éditoriale, domaine et population/système concernés.
-- **Méthode et transparence** : méthode, hypothèses, données, calculs, protocole et reproductibilité décrits ou non.
-- **Autorité et indépendance** : compétence pertinente, proximité avec le phénomène, conflits d'intérêts ou dépendances connus.
-- **Actualité et stabilité** : date pertinente pour le sujet, version, statut de maintenance et risque d'obsolescence.
-- **Limites et réutilisation** : périmètre, biais possibles, qualité d'accès, licence et contraintes de citation/réutilisation.
-
-Évaluer séparément la **qualité de la source**, la **qualité de preuve d'un claim précis** et la **couverture du sujet**. Une source réputée ne prouve pas toutes les affirmations qu'elle contient ; une source faible peut néanmoins documenter utilement l'existence d'une confusion ou d'une représentation répandue.
-
-La couverture se décrit par question, sous-thème, claim et objectif : traité avec preuve directe, traité partiellement, contexte seulement, contradictoire, non traité, ou hors périmètre justifié. Une absence dans le corpus n'est pas une preuve d'absence dans la littérature.
-
-### Compilation : produire une carte des idées, pas seulement un résumé
-
-Pour chaque approche, conserver l'ordre de présentation de l'auteur et, séparément, ses dépendances logiques. La synthèse transversale doit notamment relever :
-
-- intuitions utiles et conditions sous lesquelles elles fonctionnent ;
-- analogies, avec leur correspondance et leurs limites ;
-- idées fausses explicites ou induites ;
-- confusions entre notions voisines, faux amis terminologiques et glissements de vocabulaire ;
-- hypothèses cachées, changements de définition, de notation ou de régime ;
-- étapes de raisonnement manquantes ou raccourcis qui rendent une explication difficile ;
-- objections, contre-exemples, cas limites et questions ouvertes ;
-- enchaînement d'idées minimal permettant de reconstruire le résultat.
-
-Classer chaque élément comme affirmation de l'auteur, observation, interprétation, hypothèse ou inférence de synthèse. Les contradictions apparentes doivent être testées contre les définitions, hypothèses, unités, régimes et versions avant d'être qualifiées de désaccords réels.
-
-### Modéliser une page ou une série contre l'existant
-
-Avant de créer une nouvelle page, comparer le Blueprint aux articles, séries, concepts, prérequis et ressources déjà disponibles. Pour chaque élément important, décider : réutiliser, rappeler, approfondir, corriger, relier, déplacer, fusionner, scinder ou laisser hors périmètre. Les identifiants canoniques restent dans leur référentiel ; la projection publique utilise des libellés et références accessibles.
-
-Une **page autonome** possède une question bornée, des prérequis explicites, un objectif observable, une explication complète, des exemples et limites, et un parcours de sortie.
-
-Une **série** possède en plus une question commune, un fil rouge, une contribution distincte par article, des transitions motivées, un parcours essentiel, des branches facultatives et une matrice de couverture globale. Chaque article reste compréhensible isolément ; les rappels ne doivent pas devenir des répétitions intégrales.
+Le pipeline de préparation décrit plus haut commence à cette frontière : il transforme les éléments documentaires sélectionnés en StoryBlueprint, puis en brouillon après validation humaine. Il ne lance pas une seconde ingestion et ne publie pas automatiquement.
 
 ### Déclinaisons : des objets dérivés, non des copies concurrentes
 
