@@ -1,5 +1,15 @@
 # Charte éditoriale
 
+## Portée et frontières
+
+Cette charte définit les critères de qualité auxquels les contenus doivent satisfaire. Elle ne prescrit ni l'enchaînement des opérations de préparation, ni les décisions de publication, ni le modèle technique de représentation du site.
+
+- La préparation transforme un dossier documentaire en progression et en squelette pédagogique.
+- Le workflow de publication organise les revues, la validation humaine et le passage en publication.
+- Le modèle de l'Atelier définit les objets éditoriaux, leurs métadonnées et leur représentation dans le site.
+
+Les critères de cette charte sont les exigences de fond auxquelles ces processus doivent permettre de répondre ; ils ne constituent pas une checklist opérationnelle concurrente.
+
 ## Promesse au lecteur
 Chaque article répond à une question délimitée et permet au lecteur de comprendre quelque chose qu'il pourra expliquer, discuter ou réutiliser. La profondeur est recherchée sans supposer que le lecteur possède déjà le vocabulaire spécialisé.
 

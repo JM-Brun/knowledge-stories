@@ -4,8 +4,7 @@
 
 **État de production (2026-11-30) :** la version dérivée de Nguyen est désormais présente dans `calendar/days/jour-01.qmd` et le manifeste `calendar/data/calendar-2026.json` la déclare `published` (destination `days/jour-01.html`). L'ancienne version consacrée aux capteurs reste archivée sous `editorial/archive/calendar-2026/jour-01/`. La page contient trois schémas SVG ; après exclusion des blocs de code, balises et URL selon `countReadableWords`, le corps représente environ 2 268 mots, soit 13 minutes à 180 mots/minute. Les affirmations principales ont été confrontées aux pages de Nguyen et de Fazelpour & Danks. La présente passe corrige l'accroche Netflix et aligne le temps annoncé ; l'inspection visuelle finale du HTML publié et l'accessibilité réelle restent à vérifier.
 **Sources principales :** C. Thi Nguyen, “The Limits of Data”, *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024, https://issues.org/limits-of-data-nguyen/ ; Sina Fazelpour et David Danks, “Algorithmic bias: Senses, sources, solutions”, *Philosophy Compass*, 16(8), e12760, 2021, https://doi.org/10.1111/phc3.12760
-**Modèle documentaire :** [Wiki Knowledge — limits-of-data-and-value-capture](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/syntheses/limits-of-data-and-value-capture.md)
-**Fiches source :** [Nguyen](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/nguyen-the-limits-of-data-2024.md) ; [Fazelpour & Danks](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/fazelpour-danks-algorithmic-bias-2021.md)
+**Provenance documentaire :** le dossier de synthèse et les fiches de source détaillées sont conservés dans l'espace documentaire interne. Le présent blueprint ne publie aucun lien profond vers ces ressources ; les références publiques utilisées par l'article sont indiquées ci-dessus.
 
 ## 1. Décision éditoriale
 
