@@ -1442,3 +1442,40 @@ main.content, #quarto-content main { max-width: 76rem; }
     transform: none;
   }
 }
+
+
+/* Jour 1 — restore a wider visual canvas while keeping prose readable.
+   Scope this layout adjustment to the article; the editorial rhythm rules
+   above continue to control paragraph measure and vertical spacing. */
+#quarto-content:has(.story-meta) main.content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.2vw, 2rem);
+}
+#quarto-content:has(.story-meta) main.content > :where(
+  figure, table, .story-promise, .story-question, .story-insight,
+  .story-hero, .evidence-panel, .knowledge-diagram, .story-conclusion,
+  .editorial-note, .story-route, .day-nav, details.story-pause
+) {
+  width: 100%;
+  max-width: 100%;
+}
+#quarto-content:has(.story-meta) main.content :where(
+  .story-hero-grid, .insight-pair, .evidence-grid
+) {
+  min-width: 0;
+}
+#quarto-content:has(.story-meta) main.content img,
+#quarto-content:has(.story-meta) main.content svg {
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  #quarto-content:has(.story-meta) main.content {
+    padding-inline: .85rem;
+  }
+  #quarto-content:has(.story-meta) main.content .story-route {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
