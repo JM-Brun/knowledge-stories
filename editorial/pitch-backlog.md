@@ -1,9 +1,11 @@
-# Pistes éditoriales initiales
+# Réservoir d'idées éditoriales
 
-> **Périmètre de ce fichier :** carnet d'exploration éditoriale (angles, expériences, visuels et questions à investiguer), pas registre canonique du programme. La séquence des 24 journées, les identifiants de concepts et leurs relations sont définis dans le projet privé Wiki Knowledge. En cas de divergence, le programme v1 de Wiki Knowledge fait foi ; ce carnet sert à préparer et enrichir les contenus publiés.
+> **Statut :** réservoir d'idées non qualifiées, sans valeur de backlog opérationnel. Ce fichier conserve des questions, angles, expériences et visuels candidats ; il ne décrit ni tâches ouvertes, ni priorités de réalisation, ni échéances.
+>
+> La séquence du calendrier, les identifiants de concepts et leurs relations relèvent des registres canoniques de Wiki Knowledge. Une idée n'est planifiée qu'après qualification et création ou identification d'une issue GitHub. Le GitHub Project affiche cette issue ; il ne constitue pas un registre parallèle.
 
 
-Ce document est un carnet de propositions, pas une liste d'articles approuvés. Chaque sujet doit faire l'objet d'un dossier documentaire autonome avant rédaction. Les dépôts privés peuvent aider à retrouver le travail déjà effectué, mais aucune donnée ou note privée n'est copiée dans les contenus publics.
+Ce document est un réservoir de propositions, pas une liste d'articles approuvés ni une liste de tâches. Chaque sujet doit faire l'objet d'un dossier documentaire autonome avant rédaction. Les dépôts privés peuvent aider à retrouver le travail déjà effectué, mais aucune donnée ou note privée n'est copiée dans les contenus publics.
 
 ## 1. Comment Karatsuba multiplie-t-il deux grands nombres avec moins de multiplications ?
 
