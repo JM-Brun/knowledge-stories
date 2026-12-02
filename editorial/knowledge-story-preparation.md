@@ -6,18 +6,9 @@ Ce document définit le contrat éditorial en aval du travail documentaire. Wiki
 
 Le workflow de préparation s'arrête à un squelette validable. Il ne génère pas automatiquement un article complet et ne publie jamais.
 
-## Entrées attendues
+## Entrée du workflow
 
-Un dossier de recherche validé ou explicitement provisoire doit fournir :
-- la question éditoriale, le public, le périmètre et les exclusions ;
-- les sources primaires et secondaires retenues, avec liens publics, versions/dates et droits ;
-- les affirmations importantes et leurs preuves/localisateurs ;
-- les concepts nécessaires et leurs dépendances ;
-- une comparaison des approches des sources ;
-- les désaccords, limites, contre-exemples et questions ouvertes ;
-- une proposition de progression pédagogique.
-
-Une synthèse documentaire n'est pas une preuve. Revenir aux sources originales pour toute affirmation importante.
+Le workflow commence à la frontière documentaire décrite dans [Interface avec le dossier documentaire](#interface-avec-le-dossier-documentaire), qui constitue la définition canonique des éléments à transférer depuis Wiki Knowledge. Une synthèse documentaire n'est pas une preuve : revenir aux sources originales pour toute affirmation importante.
 
 ## Pipeline éditorial
 
