@@ -37,9 +37,9 @@ Ces documents sont des artefacts de travail. Leur statut doit être évalué sel
 | [drafts/](drafts/) | Textes en cours de rédaction, dont [J05 — entropie prédictive, désaccord et calibration](drafts/calendar-2026/jour-05-predictive-uncertainty.qmd), associé à son blueprint | Brouillons internes non publiés ; la page publique existante reste la référence tant qu'une intégration n'a pas été revue et décidée |
 | [backlog/future-calendar-ideas.md](backlog/future-calendar-ideas.md) | Réservoir de pistes extraites du calendrier 2026 | Idées non qualifiées ; aucune tâche ni priorité opérationnelle |
 | [pitch-backlog.md](pitch-backlog.md) | Réservoir général de questions, angles et expériences candidates | Idées non qualifiées ; à rapprocher du réservoir calendrier, sans suivi de tâches |
-| [notes/](notes/) | Notes de recherche et pistes conceptuelles, notamment la connexion Minkowski/nombres complexes | Matériau de recherche ; ne pas présenter comme règle éditoriale |
-| [paradoxe-des-jumeaux.md](paradoxe-des-jumeaux.md) | Ancien dossier d'entrée sur la série des jumeaux | À comparer au blueprint canonique avant archivage |
-| [benchmark-karatsuba.md](benchmark-karatsuba.md) | Analyse comparative/benchmark autour de Karatsuba | À vérifier comme artefact de recherche distinct des articles et audits |
+| [notes/](notes/) | Notes de recherche, notamment [du plan complexe à la géométrie de Minkowski](notes/complex-numbers-and-minkowski-geometry.md), qui documente une analogie mathématique et des pistes d'intégration locales dans les articles FFT et temps propre | Matériau technique de recherche ; les décisions locales ne valent pas validation d'une story transversale ; ne pas présenter comme règle éditoriale |
+| [paradoxe-des-jumeaux.md](paradoxe-des-jumeaux.md) | Ancien dossier de préparation avec matrice concise d'affirmations, sources et périmètres | Dossier historique complémentaire ; préserver les éléments de provenance non repris avant tout archivage, sans le traiter comme plan courant de la série |
+| [benchmark-karatsuba.md](benchmark-karatsuba.md) | Référentiel comparatif de conception éditoriale autour de Karatsuba : qualités à préserver, non-régressions et critères de comparaison | Référentiel de recherche/conception ; à distinguer des audits de contenu et des tâches de réalisation, qui restent dans leurs issues propriétaires |
 
 ## Audits et décisions
 
