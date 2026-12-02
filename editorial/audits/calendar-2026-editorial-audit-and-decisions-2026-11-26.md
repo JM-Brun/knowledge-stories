@@ -479,3 +479,39 @@ Le paradoxe de Simpson est un phénomène d'agrégation et de pondération ; il 
 **Calculs déjà contrôlés ; raisonnement causal du squelette globalement correct sous les hypothèses explicitées.** Deux risques éditoriaux restent à traiter : le caractère arbitraire du poids 50/50 doit être relié à une population cible, et le périmètre médiateur/collider doit rester proportionné à l'objectif J06. La référence Simpson (1951) et les sections pertinentes de *What If* sont identifiées ; la pagination doit être rattachée à une version précise.
 
 L'issue #158 reste ouverte. J06 reste un squelette : rédaction autonome, durée réelle, revue novice, figures accessibles, build et inspection desktop/mobile restent à effectuer.
+
+
+---
+
+## Réconciliation du suivi opérationnel — 2 décembre 2026
+
+Cette note met à jour les renvois opérationnels sans réécrire les décisions scientifiques et éditoriales datées du 26 au 30 novembre. Les issues sont les suivis actifs ; ce rapport reste la trace consolidée des arbitrages et des preuves.
+
+### J01 — distinguer la revue de fond et la revue du rendu
+
+- [#286](https://github.com/JM-Brun/knowledge-stories/issues/286) porte la validation scientifique et pédagogique du nouveau contenu courant `calendar/days/jour-01.qmd`. Les contrôles de contenu, la revue novice et la cohérence article/atelier sont documentés comme réalisés au niveau des sources ; inspection navigateur, liens rendus et décision humaine restent ouverts.
+- [#228](https://github.com/JM-Brun/knowledge-stories/issues/228) porte exclusivement le HTML effectivement rendu, les viewports desktop/mobile, le clavier et les technologies d'assistance. Les vérifications statiques du QMD et les assertions CI ne valent pas inspection navigateur.
+- [#153](https://github.com/JM-Brun/knowledge-stories/issues/153) concerne l'ancienne version « Le modèle voit-il le bâtiment ou le capteur ? ». Elle est historique ; ne pas y reporter de nouvelles corrections du jour 1 courant. La garder ouverte jusqu'à clôture des suivis #286 et #228 pour préserver la traçabilité.
+
+### J02–J05 — validations individuelles
+
+Les issues [#154](https://github.com/JM-Brun/knowledge-stories/issues/154), [#155](https://github.com/JM-Brun/knowledge-stories/issues/155), [#156](https://github.com/JM-Brun/knowledge-stories/issues/156) et [#157](https://github.com/JM-Brun/knowledge-stories/issues/157) restent les propriétaires des validations individuelles. Les PR fusionnées et les recalculs consignés dans ces issues ne valent pas validation finale : sources/localisateurs, rendu, accessibilité, durée réelle et décision humaine restent à contrôler selon chaque page.
+
+### J06–J10 — dossiers de conception et validations
+
+- [#158](https://github.com/JM-Brun/knowledge-stories/issues/158) reste le suivi de J06. Les calculs de taux et de standardisation sont vérifiés ; la définition de la population cible pour les poids 50/50, les hypothèses causales, les références/localisateurs, la rédaction et le rendu restent à finaliser.
+- [#160](https://github.com/JM-Brun/knowledge-stories/issues/160), [#161](https://github.com/JM-Brun/knowledge-stories/issues/161) et [#162](https://github.com/JM-Brun/knowledge-stories/issues/162) portent les validations de J08–J10. Les vérifications numériques déjà consignées ne remplacent pas la vérification des sources, la rédaction autonome, le rendu et la décision humaine.
+- J07 est documenté dans le présent audit et son squelette ; vérifier son propriétaire de suivi avant d'ouvrir une issue supplémentaire. Ne pas créer un doublon uniquement pour recopier le résultat numérique déjà contrôlé.
+
+### Manifestes et contrôles transversaux
+
+- [#145](https://github.com/JM-Brun/knowledge-stories/issues/145) : l'implémentation du manifeste canonique du calendrier est terminée par les PR #275–277 ; seul le contrôle de l'interface publiée (FR/EN, destinations, clavier et lecteur d'écran) reste ouvert. Aucun nouveau générateur ou workflow n'est demandé.
+- [#271](https://github.com/JM-Brun/knowledge-stories/issues/271) : manifeste local des capacités de vérification du dépôt ; il est distinct du manifeste éditorial des 24 journées et ne doit pas être fusionné avec #145.
+
+### Statut des documents de revue
+
+- Le présent audit est le dossier de décision transversal du calendrier ; les mises à jour successives et les preuves quantitatives restent ici avec leur date et leur périmètre.
+- `calendar-days-01-05.md` est une photographie au 24 novembre. Ses constats sur les cinq premiers jours doivent être comparés au présent audit et aux issues #154–157 avant tout archivage ; ne pas le maintenir comme deuxième checklist active.
+- `calendar-2026-article-quality-review-2026-11-25.md` est un diagnostic antérieur ; conserver ses critères non repris comme provenance, mais ne pas créer de tâches à partir de ses cases ouvertes sans comparaison avec les articles et issues actuels.
+
+**Règle de pilotage :** une seule issue propriétaire par contrôle opérationnel ; les audits gardent les preuves, hypothèses, limites et décisions datées. Ne pas recopier des checklists entières dans ce rapport ni créer des workflows CI par journée.
