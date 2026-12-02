@@ -122,7 +122,7 @@ Une seconde limite, indépendante de cette sélection, concerne **ce qui est eff
 
 Les institutions convertissent des situations complexes en nombres pour comparer des cas, répartir des ressources et rendre compte de leurs décisions. Une note se compare plus facilement qu'un commentaire ; un taux s'agrège et se suit dans le temps. La standardisation rend donc la coordination possible.
 
-Mais cette lisibilité institutionnelle a un revers : les dimensions difficiles à quantifier risquent de perdre leur place dans les arbitrages. Une politique de santé peut suivre les hospitalisations évitées et l'espérance de vie tout en prêtant moins attention au plaisir de manger, aux traditions culinaires ou aux liens sociaux associés à un repas. Un calcul coût-bénéfice peut estimer les gains de circulation d'un nouvel échangeur plus facilement que la perte d'un paysage, le bruit subi par les riverains ou la coupure d'un quartier. Ces dimensions ne sont pas irréelles ou insignifiantes parce qu'elles résistent à la mesure ; elles sont simplement moins bien représentées par les instruments retenus. Nguyen insiste précisément sur ce glissement : ce qui est difficile à rendre mesurable peut finir par devenir difficile à faire compter dans la décision. ([Nguyen, « The Limits of Data »](https://issues.org/limits-of-data-nguyen/))
+Mais cette lisibilité institutionnelle a un revers : les dimensions difficiles à quantifier risquent de perdre leur place dans les arbitrages. Une politique de santé peut suivre les infarctus et l'espérance de vie tout en prêtant moins attention au plaisir de manger, aux traditions culinaires ou aux liens sociaux associés à un repas. Un calcul coût-bénéfice peut estimer les gains de circulation d'un nouvel échangeur plus facilement que la perte d'un paysage, le bruit subi par les riverains ou la coupure d'un quartier. Ces dimensions ne sont pas irréelles ou insignifiantes parce qu'elles résistent à la mesure ; elles sont simplement moins bien représentées par les instruments retenus. Nguyen insiste précisément sur ce glissement : ce qui est difficile à rendre mesurable peut finir par devenir difficile à faire compter dans la décision. ([Nguyen, « The Limits of Data »](https://issues.org/limits-of-data-nguyen/))
 
 La portabilité suppose de décontextualiser les observations : une donnée portable peut perdre une part de son contexte, ou être séparée des informations qui permettraient de l'interpréter. Deux notes identiques peuvent ainsi recouvrir des situations différentes. La note reste pertinente pour comparer les résultats d'une épreuve commune ; elle ne résume pas à elle seule la compréhension, la créativité ou les conditions de travail.
 
@@ -183,9 +183,9 @@ Le risque augmente quand l'indicateur guide les décisions et les ressources. Ng
 
 Prenons un scénario construit : une bibliothèque suit principalement le nombre de prêts et la fréquentation de ses animations pour évaluer son utilité. Ces indicateurs sont faciles à compter et à comparer. Mais ils rendent moins visibles l'aide apportée à une personne dans ses démarches numériques, l'accès à un espace calme, l'accompagnement d'un lecteur débutant ou la disponibilité de ressources peu empruntées mais essentielles à certains publics. Si les moyens sont ensuite distribués selon les seuls volumes, les équipes sont incitées à privilégier les activités qui augmentent ces compteurs. Le problème n'est pas que les prêts ou les visites seraient inutiles : c'est qu'ils ne résument pas la mission d'une bibliothèque.
 
-Un autre exemple, fictif mais plausible, permet de voir le rôle du dénominateur. Supposons qu'un service d'urgences publie le délai moyen entre l'arrivée et le premier examen médical, calculé uniquement pour les patients effectivement examinés. D'un mois à l'autre, ce délai passe de 42 à 30 minutes. Pris isolément, le résultat semble positif. Mais si, dans le même temps, la proportion de patients repartis sans avoir été examinés augmente de 3 % à 11 %, le premier indicateur ne décrit qu'une partie de l'expérience : les personnes qui ont attendu sans accéder aux soins ne figurent pas dans son calcul. Le délai moyen s'améliore parmi les patients examinés, tandis que l'accès global peut se dégrader.
+Un exemple construit permet de voir le rôle du dénominateur. Supposons qu'un service d'urgences publie le délai moyen entre l'arrivée et le premier examen médical, calculé uniquement pour les patients effectivement examinés. D'un mois à l'autre, ce délai passe de 42 à 30 minutes. Pris isolément, le résultat semble positif. Mais si, dans le même temps, la proportion de personnes arrivées aux urgences puis reparties sans examen passe de 3 % à 11 %, le premier indicateur ne décrit qu'une partie de l'expérience : ces personnes sont absentes du calcul du délai moyen. Celui-ci s'améliore parmi les patients examinés, tandis que l'accès global aux soins peut se dégrader.
 
-Pour interpréter le résultat, il faut au minimum publier le délai avec la proportion de patients non examinés, la distribution des attentes et les résultats par niveau d'urgence. Définitions et dénominateurs doivent être explicites : avant d'interpréter une variation, demandons quelles observations entrent dans le calcul — et lesquelles en sont exclues.
+Pour interpréter le résultat, il faut au minimum publier le délai avec la proportion de personnes non examinées, la distribution des attentes et les résultats par niveau d'urgence. Les dénominateurs doivent être explicites : le délai moyen porte sur les patients examinés, tandis que le taux de départ sans examen porte sur l'ensemble des personnes arrivées. Avant d'interpréter une variation, demandons donc quelles observations entrent dans chaque calcul — et lesquelles en sont exclues.
 
 <details class="story-pause">
 <summary>Vérification — le délai moyen baisse, mais qui n'est plus dans le calcul ?</summary>
@@ -201,17 +201,17 @@ Quatre objets doivent rester distincts :
 
 1. **Le construit ou la valeur visée** : la fiabilité et l'accessibilité du déplacement, qui dépendent aussi des horaires, de la couverture, de l'accessibilité physique et des besoins des voyageurs.
 2. **La variable observable** : la correspondance manquée ou réussie pour un trajet donné.
-3. **Le proxy** : le taux de correspondances manquées peut renseigner une partie de la fiabilité, sans représenter toute l'expérience de mobilité.
+3. **Le proxy** : le statut « correspondance manquée / réussie » peut servir de proxy partiel de la fiabilité pour un trajet. Agrégé sur un ensemble de trajets, il produit un taux de correspondances manquées, qui reste un indicateur partiel du réseau.
 4. **La cible du modèle** : le statut individuel « correspondance manquée / réussie », que le modèle apprend à prédire. Il peut ensuite produire une probabilité estimée de manquer la correspondance.
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
 <img src="../assets/jour-01/construit-proxy-cible.svg" alt="Schéma distinguant la fiabilité des déplacements, le statut d'une correspondance, son usage comme proxy et la cible d'apprentissage du modèle."></div>
-<figcaption>Les flèches représentent des choix, pas des équivalences. Le statut observé d'une correspondance joue ici deux rôles : il sert de proxy partiel pour la fiabilité des déplacements et devient la cible d'apprentissage du modèle. Ce ne sont pas deux variables différentes, mais deux fonctions attribuées à la même variable. Le modèle estime ensuite la probabilité de manquer la correspondance ; le taux agrégé reste un indicateur distinct.</figcaption>
+<figcaption>Les flèches représentent des choix, pas des équivalences. Pour un trajet, le statut observé joue deux rôles : proxy partiel de la fiabilité et cible d'apprentissage. Ce ne sont pas deux variables différentes, mais deux fonctions attribuées à la même variable. Le modèle estime ensuite une probabilité individuelle ; l'agrégation des statuts observés en taux fournit un indicateur distinct à l'échelle du réseau.</figcaption>
 </figure>
 
 
-Lorsque l'indicateur conditionne les moyens ou les récompenses, les équipes ont intérêt à améliorer ce qui est compté. Une bibliothèque peut ainsi augmenter les prêts ou la fréquentation de ses animations tout en délaissant des services moins visibles mais essentiels à certains publics.
+Ce mécanisme ne suppose ni fraude ni manipulation délibérée. Les équipes peuvent chercher sincèrement à bien faire tout en réorientant leur travail vers les activités que l'institution récompense et rend visibles : la métrique finit alors par redéfinir la valeur qu'elle devait seulement aider à apprécier.
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : boucle de capture de valeur">
@@ -222,7 +222,7 @@ Lorsque l'indicateur conditionne les moyens ou les récompenses, les équipes on
 
 ## Un score prédictif ne dit pas quelle action entreprendre {#prediction-intervention}
 
-En machine learning, prédire n'est pas expliquer comment agir. Un score peut estimer la probabilité qu'un voyageur manque une correspondance à partir des horaires, des retards amont et des temps de transfert observés. Mais ces variables prédictives ne sont pas nécessairement des causes manipulables. Agir sur l'une d'elles ne réduit donc pas automatiquement le risque : il faut établir que l'intervention modifie effectivement le résultat.
+En machine learning, prédire n'est pas expliquer comment agir. Un score peut estimer la probabilité qu'un voyageur manque une correspondance à partir des horaires, des retards en amont et des temps de transfert observés. Mais un prédicteur n'est pas nécessairement une cause ; et une cause n'est pas nécessairement manipulable. Agir sur une variable prédictive ne réduit donc pas automatiquement le risque : il faut établir que l'intervention envisagée modifie effectivement le résultat.
 
 <details class="story-pause">
 <summary>Question de méthode — un score de risque élevé indique-t-il quelle action sera efficace ?</summary>
@@ -243,7 +243,7 @@ Face à un indicateur, cinq questions permettent de commencer cet examen :
 1. **Quelle valeur ou quel phénomène cherchons-nous à comprendre ?**
 2. **Quelles observations et quelles catégories ont été retenues pour le représenter ?**
 3. **Quelles dimensions disparaissent lorsque les données sont standardisées ou agrégées ?**
-4. **Qui a choisi la cible, et que se passe-t-il si elle devient un objectif assorti de conséquences ?**
+4. **Qui a collecté les données et défini les catégories ou la cible ? Quels intérêts ces choix servent-ils, et que se passe-t-il si la métrique devient un objectif assorti de conséquences ?**
 5. **Quelle autre source d'information — qualitative, locale ou experte — pourrait révéler un angle mort ?**
 
 Ces questions ne rendent pas une mesure parfaite ; elles délimitent ce qu'elle permet d'affirmer. Elles invitent à distinguer la valeur visée, ce qui est observé, le proxy choisi et la cible apprise par un modèle.
