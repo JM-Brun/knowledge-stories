@@ -11,7 +11,7 @@ Le suivi du travail éditorial distingue les étapes de maturité suivantes :
 - **Published** : article publié dans les parcours publics.
 - **Needs update** : une source, donnée ou explication doit être réexaminée.
 
-Ces étapes décrivent la maturité du travail ; elles ne constituent pas le schéma de génération du site. La définition canonique des statuts `draft`, `review` et `published`, de leurs routes et de leur comportement appartient au [modèle éditorial de l'Atelier](atelier-editorial-model.md). Ici, le point de contrôle est le suivant : le passage à `published` exige une validation humaine explicite et traçable. **Approved** est une décision, non un statut de génération ; **Needs update** est un signal de maintenance, non un état de publication.
+Ces étapes décrivent la maturité du travail ; elles ne constituent pas le schéma de génération du site. Elles forment un vocabulaire de processus : elles ne sont pas un champ de statut supplémentaire à maintenir dans les fichiers Markdown, les blueprints ou les brouillons. Le suivi des tâches et des validations en attente reste porté par les issues GitHub ; le Project n'en est qu'une vue. Le frontmatter ne porte que le statut de génération défini par le modèle de l'Atelier. La définition canonique des statuts `draft`, `review` et `published`, de leurs routes et de leur comportement appartient au [modèle éditorial de l'Atelier](atelier-editorial-model.md). Ici, le point de contrôle est le suivant : le passage à `published` exige une validation humaine explicite et traçable. **Approved** est une décision, non un statut de génération ; **Needs update** est un signal de maintenance, non un état de publication.
 
 ## Utiliser l'atelier de relecture
 
