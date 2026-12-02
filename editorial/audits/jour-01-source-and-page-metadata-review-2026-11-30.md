@@ -416,7 +416,7 @@ La passe d'édition a été appliquée à `calendar/days/jour-01.qmd` sur la bra
 
 #### Résultat quantitatif
 
-- Comptage avec l'algorithme partagé `countReadableWords` : **3 333 mots**, soit **19 minutes** à 180 mots/minute (arrondi supérieur).
+- Comptage avec l'algorithme partagé `countReadableWords` : **3 368 mots**, soit **19 minutes** à 180 mots/minute (arrondi supérieur).
 - Version de départ examinée : **3 965 mots**, soit **23 minutes**.
 - Réduction nette : **632 mots** (environ 16 %).
 - Le badge de lecture de la page source est ajusté à **19 min**.
@@ -438,7 +438,7 @@ La passe d'édition a été appliquée à `calendar/days/jour-01.qmd` sur la bra
 
 #### Information conservée et limites de la passe
 
-La réduction ne supprime aucun des trois cas structurants : Louvre (empirique), bibliothèque (scénario construit) et transport (scénario construit). Le scénario des urgences est également conservé. Les références bibliographiques et les citations restent présentes.
+Le bloc interactif sur la note a été retiré comme bloc séparé, mais ses éléments non redondants (objectifs de l'étudiant, commentaires détaillés, contexte de production et nécessité de relier la note à une décision précise) ont été réintégrés dans le paragraphe sur la portabilité. Le bloc sur les urgences, lui, ne contenait que des reformulations du scénario et des indicateurs déjà explicités. La réduction ne supprime aucun des trois cas structurants : Louvre (empirique), bibliothèque (scénario construit) et transport (scénario construit). Le scénario des urgences est également conservé. Les références bibliographiques et les citations restent présentes.
 
 Les distinctions suivantes sont explicitement préservées : couverture vs représentativité ; sélection des appareils vs contenu de la mesure ; répétabilité vs reproductibilité ; exactitude vs validité de construit vs pertinence décisionnelle ; catégorisation vs classification ; catégorie vs métrique ; capture de valeur vs restriction de dénominateur ; construit vs variable observée vs proxy vs cible vs probabilité prédite vs agrégat ; prédiction vs effet causal ; mesure vs décision.
 
