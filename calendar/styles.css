@@ -1180,6 +1180,15 @@ main.content, #quarto-content main { max-width: 76rem; }
   grid-template-columns: repeat(4,minmax(0,1fr));
   gap: .65rem;
 }
+/* The revised Louvre panel separates three duration statistics from one
+   coverage estimate: use three peer cards, then a deliberately narrower
+   single estimate card rather than leaving it in a four-column grid. */
+#quarto-content .evidence-group .evidence-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+#quarto-content .evidence-group:last-of-type .evidence-grid {
+  grid-template-columns: minmax(0,18rem);
+}
 #quarto-content .evidence-card {
   display: flex;
   min-width: 0;
@@ -1263,6 +1272,7 @@ main.content, #quarto-content main { max-width: 76rem; }
 }
 @media (max-width: 900px) {
   #quarto-content .evidence-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #quarto-content .evidence-group .evidence-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 700px) {
   #quarto-content .story-route { grid-template-columns: repeat(2,minmax(0,1fr)); }
