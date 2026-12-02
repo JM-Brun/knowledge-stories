@@ -1281,3 +1281,164 @@ main.content, #quarto-content main { max-width: 76rem; }
   #quarto-content .evidence-card strong { font-size: 1.5rem; }
   #quarto-content figure.knowledge-diagram { padding: .65rem; }
 }
+
+
+/* Jour 1 — third editorial pass: typography, section rhythm and interaction cues.
+   Keep the visual language quiet; use spacing and typographic contrast rather
+   than adding more decorative panels. */
+#quarto-content:has(.story-meta) main.content {
+  --story-ink: #263d31;
+  --story-muted: #607066;
+  --story-line: #dce5da;
+  --story-accent: #315d49;
+  --story-gold: #a87943;
+}
+#quarto-content:has(.story-meta) main.content > p {
+  margin-block: 0 1.15rem;
+  color: #35473c;
+  font-size: clamp(.98rem, .25vw + .94rem, 1.055rem);
+  line-height: 1.82;
+}
+#quarto-content:has(.story-meta) main.content > h2 {
+  margin-top: clamp(2.8rem, 5vw, 4.2rem);
+  margin-bottom: 1.15rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--story-line);
+  color: var(--story-accent);
+  font-size: clamp(1.48rem, 2.4vw, 1.95rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  scroll-margin-top: 5rem;
+}
+#quarto-content:has(.story-meta) main.content > h3 {
+  margin-top: 2rem;
+  margin-bottom: .7rem;
+  color: #355b49;
+  font-size: clamp(1.12rem, 1.7vw, 1.3rem);
+  line-height: 1.3;
+  letter-spacing: -.018em;
+}
+#quarto-content:has(.story-meta) main.content > ul,
+#quarto-content:has(.story-meta) main.content > ol {
+  margin-block: .45rem 1.4rem;
+  padding-left: 1.35rem;
+  color: #35473c;
+  line-height: 1.72;
+}
+#quarto-content:has(.story-meta) main.content > ul li,
+#quarto-content:has(.story-meta) main.content > ol li {
+  padding-left: .18rem;
+  margin-block: .42rem;
+}
+#quarto-content:has(.story-meta) main.content > ul li::marker,
+#quarto-content:has(.story-meta) main.content > ol li::marker {
+  color: #64866d;
+}
+#quarto-content:has(.story-meta) main.content a:not(.story-route a):not(.day-nav a) {
+  text-decoration-thickness: .07em;
+  text-underline-offset: .19em;
+  text-decoration-color: #9eb4a0;
+}
+#quarto-content:has(.story-meta) main.content a:not(.story-route a):not(.day-nav a):hover {
+  color: #244b38;
+  text-decoration-color: currentColor;
+}
+#quarto-content:has(.story-meta) main.content a:focus-visible,
+#quarto-content:has(.story-meta) main.content summary:focus-visible {
+  outline: 2px solid #a87943;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+#quarto-content:has(.story-meta) main.content > blockquote {
+  margin-block: 1.2rem 1.6rem;
+  padding: .8rem 1.1rem;
+  border-left: 3px solid #b68b4f;
+  border-radius: 0 8px 8px 0;
+  background: #f7f5ed;
+  color: #43564a;
+  font-size: .94rem;
+  line-height: 1.7;
+}
+#quarto-content:has(.story-meta) main.content figure {
+  margin-block: 1.8rem 2.1rem;
+}
+#quarto-content:has(.story-meta) main.content figure figcaption {
+  max-width: 90ch;
+  margin: .85rem .2rem .1rem;
+  color: var(--story-muted);
+  font-size: .82rem;
+  line-height: 1.6;
+}
+#quarto-content:has(.story-meta) main.content .editorial-note {
+  margin-block: 1.5rem 1.8rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid #e6ddca;
+  border-left: 4px solid var(--story-gold);
+  border-radius: 0 8px 8px 0;
+  background: #fbf8f1;
+  color: #536257;
+  font-size: .88rem;
+  line-height: 1.65;
+}
+#quarto-content:has(.story-meta) main.content details.story-pause {
+  margin-block: 1.5rem 1.9rem;
+  border-radius: 10px;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+#quarto-content:has(.story-meta) main.content details.story-pause:hover {
+  border-color: #b8cbb9;
+  box-shadow: 0 5px 16px rgba(38,67,50,.065);
+}
+#quarto-content:has(.story-meta) main.content details.story-pause > summary {
+  padding-block: 1rem;
+  font-size: .98rem;
+}
+#quarto-content:has(.story-meta) main.content .pause-content {
+  font-size: .93rem;
+  line-height: 1.7;
+}
+#quarto-content:has(.story-meta) main.content .story-route {
+  margin-block: 1.45rem 2.9rem;
+}
+#quarto-content:has(.story-meta) main.content .story-route a {
+  transition: transform .16s ease, border-color .16s ease, background .16s ease;
+}
+#quarto-content:has(.story-meta) main.content .story-route a:hover {
+  transform: translateY(-2px);
+  border-color: #a9bea9;
+  background: #fff;
+}
+#quarto-content:has(.story-meta) main.content .day-nav {
+  max-width: 100%;
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+}
+#quarto-content:has(.story-meta) main.content .day-nav a {
+  max-width: 100%;
+  line-height: 1.45;
+}
+@media (max-width: 760px) {
+  #quarto-content:has(.story-meta) main.content > p {
+    font-size: .98rem;
+    line-height: 1.75;
+  }
+  #quarto-content:has(.story-meta) main.content > h2 {
+    margin-top: 2.65rem;
+    scroll-margin-top: 4rem;
+  }
+  #quarto-content:has(.story-meta) main.content figure {
+    margin-block: 1.35rem 1.6rem;
+  }
+  #quarto-content:has(.story-meta) main.content .editorial-note {
+    padding: .75rem .85rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #quarto-content:has(.story-meta) main.content details.story-pause,
+  #quarto-content:has(.story-meta) main.content .story-route a {
+    transition: none;
+  }
+  #quarto-content:has(.story-meta) main.content .story-route a:hover {
+    transform: none;
+  }
+}
