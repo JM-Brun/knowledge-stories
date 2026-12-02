@@ -270,7 +270,7 @@ L'[atelier 01 — Auditer un indicateur](../exercices/jour-01.html) propose des 
 ## Sources
 
 - **Source intellectuelle principale — C. Thi Nguyen**, [“The Limits of Data”](https://issues.org/limits-of-data-nguyen/), *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024. Essai dont sont issus le cadre argumentatif et plusieurs idées centrales de cette histoire.
-- Yuji Yoshimura, Anne Krebs et Carlo Ratti, [“Noninvasive Bluetooth Monitoring of Visitors’ Length of Stay at the Louvre”](https://doi.org/10.1109/MPRV.2017.33), *IEEE Pervasive Computing*, 16(2), 26–34, 2017. Étude originale sur les durées de présence estimées à partir de capteurs Bluetooth dans l'aile Denon.
+- **Exemple empirique complémentaire — Yuji Yoshimura, Anne Krebs et Carlo Ratti**, [“Noninvasive Bluetooth Monitoring of Visitors’ Length of Stay at the Louvre”](https://doi.org/10.1109/MPRV.2017.33), *IEEE Pervasive Computing*, 16(2), 26–34, 2017. Étude originale sur les durées de présence estimées à partir de capteurs Bluetooth dans l'aile Denon.
 - Sina Fazelpour et David Danks, [“Algorithmic bias: Senses, sources, solutions”](https://doi.org/10.1111/phc3.12760), *Philosophy Compass*, 16(8), e12760, 2021. Source complémentaire pour la spécification des cibles, les objectifs des parties prenantes et les enjeux de prédiction et d'intervention.
 
 
