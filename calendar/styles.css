@@ -1479,3 +1479,79 @@ main.content, #quarto-content main { max-width: 76rem; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* Jour 1 — editorial finish inspired by the Karatsuba lesson:
+   stronger title hierarchy and semantic contrast, without widening prose. */
+#quarto-content:has(.story-meta) .quarto-title-block {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-top: clamp(1.2rem, 3vw, 2.4rem);
+}
+#quarto-content:has(.story-meta) .quarto-title-block .title {
+  max-width: 18ch;
+  color: #244637;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(2.45rem, 5.2vw, 4.65rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+#quarto-content:has(.story-meta) .quarto-title-block .subtitle {
+  max-width: 54ch;
+  margin-top: .8rem;
+  color: #596b5e;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.12rem, 2vw, 1.42rem);
+  line-height: 1.45;
+}
+#quarto-content:has(.story-meta) .story-promise,
+#quarto-content:has(.story-meta) .story-question,
+#quarto-content:has(.story-meta) .story-route,
+#quarto-content:has(.story-meta) .story-insight {
+  max-width: 76rem;
+}
+#quarto-content:has(.story-meta) .insight-pair {
+  gap: .8rem;
+}
+#quarto-content:has(.story-meta) .insight-pair > div {
+  min-height: 7rem;
+  padding: .95rem 1rem;
+  border: 1px solid #dce5da;
+  border-top: 3px solid #477b60;
+  border-radius: 7px;
+  background: #fffefa;
+}
+#quarto-content:has(.story-meta) .insight-pair > div:nth-child(4) {
+  border-color: #dfd1bd;
+  border-top: 3px solid #b17b43;
+  background: #fffaf3;
+}
+#quarto-content:has(.story-meta) .insight-pair strong {
+  margin-bottom: .45rem;
+  color: #315d49;
+  font: 700 .7rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+#quarto-content:has(.story-meta) .insight-pair > div:nth-child(4) strong {
+  color: #895b32;
+}
+#quarto-content:has(.story-meta) .insight-pair p {
+  color: #536359;
+  font-size: .88rem;
+  line-height: 1.58;
+}
+@media (max-width: 620px) {
+  #quarto-content:has(.story-meta) .quarto-title-block .title {
+    font-size: clamp(2.2rem, 10vw, 3rem);
+  }
+  #quarto-content:has(.story-meta) .insight-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .55rem;
+  }
+  #quarto-content:has(.story-meta) .insight-pair > div {
+    min-height: 0;
+  }
+}
