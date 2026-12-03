@@ -232,6 +232,73 @@ Principes :
 - Les clés d'objectifs sont sémantiques et lisibles, jamais des identifiants opaques du type OBJ-014.
 - Les données privées de provenance, claims et captures ne sont jamais recopiées dans le frontmatter public.
 
+### 5.2.1 Forme Zod indicative et contrat du validateur
+
+Le schéma de collection peut valider la forme locale des champs ; il ne peut pas, à lui seul, vérifier les relations entre plusieurs articles. Les champs restent optionnels pendant la migration.
+
+```ts
+const semanticSlug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+
+const articleSeriesMetadata = z.object({
+  seriesRole: z.enum([
+    "entry", "foundation", "application",
+    "synthesis", "complement", "extension",
+  ]).optional(),
+  seriesTrack: z.enum(["essential", "optional"]).optional(),
+  seriesBranch: semanticSlug.optional(),
+  supportsObjectives: z.array(semanticSlug).default([]),
+  conceptCoverage: z.array(z.object({
+    concept: semanticSlug,
+    relation: z.enum(["introduces", "develops", "applies", "mentions"]),
+  })).default([]),
+  pedagogicalPrerequisites: z.array(z.object({
+    targetType: z.enum(["concept", "article"]),
+    target: semanticSlug,
+    necessity: z.enum(["required", "recommended"]),
+    scope: z.enum(["internal", "external"]),
+  })).default([]),
+});
+```
+
+La validation locale peut aussi imposer :
+- unicité de `supportsObjectives` ;
+- unicité du couple (`concept`, `relation`) dans `conceptCoverage` ;
+- unicité du triplet (`targetType`, `target`, `necessity`) dans les prérequis ;
+- `seriesBranch` uniquement pour un article `optional` ;
+- cohérence entre présence de `series`, `seriesOrder`, rôle et track une fois la migration achevée.
+
+Le validateur transversal reçoit une définition de série et la collection des articles normalisés :
+
+```ts
+type SeriesDiagnostic = {
+  code: string;
+  severity: "error" | "warning";
+  article?: string;
+  target?: string;
+  message: string;
+};
+
+function validateSeries(
+  seriesId: SeriesId,
+  articles: ArticleMetadata[],
+  definition: SeriesDefinition,
+): SeriesDiagnostic[];
+```
+
+Il doit produire des diagnostics stables et testables, pas modifier les métadonnées ni corriger silencieusement les parcours. Le calcul du chemin essentiel se fait en filtrant `seriesTrack === "essential"`, puis en triant par `seriesOrder` ; aucune liste d'articles concurrente n'est maintenue.
+
+Cas de test minimaux :
+1. série cohérente avec prérequis internes satisfaits ;
+2. article requis absent ou slug inconnu ;
+3. prérequis interne situé après son consommateur ;
+4. cycle A → B → A ;
+5. concept appliqué avant son introduction/développement ;
+6. prérequis conceptuel externe explicitement déclaré ;
+7. objectif global sans article essentiel qui le soutient ;
+8. article essentiel dépendant d'un article facultatif ;
+9. ordre dupliqué, rôle/track absent ou branche mal déclarée ;
+10. série sans branche facultative, pour vérifier que le modèle ne l'impose pas.
+
 ### 5.3 Exemple de projection sur le parcours des jumeaux
 
 ```yaml
