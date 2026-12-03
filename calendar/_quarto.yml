@@ -21,7 +21,7 @@ website:
         text: Le calendrier
     right:
       - text: Knowledge Stories
-        href: /knowledge-stories/
+        href: https://jm-brun.github.io/knowledge-stories/
   page-footer:
     left: "Knowledge Stories · Édition 2026"
     right: "Contenus pédagogiques indépendants"
