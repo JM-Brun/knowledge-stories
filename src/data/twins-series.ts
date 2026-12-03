@@ -23,7 +23,7 @@ export const twinsSeries: SeriesRevisionData = {
   ],
   steps: [
     {
-      number: "00", slug: "paradoxe-des-jumeaux", title: "Le paradoxe des jumeaux, chacun à sa montre",
+      number: "00", slug: "paradoxe-des-jumeaux", articleSlug: "paradoxe-des-jumeaux", title: "Le paradoxe des jumeaux, chacun à sa montre",
       question: "Si deux jumeaux se séparent, l'un voyage à vitesse relativiste puis revient, lequel aura le plus vieilli ?",
       idea: "Dans le scénario idéal étudié, ils se retrouvent au même événement mais leurs montres indiquent des durées propres différentes. Le calcul numérique pose le résultat ; il ne résout pas à lui seul l'apparente réciprocité.",
       notions: [["Événement", "Occurrence localisée dans l'espace-temps, décrite par des coordonnées dans un référentiel."], ["Facteur de Lorentz", "γ = 1/√(1−v²/c²), facteur intervenant dans les transformations de Lorentz."], ["Temps propre", "Durée mesurée par une horloge qui suit une trajectoire entre deux événements."]],
@@ -35,7 +35,7 @@ export const twinsSeries: SeriesRevisionData = {
       position: "Porte d'entrée et carte du dossier ; ce n'est pas une étape de démonstration supplémentaire."
     },
     {
-      number: "01", slug: "composition-vitesses-relativite", title: "De l'addition classique des vitesses à la relativité",
+      number: "01", slug: "composition-vitesses-relativite", articleSlug: "composition-vitesses-relativite", title: "De l'addition classique des vitesses à la relativité",
       question: "Pourquoi les vitesses ne s'additionnent-elles plus simplement lorsque les objets se déplacent à une fraction importante de c ?",
       idea: "À partir des transformations de Lorentz, la loi de composition colinéaire ajoute un terme au dénominateur qui empêche le résultat de dépasser c.",
       notions: [["Composition galiléenne", "En mécanique classique, les vitesses colinéaires s'additionnent."], ["Transformation de Lorentz", "Relation entre coordonnées d'événements dans deux référentiels inertiels en mouvement relatif."], ["Convention de signe", "Le signe de la vitesse dépend de l'orientation choisie pour l'axe et du sens du mouvement relatif."]],
@@ -47,7 +47,7 @@ export const twinsSeries: SeriesRevisionData = {
       position: "Préparation recommandée, non obligatoire. À sauter si les transformations de Lorentz sont déjà maîtrisées."
     },
     {
-      number: "02", slug: "temps-propre-paradoxe-jumeaux", title: "Le temps propre : ce que mesure une montre",
+      number: "02", slug: "temps-propre-paradoxe-jumeaux", articleSlug: "temps-propre-paradoxe-jumeaux", title: "Le temps propre : ce que mesure une montre",
       question: "Quelle durée une horloge accumule-t-elle le long de sa propre trajectoire entre deux événements ?",
       idea: "Le temps propre est une grandeur locale associée à une ligne d'univers. En espace-temps plat, sa différentielle s'obtient à partir de l'intervalle de Minkowski ; l'intégrale dépend de la trajectoire suivie.",
       notions: [["Ligne d'univers", "Trajectoire d'un objet dans l'espace-temps."], ["Intervalle de Minkowski", "Quantité invariante entre événements, avec une convention de signature explicitée."], ["Temps propre", "Durée invariante mesurée le long d'une trajectoire temporelle."]],
@@ -59,7 +59,7 @@ export const twinsSeries: SeriesRevisionData = {
       position: "Première étape du parcours essentiel selon l'ordre éditorial réconcilié le 2 décembre 2026."
     },
     {
-      number: "03", slug: "simultaneite-relativite-restreinte", title: "La simultanéité en relativité restreinte",
+      number: "03", slug: "simultaneite-relativite-restreinte", articleSlug: "simultaneite-relativite-restreinte", title: "La simultanéité en relativité restreinte",
       question: "Comment deux référentiels inertiels attribuent-ils des dates différentes à un même événement distant ?",
       idea: "La simultanéité est définie par une procédure de synchronisation dans un référentiel. Deux référentiels en mouvement relatif ne découpent pas l'espace-temps en mêmes tranches de temps coordonnée.",
       notions: [["Synchronisation d'Einstein", "Procédure opérationnelle de synchronisation d'horloges à l'aide de signaux lumineux."], ["Temps coordonnée", "Coordonnée temporelle attribuée à un événement dans un référentiel."], ["Relativité de la simultanéité", "Deux événements simultanés dans un référentiel ne le sont généralement pas dans un autre en mouvement relatif."]],
@@ -71,7 +71,7 @@ export const twinsSeries: SeriesRevisionData = {
       position: "Deuxième étape essentielle. Elle explique comment le référentiel du voyageur attribue des dates terrestres différentes avant et après le demi-tour."
     },
     {
-      number: "04", slug: "asymetrie-paradoxe-jumeaux", title: "Le paradoxe des jumeaux : où se trouve l'asymétrie ?",
+      number: "04", slug: "asymetrie-paradoxe-jumeaux", articleSlug: "asymetrie-paradoxe-jumeaux", title: "Le paradoxe des jumeaux : où se trouve l'asymétrie ?",
       question: "Pourquoi les descriptions réciproques pendant les segments inertiels ne conduisent-elles pas à une contradiction au retour ?",
       idea: "Les deux trajectoires ne sont pas globalement équivalentes : le voyageur change de référentiel inertiel au demi-tour. La variation de simultanéité réconcilie les descriptions ; l'accélération n'est pas une pénalité additive qui ralentirait mécaniquement l'horloge.",
       notions: [["Accélération propre", "Accélération mesurée localement par un accéléromètre embarqué."], ["Changement de référentiel", "Passage d'une description inertielle à une autre lors du demi-tour idéalisé."], ["Trajectoire globale", "Histoire complète dans l'espace-temps, et non un seul segment inertiel isolé."]],
@@ -83,7 +83,7 @@ export const twinsSeries: SeriesRevisionData = {
       position: "Troisième étape essentielle et résolution qualitative du paradoxe, après la définition du temps propre et l'analyse de la simultanéité."
     },
     {
-      number: "05", slug: "signaux-doppler-relativiste", title: "Ce que les jumeaux voient : lumière et effet Doppler relativiste",
+      number: "05", slug: "signaux-doppler-relativiste", articleSlug: "signaux-doppler-relativiste", title: "Ce que les jumeaux voient : lumière et effet Doppler relativiste",
       question: "Quelles cadences de signaux chaque observateur reçoit-il réellement pendant l'éloignement et le rapprochement ?",
       idea: "Les signaux reçus dépendent de la propagation lumineuse et de l'effet Doppler. Cette description observationnelle complète les temps propres sans s'y substituer.",
       notions: [["Émission", "Événement où un signal est produit."], ["Réception", "Événement où le signal est mesuré par l'observateur."], ["Effet Doppler relativiste", "Modification de la fréquence reçue en raison du mouvement relatif et de la propagation lumineuse."]],
@@ -95,7 +95,7 @@ export const twinsSeries: SeriesRevisionData = {
       position: "Complément observationnel facultatif ; il répond à « que reçoit-on ? », non à « quelle durée propre mesure chaque montre ? »."
     },
     {
-      number: "06", slug: "trois-voyageurs-deux-planetes", title: "Trois voyageurs, deux planètes",
+      number: "06", slug: "trois-voyageurs-deux-planetes", articleSlug: "trois-voyageurs-deux-planetes", title: "Trois voyageurs, deux planètes",
       question: "Comment comparer plusieurs trajectoires et plusieurs rencontres sans appliquer une règle simpliste sur l'âge du voyageur ?",
       idea: "La comparaison se fait événement par événement, en calculant le temps propre le long de chaque ligne d'univers. Les rencontres locales et les comparaisons coordonnées à distance restent distinctes.",
       notions: [["Ligne d'univers par morceaux", "Trajectoire composée de segments avec des vitesses ou référentiels différents."], ["Rencontre", "Événement commun où des observateurs peuvent comparer localement leurs horloges."], ["Temps propre cumulé", "Somme ou intégrale des durées propres sur les segments d'une trajectoire."]],
