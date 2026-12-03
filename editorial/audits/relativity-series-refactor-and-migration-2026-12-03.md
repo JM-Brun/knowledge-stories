@@ -154,8 +154,8 @@ type SeriesDefinition = {
   audience: string;
   requiredBackground: string[];
   objectives: SeriesObjective[];
-  essentialPath: string[]; // slugs d'articles, ordre canonique
-  optionalBranches: string[][]; // chemins facultatifs, sans prérequis caché
+  // L’ordre et l’appartenance aux parcours sont dérivés des frontmatters des articles.
+  // Ne pas maintenir une seconde liste de slugs concurrente ici.
 };
 ```
 
@@ -163,6 +163,8 @@ type SeriesDefinition = {
 
 ```yaml
 seriesRole: foundation # entry | foundation | application | synthesis | complement | extension
+seriesTrack: essential # essential | optional
+seriesBranch: null # clé sémantique facultative pour regrouper une branche
 supportsObjectives:
   - derive-lorentz
 conceptCoverage:
@@ -180,6 +182,8 @@ pedagogicalPrerequisites:
 Principes :
 - `concepts` reste provisoirement le champ de compatibilité historique ; à terme, il peut être dérivé de `conceptCoverage` et ne doit pas devenir une seconde source canonique.
 - `recommendedPrerequisites` ne doit plus porter seul une sémantique ambiguë : le champ typé distingue un prérequis bloquant d'une recommandation.
+- `seriesOrder` reste l’unique ordre canonique des articles dans la série ; `seriesTrack` indique si l’article appartient au parcours essentiel ou à une branche facultative. Les listes de parcours sont calculées depuis ces métadonnées et ne sont pas recopiées dans `seriesInfo`.
+- `seriesRole` doit progressivement remplacer les tables de rôles codées en dur dans `src/data/series.ts` ; ce dernier conserve la présentation et les objectifs globaux, pas une seconde copie des rôles.
 - `conceptCoverage` qualifie le rapport réel de l'article à une notion canonique : introduire, développer, appliquer ou simplement mentionner.
 - `pedagogicalPrerequisites` porte une dépendance d'apprentissage, pas une relation ontologique/scientifique.
 - Les clés d'objectifs sont sémantiques et lisibles, jamais des identifiants opaques du type OBJ-014.
@@ -201,6 +205,7 @@ objectives:
 
 # Article : temps-propre-jumeaux
 seriesRole: application
+seriesTrack: essential
 supportsObjectives:
   - calculate-proper-times
 conceptCoverage:
@@ -243,7 +248,7 @@ Cet exemple est un contrat conceptuel, pas un frontmatter à copier tel quel : l
 ### 5.5 Stratégie d'implémentation
 
 1. Décrire le contrat et les types sans modifier les contenus.
-2. Ajouter les nouveaux champs comme optionnels et maintenir les anciens champs.
+2. Ajouter les nouveaux champs comme optionnels et maintenir les anciens champs ; conserver `seriesOrder` comme ordre canonique et dériver les parcours depuis `seriesTrack`.
 3. Écrire un validateur générique sur la collection entière (pas un validateur spécifique aux jumeaux).
 4. Ajouter des tests unitaires couvrant au minimum les cas valides, prérequis manquant, dépendance inversée, cycle, objectif non couvert et branche facultative requise.
 5. Piloter le contrat sur les jumeaux **et** Karatsuba ; vérifier que les champs ne sont pas biaisés vers la physique.
