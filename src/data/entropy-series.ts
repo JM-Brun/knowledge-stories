@@ -4,6 +4,17 @@ export const entropySeries = {
     "Que mesure l’entropie dans une théorie de l’information, en physique statistique et dans un modèle de langage — et à quelles conditions ces usages peuvent-ils être rapprochés ?",
   promise:
     "Un parcours de révision en cinq étapes pour comprendre les objets, les distributions, les formules et les limites des analogies, sans réduire l’entropie à une notion vague de désordre.",
+  dependencies: [
+    { from: "01", to: "03", relation: "Prépare", description: "Le comptage des micro-états fournit un point d’appui pour décrire une distribution sur les états physiques." },
+    { from: "02", to: "04", relation: "Prépare", description: "Les notions de surprise et d’entropie rendent lisibles le conditionnement et l’information mutuelle." },
+    { from: "03", to: "04", relation: "Contexte", description: "La description statistique physique donne un contexte au passage entre descriptions fines et agrégées." },
+    { from: "02 + 03 + 04", to: "05", relation: "Convergent", description: "La comparaison finale exige de distinguer objets probabilisés, conventions et interprétations." }
+  ],
+  relatedResources: [
+    { title: "J05 — Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?", role: "Application connexe ; ne pas redévelopper l’entropie prédictive de classes.", url: "https://jm-brun.github.io/knowledge-stories/calendar/days/jour-05.html" },
+    { title: "J13 — Squelette sur l’impureté des arbres", role: "Référence de conception ; l’application aux arbres reste dans J13.", url: "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-13.md" },
+    { title: "LLM Lab — Entropie", role: "Approfondissement des distributions de tokens ; logits, surprisal et décodage restent dans LLM Lab.", url: "https://jm-brun.github.io/llm-lab/fr/entropy.html" }
+  ],
   status: "Modélisation provisoire — revue scientifique et éditoriale requise",
   audience:
     "Lecteurs intéressés par les mathématiques, la data science, la physique et l’intelligence artificielle. Probabilités discrètes et logarithmes souhaitables.",
@@ -77,13 +88,12 @@ export const entropySeries = {
       idea: "L’entropie statistique de Gibbs dépend de la distribution sur les micro-états. La formule de Boltzmann est retrouvée lorsque les états accessibles considérés sont équiprobables.",
       notions: [
         ["Ensemble statistique", "Description probabiliste d’un ensemble de systèmes ou de réalisations compatibles avec des contraintes macroscopiques."],
-        ["Distribution de Gibbs", "Distribution de probabilité sur les micro-états, déterminée par l’ensemble et les contraintes retenus."],
+        ["Distribution de Gibbs", "Distribution de probabilité sur les états retenus, définie dans le cadre du modèle et de ses contraintes."],
         ["Constante de Boltzmann", "Facteur k_B qui donne à l’entropie physique son unité J/K."]
       ],
       relations: [
         ["Entropie de Gibbs", "S = −k_B Σᵢ pᵢ ln pᵢ"],
         ["Cas équiprobable", "Si pᵢ = 1/Ω sur Ω états accessibles, alors S = k_B ln Ω"],
-        ["Ensemble canonique", "pᵢ = exp(−βEᵢ)/Z, avec β = 1/(k_B T) et Z = Σᵢ exp(−βEᵢ), dans le cadre canonique."]
       ],
       example: "Pour Ω états équiprobables, remplacer chaque pᵢ par 1/Ω dans la formule de Gibbs donne S = −k_B Ω(1/Ω)ln(1/Ω) = k_B ln Ω.",
       distinctions: [
@@ -108,6 +118,7 @@ export const entropySeries = {
       notions: [
         ["Entropie conditionnelle", "Incertitude moyenne sur Y lorsque X est connu."],
         ["Information mutuelle", "Quantité d’information partagée par deux variables aléatoires."],
+        ["Marginalisation", "Opération qui élimine une variable en sommant la loi jointe sur ses valeurs possibles."],
         ["Coarse-graining", "Regroupement de micro-états en catégories plus grossières."]
       ],
       relations: [
@@ -150,7 +161,6 @@ export const entropySeries = {
       distinctions: [
         "Bits/nats et joules par kelvin ne sont pas des unités interchangeables.",
         "Une entropie prédictive faible ne garantit pas une sortie vraie ; une entropie élevée ne prouve pas que le modèle ignore la réponse.",
-        "La température de sampling transforme une distribution de génération ; ce n’est pas la température thermodynamique.",
         "Perplexité, cross-entropy, entropie d’un token et entropie d’une séquence doivent être définies selon le protocole de mesure."
       ],
       takeaways: [
