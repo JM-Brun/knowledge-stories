@@ -1,0 +1,97 @@
+# Série Entropie — contrat de la vue publique de révision
+
+## Décision éditoriale
+
+La série sera publiée en deux temps, dans cet ordre :
+
+1. **Vue de révision (squelette public)** : publication autonome de la modélisation de la série et de ses cinq étapes. Elle doit permettre de revoir le raisonnement global sans relire les futurs articles.
+2. **Articles développés** : rédaction ultérieure à partir de ces modèles. Les articles approfondissent les éléments déjà structurés ; ils ne redéfinissent pas librement le parcours.
+
+La vue de révision est un véritable contenu public, pas une page de relecture interne, pas une table des matières et pas une version dégradée des articles.
+
+## Deux niveaux de représentation
+
+### A. Synthèse de la série
+
+La page de série expose :
+
+- la question directrice et la promesse du parcours ;
+- une carte visuelle de la progression (étapes, prérequis, dépendances et transitions) ;
+- les distinctions conceptuelles indispensables ;
+- les relations entre les cinq étapes, sans confondre dépendance pédagogique et relation scientifique ;
+- les formules structurantes, avec définition des symboles et hypothèses ;
+- les limites du parcours et les sujets volontairement exclus ;
+- un accès direct à chaque squelette d'article.
+
+Cette synthèse doit être parcourable rapidement et rester intelligible sans article développé.
+
+### B. Squelette de chaque article
+
+Chaque étape possède une fiche de révision autonome contenant :
+
+- **Question** : le problème précis auquel l'étape répond.
+- **Idée centrale** : réponse courte, formulée sans ambiguïté.
+- **Notions** : concepts nécessaires, définis en une ou deux phrases.
+- **Relations** : équations, identités ou dépendances, avec conditions de validité.
+- **Exemple minimal** : calcul ou situation qui permet de vérifier la compréhension.
+- **À distinguer** : confusions probables et analogies à ne pas faire.
+- **À retenir** : quelques propositions synthétiques qui peuvent être restituées de mémoire.
+- **Place dans le parcours** : prérequis, apport et transition vers l'étape suivante.
+- **Références et statut** : sources publiques vérifiables et indication explicite des points encore à valider.
+
+La fiche ne doit pas contenir un texte d'article simplement raccourci. Sa forme est structurée, visuelle et orientée révision.
+
+## Parcours Entropie provisoire
+
+Le parcours proposé par l'audit P0 reste composé de cinq étapes :
+
+1. **Dénombrer les configurations** — micro-états, macro-états, multiplicité et relation de Boltzmann sous hypothèses.
+2. **Mesurer l'incertitude** — surprise d'une issue, espérance, entropie discrète de Shannon, bits et nats.
+3. **Décrire un ensemble statistique** — états, probabilités, contraintes et forme de Gibbs ; lien avec Boltzmann dans le cas pertinent.
+4. **Changer de description** — marginalisation, conditionnement, information mutuelle et coarse-graining.
+5. **Comparer sans confondre** — objets, variables, distributions, unités et interprétations de Shannon, Boltzmann, Gibbs et entropie prédictive des LLM.
+
+Ce parcours reste soumis à validation éditoriale. Les fondations et claims scientifiques restent soumis aux preuves de Wiki Knowledge #321.
+
+## Architecture de publication à privilégier
+
+- Ajouter une page publique dédiée à la série, indépendante des routes de l'Atelier (noindex) et des pages d'articles.
+- Séparer les données structurées du rendu Astro : la représentation de la série et des cinq fiches doit être maintenable comme contenu, pas enfouie dans un composant monolithique.
+- Faire de cette modélisation éditoriale la référence de rédaction des articles Entropie. Les articles renvoient à la fiche correspondante et reprennent ses objectifs, notions, relations et exemples.
+- Éviter de recopier manuellement les mêmes titres, ordres, rôles et dépendances dans plusieurs registres. Les données de série doivent avoir une seule source éditoriale.
+- Ne pas modifier le graphe scientifique canonique de Wiki Knowledge : cette page représente un parcours pédagogique. Les relations scientifiques restent dans Wiki Knowledge.
+- Ne pas ajouter de workflow ou de registre technique générique pour une seule série. Réutiliser les mécanismes Astro et les contrats de contenu existants lorsque cela reste simple.
+
+## Statuts et publication scientifique
+
+La publication anticipée des squelettes ne signifie pas que les claims non vérifiés deviennent vrais ou validés.
+
+- Les faits établis doivent être reliés à des références publiques et à des localisateurs.
+- Les éléments en attente de preuve doivent être exclus de la synthèse affirmative, ou explicitement présentés comme questions/limites non résolues.
+- Les formules affichées doivent préciser variables, conventions et hypothèses.
+- La page doit distinguer une définition, une identité mathématique, une interprétation physique et une analogie.
+- Une publication de la vue de révision requiert une revue scientifique et éditoriale de cette vue elle-même, même si les articles n'existent pas encore.
+
+## Critères d'acceptation de la vue de révision
+
+- Elle permet de restituer le fil logique des cinq étapes en quelques minutes.
+- Chaque étape possède une question, une idée centrale, des notions, des relations et une transition explicites.
+- Les dépendances sont lisibles et leur nature est qualifiée.
+- Les formules sont accompagnées de leurs hypothèses et notations.
+- Les exemples sont calculables et vérifiables.
+- Les confusions fréquentes et limites sont visibles, pas reléguées dans les futurs articles.
+- Les contenus de J05, J13 et LLM Lab sont réutilisés par renvoi, sans duplication.
+- Les claims non validés par les preuves de Wiki Knowledge #321 ne sont pas présentés comme établis.
+- Le rendu est responsive, accessible, navigable et lisible sur mobile.
+- Les futurs articles peuvent être rédigés à partir des fiches sans réinventer la progression.
+
+## Séquencement de production
+
+1. Finaliser l'audit anti-duplication et arbitrer le parcours.
+2. Valider les preuves scientifiques nécessaires dans Wiki Knowledge #321.
+3. Stabiliser les cinq fiches de révision et la synthèse de série.
+4. Implémenter et relire le rendu public de révision ; publier cette vue avant les articles.
+5. Rédiger les articles à partir des fiches, dans l'ordre pédagogique.
+6. Vérifier la cohérence entre chaque article développé et sa fiche de révision ; mettre à jour les deux en cas de changement justifié.
+
+Les exercices et flashcards restent des dérivés facultatifs, après stabilisation des articles.
