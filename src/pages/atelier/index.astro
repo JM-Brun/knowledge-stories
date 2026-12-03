@@ -177,7 +177,8 @@ const themesFor = (domain: Domain) => [...new Set(
   .blueprint-link:hover { color: #fffdf8; background: #315b45; }
   .blueprint-link:focus-visible { outline: 2px solid #315b45; outline-offset: 3px; }
   .blueprint-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: .9rem; margin: 0 0 3.5rem; }
-  .blueprint-list .blueprint-panel { margin: 0; align-items: flex-start; flex-direction: column; }\n  @media (max-width: 760px) { .blueprint-panel { align-items: stretch; flex-direction: column; } .blueprint-link { justify-content: space-between; } }
+  .blueprint-list .blueprint-panel { margin: 0; align-items: flex-start; flex-direction: column; }
+  @media (max-width: 760px) { .blueprint-panel { align-items: stretch; flex-direction: column; } .blueprint-link { justify-content: space-between; } }
   .discipline-section { margin: 3.5rem 0; }
   .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
   .section-heading h2 { margin: 0; color: var(--ink); font: 500 clamp(1.8rem, 4vw, 2.5rem)/1.1 "Newsreader", serif; }
