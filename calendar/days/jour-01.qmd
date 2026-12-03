@@ -49,7 +49,7 @@ Trois opérations structurent la transformation du réel en données ; leurs ré
 </div>
 </div>
 
-Cette grille en trois opérations est une synthèse pédagogique des mécanismes décrits par Nguyen, pas une taxonomie formelle proposée telle quelle par l'auteur.
+La page reprend notamment le mécanisme consistant à décontextualiser les observations, puis à les catégoriser et à les mesurer. Cette grille en trois opérations est une synthèse pédagogique des mécanismes décrits par Nguyen, pas une taxonomie formelle proposée telle quelle par l'auteur.
 
 ## Que révèle un temps de présence ? {#exemple-engagement}
 
