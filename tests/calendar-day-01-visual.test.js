@@ -70,5 +70,8 @@ test("the Day 1 title and finality, means and downstream effects use the editori
   assert.ok(styles.includes("#quarto-content:has(.story-meta) .insight-pair > div:nth-child(4)"));
   assert.ok(styles.includes("@media (max-width: 620px)") && styles.includes("grid-template-columns: minmax(0, 1fr);"));
   assert.match(article, /<div class="story-insight">/);
+  assert.match(article, /Pourquoi \\? · Les finalités/);
+  assert.match(article, /Comment \\? · Les moyens/);
+  assert.match(article, /Avec quels effets \\?/);
   assert.match(article, /Et ensuite \?/);
 });
