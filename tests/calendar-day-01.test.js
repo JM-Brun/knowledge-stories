@@ -22,7 +22,7 @@ test("published day 1 title and description match the canonical manifest", () =>
 });
 
 test("the story explains Nguyen's three filters without presenting them as a universal taxonomy", () => {
-  assert.match(day, /décontextualiser les observations/);
+  assert.match(day, /décontextualiser les observations/i);
   assert.match(day, /Les catégories rendent les situations comptables/);
   assert.match(day, /Un indicateur rend une dimension comparable/);
   assert.match(day, /pas une taxonomie formelle proposée telle quelle par l'auteur/);
@@ -42,6 +42,9 @@ test("the model example distinguishes construct, observed variable, proxy and ta
 
 test("the article preserves source attribution and links to the companion workshop", () => {
   assert.ok(day.includes("https://issues.org/limits-of-data-nguyen/"));
+  assert.match(day, /Filiation intellectuelle — C\. Thi Nguyen/);
+  assert.match(day, /Cette histoire reprend et réorganise plusieurs arguments centraux/);
+  assert.match(day, /équipes peuvent chercher sincèrement à bien faire/);
   assert.ok(day.includes("https://doi.org/10.1111/phc3.12760"));
   assert.match(day, /atelier 01 — Auditer un indicateur/);
   assert.match(day, /jour-02\.html/);
