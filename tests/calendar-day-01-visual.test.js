@@ -64,11 +64,11 @@ test("the published article no longer depends on archived sensor assets or scrip
 });
 
 
-test("the Day 1 title and four-stage summary use the editorial hierarchy and semantic contrast", () => {
+test("the Day 1 title and finality, means and downstream effects use the editorial hierarchy", () => {
   assert.ok(styles.includes("#quarto-content:has(.story-meta) .quarto-title-block .title"));
   assert.match(styles, /font-family: "Newsreader", Georgia, serif/);
   assert.ok(styles.includes("#quarto-content:has(.story-meta) .insight-pair > div:nth-child(4)"));
   assert.ok(styles.includes("@media (max-width: 620px)") && styles.includes("grid-template-columns: minmax(0, 1fr);"));
   assert.match(article, /<div class="story-insight">/);
-  assert.match(article, /4 · Décider/);
+  assert.match(article, /Et ensuite \?/);
 });
