@@ -61,6 +61,21 @@ L'étude de Yoshimura, Krebs et Ratti utilise huit capteurs Bluetooth dans l'ail
 
 Cette collecte ne concernait en outre qu'une fraction des visiteurs : les auteurs estiment qu'environ 8,2 % avaient activé le Bluetooth sur leur téléphone. Cette sélection limite la représentativité des observations. Deux limites doivent ainsi être distinguées : les appareils détectables ne représentent pas nécessairement tous les visiteurs, et la durée détectée ne renseigne pas sur leur expérience. Entretiens et questionnaires pourraient éclairer leurs attentes ou leur satisfaction, mais ces dimensions ne sont pas contenues dans les signaux Bluetooth.
 
+<figure class="coverage-figure" aria-label="Environ 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone, selon l'estimation des auteurs">
+<div class="coverage-stat">
+<strong class="coverage-value">8,2<span>%</span></strong>
+<div class="coverage-copy">
+<strong>Visiteurs potentiellement détectables</strong>
+<span>Estimation fondée sur la comparaison avec les ventes de billets</span>
+</div>
+</div>
+<div class="coverage-scale" role="img" aria-label="Une barre représentant 8,2 % sur une échelle de 0 à 100 %">
+<span></span>
+</div>
+<div class="coverage-scale-labels"><span>0 %</span><span>100 % des visiteurs</span></div>
+<figcaption>Cette estimation indique la faible couverture du dispositif, pas la représentativité des visiteurs détectés. Elle ne permet pas de décrire les caractéristiques des 8,2 % observés.</figcaption>
+</figure>
+
 <figure class="story-hero" aria-label="Contraste entre la valeur visée et la mesure utilisée">
 <div class="story-hero-top">
 <span class="eyebrow">LE PREMIER DÉCALAGE</span>
