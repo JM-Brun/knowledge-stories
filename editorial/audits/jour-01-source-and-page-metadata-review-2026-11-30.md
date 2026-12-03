@@ -419,7 +419,7 @@ La passe d'édition a été appliquée à `calendar/days/jour-01.qmd` sur la bra
 - Comptage avec l'algorithme partagé `countReadableWords` : **3 368 mots**, soit **19 minutes** à 180 mots/minute (arrondi supérieur).
 - Version de départ examinée : **3 965 mots**, soit **23 minutes**.
 - Réduction nette : **597 mots** (environ 15,1 %).
-- Le badge de lecture de la page source est ajusté à **19 min**.
+- Le badge de lecture de cette version historique était ajusté à **19 min**. Ce chiffre ne décrit pas le HEAD réconcilié du 3 décembre ; voir la mesure actualisée en 11.12.
 - Le comptage porte sur le fichier source selon l'algorithme du dépôt ; il ne remplace ni le rendu Quarto, ni l'inspection navigateur, ni une mesure du temps réel de lecture.
 
 #### Modifications effectuées
@@ -462,3 +462,15 @@ Les tests vérifient désormais :
 - la décontextualisation comme moyen de représentation, distincte de l'usage institutionnel des métriques.
 
 Le build et les tests doivent être relancés sur ce nouveau HEAD. Les contrôles navigateur, responsive, clavier, lecteur d'écran et preuves de déploiement restent suivis exclusivement dans l'issue #228 ; la revue scientifique et pédagogique reste suivie dans #286. Aucun workflow supplémentaire n'est créé.
+
+
+### 11.12 Recalcul du temps de lecture sur le HEAD réconcilié — 3 décembre 2026
+
+Après réconciliation avec \`main\` et condensation du scénario de la bibliothèque, le comptage a été recalculé sur le fichier \`calendar/days/jour-01.qmd\` du HEAD \`716601b4bed40368c79921aa5aa6930acddcdd2e\`, avec l'algorithme partagé \`countReadableWords\` de \`src/utils/reading-time.mjs\`.
+
+- Comptage actuel : **2 934 mots**.
+- Estimation à 180 mots/minute, arrondie à la minute supérieure : **17 minutes**.
+- Le badge de l'article est donc corrigé de **19 min** à **17 min**.
+- Les chiffres de la section 11.9 restent un relevé historique de la version examinée le 2 décembre ; ils ne doivent pas être interprétés comme le comptage de la version actuelle.
+
+Le comptage est déterministe sur le fichier source et l'algorithme partagé. Il ne remplace pas une mesure du temps réel de lecture ni les contrôles de rendu et d'accessibilité suivis dans les issues #228 et #286.
