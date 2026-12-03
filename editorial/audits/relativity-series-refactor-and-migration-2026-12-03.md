@@ -98,6 +98,24 @@ Cette table constitue le registre de migration éditoriale. Aucun contenu listé
 | `trois-voyageurs-deux-planetes.mdx` | Comparaison multi-trajectoires et événements de rencontre | Extension | Garder après le cas standard ; vérifier que les événements comparés sont explicitement communs. |
 | `inertie-referentiels-principe-mach.mdx` | Discussion de l'inertie et du principe de Mach | Approfondissement connexe | Ne pas le transformer en prérequis des jumeaux. |
 
+### 3.0 État de référence des métadonnées avant migration
+
+Les valeurs observées dans `src/data/series.ts` et les frontmatters constituent le point de comparaison à préserver :
+
+| Ordre actuel | Article | Rôle affiché actuel | Durée déclarée |
+|---:|---|---|---:|
+| 0 | `paradoxe-des-jumeaux` | Introduction | 9 min |
+| 1 | `composition-vitesses-relativite` | Préparation recommandée | 7 min |
+| 2 | `temps-propre-paradoxe-jumeaux` | Parcours essentiel | 12 min |
+| 3 | `simultaneite-relativite-restreinte` | Parcours essentiel | 9 min |
+| 4 | `asymetrie-paradoxe-jumeaux` | Parcours essentiel | 9 min |
+| 5 | `signaux-doppler-relativiste` | Complément | 8 min |
+| 6 | `trois-voyageurs-deux-planetes` | Extension | 9 min |
+
+Les durées sont des estimations `readingTime`, non des mesures chronométrées. Le parcours essentiel actuel représente 39 minutes indicatives, hors préparation et compléments. Les sept contenus sont en statut frontmatter `review`, donc dans l'Atelier et non validés comme articles publiés.
+
+La page de série et `seriesInfo.question` promettent aujourd'hui une progression « de l'addition classique des vitesses au temps propre », alors que la composition est étiquetée préparation recommandée. La refonte doit corriger cette promesse en séparant le parcours de fondations et le parcours d'application. Les durées et rôles seront recalculés après migration ; ne pas présenter les durées historiques comme des engagements.
+
 ### 3.1 Inventaire des schémas et interactions existants
 
 | Asset | Contenu / fonction | Destination et règle de conservation |
