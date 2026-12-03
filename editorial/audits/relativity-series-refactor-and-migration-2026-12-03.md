@@ -1,0 +1,367 @@
+# Refonte et migration — fondations de relativité et paradoxe des jumeaux
+
+> **Statut :** modèle de migration proposé, audit de contenu effectué le 3 décembre 2026. Ce document réconcilie les deux StoryBlueprints existants ; il ne les remplace pas et ne vaut pas validation scientifique finale ni autorisation de publication.
+>
+> Suivis propriétaires : [Knowledge Stories #367](https://github.com/JM-Brun/knowledge-stories/issues/367) (architecture éditoriale), [#246](https://github.com/JM-Brun/knowledge-stories/issues/246) (contrat générique des séries), [#121](https://github.com/JM-Brun/knowledge-stories/issues/121) (validation transversale des jumeaux), [Wiki Knowledge #197](https://github.com/JM-Brun/wiki-knowledge/issues/197) (dossier documentaire des fondations), [Wiki Knowledge #167](https://github.com/JM-Brun/wiki-knowledge/issues/167) (dossier documentaire des jumeaux).
+
+## 1. Décision d'architecture proposée
+
+La refonte porte sur la **structure et les dépendances**, pas sur l'abandon des contenus. Elle sépare deux objets éditoriaux reliés :
+
+1. **Fondations de relativité restreinte** : construire les outils généraux depuis la question de la constante c jusqu'au temps propre.
+2. **Paradoxe des jumeaux** : appliquer ces outils à deux trajectoires entre les mêmes événements, puis résoudre l'apparente contradiction de réciprocité.
+
+Cette séparation évite deux erreurs : transformer la série des jumeaux en cours complet de relativité ; ou faire du paradoxe une simple illustration sans enseigner les concepts qu'il mobilise.
+
+### 1.1 Parcours des fondations — formule cible
+
+| Ordre | Article candidat | Question centrale | Noyau à construire | Éléments hérités |
+|---:|---|---|---|---|
+| 0 | **La vitesse de la lumière : que signifie vraiment la constante c ?** | D'où vient la vitesse caractéristique de l'électromagnétisme, que signifie son invariance et pourquoi sa valeur numérique est-elle exacte ? | Onde électromagnétique dans le vide ; c = 1/√(μ₀ε₀) dans le cadre SI usuel ; distinction entre vitesse d'onde, invariance relativiste, valeur dimensionnée et définition du mètre. | Blueprint vitesse de la lumière §5.1–5.2 ; Maxwell ; BIPM/NIST ; statut de c. |
+| 1 | **De Galilée à Lorentz : pourquoi les vitesses ne s'additionnent-elles plus ?** | Comment remplacer les transformations galiléennes tout en préservant la structure des lois physiques ? | Référentiels inertiels ; postulats ; homogénéité, isotropie et linéarité explicitées ; dérivation de Lorentz ; composition colinéaire comme conséquence. | Article composition-vitesses-relativite ; blueprint vitesse de la lumière §5.3 ; Einstein 1905. |
+| 2 | **Quand l'espace et le temps cessent-ils d'être absolus ?** | Quelles conséquences découlent des transformations de Lorentz ? | Synchronisation ; simultanéité relative ; dilatation des durées ; contraction des longueurs ; distinction coordonnées/mesures locales/signaux. | Noyau général de simultaneite-relativite-restreinte ; blueprint vitesse de la lumière §5.3–5.4. |
+| 3 | **L'espace-temps et le temps propre : que mesure une horloge ?** | Comment comparer des durées le long de trajectoires différentes ? | Intervalle de Minkowski ; genre temporel ; ligne d'univers ; dτ = dt√(1-v²/c²) dans un référentiel inertiel ; intégrale pour une vitesse variable ; interprétation par une horloge idéale. | Noyau général de temps-propre-paradoxe-jumeaux ; blueprint vitesse de la lumière §5.5 ; blueprint twin-paradox fondations. |
+
+L'ordre 0–3 est un ordre de lecture, pas une affirmation que toute la physique de Maxwell ou l'histoire de l'éther soit un prérequis mathématique au paradoxe.
+
+### 1.2 Branches conservées du blueprint « vitesse de la lumière »
+
+Le blueprint existant contient huit étapes et ne doit pas être réduit à quatre sujets en supprimant le reste. Les sujets qui ne sont pas indispensables au calcul du paradoxe deviennent des branches identifiées :
+
+| Sujet actuel | Destination cible | Statut par rapport aux jumeaux |
+|---|---|---|
+| Mesures historiques, éther, Michelson–Morley | Encadré historique dans l'article 0 + approfondissement historique autonome si la densité le justifie | Culture et contexte, non prérequis mathématique |
+| c comme constante de structure | Article 0, démonstration dans l'article 1, interprétation dans l'article 2 | Fondamental pour comprendre la relativité, mais distinguer du calcul minimal |
+| Intervalle de Minkowski | Article 3 | Prérequis direct au temps propre géométrique |
+| Cônes de lumière et causalité | Approfondissement après l'article 3, potentiellement un article autonome | Pas nécessaire au calcul standard des âges |
+| Vitesses de phase, de groupe et de front ; intrication ; expansion cosmologique ; tachyons hypothétiques | Branche « peut-on dépasser c ? », scindable selon le niveau de preuve requis | Hors parcours essentiel des jumeaux |
+| Gravitation et cônes locaux en espace-temps courbe | Approfondissement distinct | Hors périmètre du scénario standard de Minkowski |
+
+### 1.3 Parcours d'application — paradoxe des jumeaux
+
+| Ordre | Article | Objectif | Répartition du contenu |
+|---:|---|---|---|
+| 0 | **Le paradoxe des jumeaux : que compare-t-on ?** | Poser la réciprocité apparente, les événements communs et la question des deux montres, sans livrer la résolution. | Conserver Langevin, Nordmann, Painlevé, Simon/Kara, cadre idéalisé et vocabulaire initial. Retarder les résultats chiffrés. |
+| 1 | **Le temps propre appliqué aux deux trajectoires** | Calculer les durées accumulées entre départ et retrouvailles. | Conserver le calcul 10/6 ans, γ = 5/3, l'intégrale et la discussion de la maximalité inertielle, en s'appuyant sur les fondations. |
+| 2 | **La simultanéité au demi-tour** | Montrer pourquoi les référentiels d'aller et de retour attribuent des dates terrestres différentes au même événement du voyageur. | Conserver synchronisation, événements terrestres 1,8/8,2 ans, écart de 6,4 ans, distinction date coordonnée / lecture locale / signal reçu et idéalisation du demi-tour instantané. |
+| 3 | **Où se trouve l'asymétrie ?** | Réconcilier la réciprocité locale avec les trajectoires complètes. | Conserver accélération propre, référentiels inertiels successifs, expérience miroir et réfutation d'une pénalité additive d'accélération. |
+
+**Pourquoi cet ordre ?** Il définit d'abord la grandeur réellement comparée (temps propre), puis résout le piège de datation distante (simultanéité), puis synthétise l'asymétrie globale. Les articles 1 et 2 sont des applications : ils ne redéfinissent pas intégralement les fondations.
+
+Branches :
+- Doppler/signaux reçus : complément observationnel, non prérequis au temps propre.
+- Trois voyageurs : extension après le cas à deux trajectoires.
+- Inertie et principe de Mach : approfondissement connexe, pas une étape de résolution.
+- Deux satellites en orbites opposées en Schwarzschild : étude avancée distincte du cas standard en relativité restreinte.
+
+## 2. Graphe des dépendances
+
+L'ordre de lecture ne suffit pas à exprimer les prérequis. Le graphe distingue les fondations, les applications et les branches facultatives.
+
+```mermaid
+flowchart TD
+  C["c : électromagnétisme, invariance, SI"] --> L["Transformations de Lorentz"]
+  L --> K["Conséquences : simultanéité, dilatation, contraction"]
+  L --> M["Intervalle de Minkowski"]
+  K --> M
+  M --> P["Temps propre : définition et intégrale"]
+  P --> T0["Jumeaux : poser la comparaison"]
+  T0 --> T1["Application : calcul des temps propres"]
+  K --> T2["Application : simultanéité au demi-tour"]
+  T1 --> T3["Synthèse : asymétrie des trajectoires"]
+  T2 --> T3
+  L -. "application facultative" .-> V["Composition des vitesses (si séparée)"]
+  M -. "approfondissement" .-> Q["Cônes et causalité"]
+  Q -.-> X["Vitesses supraluminiques apparentes"]
+  P -. "extension" .-> N["Trois voyageurs"]
+  P -. "complément" .-> D["Doppler et signaux reçus"]
+```
+
+**Nuance :** la composition relativiste des vitesses est une application pédagogique utile des transformations de Lorentz. Elle n'est pas une dépendance mathématique stricte du temps propre. À l'inverse, l'intervalle de Minkowski est le fondement géométrique de la définition du temps propre dans le traitement retenu.
+
+## 3. Audit de conservation : inventaire des contenus, figures et interactions
+
+Cette table constitue le registre de migration éditoriale. Aucun contenu listé ne doit être supprimé sans décision explicite et justification.
+
+| Source actuelle | Éléments à préserver | Destination proposée | Opération de migration |
+|---|---|---|---|
+| `paradoxe-des-jumeaux.mdx` | Langevin (1911), Nordmann (1922), objection de Painlevé ; Simon/Kara ; hypothèses d'espace-temps plat, station inertielle, gravitation/rotation négligées ; trois notions temporelles ; parcours et renvois | Jumeaux, étape 0 | Réviser l'entrée pour poser la question sans divulguer 10/6 ni 1,8/8,2 ; garder les résultats dans les étapes qui les démontrent. |
+| `composition-vitesses-relativite.mdx` | Exemple train/balle 100+20 et 100−20 ; hypothèses galiléennes ; contradiction liée à c ; formule colinéaire ; conventions de signe ; dérivation depuis Lorentz ; exemple 0,8c+0,8c → 0,976c ; limite classique ; limites non colinéaires ; lien vers simultanéité | Fondations, étape 1 | Réutiliser le texte, ajouter la construction de Lorentz avant la composition. Ne pas faire croire que la seule formule de Maxwell ou le seul postulat de c constitue une dérivation complète. |
+| `simultaneite-relativite-restreinte.mdx` | Synchronisation d'Einstein ; réseau d'horloges ; coordonnées vs lectures locales ; transformation temporelle ; calculs 1,8 et 8,2 ; écart 6,4 ; an 1 vu par signal ; demi-tour fini vs instantané ; liens et renvois Wiki | Fondations étape 2 + Jumeaux étape 2 | Scinder le principe général et son application numérique. La fondation conserve la dérivation générale ; le chapitre jumeaux conserve les calculs et l'interprétation du demi-tour. |
+| `temps-propre-paradoxe-jumeaux.mdx` | Événements ; référentiels ; lignes d'univers ; signature (-+++) ; intervalle ; genre temporel ; définition dτ ; intégrale à vitesse variable ; calcul 10/6 ; γ = 5/3 ; maximalité inertielle ; hypothèses et limites ; demi-tour fini ; Hafele–Keating, muons, horloges optiques ; références | Fondations étape 3 + Jumeaux étape 1 | Scinder le socle général et l'application. Garder la preuve de maximalité avec ses hypothèses exactes et les références expérimentales ; ne pas la répéter intégralement dans les deux articles. |
+| `asymetrie-paradoxe-jumeaux.mdx` | Accélération de coordonnées vs accélération propre ; accéléromètre ; segments inertiels ; changement de référentiel ; argument miroir ; limites de « l'accélération ralentit le temps » ; maximalité de la trajectoire inertielle | Jumeaux étape 3 | Conserver comme synthèse, supprimer uniquement les répétitions déjà démontrées et renvoyer aux preuves détaillées. |
+| `signaux-doppler-relativiste.mdx` | Signaux reçus, propagation, cadence observée et Doppler | Branche complémentaire | Garder séparé du calcul de simultanéité et du temps propre. |
+| `trois-voyageurs-deux-planetes.mdx` | Comparaison multi-trajectoires et événements de rencontre | Extension | Garder après le cas standard ; vérifier que les événements comparés sont explicitement communs. |
+| `inertie-referentiels-principe-mach.mdx` | Discussion de l'inertie et du principe de Mach | Approfondissement connexe | Ne pas le transformer en prérequis des jumeaux. |
+
+### 3.1 Inventaire des schémas et interactions existants
+
+| Asset | Contenu / fonction | Destination et règle de conservation |
+|---|---|---|
+| `TwinsConceptDiagrams.astro` — schéma 1 | Comparaison addition galiléenne / composition relativiste ; 1,6c contre 0,976c | Fondations étape 1. Conserver le dessin et corriger/valider sa légende après dérivation de Lorentz. |
+| `TwinsConceptDiagrams.astro` — schéma 2 | Horloge lumineuse au repos/en mouvement ; intuition de dilatation du temps | Fondations étape 2. Conserver avec mention « schématique, non à l'échelle » et compléter par les équations. |
+| `TwinsConceptDiagrams.astro` — schéma 3 | Lignes d'univers de Simon et Kara, départ/demi-tour/retrouvailles | Jumeaux étapes 0–3. Conserver ; faire apparaître explicitement les événements communs et, dans une variante, les segments de simultanéité. |
+| `TwinsExplorer.astro` | Interaction à trois référentiels (Terre, aller, retour) ; événements terrestres simultanés 5, 1,8 et 8,2 ans | Jumeaux étape 2. Conserver comme démonstrateur spécifique ; tester clavier, affichage sans JS et cohérence des unités après migration. |
+| Figures proposées dans `twin-paradox.md` | Diagrammes des lignes d'univers, plans de simultanéité, manœuvre, comparaison des trajectoires | Réaffecter aux étapes concernées ; garder les descriptions textuelles et les limites de chaque schéma. |
+| Figures proposées dans `vitesse-de-la-lumiere.md` | Champs électromagnétiques, frise historique, référentiels, intervalle, cônes, vitesses de phase/groupe/front | Conserver dans la série de fondations ou ses branches. Ne pas les remplacer par une illustration générique. |
+
+**Règle de migration des médias :** inventorier chaque figure, formule, composant interactif, légende, alternative textuelle et référence avant le déplacement. Le changement de fichier ou de série ne doit pas entraîner une réécriture silencieuse du SVG, de l'échelle, des unités, des valeurs, des conventions de signe ou des descriptions accessibles.
+
+## 4. Points scientifiques à verrouiller
+
+1. **Valeur de c et définition du mètre.** Depuis 1983, la valeur numérique de c en m/s est fixée exactement par la définition du mètre. La révision SI de 2019 a modifié le statut de certaines constantes, notamment μ₀. La formule de Maxwell identifie une vitesse caractéristique dans le modèle électromagnétique du vide ; elle ne constitue pas une mesure indépendante actuelle de la valeur exacte de c.
+2. **Maxwell et invariance.** La formule c = 1/√(μ₀ε₀) dans les conventions SI ne démontre pas à elle seule que tous les référentiels inertiels mesurent c. Le passage à l'invariance requiert la structure relativiste des lois et les hypothèses/postulats appropriés.
+3. **Dérivation de Lorentz.** Expliciter les référentiels inertiels, le principe de relativité, l'invariance de c, ainsi que les hypothèses de symétrie, homogénéité et linéarité mobilisées. Ne pas présenter une simple substitution algébrique comme une dérivation sans prémisses.
+4. **Simultanéité.** C'est une attribution de coordonnées à des événements distants après synchronisation, pas une lecture locale qui saute ni une illusion optique.
+5. **Temps propre.** Définir dτ sur une ligne d'univers de genre temps. L'identification à la durée lue par une horloge idéale suppose les conditions physiques habituelles ; les effets instrumentaux propres à l'horloge sont distincts.
+6. **Maximalité inertielle.** Formuler le résultat pour l'espace-temps de Minkowski, entre événements fixés, avec les hypothèses géométriques/topologiques pertinentes. Ne pas le généraliser sans précaution à tout espace-temps courbe ou toute topologie.
+7. **Demi-tour.** Distinguer l'idéalisation instantanée, qui produit deux référentiels inertiels par morceaux et une discontinuité de simultanéité attribuée, d'une manœuvre de durée finie, où le référentiel comobile évolue continûment.
+
+## 5. Modèle éditorial cible — version 0.1
+
+Le modèle représente séparément la progression pédagogique, le graphe des prérequis, la couverture conceptuelle et l'ordre de lecture. Il ne doit pas chercher à inférer la vérité scientifique à partir des seuls titres ou du texte brut.
+
+### 5.1 Objets et responsabilités
+
+| Objet | Responsabilité | Source de données proposée |
+|---|---|---|
+| Article | Contenu, objectifs observables, concepts traités, statut de génération du site | Frontmatter Astro existant, étendu progressivement |
+| Série | Question, promesse, public, objectifs globaux, périmètre et branches | Définition existante `src/data/series.ts`, enrichie sans dupliquer les concepts canoniques |
+| Étape de série | Rôle, ordre, chemin essentiel/facultatif et liens de progression | Frontmatter article + configuration de série minimale |
+| Concept | Définition scientifique canonique et identité | Wiki Knowledge ; pas de copie publique concurrente |
+| Source / claim / preuve | Provenance, localisateur, extraction, évaluation et validation | Wiki Knowledge ; seuls les liens publics nécessaires sont projetés |
+| Validateur | Invariants du graphe éditorial et de sa projection | Fonctions de validation génériques, indépendantes d'une série |
+| Workflow | Procédure de migration, revue et publication | Workflow éditorial existant ; pas d'Action par série |
+
+### 5.2 Métadonnées proposées
+
+Le schéma actuel possède déjà `learningObjectives`, `concepts`, `recommendedPrerequisites`, `series` et `seriesOrder`. Il faut les faire évoluer par compatibilité, pas les remplacer brutalement.
+
+**Niveau série** (dans la définition existante de `seriesInfo`) :
+
+```ts
+type SeriesObjective = {
+  key: string;          // identifiant sémantique stable, ex. "derive-lorentz"
+  description: string;  // capacité observable
+};
+
+type SeriesDefinition = {
+  title: string;
+  question: string;
+  promise: string;
+  audience: string;
+  requiredBackground: string[];
+  objectives: SeriesObjective[];
+  essentialPath: string[]; // slugs d'articles, ordre canonique
+  optionalBranches: string[][]; // chemins facultatifs, sans prérequis caché
+};
+```
+
+**Niveau article** (frontmatter Astro, noms à confirmer avec les conventions du dépôt) :
+
+```yaml
+seriesRole: foundation # entry | foundation | application | synthesis | complement | extension
+supportsObjectives:
+  - derive-lorentz
+conceptCoverage:
+  - concept: transformation-de-lorentz
+    relation: develops # introduces | develops | applies | mentions
+  - concept: composition-relativiste-des-vitesses
+    relation: applies
+pedagogicalPrerequisites:
+  - targetType: concept # concept | article
+    target: transformation-de-lorentz
+    necessity: required # required | recommended
+    scope: internal # internal | external
+```
+
+Principes :
+- `concepts` reste provisoirement le champ de compatibilité historique ; à terme, il peut être dérivé de `conceptCoverage` et ne doit pas devenir une seconde source canonique.
+- `recommendedPrerequisites` ne doit plus porter seul une sémantique ambiguë : le champ typé distingue un prérequis bloquant d'une recommandation.
+- `conceptCoverage` qualifie le rapport réel de l'article à une notion canonique : introduire, développer, appliquer ou simplement mentionner.
+- `pedagogicalPrerequisites` porte une dépendance d'apprentissage, pas une relation ontologique/scientifique.
+- Les clés d'objectifs sont sémantiques et lisibles, jamais des identifiants opaques du type OBJ-014.
+- Les données privées de provenance, claims et captures ne sont jamais recopiées dans le frontmatter public.
+
+### 5.3 Exemple de projection sur le parcours des jumeaux
+
+```yaml
+# Série : paradoxe-des-jumeaux
+objectives:
+  - key: compare-common-events
+    description: Identifier les événements communs de départ et de retrouvailles.
+  - key: calculate-proper-times
+    description: Calculer les durées propres le long des deux lignes d'univers.
+  - key: explain-turnaround-simultaneity
+    description: Expliquer les dates attribuées au demi-tour sans postuler un saut d'horloge.
+  - key: resolve-twin-asymmetry
+    description: Réconcilier réciprocité locale et trajectoires globales.
+
+# Article : temps-propre-jumeaux
+seriesRole: application
+supportsObjectives:
+  - calculate-proper-times
+conceptCoverage:
+  - concept: espace-temps-de-minkowski
+    relation: applies
+  - concept: temps-propre
+    relation: develops
+pedagogicalPrerequisites:
+  - targetType: concept
+    target: espace-temps-de-minkowski
+    necessity: required
+    scope: internal
+  - targetType: article
+    target: espace-temps-et-temps-propre
+    necessity: required
+    scope: internal
+```
+
+Cet exemple est un contrat conceptuel, pas un frontmatter à copier tel quel : les slugs canoniques doivent être vérifiés dans Wiki Knowledge avant intégration.
+
+### 5.4 Invariants génériques à valider
+
+| Contrôle | Règle | Sévérité initiale |
+|---|---|---|
+| Identité et unicité | Slugs d'articles, ordres et clés d'objectifs uniques dans leur portée | Erreur |
+| Fermeture des prérequis | Un prérequis requis est couvert avant l'article consommateur ou déclaré externe | Erreur |
+| Ordre des dépendances | Un article prérequis interne apparaît avant son consommateur dans le parcours concerné | Erreur |
+| Cycle | Le graphe des prérequis ne contient aucun cycle | Erreur |
+| Notion non préparée | Une notion appliquée/utilisée sans introduction antérieure ni prérequis externe est signalée | Avertissement puis erreur après stabilisation |
+| Objectifs non couverts | Chaque objectif global est soutenu par au moins un article du parcours essentiel | Erreur |
+| Article orphelin | Chaque article inclus a un rôle, un objectif ou une fonction explicite | Avertissement |
+| Branche facultative | Aucun article essentiel ne dépend obligatoirement d'un article facultatif | Erreur |
+| Prérequis externe | Un prérequis externe est visible, explicite et compatible avec le public visé | Avertissement |
+| Couverture sans surpromesse | Un objectif n'est pas déclaré acquis si l'article ne fait que mentionner le concept | Revue humaine |
+| Traçabilité | Les concepts publics pointent vers des concepts canoniques ; les preuves restent dans Wiki Knowledge | Erreur de référence / revue de contenu |
+| Confidentialité | Aucun identifiant privé, chemin de capture ou artefact interne n'est projeté | Erreur |
+
+**Limite de l'automatisation :** le validateur peut contrôler les relations déclarées et repérer les incohérences de graphe. Il ne peut pas prouver que le texte enseigne réellement une notion ou qu'une démonstration est correcte. Cette qualification requiert une revue humaine et une traçabilité documentaire.
+
+### 5.5 Stratégie d'implémentation
+
+1. Décrire le contrat et les types sans modifier les contenus.
+2. Ajouter les nouveaux champs comme optionnels et maintenir les anciens champs.
+3. Écrire un validateur générique sur la collection entière (pas un validateur spécifique aux jumeaux).
+4. Ajouter des tests unitaires couvrant au minimum les cas valides, prérequis manquant, dépendance inversée, cycle, objectif non couvert et branche facultative requise.
+5. Piloter le contrat sur les jumeaux **et** Karatsuba ; vérifier que les champs ne sont pas biaisés vers la physique.
+6. Migrer les frontmatters par petits lots ; comparer les rendus et liens avant/après.
+7. Déprécier les anciens champs seulement après migration complète et preuve d'absence de consommateurs.
+8. Ne pas créer de workflow CI ou d'Action par concept, article ou série. Réutiliser les procédures et validations existantes.
+
+## 6. Diagrammes de référence
+
+### 6.1 Architecture des responsabilités
+
+```mermaid
+flowchart LR
+  A["StoryBlueprints<br/>question, objectifs, squelette"] --> B["Métadonnées des articles<br/>rôle, ordre, couverture"]
+  C["Wiki Knowledge<br/>concepts, sources, claims, preuves"] --> B
+  B --> D["Validateur éditorial générique<br/>prérequis, cycles, couverture"]
+  D --> E["Projection Knowledge Stories<br/>pages, parcours, navigation"]
+  F["Workflow éditorial existant"] -. "orchestration des étapes" .-> A
+  F -.-> D
+```
+
+Les workflows définissent les procédures ; les skills distribuent/orchestrent les responsabilités ; les registries portent les données canoniques ; les validators contrôlent les invariants. Aucun de ces rôles ne doit être absorbé par un autre.
+
+### 6.2 Cycle de migration sans perte
+
+```mermaid
+flowchart TD
+  A["Inventorier le contenu et les assets"] --> B["Attribuer une destination à chaque élément"]
+  B --> C["Vérifier concepts, claims et sources"]
+  C --> D["Valider les dépendances et la progression"]
+  D --> E["Scinder / déplacer / réécrire avec traçabilité"]
+  E --> F["Comparer ancien et nouveau contenu"]
+  F --> G{"Aucune perte ni régression ?"}
+  G -- "Non" --> B
+  G -- "Oui" --> H["Valider scientifique, pédagogique et éditorial"]
+  H --> I["Mettre à jour la navigation et publier après validation"]
+```
+
+## 7. Migration technique — règles anti-perte
+
+Avant chaque PR de migration :
+- enregistrer les fichiers source, commit de départ et destinations prévues ;
+- établir une matrice des sections, équations, tableaux, exemples, contre-exemples, références, figures, légendes, alt text et composants interactifs ;
+- conserver les identifiants d'articles et URLs canoniques lorsque le contenu reste le même ; documenter les redirections si un slug doit réellement changer ;
+- conserver les sources publiques et leurs dates de consultation, mais vérifier les localisateurs et les droits ;
+- garder une trace des formules et conventions (signature (-+++), axes, signe des vitesses, unités c=1 le cas échéant) ;
+- comparer les composants SVG/HTML avant et après migration, y compris les descriptions accessibles et le fonctionnement clavier ;
+- mettre à jour les liens internes et les références croisées dans la même migration ;
+- ne pas effacer l'ancien contenu tant que son équivalent migré n'a pas été relu ;
+- faire une revue de différentiel orientée contenu : chaque bloc source doit être marqué conservé, déplacé, fusionné avec justification, remplacé avec justification ou explicitement retiré ;
+- séparer validation scientifique, validation documentaire, validation pédagogique, validation éditoriale et validation technique.
+
+### 7.1 Table de correspondance des anciens et nouveaux slugs
+
+Aucun slug n'est renommé à ce stade. Les nouveaux slugs proposés sont des noms de travail ; leur création dépendra de l'arbitrage final.
+
+| Slug actuel | Action envisagée | Slug cible de travail |
+|---|---|---|
+| `composition-vitesses-relativite` | Déplacer et enrichir | `galilee-a-lorentz` |
+| `simultaneite-relativite-restreinte` | Scinder fondation/application | `simultaneite-relativite` + `simultaneite-demi-tour-jumeaux` |
+| `temps-propre-paradoxe-jumeaux` | Scinder fondation/application | `espace-temps-et-temps-propre` + `temps-propre-jumeaux` |
+| `paradoxe-des-jumeaux` | Réviser comme entrée | slug conservé |
+| `asymetrie-paradoxe-jumeaux` | Conserver comme synthèse | slug conservé |
+| `signaux-doppler-relativiste` | Conserver en complément | slug conservé |
+| `trois-voyageurs-deux-planetes` | Conserver en extension | slug conservé |
+
+Le premier article sur c est nouveau. Les nouveaux slugs sont indicatifs et ne doivent pas être créés avant vérification des collisions, des liens et du besoin réel de scission.
+
+## 8. Matrice de couverture — questions et notions
+
+| Notion / question | Introduite | Développée / démontrée | Appliquée aux jumeaux | Risque à contrôler |
+|---|---|---|---|---|
+| Vitesse électromagnétique dans le vide | Fondations 0 | Maxwell, avec hypothèses | Non nécessaire au calcul | Confondre vitesse d'onde et invariance |
+| Valeur exacte de c en SI | Fondations 0 | Définition du mètre | Contexte | Présenter une valeur définie comme une mesure indépendante |
+| Postulats et référentiels inertiels | Fondations 1 | Dérivation Lorentz | Préparation de toute la suite | Omettre les hypothèses de symétrie/linéarité |
+| Composition relativiste des vitesses | Fondations 1 | Article hérité enrichi | Non nécessaire au calcul des âges | La présenter comme prérequis strict |
+| Simultanéité et synchronisation | Fondations 2 | Transformation temporelle | Jumeaux 2 | Confondre date coordonnée et lecture locale |
+| Dilatation et contraction | Fondations 2 | Transformations de Lorentz | Contexte | Présenter une contraction comme effet visuel |
+| Intervalle de Minkowski | Fondations 3 | Invariance et signature | Jumeaux 1 | Mélanger conventions de signature |
+| Ligne d'univers | Fondations 3 | Géométrie | Jumeaux 1 et 3 | Comparer des événements non communs |
+| Temps propre | Fondations 3 | Définition et intégrale | Jumeaux 1 | Limiter la formule au mouvement uniforme |
+| Maximalité inertielle | Fondations 3 / Jumeaux 1 | Preuve avec hypothèses | Jumeaux 1 et 3 | Généralisation abusive en espace-temps courbe |
+| Accélération propre | Jumeaux 3 | Accéléromètre et changement de référentiel | Jumeaux 3 | En faire une pénalité additive |
+| Signaux reçus / Doppler | Complément | Propagation et fréquence | Complément | Confondre voir, dater et mesurer |
+| Causalité / cônes | Branche avancée | Intervalle et cônes | Pas nécessaire | Étendre abusivement à la relativité générale |
+| Vitesses supraluminiques apparentes | Branche avancée | Comparaison des définitions de vitesse | Non nécessaire | Généraliser le mot « vitesse » sans qualifier le signal |
+
+## 9. Décisions restant à valider
+
+- Le titre, la promesse et le public de la série de fondations.
+- La densité de l'article 0 : intégrer un encadré historique et métrologique, ou séparer un approfondissement sur les mesures et l'éther.
+- La profondeur de la dérivation de Lorentz dans l'article 1 et les prérequis mathématiques acceptables.
+- Le niveau de détail de l'article 2 (simultanéité, dilatation, contraction).
+- La place exacte de la preuve de maximalité inertielle : article fondamental, application jumeaux ou encadré avancé.
+- Le maintien d'un parcours de quatre articles de fondation ou la scission d'un sujet trop dense après rédaction du squelette détaillé.
+- Les nouveaux slugs et le statut des anciens articles après comparaison ligne à ligne.
+- La validation documentaire des claims par Wiki Knowledge #197 et #167.
+
+## 10. Séquence de travail et critères de sortie
+
+| Phase | Travail | Sortie vérifiable | Condition de passage |
+|---|---|---|---|
+| M0 — Conservation | Inventaire texte, formules, sources, schémas et interactions | Matrice de migration (sections 3 et 7) | Tous les éléments existants ont une destination ou une décision explicite |
+| M1 — Modèle | Contrat de série/article et invariants génériques | Spécification §5 et tests pilotes | Le modèle couvre jumeaux et Karatsuba sans cas spécial |
+| M2 — Documentation | Ingestion et validation des sources | Packages documentaires Wiki #197 / #167 | Claims essentiels avec localisateurs et limites |
+| M3 — Blueprints | Squelettes détaillés des nouveaux articles et mises à jour des deux blueprints existants | Plans relus et acceptés | Dépendances fermées et aucune lacune non assumée |
+| M4 — Migration | Scission/déplacement contrôlé des articles et assets | PR de migration + matrice ancien/nouveau | Aucune perte de contenu, schéma ou lien |
+| M5 — Validation | Revue scientifique, pédagogique, éditoriale, accessibilité et rendu | Résultats distincts et commit validé | Tous les critères sont satisfaits |
+| M6 — Publication | Mise à jour des parcours, rôles, navigation et statuts | Parcours public cohérent | Validation humaine enregistrée |
+
+### Critères d'acceptation globaux
+
+- Les deux StoryBlueprints d'origine restent disponibles et leur contenu utile est intégralement réconcilié.
+- Chaque bloc de texte, formule, exemple, source, schéma, composant et interaction existant a une destination traçable.
+- Les prérequis sont distincts de l'ordre de lecture et les branches facultatives ne deviennent jamais des dépendances implicites.
+- Le parcours des fondations explique c, construit Lorentz, expose les conséquences sur l'espace-temps et définit le temps propre avant son application aux jumeaux.
+- La série des jumeaux pose le problème sans dévoiler prématurément les résultats, puis démontre le calcul et résout la réciprocité.
+- Les validations automatiques contrôlent les relations déclarées ; les validations humaines établissent la qualité réelle du contenu.
+- Les claims et preuves restent traçables dans Wiki Knowledge ; aucun registre privé n'est recopié dans Knowledge Stories.
+- Le modèle est testé sur Karatsuba avant adoption générale.
+- Aucun workflow, registre ou backlog parallèle n'est créé.
+
+**Règle de clôture :** aucune suppression de fichier, figure, schéma, source ou passage n'est autorisée sur la seule base de la nouvelle architecture. Toute suppression doit être justifiée par une redondance démontrée, une erreur vérifiée ou un retrait explicitement décidé et tracé.
