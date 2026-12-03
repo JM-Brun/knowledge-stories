@@ -682,3 +682,65 @@ Le contrôle de `package.json` confirme les commandes disponibles : `npm run che
 **Point de cohérence supplémentaire :** les libellés du rendu public ne sont pas équivalents aux rôles Atelier. Ils exposent aujourd'hui un ordre générique et ne savent pas distinguer une fondation, une application, une synthèse ou une branche. Le nouveau modèle doit porter la catégorie sémantique et, si nécessaire, un libellé de présentation séparé ; il ne faut pas faire de `seriesLabel` un substitut à `seriesRole`.
 
 **R1 reste non clôturé** tant que les règles sur les cibles externes, les trous d'ordre et les objectifs globaux n'ont pas été fixées, et tant que les tests n'ont pas démontré que le catalogue est la seule source des informations de série.
+
+
+### Complément R1 — série mono-article, cibles externes et politique d'ordre (3 décembre 2026)
+
+Ce contrôle complète l'audit des consommateurs et des frontmatters. Il s'appuie sur le code de `main`, les fichiers présents et les arbitrages déjà consignés dans les commentaires de #367.
+
+#### 1. Comportement des séries mono-article
+
+- `src/pages/atelier/index.astro` construit une section de série dès qu'au moins un article `review` y appartient. Le panneau peut donc afficher une série mono-article sans erreur ; le libellé et la progression viennent de `seriesInfo`.
+- `src/pages/atelier/[...slug].astro` n'affiche la navigation de série que si `seriesArticles.length > 1`. Un article seul reste lisible et son en-tête ne dépend pas de la navigation.
+- `src/pages/articles/[...slug].astro` applique la même condition `> 1` pour la navigation publique. Une série mono-article publiée ne produit donc pas de navigation vide ou trompeuse.
+- Le comportement de rendu est robuste, mais il ne définit pas la validité éditoriale d'une série à un article. Le validateur de métadonnées doit accepter une série temporairement mono-article ou vide lorsqu'elle est en construction, tout en pouvant signaler un avertissement éditorial non bloquant. Il ne faut pas imposer un minimum de deux articles au schéma Zod.
+
+#### 2. Cibles internes et externes
+
+Le schéma actuel de `recommendedPrerequisites` accepte des chaînes conformes à une syntaxe de slug, sans vérifier leur résolution. Cette propriété historique ne permet pas de savoir si une cible est :
+- un article du même parcours ;
+- un article d'une autre série Knowledge Stories ;
+- un concept canonique Wiki Knowledge ;
+- une connaissance externe supposée.
+
+Il serait dangereux de résoudre automatiquement toute chaîne comme un slug local : cela transformerait une recommandation non qualifiée en dépendance implicite et pourrait masquer une référence conceptuelle externe. Décision de conception recommandée pour le futur `pedagogicalPrerequisites` : chaque relation doit porter explicitement son type de cible (`article` ou `concept`), son identifiant et sa force (`required` ou `recommended`). Une cible article est résolue dans la collection Knowledge Stories ; une cible concept est vérifiée contre le contrat ou l'export consommable de Wiki Knowledge, jamais contre un registre local dupliqué. Les connaissances générales supposées doivent être déclarées comme telles plutôt que déguisées en slugs. Les références non résolues produisent un diagnostic déterministe.
+
+Les trois relations restent distinctes :
+- `recommendedPrerequisites` est conservé comme historique, sans durcir rétroactivement sa sémantique ;
+- `pedagogicalPrerequisites` devient le graphe pédagogique typé ;
+- `relatedArticles` reste une relation éditoriale. Ses cibles doivent être contrôlées comme liens (existence et statut/publication selon le contexte de rendu), mais ne créent aucune dépendance d'apprentissage.
+
+#### 3. Politique sur les rangs et les trous
+
+Les données actuellement observées sont contiguës dans les deux corpus positifs : Karatsuba 1–5 et jumeaux 0–6. Cela ne justifie pas une règle générale de contiguïté. Les décisions déjà formulées dans #367 distinguent explicitement `seriesOrder` comme ordre canonique unique, et `seriesTrack` / `seriesRole` comme qualifications ; aucun tableau d'ordre concurrent ne doit être ajouté à `seriesInfo`.
+
+Politique recommandée :
+- unicité stricte de `seriesOrder` au sein d'une série ;
+- rang entier non négatif, sans imposer que le premier rang soit 0 ou 1 ;
+- trous autorisés : ils peuvent résulter d'une branche facultative, d'un article retiré temporairement ou d'une série en construction ; le graphe des prérequis, et non la contiguïté numérique, détermine la dépendance ;
+- un trou inexpliqué dans un parcours déclaré complet produit un avertissement éditorial, pas une erreur structurelle du schéma ;
+- les branches et tracks partagent le même axe d'ordre éditorial ; les dépendances restent modélisées séparément.
+
+Cette politique préserve les ordres existants et évite qu'un réordonnancement de présentation soit interprété comme une preuve de prérequis.
+
+#### 4. Série énergie libre : état confirmé
+
+L'article `cerveau-predit-perception-energie-libre.mdx` est le seul fichier actuellement rattaché à `energie-libre-et-inference-active` : ordre 0, statut `review`, huit minutes déclarées, avec objectifs et concepts renseignés. Le fichier `sept-piles-sur-dix-vraisemblance-et-inference.mdx` n'a pas de champ `series` et appartient au domaine mathématiques ; il ne doit pas être ajouté à la série énergie libre (domaine informatique).
+
+Les six entrées de `freeEnergySeriesRoles` ne correspondent donc pas à six articles existants : cinq sont des rôles préparatoires orphelins et une seule correspond à l'article existant. Ce dictionnaire ne constitue pas un registre de contenu ni une preuve que les articles annoncés ont été rédigés. La série mono-article est rendue sans navigation de série dans les pages d'article, mais son panneau Atelier est présent.
+
+#### 5. Contrats de rendu et de test
+
+Le dépôt possède déjà deux emplacements de tests (`test/` et `tests/`) et le script `npm test` exécute `node --test`. Il n'existe donc pas de convention unique de répertoire à imposer à cette étape. Pour le futur validateur pur, choisir un emplacement cohérent avec les tests Node existants et documenter la convention retenue ; ne pas ajouter de dépendance ni de workflow dédié.
+
+Sur le commit `c8751193edcc8605a18bfff2461ee38c18a623c6` de la PR #370, les vérifications GitHub sont maintenant terminées :
+- `validate` : success ;
+- `build` : success ;
+- `deploy` : skipped (attendu pour une PR documentaire, sans publication).
+Ce résultat valide le commit documentaire, pas le contenu scientifique ni les décisions éditoriales R0.
+
+#### Sortie R1 — mise à jour
+
+L'audit du comportement des séries mono-article, des deux rendus de navigation, de la collection énergie libre et des tests existants est effectué. Les recommandations de contrat sont maintenant explicites : références typées, rangs uniques mais non nécessairement contigus, avertissements non bloquants pour les séries incomplètes, aucune validation de graphe dans le rendu.
+
+**R1 peut être considéré comme achevé sur son volet d'audit technique.** Les décisions de conception recommandées ci-dessus doivent être intégrées à l'arbitrage R0 et validées avant R2 ; elles ne sont pas encore des règles implémentées. Aucun schéma, frontmatter, article ou composant n'a été modifié.
