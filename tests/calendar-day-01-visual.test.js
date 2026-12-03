@@ -6,8 +6,8 @@ const article = readFileSync(new URL("../calendar/days/jour-01.qmd", import.meta
 const styles = readFileSync(new URL("../calendar/styles.css", import.meta.url), "utf8");
 const diagramNames = [
   "production-donnees.svg",
-  "construit-proxy-cible.svg",
   "boucle-sycophonie.svg",
+  "construit-proxy-cible.svg",
 ];
 const diagrams = diagramNames.map((name) => ({
   name,
