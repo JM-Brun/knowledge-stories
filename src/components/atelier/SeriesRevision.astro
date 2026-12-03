@@ -22,8 +22,8 @@ const steps = series.steps;
   </header>
 
   <section class="overview" aria-labelledby="overview-title">
-    <div class="section-title"><p class="eyebrow">Le fil directeur</p><h2 id="overview-title">Une progression à expliciter</h2></div>
-    <p class="overview-copy">{series.question}</p>
+    <div class="section-title"><p class="eyebrow">Le fil directeur</p><h2 id="overview-title">{series.progressionTitle}</h2></div>
+    <p class="overview-copy">{series.overview}</p>
     <ol class="progression" aria-label="Progression des étapes">
       {steps.map((step, index) => (
         <li>
@@ -54,6 +54,7 @@ const steps = series.steps;
           </li>
         ))}
       </ol>
+      {series.dependencyNote && <p class="dependency-note">{series.dependencyNote}</p>}
     </section>
   )}
 
@@ -81,7 +82,7 @@ const steps = series.steps;
           <section class="position-block"><h4>Place dans le parcours</h4><p>{step.position}</p></section>
           <section class="evidence-block"><h4>Références et statut des preuves</h4><p>{step.evidenceStatus}</p></section>
         </div>
-        {index < steps.length - 1 && <a class="next-step" href={`#step-${steps[index + 1].number}`}>Passer à l’étape suivante <span aria-hidden="true">↓</span></a>}
+        {index < steps.length - 1 && <a class="next-step" href={`#step-${steps[index + 1]?.number}`}>Passer à l’étape suivante <span aria-hidden="true">↓</span></a>}
       </article>
     ))}
   </section>
@@ -128,6 +129,7 @@ const steps = series.steps;
   .dependency-path { display: inline-flex; gap: .55rem; align-items: center; color: var(--ink); font: 600 .85rem var(--mono); }
   .dependency-path span { color: var(--accent); }
   .dependency-kind { margin-left: .7rem; color: var(--accent); font: .62rem var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+  .dependency-note { color: var(--muted); font-size: .8rem; line-height: 1.6; }
   .dependency-list p { margin: .55rem 0 0; color: #625f56; font-size: .8rem; line-height: 1.6; }
   .step-card { margin: 2rem 0 3rem; border: 1px solid var(--line); background: #fbf9f3; scroll-margin-top: 1.5rem; }
   .step-heading { display: flex; align-items: flex-start; gap: 1rem; padding: 1.5rem clamp(1rem, 3vw, 2rem); border-bottom: 1px solid var(--line); background: #efebe1; }
