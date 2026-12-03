@@ -21,14 +21,16 @@ test("published day 1 title and description match the canonical manifest", () =>
   assert.match(englishCalendarDoors, /What the Numbers Cannot See/);
 });
 
-test("the story explains Nguyen's three filters without presenting them as a universal taxonomy", () => {
-  assert.match(day, /décontextualiser les observations/);
-  assert.match(day, /Les catégories rendent les situations comptables/);
-  assert.match(day, /Un indicateur rend une dimension comparable/);
+test("the story distinguishes Nguyen's representation filters from downstream metric use", () => {
+  assert.match(day, /Décontextualiser les observations/);
+  // Keep the representation operation distinct from the downstream institutional use of a metric.
+  assert.match(day, /Une catégorie organise les observations ; une métrique sélectionne ensuite une propriété à mesurer/);
+  assert.match(day, /métrique devient la définition opérationnelle du succès/);
   assert.match(day, /pas une taxonomie formelle proposée telle quelle par l'auteur/);
   assert.match(day, /objectivité mécanique/);
   assert.match(day, /classification/);
   assert.match(day, /value capture/);
+  assert.match(day, /17 min de lecture/);
 });
 
 test("the model example distinguishes construct, observed variable, proxy and target", () => {
@@ -42,6 +44,9 @@ test("the model example distinguishes construct, observed variable, proxy and ta
 
 test("the article preserves source attribution and links to the companion workshop", () => {
   assert.ok(day.includes("https://issues.org/limits-of-data-nguyen/"));
+  assert.match(day, /Filiation intellectuelle — C\. Thi Nguyen/);
+  assert.match(day, /Cette histoire reprend et réorganise plusieurs arguments centraux/);
+  assert.match(day, /elles peuvent chercher sincèrement à bien faire/);
   assert.ok(day.includes("https://doi.org/10.1111/phc3.12760"));
   assert.match(day, /atelier 01 — Auditer un indicateur/);
   assert.match(day, /jour-02\.html/);

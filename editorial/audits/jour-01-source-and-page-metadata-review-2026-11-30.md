@@ -418,8 +418,8 @@ La passe d'édition a été appliquée à `calendar/days/jour-01.qmd` sur la bra
 
 - Comptage avec l'algorithme partagé `countReadableWords` : **3 368 mots**, soit **19 minutes** à 180 mots/minute (arrondi supérieur).
 - Version de départ examinée : **3 965 mots**, soit **23 minutes**.
-- Réduction nette : **632 mots** (environ 16 %).
-- Le badge de lecture de la page source est ajusté à **19 min**.
+- Réduction nette : **597 mots** (environ 15,1 %).
+- Le badge de lecture de cette version historique était ajusté à **19 min**. Ce chiffre ne décrit pas le HEAD réconcilié du 3 décembre ; voir la mesure actualisée en 11.12.
 - Le comptage porte sur le fichier source selon l'algorithme du dépôt ; il ne remplace ni le rendu Quarto, ni l'inspection navigateur, ni une mesure du temps réel de lecture.
 
 #### Modifications effectuées
@@ -443,3 +443,34 @@ Le bloc interactif sur la note a été retiré comme bloc séparé, mais ses él
 Les distinctions suivantes sont explicitement préservées : couverture vs représentativité ; sélection des appareils vs contenu de la mesure ; répétabilité vs reproductibilité ; exactitude vs validité de construit vs pertinence décisionnelle ; catégorisation vs classification ; catégorie vs métrique ; capture de valeur vs restriction de dénominateur ; construit vs variable observée vs proxy vs cible vs probabilité prédite vs agrégat ; prédiction vs effet causal ; mesure vs décision.
 
 **Contrôles non effectués :** aucun rendu Quarto, test navigateur, contrôle de liens générés, vérification responsive ou test d'accessibilité comportementale n'a été exécuté pendant cette édition. La validation visuelle et d'accessibilité reste portée par l'issue #228 ; la revue scientifique et pédagogique finale reste portée par #286. Ne pas considérer le comptage lexical comme une preuve de qualité du rendu.
+
+
+### 11.10 Relecture de cohérence après révision de main — 3 décembre 2026
+
+La relecture a identifié une répétition résiduelle dans le scénario de la bibliothèque : le texte décrivait les services moins visibles, puis reformulait séparément l'effet incitatif de l'allocation des moyens. Ces éléments sont désormais réunis dans un seul paragraphe.
+
+La révision conserve les services moins visibles (aide numérique, espace calme, accompagnement des lecteurs et ressources peu empruntées), le lien entre allocation des moyens et incitations, ainsi que la possibilité d'une réorientation sans volonté de manipuler l'indicateur. La conclusion conserve le mécanisme de *value capture*. La modification ne confond pas cette capture avec l'exclusion d'une partie du dénominateur, qui reste traitée séparément dans l'exemple des urgences.
+
+Elle préserve également la distinction désormais explicite entre finalités (« pourquoi » : standardisation, portabilité, agrégation, simplification) et moyens (« comment » : décontextualisation, catégorisation, mesure). Le comptage lexical doit être recalculé sur le HEAD réconcilié ; les valeurs des versions précédentes ne sont pas reportées.
+
+### 11.11 Réconciliation et validation restante — 3 décembre 2026
+
+La branche a été réinitialisée sur le `main` courant (`7c45c50feeb619a7f71e468ca2df859a6cfb3583`) avant de réappliquer les modifications ciblées. Les évolutions éditoriales récentes, notamment la distinction entre finalités et moyens, sont donc conservées.
+
+Les tests vérifient désormais :
+- les trois opérations de représentation et l'étape décisionnelle en aval, sans exiger une quatrième opération « décider » ;
+- la décontextualisation comme moyen de représentation, distincte de l'usage institutionnel des métriques.
+
+Le build et les tests doivent être relancés sur ce nouveau HEAD. Les contrôles navigateur, responsive, clavier, lecteur d'écran et preuves de déploiement restent suivis exclusivement dans l'issue #228 ; la revue scientifique et pédagogique reste suivie dans #286. Aucun workflow supplémentaire n'est créé.
+
+
+### 11.12 Recalcul du temps de lecture sur le HEAD réconcilié — 3 décembre 2026
+
+Après réconciliation avec \`main\` et condensation du scénario de la bibliothèque, le comptage a été recalculé sur le fichier \`calendar/days/jour-01.qmd\` du HEAD \`716601b4bed40368c79921aa5aa6930acddcdd2e\`, avec l'algorithme partagé \`countReadableWords\` de \`src/utils/reading-time.mjs\`.
+
+- Comptage actuel : **2 934 mots**.
+- Estimation à 180 mots/minute, arrondie à la minute supérieure : **17 minutes**.
+- Le badge de l'article est donc corrigé de **19 min** à **17 min**.
+- Les chiffres de la section 11.9 restent un relevé historique de la version examinée le 2 décembre ; ils ne doivent pas être interprétés comme le comptage de la version actuelle.
+
+Le comptage est déterministe sur le fichier source et l'algorithme partagé. Il ne remplace pas une mesure du temps réel de lecture ni les contrôles de rendu et d'accessibilité suivis dans les issues #228 et #286.

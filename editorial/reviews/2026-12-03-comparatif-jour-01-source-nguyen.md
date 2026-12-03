@@ -78,10 +78,10 @@ Les exemples de financement artistique par ventes de billets, mesure historique 
 
 1. Ne jamais présenter les scénarios construits comme des observations empiriques.
 2. Ne pas attribuer à Nguyen les ajouts sur le proxy, la cible d'apprentissage, la fuite de données ou l'inférence causale.
-3. Conserver une référence directe à Yoshimura, Krebs & Ratti pour les chiffres et le protocole du Louvre.
+3. Conserver une référence directe à Yoshimura, Krebs & Ratti pour les chiffres et le protocole du Louvre. La rationalisation a volontairement retiré les durées détaillées (19 min 03 s, 16 min 29 s, environ 3 min 14 s) et le volume de 80 693 appareils ; le taux de couverture estimé de 8,2 % et les deux limites distinctes (sélection des appareils détectables / contenu de la mesure) restent dans le texte. Ne réintroduire les chiffres détaillés que si leur fonction pédagogique est jugée supérieure au coût de lecture.
 4. Le seuil d'alcoolémie est bien un exemple de Nguyen ; distinguer systématiquement la mesure instrumentale et la règle juridique.
 5. Le résumé en trois opérations est une organisation pédagogique de la page, pas une taxonomie explicitement formulée par Nguyen.
-6. La page doit rester une progression autonome : la comparaison avec la source sert la traçabilité éditoriale, elle ne doit pas être ajoutée au corps public si elle alourdit le parcours.
+6. La page doit rester une progression autonome : conserver dans le corps public une mention courte et visible de la filiation intellectuelle principale, ainsi que la distinction entre reprise, adaptation et apports propres. Le comparatif détaillé reste un document éditorial interne ; ne pas le transposer dans l'article.
 
 # Références
 
