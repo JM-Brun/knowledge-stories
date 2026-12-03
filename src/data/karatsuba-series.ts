@@ -21,7 +21,7 @@ export const karatsubaSeries: SeriesRevisionData = {
   ],
   steps: [
     {
-      number: "01", slug: "karatsuba-multiplication", title: "Karatsuba : trois produits au lieu de quatre",
+      number: "01", slug: "karatsuba-multiplication", articleSlug: "karatsuba-multiplication", title: "Karatsuba : trois produits au lieu de quatre",
       question: "Comment calculer le produit de deux grands entiers avec trois multiplications récursives au lieu de quatre ?",
       idea: "En séparant chaque entier en deux blocs et en réorganisant le produit, le terme croisé se déduit d'un troisième produit. Le gain récursif vient de cette réduction du nombre de sous-produits, au prix d'additions et de soustractions supplémentaires.",
       notions: [["Découpage en blocs", "Écrire x = aB + b et y = cB + d, avec B choisi selon la taille des opérandes."], ["Terme croisé", "Le terme ad + bc se reconstruit à partir de (a+b)(c+d) − ac − bd."], ["Récursion", "Appliquer la même idée aux sous-produits jusqu'au cas de base."]],
@@ -33,7 +33,7 @@ export const karatsubaSeries: SeriesRevisionData = {
       position: "Entrée du parcours. Elle construit le mécanisme dont l'étape suivante formalise le coût."
     },
     {
-      number: "02", slug: "complexite-multiplication-karatsuba", title: "Analyser la complexité de Karatsuba",
+      number: "02", slug: "complexite-multiplication-karatsuba", articleSlug: "complexite-multiplication-karatsuba", title: "Analyser la complexité de Karatsuba",
       question: "Pourquoi trois sous-problèmes de taille moitié conduisent-ils à une complexité sous-quadratique ?",
       idea: "La récurrence sépare le coût des trois appels récursifs du travail linéaire de découpage et de recomposition. Dans le modèle équilibré, le théorème maître donne l'exposant log₂3.",
       notions: [["Récurrence", "Équation décrivant le coût d'un problème en fonction de sous-problèmes plus petits."], ["Arbre de récursion", "Représentation du nombre et de la taille des appels à chaque niveau."], ["Théorème maître", "Outil de résolution de certaines récurrences aT(n/b) + f(n)."]],
@@ -45,7 +45,7 @@ export const karatsubaSeries: SeriesRevisionData = {
       position: "Étape d'analyse. Elle explique le gain de Karatsuba et prépare la comparaison avec des méthodes qui réduisent autrement le nombre de produits."
     },
     {
-      number: "03", slug: "multiplication-rapide-et-preuves-2026", title: "Toom–Cook : évaluer et interpoler",
+      number: "03", slug: "multiplication-rapide-et-preuves-2026", articleSlug: "multiplication-rapide-et-preuves-2026", title: "Toom–Cook : évaluer et interpoler",
       question: "Comment remplacer une multiplication de grands blocs par des évaluations, des multiplications ponctuelles et une interpolation ?",
       idea: "On représente les blocs comme coefficients de polynômes. Le produit est reconstruit à partir d'un nombre suffisant d'évaluations. Karatsuba apparaît comme un cas simple de cette famille évaluation-interpolation.",
       notions: [["Évaluation", "Remplacer un polynôme par sa valeur en un point."], ["Interpolation", "Reconstruire un polynôme de degré borné à partir de valeurs en suffisamment de points distincts."], ["Toom–Cook", "Famille d'algorithmes qui découpe les opérandes puis applique évaluation, produits ponctuels et interpolation."]],
@@ -57,7 +57,7 @@ export const karatsubaSeries: SeriesRevisionData = {
       position: "Généralisation algébrique. Elle prépare le passage de la multiplication de blocs à la convolution rapide."
     },
     {
-      number: "04", slug: "multiplication-fft-convolution-2026", title: "FFT : accélérer la convolution",
+      number: "04", slug: "multiplication-fft-convolution-2026", articleSlug: "multiplication-fft-convolution-2026", title: "FFT : accélérer la convolution",
       question: "Pourquoi transformer une multiplication de polynômes en convolution, puis utiliser une transformée de Fourier rapide ?",
       idea: "Les coefficients du produit de deux polynômes sont une convolution. La transformée de Fourier convertit cette convolution en produits terme à terme ; une transformée inverse restitue les coefficients.",
       notions: [["Convolution linéaire", "Combinaison des coefficients qui produit les coefficients du produit polynomial."], ["Convolution circulaire", "Convolution périodique calculée par une DFT ; elle doit être distinguée de la convolution linéaire."], ["FFT / NTT", "Transformées rapides sur les complexes ou dans des structures algébriques adaptées aux calculs exacts."]],
@@ -69,7 +69,7 @@ export const karatsubaSeries: SeriesRevisionData = {
       position: "Étape avancée du parcours principal : elle montre comment la multiplication rapide rejoint les algorithmes de convolution quasi-linéaires."
     },
     {
-      number: "05", slug: "frontiere-theorique-multiplication-entiere-2026", title: "La frontière théorique de la multiplication entière",
+      number: "05", slug: "frontiere-theorique-multiplication-entiere-2026", articleSlug: "frontiere-theorique-multiplication-entiere-2026", title: "La frontière théorique de la multiplication entière",
       question: "Jusqu'où peut-on réduire la complexité asymptotique de la multiplication entière, et que signifie exactement un résultat de borne ou de preuve ?",
       idea: "Les résultats récents doivent être lus avec leur modèle de calcul, leur énoncé exact et leur statut de preuve. Une borne asymptotique ne décrit ni directement les performances pratiques ni une implémentation disponible.",
       notions: [["Modèle de calcul", "Ensemble des opérations et ressources autorisées dans l'énoncé."], ["Borne asymptotique", "Limite supérieure ou inférieure portant sur une famille de problèmes et un modèle définis."], ["Statut de preuve", "Distinction entre résultat publié, prépublication, formalisation et implémentation."]],
