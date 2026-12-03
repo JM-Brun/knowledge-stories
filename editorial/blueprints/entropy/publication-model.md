@@ -95,3 +95,16 @@ La publication anticipée des squelettes ne signifie pas que les claims non vér
 6. Vérifier la cohérence entre chaque article développé et sa fiche de révision ; mettre à jour les deux en cas de changement justifié.
 
 Les exercices et flashcards restent des dérivés facultatifs, après stabilisation des articles.
+
+
+## Porte de validation obligatoire avant toute rédaction
+
+**La rédaction des articles est bloquée jusqu'à la validation formelle de la modélisation complète de la série.**
+
+La validation est globale et porte simultanément sur la synthèse, la carte de progression, les cinq fiches, les dépendances, les objectifs, le périmètre, les preuves, les hypothèses, les limites et l'anti-duplication. Une fiche isolée validée, un blueprint terminé, la publication de la vue de révision ou la fusion d'une PR ne vaut pas validation globale.
+
+Avant cette décision, le travail autorisé concerne exclusivement la modélisation, la recherche et la vérification des preuves, les représentations de révision et leur revue. Il ne faut commencer ni brouillon narratif d'article, ni rédaction d'une section d'article.
+
+Le déblocage exige une décision explicite d'acceptation de l'ensemble par revue scientifique, éditoriale et pédagogique. Toute modification substantielle ultérieure de la modélisation impose de réexaminer les éléments affectés et, si nécessaire, de suspendre à nouveau la rédaction.
+
+**État au 2026-12-03 : BLOQUÉ.** Les cinq StoryBlueprints restent provisoires ; la modélisation complète n'est ni validée ni publiée.
