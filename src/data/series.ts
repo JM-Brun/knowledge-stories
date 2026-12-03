@@ -39,12 +39,7 @@ const karatsubaSeriesRoles: Record<string, string> = {
 };
 
 const freeEnergySeriesRoles: Record<string, string> = {
-  "cerveau-predit-perception-energie-libre": "Comprendre la surprise",
-  "energie-libre-intuition-et-surprise": "Comprendre la surprise",
-  "energie-libre-borne-variationnelle": "Dériver la borne variationnelle",
-  "inference-perception-apprentissage": "Relier perception et apprentissage",
-  "inference-active-choisir-ses-observations": "Passer de l’inférence à l’action",
-  "principe-energie-libre-limites-et-tests": "Examiner les limites",
+  "cerveau-predit-perception-energie-libre": "Socle probabiliste · surprise et borne variationnelle",
 };
 
 const twinSeriesRoles: Record<string, string> = {
