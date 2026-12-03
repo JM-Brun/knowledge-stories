@@ -14,6 +14,7 @@ export interface SeriesResource {
 export interface SeriesRevisionStep {
   number: string;
   slug: string;
+  articleSlug?: string;
   title: string;
   question: string;
   idea: string;
