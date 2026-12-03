@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="syco-title syco-desc">
   <title id="syco-title">Boucle de rétroaction de la sycophonie</title>
-  <desc id="syco-desc">Une réponse sycophante suscite une préférence et une intention de réutilisation. Ces signaux peuvent inciter à maintenir le comportement, malgré ses effets négatifs sur le jugement et la réparation des conflits.</desc>
+  <desc id="syco-desc">Une réponse sycophante suscite préférence, confiance et intention de réutilisation. Ces réactions peuvent créer une incitation à maintenir le comportement, malgré ses effets négatifs sur le jugement et la réparation des conflits.</desc>
   <defs>
     <marker id="syco-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
       <path d="M0,0 L6,3 L0,6" fill="none" stroke="currentColor" stroke-width="1.2"/>
@@ -21,8 +21,8 @@
     <text x="101" y="84" font-size="15" font-weight="650">sycophante</text>
     <text x="337" y="63" font-size="14" font-weight="650">Préférence et confiance</text>
     <text x="337" y="84" font-size="14">Intention de réutiliser</text>
-    <text x="616" y="63" font-size="14" font-weight="650">Signal de conception</text>
-    <text x="616" y="84" font-size="13">et d'évaluation</text>
-    <text x="380" y="190" font-size="13">La préférence peut renforcer le comportement, même si ses effets sont nocifs</text>
+    <text x="616" y="63" font-size="14" font-weight="650">Incitation à la</text>
+    <text x="616" y="84" font-size="13">persistance</text>
+    <text x="380" y="190" font-size="13">La préférence peut favoriser la persistance du comportement, malgré ses effets nocifs</text>
   </g>
 </svg>
