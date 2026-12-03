@@ -48,6 +48,8 @@ Le blueprint existant contient huit étapes et ne doit pas être réduit à quat
 
 **Pourquoi cet ordre ?** Il définit d'abord la grandeur réellement comparée (temps propre), puis résout le piège de datation distante (simultanéité), puis synthétise l'asymétrie globale. Les articles 1 et 2 sont des applications : ils ne redéfinissent pas intégralement les fondations.
 
+**Écart assumé avec le blueprint actuel :** celui-ci propose aujourd'hui entrée → fondations → simultanéité → asymétrie → temps propre, et place la composition des vitesses en branche facultative. La nouvelle formule déplace la composition dans les fondations (sans en faire un prérequis strict du paradoxe), place l'application du temps propre avant l'application de la simultanéité, puis réserve l'asymétrie à la synthèse. Cette réorganisation est motivée par la question « quelle grandeur compare-t-on ? » : le lecteur doit savoir ce qu'est le temps propre avant de suivre le calcul des âges. Les deux blueprints restent inchangés jusqu'à validation de cette progression.
+
 Branches :
 - Doppler/signaux reçus : complément observationnel, non prérequis au temps propre.
 - Trois voyageurs : extension après le cas à deux trajectoires.
