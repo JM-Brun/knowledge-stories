@@ -279,6 +279,26 @@ Cet exemple est un contrat conceptuel, pas un frontmatter à copier tel quel : l
 7. Déprécier les anciens champs seulement après migration complète et preuve d'absence de consommateurs.
 8. Ne pas créer de workflow CI ou d'Action par concept, article ou série. Réutiliser les procédures et validations existantes.
 
+### 5.6 Test de généralité — série Karatsuba
+
+Le pilote Karatsuba confirme que le contrat ne doit pas être construit autour de la physique. Les frontmatters actuels fournissent déjà des objectifs observables et des dépendances d'articles :
+
+| Article | Objectifs déjà déclarés | Prérequis actuels | Rôle éditorial à projeter |
+|---|---|---|---|
+| `karatsuba-multiplication` | Décomposition en blocs, identité à trois produits, exemple complet, distinction mécanisme/complexité | Aucun | Fondation / mécanisme |
+| `complexite-multiplication-karatsuba` | Récurrence, preuve asymptotique, tailles exactes et coût par niveau | `karatsuba-multiplication` | Développement / analyse |
+| `multiplication-rapide-et-preuves-2026` | Représentation polynomiale, évaluation-interpolation, divisions exactes, généralisation Toom–Cook | Karatsuba et complexité | Généralisation / application |
+| `multiplication-fft-convolution-2026` | Produit de polynômes, convolution, FFT, zéro-padding, calcul exact | Toom–Cook | Changement d'échelle / application |
+| `frontiere-theorique-multiplication-entiere-2026` | Modèles de calcul, bornes, niveaux de preuve, limites pratiques | Toom–Cook et FFT | Approfondissement théorique facultatif |
+
+Constats utiles pour éprouver le nouveau modèle :
+- Le premier article référence déjà le concept canonique `multiplication-de-karatsuba`; les articles ultérieurs ont parfois `concepts: []` malgré des notions substantielles. Le validateur ne doit pas inventer les concepts manquants : il doit signaler une couverture conceptuelle à qualifier lors de la revue.
+- `recommendedPrerequisites` est déjà utilisé pour des dépendances entre articles, mais son nom ne distingue pas un prérequis indispensable d'une recommandation. La migration vers `pedagogicalPrerequisites` doit conserver les liens existants et demander une qualification humaine de leur nécessité.
+- Le rôle du dernier article est actuellement codé dans `src/data/series.ts` comme approfondissement facultatif ; le futur `seriesRole` et `seriesTrack` doivent le représenter dans les métadonnées de l'article, sans créer une seconde liste de rôles.
+- Les objectifs globaux de la série doivent couvrir le mécanisme, l'analyse de complexité, les généralisations algorithmiques et l'évaluation critique des résultats ; les objectifs par article existants peuvent être réutilisés puis reliés à ces objectifs globaux.
+
+Ce pilote est un **test de contrat**, pas une migration décidée de Karatsuba dans cette PR. Il permet de vérifier que les champs et invariants restent génériques, notamment pour les articles dont les concepts canoniques ne sont pas encore reliés.
+
 ## 6. Diagrammes de référence
 
 ### 6.1 Architecture des responsabilités
