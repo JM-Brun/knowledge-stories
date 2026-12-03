@@ -49,6 +49,8 @@ Trois opérations structurent la transformation du réel en données ; leurs ré
 </div>
 </div>
 
+Cette grille en trois opérations est une synthèse pédagogique des mécanismes décrits par Nguyen, pas une taxonomie formelle proposée telle quelle par l'auteur.
+
 ## Que révèle un temps de présence ? {#exemple-engagement}
 
 L'étude de Yoshimura, Krebs et Ratti utilise huit capteurs Bluetooth dans l'aile Denon du Louvre. Les appareils détectés servent à estimer les déplacements et les temps de présence des visiteurs ; ils ne permettent pas d'identifier directement une personne ni de savoir ce qu'elle regarde. Une présence prolongée près de la Victoire de Samothrace peut correspondre à l'observation de la sculpture, mais aussi à une pause sur les marches voisines. Près du guichet, elle peut simplement traduire une attente. **La durée décrit donc une présence dans une zone, pas l'attention portée à l'œuvre ni son appréciation esthétique.** ([Yoshimura, Krebs & Ratti](https://doi.org/10.1109/MPRV.2017.33)).
@@ -83,7 +85,7 @@ Cette collecte ne concernait en outre qu'une fraction des visiteurs : les auteur
 
 Les institutions structurent les observations pour comparer des cas, répartir des ressources et rendre compte de leurs décisions. Une note se compare plus facilement qu'un commentaire ; un taux s'agrège et se suit dans le temps. Ces formats communs facilitent la coordination, mais peuvent reléguer les dimensions difficiles à quantifier. Une politique de santé peut ainsi suivre les infarctus et l'espérance de vie sans rendre aussi visibles le plaisir de manger, les traditions culinaires ou les liens sociaux associés aux repas. De même, un calcul coût-bénéfice saisit plus facilement les gains de circulation d'un échangeur que la perte d'un paysage, le bruit subi par les riverains ou la coupure d'un quartier. Ce qui résiste à la mesure risque alors de peser moins dans la décision. ([Nguyen, « The Limits of Data »](https://issues.org/limits-of-data-nguyen/))
 
-La portabilité suppose une décontextualisation : une observation peut circuler séparément des informations nécessaires à son interprétation. Deux notes identiques peuvent recouvrir des situations différentes ; la note permet de comparer les résultats d'une épreuve commune, mais ne conserve généralement ni les objectifs propres à l'étudiant, ni les commentaires détaillés, ni le contexte de production. Elle ne résume pas davantage la compréhension, la créativité ou les conditions de travail : son usage doit rester lié à une décision précise et être accompagné des informations pertinentes.
+Décontextualiser les observations permet de les faire circuler séparément des informations nécessaires à leur interprétation. Deux notes identiques peuvent recouvrir des situations différentes ; la note permet de comparer les résultats d'une épreuve commune, mais ne conserve généralement ni les objectifs propres à l'étudiant, ni les commentaires détaillés, ni le contexte de production. Elle ne résume pas davantage la compréhension, la créativité ou les conditions de travail : son usage doit rester lié à une décision précise et être accompagné des informations pertinentes.
 
 Cette simplification est le prix d'une forme commune : une appréciation détaillée conserve davantage de singularités, mais circule et s'agrège moins facilement. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
