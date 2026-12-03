@@ -1660,3 +1660,134 @@ main.content, #quarto-content main { max-width: 76rem; }
     font-size: 2.8rem;
   }
 }
+
+/* Jour 1 — final visual calibration.
+   Prose remains at a comfortable reading measure; diagrams use the page
+   column so their labels are not reduced to the width of the text column. */
+#quarto-content:has(.story-meta) {
+  --story-body-size: 1.075rem;
+  --story-body-leading: 1.78;
+}
+#quarto-content:has(.story-meta) .quarto-title-block {
+  max-width: 82rem;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+#quarto-content:has(.story-meta) .quarto-title-block .title {
+  max-width: 19ch;
+  font-size: clamp(2.35rem, 4.2vw, 3.8rem);
+  line-height: 1.06;
+  letter-spacing: -.035em;
+}
+#quarto-content:has(.story-meta) .quarto-title-block .subtitle {
+  max-width: 58ch;
+  font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+  line-height: 1.5;
+}
+#quarto-content:has(.story-meta) main.content > p,
+#quarto-content:has(.story-meta) main.content > ul,
+#quarto-content:has(.story-meta) main.content > ol,
+#quarto-content:has(.story-meta) main.content > blockquote {
+  max-width: 72ch;
+}
+#quarto-content:has(.story-meta) main.content > p {
+  font-size: var(--story-body-size);
+  line-height: var(--story-body-leading);
+}
+#quarto-content:has(.story-meta) main.content > h2 {
+  max-width: 34ch;
+  font-size: clamp(1.55rem, 2.15vw, 1.95rem);
+  line-height: 1.22;
+  margin-top: clamp(2.6rem, 4vw, 3.6rem);
+}
+#quarto-content:has(.story-meta) main.content > h3 {
+  font-size: clamp(1.18rem, 1.4vw, 1.35rem);
+  line-height: 1.3;
+}
+#quarto-content:has(.story-meta) .story-meta span {
+  font-size: .72rem;
+  line-height: 1.45;
+}
+#quarto-content:has(.story-meta) .story-promise {
+  max-width: 78ch;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+#quarto-content:has(.story-meta) .story-promise > strong {
+  font-size: clamp(1.12rem, 1.5vw, 1.32rem);
+  line-height: 1.48;
+}
+#quarto-content:has(.story-meta) .story-promise p {
+  font-size: 1rem;
+  line-height: 1.72;
+}
+#quarto-content:has(.story-meta) .story-question p {
+  font-size: clamp(1.02rem, 1.3vw, 1.18rem);
+  line-height: 1.55;
+}
+#quarto-content:has(.story-meta) .story-insight {
+  max-width: 78rem;
+}
+#quarto-content:has(.story-meta) .insight-pair p {
+  font-size: .94rem;
+  line-height: 1.62;
+}
+#quarto-content:has(.story-meta) main.content figure.knowledge-diagram {
+  grid-column: page;
+  width: 100%;
+  max-width: 88rem;
+  margin: 2rem auto 2.25rem;
+  padding: clamp(.85rem, 1.7vw, 1.35rem);
+  overflow: hidden;
+}
+#quarto-content:has(.story-meta) figure.knowledge-diagram .diagram-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .5rem;
+  background: #fff;
+}
+#quarto-content:has(.story-meta) figure.knowledge-diagram .diagram-scroll img {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+}
+#quarto-content:has(.story-meta) figure.knowledge-diagram figcaption {
+  max-width: 90ch;
+  margin: .9rem auto .1rem;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+#quarto-content:has(.story-meta) main.content figure:not(.knowledge-diagram) figcaption {
+  font-size: .86rem;
+  line-height: 1.58;
+}
+@media (max-width: 900px) {
+  #quarto-content:has(.story-meta) main.content figure.knowledge-diagram {
+    grid-column: body;
+  }
+}
+@media (max-width: 700px) {
+  #quarto-content:has(.story-meta) main.content > p {
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+  #quarto-content:has(.story-meta) main.content > h2 {
+    font-size: 1.5rem;
+  }
+  #quarto-content:has(.story-meta) figure.knowledge-diagram .diagram-scroll img {
+    width: 1000px;
+    min-width: 1000px;
+  }
+  #quarto-content:has(.story-meta) figure.knowledge-diagram {
+    margin-inline: 0;
+  }
+}
+@media (max-width: 420px) {
+  #quarto-content:has(.story-meta) .quarto-title-block .title {
+    font-size: clamp(2.15rem, 9vw, 2.65rem);
+  }
+  #quarto-content:has(.story-meta) .story-meta span {
+    font-size: .68rem;
+  }
+}

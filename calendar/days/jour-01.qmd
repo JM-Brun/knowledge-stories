@@ -110,7 +110,7 @@ Décontextualiser les observations permet de les faire circuler séparément des
 
 Cette simplification est le prix d'une forme commune : elle facilite le classement et la comparaison, mais ne conserve pas toutes les conditions d'usage propres à chaque foyer.
 
-<figure class="knowledge-diagram">
+<figure class="knowledge-diagram column-page">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : étapes de production des données">
 <img src="../assets/jour-01/production-donnees.svg" alt="Schéma du passage des situations locales aux données portables, catégories, métriques, agrégats et décisions, avec une boucle de rétroaction."></div>
 <figcaption>Schéma de lecture, pas pipeline universel : les trois opérations peuvent intervenir à différents moments et se renforcer mutuellement. Les décisions peuvent ensuite modifier les pratiques et les données observées.</figcaption>
