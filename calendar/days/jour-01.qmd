@@ -16,6 +16,10 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 <p>Mesurer rend certains aspects du réel visibles, comparables et discutables. Mais la collecte de données ne consiste pas seulement à filtrer des informations déjà disponibles. Dans le processus de **dataification** — la transformation de phénomènes, d'activités et de situations du monde réel en données — il faut définir un périmètre d'observation, choisir ce qui sera enregistré, fixer des catégories et déterminer les usages possibles. Cette transformation produit une représentation exploitable d'une réalité complexe, mais certaines de ses dimensions ne seront ni enregistrées ni consultables dans le jeu de données. Même exactes et soigneusement traitées, les données ne constituent donc ni un miroir neutre ni une description exhaustive du phénomène.</p>
 </div>
 
+> **Filiation intellectuelle — C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), *Issues in Science and Technology*, vol. XL, no 2, hiver 2024.**
+>
+> Cette histoire reprend et réorganise plusieurs arguments centraux de cet essai. Elle les transforme en un parcours pédagogique orienté vers l'analyse de données et le machine learning, avec des exemples empiriques complémentaires et des scénarios construits signalés comme tels. Les références propres à ces apports figurent dans les sections concernées et dans les sources.
+
 <div class="story-question">
 <span class="story-question-mark" aria-hidden="true">?</span>
 <div>
