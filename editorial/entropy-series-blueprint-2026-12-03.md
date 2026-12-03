@@ -86,7 +86,9 @@ Une flèche représente ici une dépendance pédagogique, pas nécessairement un
   \[
   \Delta H=H(\text{parent})-\frac{n_L}{n}H(L)-\frac{n_R}{n}H(R).
   \]
-  Le gain d'information est la réduction pondérée d'entropie ; pour un split catégoriel, il s'écrit aussi \(I(Y;A)=H(Y)-H(Y\mid A)\). Présenter cela comme une application de Shannon, pas comme une nouvelle entropie.
+  Le gain d'information est la réduction pondérée d'entropie ; si \(S\) désigne la branche issue du split, il s'écrit \(I(Y;S)=H(Y)-H(Y\mid S)\). Présenter cela comme une application de Shannon, pas comme une nouvelle entropie.
+- **Exemple à réutiliser plutôt qu'en inventer un nouveau :** reprendre un nœud de 10 observations (6 A, 4 B) et les deux partitions déjà définies dans l'exemple de comparaison des critères. L'entropie du parent vaut environ 0,971 bit. Les entropies pondérées des enfants valent environ 0,846 bit pour la première partition (gain ≈ 0,125 bit) et 0,361 bit pour la seconde (gain ≈ 0,610 bit). Les valeurs illustrent le calcul sur l'échantillon ; elles ne démontrent pas une meilleure généralisation.
+
 - **Lien avec la forêt :** un random forest entraîne plusieurs arbres ; le critère d'entropie, lorsqu'il est choisi, intervient localement dans la sélection des splits de chaque arbre. Il ne mesure pas l'entropie globale de la forêt et n'est pas le mécanisme d'agrégation des arbres.
 - **Confusions :** surprise d'une issue ≠ entropie moyenne ; forte entropie ≠ information utile dans tous les contextes ; impureté d'un nœud ≠ erreur de classification ni performance de généralisation.
 - **Source Devoteam :** à conserver comme ressource secondaire d'accroche, pas comme autorité scientifique. Son rapprochement avec le « désordre thermodynamique » ne doit pas être repris ; sa description de Gini comme focalisé sur la classe majoritaire est trop réductrice. Corriger la formulation « entropie globale des feuilles » en réduction locale pondérée de l'impureté au split courant. Les formules et le comportement de l'implémentation doivent être contrôlés sur la documentation scikit-learn et le concept canonique Wiki Knowledge.
