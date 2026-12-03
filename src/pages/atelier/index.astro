@@ -77,6 +77,15 @@ const themesFor = (domain: Domain) => [...new Set(
         </div>
         <a class="blueprint-link" href={`${baseUrl}atelier/jumeaux/`}>Consulter le squelette <span aria-hidden="true">↗</span></a>
       </article>
+      <article class="blueprint-panel">
+        <div class="blueprint-copy">
+          <p class="series-kicker">Dossier incomplet · 1 article disponible</p>
+          <h2>Énergie libre et inférence active</h2>
+          <p>Le socle probabiliste est rédigé. Quatre directions sont annoncées pour la suite, mais restent à construire et à sourcer.</p>
+          <span class="blueprint-status">État des lieux éditorial · Parcours non validé</span>
+        </div>
+        <a class="blueprint-link" href={`${baseUrl}atelier/energie-libre/`}>Consulter le squelette <span aria-hidden="true">↗</span></a>
+      </article>
     </section>
 
     {articles.length > 0 ? (
@@ -167,7 +176,9 @@ const themesFor = (domain: Domain) => [...new Set(
   .blueprint-link { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 1.2rem; padding: .8rem 1rem; border: 1px solid #315b45; border-radius: .35rem; color: #315b45; background: #fffdf8; font: 600 .76rem/1.4 "DM Sans", sans-serif; text-decoration: none; }
   .blueprint-link:hover { color: #fffdf8; background: #315b45; }
   .blueprint-link:focus-visible { outline: 2px solid #315b45; outline-offset: 3px; }
-  .blueprint-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: .9rem; margin: 0 0 3.5rem; }\n  .blueprint-list .blueprint-panel { margin: 0; align-items: flex-start; flex-direction: column; }\n  @media (max-width: 760px) { .blueprint-panel { align-items: stretch; flex-direction: column; } .blueprint-link { justify-content: space-between; } }
+  .blueprint-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: .9rem; margin: 0 0 3.5rem; }
+  .blueprint-list .blueprint-panel { margin: 0; align-items: flex-start; flex-direction: column; }
+  @media (max-width: 760px) { .blueprint-panel { align-items: stretch; flex-direction: column; } .blueprint-link { justify-content: space-between; } }
   .discipline-section { margin: 3.5rem 0; }
   .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
   .section-heading h2 { margin: 0; color: var(--ink); font: 500 clamp(1.8rem, 4vw, 2.5rem)/1.1 "Newsreader", serif; }
