@@ -1,3 +1,5 @@
+import type { SeriesRevisionData } from "../types/atelier-series";
+
 export const entropySeries = {
   title: "Entropie : compter, mesurer, changer de description",
   question:
@@ -5,10 +7,10 @@ export const entropySeries = {
   promise:
     "Un parcours de révision en cinq étapes pour comprendre les objets, les distributions, les formules et les limites des analogies, sans réduire l’entropie à une notion vague de désordre.",
   dependencies: [
-    { from: "01", to: "03", relation: "Prépare", description: "Le comptage des micro-états fournit un point d’appui pour décrire une distribution sur les états physiques." },
-    { from: "02", to: "04", relation: "Prépare", description: "Les notions de surprise et d’entropie rendent lisibles le conditionnement et l’information mutuelle." },
-    { from: "03", to: "04", relation: "Contexte", description: "La description statistique physique donne un contexte au passage entre descriptions fines et agrégées." },
-    { from: "02 + 03 + 04", to: "05", relation: "Convergent", description: "La comparaison finale exige de distinguer objets probabilisés, conventions et interprétations." }
+    { from: ["01"], to: "03", relation: "Prépare", description: "Le comptage des micro-états fournit un point d’appui pour décrire une distribution sur les états physiques." },
+    { from: ["02"], to: "04", relation: "Prépare", description: "Les notions de surprise et d’entropie rendent lisibles le conditionnement et l’information mutuelle." },
+    { from: ["03"], to: "04", relation: "Contexte", description: "La description statistique physique donne un contexte au passage entre descriptions fines et agrégées." },
+    { from: ["02", "03", "04"], to: "05", relation: "Convergent", description: "La comparaison finale exige de distinguer objets probabilisés, conventions et interprétations." }
   ],
   relatedResources: [
     { title: "J05 — Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?", role: "Application connexe ; ne pas redévelopper l’entropie prédictive de classes.", url: "https://jm-brun.github.io/knowledge-stories/calendar/days/jour-05.html" },
@@ -172,4 +174,4 @@ export const entropySeries = {
       position: "Conclusion du parcours essentiel. Les approfondissements — entropie quantique, hors équilibre, systèmes vivants et complexité — demandent des cadres et des sources spécifiques."
     }
   ]
-} as const;
+} as const satisfies SeriesRevisionData;
