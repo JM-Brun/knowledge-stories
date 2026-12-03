@@ -663,3 +663,22 @@ Audit effectué sur `src/content.config.ts`, `src/data/series.ts` et les frontma
 #### Sortie R1
 
 **R1 est partiellement satisfait** : l'état du schéma et les écarts entre modèle, frontmatters et catalogue sont documentés. Restent à faire avant R2 : inventorier les consommateurs de `series`, `seriesOrder`, `recommendedPrerequisites`, `learningObjectives`, `concepts` et `relatedArticles` dans le code ; examiner le contrat de rendu de chaque série ; confirmer la politique sur les trous d'ordre et sur les références externes. Ne pas commencer R2 avant cette dernière vérification.
+
+
+#### Complément R1 — consommateurs et écarts de projection
+
+L'inspection des consommateurs dans `main` précise le périmètre de migration :
+
+| Consommateur | Comportement actuel | Risque / action nécessaire |
+|---|---|---|
+| `src/pages/atelier/index.astro` | Regroupe les articles `review` par `series`, trie par `seriesOrder`, affiche titre/question/progression et appelle `getSeriesRoleLabel(slug, order)`. | Remplacer la table de rôles par les métadonnées article après phase de compatibilité ; garder le tri par ordre et les calculs de durée dérivés des articles. |
+| `src/pages/atelier/[...slug].astro` | Construit la navigation d'une série en filtrant les articles `review`, trie par ordre et utilise le même helper de rôle. | Même migration ; vérifier les séries mono-article (aucune navigation affichée si longueur ≤ 1). |
+| `src/pages/articles/[...slug].astro` | Construit une seconde navigation pour les articles `published`, avec un dictionnaire de titres et des libellés « Introduction / Étape N » codés séparément. | Troisième projection à réconcilier ; ne pas supposer que le rendu Atelier et le rendu public ont les mêmes besoins, mais éviter deux définitions concurrentes du rôle. |
+| `src/content.config.ts` | Contrôle les champs individuels et la cohérence domaine/série. | Garder les validations locales ici ; ne pas y importer la collection complète ni exécuter des validations inter-articles. |
+| `src/data/series.ts` | Catalogue de présentation, dictionnaires de rôles indexés par slug, formatage des durées. | Conserver le formatage et les informations de présentation ; retirer les tables de rôles seulement lorsque tous les consommateurs lisent le champ normalisé. |
+
+Le contrôle de `package.json` confirme les commandes disponibles : `npm run check`, `npm test` (Node test runner) et `npm run build`. Le validateur transversal pourra être testé avec `node --test` sans ajouter de dépendance ni de workflow CI. Il faudra toutefois vérifier la convention d'emplacement des tests existants avant de choisir son chemin.
+
+**Point de cohérence supplémentaire :** les libellés du rendu public ne sont pas équivalents aux rôles Atelier. Ils exposent aujourd'hui un ordre générique et ne savent pas distinguer une fondation, une application, une synthèse ou une branche. Le nouveau modèle doit porter la catégorie sémantique et, si nécessaire, un libellé de présentation séparé ; il ne faut pas faire de `seriesLabel` un substitut à `seriesRole`.
+
+**R1 reste non clôturé** tant que les règles sur les cibles externes, les trous d'ordre et les objectifs globaux n'ont pas été fixées, et tant que les tests n'ont pas démontré que le catalogue est la seule source des informations de série.
