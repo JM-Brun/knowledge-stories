@@ -1,0 +1,170 @@
+---
+import type { SeriesRevisionData } from "../../types/atelier-series";
+
+interface Props {
+  series: SeriesRevisionData;
+}
+
+const { series } = Astro.props;
+const steps = series.steps;
+---
+
+<main class="series-revision-page">
+  <a class="back-link" href={import.meta.env.BASE_URL + "atelier/"}>← Retour à l’Atelier</a>
+
+  <header class="series-hero">
+    <p class="eyebrow">Atelier · Parcours de révision</p>
+    <div class="hero-meta"><span>{steps.length} étapes</span><span>Modélisation éditoriale</span><span>Version de travail</span></div>
+    <h1>{series.title}</h1>
+    <p class="lead">{series.question}</p>
+    <p class="promise">{series.promise}</p>
+    <div class="status-note"><strong>Statut scientifique et éditorial</strong><span>{series.status}. Les fiches rendent le raisonnement révisable ; elles ne valent ni validation des preuves ni autorisation de rédiger les articles.</span></div>
+  </header>
+
+  <section class="overview" aria-labelledby="overview-title">
+    <div class="section-title"><p class="eyebrow">Le fil directeur</p><h2 id="overview-title">{series.progressionTitle}</h2></div>
+    <p class="overview-copy">{series.overview}</p>
+    <ol class="progression" aria-label="Progression des étapes">
+      {steps.map((step, index) => (
+        <li>
+          <a href={`#step-${step.number}`}>
+            <span class="progression-number">{step.number}</span>
+            <strong>{step.title}</strong>
+            <span class="progression-arrow" aria-hidden="true">{index === steps.length - 1 ? "●" : "↓"}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <div class="reading-frame">
+      <div><span>Public visé</span><p>{series.audience}</p></div>
+      <div><span>Prérequis</span><p>{series.prerequisites}</p></div>
+    </div>
+  </section>
+
+  {series.dependencies.length > 0 && (
+    <section class="dependencies" aria-labelledby="dependencies-title">
+      <div class="section-title"><p class="eyebrow">Carte des dépendances</p><h2 id="dependencies-title">Les étapes ne forment pas nécessairement une chaîne</h2></div>
+      <p class="overview-copy">Ces liens décrivent des dépendances pédagogiques ; ils ne représentent pas des relations scientifiques canoniques.</p>
+      <ol class="dependency-list">
+        {series.dependencies.map((dependency) => (
+          <li>
+            <span class="dependency-path">{dependency.from.join(" + ")} <span aria-hidden="true">→</span> {dependency.to}</span>
+            <span class="dependency-kind">{dependency.relation}</span>
+            <p>{dependency.description}</p>
+          </li>
+        ))}
+      </ol>
+      {series.dependencyNote && <p class="dependency-note">{series.dependencyNote}</p>}
+    </section>
+  )}
+
+  <section class="revision" aria-labelledby="revision-title">
+    <div class="section-title"><p class="eyebrow">Fiches autonomes</p><h2 id="revision-title">Les {steps.length} étapes</h2></div>
+    <p class="revision-intro">Chaque fiche doit pouvoir être relue indépendamment. Les formules sont accompagnées de leur objet et de leurs conditions ; les exemples servent de contrôles minimaux, pas de démonstrations exhaustives.</p>
+    {steps.map((step, index) => (
+      <article class="step-card" id={`step-${step.number}`}>
+        <header class="step-heading">
+          <span class="step-index">{step.number}</span>
+          <div><p class="step-kicker">Étape {step.number} / {String(steps.length).padStart(2, "0")}</p><h3>{step.title}</h3></div>
+        </header>
+        <div class="step-content">
+          <section class="question-block"><h4>Question</h4><p>{step.question}</p></section>
+          <section class="idea-block"><h4>Idée centrale</h4><p>{step.idea}</p></section>
+          <div class="two-columns">
+            <section><h4>Notions à maîtriser</h4><dl class="notions">{step.notions.map(([term, definition]) => <div><dt>{term}</dt><dd>{definition}</dd></div>)}</dl></section>
+            <section><h4>Relations et formules</h4><dl class="relations">{step.relations.map(([label, formula]) => <div><dt>{label}</dt><dd>{formula}</dd></div>)}</dl></section>
+          </div>
+          <section class="example-block"><h4>Exemple minimal</h4><p>{step.example}</p></section>
+          <div class="two-columns">
+            <section><h4>À distinguer</h4><ul>{step.distinctions.map((item) => <li>{item}</li>)}</ul></section>
+            <section><h4>À retenir</h4><ul class="takeaways">{step.takeaways.map((item) => <li>{item}</li>)}</ul></section>
+          </div>
+          <section class="position-block"><h4>Place dans le parcours</h4><p>{step.position}</p></section>
+          <section class="evidence-block"><h4>Références et statut des preuves</h4><p>{step.evidenceStatus}</p></section>
+        </div>
+        {index < steps.length - 1 && <a class="next-step" href={`#step-${steps[index + 1]?.number}`}>Passer à l’étape suivante <span aria-hidden="true">↓</span></a>}
+      </article>
+    ))}
+  </section>
+
+  <slot />
+
+  {series.relatedResources && series.relatedResources.length > 0 && (
+    <section class="related-resources" aria-labelledby="related-resources-title">
+      <h2 id="related-resources-title">Réutiliser les ressources existantes</h2>
+      <ul>{series.relatedResources.map((resource) => <li><a href={resource.url}>{resource.title}</a><span>{resource.role}</span></li>)}</ul>
+    </section>
+  )}
+</main>
+
+<style>
+  .series-revision-page { max-width: 76rem; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem) 7rem; }
+  .back-link { display: inline-block; margin: .4rem 0 1.8rem; color: var(--muted); font-size: .78rem; text-decoration: none; }
+  .back-link:hover { color: var(--accent); }
+  .series-hero { max-width: 65rem; padding: 2rem 0 3rem; border-bottom: 1px solid var(--line); }
+  .eyebrow { margin-bottom: .85rem; color: var(--accent); font: 500 .7rem var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.3rem; }
+  .hero-meta span { padding: .3rem .55rem; border: 1px solid var(--line); border-radius: 99px; color: #665f52; font: .62rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+  .series-hero h1 { max-width: 17ch; margin: 0; color: var(--ink); font: 500 clamp(2.8rem, 7vw, 5.8rem)/.98 var(--serif); letter-spacing: -.045em; }
+  .lead { max-width: 55rem; margin: 1.6rem 0 .7rem; color: #48483f; font: 500 clamp(1.25rem, 2.7vw, 1.8rem)/1.45 var(--serif); }
+  .promise { max-width: 50rem; color: var(--muted); font-size: .95rem; line-height: 1.7; }
+  .status-note { display: grid; gap: .3rem; max-width: 58rem; margin-top: 2rem; padding: 1rem 1.1rem; border: 1px solid #d8c6a8; border-left: 4px solid #98703d; background: #f7f0e3; color: #493d2d; font-size: .82rem; line-height: 1.6; }
+  .status-note strong { font: 500 .67rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  .overview, .revision, .dependencies { padding: 4.5rem 0; border-bottom: 1px solid var(--line); }
+  .section-title h2 { margin: 0; color: var(--ink); font: 500 clamp(2rem, 4vw, 3rem)/1.08 var(--serif); letter-spacing: -.03em; }
+  .overview-copy, .revision-intro { max-width: 54rem; color: #5d5a50; font: 1.05rem/1.7 var(--serif); }
+  .progression { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .55rem; margin: 2rem 0; padding: 0; list-style: none; }
+  .progression li { min-width: 0; }
+  .progression a { display: flex; min-height: 9.5rem; flex-direction: column; justify-content: space-between; gap: .7rem; padding: .85rem; border: 1px solid var(--line); background: #fbf9f3; color: var(--ink); text-decoration: none; }
+  .progression a:hover, .progression a:focus-visible { border-color: var(--accent); outline-offset: 3px; }
+  .progression-number, .step-index { color: var(--accent); font: 500 .75rem var(--mono); }
+  .progression strong { font: 500 1rem/1.25 var(--serif); }
+  .progression-arrow { align-self: flex-end; color: var(--accent); }
+  .reading-frame { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .reading-frame > div { padding: 1rem 1.1rem; background: #eae6dc; }
+  .reading-frame span { color: var(--accent); font: .63rem var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+  .reading-frame p { margin: .45rem 0 0; color: #55534b; font-size: .82rem; line-height: 1.6; }
+  .dependency-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1.8rem 0 1rem; padding: 0; list-style: none; }
+  .dependency-list li { min-width: 0; padding: 1rem; border: 1px solid var(--line); background: #fbf9f3; }
+  .dependency-path { display: inline-flex; gap: .55rem; align-items: center; color: var(--ink); font: 600 .85rem var(--mono); }
+  .dependency-path span { color: var(--accent); }
+  .dependency-kind { margin-left: .7rem; color: var(--accent); font: .62rem var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+  .dependency-note { color: var(--muted); font-size: .8rem; line-height: 1.6; }
+  .dependency-list p { margin: .55rem 0 0; color: #625f56; font-size: .8rem; line-height: 1.6; }
+  .step-card { margin: 2rem 0 3rem; border: 1px solid var(--line); background: #fbf9f3; scroll-margin-top: 1.5rem; }
+  .step-heading { display: flex; align-items: flex-start; gap: 1rem; padding: 1.5rem clamp(1rem, 3vw, 2rem); border-bottom: 1px solid var(--line); background: #efebe1; }
+  .step-index { display: grid; width: 2.8rem; height: 2.8rem; flex: 0 0 auto; place-items: center; border: 1px solid #c8b9a2; border-radius: 50%; }
+  .step-kicker { margin: .1rem 0 .35rem; color: var(--accent); font: .62rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .step-heading h3 { margin: 0; color: var(--ink); font: 500 clamp(1.55rem, 3vw, 2.25rem)/1.1 var(--serif); }
+  .step-content { display: grid; gap: 1.3rem; padding: clamp(1rem, 3vw, 2rem); }
+  .step-content h4 { margin: 0 0 .55rem; color: var(--accent); font: 500 .67rem var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+  .step-content p { margin: 0; color: #45453e; font-size: .88rem; line-height: 1.7; }
+  .question-block, .idea-block, .example-block, .position-block { max-width: 62rem; }
+  .idea-block { padding: 1rem 1.1rem; border-left: 3px solid #315b45; background: #edf2e9; }
+  .idea-block h4 { color: #315b45; }
+  .two-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .notions, .relations { display: grid; gap: .7rem; margin: 0; }
+  .notions > div, .relations > div { padding-bottom: .65rem; border-bottom: 1px solid #e3ded2; }
+  .notions dt, .relations dt { margin-bottom: .2rem; color: var(--ink); font: 600 .84rem var(--sans, "DM Sans", sans-serif); }
+  .notions dd, .relations dd { margin: 0; color: #625f56; font-size: .8rem; line-height: 1.6; }
+  .relations dd { padding: .45rem .6rem; border: 1px solid #e2dccf; background: #f2efe7; font: .78rem/1.55 var(--mono); overflow-wrap: anywhere; }
+  .step-content ul { margin: 0; padding-left: 1.15rem; color: #55534b; font-size: .82rem; line-height: 1.65; }
+  .step-content li { margin: .35rem 0; }
+  .takeaways { list-style: "✓  "; }
+  .example-block { padding: 1rem 1.1rem; border: 1px solid #ded6c7; background: #f5f1e8; }
+  .position-block { padding-top: .9rem; border-top: 1px solid var(--line); }
+  .evidence-block { padding: .85rem 1rem; border: 1px dashed #c9bda9; background: #f7f4ec; }
+  .evidence-block h4 { color: #766b58; }
+  .evidence-block p { color: #706a5e; font-size: .78rem; }
+  .next-step { display: flex; justify-content: space-between; padding: .8rem 1.4rem; border-top: 1px solid var(--line); color: var(--accent); font: .7rem var(--mono); text-decoration: none; }
+  .related-resources { margin: 2rem 0 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+  .related-resources h2 { margin: 0 0 .8rem; color: var(--ink); font: 500 1.25rem var(--serif); }
+  .related-resources ul { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+  .related-resources li { display: grid; gap: .2rem; }
+  .related-resources a { width: fit-content; color: var(--accent); font-size: .84rem; font-weight: 600; text-underline-offset: 3px; }
+  .related-resources li span { color: var(--muted); font-size: .76rem; line-height: 1.5; }
+  @media (max-width: 760px) {
+    .progression { grid-template-columns: 1fr; }
+    .two-columns, .reading-frame, .dependency-list { grid-template-columns: 1fr; }
+  }
+</style>
