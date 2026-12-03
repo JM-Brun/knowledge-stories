@@ -16,7 +16,7 @@ test("published day 1 title and description match the canonical manifest", () =>
   assert.equal(entry.status, "published");
   assert.equal(entry.title.fr, "Ce que les chiffres ne savent pas voir");
   assert.match(day, /^title: "Ce que les chiffres ne savent pas voir"$/m);
-  assert.match(day, /^description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté\."$/m);
+  assert.match(day, /^description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté\\."$/m);
   assert.match(calendarDoors, /Ce que les chiffres ne savent pas voir/);
   assert.match(englishCalendarDoors, /What the Numbers Cannot See/);
 });
@@ -24,7 +24,7 @@ test("published day 1 title and description match the canonical manifest", () =>
 test("the story distinguishes Nguyen's representation filters from downstream metric use", () => {
   assert.match(day, /Décontextualiser les observations/);
   assert.match(day, /Une catégorie organise les observations ; une métrique sélectionne ensuite une propriété à mesurer/);
-  assert.match(day, /Un indicateur rend une dimension comparable/);
+  assert.match(day, /métrique devient la définition opérationnelle du succès/);
   assert.match(day, /pas une taxonomie formelle proposée telle quelle par l'auteur/);
   assert.match(day, /objectivité mécanique/);
   assert.match(day, /classification/);
@@ -44,11 +44,11 @@ test("the article preserves source attribution and links to the companion worksh
   assert.ok(day.includes("https://issues.org/limits-of-data-nguyen/"));
   assert.ok(day.includes("https://doi.org/10.1111/phc3.12760"));
   assert.match(day, /atelier 01 — Auditer un indicateur/);
-  assert.match(day, /jour-02\.html/);
+  assert.match(day, /jour-02\\.html/);
 });
 
 test("the new article no longer loads or refers to the retired sensor experiment", () => {
-  assert.doesNotMatch(day, /jour-01-interactive\.js|jour-01-scene\.svg|capteur S1|bâtiment A/);
+  assert.doesNotMatch(day, /jour-01-interactive\\.js|jour-01-scene\\.svg|capteur S1|bâtiment A/);
 });
 
 test("the replacement workshop practices the new article's central distinctions", () => {
