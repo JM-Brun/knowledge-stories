@@ -6,6 +6,9 @@ export const entropySeries = {
     "Que mesure l’entropie dans une théorie de l’information, en physique statistique et dans un modèle de langage — et à quelles conditions ces usages peuvent-ils être rapprochés ?",
   promise:
     "Un parcours de révision en cinq étapes pour comprendre les objets, les distributions, les formules et les limites des analogies, sans réduire l’entropie à une notion vague de désordre.",
+  progressionTitle: "Du comptage à la comparaison",
+  overview: "Le parcours commence par les configurations accessibles, introduit ensuite une mesure probabiliste, l’applique aux ensembles physiques, puis examine l’effet d’un changement de description avant de comparer les usages.",
+  dependencyNote: "Les étapes 01 et 02 restent des entrées indépendantes. Les ressources externes sont des réemplois ou approfondissements, pas des prérequis.",
   dependencies: [
     { from: ["01"], to: "03", relation: "Prépare", description: "Le comptage des micro-états fournit un point d’appui pour décrire une distribution sur les états physiques." },
     { from: ["02"], to: "04", relation: "Prépare", description: "Les notions de surprise et d’entropie rendent lisibles le conditionnement et l’information mutuelle." },
