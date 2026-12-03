@@ -82,7 +82,15 @@ Une flèche représente ici une dépendance pédagogique, pas nécessairement un
 - **Objectif :** calculer surprise et entropie discrète ; interpréter bits/nats.
 - **Raisonnement :** pièce équilibrée/biaisée ; surprise ; espérance de surprise ; formule de Shannon ; cas déterministe/uniforme ; lien encadré avec compression sans perte.
 - **Média :** distributions comparées et entropie calculée.
-- **Confusions :** surprise d'une issue ≠ entropie moyenne ; forte entropie ≠ information utile dans tous les contextes.
+- **Application ML courte (encadré, pas une page supplémentaire) :** « Quand Shannon aide à choisir une séparation ». Dans un nœud de classification, les fréquences empiriques des classes définissent une distribution ; son entropie mesure l'impureté du nœud. Pour un split candidat, comparer l'entropie pondérée des enfants à celle du parent :
+  \[
+  \Delta H=H(\text{parent})-\frac{n_L}{n}H(L)-\frac{n_R}{n}H(R).
+  \]
+  Le gain d'information est la réduction pondérée d'entropie ; pour un split catégoriel, il s'écrit aussi \(I(Y;A)=H(Y)-H(Y\mid A)\). Présenter cela comme une application de Shannon, pas comme une nouvelle entropie.
+- **Lien avec la forêt :** un random forest entraîne plusieurs arbres ; le critère d'entropie, lorsqu'il est choisi, intervient localement dans la sélection des splits de chaque arbre. Il ne mesure pas l'entropie globale de la forêt et n'est pas le mécanisme d'agrégation des arbres.
+- **Confusions :** surprise d'une issue ≠ entropie moyenne ; forte entropie ≠ information utile dans tous les contextes ; impureté d'un nœud ≠ erreur de classification ni performance de généralisation.
+- **Source Devoteam :** à conserver comme ressource secondaire d'accroche, pas comme autorité scientifique. Son rapprochement avec le « désordre thermodynamique » ne doit pas être repris ; sa description de Gini comme focalisé sur la classe majoritaire est trop réductrice. Corriger la formulation « entropie globale des feuilles » en réduction locale pondérée de l'impureté au split courant. Les formules et le comportement de l'implémentation doivent être contrôlés sur la documentation scikit-learn et le concept canonique Wiki Knowledge.
+
 
 ### 03 — Boltzmann : compter les mondes possibles
 - **Objectif :** interpréter (S=k_B\ln\Omega), les hypothèses et le rôle de la multiplicité.
@@ -108,6 +116,7 @@ Une flèche représente ici une dépendance pédagogique, pas nécessairement un
 - **Raisonnement :** comparer description détaillée/agrégée ; mesurer ce qui reste distinguable ; variables jointes et marginales ; information mutuelle ; précautions lors du transfert à la physique.
 - **Média :** exemple à deux variables puis schéma micro/macro.
 - **Confusions :** perte descriptive ≠ dissipation physique ; émergence ≠ entropie.
+- **Lien transversal :** si l'encadré de la page 02 introduit le gain d'information des arbres, cette page peut en rappeler l'identité comme information mutuelle entre l'étiquette et la variable de split, sans refaire l'exemple ni développer les arbres.
 
 ### 07 — L'entropie d'un modèle de langage
 - **Objectif :** lire une distribution de tokens, interpréter son entropie et distinguer entropie prédictive/perplexité.
@@ -260,6 +269,7 @@ Aucune bibliographie n'est validée par ce plan. Commencer par inventorier le co
 1. sources fondatrices : Shannon, Boltzmann, Gibbs ;
 2. ouvrages de référence : théorie de l'information, mécanique statistique, thermodynamique, probabilités ;
 3. sources LLM : logits, softmax, distributions de tokens, décodage, cross-entropy, perplexité et incertitude prédictive.
+4. application ML de Shannon : [Devoteam — Random forest et critère de division](https://www.devoteam.com/fr/expert-view/algorithme-n2-comprendre-comment-fonctionne-un-random-forest-en-5-min/) comme ressource secondaire d'introduction ; documentation [scikit-learn — RandomForestClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html) et [Decision Trees](https://scikit-learn.org/stable/modules/tree.html) comme références techniques pour les critères, les formules et les détails d'implémentation.
 
 Pour chaque claim important, maintenir la chaîne :
 
