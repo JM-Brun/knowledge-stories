@@ -616,3 +616,50 @@ Le journal de migration est versionné avec le changement correspondant. Un cont
 2. Consulter #246 pour le contrat, Wiki #197 pour les sources des fondations, Wiki #167 et KS #121 pour les preuves et la résolution du paradoxe, KS #367 pour l'arbitrage éditorial.
 3. Reprendre à la première étape non validée du tableau §9.1 ; ne pas recommencer les étapes dont les critères de sortie sont satisfaits.
 4. Avant toute migration de contenu, actualiser la matrice de conservation et vérifier les fichiers sources sur la branche cible.
+
+
+### 9.9 Audit R1 — état réel du contrat dans `main` (3 décembre 2026)
+
+Audit effectué sur `src/content.config.ts`, `src/data/series.ts` et les frontmatters des cinq articles Karatsuba et des sept articles des jumeaux. Contrôle complémentaire de la série énergie libre à partir des fichiers réellement présents dans `src/content/articles/`.
+
+#### Constats vérifiés
+
+| Zone | État observé | Conséquence |
+|---|---|---|
+| Schéma local | `series` est une enum de trois clés ; `seriesOrder` est optionnel mais imposé dès que `series` est présent. | Bon contrôle de forme, mais le contrat mélange validation locale et connaissance du catalogue des séries. |
+| Ordre | Les articles Karatsuba utilisent les ordres 1 à 5 ; les jumeaux utilisent 0 à 6. | Le validateur ne doit pas imposer arbitrairement un départ à zéro. Il doit exiger l'unicité et une politique explicite sur les trous, pas une numérotation supposée. |
+| Prérequis | `recommendedPrerequisites` valide des slugs syntaxiquement et leur unicité ; aucune existence de cible ni cohérence de parcours n'est contrôlée. | Il s'agit aujourd'hui d'une recommandation d'article, pas d'un graphe de dépendances bloquantes. La migration doit préserver cette sémantique historique. |
+| Concepts | `concepts` contient des identifiants canoniques Wiki Knowledge, syntaxiquement validés. | Ne pas transformer ces identifiants en concepts locaux Knowledge Stories ni les renommer par commodité éditoriale. |
+| Objectifs | `learningObjectives` est un tableau de textes libres ; aucune clé d'objectif stable n'existe dans les frontmatters audités. | `supportsObjectives` nécessite un catalogue d'objectifs de série, mais il ne faut pas déduire des clés automatiquement des textes. |
+| Rôles | Les rôles UI sont codés en dur dans trois dictionnaires indexés par slug dans `src/data/series.ts`. | Les rôles sont actuellement une projection de présentation, pas une propriété canonique des articles. Le futur `seriesRole` doit remplacer cette table progressivement, sans modifier les libellés existants par défaut. |
+| Définition des séries | `seriesInfo` expose titre, question, parfois progression, domaine et accent ; il n'expose pas encore audience, promesse ni objectifs globaux. | Le contrat cible doit compléter l'objet existant, sans ajouter une seconde liste d'articles ou de parcours dans `seriesInfo`. |
+| Énergie libre | Le schéma et `seriesInfo` déclarent `energie-libre-et-inference-active`. Dans les fichiers présents sur `main`, seul `cerveau-predit-perception-energie-libre.mdx` appartient à cette série ; les autres clés du dictionnaire `freeEnergySeriesRoles` ne correspondent pas à des articles présents. `sept-piles-sur-dix-vraisemblance-et-inference.mdx` n'appartient à aucune série. | La troisième entrée est actuellement un catalogue partiellement préparé, pas une série suffisamment peuplée pour servir de cas de validation positif. Ne pas traiter les slugs de rôles orphelins comme des articles ni les rattacher automatiquement. |
+| Références croisées | `relatedArticles` est un tableau de chaînes sans validation de format ni de résolution. | Il faut auditer les liens comme relation distincte ; ne pas assimiler `relatedArticles` à un prérequis pédagogique. |
+| Compatibilité | Les champs proposés dans la v0.1 n'existent pas encore dans les frontmatters audités. | Une introduction optionnelle et sans effet sur le rendu est nécessaire ; la bascule des consommateurs doit être séparée de l'ajout du schéma. |
+
+#### Décisions techniques recommandées pour R1
+
+1. **Conserver les champs historiques** `series`, `seriesOrder`, `learningObjectives`, `concepts`, `recommendedPrerequisites` et `relatedArticles` pendant toute la transition. Ne pas renommer ni supprimer un champ dans la première migration.
+2. **Séparer les responsabilités de validation** :
+   - Zod valide la forme locale et les invariants d'un article ;
+   - un catalogue unique `seriesInfo` valide l'existence de la série et porte ses objectifs globaux ;
+   - un validateur transversal pur reçoit explicitement les articles normalisés et le catalogue, puis contrôle les invariants inter-articles ;
+   - les composants de rendu ne deviennent pas des validateurs et ne maintiennent pas de listes concurrentes.
+3. **Ne pas confondre trois relations** :
+   - `recommendedPrerequisites` : recommandation historique vers un article ;
+   - `pedagogicalPrerequisites` : dépendance d'apprentissage typée, requise ou recommandée, interne ou externe ;
+   - `relatedArticles` : lien éditorial sans implication de prérequis.
+4. **Rendre les objectifs stables sans heuristique** : ajouter des clés sémantiques au niveau série et référencer ces clés dans `supportsObjectives`. Les textes libres des articles restent des objectifs locaux ; aucune clé ne doit être générée depuis un titre ou une phrase.
+5. **Ne pas imposer de validation de graphe à l'import Astro** : conserver le schéma local déterministe ; exécuter le validateur transversal explicitement, avec diagnostics structurés et testables.
+6. **Ne pas utiliser la série énergie libre comme preuve de couverture multi-séries** tant que ses articles, ordres et objectifs n'ont pas été réconciliés. Le jeu de validation positif initial doit être Karatsuba + jumeaux ; énergie libre sert d'abord de cas de détection des entrées orphelines/incomplètes.
+
+#### Limites de cet audit
+
+- Les cinq frontmatters Karatsuba et les sept frontmatters jumeaux ont été inspectés ; les constats de structure et d'ordre ci-dessus couvrent ces douze articles.
+- La série énergie libre a été contrôlée contre les fichiers présents et ses entrées de configuration, mais ses contenus ne constituent pas encore un corpus complet à auditer pédagogiquement.
+- Cet audit ne valide ni la vérité des concepts canoniques Wiki Knowledge, ni les preuves scientifiques, ni la progression finale des fondations de relativité.
+- Aucun champ n'a été ajouté au schéma et aucun article n'a été migré. L'audit ne vaut pas approbation humaine des choix éditoriaux R0.
+
+#### Sortie R1
+
+**R1 est partiellement satisfait** : l'état du schéma et les écarts entre modèle, frontmatters et catalogue sont documentés. Restent à faire avant R2 : inventorier les consommateurs de `series`, `seriesOrder`, `recommendedPrerequisites`, `learningObjectives`, `concepts` et `relatedArticles` dans le code ; examiner le contrat de rendu de chaque série ; confirmer la politique sur les trous d'ordre et sur les références externes. Ne pas commencer R2 avant cette dernière vérification.
