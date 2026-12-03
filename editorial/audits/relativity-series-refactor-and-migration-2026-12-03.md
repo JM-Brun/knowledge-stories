@@ -207,6 +207,7 @@ type SeriesDefinition = {
 ```yaml
 seriesRole: foundation # entry | foundation | application | synthesis | complement | extension
 seriesTrack: essential # essential | optional
+seriesLabel: "Dériver la composition relativiste" # libellé UI facultatif
 seriesBranch: null # clé sémantique facultative pour regrouper une branche
 supportsObjectives:
   - derive-lorentz
@@ -226,7 +227,7 @@ Principes :
 - `concepts` reste provisoirement le champ de compatibilité historique ; à terme, il peut être dérivé de `conceptCoverage` et ne doit pas devenir une seconde source canonique.
 - `recommendedPrerequisites` ne doit plus porter seul une sémantique ambiguë : le champ typé distingue un prérequis bloquant d'une recommandation.
 - `seriesOrder` reste l’unique ordre canonique des articles dans la série ; `seriesTrack` indique si l’article appartient au parcours essentiel ou à une branche facultative. Les listes de parcours sont calculées depuis ces métadonnées et ne sont pas recopiées dans `seriesInfo`.
-- `seriesRole` doit progressivement remplacer les tables de rôles codées en dur dans `src/data/series.ts` ; ce dernier conserve la présentation et les objectifs globaux, pas une seconde copie des rôles.
+- `seriesRole` doit progressivement remplacer les tables de rôles codées en dur dans `src/data/series.ts` ; ce dernier conserve la présentation et les objectifs globaux, pas une seconde copie des rôles. `seriesLabel` préserve les libellés éditoriaux spécifiques (ex. « Analyser la complexité », « Changer d’échelle · FFT ») sans les confondre avec la catégorie normalisée du rôle.
 - `conceptCoverage` qualifie le rapport réel de l'article à une notion canonique : introduire, développer, appliquer ou simplement mentionner.
 - `pedagogicalPrerequisites` porte une dépendance d'apprentissage, pas une relation ontologique/scientifique.
 - Les clés d'objectifs sont sémantiques et lisibles, jamais des identifiants opaques du type OBJ-014.
@@ -245,6 +246,7 @@ const articleSeriesMetadata = z.object({
     "synthesis", "complement", "extension",
   ]).optional(),
   seriesTrack: z.enum(["essential", "optional"]).optional(),
+  seriesLabel: z.string().trim().min(1).optional(), // libellé UI spécifique, préserve les rôles descriptifs actuels
   seriesBranch: semanticSlug.optional(),
   supportsObjectives: z.array(semanticSlug).default([]),
   conceptCoverage: z.array(z.object({
