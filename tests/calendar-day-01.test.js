@@ -30,6 +30,7 @@ test("the story distinguishes Nguyen's representation filters from downstream me
   assert.match(day, /objectivité mécanique/);
   assert.match(day, /classification/);
   assert.match(day, /value capture/);
+  assert.match(day, /17 min de lecture/);
 });
 
 test("the model example distinguishes construct, observed variable, proxy and target", () => {
