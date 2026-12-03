@@ -81,7 +81,7 @@ Les exemples de financement artistique par ventes de billets, mesure historique 
 3. Conserver une référence directe à Yoshimura, Krebs & Ratti pour les chiffres et le protocole du Louvre.
 4. Le seuil d'alcoolémie est bien un exemple de Nguyen ; distinguer systématiquement la mesure instrumentale et la règle juridique.
 5. Le résumé en trois opérations est une organisation pédagogique de la page, pas une taxonomie explicitement formulée par Nguyen.
-6. La page doit rester une progression autonome : la comparaison avec la source sert la traçabilité éditoriale, elle ne doit pas être ajoutée au corps public si elle alourdit le parcours.
+6. La page doit rester une progression autonome : conserver dans le corps public une mention courte et visible de la filiation intellectuelle principale, ainsi que la distinction entre reprise, adaptation et apports propres. Le comparatif détaillé reste un document éditorial interne ; ne pas le transposer dans l'article.
 
 # Références
 
