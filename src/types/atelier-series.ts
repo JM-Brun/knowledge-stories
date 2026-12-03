@@ -1,0 +1,39 @@
+export interface SeriesDependency {
+  from: string[];
+  to: string;
+  relation: string;
+  description: string;
+}
+
+export interface SeriesResource {
+  title: string;
+  role: string;
+  url: string;
+}
+
+export interface SeriesRevisionStep {
+  number: string;
+  slug: string;
+  title: string;
+  question: string;
+  idea: string;
+  notions: readonly (readonly [string, string])[];
+  relations: readonly (readonly [string, string])[];
+  example: string;
+  distinctions: readonly string[];
+  takeaways: readonly string[];
+  evidenceStatus: string;
+  position: string;
+}
+
+export interface SeriesRevisionData {
+  title: string;
+  question: string;
+  promise: string;
+  status: string;
+  audience: string;
+  prerequisites: string;
+  steps: readonly SeriesRevisionStep[];
+  dependencies: readonly SeriesDependency[];
+  relatedResources?: readonly SeriesResource[];
+}
