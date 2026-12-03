@@ -16,10 +16,6 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 <p>Mesurer rend certains aspects du réel visibles, comparables et discutables. Mais la collecte de données ne consiste pas seulement à filtrer des informations déjà disponibles. Dans le processus de **dataification** — la transformation de phénomènes, d'activités et de situations du monde réel en données — il faut définir un périmètre d'observation, choisir ce qui sera enregistré, fixer des catégories et déterminer les usages possibles. Cette transformation produit une représentation exploitable d'une réalité complexe, mais certaines de ses dimensions ne seront ni enregistrées ni consultables dans le jeu de données. Même exactes et soigneusement traitées, les données ne constituent donc ni un miroir neutre ni une description exhaustive du phénomène.</p>
 </div>
 
-> **Source intellectuelle principale — C. Thi Nguyen, [« The Limits of Data »](https://issues.org/limits-of-data-nguyen/), *Issues in Science and Technology*, vol. XL, no 2, Winter 2024.**
->
-> Cette histoire reprend et réorganise plusieurs arguments centraux de cet essai. Les exemples empiriques complémentaires sont référencés dans le texte et les prolongements propres au machine learning sont explicités lorsqu'ils interviennent.
-
 <div class="story-question">
 <span class="story-question-mark" aria-hidden="true">?</span>
 <div>
@@ -55,30 +51,9 @@ Trois opérations structurent la transformation du réel en données ; leurs ré
 
 ## Que révèle un temps de présence ? {#exemple-engagement}
 
-Le capteur détecte l'apparition puis la disparition du signal d'un appareil Bluetooth dans une zone. La durée observée est donc celle de la détection de l'appareil, utilisée comme approximation de la présence d'un visiteur ; elle ne mesure directement ni son attention, ni son intérêt, ni sa satisfaction.
+L'étude de Yoshimura, Krebs et Ratti utilise huit capteurs Bluetooth dans l'aile Denon du Louvre. Les appareils détectés servent à estimer les déplacements et les temps de présence des visiteurs ; ils ne permettent pas d'identifier directement une personne ni de savoir ce qu'elle regarde. Une présence prolongée près de la Victoire de Samothrace peut correspondre à l'observation de la sculpture, mais aussi à une pause sur les marches voisines. Près du guichet, elle peut simplement traduire une attente. **La durée décrit donc une présence dans une zone, pas l'attention portée à l'œuvre ni son appréciation esthétique.** ([Yoshimura, Krebs & Ratti](https://doi.org/10.1109/MPRV.2017.33)).
 
-### Un exemple empirique indépendant : les temps de présence au Louvre
-
-L'étude de Yoshimura, Krebs et Ratti a suivi les signaux de huit capteurs Bluetooth dans l'aile Denon, pendant plusieurs périodes entre avril et août 2010. L'unité directement détectée est un appareil, pas une personne identifiée ; les trajectoires d'appareils servent d'approximation des déplacements des visiteurs. Après nettoyage, leur jeu de données comptait 80 693 appareils uniques. La médiane du temps de présence atteignait 19 min 03 s près de la Victoire de Samothrace et 16 min 29 s près du guichet ; dans les autres zones étudiées, la durée moyenne était d'environ 3 min 14 s. Les auteurs avancent des explications propres à ces lieux : les visiteurs peuvent contempler la sculpture ou se reposer sur les marches qui y conduisent ; près du guichet, ils peuvent attendre pour acheter leur billet. La même variable — le temps de présence — recouvre donc des activités différentes. Elle décrit une présence dans une zone, pas l'attention portée à l'œuvre ni son appréciation esthétique. ([Yoshimura, Krebs & Ratti, étude originale](https://doi.org/10.1109/MPRV.2017.33)).
-
-La première limite concerne **qui peut être observé**. Les capteurs ne détectent que les appareils dont le Bluetooth est activé. En comparant le nombre d'appareils détectés aux ventes de billets, les auteurs estiment qu'environ 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone. Ils avertissent explicitement que cette sélection peut fortement biaiser la représentativité de l'échantillon : les visiteurs détectables peuvent différer des autres, sans que l'étude permette de caractériser précisément ces différences.
-
-Une seconde limite, indépendante de cette sélection, concerne **ce qui est effectivement observé**. Même pour un appareil détecté, le capteur enregistre une présence dans une zone et sa durée ; il ne permet pas de savoir si le visiteur regarde l'œuvre ou se trouve simplement à proximité. Il ne révèle pas non plus les motivations ni les pensées des visiteurs. Les auteurs soulignent que des méthodes qualitatives — entretiens et questionnaires — peuvent éclairer leurs attentes, leurs expériences et leur satisfaction, dimensions que le suivi Bluetooth ne mesure pas. Il ne s'agit donc pas d'un autre biais d'échantillonnage, mais d'une limite du contenu de la mesure : certaines dimensions de l'expérience ne sont tout simplement pas observées. ([Yoshimura, Krebs & Ratti](https://doi.org/10.1109/MPRV.2017.33)).
-
-<figure class="evidence-panel" aria-label="Couverture estimée de la collecte Bluetooth au Louvre">
-<div class="evidence-heading">
-<strong>Une collecte à couverture limitée</strong>
-<span>Yoshimura, Krebs &amp; Ratti · aile Denon · 2017</span>
-</div>
-<div class="evidence-group">
-<strong class="evidence-group-title">Part estimée des visiteurs détectables</strong>
-<div class="evidence-grid">
-<div class="evidence-card is-context"><strong>8,2 %</strong><span>Visiteurs estimés comme ayant activé le Bluetooth sur leur téléphone</span></div>
-</div>
-</div>
-<figcaption>Estimation de couverture obtenue par comparaison avec les ventes de billets. Elle ne renseigne pas sur la composition des 8,2 % ni sur leur représentativité : les résultats décrivent la population détectable, pas automatiquement tous les visiteurs.</figcaption>
-</figure>
-
+Cette collecte ne concernait en outre qu'une fraction des visiteurs : les auteurs estiment qu'environ 8,2 % avaient activé le Bluetooth sur leur téléphone. Cette sélection limite la représentativité des observations. Deux limites doivent ainsi être distinguées : les appareils détectables ne représentent pas nécessairement tous les visiteurs, et la durée détectée ne renseigne pas sur leur expérience. Entretiens et questionnaires pourraient éclairer leurs attentes ou leur satisfaction, mais ces dimensions ne sont pas contenues dans les signaux Bluetooth.
 
 <figure class="story-hero" aria-label="Contraste entre la valeur visée et la mesure utilisée">
 <div class="story-hero-top">
@@ -158,8 +133,6 @@ Le risque augmente quand un indicateur guide les décisions et les ressources. N
 
 Prenons un scénario construit : une bibliothèque suit principalement le nombre de prêts et la fréquentation de ses animations pour évaluer son utilité. Ces indicateurs sont faciles à compter et à comparer. Mais ils rendent moins visibles l'aide apportée à une personne dans ses démarches numériques, l'accès à un espace calme, l'accompagnement d'un lecteur débutant ou la disponibilité de ressources peu empruntées mais essentielles à certains publics. Si les moyens sont ensuite distribués selon les seuls volumes, les équipes sont incitées à privilégier les activités qui augmentent ces compteurs. Le problème n'est pas que les prêts ou les visites seraient inutiles : c'est qu'ils ne résument pas la mission d'une bibliothèque.
 
-Les équipes peuvent chercher sincèrement à bien faire : lorsque les moyens dépendent de ces volumes, elles sont incitées à privilégier les activités récompensées et rendues visibles. La métrique finit alors par redéfinir la valeur qu'elle devait seulement aider à apprécier.
-
 Un mécanisme distinct de la capture de valeur concerne le périmètre du calcul : un indicateur peut exclure une partie de la population sans que l'organisation ait nécessairement modifié ses objectifs. Supposons qu'un service d'urgences publie le délai moyen entre l'arrivée et le premier examen médical, calculé uniquement pour les patients effectivement examinés. D'un mois à l'autre, ce délai passe de 42 à 30 minutes. Pris isolément, le résultat semble positif. Mais si, dans le même temps, la proportion de personnes arrivées aux urgences puis reparties sans examen passe de 3 % à 11 %, le premier indicateur ne décrit qu'une partie de l'expérience : ces personnes sont absentes du calcul du délai moyen. Celui-ci s'améliore parmi les patients examinés, tandis que l'accès global aux soins peut se dégrader.
 
 Pour interpréter le résultat, il faut au minimum publier le délai avec la proportion de personnes non examinées, la distribution des attentes et les résultats par niveau d'urgence. Les dénominateurs doivent être explicites : le délai moyen porte sur les patients examinés, tandis que le taux de départ sans examen porte sur l'ensemble des personnes arrivées. Avant d'interpréter une variation, demandons donc quelles observations entrent dans chaque calcul — et lesquelles en sont exclues.
@@ -201,7 +174,7 @@ En machine learning, prédire n'est pas déterminer une action efficace. Un scor
 </div>
 </details>
 
-Une décision fondée sur le score transforme aussi les données futures : retenir un bus pour préserver une correspondance modifie les temps d'attente et les correspondances en aval. Les observations reflètent alors, au moins en partie, la politique appliquée ; le modèle participe à la situation qu'il mesure. La distinction entre prédiction et effet causal est centrale dans l'analyse des biais algorithmiques. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
+Une décision fondée sur le score peut aussi modifier les données futures : retenir un bus change les temps d'attente et les correspondances en aval. Le modèle participe alors à la situation qu'il mesure. La distinction entre prédiction et effet causal est centrale dans l'analyse des biais algorithmiques. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
 
 ## Réintroduire ce que les chiffres ne montrent pas {#contrepoids}
 
@@ -215,13 +188,13 @@ Face à un indicateur, cinq questions permettent de commencer cet examen :
 4. **Qui a collecté les données et défini les catégories ou la cible ? Quels intérêts ces choix servent-ils, et que se passe-t-il si la métrique devient un objectif assorti de conséquences ?**
 5. **Quelle autre source d'information — qualitative, locale ou experte — pourrait révéler un angle mort ?**
 
-La grille oblige à préciser le périmètre de l'affirmation et les informations complémentaires nécessaires. Elle prépare la question du jour 2 : même lorsque les observations sont bien définies, que peut-on conclure à partir d'un échantillon donné ?
+Cette grille délimite ce que l'indicateur permet d'affirmer et les informations complémentaires nécessaires. Le jour 2 prolongera l'examen : que peut-on conclure à partir d'un échantillon donné ?
 
 <div class="story-conclusion">
 <span class="eyebrow">Ce que montre l'article</span>
 <p class="conclusion-line">Les données éclairent le réel sans l'épuiser. Un indicateur n'est pas une définition de la réalité : c'est une réponse partielle à une question construite, avec un périmètre et des angles morts.</p>
 <ul>
-<li>Une mesure ne décrit que le périmètre et les dimensions retenus lors de sa construction.</li>
+<li>Interpréter une mesure exige de connaître son périmètre, son contexte et ses dimensions absentes.</li>
 <li>Un proxy utile ne devient pas pour autant équivalent au construit ; une prédiction ne démontre pas l'effet d'une intervention.</li>
 <li>Lorsqu'une métrique conditionne les ressources ou les décisions, ses effets sur les comportements et les dimensions négligées doivent être réévalués.</li>
 </ul>
