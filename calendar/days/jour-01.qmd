@@ -45,7 +45,7 @@ Trois opérations structurent la transformation du réel en données ; leurs ré
 <div><strong class="insight-positive">1 · Décontextualiser</strong><p>Rendre une observation portable facilite sa circulation, mais retire une partie de son contexte.</p></div>
 <div><strong class="insight-positive">2 · Catégoriser</strong><p>Les catégories rendent les situations comptables, mais fixent les différences qui resteront visibles.</p></div>
 <div><strong class="insight-positive">3 · Mesurer</strong><p>Un indicateur rend une dimension comparable, sans représenter toute la valeur visée.</p></div>
-<div><strong class="insight-bad">En aval · Orienter les décisions</strong><p>Quand la mesure devient une cible, les comportements peuvent s’adapter à ce qui est compté.</p></div>
+<div><strong class="insight-bad">4 · Décider</strong><p>Quand la mesure devient une cible, les comportements peuvent s’adapter à ce qui est compté.</p></div>
 </div>
 </div>
 
