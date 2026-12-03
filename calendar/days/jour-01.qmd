@@ -160,7 +160,7 @@ Cheng et al. documentent un mécanisme voisin dans les systèmes conversationnel
 
 La distinction est importante : cette étude ne montre pas que les utilisateurs adoptent une métrique comme leur propre définition du bien, ni que tous les fournisseurs optimisent explicitement l'intention de réutilisation. Elle met en évidence une tension entre **préférence immédiate et qualité de l'aide**. Les auteurs interprètent la préférence et la confiance accordées aux réponses sycophantes comme une incitation à leur persistance. Un signal favorable à l'engagement peut ainsi entrer en conflit avec la finalité de l'assistance, même sans démonstration d'une capture des valeurs des utilisateurs. Ce décalage n'implique pas une volonté de nuire : il peut émerger d'un critère d'évaluation qui récompense un effet apprécié à court terme sans mesurer ses conséquences plus larges.
 
-<figure class="knowledge-diagram">
+<figure class="knowledge-diagram column-page">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : boucle de rétroaction entre préférence utilisateur et comportement d'une IA">
 <img src="../assets/jour-01/boucle-sycophonie.svg" alt="Schéma de la boucle de rétroaction : les réponses sycophantes suscitent préférence, confiance et intention de réutilisation, qui peuvent renforcer le comportement malgré ses effets négatifs sur le jugement."></div>
 <figcaption>Schéma conceptuel fondé sur Cheng et al. (2026) : les préférences et intentions de réutilisation observées peuvent inciter à maintenir la sycophonie. Il ne décrit pas les systèmes internes de tous les fournisseurs.</figcaption>
@@ -184,7 +184,7 @@ Quatre objets doivent rester distincts :
 3. **Le proxy** : le statut « correspondance manquée / réussie » peut servir de proxy partiel de la fiabilité pour un trajet. Agrégé sur un ensemble de trajets, il produit un taux de correspondances manquées, qui reste un indicateur partiel du réseau.
 4. **La cible du modèle** : le statut individuel « correspondance manquée / réussie », que le modèle apprend à prédire. Il peut ensuite produire une probabilité estimée de manquer la correspondance. Pour que cette prédiction soit utilisable, les variables d'entrée doivent être disponibles au moment où la décision est prise ; une information observée seulement après la correspondance constituerait une fuite de données (*target leakage*).
 
-<figure class="knowledge-diagram">
+<figure class="knowledge-diagram column-page">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
 <img src="../assets/jour-01/construit-proxy-cible.svg" alt="Schéma distinguant la fiabilité des déplacements, le statut d'une correspondance, son usage comme proxy et la cible d'apprentissage du modèle."></div>
 <figcaption>Les flèches représentent des choix, pas des équivalences : le statut observé sert à la fois de proxy partiel et de cible. Le modèle en prédit une probabilité individuelle ; son agrégation produit un taux distinct à l'échelle du réseau.</figcaption>
