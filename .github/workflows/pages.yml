@@ -193,7 +193,7 @@ jobs:
           expected_assets = {
               "assets/jour-01/production-donnees.svg",
               "assets/jour-01/construit-proxy-cible.svg",
-              "assets/jour-01/boucle-capture-valeur.svg",
+              "assets/jour-01/boucle-sycophonie.svg",
           }
           missing_assets = {
               asset for asset in expected_assets
@@ -205,7 +205,7 @@ jobs:
           PY
           echo "PASS: Day 1 editorial DOM, visible text and three diagram links" >> "$GITHUB_STEP_SUMMARY"
           # Validate the external SVG assets directly.
-          for diagram in production-donnees construit-proxy-cible boucle-capture-valeur; do
+          for diagram in production-donnees construit-proxy-cible boucle-sycophonie; do
             asset="dist/calendar/assets/jour-01/$diagram.svg"
             if [ ! -f "$asset" ]; then
               echo "FAIL: missing Day 1 SVG asset: $asset" | tee -a "$GITHUB_STEP_SUMMARY"
