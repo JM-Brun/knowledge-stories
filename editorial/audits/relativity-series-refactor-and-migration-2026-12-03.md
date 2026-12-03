@@ -504,3 +504,115 @@ Le premier article sur c est nouveau. Les nouveaux slugs sont indicatifs et ne d
 - Aucun workflow, registre ou backlog parallèle n'est créé.
 
 **Règle de clôture :** aucune suppression de fichier, figure, schéma, source ou passage n'est autorisée sur la seule base de la nouvelle architecture. Toute suppression doit être justifiée par une redondance démontrée, une erreur vérifiée ou un retrait explicitement décidé et tracé.
+
+
+## 9. Travail restant — plan exécutable et critères de sortie
+
+Cette section est le registre opérationnel de la migration. Elle complète les issues existantes ; elle ne crée pas un backlog parallèle. Les responsabilités restent réparties entre Knowledge Stories #367 (réconciliation éditoriale), #246 (contrat de métadonnées), #121 (correction scientifique des jumeaux), Wiki Knowledge #197 (fondations documentaires) et #167 (preuves du paradoxe).
+
+### 9.1 Ordre de réalisation et dépendances
+
+| Étape | Travail restant | Dépend de | Critère de sortie | Suivi |
+|---|---|---|---|---|
+| R0 | Arbitrer le modèle cible et les choix pédagogiques | Spécification présente | Parcours, promesses, rôles et frontière fondations/application approuvés | KS #367 |
+| R1 | Auditer le contrat générique existant et le confronter à Karatsuba et aux séries existantes | R0 | Aucun champ redondant ; compatibilité et invariants stabilisés | KS #246 |
+| R2 | Implémenter les champs Zod optionnels et validations locales | R1 | Anciens frontmatters valides ; rendu inchangé ; tests de schéma | KS #246 |
+| R3 | Implémenter le validateur transversal du graphe | R2 | Diagnostics déterministes sur prérequis, cycles, ordre et couverture | KS #246 |
+| R4 | Tester le contrat sur Karatsuba, les jumeaux et une série sans branche facultative | R3 | Cas positifs/négatifs du §5.2.1 couverts ; aucune règle propre à un domaine | KS #246 |
+| R5 | Finaliser l'ingestion et la validation des sources des fondations | R0 | Claims, localisateurs, extractions, limites et comparaisons validés dans Wiki | WK #197 |
+| R6 | Finaliser l'audit scientifique du paradoxe et des cas avancés | R0 | Calculs, hypothèses, événements comparés, maximalité et cas courbes/topologiques qualifiés | WK #167 / KS #121 |
+| R7 | Préparer les métadonnées cibles des deux parcours, sans déplacer les contenus | R2–R6 | Chaque article possède rôle, track, objectifs, couverture et prérequis qualifiés | KS #367 |
+| R8 | Migrer les contenus et médias par petits lots, avec journal de correspondance | R7 | Aucun passage, formule, source, figure, interaction ou limitation perdu | KS #367 |
+| R9 | Mettre à jour navigation, pages de série et liens entre parcours | R8 | Parcours compréhensibles séparément ; aucune dépendance cachée | KS #367 |
+| R10 | Revue scientifique, éditoriale, accessibilité et build | R9 | Critères du §9.5 satisfaits ; statut review conservé jusqu'à validation | KS #367 / #121 |
+
+**Règle de séquencement :** ne pas commencer R8 avant R2–R7. Les prototypes de schéma et les tests peuvent avancer en amont ; les articles ne sont pas réécrits sur la base d'un contrat instable.
+
+### 9.2 Décisions à prendre avant implémentation
+
+1. **Portée du contrat :** valider que seriesRole, seriesTrack, seriesLabel, seriesBranch, supportsObjectives, conceptCoverage et pedagogicalPrerequisites couvrent le besoin sans introduire un second modèle de contenu.
+2. **Identifiants d'objectifs :** définir où sont déclarés les objectifs globaux et leurs identifiants sémantiques ; ne pas utiliser les textes libres de learningObjectives comme clés implicites.
+3. **Prérequis conceptuels externes :** préciser comment un concept externe est résolu dans le registre Wiki Knowledge, sans dupliquer ce registre.
+4. **Prérequis d'articles externes :** décider si le contrat autorise des dépendances vers d'autres séries et comment les distinguer des prérequis internes.
+5. **Couverture conceptuelle :** confirmer si mentions compte dans la couverture d'un objectif (par défaut non) et si applies implique une introduction préalable ou un prérequis explicite.
+6. **Compatibilité :** définir la période de transition ; aucun champ historique n'est supprimé avant migration de tous ses consommateurs.
+7. **Diagnostics :** stabiliser codes, niveaux et messages pour qu'ils soient testables et exploitables.
+8. **Publication :** décider si les avertissements bloquent la promotion vers published ou également le build ; préférer une validation progressive.
+
+### 9.3 Implémentation du métamodèle
+
+- [ ] Auditer tous les consommateurs de series, seriesOrder, recommendedPrerequisites, learningObjectives, concepts et relatedArticles.
+- [ ] Vérifier les contrats et usages des trois séries actuelles : Karatsuba, jumeaux et énergie libre.
+- [ ] Ajouter les nouveaux champs optionnels dans src/content.config.ts, avec validations locales.
+- [ ] Définir un type normalisé partagé, indépendant des composants de rendu.
+- [ ] Implémenter le validateur transversal comme fonction pure : entrées explicites, diagnostics déterministes, aucune mutation automatique.
+- [ ] Vérifier les doublons d'ordre dans chaque série ; l'ordre ne décrit pas à lui seul les dépendances.
+- [ ] Vérifier la résolution des prérequis internes/externes et requis/recommandés.
+- [ ] Détecter les cycles et les prérequis internes placés après leur consommateur.
+- [ ] Détecter les articles essentiels dépendant d'une branche facultative.
+- [ ] Détecter les objectifs globaux non soutenus par le parcours essentiel et les articles sans rôle/track qualifié.
+- [ ] Détecter les concepts appliqués sans introduction ni prérequis explicite, sans exiger une introduction locale si le concept est acquis en amont.
+- [ ] Remplacer progressivement les tables de rôles codées en dur dans src/data/series.ts ; préserver les libellés via seriesLabel.
+- [ ] Dériver les parcours depuis les métadonnées et seriesOrder ; ne pas maintenir de listes concurrentes dans seriesInfo.
+- [ ] Ajouter des tests de schéma, graphe, diagnostics et compatibilité historique.
+- [ ] Documenter la commande locale ; intégrer à la CI seulement après mesure du coût et du périmètre.
+
+### 9.4 Migration des contenus
+
+- [ ] Produire une table de correspondance article source → destination → sections → médias → références → statut.
+- [ ] Définir les nouveaux slugs et les redirections avant de modifier les URLs.
+- [ ] Séparer les fondations génériques de leurs applications aux personnages, dates et trajectoires du paradoxe.
+- [ ] Conserver les démonstrations et expliciter leurs hypothèses ; ne pas résumer au point d'effacer le raisonnement.
+- [ ] Conserver les exemples numériques, unités, conventions de référentiels et événements comparés.
+- [ ] Conserver citations, références expérimentales, liens, légendes, crédits et conditions de réutilisation.
+- [ ] Conserver les trois schémas SVG ; contrôler labels, couleurs sémantiques, lisibilité et références textuelles.
+- [ ] Conserver TwinsExplorer, ses états, interactions, descriptions accessibles et explications ; vérifier référentiels et événements.
+- [ ] Replacer Doppler et trois voyageurs comme compléments/extensions sans les supprimer.
+- [ ] Réconcilier pages de série, cartes, articles liés, pages d'atelier et index.
+- [ ] Vérifier les liens entrants vers les anciens slugs ; ajouter redirections ou pages de transition si nécessaire.
+- [ ] Comparer avant/après formules, images, composants, tableaux, références et objectifs ; justifier chaque écart.
+
+### 9.5 Validation scientifique et éditoriale
+
+- [ ] **Article c :** distinguer vitesse électromagnétique dans le modèle de Maxwell, invariance relativiste, valeur numérique en SI et définition exacte du mètre ; ne pas prétendre expliquer la valeur numérique de c.
+- [ ] **Article Lorentz :** énoncer postulats et hypothèses de symétrie/linéarité avant la dérivation ; ne pas attribuer à Maxwell seul la transformation de Lorentz.
+- [ ] **Article espace-temps :** distinguer simultanéité coordonnée, synchronisation et perception optique ; distinguer coordonnées et mesures locales.
+- [ ] **Article temps propre :** préciser classe de trajectoires temporelles, idéalisation des horloges et conditions de l'intégrale.
+- [ ] **Paradoxe :** identifier les mêmes événements de départ et de retrouvailles ; distinguer accélération propre, changement de référentiel et asymétrie globale des lignes d'univers.
+- [ ] **Maximalité inertielle :** borner l'affirmation à Minkowski et aux événements fixés ; ne pas extrapoler sans preuve aux espaces-temps courbes ou topologies non triviales.
+- [ ] **Cas avancés :** maintenir séparés topologie compacte, Schwarzschild et orbites opposées ; préciser hypothèses et niveau de vérification des sources.
+- [ ] **Pédagogie :** l'entrée du paradoxe pose une question sans annoncer les résultats numériques ni la solution ; les fondations sont une préparation, pas un prérequis à la compréhension de la question.
+- [ ] **Rendu :** vérifier formules, schémas, affichage mobile, accessibilité clavier, légendes et liens ; exécuter tests ciblés puis build.
+- [ ] **Statut :** aucun article ne passe à published avant validation scientifique, éditoriale, documentaire et technique.
+
+### 9.6 Règles de non-régression et de conservation
+
+Une migration est sans perte uniquement si chaque élément est tracé et vérifié :
+
+| Dimension | Contrôle obligatoire |
+|---|---|
+| Contenu | Chaque section source est conservée, déplacée avec destination connue, fusionnée avec justification, ou dépréciée explicitement |
+| Mathématiques | Formules, définitions, hypothèses, conventions et étapes de démonstration comparées |
+| Sources | Chaque citation garde son lien vers le dossier documentaire canonique |
+| Figures | Chaque asset conserve fichier, crédit, légende et usage valide, sauf décision explicite |
+| Interactivité | API, états, scénarios, accessibilité et explications vérifiés |
+| Métadonnées | Objectifs, concepts, prérequis, rôles, ordre et statut migrés sans ambiguïté |
+| Navigation | Anciennes URLs et liens entrants traités ; parcours sans cycles ni prérequis cachés |
+| Qualité | Tests, validation de contenu et build exécutés sur le périmètre modifié |
+
+Le journal de migration est versionné avec le changement correspondant. Un contenu n'est jamais supprimé au seul motif qu'il semble redondant : comparer d'abord son apport, ses preuves et ses références, puis conserver l'information unique dans une destination identifiée.
+
+### 9.7 Hors périmètre
+
+- Pas de registre de concepts ou de sources parallèle dans Knowledge Stories.
+- Pas de publication de la série vitesse de la lumière avant validation de Wiki Knowledge #197.
+- Pas d'intégration des cas supraluminiques, courbes ou controverses topologiques dans le parcours essentiel des jumeaux.
+- Pas de workflow par série, article ou relation.
+- Pas de campagne CI complète pour chaque modification documentaire ; privilégier tests locaux et ciblés.
+
+### 9.8 Reprise du travail
+
+1. Lire cette section et le statut de la PR #370.
+2. Consulter #246 pour le contrat, Wiki #197 pour les sources des fondations, Wiki #167 et KS #121 pour les preuves et la résolution du paradoxe, KS #367 pour l'arbitrage éditorial.
+3. Reprendre à la première étape non validée du tableau §9.1 ; ne pas recommencer les étapes dont les critères de sortie sont satisfaits.
+4. Avant toute migration de contenu, actualiser la matrice de conservation et vérifier les fichiers sources sur la branche cible.
