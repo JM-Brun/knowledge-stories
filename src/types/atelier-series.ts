@@ -30,10 +30,13 @@ export interface SeriesRevisionData {
   title: string;
   question: string;
   promise: string;
+  progressionTitle: string;
+  overview: string;
   status: string;
   audience: string;
   prerequisites: string;
   steps: readonly SeriesRevisionStep[];
   dependencies: readonly SeriesDependency[];
+  dependencyNote?: string;
   relatedResources?: readonly SeriesResource[];
 }
