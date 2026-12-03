@@ -36,6 +36,7 @@ export const entropySeries = {
         "Distinguer configuration détaillée et description agrégée.",
         "La multiplicité prépare l’interprétation statistique de Boltzmann ; elle ne suffit pas à elle seule à décrire toute entropie."
       ],
+      evidenceStatus: "Références primaires, versions et localisateurs précis à consolider avant validation scientifique.",
       position: "Point de départ. Le comptage devient insuffisant dès que les possibilités ne sont pas équiprobables : il faut alors une description probabiliste."
     },
     {
@@ -65,6 +66,7 @@ export const entropySeries = {
         "Préciser la base du logarithme et l’unité.",
         "Une entropie élevée indique une distribution plus diffuse, pas automatiquement une meilleure information."
       ],
+      evidenceStatus: "Références primaires, versions et localisateurs précis à consolider avant validation scientifique.",
       position: "La mesure probabiliste fournit le langage nécessaire pour passer du simple comptage à une distribution sur les états d’un système."
     },
     {
@@ -94,6 +96,7 @@ export const entropySeries = {
         "Le facteur k_B fixe l’échelle et l’unité physique.",
         "Boltzmann est le cas équiprobable de cette formulation statistique."
       ],
+      evidenceStatus: "Références primaires, versions et localisateurs précis à consolider avant validation scientifique.",
       position: "Cette étape établit le pont formel entre multiplicité et entropie statistique. Elle ne prétend pas, à elle seule, démontrer le deuxième principe de la thermodynamique."
     },
     {
@@ -123,6 +126,7 @@ export const entropySeries = {
         "Une agrégation déterministe ne peut pas augmenter l’entropie de la variable agrégée au sens de Shannon.",
         "Une perte de résolution descriptive ne prouve pas une transformation physique."
       ],
+      evidenceStatus: "Références primaires, versions et localisateurs précis à consolider avant validation scientifique.",
       position: "Cette étape explicite le rôle du niveau de description. Elle prépare la comparaison entre distributions physiques et distributions prédictives de tokens."
     },
     {
@@ -154,6 +158,7 @@ export const entropySeries = {
         "Une identité algébrique ne démontre pas une équivalence physique.",
         "L’entropie est un outil précis, pas une explication universelle du désordre, de la complexité ou de l’intelligence."
       ],
+      evidenceStatus: "Références primaires, versions et localisateurs précis à consolider avant validation scientifique.",
       position: "Conclusion du parcours essentiel. Les approfondissements — entropie quantique, hors équilibre, systèmes vivants et complexité — demandent des cadres et des sources spécifiques."
     }
   ]
