@@ -154,6 +154,7 @@ jobs:
             fi
           }
           day1_html="dist/calendar/days/jour-01.html"
+          check_html_contains "$day1_html" 'href="https://jm-brun.github.io/knowledge-stories/"' "day 1 navbar points to the Knowledge Stories home"
           python3 - "$day1_html" <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
