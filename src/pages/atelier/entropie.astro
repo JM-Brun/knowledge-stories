@@ -88,6 +88,10 @@ const steps = entropySeries.steps;
               <h4>Place dans le parcours</h4>
               <p>{step.position}</p>
             </section>
+            <section class="evidence-block">
+              <h4>Références et statut des preuves</h4>
+              <p>{step.evidenceStatus}</p>
+            </section>
           </div>
           {step.number !== "05" && <a class="next-step" href={`#step-${steps[Number(step.number)]?.number}`}>Passer à l’étape suivante <span aria-hidden="true">↓</span></a>}
         </article>
@@ -173,6 +177,9 @@ const steps = entropySeries.steps;
   .takeaways { list-style: "✓  "; }
   .example-block { padding: 1rem 1.1rem; border: 1px solid #ded6c7; background: #f5f1e8; }
   .position-block { padding-top: .9rem; border-top: 1px solid var(--line); }
+  .evidence-block { padding: .85rem 1rem; border: 1px dashed #c9bda9; background: #f7f4ec; }
+  .evidence-block h4 { color: #766b58; }
+  .evidence-block p { color: #706a5e; font-size: .78rem; }
   .next-step { display: flex; justify-content: space-between; padding: .8rem 1.4rem; border-top: 1px solid var(--line); color: var(--accent); font: .7rem var(--mono); text-decoration: none; }
   .comparison-table-wrap { margin-top: 1.7rem; overflow-x: auto; border: 1px solid var(--line); }
   .comparison table { width: 100%; min-width: 48rem; border-collapse: collapse; background: #fbf9f3; font-size: .78rem; line-height: 1.5; }
