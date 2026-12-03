@@ -60,7 +60,8 @@ test("each diagram is keyboard-focusable and horizontally scrollable on narrow s
 
 test("the published article no longer depends on archived sensor assets or script", () => {
   assert.doesNotMatch(article, /jour-01-(?:scene|plan-initial|plan-croise|comparaison-reference)\.svg|jour-01-interactive\.js/);
-  assert.match(article, /<figure class="knowledge-diagram">/);
+  assert.equal([...article.matchAll(/<figure class="knowledge-diagram column-page">/g)].length, 3,
+    "all three diagrams must use Quarto's full-width page column");
 });
 
 
