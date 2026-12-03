@@ -46,7 +46,8 @@ test("the article preserves source attribution and links to the companion worksh
   assert.ok(day.includes("https://issues.org/limits-of-data-nguyen/"));
   assert.match(day, /Filiation intellectuelle — C\. Thi Nguyen/);
   assert.match(day, /Cette histoire reprend et réorganise plusieurs arguments centraux/);
-  assert.match(day, /Une réponse qui satisfait l'utilisateur sur le moment/);
+  assert.match(day, /sans démontrer à eux seuls une capture de valeur au sens strict de Nguyen/);
+  assert.match(day, /cette étude ne montre pas que les utilisateurs adoptent une métrique comme leur propre définition du bien/);
   assert.ok(day.includes("https://doi.org/10.1126/science.aec8352"));
   assert.ok(day.includes("https://doi.org/10.1016/j.econedurev.2024.102523"));
   assert.ok(day.includes("https://doi.org/10.1111/phc3.12760"));
