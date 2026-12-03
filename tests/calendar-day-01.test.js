@@ -46,7 +46,7 @@ test("the article preserves source attribution and links to the companion worksh
   assert.ok(day.includes("https://issues.org/limits-of-data-nguyen/"));
   assert.match(day, /Filiation intellectuelle — C\\. Thi Nguyen/);
   assert.match(day, /Cette histoire reprend et réorganise plusieurs arguments centraux/);
-  assert.match(day, /équipes peuvent chercher sincèrement à bien faire/);
+  assert.match(day, /elles peuvent chercher sincèrement à bien faire/);
   assert.ok(day.includes("https://doi.org/10.1111/phc3.12760"));
   assert.match(day, /atelier 01 — Auditer un indicateur/);
   assert.match(day, /jour-02\.html/);
