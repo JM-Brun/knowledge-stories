@@ -109,6 +109,29 @@ Cette table constitue le registre de migration éditoriale. Aucun contenu listé
 
 **Règle de migration des médias :** inventorier chaque figure, formule, composant interactif, légende, alternative textuelle et référence avant le déplacement. Le changement de fichier ou de série ne doit pas entraîner une réécriture silencieuse du SVG, de l'échelle, des unités, des valeurs, des conventions de signe ou des descriptions accessibles.
 
+### 3.2 Recherche comparative et cas avancés du blueprint des jumeaux
+
+La migration ne doit pas réduire le dossier scientifique du blueprint `twin-paradox.md` à la résolution élémentaire en Minkowski. Les approches comparées et leurs réserves restent dans ce blueprint, puis seront redistribuées en approfondissements si elles sont retenues :
+
+| Référence déjà étudiée dans le blueprint | Apport distinctif à conserver | Réserve / condition de réutilisation |
+|---|---|---|
+| Mainguet (2023–2025) | Objections de réciprocité, simultanéité, accélération, longueur des lignes d'univers et signaux Doppler ; utile pour diagnostiquer les difficultés du lecteur. | Ressource secondaire ; recalculer les exemples et ne pas la traiter comme autorité unique. |
+| Eagle (2005) | Référentiels inertiels successifs, plans de simultanéité et temps radar. | Expliciter les hypothèses au point de rebroussement et les conditions d'unicité du temps radar. |
+| Barrow & Levin (2001) | Contre-exemple en espace plat à topologie compacte et décalage global de synchronisation. | Ne concerne pas le Minkowski simplement connexe du scénario classique ; ne pas en faire une objection au résultat standard. |
+| Gomes (2026) | Modèle terrestre en champ faible, trois temps propres et rôle d'un point conjugué. | Résultat conditionnel au modèle ; conserver les hypothèses et ne pas généraliser à tous les espaces-temps. |
+| Herrmann & Pohlig (2024) | Rapprochement pédagogique du travel effect et du skyscraper effect. | Modèle homogène idéal et approximations ; ne pas présenter comme description universelle de la gravitation réelle. |
+| da Câmara et al. (2025) | Synthèse des intuitions du paradoxe standard, de la topologie, de Schwarzschild et des limites du Doppler. | Les familles complètes de courbes ne sont pas toutes reproduites indépendamment ; maintenir le statut de ce qui a été vérifié. |
+| Vavryčuk & Křížek (2024) | Cas de deux satellites sur orbites circulaires opposées ; égalité de leurs temps propres entre rencontres. | Distinguer le résultat géométrique de leur argument plus général. Vérifier les événements comparés et les conditions (x=0), (x'=0) ; l'égalité des deux orbites est compatible avec la symétrie de Schwarzschild. |
+| Lambare (2025) | Discussion de la portée locale du principe d'équivalence et solution rapportée en Schwarzschild. | Texte intégral non vérifié dans le blueprint : limiter les affirmations aux passages consultés ; établir indépendamment le résultat géométrique. |
+| Pössel / Einstein Online | Présentation conceptuelle et mise en récit du paradoxe. | Source secondaire ; ne pas reprendre texte ou illustrations sans vérifier les droits. |
+| OpenStax, University Physics | Définitions et exercices sur les transformations de Lorentz. | Manuel secondaire ; vérifier les droits avant toute réutilisation de figures ou d'exercices. |
+
+**Cas F5 — deux satellites en orbites opposées :** conserver comme approfondissement distinct, et non comme contre-exemple du scénario de Minkowski. La proposition à démontrer est que les deux trajectoires circulaires de même rayon, échangées par la symétrie \\(\\phi \\mapsto -\\phi\\) de Schwarzschild, accumulent des temps propres égaux entre les événements de rencontre correspondants. Cela ne signifie pas que leurs taux comparés à un observateur statique soient égaux, ni que la dilatation temporelle disparaisse. La dérivation, le choix précis des événements et la comparaison à l'observateur statique doivent être établis dans le dossier documentaire avant toute publication.
+
+Les autres questions ouvertes du blueprint restent actives : accès au texte intégral de Lambare ; vérification indépendante de Vavryčuk–Křížek ; statut des points conjugués ; comparaison Minkowski simplement connexe / topologie compacte / espace-temps courbe ; reproduction éventuelle des courbes de da Câmara ; conditions d'application des approximations de Herrmann–Pohlig.
+
+**Règle de conservation documentaire :** les références détaillées, localisateurs, droits, limites, questions non résolues et matrice de comparaison restent intégralement dans `editorial/blueprints/twin-paradox.md` tant qu'une migration explicitement tracée n'a pas été faite. Ce plan de migration ne les recopie pas en totalité afin d'éviter deux versions concurrentes.
+
 ## 4. Points scientifiques à verrouiller
 
 1. **Valeur de c et définition du mètre.** Depuis 1983, la valeur numérique de c en m/s est fixée exactement par la définition du mètre. La révision SI de 2019 a modifié le statut de certaines constantes, notamment μ₀. La formule de Maxwell identifie une vitesse caractéristique dans le modèle électromagnétique du vide ; elle ne constitue pas une mesure indépendante actuelle de la valeur exacte de c.
