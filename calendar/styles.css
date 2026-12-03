@@ -1565,3 +1565,98 @@ main.content, #quarto-content main { max-width: 76rem; }
     min-height: 0;
   }
 }
+
+
+/* Jour 1 — visual evidence: make the Louvre coverage estimate immediately
+   legible without implying that the detected visitors are representative. */
+#quarto-content:has(.story-meta) main.content figure.coverage-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  max-width: 76ch;
+  margin: 1.5rem 0 1.8rem;
+  padding: 1.05rem 1.2rem 1rem;
+  border: 1px solid #d6e1d5;
+  border-radius: 10px;
+  background: linear-gradient(115deg, #fffefa 0%, #f0f5ed 100%);
+  box-shadow: 0 6px 18px rgba(32,53,45,.045);
+}
+#quarto-content:has(.story-meta) .coverage-stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+#quarto-content:has(.story-meta) .coverage-value {
+  flex: 0 0 auto;
+  color: #315d49;
+  font: 500 clamp(2.6rem, 6vw, 3.8rem)/.95 Georgia, serif;
+  letter-spacing: -.065em;
+  font-variant-numeric: tabular-nums;
+}
+#quarto-content:has(.story-meta) .coverage-value span {
+  font-size: .55em;
+  letter-spacing: -.03em;
+}
+#quarto-content:has(.story-meta) .coverage-copy {
+  display: grid;
+  gap: .28rem;
+  min-width: 0;
+}
+#quarto-content:has(.story-meta) .coverage-copy strong {
+  color: #294b3a;
+  font: 600 1rem/1.3 Georgia, serif;
+}
+#quarto-content:has(.story-meta) .coverage-copy span {
+  color: #5f6d63;
+  font-size: .78rem;
+  line-height: 1.45;
+}
+#quarto-content:has(.story-meta) .coverage-scale {
+  height: .7rem;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #dfe7dc;
+}
+#quarto-content:has(.story-meta) .coverage-scale span {
+  display: block;
+  width: 8.2%;
+  height: 100%;
+  border-radius: inherit;
+  background: #b17b43;
+}
+#quarto-content:has(.story-meta) .coverage-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #58675c;
+  font: 600 .62rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+#quarto-content:has(.story-meta) main.content figure.coverage-figure figcaption {
+  max-width: 72ch;
+  margin: .1rem 0 0;
+  padding-top: .65rem;
+  border-top: 1px solid #e0e8dd;
+  font-size: .78rem;
+}
+
+/* Section openings: create a subtle lead-in hierarchy while leaving the
+   body copy and its existing readable measure unchanged. */
+#quarto-content:has(.story-meta) main.content > h2 {
+  text-wrap: balance;
+}
+#quarto-content:has(.story-meta) main.content > h2 + p {
+  max-width: 72ch;
+  color: #2f4939;
+  font-size: clamp(1.015rem, .35vw + .96rem, 1.1rem);
+  line-height: 1.76;
+}
+#quarto-content:has(.story-meta) main.content > h2 + p strong {
+  color: #244637;
+}
+@media (max-width: 560px) {
+  #quarto-content:has(.story-meta) main.content figure.coverage-figure {
+    padding: .85rem;
+  }
+  #quarto-content:has(.story-meta) .coverage-value {
+    font-size: 2.8rem;
+  }
+}

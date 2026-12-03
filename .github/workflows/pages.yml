@@ -104,9 +104,26 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           preview_dir="$RUNNER_TEMP/day-01-rendered-preview"
-          mkdir -p "$preview_dir/assets"
-          cp dist/calendar/days/jour-01.html "$preview_dir/"
-          cp dist/calendar/assets/jour-01/*.svg "$preview_dir/assets/"
+          # Preserve the Quarto page's relative URL structure so the artifact
+          # can be opened locally with its real stylesheet, diagrams and JS.
+          mkdir -p "$preview_dir/days" "$preview_dir/assets/jour-01"
+          cp dist/calendar/days/jour-01.html "$preview_dir/days/"
+          cp dist/calendar/styles.css "$preview_dir/"
+          cp -R dist/calendar/site_libs "$preview_dir/"
+          cp dist/calendar/assets/jour-01/*.svg "$preview_dir/assets/jour-01/"
+          cp dist/calendar/index.html "$preview_dir/"
+          cp dist/calendar/days/jour-02.html "$preview_dir/days/"
+          mkdir -p "$preview_dir/exercices"
+          cp dist/calendar/exercices/jour-01.html "$preview_dir/exercices/"
+          # Fail early if the inspection bundle loses a required local resource.
+          test -f "$preview_dir/days/jour-01.html"
+          test -f "$preview_dir/styles.css"
+          test -f "$preview_dir/assets/jour-01/production-donnees.svg"
+          test -f "$preview_dir/assets/jour-01/construit-proxy-cible.svg"
+          test -f "$preview_dir/assets/jour-01/boucle-sycophonie.svg"
+          test -f "$preview_dir/site_libs/quarto-html/quarto.js"
+          test -f "$preview_dir/exercices/jour-01.html"
+          test -f "$preview_dir/days/jour-02.html"
       - name: Publish Day 1 rendered preview artifact
         if: github.event_name == 'pull_request' && always()
         uses: actions/upload-artifact@v4
@@ -137,6 +154,7 @@ jobs:
             fi
           }
           day1_html="dist/calendar/days/jour-01.html"
+          check_html_contains "$day1_html" 'href="https://jm-brun.github.io/knowledge-stories/"' "day 1 navbar points to the Knowledge Stories home"
           python3 - "$day1_html" <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
