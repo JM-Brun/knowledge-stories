@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SeriesRevision from "../../components/atelier/SeriesRevision.astro";
+import { activeInferenceSeries } from "../../data/active-inference-series";
+---
+
+<BaseLayout title="Énergie libre et inférence active — parcours de révision | Knowledge Stories" description={activeInferenceSeries.question} noindex>
+  <SeriesRevision series={activeInferenceSeries}>
+    <section class="roadmap" aria-labelledby="roadmap-title">
+      <p class="eyebrow">Suite envisagée · non rédigée</p>
+      <h2 id="roadmap-title">Ce que la série annonce, ce qu’il reste à construire</h2>
+      <p class="roadmap-intro">L’article d’introduction annonce quatre directions. Elles sont conservées ici comme points de travail, sans leur attribuer de statut d’article, de preuve ou de prérequis tant que leurs objectifs et leurs sources n’ont pas été audités.</p>
+      <ol class="roadmap-list">
+        <li>
+          <span class="roadmap-number">A</span>
+          <div><h3>Dériver la borne variationnelle</h3><p>Partir de l’évidence marginale et construire explicitement la décomposition entre énergie attendue, entropie de l’approximation et divergence KL. Clarifier les hypothèses et les conventions.</p><span>À construire · approfondissement mathématique</span></div>
+        </li>
+        <li>
+          <span class="roadmap-number">B</span>
+          <div><h3>Distinguer perception et apprentissage</h3><p>Séparer la mise à jour des croyances sur les états latents, l’apprentissage des paramètres et la modification du modèle génératif. Situer le codage prédictif sans les traiter comme synonymes.</p><span>À construire · mécanismes distincts</span></div>
+        </li>
+        <li>
+          <span class="roadmap-number">C</span>
+          <div><h3>Passer de l’inférence à l’action</h3><p>Introduire l’énergie libre attendue, les politiques d’action, les préférences et la valeur épistémique. Définir précisément les objets probabilistes avant d’expliquer les interprétations comportementales.</p><span>À construire · extension vers l’inférence active</span></div>
+        </li>
+        <li>
+          <span class="roadmap-number">D</span>
+          <div><h3>Examiner les limites et les tests</h3><p>Distinguer résultats formels, modèles opérationnels, validations empiriques et portée explicative. Présenter les hypothèses et les critiques sans faire de la portée universelle une conclusion acquise.</p><span>À construire · évaluation critique</span></div>
+        </li>
+      </ol>
+      <div class="editorial-boundary">
+        <h3>Condition avant rédaction</h3>
+        <p>Pour chaque direction : définir une question propre, un objectif observable, les prérequis, les claims, leurs sources et localisateurs, un exemple contrôlable, les limites et la transition. Vérifier ensuite que les quatre contributions ne répètent pas l’article d’introduction et ne fusionnent pas des objets différents.</p>
+      </div>
+    </section>
+  </SeriesRevision>
+</BaseLayout>
+
+<style>
+  .roadmap { padding: 4.5rem 0; border-bottom: 1px solid var(--line); }
+  .eyebrow { margin: 0 0 .8rem; color: var(--accent); font: 500 .7rem var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+  .roadmap h2 { margin: 0; color: var(--ink); font: 500 clamp(2rem, 4vw, 3rem)/1.08 var(--serif); letter-spacing: -.03em; }
+  .roadmap-intro { max-width: 58rem; color: var(--muted); font: 1rem/1.7 var(--serif); }
+  .roadmap-list { display: grid; gap: .8rem; margin: 2rem 0; padding: 0; list-style: none; }
+  .roadmap-list li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; padding: 1.2rem; border: 1px dashed var(--line); background: #fbf9f3; }
+  .roadmap-number { display: grid; width: 2.3rem; height: 2.3rem; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font: .75rem var(--mono); }
+  .roadmap-list h3, .editorial-boundary h3 { margin: 0 0 .45rem; color: var(--ink); font: 500 1.25rem/1.2 var(--serif); }
+  .roadmap-list p, .editorial-boundary p { margin: 0; color: #55534b; font-size: .86rem; line-height: 1.7; }
+  .roadmap-list li div > span { display: inline-block; margin-top: .65rem; color: #796a50; font: .62rem var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .editorial-boundary { max-width: 62rem; padding: 1.2rem 1.3rem; border-left: 3px solid #98703d; background: #f7f0e3; }
+  @media (max-width: 560px) { .roadmap-list li { grid-template-columns: 1fr; } }
+</style>
