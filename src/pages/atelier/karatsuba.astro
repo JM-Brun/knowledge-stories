@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SeriesRevision from "../../components/atelier/SeriesRevision.astro";
+import { karatsubaSeries } from "../../data/karatsuba-series";
+---
+
+<BaseLayout title="Karatsuba — parcours de révision | Knowledge Stories" description={karatsubaSeries.question} noindex>
+  <SeriesRevision series={karatsubaSeries} />
+</BaseLayout>

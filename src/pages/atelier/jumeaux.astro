@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SeriesRevision from "../../components/atelier/SeriesRevision.astro";
+import { twinsSeries } from "../../data/twins-series";
+---
+
+<BaseLayout title="Paradoxe des jumeaux — parcours de révision | Knowledge Stories" description={twinsSeries.question} noindex>
+  <SeriesRevision series={twinsSeries} />
+</BaseLayout>
