@@ -23,7 +23,7 @@ test("published day 1 title and description match the canonical manifest", () =>
 
 test("the story distinguishes Nguyen's representation filters from downstream metric use", () => {
   assert.match(day, /Décontextualiser les observations/);
-  assert.match(day, /Les catégories rendent les situations comptables/);
+  assert.match(day, /Une catégorie organise les observations ; une métrique sélectionne ensuite une propriété à mesurer/);
   assert.match(day, /Un indicateur rend une dimension comparable/);
   assert.match(day, /pas une taxonomie formelle proposée telle quelle par l'auteur/);
   assert.match(day, /objectivité mécanique/);
