@@ -23,6 +23,7 @@ test("published day 1 title and description match the canonical manifest", () =>
 
 test("the story distinguishes Nguyen's representation filters from downstream metric use", () => {
   assert.match(day, /Décontextualiser les observations/);
+  // Keep the representation operation distinct from the downstream institutional use of a metric.
   assert.match(day, /Une catégorie organise les observations ; une métrique sélectionne ensuite une propriété à mesurer/);
   assert.match(day, /métrique devient la définition opérationnelle du succès/);
   assert.match(day, /pas une taxonomie formelle proposée telle quelle par l'auteur/);
