@@ -48,6 +48,16 @@ const themesFor = (domain: Domain) => [...new Set(
       <div><dt>Lecture cumulée</dt><dd>{formatReadingDuration(totalReadingTime)}</dd></div>
     </dl>
 
+    <section class="blueprint-panel" aria-labelledby="entropy-blueprint-title">
+      <div class="blueprint-copy">
+        <p class="series-kicker">Parcours en modélisation · 5 étapes</p>
+        <h2 id="entropy-blueprint-title">Entropie : compter, mesurer, changer de description</h2>
+        <p>Une vue de révision autonome : progression, notions, relations mathématiques, exemples minimaux, distinctions et limites. Les articles développés viendront seulement après validation globale du parcours.</p>
+        <span class="blueprint-status">Modélisation provisoire · Revue scientifique et éditoriale requise</span>
+      </div>
+      <a class="blueprint-link" href={`${baseUrl}atelier/entropie/`}>Consulter le squelette <span aria-hidden="true">↗</span></a>
+    </section>
+
     {articles.length > 0 ? (
       <div class="domain-list">
         {domains.map((domain) => (
@@ -127,6 +137,16 @@ const themesFor = (domain: Domain) => [...new Set(
   .atelier-overview > div { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .5rem; background: #fffdf8; }
   .atelier-overview dt { color: #625b4d; font: .68rem/1.4 "DM Mono", monospace; }
   .atelier-overview dd { margin: .3rem 0 0; color: var(--ink); font: 500 1.45rem/1.15 "Newsreader", serif; font-variant-numeric: tabular-nums; }
+  .blueprint-panel { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin: 0 0 3.5rem; padding: clamp(1.2rem, 3vw, 2rem); border: 1px solid #d8cbbb; border-left: 4px solid #52745c; border-radius: .65rem; background: #faf7ef; }
+  .blueprint-copy { max-width: 55rem; }
+  .blueprint-copy .series-kicker { margin: 0 0 .6rem; }
+  .blueprint-copy h2 { margin: 0; color: var(--ink); font: 500 clamp(1.5rem, 3vw, 2.15rem)/1.12 "Newsreader", serif; }
+  .blueprint-copy > p:not(.series-kicker) { max-width: 52rem; margin: .7rem 0; color: #625b4d; font: .9rem/1.6 "DM Sans", sans-serif; }
+  .blueprint-status { color: #6a624f; font: .63rem/1.5 "DM Mono", monospace; text-transform: uppercase; letter-spacing: .04em; }
+  .blueprint-link { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 1.2rem; padding: .8rem 1rem; border: 1px solid #315b45; border-radius: .35rem; color: #315b45; background: #fffdf8; font: 600 .76rem/1.4 "DM Sans", sans-serif; text-decoration: none; }
+  .blueprint-link:hover { color: #fffdf8; background: #315b45; }
+  .blueprint-link:focus-visible { outline: 2px solid #315b45; outline-offset: 3px; }
+  @media (max-width: 760px) { .blueprint-panel { align-items: stretch; flex-direction: column; } .blueprint-link { justify-content: space-between; } }
   .discipline-section { margin: 3.5rem 0; }
   .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
   .section-heading h2 { margin: 0; color: var(--ink); font: 500 clamp(1.8rem, 4vw, 2.5rem)/1.1 "Newsreader", serif; }
