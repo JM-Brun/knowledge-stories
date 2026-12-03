@@ -14,7 +14,9 @@ export const activeInferenceSeries: SeriesRevisionData = {
   relatedResources: [
     { title: "Article disponible — Le cerveau prédit-il ce qu’il va percevoir ?", role: "Seul article de la série actuellement présent dans le corpus Atelier ; statut review.", url: "https://jm-brun.github.io/knowledge-stories/atelier/cerveau-predit-perception-energie-libre/" },
     { title: "Friston (2010) — The free-energy principle: a unified brain theory?", role: "Référence primaire déclarée dans les métadonnées de l’article ; la portée théorique doit être examinée au-delà de la seule identité variationnelle.", url: "https://doi.org/10.1038/nrn2787" },
-    { title: "Parr, Pezzulo & Friston (2022) — A step-by-step tutorial on active inference", role: "Tutoriel scientifique déclaré dans les métadonnées ; ressource pour construire les étapes sur l’inférence active et les données empiriques.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8956124/" }
+    { title: "Smith, Friston & Whyte (2022) — A step-by-step tutorial on active inference", role: "Tutoriel méthodologique sur les modèles POMDP, l’inférence, l’action et l’ajustement aux données ; auteurs vérifiés.", url: "https://doi.org/10.1016/j.jmp.2021.102632" },
+    { title: "Hodson, Mehta & Smith (2024) — The empirical status of predictive coding and active inference", role: "Revue critique de l’état des preuves et de la nécessité de comparer les modèles concurrents.", url: "https://doi.org/10.1016/j.neubiorev.2023.105473" },
+    { title: "Lageman, Fahrenfort & Slagter (2026) — Prediction in action", role: "Revue récente qui formule des prédictions testables en décision et contrôle moteur, tout en soulignant les limites des preuves disponibles.", url: "https://doi.org/10.1016/j.neubiorev.2026.106817" }
   ],
   steps: [
     {
