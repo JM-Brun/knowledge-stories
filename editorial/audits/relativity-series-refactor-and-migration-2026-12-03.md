@@ -744,3 +744,90 @@ Ce résultat valide le commit documentaire, pas le contenu scientifique ni les d
 L'audit du comportement des séries mono-article, des deux rendus de navigation, de la collection énergie libre et des tests existants est effectué. Les recommandations de contrat sont maintenant explicites : références typées, rangs uniques mais non nécessairement contigus, avertissements non bloquants pour les séries incomplètes, aucune validation de graphe dans le rendu.
 
 **R1 peut être considéré comme achevé sur son volet d'audit technique.** Les décisions de conception recommandées ci-dessus doivent être intégrées à l'arbitrage R0 et validées avant R2 ; elles ne sont pas encore des règles implémentées. Aucun schéma, frontmatter, article ou composant n'a été modifié.
+
+
+## 11. R0 — proposition éditoriale consolidée (3 décembre 2026)
+
+Cette section transforme les points encore ouverts du §9 en une proposition arbitrable. Elle s'appuie sur les deux StoryBlueprints existants et sur les décisions déjà consignées dans KS #367. Elle ne constitue pas une validation humaine implicite : les choix sont formulés comme **recommandations de référence**, avec leurs conséquences et critères de révision. Les blueprints sources restent inchangés à ce stade.
+
+### 11.1 Public commun et niveau mathématique
+
+**Public cible recommandé :** lecteur curieux de sciences, novice en relativité restreinte, capable de manipuler l'algèbre élémentaire, les fonctions et les graphiques. Aucun calcul tensoriel, aucune relativité générale et aucune connaissance préalable des transformations de Lorentz ne sont requis.
+
+Le parcours doit cependant distinguer trois niveaux mathématiques :
+- **Noyau accessible :** rapports de vitesse, équations algébriques, graphiques et lecture de diagrammes.
+- **Dérivations guidées :** dérivées partielles et opérateurs vectoriels nécessaires à l'équation d'onde de Maxwell ; les notations et identités utilisées sont rappelées au moment utile.
+- **Approfondissement :** calcul intégral détaillé, dérivation plus générale et cas géométriques avancés. L'intégrale du temps propre est expliquée comme accumulation le long d'une trajectoire ; le calcul technique peut être proposé en encadré sans faire du calcul intégral un prérequis caché.
+
+**Conséquence éditoriale :** les deux séries partagent un même seuil d'entrée, mais pas les mêmes prérequis locaux. L'article d'entrée des jumeaux reste autonome ; les fondations développent progressivement les outils utilisés dans ses articles d'application. Un lecteur peut donc découvrir le paradoxe avant d'étudier toute la série des fondations, puis suivre les renvois nécessaires au moment où le raisonnement l'exige.
+
+### 11.2 Promesse et question directrice des fondations
+
+**Titre de série recommandé :** *La vitesse de la lumière : de l'électromagnétisme à la géométrie de l'espace-temps*.
+
+**Question directrice :** *Pourquoi la même constante apparaît-elle dans la propagation électromagnétique, les transformations entre référentiels inertiels et la structure causale de l'espace-temps ?*
+
+**Promesse :** à la fin du parcours essentiel, le lecteur saura :
+1. expliquer pourquoi les équations de Maxwell dans le vide font apparaître une vitesse caractéristique, et ce que cette dérivation ne démontre pas à elle seule ;
+2. reconstruire les hypothèses et le raisonnement qui conduisent des transformations galiléennes aux transformations de Lorentz ;
+3. interpréter la simultanéité relative, la dilatation des durées et la contraction des longueurs comme des conséquences cohérentes de ces transformations ;
+4. lire l'intervalle de Minkowski et expliquer comment il définit le temps propre d'une trajectoire.
+
+La causalité et les affirmations de dépassement de c restent des approfondissements reliés : ils ne sont pas supprimés, mais ne doivent pas surcharger la promesse minimale ni être affirmés avant que la notion de signal et la structure de l'intervalle aient été construites.
+
+### 11.3 Frontière entre noyau essentiel et histoire
+
+L'histoire des mesures et de l'éther doit être **présente mais proportionnée** :
+- dans l'article 0, un encadré chronologique bref situe les mesures de la vitesse de la lumière, Maxwell, les débats sur l'éther et les travaux de Lorentz/Einstein ;
+- chaque élément historique est qualifié selon ce qu'il établit réellement ; aucune expérience isolée n'est présentée comme preuve unique ou cause suffisante de la relativité ;
+- un approfondissement facultatif conserve les détails des dispositifs, incertitudes, interprétations et controverses historiques.
+
+Le noyau essentiel porte sur le raisonnement physique et mathématique, non sur une chronologie exhaustive. L'article Maxwell demeure essentiel parce qu'il établit le lien électromagnétique ; l'histoire détaillée des mesures n'est pas un prérequis du calcul relativiste.
+
+**Précaution SI obligatoire :** la valeur numérique de c en unités SI est exacte par définition depuis 1983 ; la relation électromagnétique avec μ₀ et ε₀ doit être présentée comme une vitesse caractéristique du modèle de Maxwell dans le vide, et non comme une mesure indépendante actuelle de la valeur exacte de c. Le statut de μ₀ depuis la révision SI de 2019 doit être respecté.
+
+### 11.4 Progression de référence proposée
+
+| Ordre | Titre de travail | Question et sortie attendue | Contenu indispensable | Contenu à ne pas surcharger |
+|---:|---|---|---|---|
+| 0 | **La vitesse de la lumière : que signifie vraiment la constante c ?** | Distinguer vitesse d'onde, vitesse de propagation d'un signal, invariance et valeur numérique définie en SI | Maxwell dans le vide et vitesse caractéristique ; statut métrologique de c ; vocabulaire et distinctions | Histoire détaillée de l'éther ; vitesses de phase/groupe/front ; cosmologie |
+| 1 | **De Galilée à Lorentz : pourquoi les vitesses ne s'additionnent-elles plus ?** | Reconstruire les prémisses et vérifier l'invariance de c sous Lorentz | Référentiels inertiels ; principe de relativité ; invariance de c ; hypothèses de symétrie/homogénéité/linéarité ; dérivation de Lorentz | Composition relativiste comme application secondaire, non comme finalité ou prérequis des jumeaux |
+| 2 | **Quand l'espace et le temps cessent-ils d'être absolus ?** | Déduire les conséquences cinématiques des transformations | Synchronisation ; simultanéité ; dilatation ; contraction ; coordonnées, mesures locales et signaux | Développement complet des signaux Doppler, qui reste une branche |
+| 3 | **L'espace-temps et le temps propre : que mesure une horloge ?** | Relier intervalle invariant, ligne d'univers et durée accumulée | Signature explicitée ; intervalle de Minkowski ; genre temporel ; temps propre différentiel et intégral ; interprétation par une horloge idéale | Causalité globale avancée, espace-temps courbe, preuve technique longue si elle nuit à l'objectif principal |
+
+Le nombre de quatre articles est un **objectif de compacité**, pas une contrainte absolue. La scission d'un article ne sera décidée qu'après rédaction des squelettes et estimation argumentée de la densité. Critères de scission : plusieurs objectifs indépendants qui exigent chacun une démonstration complète ; longueur incompatible avec une lecture de 7–15 minutes (20 minutes maximum visées) ; ou prérequis mathématiques nettement différents. Ne pas scinder uniquement pour créer artificiellement une série plus longue.
+
+### 11.5 Entrée autonome du paradoxe et ordre des applications
+
+La série des jumeaux conserve une entrée autonome, avec un prologue qui :
+- pose les événements communs, les deux trajectoires et la question de la comparaison ;
+- donne le contexte historique minimal utile, sans transformer le prologue en chapitre d'histoire ;
+- n'exige ni lecture préalable des fondations ni connaissance des transformations de Lorentz ;
+- ne livre pas les résultats numériques ni la résolution avant que les articles correspondants les établissent.
+
+Ordre recommandé des articles d'application :
+1. calcul des temps propres, après renvoi explicite vers la définition et l'intégrale du temps propre ;
+2. simultanéité au demi-tour, après renvoi vers synchronisation et transformation temporelle ;
+3. synthèse de l'asymétrie, qui articule les deux résultats et traite l'accélération propre sans en faire une pénalité additive.
+
+Cette progression répond d'abord à « quelle grandeur compare-t-on ? », puis à « comment les référentiels datent-ils l'événement distant du demi-tour ? », enfin à « pourquoi la réciprocité locale ne rend-elle pas les trajectoires globalement équivalentes ? ». Elle préserve l'autonomie narrative du prologue sans confondre autonomie de lecture et indépendance des démonstrations.
+
+### 11.6 Place de la maximalité inertielle
+
+La maximalité de la durée propre de la trajectoire inertielle entre deux événements fixés doit être introduite dans l'article fondamental sur le temps propre sous forme d'un résultat géométrique qualifié, avec les hypothèses explicites (espace-temps de Minkowski, événements de départ et d'arrivée fixés, domaine considéré). La preuve complète peut être placée en encadré ou en approfondissement si elle dépasse le niveau visé.
+
+L'article d'application aux jumeaux réutilise le résultat et l'applique au scénario, sans recopier la démonstration. L'article de synthèse explique pourquoi ce résultat ne signifie pas que « l'accélération ralentit le temps » comme une pénalité locale additive. Les extensions en espace-temps courbe ou topologie non triviale restent dans les approfondissements et ne sont pas couvertes par la proposition élémentaire.
+
+### 11.7 Critères de clôture de R0
+
+R0 pourra être déclaré techniquement prêt pour R2 lorsque les éléments suivants seront consignés :
+- question directrice, promesse et public des fondations fixés ;
+- seuil mathématique commun explicite et dérivations exigeantes signalées comme guidées/approfondies ;
+- distinction noyau historique bref / approfondissement détaillé établie ;
+- ordre des quatre fondations et ordre des applications aux jumeaux confirmés ;
+- autonomie du prologue et prérequis des applications explicités ;
+- règle de scission après évaluation de densité confirmée ;
+- placement de la maximalité inertielle établi avec ses hypothèses ;
+- blueprints révisés seulement après validation du paquet, avec historique des changements et aucune suppression de contenu non tracée.
+
+**État : proposition consolidée, non encore approuvée.** Le travail de cette section ne modifie aucun article, frontmatter, slug, schéma ou média. R1 technique est achevé ; R0 éditorial reste soumis à validation avant R2 et avant toute migration de contenu.
