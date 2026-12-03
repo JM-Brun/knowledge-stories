@@ -38,18 +38,18 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 
 ## L'idée en une minute
 
-Trois opérations structurent la transformation du réel en données ; leurs résultats peuvent ensuite orienter les décisions :
+La transformation du réel en données répond d'abord à des **finalités** : standardiser les observations, les rendre portables, permettre leur agrégation et simplifier leur traitement afin de comparer des situations et de coordonner des décisions. Ces objectifs ne sont pas les opérations elles-mêmes.
 
 <div class="story-insight">
 <div class="insight-pair">
-<div><strong class="insight-positive">1 · Décontextualiser</strong><p>Rendre une observation portable facilite sa circulation, mais retire une partie de son contexte.</p></div>
-<div><strong class="insight-positive">2 · Catégoriser</strong><p>Les catégories rendent les situations comptables, mais fixent les différences qui resteront visibles.</p></div>
-<div><strong class="insight-positive">3 · Mesurer</strong><p>Un indicateur rend une dimension comparable, sans représenter toute la valeur visée.</p></div>
-<div><strong class="insight-bad">4 · Décider</strong><p>Quand la mesure devient une cible, les comportements peuvent s’adapter à ce qui est compté.</p></div>
+<div><strong class="insight-positive">Pourquoi ? · Les finalités</strong><p>Standardisation, portabilité, agrégation et simplification : rendre des observations comparables, circulantes et calculables.</p></div>
+<div><strong class="insight-positive">Comment ? · Les moyens</strong><p><strong>Décontextualiser</strong> les observations pour les détacher en partie de leur situation ; <strong>catégoriser</strong> pour les organiser en classes ; <strong>mesurer</strong> pour produire des variables et des métriques.</p></div>
+<div><strong class="insight-bad">Avec quels effets ?</strong><p>Ces opérations facilitent comparaison et calcul, mais peuvent effacer du contexte, imposer des catégories et réduire une valeur à ce qui est mesuré.</p></div>
+<div><strong class="insight-bad">Et ensuite ?</strong><p>Quand une métrique oriente les décisions ou devient une cible, les comportements peuvent s’adapter à ce qui est compté.</p></div>
 </div>
 </div>
 
-La page reprend notamment le mécanisme consistant à décontextualiser les observations, puis à les catégoriser et à les mesurer. Cette grille en trois opérations est une synthèse pédagogique des mécanismes décrits par Nguyen, pas une taxonomie formelle proposée telle quelle par l'auteur.
+La décontextualisation, la catégorisation et la mesure sont donc des **moyens**, non des finalités autonomes. Cette grille distingue les raisons d'organiser les données des opérations employées pour y parvenir ; elle constitue une synthèse pédagogique des mécanismes décrits par Nguyen, pas une taxonomie formelle proposée telle quelle par l'auteur.
 
 ## Que révèle un temps de présence ? {#exemple-engagement}
 
