@@ -7,7 +7,7 @@ const styles = readFileSync(new URL("../calendar/styles.css", import.meta.url), 
 const diagramNames = [
   "production-donnees.svg",
   "construit-proxy-cible.svg",
-  "boucle-capture-valeur.svg",
+  "boucle-sycophonie.svg",
 ];
 const diagrams = diagramNames.map((name) => ({
   name,
