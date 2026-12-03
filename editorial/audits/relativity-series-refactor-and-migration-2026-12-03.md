@@ -65,9 +65,11 @@ flowchart TD
   L --> M["Intervalle de Minkowski"]
   K --> M
   M --> P["Temps propre : définition et intégrale"]
-  P --> T0["Jumeaux : poser la comparaison"]
+  T0["Jumeaux : poser la comparaison (entrée autonome)"]
   T0 --> T1["Application : calcul des temps propres"]
-  K --> T2["Application : simultanéité au demi-tour"]
+  P --> T1
+  T0 --> T2["Application : simultanéité au demi-tour"]
+  K --> T2
   T1 --> T3["Synthèse : asymétrie des trajectoires"]
   T2 --> T3
   L -. "application facultative" .-> V["Composition des vitesses (si séparée)"]
