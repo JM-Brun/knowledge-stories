@@ -76,7 +76,7 @@ Cette collecte ne concernait en outre qu'une fraction des visiteurs : les auteur
 <span>≠</span>
 <span>Une mesure comportementale peut renseigner une dimension de la valeur sans la définir.</span>
 </div>
-<figcaption>Schéma conceptuel : il oppose une expérience de visite multidimensionnelle à une durée de présence observée. Cette durée renseigne un comportement situé ; elle ne mesure directement ni l'attention, ni la compréhension, ni l'appréciation.</figcaption>
+<figcaption>La durée est un comportement observable, pas une mesure directe de la qualité de l'expérience.</figcaption>
 </figure>
 
 ## Pourquoi mettre le monde en données ? {#donnees-portables}
@@ -85,12 +85,12 @@ Les institutions structurent les observations pour comparer des cas, répartir d
 
 La portabilité suppose une décontextualisation : une observation peut circuler séparément des informations nécessaires à son interprétation. Deux notes identiques peuvent recouvrir des situations différentes ; la note permet de comparer les résultats d'une épreuve commune, mais ne conserve généralement ni les objectifs propres à l'étudiant, ni les commentaires détaillés, ni le contexte de production. Elle ne résume pas davantage la compréhension, la créativité ou les conditions de travail : son usage doit rester lié à une décision précise et être accompagné des informations pertinentes.
 
-Cette simplification est le prix d'une forme commune : une appréciation détaillée conserve davantage de singularités, mais circule et s'agrège moins facilement. **Une donnée n'est pas le phénomène lui-même** : c'est une représentation construite pour un usage, qui écarte nécessairement certaines dimensions. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
+Cette simplification est le prix d'une forme commune : une appréciation détaillée conserve davantage de singularités, mais circule et s'agrège moins facilement. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : étapes de production des données">
 <img src="../assets/jour-01/production-donnees.svg" alt="Schéma du passage des situations locales aux données portables, catégories, métriques, agrégats et décisions, avec une boucle de rétroaction."></div>
-<figcaption>Schéma de lecture, pas pipeline universel. Les opérations de décontextualisation, de catégorisation et de mesure peuvent intervenir à différents moments et se renforcer mutuellement. Les décisions peuvent aussi rétroagir sur les pratiques, les observations et les catégories qui alimenteront les mesures suivantes.</figcaption>
+<figcaption>Schéma de lecture, pas pipeline universel : les trois opérations peuvent intervenir à différents moments et se renforcer mutuellement. Les décisions peuvent ensuite modifier les pratiques et les données observées.</figcaption>
 </figure>
 
  
@@ -107,7 +107,7 @@ Pour auditer une mesure, distinguons cinq questions :
 - **Validité de construit** : l'opérationnalisation représente-t-elle adéquatement le phénomène que l'on cherche à étudier ?
 - **Pertinence décisionnelle** : même valide pour un construit donné, la mesure apporte-t-elle une information adaptée à la décision envisagée ?
 
-Le seuil légal de 0,08 % d'alcoolémie utilisé aux États-Unis pour caractériser la conduite sous influence illustre cette distinction. Un éthylomètre estime l'alcoolémie à partir de l'air expiré selon une procédure normalisée ; le seuil légal est ensuite un critère de décision. Ni la mesure instrumentale ni ce seuil ne décrivent parfaitement l'altération individuelle des capacités : certaines personnes peuvent être diminuées en dessous de ce niveau, d'autres moins affectées au-dessus. La règle facilite une décision uniforme à grande échelle, sans mesurer exhaustivement l'aptitude individuelle à conduire : l'objectivité mécanique ne garantit pas l'exactitude. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/)).
+Aux États-Unis, le seuil légal de 0,08 % d'alcoolémie illustre la différence entre mesure et règle de décision. Un éthylomètre estime l'alcoolémie à partir de l'air expiré ; le seuil transforme ensuite cette estimation en critère juridique. Il ne constitue pas une mesure exhaustive de l'altération individuelle des capacités : celle-ci varie aussi selon les personnes et les situations. Une procédure uniforme rend la décision plus cohérente, sans garantir que le seuil représente parfaitement l'aptitude à conduire. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/)).
 
 ## Les catégories décident aussi de ce qui reste visible {#categories}
 
@@ -164,7 +164,7 @@ Quatre objets doivent rester distincts :
 
 ## Un score prédictif ne dit pas quelle action entreprendre {#prediction-intervention}
 
-En machine learning, prédire n'est pas déterminer une action efficace. Un score peut estimer, avant le départ ou à un point de décision défini, la probabilité qu'un voyageur manque une correspondance à partir des horaires prévus, des retards déjà constatés en amont et du temps de transfert disponible. Mais une variable prédictive n'est pas nécessairement une cause manipulable : agir sur elle ne réduit pas automatiquement le risque.
+Dans le scénario du réseau de transport, le modèle estime le risque qu'une correspondance soit manquée. Ce score peut aider à repérer les trajets fragiles, mais ne dit pas quelle intervention réduirait effectivement ce risque : une variable prédictive n'est pas nécessairement une cause manipulable.
 
 <details class="story-pause">
 <summary>Question de méthode — un score de risque élevé indique-t-il quelle action sera efficace ?</summary>
@@ -174,7 +174,7 @@ En machine learning, prédire n'est pas déterminer une action efficace. Un scor
 </div>
 </details>
 
-Une décision fondée sur le score peut aussi modifier les données futures : retenir un bus change les temps d'attente et les correspondances en aval. Le modèle participe alors à la situation qu'il mesure. La distinction entre prédiction et effet causal est centrale dans l'analyse des biais algorithmiques. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
+La décision peut aussi modifier les données futures : retenir un bus change les temps d'attente et les correspondances en aval. Le modèle participe alors à la situation qu'il mesure. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
 
 ## Réintroduire ce que les chiffres ne montrent pas {#contrepoids}
 
