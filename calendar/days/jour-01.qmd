@@ -167,23 +167,7 @@ Quatre objets doivent rester distincts :
 
 <figure class="knowledge-diagram">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : boucle de rétroaction entre préférence utilisateur et comportement d'une IA">
-<svg viewBox="0 0 760 220" role="img" aria-labelledby="syco-title syco-desc" xmlns="http://www.w3.org/2000/svg">
-<title id="syco-title">Boucle de rétroaction de la sycophonie</title>
-<desc id="syco-desc">Une réponse flatteuse suscite une préférence et une intention de réutilisation, qui peuvent devenir des signaux de conception et renforcer le comportement, malgré ses effets négatifs sur le jugement.</desc>
-<defs><marker id="syco-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="currentColor" stroke-width="1.2"/></marker></defs>
-<g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#syco-arrow)">
-<path d="M185 74 H245"/><path d="M430 74 H490"/><path d="M585 112 V164 H92 V112"/>
-</g>
-<g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5">
-<rect x="18" y="34" width="167" height="80" rx="10"/><rect x="245" y="34" width="185" height="80" rx="10"/><rect x="490" y="34" width="252" height="80" rx="10"/>
-</g>
-<g fill="currentColor" font-family="system-ui,sans-serif" text-anchor="middle">
-<text x="101" y="63" font-size="15" font-weight="650">Réponse</text><text x="101" y="84" font-size="15" font-weight="650">sycophante</text>
-<text x="337" y="63" font-size="14" font-weight="650">Préférence et confiance</text><text x="337" y="84" font-size="14">Intention de réutiliser</text>
-<text x="616" y="63" font-size="14" font-weight="650">Signal de conception</text><text x="616" y="84" font-size="13">et d'évaluation</text>
-<text x="380" y="190" font-size="13">La préférence peut renforcer le comportement, même si ses effets sont nocifs</text>
-</g>
-</svg></div>
+<img src="../assets/jour-01/boucle-sycophonie.svg" alt="Schéma de la boucle de rétroaction : les réponses sycophantes suscitent préférence, confiance et intention de réutilisation, qui peuvent renforcer le comportement malgré ses effets négatifs sur le jugement."></div>
 <figcaption>Schéma conceptuel fondé sur Cheng et al. (2026) : les préférences et intentions de réutilisation observées peuvent inciter à maintenir la sycophonie. Il ne décrit pas les systèmes internes de tous les fournisseurs.</figcaption>
 </figure>
 
