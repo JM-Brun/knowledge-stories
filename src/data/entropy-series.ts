@@ -39,7 +39,8 @@ export const entropySeries = {
       ],
       relations: [
         ["Multiplicité", "Ω(M) = nombre de micro-états compatibles avec M."],
-        ["Entropie de Boltzmann", "S = k_B ln Ω, lorsque les Ω micro-états accessibles sont équiprobables dans le cadre considéré."]
+        ["Entropie de Boltzmann", "S = k_B ln Ω, lorsque les Ω micro-états accessibles sont équiprobables dans le cadre considéré."],
+        ["Composition de systèmes indépendants", "Si Ω_AB = Ω_A Ω_B, alors S_AB = k_B ln Ω_AB = S_A + S_B : le logarithme transforme la multiplication des multiplicités en addition des entropies."]
       ],
       example: "Trois objets distinguables répartis entre deux boîtes donnent 2³ = 8 micro-états. Si le macro-état est défini par le nombre n d’objets dans la première boîte, les multiplicités sont Ω(n) = C(3,n) : 1, 3, 3 et 1. Pour n = 1, par exemple, trois micro-états distincts réalisent le même macro-état ; l’entropie de Boltzmann associée vaut alors k_B ln 3 si ces états sont équiprobables.",
       distinctions: [
@@ -50,7 +51,7 @@ export const entropySeries = {
       takeaways: [
         "Définir les états accessibles avant de les compter.",
         "Distinguer configuration détaillée et description agrégée.",
-        "Le logarithme de la multiplicité conduit à l’entropie de Boltzmann sous hypothèse d’équiprobabilité ; le comptage seul ne décrit pas une distribution quelconque."
+        "Le logarithme de la multiplicité conduit à l’entropie de Boltzmann sous hypothèse d’équiprobabilité ; il rend l’entropie additive lorsque les multiplicités de systèmes indépendants se multiplient."
       ],
       evidenceStatus: "Références primaires, versions et localisateurs précis à consolider avant validation scientifique.",
       position: "Cette étape donne un premier sens précis à l’entropie : elle croît avec le nombre de micro-états compatibles, de façon logarithmique. Dès que les états ne sont plus équiprobables, il faut passer à une description probabiliste plus générale."
