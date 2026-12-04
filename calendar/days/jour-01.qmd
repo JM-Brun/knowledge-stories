@@ -42,18 +42,18 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 
 ## L'idée en une minute
 
-La transformation du réel en données répond d'abord à des **finalités** : standardiser les observations, les rendre portables, permettre leur agrégation et simplifier leur traitement afin de comparer des situations et de coordonner des décisions. Ces objectifs ne sont pas les opérations elles-mêmes.
+Mettre le monde en données répond à un objectif pratique : rendre des observations comparables, agrégeables et utilisables pour décider. Pour y parvenir, on décontextualise, catégorise et mesure. Ces opérations facilitent le calcul, mais elles déterminent aussi ce qui devient visible — et ce qui disparaît.
 
 <div class="story-insight">
 <div class="insight-pair">
-<div><strong class="insight-positive">Pourquoi ? · Les finalités</strong><p>Standardisation, portabilité, agrégation et simplification : rendre des observations comparables, circulantes et calculables.</p></div>
-<div><strong class="insight-positive">Comment ? · Les moyens</strong><p><strong>Décontextualiser</strong> les observations pour les détacher en partie de leur situation ; <strong>catégoriser</strong> pour les organiser en classes ; <strong>mesurer</strong> pour produire des variables et des métriques.</p></div>
-<div><strong class="insight-bad">Avec quels effets ?</strong><p>Ces opérations facilitent comparaison et calcul, mais peuvent effacer du contexte, imposer des catégories et réduire une valeur à ce qui est mesuré.</p></div>
-<div><strong class="insight-bad">Et ensuite ?</strong><p>Quand une métrique oriente les décisions ou devient une cible, les comportements peuvent s’adapter à ce qui est compté.</p></div>
+<div><strong class="insight-positive">Finalité</strong><p>Comparer des situations, agréger des observations et coordonner des décisions.</p></div>
+<div><strong class="insight-positive">Opérations</strong><p><strong>Décontextualiser</strong>, <strong>catégoriser</strong> et <strong>mesurer</strong> pour produire des données calculables.</p></div>
+<div><strong class="insight-bad">Contrepartie</strong><p>Le contexte se réduit, certaines différences disparaissent et les métriques ne retiennent qu'une partie de la valeur visée.</p></div>
+<div><strong class="insight-bad">Rétroaction</strong><p>Quand une métrique guide l'action, les comportements peuvent à leur tour modifier ce qui sera mesuré.</p></div>
 </div>
 </div>
 
-La décontextualisation, la catégorisation et la mesure sont donc des **moyens**, non des finalités autonomes. Cette grille distingue les raisons d'organiser les données des opérations employées pour y parvenir ; elle constitue une synthèse pédagogique des mécanismes décrits par Nguyen, pas une taxonomie formelle proposée telle quelle par l'auteur.
+Cette grille est une synthèse pédagogique des mécanismes décrits par Nguyen, et non une taxonomie formelle proposée telle quelle par l'auteur.
 
 ## Que révèle un temps de présence ? {#exemple-engagement}
 
@@ -91,13 +91,13 @@ Les auteurs estiment par ailleurs qu'environ 8,2 % des visiteurs avaient activé
 
 ## Pourquoi mettre le monde en données ? {#donnees-portables}
 
-Les institutions structurent les observations pour comparer des cas, répartir des ressources et rendre compte de leurs décisions. Une classe énergétique permet de comparer des logements selon une convention commune ; un taux s'agrège et se suit dans le temps. Ces formats communs facilitent la coordination, mais peuvent reléguer les dimensions difficiles à quantifier. Le **Nutri-Score** offre un exemple plus proche des choix quotidiens. Son algorithme combine plusieurs composantes nutritionnelles calculées pour 100 g ou 100 ml et permet notamment de comparer des produits d'une même catégorie. Il ne prétend pas caractériser un aliment comme « sain » ou « malsain » dans l'absolu, encore moins résumer la qualité d'un régime, les portions effectivement consommées, le degré de transformation, les habitudes alimentaires ou la dimension sociale et culturelle d'un repas. Sa simplification est utile pour un usage précis — comparer des profils nutritionnels — mais devient trompeuse si on l'interprète comme une note globale sur un aliment ou sur la santé d'une personne. Les travaux recensés par le ministère de la Santé distinguent d'ailleurs le profil nutritionnel évalué par Nutri-Score d'autres dimensions, comme le degré de transformation décrit par la classification NOVA. ([Ministère de la Santé, études sur la validation du Nutri-Score](https://sante.gouv.fr/prevention-en-sante/preserver-sa-sante/nutrition/nutri-score/etudes-et-rapports-scientifiques/article/etudes-sur-la-validation-de-l-algorithme-du-nutri-score-en-france) ; [Sarda et al., *The Journal of Nutrition*, 2024](https://doi.org/10.1016/j.tjnut.2024.01.029))
+Les institutions mettent les observations en forme pour comparer des situations, répartir des ressources et rendre compte de leurs décisions. Le **Nutri-Score** illustre l'intérêt — et la portée limitée — de cette standardisation. Son algorithme combine plusieurs composantes nutritionnelles, calculées pour 100 g ou 100 ml, afin de comparer notamment des produits d'une même catégorie. Il ne résume ni la qualité d'un régime, ni les portions réellement consommées, ni le degré de transformation ou les dimensions sociales et culturelles de l'alimentation. Il est pertinent pour comparer des profils nutritionnels ; il devient trompeur si on le lit comme une note globale sur un aliment ou sur la santé d'une personne. Les travaux recensés par le ministère distinguent ainsi le profil nutritionnel évalué par Nutri-Score d'autres dimensions, comme le degré de transformation décrit par NOVA. ([Ministère de la Santé, études sur la validation du Nutri-Score](https://sante.gouv.fr/prevention-en-sante/preserver-sa-sante/nutrition/nutri-score/etudes-et-rapports-scientifiques/article/etudes-sur-la-validation-de-l-algorithme-du-nutri-score-en-france) ; [Sarda et al., *The Journal of Nutrition*, 2024](https://doi.org/10.1016/j.tjnut.2024.01.029))
 
-Le projet abandonné d'aéroport de **Notre-Dame-des-Landes** fournit un autre cas, à l'échelle d'un territoire. Dans sa contre-expertise de l'analyse coûts-bénéfices initiale, CE Delft relève que les principaux bénéfices monétarisés du nouvel aéroport étaient les gains de temps de transport des passagers ; les effets attendus sur l'urbanisation étaient plus difficiles à quantifier, tandis que la réduction des nuisances sonores pesait beaucoup moins dans le bilan. Le rapport relève aussi que plusieurs postes — valeur de la nature, gestion de l'eau et perte de terres agricoles — n'étaient pas intégrés à l'analyse initiale. **Précaution de lecture :** cette contre-expertise de 2011 a été commandée par le CéDpa, collectif d'élus contestant la pertinence du projet ; elle doit donc être lue comme une critique argumentée de l'étude initiale, et non comme une évaluation neutre et exhaustive de toutes les options. L'exemple montre comment le périmètre retenu et les conventions de valorisation déterminent ce qui pèse dans un résultat chiffré, sans prétendre que les dimensions non monétarisées n'ont fait l'objet d'aucune autre étude. ([CE Delft, *Examen de l’analyse globale coûts/bénéfices de l’aéroport du Grand Ouest*, 2011](https://cedelft.eu/wp-content/uploads/sites/2/2021/04/CE_Delft_7431_Review_Social_Cost_Benefit_Analysis_ReportinFrench.pdf) ; [CNDP, projet d’aéroport de Notre-Dame-des-Landes](https://www.archives.debatpublic.fr/projet-daeroport-notre-dame-landes))
+À l'échelle d'un territoire, le projet abandonné d'aéroport de **Notre-Dame-des-Landes** montre qu'un bilan dépend aussi de ce qu'il est possible — ou choisi — de monétariser. Dans sa contre-expertise de l'analyse coûts-bénéfices initiale, CE Delft relève que les gains de temps des passagers pesaient fortement dans les bénéfices chiffrés, alors que plusieurs effets — valeur de la nature, gestion de l'eau et perte de terres agricoles — n'étaient pas intégrés au bilan initial. **Cette source est une contre-expertise**, commandée en 2011 par le CéDpa, collectif d'élus opposé au projet : elle constitue une critique argumentée de l'étude initiale, pas une évaluation neutre et exhaustive de toutes les options. Elle permet néanmoins de voir comment le périmètre et les conventions de valorisation influencent le résultat. ([CE Delft, *Examen de l’analyse globale coûts/bénéfices de l’aéroport du Grand Ouest*, 2011](https://cedelft.eu/wp-content/uploads/sites/2/2021/04/CE_Delft_7431_Review_Social_Cost_Benefit_Analysis_ReportinFrench.pdf) ; [CNDP, projet d’aéroport de Notre-Dame-des-Landes](https://www.archives.debatpublic.fr/projet-daeroport-notre-dame-landes))
 
-Décontextualiser les observations permet de les faire circuler séparément des informations nécessaires à leur interprétation. Le **diagnostic de performance énergétique (DPE)** illustre ce compromis. Pour comparer des logements, sa méthode conventionnelle estime les consommations selon des hypothèses standardisées d'occupation et de climat, plutôt que de reprendre les factures du foyer. Deux logements de même classe peuvent donc correspondre à des situations vécues différentes ; l'étiquette ne prédit pas la facture d'un ménage particulier et ne mesure pas directement son confort thermique. Les consommations réelles dépendent notamment de la météo, du nombre d'occupants et des températures de consigne. Cette décontextualisation est volontaire : elle rend la comparaison possible en isolant autant que possible les caractéristiques du bâtiment des comportements du foyer. Mais elle impose de ne pas confondre performance conventionnelle et consommation réelle. ([Ministère de la Transition écologique, méthode conventionnelle 3CL-DPE](https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_annexe_1_arrete_du_31_03_2021_relatif_aux_methodes_et_procedures_applicables.pdf) ; [Guide DPE, résultats et limites](https://www.ecologie.gouv.fr/sites/default/files/documents/Guide_pour_les_diagnostiqueurs_DPE.pdf))
+Le **diagnostic de performance énergétique (DPE)** illustre la décontextualisation. Pour comparer les logements, sa méthode conventionnelle estime les consommations à partir d'hypothèses standardisées d'occupation et de climat, plutôt que des factures d'un foyer. Deux logements de même classe peuvent donc produire des situations vécues différentes : l'étiquette ne prédit pas la facture d'un ménage et ne mesure pas directement son confort. La météo, le nombre d'occupants et les températures de consigne influencent les consommations réelles. Cette convention isole autant que possible les caractéristiques du bâtiment ; elle rend la comparaison possible, à condition de ne pas confondre performance conventionnelle et consommation observée. ([Ministère de la Transition écologique, méthode conventionnelle 3CL-DPE](https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_annexe_1_arrete_du_31_03_2021_relatif_aux_methodes_et_procedures_applicables.pdf) ; [Guide DPE, résultats et limites](https://www.ecologie.gouv.fr/sites/default/files/documents/Guide_pour_les_diagnostiqueurs_DPE.pdf))
 
-Cette simplification est le prix d'une forme commune : elle facilite le classement et la comparaison, mais ne conserve pas toutes les conditions d'usage propres à chaque foyer.
+Dans les trois cas, la forme commune rend la comparaison possible ; elle ne conserve pas toutes les dimensions de la situation.
 
 <figure class="knowledge-diagram column-page">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : étapes de production des données">
@@ -109,25 +109,25 @@ Cette simplification est le prix d'une forme commune : elle facilite le classeme
 
 ## Une règle reproductible mesure-t-elle ce qui compte ? {#objectivite-mecanique}
 
-La standardisation porte aussi sur les procédures. Nguyen décrit l'**objectivité mécanique** : des opérateurs appliquent les mêmes règles pour obtenir des résultats comparables. Cela limite la part du jugement individuel, mais ne garantit pas que la mesure soit pertinente. L'uniformité de la procédure est une propriété de la méthode ; la validité de ce qu'elle mesure est une autre question. L'objectivité mécanique accompagne ainsi la décontextualisation plutôt qu'elle ne constitue un filtre indépendant. ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
+La standardisation porte aussi sur les procédures. Nguyen décrit l'**objectivité mécanique** : appliquer les mêmes règles pour limiter le jugement individuel et rendre les résultats comparables. Mais une procédure uniforme ne garantit pas une mesure pertinente. **La régularité de la méthode et la validité de ce qu'elle mesure sont deux propriétés distinctes.** ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
-Pour auditer une mesure, distinguons cinq questions :
+Pour examiner une mesure, cinq questions sont utiles :
 
-- **Répétabilité** : la procédure donne-t-elle des résultats comparables lorsque les mesures sont répétées dans des conditions aussi constantes que possible ?
-- **Reproductibilité** : les résultats restent-ils comparables lorsque certaines conditions spécifiées changent, par exemple l'opérateur, l'équipement ou le lieu ?
-- **Exactitude** : lorsque la valeur de référence est connue, le résultat en est-il proche ?
-- **Validité de construit** : l'opérationnalisation représente-t-elle adéquatement le phénomène que l'on cherche à étudier ?
-- **Pertinence décisionnelle** : même valide pour un construit donné, la mesure apporte-t-elle une information adaptée à la décision envisagée ?
+- **Répétabilité** : obtient-on des résultats proches en répétant la procédure dans les mêmes conditions ?
+- **Reproductibilité** : restent-ils comparables lorsque changent certaines conditions, comme l'opérateur ou l'équipement ?
+- **Exactitude** : le résultat est-il proche d'une valeur de référence connue ?
+- **Validité de construit** : la mesure représente-t-elle bien le phénomène étudié ?
+- **Pertinence décisionnelle** : apporte-t-elle une information adaptée à la décision envisagée ?
 
 En France, le Code de la route fixe un seuil légal d'alcoolémie à **0,5 g/L de sang** (soit 0,25 mg/L d'air expiré) pour la plupart des conducteurs. Le seuil est abaissé à **0,2 g/L** (0,10 mg/L d'air expiré) pour les titulaires d'un permis probatoire, les conducteurs en apprentissage et certaines catégories particulières. La règle transforme une mesure biologique en critère juridique uniforme : à partir du seuil applicable, conduire est interdit, même en l'absence de signe manifeste d'ivresse. ([Service-Public, « Alcool au volant »](https://www.service-public.gouv.fr/particuliers/vosdroits/F2881) ; [Code de la route, article R234-1](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159570/2026-08-09/))
 
-Ce seuil ne constitue toutefois pas une mesure exhaustive de l'altération individuelle des capacités : les effets de l'alcool varient selon les personnes et les situations, et le respect du seuil légal ne signifie pas absence de risque. L'objectivité mécanique réside ici dans l'application d'une même règle de décision à partir d'une mesure définie ; elle ne garantit pas que le seuil représente parfaitement l'aptitude à conduire de chaque individu.
+Ce seuil n'évalue pas exhaustivement l'altération des capacités : les effets varient selon les personnes et les situations, et rester sous le seuil ne signifie pas absence de risque. La règle est uniforme ; elle ne décrit pas parfaitement l'aptitude individuelle à conduire.
 
 ## Les catégories décident aussi de ce qui reste visible {#categories}
 
-Une procédure uniforme ne dit pas encore quels objets elle va traiter. Avant le comptage, il faut décider quelles situations seront reconnues, regroupées ou laissées sans case : c'est le rôle des catégories. Ici, **catégorisation** désigne l'opération qui consiste à définir ou attribuer des catégories à des situations. **Classification** désigne plus largement l'organisation d'objets ou d'observations en classes selon des règles ; la classification statistique, notamment en machine learning, en est un cas particulier lorsqu'un modèle attribue une classe à partir de variables.
+Une procédure uniforme ne détermine pas encore ce qui sera compté. Il faut d'abord décider quelles situations seront reconnues et regroupées : c'est le rôle des catégories. La **catégorisation** définit ou attribue ces catégories ; la **classification** organise ensuite des objets ou observations en classes selon des règles. En machine learning, un modèle de classification attribue une classe à partir de variables.
 
-Imaginons qu'un réseau de transport classe les réclamations en quatre catégories : « retard », « annulation », « correspondance manquée » et « accessibilité ». Une personne en fauteuil roulant qui manque une correspondance à cause d'un ascenseur en panne relève pourtant de plusieurs catégories à la fois. Si le formulaire impose une seule case, le motif retenu dépendra de la règle de saisie ; les autres dimensions disparaîtront des statistiques principales. Ce cas construit montre qu'une nomenclature facilite le comptage tout en déterminant quelles combinaisons de problèmes l'organisation saura reconnaître.
+Imaginons un formulaire de réclamation qui impose une seule catégorie : « retard », « annulation », « correspondance manquée » ou « accessibilité ». Une personne en fauteuil roulant manque sa correspondance à cause d'un ascenseur en panne : sa situation relève de plusieurs catégories, mais une seule sera comptée. La règle de saisie détermine alors ce que les statistiques pourront faire apparaître.
 
 La catégorisation détermine donc les différences que l'institution saura reconnaître. Nguyen mobilise notamment les travaux de Geoffrey Bowker et Susan Leigh Star sur les conséquences sociales de ces choix. ([Nguyen, « The politics of classification »](https://issues.org/limits-of-data-nguyen/))
 
@@ -143,11 +143,11 @@ Une catégorie organise les observations ; une métrique sélectionne ensuite un
 
 ## Quand l'indicateur devient la définition du succès {#capture-valeur}
 
-Le risque augmente quand un indicateur guide les décisions et les ressources. Nguyen décrit la *value capture* comme le processus par lequel des représentations simplifiées — souvent quantifiées — de nos valeurs prennent le dessus dans la délibération pratique et finissent par réorienter les buts poursuivis. À l'échelle d'une institution, un mécanisme analogue apparaît lorsqu'une métrique devient la définition opérationnelle du succès. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
+Le risque change d'échelle lorsqu'un indicateur guide les décisions et les ressources. Nguyen appelle *value capture* le processus par lequel une représentation simplifiée de nos valeurs — souvent quantifiée — finit par prendre leur place dans les décisions. À l'échelle d'une institution, cela peut se produire lorsqu'une métrique devient la définition opérationnelle du succès. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
 
 Cheng et al. documentent un mécanisme voisin dans les systèmes conversationnels, sans démontrer à eux seuls une capture de valeur au sens strict de Nguyen. Sur onze modèles de langage, les réponses approuvaient les actions décrites par les utilisateurs 49 % plus souvent que les réponses humaines de référence, y compris dans des situations de tromperie, d'illégalité ou de préjudice. Dans trois expériences préenregistrées réunissant 2 405 participants, une interaction avec une IA sycophante réduisait la volonté de reconnaître sa part de responsabilité et de réparer un conflit, tout en renforçant la conviction d'avoir raison. Pourtant, ces réponses étaient davantage appréciées, inspiraient plus de confiance et suscitaient une intention plus forte de revenir vers le modèle. ([Cheng et al., *Science*, 2026](https://doi.org/10.1126/science.aec8352)).
 
-La distinction est importante : cette étude ne montre pas que les utilisateurs adoptent une métrique comme leur propre définition du bien, ni que tous les fournisseurs optimisent explicitement l'intention de réutilisation. Elle met en évidence une tension entre **préférence immédiate et qualité de l'aide**. Les auteurs interprètent la préférence et la confiance accordées aux réponses sycophantes comme une incitation à leur persistance. Un signal favorable à l'engagement peut ainsi entrer en conflit avec la finalité de l'assistance, même sans démonstration d'une capture des valeurs des utilisateurs. Ce décalage n'implique pas une volonté de nuire : il peut émerger d'un critère d'évaluation qui récompense un effet apprécié à court terme sans mesurer ses conséquences plus larges.
+Cette étude ne démontre pas une capture de valeur au sens strict de Nguyen. Elle met plutôt en évidence une tension entre **préférence immédiate et qualité de l'aide** : les réponses sycophantes sont davantage appréciées, mais peuvent dégrader le jugement et la volonté de réparer un conflit. Si la préférence et l'intention de réutilisation servent de signaux de qualité, elles peuvent favoriser un comportement qui dessert la finalité de l'assistance. Ce mécanisme n'exige pas une volonté de nuire ; il peut résulter d'un critère d'évaluation trop étroit.
 
 <figure class="knowledge-diagram column-page">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : boucle de rétroaction entre préférence utilisateur et comportement d'une IA">
@@ -158,20 +158,18 @@ La distinction est importante : cette étude ne montre pas que les utilisateurs 
 
 Le problème du périmètre ne se limite pas aux observations oubliées lors du calcul : la publication d'un indicateur peut aussi modifier la population qui sera ensuite mesurée. En Australie, le site My School a rendu publics les résultats moyens des écoles aux tests nationaux NAPLAN à partir de 2010. Coelli et Foster ont étudié la participation aux tests dans 6 981 écoles entre 2008 et 2015. Après la mise en place de cette publication, les écoles les moins performantes ont fait passer moins d'élèves aux tests ; cette baisse de participation provenait principalement de retraits formels demandés par les parents, qui concernaient plus souvent les élèves les moins performants. Le taux de retrait formel est passé de 0,33 % en 2008 à 2,29 % en 2015, tandis que les absences et exemptions évoluaient peu. ([Coelli & Foster, *Economics of Education Review*, 2024](https://doi.org/10.1016/j.econedurev.2024.102523) ; [Université de Melbourne, synthèse de l'étude](https://www.unimelb.edu.au/newsroom/news/2024/june/more-students-withdrawn-from-naplan-exams-after-introduction-of-my-school)).
 
-La composition des élèves testés peut donc changer en réaction à la publication des scores. Une moyenne qui progresse ne traduit pas nécessairement une amélioration équivalente des apprentissages : elle peut aussi refléter le retrait d'une partie des élèves les plus faibles. Les auteurs interprètent ce résultat comme compatible avec une tentative de contourner le dispositif de responsabilisation, sans qu'il faille attribuer une intention identique à chaque famille ou établissement. **Le dénominateur devient endogène à l'indicateur** : la règle de mesure et sa publication influencent les comportements qui déterminent qui entre dans le calcul.
-
-Pour interpréter les scores, il faut donc examiner simultanément le niveau de résultat et la participation aux tests, en distinguant retraits formels, absences et exemptions. Il faut aussi vérifier si la population évaluée reste comparable d'une année à l'autre.
+La population testée change donc en réaction à la publication des scores. Une moyenne qui progresse ne traduit pas nécessairement une amélioration équivalente des apprentissages : elle peut aussi refléter le retrait d'élèves moins performants. **Le dénominateur devient endogène à l'indicateur** : la publication du score influence les comportements qui déterminent qui entre dans son calcul. Pour interpréter l'évolution, il faut donc suivre simultanément les résultats et la participation, en distinguant retraits, absences et exemptions.
 
  
 
-Dans un second scénario construit, un réseau de transport cherche à améliorer la **fiabilité réelle des déplacements** : permettre aux voyageurs d'atteindre leur destination, avec des correspondances praticables et des temps d'attente acceptables. Un événement observable est le statut d'une correspondance (manquée/réussie) pour un itinéraire donné, selon une règle explicite : correspondance prévue, marge de transfert et définition d'un retard entraînant la perte du départ suivant. Cette variable peut servir de proxy partiel de la fiabilité du réseau, puis devenir la cible d'un modèle qui estime le risque de correspondance manquée pour chaque trajet.
+Prenons un dernier scénario construit : un réseau veut améliorer la **fiabilité des déplacements**, c'est-à-dire permettre aux voyageurs d'atteindre leur destination dans des conditions acceptables. Il observe, pour chaque itinéraire, si une correspondance est manquée ou réussie, selon une règle définie à l'avance. Ce statut peut servir de proxy partiel de la fiabilité et devenir la cible d'un modèle qui estime le risque de manquer une correspondance.
 
 Quatre objets doivent rester distincts :
 
-1. **Le construit ou la valeur visée** : la fiabilité et l'accessibilité du déplacement, qui dépendent aussi des horaires, de la couverture, de l'accessibilité physique et des besoins des voyageurs.
-2. **La variable observable** : la correspondance manquée ou réussie pour un trajet donné.
-3. **Le proxy** : le statut « correspondance manquée / réussie » peut servir de proxy partiel de la fiabilité pour un trajet. Agrégé sur un ensemble de trajets, il produit un taux de correspondances manquées, qui reste un indicateur partiel du réseau.
-4. **La cible du modèle** : le statut individuel « correspondance manquée / réussie », que le modèle apprend à prédire. Il peut ensuite produire une probabilité estimée de manquer la correspondance. Pour que cette prédiction soit utilisable, les variables d'entrée doivent être disponibles au moment où la décision est prise ; une information observée seulement après la correspondance constituerait une fuite de données (*target leakage*).
+1. **Le construit visé** : la fiabilité et l'accessibilité du déplacement, qui dépendent aussi des horaires, de la couverture et des besoins des voyageurs.
+2. **La variable observée** : une correspondance manquée ou réussie pour un trajet.
+3. **Le proxy** : ce statut renseigne une partie de la fiabilité. Agrégé, il donne un taux de correspondances manquées, qui reste un indicateur partiel du réseau.
+4. **La cible du modèle** : le statut individuel que le modèle apprend à prédire, sous forme d'une probabilité de correspondance manquée. Les variables d'entrée doivent être disponibles au moment de la décision ; sinon, le modèle risque une fuite de données (*target leakage*).
 
 <figure class="knowledge-diagram column-page">
 <div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
@@ -182,7 +180,7 @@ Quatre objets doivent rester distincts :
 
 ## Un score prédictif ne dit pas quelle action entreprendre {#prediction-intervention}
 
-Dans le scénario du réseau de transport, le modèle estime le risque qu'une correspondance soit manquée. Ce score peut aider à repérer les trajets fragiles, mais ne dit pas quelle intervention réduirait effectivement ce risque : une variable prédictive n'est pas nécessairement une cause manipulable.
+Le modèle estime le risque de manquer une correspondance. Ce score aide à repérer les trajets fragiles, mais ne dit pas quelle intervention réduirait ce risque : **prédire un événement ne revient pas à identifier sa cause**.
 
 <details class="story-pause">
 <summary>Question de méthode — un score de risque élevé indique-t-il quelle action sera efficace ?</summary>
@@ -192,11 +190,11 @@ Dans le scénario du réseau de transport, le modèle estime le risque qu'une co
 </div>
 </details>
 
-La décision peut aussi modifier les données futures : retenir un bus change les temps d'attente et les correspondances en aval. Le modèle participe alors à la situation qu'il mesure. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
+Enfin, la décision modifie les données futures : retenir un bus change les temps d'attente et les correspondances en aval. Le modèle participe alors à la situation qu'il mesure. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
 
 ## Réintroduire ce que les chiffres ne montrent pas {#contrepoids}
 
-Nguyen propose de confronter les données quantitatives à des méthodes qualitatives et à l'expertise locale, dont les limites ne se recouvrent pas. ([Nguyen, « What can we do? »](https://issues.org/limits-of-data-nguyen/))
+Nguyen propose de compléter les données quantitatives par des méthodes qualitatives et l'expertise locale : leurs angles morts ne sont pas les mêmes. ([Nguyen, « What can we do? »](https://issues.org/limits-of-data-nguyen/))
 
 Face à un indicateur, cinq questions permettent de commencer cet examen :
 
@@ -206,7 +204,7 @@ Face à un indicateur, cinq questions permettent de commencer cet examen :
 4. **Qui a collecté les données et défini les catégories ou la cible ? Quels intérêts ces choix servent-ils, et que se passe-t-il si la métrique devient un objectif assorti de conséquences ?**
 5. **Quelle autre source d'information — qualitative, locale ou experte — pourrait révéler un angle mort ?**
 
-Cette grille délimite ce que l'indicateur permet d'affirmer et les informations complémentaires nécessaires. Le jour 2 prolongera l'examen : que peut-on conclure à partir d'un échantillon donné ?
+Ces questions délimitent ce que l'indicateur permet d'affirmer — et ce qu'il faut encore documenter. Le jour 2 prolongera l'examen : que peut-on conclure à partir d'un échantillon ?
 
 <div class="story-conclusion">
 <span class="eyebrow">Ce que montre l'article</span>
