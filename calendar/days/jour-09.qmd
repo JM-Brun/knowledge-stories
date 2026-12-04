@@ -188,7 +188,7 @@ La bonne perte n'est pas celle qui produit le score le plus flatteur sur un jeu 
 ## Sources
 
 - **Tilmann Gneiting (2011)**, [“Making and Evaluating Point Forecasts”](https://doi.org/10.1198/jasa.2011.r10138), *Journal of the American Statistical Association*, 106(494), 746–762, §§1.3 et 3.3. Établit le lien entre score quadratique et moyenne, score absolu et médiane, puis score linéaire asymétrique et quantile ; insiste sur l'accord nécessaire entre score et fonction statistique visée.
-- **Roger Koenker et Gilbert Bassett Jr. (1978)**, [“Regression Quantiles”](https://doi.org/10.2307/1913643), *Econometrica*, 46(1), 33–50, résumé et §2. Présente la minimisation qui produit les quantiles d'échantillon dans le modèle de localisation et sa généralisation aux quantiles de régression.
+- **Roger Koenker et Gilbert Bassett Jr. (1978)**, [“Regression Quantiles”](https://doi.org/10.2307/1913643), *Econometrica*, 46(1), 33–50, introduction (§1) et §3, « Regression Quantiles ». L'introduction situe le problème des quantiles d'échantillon dans le modèle de localisation ; §3 écrit explicitement leur minimisation par perte linéaire asymétrique et sa généralisation à la régression.
 
 Les observations numériques de cet article sont construites ; elles ne constituent pas une étude de demande ni une recommandation de dimensionnement.
 
