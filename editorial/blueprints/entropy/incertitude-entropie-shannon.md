@@ -1,4 +1,4 @@
-# StoryBlueprint 02 — Surprise et entropie de Shannon
+# StoryBlueprint — Quantifier l’incertitude : l’entropie de Shannon
 
 > Statut : provisoire ; validation des claims documentaires dans Wiki Knowledge #321.
 
@@ -6,7 +6,7 @@
 - **Question :** comment résumer l'incertitude associée à une distribution de probabilités ?
 - **Promesse :** distinguer surprise réalisée et entropie moyenne ; calculer l'entropie d'une variable discrète en bits ou en nats.
 - **Public :** probabilités discrètes et logarithmes.
-- **Durée :** 8–12 min. Entrée autonome, indépendante de la page 01.
+- **Durée :** 8–12 min. Entrée autonome, indépendante de « Des configurations à l’entropie de Boltzmann ».
 
 ## Objectifs observables
 Calculer \(-\log p(x)\), calculer \(H(X)=-\sum_xp(x)\log p(x)\), distinguer surprise et espérance, expliquer l'effet de la base du logarithme et identifier ce que l'entropie ne mesure pas (vérité, utilité, qualité).
