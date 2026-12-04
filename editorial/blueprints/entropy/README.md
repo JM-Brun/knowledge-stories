@@ -38,7 +38,8 @@ Les numéros éventuels sont des métadonnées d’ordre, jamais des titres ni d
 | Deuxième principe / irréversibilité | Hors objectif | Hors objectif | Mention limitée, non démontrée | Hors objectif | Limites | Recherche supplémentaire nécessaire |
 | Entropie prédictive des classes | — | Pas de duplication | — | Renvoi | Réutilisation J05 | J05 #157 |
 | Entropie prédictive des tokens | — | Hors périmètre | — | Hors périmètre | Comparaison minimale | LLM Lab |
-| Température de sampling | — | — | Analogie contrôlée | — | Comparaison centrale | LLM Lab |
+| Température thermodynamique / ensemble canonique | — | — | Principal | — | Comparaison | Wiki #321 / source de mécanique statistique |
+| Température de sampling | — | — | Renvoi | — | Comparaison centrale | LLM Lab |
 | Cross-entropy / NLL / perplexité | — | Hors périmètre | — | Hors périmètre | Renvoi | LLM Lab |
 | Décodage / température / top-k / top-p | — | Hors périmètre | Hors périmètre | Hors périmètre | Anti-sujet | LLM Lab |
 
