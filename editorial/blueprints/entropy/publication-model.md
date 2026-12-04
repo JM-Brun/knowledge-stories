@@ -4,8 +4,8 @@
 
 La série sera publiée en deux temps, dans cet ordre :
 
-1. **Vue de révision (squelette public)** : publication autonome de la modélisation de la série et de ses cinq étapes. Elle doit permettre de revoir le raisonnement global sans relire les futurs articles.
-2. **Articles développés** : rédaction ultérieure à partir de ces modèles. Les articles approfondissent les éléments déjà structurés ; ils ne redéfinissent pas librement le parcours.
+- **Vue de révision (squelette public)** : publication autonome de la modélisation de la série et de ses cinq étapes. Elle doit permettre de revoir le raisonnement global sans relire les futurs articles.
+- **Articles développés** : rédaction ultérieure à partir de ces modèles. Les articles approfondissent les éléments déjà structurés ; ils ne redéfinissent pas librement le parcours.
 
 La vue de révision est un véritable contenu public, pas une page de relecture interne, pas une table des matières et pas une version dégradée des articles.
 
