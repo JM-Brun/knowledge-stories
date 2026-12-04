@@ -192,13 +192,10 @@ La bonne perte n'est pas celle qui produit le score le plus flatteur sur un jeu 
 
 Les observations numériques de cet article sont construites ; elles ne constituent pas une étude de demande ni une recommandation de dimensionnement.
 
-## Connexions utiles
+## Connexion utile
 
-- [Jour 7 — Quand les coefficients deviennent-ils instables ?](jour-07.html) : les moindres carrés et leur objectif quadratique, mais aussi la distinction entre stabilité des coefficients et qualité prédictive.
-- [Jour 8 — 7/10 contre 70/100 : que vaut une proportion ?](jour-08.html) : l'incertitude d'une estimation dépend aussi de la quantité d'information disponible.
+- [Jour 2 — 50 000 réponses valent-elles mieux que 1 000 ?](jour-02.html) : une cible statistique n'a de sens que relativement à la population et au processus qui produisent les observations.
 
 <nav class="day-nav" aria-label="Navigation du calendrier">
-<a href="jour-08.html">← Jour 08 · Une proportion ne suffit pas</a>
 <a href="../index.html">Le calendrier complet</a>
-<a href="../index.html">Explorer les autres journées →</a>
 </nav>
