@@ -4,7 +4,7 @@ subtitle: "Jour 7 · Multicolinéarité, identifiabilité et stabilité prédict
 description: "Comment des prédictions peuvent rester identiques alors que les coefficients d'un modèle deviennent grands, opposés et difficiles à interpréter."
 ---
 
-> **Environ 12 à 15 minutes** — Un modèle prédit correctement la consommation d'un logement à partir de deux variables presque proportionnelles. Pourtant, selon la manière dont les données sont légèrement perturbées, l'une reçoit un coefficient très positif et l'autre un coefficient très négatif. Les prédictions, elles, ne bougent presque pas.
+> **Environ 12 à 15 minutes** — Un modèle prédit correctement la consommation d'un logement à partir de deux variables presque proportionnelles. Pourtant, à mesure que la seconde variable se rapproche de la première, leurs coefficients deviennent très grands et de signes opposés. Les prédictions, elles, ne bougent presque pas.
 >
 > **Prérequis** — Régression linéaire et lecture d'un coefficient. Les notions de matrice de conception et d'identifiabilité sont introduites au fil de l'article.
 >
@@ -27,7 +27,7 @@ Le modèle s'écrit :
 \widehat y_i=\widehat\beta_0+\widehat\beta_1x_{i1}+\widehat\beta_2x_{i2}.
 \]
 
-Une première version des données donne un coefficient positif à la surface et un coefficient négatif au volume. Après une légère modification des mesures, les deux coefficients deviennent beaucoup plus grands, toujours de signes opposés. Pourtant, les prédictions changent à peine.
+Dans l'expérience qui suit, on rapproche progressivement la seconde variable de la première. Les coefficients deviennent beaucoup plus grands et de signes opposés, alors que les prédictions restent identiques. Le phénomène n'indique pas que la surface et le volume ont réellement des effets physiques opposés : il met en évidence une difficulté d'attribution dans ce modèle.
 
 Que faut-il croire ? Le modèle est-il mauvais ? La surface réduit-elle la consommation tandis que le volume l'augmente ? Ou les données ne permettent-elles tout simplement pas de séparer leurs contributions ?
 
@@ -108,6 +108,32 @@ On ajuste le même modèle, avec constante, pour deux valeurs de $\delta$ :
 
 La corrélation se rapproche encore de 1. Les coefficients deviennent beaucoup plus grands et opposés. Pourtant, la somme des carrés des résidus (RSS) et les prédictions ajustées sont identiques à la précision numérique près.
 
+
+<details class="story-pause">
+<summary>Reproduire l'expérience en Python</summary>
+
+Le calcul tient en quelques lignes avec NumPy. Le modèle inclut explicitement une constante et utilise la solution des moindres carrés.
+
+```python
+import numpy as np
+
+x1 = np.arange(8, dtype=float)
+z = np.array([-0.3, 0.2, 0.1, -0.2, 0.25, -0.15, 0.3, -0.2])
+eps = np.array([0.1, -0.2, 0.15, -0.1, 0.05, 0.2, -0.15, -0.05])
+y = 5 * x1 + eps
+
+for delta in (0.05, 0.005):
+    x2 = x1 + delta * z
+    X = np.column_stack((np.ones_like(x1), x1, x2))
+    beta = np.linalg.lstsq(X, y, rcond=None)[0]
+    fitted = X @ beta
+    rss = np.sum((y - fitted) ** 2)
+    corr = np.corrcoef(x1, x2)[0, 1]
+    print(delta, corr, beta, rss)
+```
+
+</details>
+
 Ce résultat est exact dans cette construction, et pas seulement un effet d'arrondi. Pour tout $\delta\ne0$ :
 
 \[
@@ -186,10 +212,10 @@ Les deux ouvrages sont complémentaires : le premier donne une entrée pédagogi
 
 - [Jour 3 — Quatre jeux, une même droite](jour-03.html) : les résumés et les ajustements peuvent masquer des structures différentes.
 - [Jour 6 — Quand le résultat s'inverse en regardant les groupes](jour-06.html) : une association conditionnelle et une comparaison agrégée ne répondent pas à la même question.
-- Jour 11 — Régularisation : comprendre comment une pénalisation modifie la solution et le compromis biais-variance.
+- La régularisation sera abordée dans une journée ultérieure : elle stabilise parfois une solution, au prix d'un choix supplémentaire sur la pénalisation.
 
 <nav class="day-nav" aria-label="Navigation du calendrier">
 <a href="jour-06.html">← Jour 06 · Paradoxe de Simpson</a>
 <a href="../index.html">Le calendrier complet</a>
-<a href="jour-08.html">Jour 08 →</a>
+<span>Suite du calendrier</span>
 </nav>
