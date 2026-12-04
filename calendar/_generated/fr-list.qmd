@@ -6,7 +6,7 @@
 <li><a href="days/jour-04.html">Quand la covariance change-t-elle la variance d&#39;une somme ?</a> — Moments, covariance et dépendance.</li>
 <li><a href="days/jour-05.html">Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?</a> — Entropie prédictive, entropie conditionnelle et information mutuelle.</li>
 <li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-06.md">Quand le résultat s&#39;inverse en regardant les groupes</a> — Squelette éditorial à développer.</li>
-<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-07.md">Deux variables, une même information : que valent leurs coefficients ?</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-07.md">Deux variables presque redondantes : que valent leurs coefficients ?</a> — Quasi-colinéarité : pourquoi les prédictions peuvent rester stables alors que les coefficients deviennent fragiles.</li>
 <li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-08.md">Sept piles sur dix : est-ce assez pour conclure ?</a> — Squelette éditorial à développer.</li>
 <li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-09.md">Que demande-t-on à un modèle quand on choisit sa perte ?</a> — Squelette éditorial à développer.</li>
 <li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-10.md">Pourquoi le même pas est-il trop grand dans une direction et trop petit dans l&#39;autre ?</a> — Squelette éditorial à développer.</li>

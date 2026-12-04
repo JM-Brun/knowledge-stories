@@ -214,12 +214,12 @@
       "date": "2026-12-07",
       "status": "outline",
       "title": {
-        "fr": "Deux variables, une même information : que valent leurs coefficients ?",
-        "en": "Two variables, the same information: what do their coefficients tell us?"
+        "fr": "Deux variables presque redondantes : que valent leurs coefficients ?",
+        "en": "Two nearly redundant variables: what do their coefficients tell us?"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-07.md",
       "summary": {
-        "fr": "Squelette éditorial à développer."
+        "fr": "Quasi-colinéarité : pourquoi les prédictions peuvent rester stables alors que les coefficients deviennent fragiles."
       }
     },
     {
