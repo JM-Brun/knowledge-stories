@@ -1,7 +1,7 @@
 ---
 title: "Ce que les chiffres ne savent pas voir"
 subtitle: "Jour 1 · Pourquoi rendre le monde mesurable, c'est aussi choisir ce qui compte"
-description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté."
+description: "Comment les dispositifs de collecte, les règles de sélection et les transformations déterminent ce qu'un jeu de données rend observable."
 ---
 
 <div class="story-meta" aria-label="Repères de lecture" style="display:flex; flex-wrap:wrap; gap:0.4rem 0.6rem;">
@@ -66,7 +66,7 @@ Enfin, en comparant les appareils détectés aux ventes de billets, les auteurs 
 
 Le cas est instructif parce que chaque étape transforme le matériau disponible : **un phénomène devient un signal, les signaux deviennent des événements horodatés, les événements sont reliés en trajectoires, puis certaines observations sont nettoyées ou exclues avant l'analyse.** Les résultats dépendent donc autant de ce protocole et de ses limites que des calculs effectués ensuite.
 
-<figure class="story-hero" aria-label="Contraste entre la valeur visée et la mesure utilisée">
+<figure class="story-hero" aria-label="Différence entre le phénomène étudié et les traces effectivement enregistrées">
 <div class="story-hero-top">
 <span class="eyebrow">LE DÉCALAGE À RETENIR</span>
 <span class="status-pill">Proxy ≠ valeur</span>
@@ -110,7 +110,7 @@ Dans les trois cas, la forme commune rend la comparaison possible ; elle ne cons
 
  
 
-## Une règle reproductible mesure-t-elle ce qui compte ? {#objectivite-mecanique}
+## Un protocole uniforme garantit-il une mesure uniforme ? {#objectivite-mecanique}
 
 La standardisation porte aussi sur les procédures. Nguyen décrit l'**objectivité mécanique** : appliquer les mêmes règles pour limiter le jugement individuel et rendre les résultats comparables. Mais une procédure uniforme ne garantit pas une mesure pertinente. **La régularité de la méthode et la validité de ce qu'elle mesure sont deux propriétés distinctes.** ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
@@ -122,9 +122,9 @@ Pour examiner une mesure, cinq questions sont utiles :
 - **Validité de construit** : la mesure représente-t-elle bien le phénomène étudié ?
 - **Pertinence décisionnelle** : apporte-t-elle une information adaptée à la décision envisagée ?
 
-En France, le Code de la route fixe un seuil légal d'alcoolémie à **0,5 g/L de sang** (soit 0,25 mg/L d'air expiré) pour la plupart des conducteurs. Le seuil est abaissé à **0,2 g/L** (0,10 mg/L d'air expiré) pour les titulaires d'un permis probatoire, les conducteurs en apprentissage et certaines catégories particulières. La règle transforme une mesure biologique en critère juridique uniforme : à partir du seuil applicable, conduire est interdit, même en l'absence de signe manifeste d'ivresse. ([Service-Public, « Alcool au volant »](https://www.service-public.gouv.fr/particuliers/vosdroits/F2881) ; [Code de la route, article R234-1](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159570/2026-08-09/))
+L'étude du Louvre montre pourquoi un protocole identique ne garantit pas une qualité de mesure identique partout. Les capteurs Bluetooth pouvaient détecter des appareils jusqu'à une portée annoncée d'environ 20 mètres sur 7, mais cette portée variait selon leur emplacement. Or les contraintes du bâtiment empêchaient parfois de placer les capteurs à l'endroit idéal. Une même règle de détection pouvait donc couvrir différemment deux zones : la comparabilité des durées dépendait aussi de la géométrie des lieux et des conditions de réception du signal. ([Yoshimura et al., 2017](https://doi.org/10.1109/MPRV.2017.33))
 
-Ce seuil n'évalue pas exhaustivement l'altération des capacités : les effets varient selon les personnes et les situations, et rester sous le seuil ne signifie pas absence de risque. La règle est uniforme ; elle ne décrit pas parfaitement l'aptitude individuelle à conduire.
+Autrement dit, documenter le protocole ne suffit pas : il faut aussi documenter les conditions concrètes de son application. Une mesure peut être répétable dans une zone donnée tout en étant moins sensible — ou moins complète — dans une autre.
 
 ## Les catégories décident aussi de ce qui reste visible {#categories}
 
