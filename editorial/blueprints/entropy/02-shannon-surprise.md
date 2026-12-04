@@ -1,4 +1,4 @@
-# StoryBlueprint 02 — Surprise et entropie de Shannon
+# StoryBlueprint — Quantifier l’incertitude : l’entropie de Shannon
 
 > Statut : provisoire ; validation des claims documentaires dans Wiki Knowledge #321.
 
