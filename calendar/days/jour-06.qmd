@@ -124,7 +124,7 @@ Z\rightarrow X,\qquad Z\rightarrow Y,\qquad X\rightarrow Y,
 
 où $Z$ désigne le niveau de risque, $X$ le traitement et $Y$ la guérison.
 
-Le chemin $X\leftarrow Z\rightarrow Y$ relie le traitement et le résultat par une cause commune : le risque initial. C'est un chemin de confusion. Comparer les taux globaux sans tenir compte de (Z) mélange l'association liée au traitement et celle liée au pronostic.
+Le chemin $X\leftarrow Z\rightarrow Y$ relie le traitement et le résultat par une cause commune : le risque initial. C'est un chemin de confusion. Comparer les taux globaux sans tenir compte de $Z$ mélange l'association liée au traitement et celle liée au pronostic.
 
 Stratifier ou standardiser sur le niveau de risque neutralise la différence de composition observée sur cette variable. Cela ne contrôle pas d'autres causes communes qui n'auraient pas été mesurées. Pour interpréter le résultat comme un effet causal, il faut donc davantage.
 
