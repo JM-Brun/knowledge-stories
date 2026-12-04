@@ -6,6 +6,14 @@ import { entropySeries } from "../../data/entropy-series";
 
 <BaseLayout title="Entropie — parcours de révision | Knowledge Stories" description={entropySeries.question} noindex>
   <SeriesRevision series={entropySeries}>
+    <section class="synthesis-entry" aria-labelledby="synthesis-entry-title">
+      <div>
+        <p class="eyebrow">Pour prendre du recul</p>
+        <h2 id="synthesis-entry-title">Relier toutes les facettes de l’entropie</h2>
+        <p>Une page de synthèse met en regard multiplicité, information, distributions physiques, température, changement d’échelle et entropie prédictive des LLMs. Elle précise aussi où les analogies s’arrêtent et quelles facettes demandent un cadre distinct.</p>
+      </div>
+      <a href={import.meta.env.BASE_URL + "atelier/entropie-synthese/"}>Lire la synthèse transversale <span aria-hidden="true">↗</span></a>
+    </section>
     <section class="comparison" aria-labelledby="comparison-title">
       <div class="section-title"><p class="eyebrow">Synthèse transversale</p><h2 id="comparison-title">Une structure commune, des objets différents</h2></div>
       <div class="comparison-table-wrap" role="region" aria-label="Tableau comparatif des entropies" tabindex="0">
@@ -37,6 +45,12 @@ import { entropySeries } from "../../data/entropy-series";
 </BaseLayout>
 
 <style>
+  .synthesis-entry { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin: 1rem 0 2rem; padding: 1.3rem; border: 1px solid var(--line); background: #f5f2ea; }
+  .synthesis-entry > div { max-width: 48rem; }
+  .synthesis-entry .eyebrow { margin-bottom: .45rem; color: var(--accent); font: 500 .68rem var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+  .synthesis-entry h2 { margin: 0; color: var(--ink); font: 500 1.55rem/1.15 var(--serif); }
+  .synthesis-entry p:not(.eyebrow) { margin: .55rem 0 0; color: #55534b; font-size: .83rem; line-height: 1.65; }
+  .synthesis-entry a { flex: 0 0 auto; color: var(--accent); font-size: .78rem; font-weight: 600; text-underline-offset: 3px; }
   .comparison, .scope { padding: 4.5rem 0; border-bottom: 1px solid var(--line); }
   .section-title h2 { margin: 0; color: var(--ink); font: 500 clamp(2rem, 4vw, 3rem)/1.08 var(--serif); letter-spacing: -.03em; }
   .eyebrow { margin-bottom: .85rem; color: var(--accent); font: 500 .7rem var(--mono); letter-spacing: .07em; text-transform: uppercase; }
@@ -52,4 +66,5 @@ import { entropySeries } from "../../data/entropy-series";
   .validation-note p { margin: .5rem 0 0; font-size: .84rem; line-height: 1.65; }
   .source-link { color: var(--muted); font-size: .75rem; line-height: 1.7; }
   .source-link a { color: var(--accent); }
+  @media (max-width: 760px) { .synthesis-entry { align-items: stretch; flex-direction: column; } }
 </style>
