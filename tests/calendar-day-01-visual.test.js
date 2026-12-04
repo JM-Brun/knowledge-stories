@@ -4,15 +4,8 @@ import { readFileSync } from "node:fs";
 
 const article = readFileSync(new URL("../calendar/days/jour-01.qmd", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../calendar/styles.css", import.meta.url), "utf8");
-const diagramNames = [
-  "production-donnees.svg",
-  "boucle-sycophonie.svg",
-  "construit-proxy-cible.svg",
-];
-const diagrams = diagramNames.map((name) => ({
-  name,
-  source: readFileSync(new URL(`../calendar/assets/jour-01/${name}`, import.meta.url), "utf8"),
-}));
+const diagramName = "production-donnees.svg";
+const diagram = readFileSync(new URL(`../calendar/assets/jour-01/${diagramName}`, import.meta.url), "utf8");
 const imageReferences = [
   ...article.matchAll(/<img src="\.\.\/assets\/jour-01\/([^"]+\.svg)" alt="([^"]+)">/g),
 ];
@@ -20,36 +13,24 @@ const scrollRegions = [
   ...article.matchAll(/<div class="diagram-scroll" role="region" tabindex="0"/g),
 ];
 
-test("the three article diagrams are external SVG assets with preserved viewBox and accessible descriptions", () => {
-  assert.equal(imageReferences.length, 3);
-  assert.deepEqual(
-    imageReferences.map(([, name]) => name),
-    diagramNames,
-  );
-  assert.equal(diagrams.length, 3);
-
-  const ids = [];
-  for (const { source } of diagrams) {
-    assert.match(source, /viewBox="0 0 /);
-    assert.match(source, /role="img"/);
-    const titleId = source.match(/<title id="([^"]+)"/)?.[1];
-    const descId = source.match(/<desc id="([^"]+)"/)?.[1];
-    assert.ok(titleId);
-    assert.ok(descId);
-    assert.match(source, /aria-labelledby="[^"]+"/);
-    assert.ok(source.includes(titleId));
-    assert.ok(source.includes(descId));
-    ids.push(titleId, descId);
-  }
-  assert.equal(new Set(ids).size, ids.length, "SVG title and description IDs must be unique");
-  for (const [, , alt] of imageReferences) {
-    assert.ok(alt.trim().length > 40, "each diagram image needs a meaningful alternative text");
-  }
+test("the article's data-production diagram is an external SVG with accessible descriptions", () => {
+  assert.equal(imageReferences.length, 1);
+  assert.equal(imageReferences[0][1], diagramName);
+  assert.match(diagram, /viewBox="0 0 /);
+  assert.match(diagram, /role="img"/);
+  const titleId = diagram.match(/<title id="([^"]+)"/)?.[1];
+  const descId = diagram.match(/<desc id="([^"]+)"/)?.[1];
+  assert.ok(titleId);
+  assert.ok(descId);
+  assert.match(diagram, /aria-labelledby="[^"]+"/);
+  assert.ok(diagram.includes(titleId));
+  assert.ok(diagram.includes(descId));
+  assert.ok(imageReferences[0][2].trim().length > 40, "the diagram needs meaningful alternative text");
   assert.doesNotMatch(article, /<svg\b[\s\S]*?<\/svg>/);
 });
 
-test("each diagram is keyboard-focusable and horizontally scrollable on narrow screens", () => {
-  assert.equal(scrollRegions.length, 3);
+test("the diagram is keyboard-focusable and horizontally scrollable on narrow screens", () => {
+  assert.equal(scrollRegions.length, 1);
   assert.match(styles, /#quarto-content \.diagram-scroll \{[^}]*overflow-x: auto/s);
   assert.match(styles, /#quarto-content \.diagram-scroll:focus-visible/);
   assert.match(
@@ -58,14 +39,13 @@ test("each diagram is keyboard-focusable and horizontally scrollable on narrow s
   );
 });
 
-test("the published article no longer depends on archived sensor assets or script", () => {
-  assert.doesNotMatch(article, /jour-01-(?:scene|plan-initial|plan-croise|comparaison-reference)\.svg|jour-01-interactive\.js/);
-  assert.equal([...article.matchAll(/<figure class="knowledge-diagram column-page">/g)].length, 3,
-    "all three diagrams must use Quarto's full-width page column");
+test("the article no longer references retired downstream diagrams or the former sensor experiment", () => {
+  assert.doesNotMatch(article, /boucle-sycophonie\.svg|construit-proxy-cible\.svg|jour-01-interactive\.js|capteur S1|bâtiment A/);
+  assert.equal([...article.matchAll(/<figure class="knowledge-diagram column-page">/g)].length, 1,
+    "the production pipeline is the single full-width knowledge diagram");
 });
 
-
-test("the Day 1 title and finality, operations and downstream effects use the editorial hierarchy", () => {
+test("the Day 1 visual hierarchy remains responsive and accessible", () => {
   assert.ok(styles.includes("#quarto-content:has(.story-meta) .quarto-title-block .title"));
   assert.match(styles, /font-family: "Newsreader", Georgia, serif/);
   assert.ok(styles.includes("#quarto-content:has(.story-meta) .insight-pair > div:nth-child(4)"));
@@ -74,4 +54,5 @@ test("the Day 1 title and finality, operations and downstream effects use the ed
   for (const label of ["Finalité", "Opérations", "Contrepartie", "Rétroaction"]) {
     assert.match(article, new RegExp(`<strong class="insight-(?:positive|bad)">${label}</strong>`));
   }
+  assert.match(article, /Appareil ≠ visiteur/);
 });
