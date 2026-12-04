@@ -24,19 +24,15 @@ Le parcours doit montrer les structures communes, les objets auxquels elles s'ap
 
 ## 2. Parcours proposé — cinq pages essentielles
 
-La progression suit les dépendances pédagogiques, pas l'ordre historique.
+La progression suit les dépendances pédagogiques, pas l'ordre historique. Les titres et identifiants sont sémantiques ; l'ordre de lecture est conservé dans les métadonnées.
 
-| # | Titre de travail | Question et contribution | Prérequis / transition |
-|---|---|---|---|
-| 01 | **Combien de façons d'être ?** | Micro-états, macro-états, configurations et multiplicité. Construire l'intuition du comptage. | Aucun. Prépare le besoin de probabilités lorsque les possibilités ne sont pas équiprobables. |
-| 02 | **Mesurer l'incertitude** | Surprise (I(x)=-\log p(x)), entropie de Shannon (H(X)=-\sum_xp(x)\log p(x)), bits/nats, cas déterministe et uniforme, lien prudent avec compression. | Probabilités discrètes et logarithmes. Prépare la lecture probabiliste de la physique statistique. |
-| 03 | **Boltzmann : compter les mondes possibles** | (S=k_B\ln\Omega), micro-états compatibles, multiplicité et hypothèses de l'ensemble considéré. | 01 et probabilités élémentaires. Ouvre sur l'interprétation thermodynamique. |
-| 04 | **De la statistique à la thermodynamique** | Équilibre, deuxième principe, irréversibilité, échanges thermiques, niveaux micro/macro. | 03. Prépare le rapprochement formel des entropies. |
-| 05 | **Une formule, plusieurs interprétations** | Entropie de Gibbs, cas équiprobable de Boltzmann, liens avec Shannon, variables, conventions, unités et limites. | 02, 03 et interprétation de 04. Pont mathématique central. |
-| 06 | **Changer d'échelle, changer de description** | Marginalisation, entropie conditionnelle, information mutuelle, coarse-graining, émergence et perte d'information descriptive. | 02 et 05. Prépare l'application aux distributions conditionnelles des LLMs. |
-| 07 | **L'entropie d'un modèle de langage** | Distribution du prochain token, entropie prédictive, dépendance au contexte, cross-entropy et perplexité. Ce que ces mesures ne disent pas. | 02 ; 05 en arrière-plan. |
-| 08 | **De l'incertitude à la génération** | Logits, softmax, greedy decoding, sampling, température, top-k et top-p ; diversité n'est pas qualité. | 07. |
-| 09 | **Ce que l'entropie nous apprend — et ne nous apprend pas** | Synthèse comparative, distinctions entre entropie, information, désordre et complexité ; limites des analogies ; ouvertures. | Parcours précédent. |
+| Article | Question et contribution | Prérequis / transition |
+|---|---|---|
+| **Des configurations à l’entropie de Boltzmann** | Micro-états, macro-états, configurations et multiplicité ; montrer pourquoi Ω conduit à S = k_B ln Ω sous les hypothèses du cadre équiprobable. | Aucun. Prépare le passage d’un comptage à une distribution. |
+| **Quantifier l’incertitude : l’entropie de Shannon** | Surprise d’une issue, espérance, entropie discrète, bits et nats. | Probabilités discrètes et logarithmes. Prépare l’écriture probabiliste des états. |
+| **De la probabilité à la température : l’entropie de Gibbs** | Distribution de Gibbs, ensemble canonique, température, fonction de partition et distinction entre grandeurs intensives et extensives. | Boltzmann et probabilités discrètes. Prépare le passage entre descriptions microscopiques et macroscopiques. |
+| **Changer d’échelle : agréger les états et l’information** | Marginalisation, conditionnement, information mutuelle et coarse-graining ; distinguer perte descriptive et dissipation physique. | Shannon et Gibbs. Prépare la comparaison des objets probabilisés. |
+| **De la physique aux LLMs : comparer sans confondre** | Comparer les distributions physiques et prédictives de tokens ; expliquer le parallèle limité entre T thermodynamique et τ de sampling. | Shannon, Gibbs et changement d’échelle. Renvoi technique vers LLM Lab. |
 
 ### Transitions à rendre explicites
 
@@ -50,18 +46,14 @@ La progression suit les dépendances pédagogiques, pas l'ordre historique.
 
 ```mermaid
 flowchart TD
- A["01 Multiplicité"] --> B["02 Shannon"]
- A --> C["03 Boltzmann"] --> D["04 Thermodynamique"]
- B --> E["05 Shannon / Boltzmann / Gibbs"]
+ A["Configurations / Boltzmann"] --> B["Incertitude / Shannon"]
+ A --> C["Probabilités / Gibbs"]
+ B --> D["Agrégation / changement d’échelle"]
+ C --> D
+ B --> E["Physique / LLM"]
  C --> E
  D --> E
- E --> F["06 Échelles / coarse-graining"]
- B --> F
- B --> G["07 Entropie prédictive LLM"]
- E -. "cadre statistique" .-> G
- G --> H["08 Décodage"]
- F --> I["09 Synthèse"]
- H --> I
+ E -. "approfondissement technique" .-> F["LLM Lab"]
 ```
 
 Une flèche représente ici une dépendance pédagogique, pas nécessairement une relation ontologique ou une filiation historique.
