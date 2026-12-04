@@ -47,7 +47,7 @@ const steps = series.steps;
       <ol class="dependency-list">
         {series.dependencies.map((dependency) => (
           <li>
-            <span class="dependency-path">{dependency.from.map((id) => steps.find((step) => step.slug === id)?.title ?? id).join(" + ")} <span aria-hidden="true">→</span> {steps.find((step) => step.slug === dependency.to)?.title ?? dependency.to}</span>
+            <span class="dependency-path">{dependency.from.map((id) => steps.find((step) => step.slug === id || step.number === id)?.title ?? id).join(" + ")} <span aria-hidden="true">→</span> {steps.find((step) => step.slug === dependency.to || step.number === dependency.to)?.title ?? dependency.to}</span>
             <span class="dependency-kind">{dependency.relation}</span>
             <p>{dependency.description}</p>
           </li>
