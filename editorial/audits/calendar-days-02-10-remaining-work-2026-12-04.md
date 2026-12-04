@@ -10,7 +10,7 @@ Ne pas reprendre uniformément les neuf journées. Les audits antérieurs des J0
 
 Ordre de traitement retenu :
 
-1. **J06 — paradoxe de Simpson** : transformer le dossier très avancé en article autonome ; c'est la prochaine rédaction prioritaire.
+1. **J06 — paradoxe de Simpson** : relire indépendamment la première version en PR #405, vérifier les citations et contrôler le rendu avant toute promotion.
 2. **J09 — fonctions de perte** : réconcilier le nouvel exemple numérique avec l'audit historique, puis rédiger autour du mauvais objectif optimisé.
 3. **J07 — multicolinéarité** : vérifier les chiffres et les sources, puis rédiger l'expérience sur l'instabilité des coefficients.
 4. **J05 — incertitude prédictive** : reprendre le récit et rendre la conséquence décisionnelle concrète.
