@@ -170,7 +170,7 @@ export const entropySeries = {
         ["LLM — distribution", "pᵢ(τ) = softmax(zᵢ/τ) ; l’entropie H(X_next|c;τ) dépend du contexte, des logits et de la température de sampling τ."],
         ["Température physique", "pᵢ ∝ exp(−Eᵢ/(k_B T)) dans l’ensemble canonique : la température pondère les états selon leur énergie."]
       ],
-      example: "Pour des logits [4, 2, 0], diviser par une température T faible accentue les écarts après softmax ; lorsque T tend vers 0, la distribution se concentre sur le token au logit maximal (sauf égalité). Lorsque τ augmente fortement, elle tend vers une distribution uniforme sur le vocabulaire fini. Le rôle mathématique rappelle celui de T dans les poids de Boltzmann, mais les logits ne sont pas des énergies physiques et la température de sampling n’est pas mesurée en kelvins.",
+      example: "Pour des logits [4, 2, 0], diviser par une température τ faible accentue les écarts après softmax ; lorsque τ tend vers 0, la distribution se concentre sur le token au logit maximal (sauf égalité). Lorsque τ augmente fortement, elle tend vers une distribution uniforme sur le vocabulaire fini. Le rôle mathématique rappelle celui de T dans les poids de Boltzmann, mais les logits ne sont pas des énergies physiques et la température de sampling n’est pas mesurée en kelvins.",
       distinctions: [
         "La température de sampling des LLMs est un paramètre algorithmique sans unité thermodynamique ; elle ne se mesure pas en kelvins.",
         "Une entropie prédictive faible ne garantit pas une sortie vraie ; une entropie élevée ne prouve pas que le modèle ignore la réponse.",
