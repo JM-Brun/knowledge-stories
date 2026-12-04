@@ -43,13 +43,13 @@ La fiche ne doit pas contenir un texte d'article simplement raccourci. Sa forme 
 
 ## Parcours Entropie provisoire
 
-Le parcours proposé par l'audit P0 reste composé de cinq étapes :
+Le parcours provisoire issu de l’audit P0 reste composé de cinq fiches, identifiées par leur sens plutôt que par leur numéro :
 
-1. **Dénombrer les configurations** — micro-états, macro-états, multiplicité et relation de Boltzmann sous hypothèses.
-2. **Mesurer l'incertitude** — surprise d'une issue, espérance, entropie discrète de Shannon, bits et nats.
-3. **Décrire un ensemble statistique** — états, probabilités, contraintes et forme de Gibbs ; lien avec Boltzmann dans le cas pertinent.
-4. **Changer de description** — marginalisation, conditionnement, information mutuelle et coarse-graining.
-5. **Comparer sans confondre** — objets, variables, distributions, unités et interprétations de Shannon, Boltzmann, Gibbs et entropie prédictive des LLM.
+1. **Des configurations à l’entropie de Boltzmann** — micro-états, macro-états, multiplicité et relation de Boltzmann sous hypothèses.
+2. **Quantifier l’incertitude : l’entropie de Shannon** — surprise d’une issue, espérance, entropie discrète de Shannon, bits et nats.
+3. **De la probabilité à la température : l’entropie de Gibbs** — états, probabilités, contraintes, ensemble canonique et lien avec Boltzmann dans le cas équiprobable.
+4. **Changer d’échelle : agréger les états et l’information** — marginalisation, conditionnement, information mutuelle et coarse-graining.
+5. **De la physique aux LLMs : comparer sans confondre** — objets, variables, distributions, unités et interprétations de Shannon, Boltzmann, Gibbs et entropie prédictive des LLM.
 
 Ce parcours reste soumis à validation éditoriale. Les fondations et claims scientifiques restent soumis aux preuves de Wiki Knowledge #321.
 
@@ -68,7 +68,7 @@ La publication anticipée des squelettes ne signifie pas que les claims non vér
 
 - Les faits établis doivent être reliés à des références publiques et à des localisateurs.
 - Les éléments en attente de preuve doivent être exclus de la synthèse affirmative, ou explicitement présentés comme questions/limites non résolues.
-- Les formules affichées doivent préciser variables, conventions et hypothèses.
+- Les formules affichées doivent préciser variables, conventions et hypothèses. La température thermodynamique T et la température de sampling τ doivent être distinguées explicitement.
 - La page doit distinguer une définition, une identité mathématique, une interprétation physique et une analogie.
 - Une publication de la vue de révision requiert une revue scientifique et éditoriale de cette vue elle-même, même si les articles n'existent pas encore.
 
@@ -107,4 +107,4 @@ Avant cette décision, le travail autorisé concerne exclusivement la modélisat
 
 Le déblocage exige une décision explicite d'acceptation de l'ensemble par revue scientifique, éditoriale et pédagogique. Toute modification substantielle ultérieure de la modélisation impose de réexaminer les éléments affectés et, si nécessaire, de suspendre à nouveau la rédaction.
 
-**État au 2026-12-03 : BLOQUÉ.** Les cinq StoryBlueprints restent provisoires ; la modélisation complète n'est ni validée ni publiée.
+**État au 2026-12-04 : BLOQUÉ.** Les cinq StoryBlueprints restent provisoires ; la modélisation complète n'est ni validée ni publiée.
