@@ -1,0 +1,187 @@
+---
+title: "Quand le résultat s'inverse en regardant les groupes"
+subtitle: "Jour 6 · Paradoxe de Simpson, composition et comparaison causale"
+description: "Comment deux traitements peuvent être classés dans un sens au sein de chaque groupe, puis dans le sens opposé une fois les groupes agrégés."
+---
+
+> **Environ 9 à 11 minutes** — Dans deux groupes de patients comparables par leur niveau de risque, le traitement A obtient un meilleur taux de guérison que B. Pourtant, sur l'ensemble des patients, B paraît très largement supérieur. Les calculs sont exacts : c'est la composition des groupes qui change la comparaison.
+>
+> **Prérequis** — Savoir lire un taux et une fraction. Les notions de moyenne pondérée et de comparaison conditionnelle sont expliquées dans l'article.
+>
+> **À la fin** — Vous saurez reconstruire une inversion de Simpson, repérer le rôle des dénominateurs et comprendre pourquoi une comparaison ajustée ne devient pas automatiquement une conclusion causale.
+
+<nav class="story-route" aria-label="Les quatre étapes de l'enquête">
+<a href="#resultat-global"><span>01</span><strong>Le résultat global</strong></a>
+<a href="#decomposer"><span>02</span><strong>Ouvrir les groupes</strong></a>
+<a href="#poids"><span>03</span><strong>Comprendre l'inversion</strong></a>
+<a href="#causalite"><span>04</span><strong>Passer au causal</strong></a>
+</nav>
+
+## Deux traitements, trois résultats incompatibles en apparence {#resultat-global}
+
+Une équipe hospitalière compare deux traitements, A et B. Elle suit un résultat simple : la guérison. Pour comprendre les écarts de pronostic, elle distingue deux niveaux de risque définis avant le traitement : faible et élevé.
+
+À la lecture du bilan global, B semble écraser A : près de 73 % de guérisons contre 9 %. Si l'on devait choisir sur ce seul tableau, la conclusion semblerait évidente.
+
+| Traitement | Guérisons | Patients | Taux global |
+|---|---:|---:|---:|
+| A | 10 | 110 | 9,1 % |
+| B | 80 | 110 | 72,7 % |
+
+Mais cette comparaison agrège des patients dont le pronostic initial n'est pas réparti de la même façon entre les traitements. Avant de conclure, il faut ouvrir les groupes.
+
+*Les nombres qui suivent sont construits pour illustrer le mécanisme statistique. Ils ne proviennent ni d'un essai clinique ni d'une étude d'efficacité.*
+
+## À risque identique, le classement s'inverse {#decomposer}
+
+Séparons les patients selon leur niveau de risque :
+
+| Niveau de risque | Traitement A | Traitement B |
+|---|---:|---:|
+| Faible | 9 guérisons / 10 (90 %) | 80 / 100 (80 %) |
+| Élevé | 1 guérison / 100 (1 %) | 0 / 10 (0 %) |
+
+Dans le groupe à faible risque, A obtient 90 % de guérisons contre 80 % pour B. Dans le groupe à risque élevé, A obtient 1 % contre 0 %. **A présente donc un taux supérieur dans chacune des deux strates.**
+
+Pourtant, le tableau global donnait B largement gagnant. Il n'y a pas d'erreur arithmétique : les deux traitements n'ont simplement pas été administrés à des populations de même composition.
+
+- Parmi les patients recevant A, 100 sur 110 sont à risque élevé.
+- Parmi les patients recevant B, seuls 10 sur 110 sont à risque élevé.
+
+Le traitement A est ici beaucoup plus souvent donné aux patients dont le pronostic est défavorable. Le taux brut mélange donc la différence de résultat observée entre traitements et la différence de risque initial entre les groupes.
+
+## Les dénominateurs font toute la différence {#poids}
+
+Un taux global n'est pas la moyenne simple des taux par strate. C'est une moyenne pondérée par les effectifs de chaque strate.
+
+Pour A, 10 patients sur 110 sont à faible risque et 100 sur 110 à risque élevé :
+
+\[
+\frac{9+1}{10+100}
+=\frac{10}{110}
+\approx 9{,}1\%.
+\]
+
+En écrivant le même calcul comme une moyenne pondérée :
+
+\[
+\underbrace{\frac{10}{110}}_{\text{poids faible risque}}
+\times 90\%
++
+\underbrace{\frac{100}{110}}_{\text{poids risque élevé}}
+\times 1\%
+=9{,}1\%.
+\]
+
+Pour B, les poids sont presque inversés :
+
+\[
+\frac{100}{110}\times80\%
++
+\frac{10}{110}\times0\%
+=72{,}7\%.
+\]
+
+Les taux conditionnels ne suffisent donc pas à déterminer le taux agrégé : il faut aussi connaître les poids appliqués à chaque groupe. Or ces poids diffèrent fortement entre A et B.
+
+C'est le mécanisme central du **paradoxe de Simpson** : une association observée dans plusieurs sous-groupes peut s'inverser lorsqu'on agrège ces sous-groupes. Le paradoxe n'est pas une contradiction mathématique. Chaque taux répond à une question différente :
+
+- le taux global décrit les patients effectivement traités par chaque option, avec leur composition propre ;
+- les taux par strate comparent les traitements à niveau de risque donné ;
+- un taux standardisé compare les traitements sous une composition commune, choisie explicitement.
+
+## Refaire la comparaison avec une composition commune
+
+Pour isoler l'effet de la composition, imaginons une population de référence comprenant autant de patients à faible risque que de patients à risque élevé. Appliquons cette même répartition aux deux traitements.
+
+Pour A :
+
+\[
+\frac{90\%+1\%}{2}=45{,}5\%.
+\]
+
+Pour B :
+
+\[
+\frac{80\%+0\%}{2}=40\%.
+\]
+
+Sous cette composition de référence, A retrouve un taux supérieur. On appelle cette opération une **standardisation** : on calcule une moyenne des taux conditionnels en utilisant les mêmes poids pour chaque traitement.
+
+Le résultat dépend toutefois de la population de référence. Une répartition 50/50 n'est pas une vérité universelle : elle sert ici à rendre la comparaison lisible. Une autre population cible, avec davantage de patients à haut risque, donnerait d'autres taux standardisés.
+
+La standardisation répond à une question plus précise que le taux brut : *quels taux comparerait-on si les deux groupes avaient la même distribution des niveaux de risque ?* Elle ne signifie pas que les patients ont réellement été répartis ainsi, ni que l'on a démontré ce qui se serait passé si chacun avait reçu l'autre traitement.
+
+## Pourquoi la comparaison n'est pas encore causale {#causalite}
+
+Le niveau de risque peut influencer à la fois le traitement reçu et la probabilité de guérison. On peut représenter cette structure par trois relations :
+
+\[
+Z\rightarrow X,\qquad Z\rightarrow Y,\qquad X\rightarrow Y,
+\]
+
+où (Z) désigne le niveau de risque, (X) le traitement et (Y) la guérison.
+
+Le chemin (X\leftarrow Z\rightarrow Y) relie le traitement et le résultat par une cause commune : le risque initial. C'est un chemin de confusion. Comparer les taux globaux sans tenir compte de (Z) mélange l'association liée au traitement et celle liée au pronostic.
+
+Stratifier ou standardiser sur le niveau de risque neutralise cette différence de composition **si ce niveau est mesuré correctement et si les strates sont suffisamment comparables**. Mais, pour interpréter le résultat comme un effet causal, il faut davantage.
+
+Dans le cadre présenté par Hernán et Robins, trois conditions sont particulièrement importantes :
+
+1. **Échangeabilité conditionnelle.** Une fois les facteurs de confusion pertinents pris en compte, les groupes comparés ne doivent plus différer sur des causes non mesurées du résultat qui soient liées au traitement. Si l'état de santé, l'âge ou d'autres facteurs influencent à la fois le traitement et la guérison sans être correctement mesurés, l'ajustement sur le seul niveau de risque peut rester insuffisant.
+2. **Positivité.** Pour chaque profil de la population cible, les traitements comparés doivent avoir une probabilité non nulle d'être observés. Si aucun patient à risque élevé ne reçoit B, on ne peut pas estimer directement son taux dans cette strate à partir des données.
+3. **Cohérence.** Le traitement doit être défini assez précisément pour que le résultat observé chez une personne ayant reçu ce traitement corresponde au résultat potentiel associé à cette intervention. Des versions très différentes d'un traitement ne doivent pas être confondues sans justification.
+
+Dans notre exemple, les deux traitements sont présents dans les deux strates : la positivité n'est donc pas rompue dans ce tableau construit. Mais les cellules de 10 patients et de 0 guérison montrent aussi combien les estimations peuvent être fragiles lorsque les effectifs sont faibles. Et le fait d'avoir mesuré le niveau de risque ne garantit pas que tous les facteurs de confusion pertinents ont été observés.
+
+La conclusion rigoureuse est donc limitée : **les taux construits montrent une inversion due à la composition des groupes ; ils ne démontrent pas que A est causalement plus efficace que B.**
+
+## « Ajuster sur tout » n'est pas une solution
+
+Face à une inversion, la tentation est de contrôler toutes les variables disponibles. Ce réflexe est dangereux. Une variable associée au traitement n'est pas nécessairement un facteur de confusion.
+
+Certaines variables sont des conséquences du traitement : les ajuster peut retirer une partie de l'effet que l'on cherche à mesurer. D'autres sont des conséquences communes de plusieurs variables ; les conditionner peut créer une association qui n'existait pas auparavant. Le choix des variables d'ajustement doit donc reposer sur leur rôle causal et leur ordre temporel, pas sur une sélection automatique de colonnes ou sur leur seule corrélation avec le traitement.
+
+Le niveau de risque de notre exemple est supposé antérieur au traitement et influence à la fois son attribution et le pronostic. C'est précisément ce rôle qui motive son ajustement. Une variable mesurée après le traitement demanderait une analyse différente.
+
+## Le réflexe à conserver en analyse de données
+
+Le paradoxe de Simpson apparaît dans des comparaisons de traitements, mais le mécanisme est général. Un taux de conversion peut changer selon la répartition des nouveaux clients et des clients fidèles ; un modèle peut sembler meilleur globalement parce qu'il est évalué sur une population plus facile ; une comparaison entre établissements peut refléter la composition de leurs publics plutôt que leur performance propre.
+
+Avant d'interpréter un classement global, un data scientist devrait donc :
+
+- vérifier les numérateurs, les dénominateurs et l'unité d'analyse ;
+- comparer la distribution des variables importantes entre les groupes ;
+- calculer les résultats conditionnels dans des strates pertinentes ;
+- expliciter la population cible et les poids d'une éventuelle standardisation ;
+- distinguer la description d'une association de l'estimation d'un effet causal.
+
+Il n'existe pas de règle selon laquelle le résultat stratifié serait toujours « le vrai » et le résultat global toujours trompeur. Si la question porte sur les conséquences réelles dans les populations effectivement traitées, le taux global peut être pertinent. Si elle porte sur une comparaison à composition constante, il faut choisir une population de référence et standardiser. Le bon résumé dépend de la question à laquelle la décision doit répondre.
+
+## À retenir
+
+- Une inversion de Simpson peut apparaître lorsque les groupes comparés n'ont pas la même composition.
+- Un taux agrégé est une moyenne pondérée ; les dénominateurs comptent autant que les taux par strate.
+- La standardisation compare les groupes sous une distribution commune, qui doit être choisie et justifiée.
+- Une association conditionnelle ou standardisée ne devient pas automatiquement un effet causal : il faut justifier les hypothèses d'identification.
+- « Ajuster sur tout » n'est pas une stratégie valide ; les variables doivent être choisies selon leur rôle causal.
+
+## Mettre en pratique
+
+L'[atelier 06 — Reconstruire une inversion et choisir une population de référence](../exercices/jour-06.html) proposera des tableaux à recalculer, une standardisation avec d'autres poids et une discussion des hypothèses nécessaires à une interprétation causale.
+
+## Sources
+
+- **E. H. Simpson (1951)**, [“The Interpretation of Interaction in Contingency Tables”](https://doi.org/10.1111/j.2517-6161.1951.tb00088.x), *Journal of the Royal Statistical Society: Series B*, 13(2), 238–241. Contribution historique sur l'interprétation de l'interaction dans les tableaux de contingence 2×2×2. L'exemple numérique de cet article est construit et ne provient pas de Simpson.
+- **Miguel A. Hernán et James M. Robins (2020)**, [*Causal Inference: What If*](https://miguelhernan.org/whatifbook), version consultée du 2 janvier 2024. §2.3, pp. 19–20, pour la standardisation ; §§3.1–3.4, pp. 27–33, pour l'échangeabilité, la positivité et la cohérence.
+
+## Connexions utiles
+
+- [Jour 2 — 50 000 réponses valent-elles mieux que 1 000 ?](jour-02.html) : la sélection détermine quelle population est représentée ; ici, c'est la composition des groupes comparés qui modifie l'agrégation.
+- [Jour 4 — Quand la covariance change-t-elle la variance d'une somme ?](jour-04.html) : comprendre pourquoi les dépendances entre variables changent les propriétés d'un agrégat.
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="jour-05.html">← Jour 05 · Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?</a>
+<a href="../index.html">Le calendrier complet</a>
+<a href="jour-07.html">Jour 07 · La suite du calendrier →</a>
+</nav>
