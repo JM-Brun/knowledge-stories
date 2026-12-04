@@ -43,6 +43,8 @@ Séparons les patients selon leur niveau de risque :
 
 Dans le groupe à faible risque, A obtient 90 % de guérisons contre 80 % pour B. Dans le groupe à risque élevé, A obtient 1 % contre 0 %. **A présente donc un taux supérieur dans chacune des deux strates.**
 
+Ces pourcentages sont des proportions observées dans un exemple construit. En particulier, 0 guérison sur 10 ne signifie pas que le risque réel sous B serait nul : avec un effectif aussi faible, l'estimation serait très incertaine dans une étude réelle. Ici, les nombres servent uniquement à isoler le mécanisme de l'inversion ; aucune conclusion statistique sur l'efficacité n'est recherchée.
+
 Pourtant, le tableau global donnait B largement gagnant. Il n'y a pas d'erreur arithmétique : les deux traitements n'ont simplement pas été administrés à des populations de même composition.
 
 - Parmi les patients recevant A, 100 sur 110 sont à risque élevé.
