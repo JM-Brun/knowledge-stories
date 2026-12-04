@@ -35,9 +35,8 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 <a href="#donnees-portables"><span>02</span><strong>La portabilité</strong></a>
 <a href="#objectivite-mecanique"><span>03</span><strong>Les règles</strong></a>
 <a href="#categories"><span>04</span><strong>Les catégories</strong></a>
-<a href="#capture-valeur"><span>05</span><strong>Les métriques</strong></a>
-<a href="#prediction-intervention"><span>06</span><strong>Prédire et agir</strong></a>
-<a href="#contrepoids"><span>07</span><strong>Les contrepoids</strong></a>
+<a href="#capture-valeur"><span>05</span><strong>La sélection</strong></a>
+<a href="#contrepoids"><span>06</span><strong>Auditer le jeu de données</strong></a>
 </nav>
 
 ## L'idée en une minute
@@ -189,7 +188,7 @@ L'[atelier 01 — Auditer un indicateur](../exercices/jour-01.html) propose des 
 
 - **Source intellectuelle principale — C. Thi Nguyen**, [“The Limits of Data”](https://issues.org/limits-of-data-nguyen/), *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024. Essai dont sont issus le cadre argumentatif et plusieurs idées centrales de cette histoire.
 - **Exemples empiriques complémentaires — Nutri-Score et DPE** : [Ministère de la Santé, études sur la validation du Nutri-Score](https://sante.gouv.fr/prevention-en-sante/preserver-sa-sante/nutrition/nutri-score/etudes-et-rapports-scientifiques/article/etudes-sur-la-validation-de-l-algorithme-du-nutri-score-en-france) ; Sarda et al., [“Consistency of the Initial and Updated Version of the Nutri-Score with Food-Based Dietary Guidelines”](https://doi.org/10.1016/j.tjnut.2024.01.029), *The Journal of Nutrition*, 154(3), 1027–1038, 2024 ; [méthode conventionnelle 3CL-DPE](https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_annexe_1_arrete_du_31_03_2021_relatif_aux_methodes_et_procedures_applicables.pdf) et [guide officiel DPE](https://www.ecologie.gouv.fr/sites/default/files/documents/Guide_pour_les_diagnostiqueurs_DPE.pdf). Ces sources documentent la portée et les hypothèses des indicateurs, pas une mesure exhaustive de la santé ou du confort.
-- **Analyse coûts-bénéfices territoriale — Notre-Dame-des-Landes** : [CE Delft, *Examen de l’analyse globale*](https://cedelft.eu/wp-content/uploads/sites/2/2021/04/CE_Delft_7431_Review_Social_Cost_Benefit_Analysis_ReportinFrench.pdf) ; [CNDP, archives du débat public](https://www.archives.debatpublic.fr/projet-daeroport-notre-dame-landes). Sources de contexte et d'analyse du projet, indépendantes de Nguyen.
+- **Production des données et projections territoriales — Notre-Dame-des-Landes** : [Cour administrative d'appel de Nantes, 7 février 2014, décision 13NT00529](https://www.legifrance.gouv.fr/ceta/id/CETATEXT000028622719), qui décrit les sources et hypothèses mobilisées dans le dossier initial ; [CE Delft, *Examen de l’analyse globale coûts/bénéfices de l’aéroport du Grand Ouest*, 2011](https://cedelft.eu/wp-content/uploads/sites/2/2021/04/CE_Delft_7431_Review_Social_Cost_Benefit_Analysis_ReportinFrench.pdf), contre-expertise détaillant notamment les projections et postes retenus ou absents.
 - **Exemple empirique complémentaire — Yuji Yoshimura, Anne Krebs et Carlo Ratti**, [“Noninvasive Bluetooth Monitoring of Visitors’ Length of Stay at the Louvre”](https://doi.org/10.1109/MPRV.2017.33), *IEEE Pervasive Computing*, 16(2), 26–34, 2017. Étude originale sur les durées de présence estimées à partir de capteurs Bluetooth dans l'aile Denon.
 - **Population mesurée et responsabilité scolaire — Michael Coelli et Gigi Foster**, [“Unintended consequences of school accountability reforms: Public versus private schools”](https://doi.org/10.1016/j.econedurev.2024.102523), *Economics of Education Review*, 99, 102523, 2024. Étude des changements de participation aux tests NAPLAN après la publication des scores scolaires.
 
