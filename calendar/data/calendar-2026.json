@@ -134,8 +134,8 @@
       },
       "destination": "days/jour-01.html",
       "summary": {
-        "fr": "Décontextualisation, classification, objectivité mécanique et capture de valeur : ce que les indicateurs laissent hors champ.",
-        "en": "Decontextualization, classification, mechanical objectivity, and value capture: what metrics leave out."
+        "fr": "Comment les dispositifs de collecte, les règles de sélection et les transformations déterminent ce qu'un jeu de données rend observable.",
+        "en": "How collection devices, selection rules, and transformations determine what a dataset makes observable."
       }
     },
     {
