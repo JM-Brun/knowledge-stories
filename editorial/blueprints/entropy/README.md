@@ -4,7 +4,7 @@
 
 ## 1. Identifiants éditoriaux et carte de dépendances
 
-Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancres et noms de fichiers sont sémantiques. Les articles et ancres utilisent des noms sémantiques :
+Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancres et noms de fichiers sont sémantiques. Les fichiers de conception correspondants sont :
 
 - [`configurations-entropie-boltzmann.md`](configurations-entropie-boltzmann.md) — Des configurations à l’entropie de Boltzmann
 - [`incertitude-entropie-shannon.md`](incertitude-entropie-shannon.md) — Quantifier l’incertitude : l’entropie de Shannon
