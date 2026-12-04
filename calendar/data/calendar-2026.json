@@ -215,7 +215,7 @@
       "status": "outline",
       "title": {
         "fr": "Deux variables presque redondantes : que valent leurs coefficients ?",
-        "en": "Two variables, the same information: what do their coefficients tell us?"
+        "en": "Two nearly redundant variables: what do their coefficients tell us?"
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-07.md",
       "summary": {
