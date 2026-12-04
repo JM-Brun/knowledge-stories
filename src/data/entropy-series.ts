@@ -93,7 +93,7 @@ export const entropySeries = {
       idea: "Gibbs généralise le comptage à des micro-états de probabilités différentes. Dans l’ensemble canonique à l’équilibre, la température fixe la pondération relative des états d’énergie différente : elle contrôle la concentration de la distribution, sans être une simple mesure du désordre.",
       notions: [
         ["Ensemble statistique", "Description probabiliste d’un ensemble de systèmes ou de réalisations compatibles avec des contraintes macroscopiques."],
-        ["Ensemble canonique", "Modèle d’un système en équilibre thermique avec un réservoir, à température T fixée ; les états sont pondérés selon leur énergie."],
+        ["Ensemble canonique", "Modèle d’un système en équilibre thermique avec un réservoir, à température T fixée, ainsi que V et N dans le cadre usuel ; les états sont pondérés selon leur énergie."],
         ["Température thermodynamique", "Paramètre qui fixe la distribution canonique via β = 1/(k_B T) ; elle relie l’énergie et l’entropie à l’équilibre."],
         ["Facteur de Boltzmann", "Poids relatif exp(−Eᵢ/(k_B T)) attribué à un état d’énergie Eᵢ, après normalisation par la fonction de partition."],
         ["Grandeur intensive / extensive", "La température est intensive ; l’énergie, le volume, la quantité de matière et l’entropie sont extensifs pour un système homogène dans la limite thermodynamique, lorsque les effets de bord et les interactions non additives sont négligeables."],
@@ -104,6 +104,7 @@ export const entropySeries = {
         ["Distribution canonique", "pᵢ = exp(−Eᵢ/(k_B T)) / Z, avec Z = Σᵢ exp(−Eᵢ/(k_B T))"],
         ["Température et entropie", "1/T = (∂S/∂U)ᵥ,ₙ, à l’équilibre"],
         ["Changement d’échelle thermodynamique", "S(λU, λV, λN) ≈ λS(U,V,N) dans la limite thermodynamique ; T reste intensive. Cette extensivité suppose notamment l’additivité et des effets de bord négligeables."],
+        ["Exemple canonique à trois niveaux", "Pour E = (0, ε, 2ε), k_B T = ε donne p ≈ (0,665 ; 0,245 ; 0,090) ; k_B T = 2ε donne p ≈ (0,507 ; 0,307 ; 0,186), plus diffuse."],
         ["Cas équiprobable", "Si pᵢ = 1/Ω sur Ω états accessibles, alors S = k_B ln Ω"]
       ],
       example: "Deux systèmes identiques, indépendants et à l’équilibre à la même température peuvent être réunis sans interaction significative entre eux. L’énergie et l’entropie totales doublent, tout comme le volume et la quantité de matière, mais la température reste inchangée : c’est une grandeur intensive. À l’échelle microscopique, la distribution canonique reste pondérée par exp(−Eᵢ/(k_B T)) ; T règle la population relative des états d’énergie différente.",
@@ -168,7 +169,8 @@ export const entropySeries = {
         ["Gibbs physique", "S = −k_B Σᵢ pᵢ ln pᵢ"],
         ["Boltzmann", "S = k_B ln Ω, dans le cas équiprobable pertinent"],
         ["LLM — distribution", "pᵢ(τ) = softmax(zᵢ/τ) ; l’entropie H(X_next|c;τ) dépend du contexte, des logits et de la température de sampling τ."],
-        ["Température physique", "pᵢ ∝ exp(−Eᵢ/(k_B T)) dans l’ensemble canonique : la température pondère les états selon leur énergie."]
+        ["Température physique", "pᵢ ∝ exp(−Eᵢ/(k_B T)) dans l’ensemble canonique : la température pondère les états selon leur énergie."],
+        ["Exemple LLM à trois logits", "Pour z = (4, 2, 0), τ = 0,5 donne p ≈ (0,9817 ; 0,0180 ; 0,0003), tandis que τ = 2 donne p ≈ (0,6652 ; 0,2447 ; 0,0900), plus diffuse."]
       ],
       example: "Pour des logits [4, 2, 0], diviser par une température τ faible accentue les écarts après softmax ; lorsque τ tend vers 0, la distribution se concentre sur le token au logit maximal (sauf égalité). Lorsque τ augmente fortement, elle tend vers une distribution uniforme sur le vocabulaire fini. Le rôle mathématique rappelle celui de T dans les poids de Boltzmann, mais les logits ne sont pas des énergies physiques et la température de sampling n’est pas mesurée en kelvins.",
       distinctions: [
