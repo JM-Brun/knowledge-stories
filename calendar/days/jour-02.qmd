@@ -1,10 +1,10 @@
 ---
 title: "50 000 réponses valent-elles mieux que 1 000 ?"
 subtitle: "Jour 2 · L'enquête qui ne voit que la moitié du monde"
-description: "Une enquête fictive montre pourquoi un échantillon massif peut décrire précisément la mauvaise population, et comment diagnostiquer les mécanismes de sélection."
+description: "Deux enquêtes montrent pourquoi la taille d’un échantillon ne garantit pas sa représentativité, et dans quelles conditions une correction est défendable."
 ---
 
-> **Environ 16 à 18 minutes** — Comparer deux sondages, identifier la population réellement représentée et comprendre dans quelles conditions une correction statistique est défendable.
+> **Environ 13 à 15 minutes** — Comparer deux sondages, identifier la population réellement représentée et comprendre dans quelles conditions une correction statistique est défendable.
 >
 > **Prérequis** — Savoir lire une moyenne et une proportion. Les notions de population cible et d'échantillon sont introduites dans le récit.
 >
@@ -13,8 +13,7 @@ description: "Une enquête fictive montre pourquoi un échantillon massif peut d
 <nav class="story-route" aria-label="Les quatre étapes de l'enquête">
 <a href="#deux-sondages"><span>01</span><strong>Deux sondages</strong></a>
 <a href="#population-representee"><span>02</span><strong>Le piège</strong></a>
-<a href="#selection-relations"><span>03</span><strong>La déformation</strong></a>
-<a href="#corriger-echantillon"><span>04</span><strong>La correction</strong></a>
+<a href="#corriger-echantillon"><span>03</span><strong>La correction</strong></a>
 </nav>
 
 ## Pourquoi cette question compte en Data Science
@@ -164,39 +163,6 @@ C'est une différence essentielle :
 
 Un grand nombre de réponses réduit souvent l'incertitude d'échantillonnage, mais ne corrige pas automatiquement un défaut de couverture ou de sélection.
 
-## Quand la sélection déforme aussi les relations {#selection-relations}
-
-Le problème ne concerne pas seulement les moyennes. Sélectionner les personnes observées peut créer des associations qui n'existent pas dans la population.
-
-Supposons que la probabilité de rester actif sur une plateforme dépende à la fois de la satisfaction et de la difficulté d'utilisation :
-
-<figure>
-<svg viewBox="0 0 720 180" role="img" aria-labelledby="collider-title collider-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
-  <title id="collider-title">La sélection sur l'activité peut créer une association artificielle</title>
-  <desc id="collider-desc">La satisfaction et la difficulté d'utilisation pointent toutes deux vers l'activité à six mois. Si l'analyse ne conserve que les personnes actives, elle conditionne sur cette conséquence commune et peut créer une association artificielle entre satisfaction et difficulté.</desc>
-  <rect x="1" y="1" width="718" height="178" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
-  <rect x="35" y="52" width="190" height="68" rx="10" fill="#d1fae5" stroke="#0f766e" stroke-width="1.5"/>
-  <rect x="495" y="52" width="190" height="68" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <rect x="265" y="52" width="190" height="68" rx="10" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
-  <g fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">
-    <text x="130" y="82">Satisfaction</text><text x="130" y="101" font-size="11" font-weight="400">plus élevée</text>
-    <text x="360" y="82">Actif à 6 mois</text><text x="360" y="101" font-size="11" font-weight="400">critère de sélection</text>
-    <text x="590" y="82">Difficulté</text><text x="590" y="101" font-size="11" font-weight="400">d'utilisation</text>
-  </g>
-  <g fill="none" stroke="#475569" stroke-width="2">
-    <path d="M225 86 H260 l-7 -6 m7 6 l-7 6"/>
-    <path d="M495 86 H460 l7 -6 m-7 6 l7 6"/>
-  </g>
-  <text x="360" y="145" text-anchor="middle" fill="#475569" font-size="11">Analyser uniquement les actifs revient à conditionner sur le nœud central.</text>
-  <text x="360" y="162" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700">Une association peut alors apparaître artificiellement.</text>
-</svg>
-<figcaption>Exemple de collisionneur : deux causes convergent vers le critère de sélection. Conditionner sur ce critère peut induire une association entre ses causes.</figcaption>
-</figure>
-
-En ne gardant que les utilisateurs actifs à six mois, on conditionne sur une conséquence commune. Même si satisfaction et difficulté étaient indépendantes dans la population initiale, elles peuvent devenir statistiquement associées dans le sous-groupe sélectionné.
-
-Ce phénomène est appelé **biais de collisionneur** (*collider bias*) ([Hernán & Robins, *What If*, chapitres 6.3 et 8.2](https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/01/hernanrobins_WhatIf_2jan24.pdf)). Il montre pourquoi il faut comprendre la règle qui fait entrer une unité dans les données, et pas seulement décrire les variables qui y figurent.
-
 ## Peut-on corriger un échantillon biaisé ? {#corriger-echantillon}
 
 Parfois, à condition de connaître suffisamment le mécanisme de sélection.
@@ -242,30 +208,15 @@ La pondération est un modèle, pas une réparation magique. Des poids très él
 
 Un modèle peut obtenir un excellent score sur un jeu de test massif, tout en étant mauvais pour la population qui utilisera réellement le système.
 
-Le problème dépend de ce qui change entre entraînement et déploiement :
-
-| Changement | Ce qui varie | Question à poser |
-|---|---|---|
-| **Covariate shift** | $P(X)$ | Les profils d'entrée ont-ils changé, alors que $P(Y\mid X)$ reste stable ? |
-| **Label shift** | $P(Y)$ | La fréquence des classes a-t-elle changé, alors que $P(X\mid Y)$ reste stable ? |
-| **Concept drift** | $P(Y\mid X)$ | La relation entre les entrées et la cible a-t-elle évolué ? |
-
-Ces hypothèses ne sont pas interchangeables et peuvent coexister. Une différence d'histogramme ne suffit pas à identifier le mécanisme. Les appellations varient selon les auteurs : Moreno-Torres et al. parlent de *prior probability shift* pour le changement de \(P(Y)\) avec \(P(X\\mid Y)\) stable, et de *concept shift* lorsque \(P(X)\) reste stable tandis que \(P(Y\\mid X)\) change. Ici, *concept drift* désigne plus largement un changement de \(P(Y\\mid X)\), qui peut accompagner d'autres changements ([Moreno-Torres et al., 2012](https://doi.org/10.1016/j.patcog.2011.06.019)).
-
-Le protocole de validation doit reproduire le domaine de généralisation visé :
+Le jeu de test doit donc représenter le **domaine de généralisation visé** :
 
 - nouveaux utilisateurs : séparer les utilisateurs, pas seulement les lignes ;
 - nouveaux sites : réserver des sites entiers ;
 - période future : entraîner sur le passé et tester sur une période postérieure.
 
-Une validation aléatoire n'est pertinente que si elle reproduit réellement le processus de déploiement. Un test tiré du même mécanisme de sélection que l'entraînement peut confirmer une performance sur la mauvaise population.
+Une validation aléatoire n'est pertinente que si elle reproduit réellement le processus de déploiement. Si l'entraînement et le test proviennent du même mécanisme de sélection, le score peut être précis tout en répondant à la mauvaise question.
 
-
-### Un cas LLM : un corpus massif n'est pas nécessairement représentatif
-
-Un corpus de plusieurs milliards de tokens peut rester déséquilibré : certaines langues, périodes, sources ou formes de texte sont beaucoup plus accessibles que d'autres. Le volume permet de décrire très précisément le corpus effectivement collecté ; il ne garantit pas que celui-ci corresponde aux usages visés.
-
-La question n'est pas de rechercher un échantillon « représentatif de tout Internet », cible souvent mal définie. Il faut expliciter le domaine d'utilisation visé, les sources retenues, les filtres, la déduplication et le mélange de données choisi. Pour évaluer un modèle destiné à un domaine particulier, le jeu de test doit aussi couvrir ce domaine et ses cas difficiles. La composition du corpus est une décision de conception, pas une conséquence automatique de sa taille.
+La même vigilance vaut pour les corpus de LLM : plusieurs milliards de tokens ne garantissent pas une couverture équilibrée des langues, des périodes, des sources ou des usages visés. Les sources retenues, les filtres et le mélange de données sont des choix de conception. Il faut donc évaluer le modèle sur des cas représentatifs de son domaine d'utilisation, et pas seulement sur un test tiré du même corpus.
 
 ## Mettre en pratique
 
@@ -275,7 +226,7 @@ Les questions de réflexion et les exercices corrigés sont regroupés dans un [
 
 - La taille d'un échantillon ne garantit pas sa couverture de la population cible.
 - Un grand échantillon peut estimer très précisément la moyenne d'un sous-groupe et répondre à la mauvaise question.
-- La sélection peut modifier les moyennes et créer des associations artificielles.
+- La sélection peut modifier la composition de l'échantillon et déformer les estimations.
 - La pondération exige des hypothèses sur le mécanisme de sélection et un support commun.
 - En Machine Learning, le jeu de test doit représenter le domaine de déploiement, pas simplement ressembler au jeu d'entraînement.
 
@@ -284,7 +235,6 @@ Les questions de réflexion et les exercices corrigés sont regroupés dans un [
 - **OpenStax, Introductory Statistics 2e** — échantillonnage, plans de sondage et inférence : https://openstax.org/details/books/introductory-statistics-2e
 - **Groves et al., Survey Methodology** — couverture, non-réponse et qualité des enquêtes : https://www.wiley.com/en-us/Survey+Methodology%2C+2nd+Edition-p-9780470465462
 - **Hernán & Robins, Causal Inference: What If** — sélection, échangeabilité et raisonnement causal (PDF, version du 2 janvier 2024) : https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/01/hernanrobins_WhatIf_2jan24.pdf
-- **Moreno-Torres et al. (2012), A unifying view on dataset shift in classification** — familles de changements de distribution : https://doi.org/10.1016/j.patcog.2011.06.019
 - **Sugiyama, Krauledat & Müller (2007), Covariate Shift Adaptation by Importance Weighted Cross Validation** — fondements de la validation pondérée : https://www.jmlr.org/papers/v8/sugiyama07a.html
 
 ## Connexions utiles
