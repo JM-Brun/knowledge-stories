@@ -36,7 +36,7 @@ Système d'objets distinguables répartis entre deux compartiments ; tableau exh
 Micro/macro sont relatifs aux variables retenues. Une relation combinatoire n'établit pas à elle seule une loi dynamique. La formule de Boltzmann n'est pas interchangeable sans précaution avec Shannon.
 
 ## Liens
-Aucun prérequis. Prépare la page 03. Connexion facultative à la page 02. Transition : le comptage ne suffit plus lorsque les possibilités ont des probabilités différentes.
+Aucun prérequis. Prépare « De la probabilité à la température : l’entropie de Gibbs ». Connexion facultative à « Quantifier l’incertitude : l’entropie de Shannon ». Transition : le comptage ne suffit plus lorsque les possibilités ont des probabilités différentes.
 
 ## Acceptation
 - [ ] Conventions de comptage explicites.
