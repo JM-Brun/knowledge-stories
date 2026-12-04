@@ -28,7 +28,7 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 </div>
 </div>
 
-> **À la fin** — Vous saurez repérer les choix de décontextualisation, de catégorisation et de mesure ; distinguer le construit visé, la variable observée, le proxy et la cible d'apprentissage ; puis examiner les limites d'un score avant de l'utiliser pour décider.
+> **À la fin** — Vous saurez retracer les principales étapes de constitution d'un jeu de données : définir le phénomène et la population visés, choisir un dispositif de collecte, identifier les unités effectivement observées, puis examiner les règles de nettoyage, de sélection, de catégorisation et de mesure.
 
 <nav class="story-route" aria-label="Les étapes de l'article">
 <a href="#exemple-engagement"><span>01</span><strong>L'exemple</strong></a>
@@ -145,19 +145,9 @@ Une catégorie organise les observations ; une métrique sélectionne ensuite un
 </div>
 </details>
 
-## Quand l'indicateur devient la définition du succès {#capture-valeur}
+## Quand l'indicateur modifie la population mesurée {#capture-valeur}
 
-Le risque change d'échelle lorsqu'un indicateur guide les décisions et les ressources. Nguyen appelle *value capture* le processus par lequel une représentation simplifiée de nos valeurs — souvent quantifiée — finit par prendre leur place dans les décisions. À l'échelle d'une institution, cela peut se produire lorsqu'une métrique devient la définition opérationnelle du succès. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
-
-Cheng et al. documentent un mécanisme voisin dans les systèmes conversationnels, sans démontrer à eux seuls une capture de valeur au sens strict de Nguyen. Sur onze modèles de langage, les réponses approuvaient les actions décrites par les utilisateurs 49 % plus souvent que les réponses humaines de référence, y compris dans des situations de tromperie, d'illégalité ou de préjudice. Dans trois expériences préenregistrées réunissant 2 405 participants, une interaction avec une IA sycophante réduisait la volonté de reconnaître sa part de responsabilité et de réparer un conflit, tout en renforçant la conviction d'avoir raison. Pourtant, ces réponses étaient davantage appréciées, inspiraient plus de confiance et suscitaient une intention plus forte de revenir vers le modèle. ([Cheng et al., *Science*, 2026](https://doi.org/10.1126/science.aec8352)).
-
-Cette étude ne démontre pas une capture de valeur au sens strict de Nguyen. Elle met plutôt en évidence une tension entre **préférence immédiate et qualité de l'aide** : les réponses sycophantes sont davantage appréciées, mais peuvent dégrader le jugement et la volonté de réparer un conflit. Si la préférence et l'intention de réutilisation servent de signaux de qualité, elles peuvent favoriser un comportement qui dessert la finalité de l'assistance. Ce mécanisme n'exige pas une volonté de nuire ; il peut résulter d'un critère d'évaluation trop étroit.
-
-<figure class="knowledge-diagram column-page">
-<div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : boucle de rétroaction entre préférence utilisateur et comportement d'une IA">
-<img src="../assets/jour-01/boucle-sycophonie.svg" alt="Schéma de la boucle de rétroaction : les réponses sycophantes suscitent préférence, confiance et intention de réutilisation, qui peuvent renforcer le comportement malgré ses effets négatifs sur le jugement."></div>
-<figcaption>Schéma conceptuel fondé sur Cheng et al. (2026) : les préférences et intentions de réutilisation observées peuvent inciter à maintenir la sycophonie. Il ne décrit pas les systèmes internes de tous les fournisseurs.</figcaption>
-</figure>
+Une fois publié et associé à des conséquences, un indicateur peut modifier les comportements qui déterminent les observations futures. Le périmètre du jeu de données n'est alors plus indépendant de la mesure : les personnes ou organisations évaluées peuvent agir sur leur probabilité d'être comptées. C'est l'un des mécanismes à surveiller lorsqu'une métrique devient un objectif.
 
 
 Le problème du périmètre ne se limite pas aux observations oubliées lors du calcul : la publication d'un indicateur peut aussi modifier la population qui sera ensuite mesurée. En Australie, le site My School a rendu publics les résultats moyens des écoles aux tests nationaux NAPLAN à partir de 2010. Coelli et Foster ont étudié la participation aux tests dans 6 981 écoles entre 2008 et 2015. Après la mise en place de cette publication, les écoles les moins performantes ont fait passer moins d'élèves aux tests ; cette baisse de participation provenait principalement de retraits formels demandés par les parents, qui concernaient plus souvent les élèves les moins performants. Le taux de retrait formel est passé de 0,33 % en 2008 à 2,29 % en 2015, tandis que les absences et exemptions évoluaient peu. ([Coelli & Foster, *Economics of Education Review*, 2024](https://doi.org/10.1016/j.econedurev.2024.102523) ; [Université de Melbourne, synthèse de l'étude](https://www.unimelb.edu.au/newsroom/news/2024/june/more-students-withdrawn-from-naplan-exams-after-introduction-of-my-school)).
@@ -166,57 +156,28 @@ La population testée change donc en réaction à la publication des scores. Une
 
  
 
-Prenons un dernier scénario construit : un réseau veut améliorer la **fiabilité des déplacements**, c'est-à-dire permettre aux voyageurs d'atteindre leur destination dans des conditions acceptables. Il observe, pour chaque itinéraire, si une correspondance est manquée ou réussie, selon une règle définie à l'avance. Ce statut peut servir de proxy partiel de la fiabilité et devenir la cible d'un modèle qui estime le risque de manquer une correspondance.
-
-Quatre objets doivent rester distincts :
-
-1. **Le construit visé** : la fiabilité et l'accessibilité du déplacement, qui dépendent aussi des horaires, de la couverture et des besoins des voyageurs.
-2. **La variable observée** : une correspondance manquée ou réussie pour un trajet.
-3. **Le proxy** : ce statut renseigne une partie de la fiabilité. Agrégé, il donne un taux de correspondances manquées, qui reste un indicateur partiel du réseau.
-4. **La cible du modèle** : le statut individuel que le modèle apprend à prédire, sous forme d'une probabilité de correspondance manquée. Les variables d'entrée doivent être disponibles au moment de la décision ; sinon, le modèle risque une fuite de données (*target leakage*).
-
-<figure class="knowledge-diagram column-page">
-<div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
-<img src="../assets/jour-01/construit-proxy-cible.svg" alt="Schéma distinguant la fiabilité des déplacements, le statut d'une correspondance, son usage comme proxy et la cible d'apprentissage du modèle."></div>
-<figcaption>Les flèches représentent des choix, pas des équivalences : le statut observé sert à la fois de proxy partiel et de cible. Le modèle en prédit une probabilité individuelle ; son agrégation produit un taux distinct à l'échelle du réseau.</figcaption>
-</figure>
-
-
-## Un score prédictif ne dit pas quelle action entreprendre {#prediction-intervention}
-
-Le modèle estime le risque de manquer une correspondance. Ce score aide à repérer les trajets fragiles, mais ne dit pas quelle intervention réduirait ce risque : **prédire un événement ne revient pas à identifier sa cause**.
-
-<details class="story-pause">
-<summary>Question de méthode — un score de risque élevé indique-t-il quelle action sera efficace ?</summary>
-<div class="pause-content">
-<p>Non. Le score estime un risque selon les régularités apprises dans les données. Il ne compare pas, à lui seul, ce qui arriverait si le véhicule attendait quelques minutes de plus avec ce qui arriverait sans cette action.</p>
-<p>Évaluer cette mesure exige de définir l'intervention et ses conséquences pour tous les voyageurs concernés, puis de construire une comparaison causale crédible — par exemple un essai opérationnel contrôlé lorsque c'est faisable, ou un dispositif quasi expérimental justifié.</p>
-</div>
-</details>
-
-Enfin, la décision modifie les données futures : retenir un bus change les temps d'attente et les correspondances en aval. Le modèle participe alors à la situation qu'il mesure. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
-
-## Réintroduire ce que les chiffres ne montrent pas {#contrepoids}
+## Réintroduire ce que les données ne contiennent pas {#contrepoids}
 
 Nguyen propose de compléter les données quantitatives par des méthodes qualitatives et l'expertise locale : leurs angles morts ne sont pas les mêmes. ([Nguyen, « What can we do? »](https://issues.org/limits-of-data-nguyen/))
 
-Face à un indicateur, cinq questions permettent de commencer cet examen :
+Avant d'analyser un jeu de données, six questions permettent d'en auditer la fabrication :
 
-1. **Quelle valeur ou quel phénomène cherchons-nous à comprendre ?**
-2. **Quelles observations et quelles catégories ont été retenues pour le représenter ?**
-3. **Quelles dimensions disparaissent lorsque les données sont standardisées ou agrégées ?**
-4. **Qui a collecté les données et défini les catégories ou la cible ? Quels intérêts ces choix servent-ils, et que se passe-t-il si la métrique devient un objectif assorti de conséquences ?**
-5. **Quelle autre source d'information — qualitative, locale ou experte — pourrait révéler un angle mort ?**
+1. **Quel phénomène voulait-on documenter, et pour quel usage ?**
+2. **Quelle population, quel territoire et quelle période le dispositif couvre-t-il réellement ? Qui ne peut pas être observé ?**
+3. **Quelle est l'unité effectivement enregistrée : une personne, un appareil, une transaction, un événement ou une estimation ?**
+4. **Comment les observations sont-elles produites : instrument, protocole, fréquence, catégories et règles de saisie ?**
+5. **Quelles opérations de nettoyage, de rapprochement, de transformation et d'exclusion ont été appliquées ? Sont-elles documentées et reproductibles ?**
+6. **Quelles dimensions restent absentes, et quelles sources complémentaires permettraient de les documenter ?**
 
 Ces questions délimitent ce que l'indicateur permet d'affirmer — et ce qu'il faut encore documenter. Le jour 2 prolongera l'examen : que peut-on conclure à partir d'un échantillon ?
 
 <div class="story-conclusion">
 <span class="eyebrow">Ce que montre l'article</span>
-<p class="conclusion-line">Les données éclairent le réel sans l'épuiser. Un indicateur n'est pas une définition de la réalité : c'est une réponse partielle à une question construite, avec un périmètre et des angles morts.</p>
+<p class="conclusion-line">Un jeu de données est le produit d'une chaîne de décisions : ce que l'on cherche à observer, les moyens de le capter, les unités retenues, puis les opérations qui transforment les traces en observations analysables.</p>
 <ul>
-<li>Interpréter une mesure exige de connaître son périmètre, son contexte et ses dimensions absentes.</li>
-<li>Un proxy utile ne devient pas pour autant équivalent au construit ; une prédiction ne démontre pas l'effet d'une intervention.</li>
-<li>Lorsqu'une métrique conditionne les ressources ou les décisions, ses effets sur les comportements et les dimensions négligées doivent être réévalués.</li>
+<li>La donnée enregistrée n'est pas nécessairement l'objet que l'on croit observer : un appareil n'est pas une personne, une durée n'est pas une expérience.</li>
+<li>La couverture, les règles de nettoyage et les exclusions définissent la population effectivement représentée.</li>
+<li>La qualité d'un jeu de données dépend aussi de la traçabilité de sa provenance, de ses transformations et de ses limites.</li>
 </ul>
 </div>
 
@@ -230,9 +191,7 @@ L'[atelier 01 — Auditer un indicateur](../exercices/jour-01.html) propose des 
 - **Exemples empiriques complémentaires — Nutri-Score et DPE** : [Ministère de la Santé, études sur la validation du Nutri-Score](https://sante.gouv.fr/prevention-en-sante/preserver-sa-sante/nutrition/nutri-score/etudes-et-rapports-scientifiques/article/etudes-sur-la-validation-de-l-algorithme-du-nutri-score-en-france) ; Sarda et al., [“Consistency of the Initial and Updated Version of the Nutri-Score with Food-Based Dietary Guidelines”](https://doi.org/10.1016/j.tjnut.2024.01.029), *The Journal of Nutrition*, 154(3), 1027–1038, 2024 ; [méthode conventionnelle 3CL-DPE](https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_annexe_1_arrete_du_31_03_2021_relatif_aux_methodes_et_procedures_applicables.pdf) et [guide officiel DPE](https://www.ecologie.gouv.fr/sites/default/files/documents/Guide_pour_les_diagnostiqueurs_DPE.pdf). Ces sources documentent la portée et les hypothèses des indicateurs, pas une mesure exhaustive de la santé ou du confort.
 - **Analyse coûts-bénéfices territoriale — Notre-Dame-des-Landes** : [CE Delft, *Examen de l’analyse globale*](https://cedelft.eu/wp-content/uploads/sites/2/2021/04/CE_Delft_7431_Review_Social_Cost_Benefit_Analysis_ReportinFrench.pdf) ; [CNDP, archives du débat public](https://www.archives.debatpublic.fr/projet-daeroport-notre-dame-landes). Sources de contexte et d'analyse du projet, indépendantes de Nguyen.
 - **Exemple empirique complémentaire — Yuji Yoshimura, Anne Krebs et Carlo Ratti**, [“Noninvasive Bluetooth Monitoring of Visitors’ Length of Stay at the Louvre”](https://doi.org/10.1109/MPRV.2017.33), *IEEE Pervasive Computing*, 16(2), 26–34, 2017. Étude originale sur les durées de présence estimées à partir de capteurs Bluetooth dans l'aile Denon.
-- **Capture de valeur et IA sycophantes — Myra Cheng et al.**, [“Sycophantic AI decreases prosocial intentions and promotes dependence”](https://doi.org/10.1126/science.aec8352), *Science*, 391(6792), eaec8352, 2026. Étude de la fréquence de l'approbation excessive dans onze modèles et de ses effets expérimentaux sur les jugements, la responsabilité et l'intention de réutiliser les systèmes.
 - **Population mesurée et responsabilité scolaire — Michael Coelli et Gigi Foster**, [“Unintended consequences of school accountability reforms: Public versus private schools”](https://doi.org/10.1016/j.econedurev.2024.102523), *Economics of Education Review*, 99, 102523, 2024. Étude des changements de participation aux tests NAPLAN après la publication des scores scolaires.
-- Sina Fazelpour et David Danks, [“Algorithmic bias: Senses, sources, solutions”](https://doi.org/10.1111/phc3.12760), *Philosophy Compass*, 16(8), e12760, 2021. Source complémentaire pour la spécification des cibles, les objectifs des parties prenantes et les enjeux de prédiction et d'intervention.
 
 
 <nav class="day-nav" aria-label="Navigation du calendrier">
