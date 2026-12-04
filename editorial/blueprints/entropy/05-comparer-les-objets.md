@@ -4,7 +4,7 @@
 
 ## Rôle
 - **Question :** quand deux domaines utilisent-ils une expression mathématique apparentée, et pourquoi cela ne signifie-t-il pas qu'ils mesurent la même chose ?
-- **Promesse :** comparer objets probabilisés, conventions, unités et interprétations de Shannon, Boltzmann, Gibbs et de l'entropie prédictive LLM.
+- **Promesse :** comparer les entropies de Shannon, Boltzmann et Gibbs, puis comprendre le parallèle limité entre température thermodynamique et température de sampling des LLMs.
 - **Public :** pages 02 et 03 recommandées ; définitions rappelées brièvement.
 - **Durée :** 8–12 min.
 
@@ -31,13 +31,13 @@ Le lecteur peut identifier l'objet de chaque entropie, expliquer le lien formel 
 | Cette mesure ne suffit pas à établir vérité/compréhension/qualité | À argumenter | Sources et portée de la métrique |
 
 ## Exemple et média
-Petit tableau de distribution du prochain token pour identifier l'objet probabilisé. Pas de sampling, perplexité, température, top-k/top-p, ni démonstrateur. Matrice comparative lisible plutôt qu'infographie chargée.
+Petit tableau de logits et de distributions après softmax pour deux températures contrastées. Montrer les limites T→0 et T élevée, sans construire un démonstrateur de décodage. Matrice comparative lisible plutôt qu’une infographie chargée.
 
 ## Anti-duplication
 J05 reste propriétaire de l'entropie prédictive de classes et de l'information mutuelle entre modèle et prédiction. LLM Lab conserve l’explication technique complète des logits, softmax, tokenisation, cross-entropy, NLL, perplexité, compression et stratégies de décodage. Cette page ne garde que le parallèle conceptuel de température. 3Blue1Brown peut être référencé comme ressource pédagogique, sans copier visuels ni transcription.
 
 ## Limites
-Une forme algébrique commune ne prouve pas une équivalence ontologique ou opérationnelle. Comparer des valeurs exige d'aligner variables, distributions, base logarithmique, unités et protocole. Ne pas inférer intelligence, créativité ou compréhension d'une seule mesure d'entropie.
+Une forme algébrique commune ne prouve pas une équivalence ontologique ou opérationnelle. Dans un système canonique fini, T basse favorise les états de plus faible énergie et T élevée tend vers une pondération uniforme ; dans un LLM, ces limites concernent les logits et le vocabulaire, pas des énergies physiques. Comparer des valeurs exige d'aligner variables, distributions, base logarithmique, unités et protocole. Ne pas inférer intelligence, créativité ou compréhension d'une seule mesure d'entropie.
 
 ## Liens
 Réutilise 01–04, J05, J13 et LLM Lab. Sortie : lecteur capable de qualifier un rapprochement avant généralisation.
