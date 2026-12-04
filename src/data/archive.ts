@@ -13,7 +13,7 @@ export type ArchiveStory = {
 };
 
 const descriptions: Record<number, string> = {
-  1: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté.",
+  1: "Comment les dispositifs de collecte, les règles de sélection et les transformations déterminent ce qu'un jeu de données rend observable.",
   2: "Une enquête fictive montre pourquoi un échantillon massif peut décrire précisément la mauvaise population, et comment diagnostiquer les mécanismes de sélection.",
   3: "Le quartette d’Anscombe révèle comment des données très différentes peuvent produire les mêmes statistiques et la même droite de régression.",
   4: "Comprendre comment la dépendance modifie l'incertitude d'un agrégat, d'une moyenne ou d'un portefeuille de mesures.",
@@ -29,7 +29,7 @@ const archiveThemes: Record<number, string[]> = {
 };
 
 const tags: Record<number, string[]> = {
-  1: ["décontextualisation", "classification", "métriques", "value capture", "cible d'apprentissage"],
+  1: ["collecte", "provenance", "représentativité", "catégorisation", "qualité des données"],
   2: ["échantillonnage", "représentativité", "biais de sélection"],
   3: ["distribution", "moyenne", "dispersion"],
   4: ["variance", "covariance", "corrélation"],
