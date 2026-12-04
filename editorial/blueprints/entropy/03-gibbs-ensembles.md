@@ -12,7 +12,7 @@
 La page couvre : (1) ensemble statistique comme description probabiliste d'états possibles, (2) forme de Gibbs, (3) cas équiprobable et lien avec Boltzmann, (4) ensemble canonique et température, (5) un exemple simple si les preuves le permettent. Elle ne prétend pas dériver exhaustivement les ensembles microcanonique, canonique et grand canonique, ni le deuxième principe ou l'irréversibilité. Le deuxième principe est contextualisé, pas démontré. Si une démonstration complète est indispensable, créer une piste séparée plutôt qu'une sixième page automatique.
 
 ## Objectifs observables
-Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum_i p_i\ln p_i\), retrouver \(S=k_B\ln\Omega\) dans le cas équiprobable, et identifier l'ensemble et les contraintes comme éléments du modèle.
+Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum_i p_i\ln p_i\), retrouver \(S=k_B\ln\Omega\) dans le cas équiprobable, expliquer la pondération canonique par T et distinguer grandeurs intensives et extensives.
 
 ## Progression
 1. Reprendre les micro/macro-états de 01.
@@ -21,9 +21,10 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 4. Démontrer le cas équiprobable.
 5. Introduire l’ensemble canonique : `pᵢ = exp(−Eᵢ/(k_B T))/Z` et définir la fonction de partition.
 6. Relier la température à la pente de l’entropie : `1/T = (∂S/∂U)ᵥ,ₙ`, en précisant le cadre d’équilibre.
+7. Montrer le rôle de T dans le passage à l’échelle : les grandeurs extensives (U, S, V, N) croissent avec la taille du système, tandis que T reste intensive ; utiliser deux systèmes identiques à la même température comme exemple.
 7. Présenter un seul exemple physique, uniquement si les contraintes sont explicites et sourcées.
-8. Distinguer identité mathématique, interprétation physique et grandeur thermodynamique.
-9. Énoncer ce qui n'est pas démontré : dynamique, irréversibilité et deuxième principe.
+9. Distinguer identité mathématique, interprétation physique et grandeur thermodynamique.
+10. Énoncer ce qui n'est pas démontré : dynamique, irréversibilité et deuxième principe.
 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
@@ -34,6 +35,7 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 | Lien statistique / thermodynamique | **Bloqué #321** | Source physique et conditions |
 | Distribution canonique et facteur de Boltzmann | **Bloqué #321** | Source de mécanique statistique, normalisation et rôle de Z |
 | Définition thermodynamique de T par la dérivée de S | **Bloqué #321** | Source de thermodynamique, contraintes constantes explicites |
+| Grandeurs extensives / intensives et limite thermodynamique | À sourcer | Source de thermodynamique, conditions d’extensivité et exemple de mise à l’échelle |
 | Formulation précise du deuxième principe | À vérifier | Source de thermodynamique |
 
 ## Exemple et figure
