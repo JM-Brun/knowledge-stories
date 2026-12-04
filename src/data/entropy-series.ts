@@ -93,16 +93,16 @@ export const entropySeries = {
       idea: "Gibbs généralise le comptage à des micro-états de probabilités différentes. Dans l’ensemble canonique à l’équilibre, la température fixe la pondération relative des états d’énergie différente : elle contrôle la concentration de la distribution, sans être une simple mesure du désordre.",
       notions: [
         ["Ensemble statistique", "Description probabiliste d’un ensemble de systèmes ou de réalisations compatibles avec des contraintes macroscopiques."],
-        ["Ensemble canonique", "Modèle d’un système en équilibre thermique avec un réservoir, à température T fixée ; les états sont pondérés selon leur énergie."]
-        ,["Température thermodynamique", "Paramètre qui fixe la distribution canonique via β = 1/(k_B T) ; elle relie l’énergie et l’entropie à l’équilibre."]
-        ,["Facteur de Boltzmann", "Poids relatif exp(−Eᵢ/(k_B T)) attribué à un état d’énergie Eᵢ, après normalisation par la fonction de partition."],
+        ["Ensemble canonique", "Modèle d’un système en équilibre thermique avec un réservoir, à température T fixée ; les états sont pondérés selon leur énergie."],
+        ["Température thermodynamique", "Paramètre qui fixe la distribution canonique via β = 1/(k_B T) ; elle relie l’énergie et l’entropie à l’équilibre."],
+        ["Facteur de Boltzmann", "Poids relatif exp(−Eᵢ/(k_B T)) attribué à un état d’énergie Eᵢ, après normalisation par la fonction de partition."],
         ["Constante de Boltzmann", "Constante k_B qui relie l’échelle énergétique à la température et donne à l’entropie physique son unité J/K."]
       ],
       relations: [
         ["Entropie de Gibbs", "S = −k_B Σᵢ pᵢ ln pᵢ"],
         ["Distribution canonique", "pᵢ = exp(−Eᵢ/(k_B T)) / Z, avec Z = Σᵢ exp(−Eᵢ/(k_B T))"],
         ["Température et entropie", "1/T = (∂S/∂U)ᵥ,ₙ, pour l’équilibre thermodynamique dans le cadre usuel"],
-        ["Cas équiprobable", "Si pᵢ = 1/Ω sur Ω états accessibles, alors S = k_B ln Ω"],
+        ["Cas équiprobable", "Si pᵢ = 1/Ω sur Ω états accessibles, alors S = k_B ln Ω"]
       ],
       example: "Dans un ensemble canonique, un état d’énergie plus élevée reçoit un poids de Boltzmann plus faible. À basse température, la distribution se concentre davantage sur les états de basse énergie ; à haute température, des états plus énergétiques deviennent relativement plus accessibles. La température règle donc la répartition des probabilités, tandis que S mesure l’entropie de cette distribution.",
       distinctions: [
@@ -168,7 +168,7 @@ export const entropySeries = {
         ["LLM — distribution", "pᵢ(T) = softmax(zᵢ/T) ; l’entropie H(T|c) dépend alors du contexte, des logits et de la température de sampling."]
         ,["Température physique", "pᵢ ∝ exp(−Eᵢ/(k_B T)) dans l’ensemble canonique : la température pondère les états selon leur énergie."]
       ],
-      example: "Pour des logits [4, 2, 0], diviser par une température T faible accentue l’écart entre les probabilités après softmax ; une température plus élevée les rapproche et rend la distribution plus diffuse. C’est formellement comparable au rôle de T dans les poids de Boltzmann, mais un LLM ne devient pas un système thermodynamique : ses logits ne sont pas des énergies physiques et sa température de sampling n’est pas mesurée en kelvins.",
+      example: "Pour des logits [4, 2, 0], diviser par une température T faible accentue les écarts après softmax ; lorsque T tend vers 0, la distribution se concentre sur le token au logit maximal (sauf égalité). Lorsque T augmente fortement, elle tend vers une distribution uniforme sur le vocabulaire fini. Le rôle mathématique rappelle celui de T dans les poids de Boltzmann, mais les logits ne sont pas des énergies physiques et la température de sampling n’est pas mesurée en kelvins.",
       distinctions: [
         "La température de sampling des LLMs est un paramètre algorithmique sans unité thermodynamique ; elle ne se mesure pas en kelvins.",
         "Une entropie prédictive faible ne garantit pas une sortie vraie ; une entropie élevée ne prouve pas que le modèle ignore la réponse.",
