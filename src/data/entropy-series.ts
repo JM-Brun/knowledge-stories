@@ -5,15 +5,15 @@ export const entropySeries = {
   question:
     "Que mesure l’entropie dans une théorie de l’information, en physique statistique et dans un modèle de langage — et à quelles conditions ces usages peuvent-ils être rapprochés ?",
   promise:
-    "Un parcours de révision en cinq étapes pour comprendre les objets, les distributions, les formules et les limites des analogies, sans réduire l’entropie à une notion vague de désordre.",
+    "Un parcours de révision en cinq fiches pour comprendre les objets, les distributions, les formules et les limites des analogies, sans réduire l’entropie à une notion vague de désordre.",
   progressionTitle: "De la multiplicité à la température",
   overview: "On part du nombre de configurations compatibles avec un état macroscopique, puis on apprend à mesurer une distribution. La mécanique statistique relie cette distribution à l’énergie et à la température ; le changement d’échelle de description prépare enfin une comparaison rigoureuse avec les distributions de tokens des LLMs.",
-  dependencyNote: "Les deux premières entrées sont indépendantes. Les intitulés décrivent les idées à comprendre ; les numéros ne servent qu’à conserver l’ordre pédagogique dans les métadonnées.",
+  dependencyNote: "Les deux premières entrées sont indépendantes. Les titres et les ancres identifient les idées ; l’ordre de lecture est conservé séparément dans les métadonnées.",
   dependencies: [
-    { from: ["01"], to: "03", relation: "Prépare", description: "Le comptage des micro-états fournit un point d’appui pour décrire une distribution sur les états physiques." },
-    { from: ["02"], to: "04", relation: "Prépare", description: "Les notions de surprise et d’entropie rendent lisibles le conditionnement et l’information mutuelle." },
-    { from: ["03"], to: "04", relation: "Contexte", description: "La description statistique physique donne un contexte au passage entre descriptions fines et agrégées." },
-    { from: ["02", "03", "04"], to: "05", relation: "Convergent", description: "La comparaison finale exige de distinguer objets probabilisés, conventions et interprétations." }
+    { from: ["configurations-entropie-boltzmann"], to: "probabilites-temperature-entropie-gibbs", relation: "Prépare", description: "Le comptage des micro-états fournit un point d’appui pour décrire une distribution sur les états physiques." },
+    { from: ["incertitude-entropie-shannon"], to: "changement-echelle-agregation-information", relation: "Prépare", description: "Les notions de surprise et d’entropie rendent lisibles le conditionnement et l’information mutuelle." },
+    { from: ["probabilites-temperature-entropie-gibbs"], to: "changement-echelle-agregation-information", relation: "Contexte", description: "La description statistique physique donne un contexte au passage entre descriptions fines et agrégées." },
+    { from: ["incertitude-entropie-shannon", "probabilites-temperature-entropie-gibbs", "changement-echelle-agregation-information"], to: "entropie-physique-llm-temperature", relation: "Convergent", description: "La comparaison finale exige de distinguer objets probabilisés, conventions et interprétations." }
   ],
   relatedResources: [
     { title: "J05 — Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?", role: "Application connexe ; ne pas redévelopper l’entropie prédictive de classes.", url: "https://jm-brun.github.io/knowledge-stories/calendar/days/jour-05.html" },
@@ -27,7 +27,7 @@ export const entropySeries = {
     "Savoir manipuler des probabilités discrètes, des sommes et des logarithmes. Les rappels nécessaires sont intégrés aux fiches.",
   steps: [
     {
-      number: "01",
+      order: 1,
       slug: "configurations-entropie-boltzmann",
       title: "Des configurations à l’entropie de Boltzmann",
       question: "Pourquoi le nombre de configurations microscopiques compatibles avec un même état macroscopique permet-il de définir une entropie ?",
@@ -56,7 +56,7 @@ export const entropySeries = {
       position: "Cette étape donne un premier sens précis à l’entropie : elle croît avec le nombre de micro-états compatibles, de façon logarithmique. Dès que les états ne sont plus équiprobables, il faut passer à une description probabiliste plus générale."
     },
     {
-      number: "02",
+      order: 2,
       slug: "incertitude-entropie-shannon",
       title: "Quantifier l’incertitude : l’entropie de Shannon",
       question: "Comment quantifier l’incertitude associée à une variable aléatoire discrète ?",
@@ -86,7 +86,7 @@ export const entropySeries = {
       position: "La mesure probabiliste fournit le langage nécessaire pour passer du simple comptage à une distribution sur les états d’un système."
     },
     {
-      number: "03",
+      order: 3,
       slug: "probabilites-temperature-entropie-gibbs",
       title: "De la probabilité à la température : l’entropie de Gibbs",
       question: "Comment l’entropie de Gibbs relie-t-elle la distribution des états, leur énergie et la température ?",
@@ -96,17 +96,17 @@ export const entropySeries = {
         ["Ensemble canonique", "Modèle d’un système en équilibre thermique avec un réservoir, à température T fixée ; les états sont pondérés selon leur énergie."],
         ["Température thermodynamique", "Paramètre qui fixe la distribution canonique via β = 1/(k_B T) ; elle relie l’énergie et l’entropie à l’équilibre."],
         ["Facteur de Boltzmann", "Poids relatif exp(−Eᵢ/(k_B T)) attribué à un état d’énergie Eᵢ, après normalisation par la fonction de partition."],
-        ["Grandeur intensive / extensive", "La température est intensive ; l’énergie, le volume, la quantité de matière et l’entropie sont extensifs dans le cadre thermodynamique usuel."],
+        ["Grandeur intensive / extensive", "La température est intensive ; l’énergie, le volume, la quantité de matière et l’entropie sont extensifs pour un système homogène dans la limite thermodynamique, lorsque les effets de bord et les interactions non additives sont négligeables."],
         ["Constante de Boltzmann", "Constante k_B qui relie l’échelle énergétique à la température et donne à l’entropie physique son unité J/K."]
       ],
       relations: [
         ["Entropie de Gibbs", "S = −k_B Σᵢ pᵢ ln pᵢ"],
         ["Distribution canonique", "pᵢ = exp(−Eᵢ/(k_B T)) / Z, avec Z = Σᵢ exp(−Eᵢ/(k_B T))"],
         ["Température et entropie", "1/T = (∂S/∂U)ᵥ,ₙ, à l’équilibre"],
-        ["Changement d’échelle thermodynamique", "S(λU, λV, λN) = λS(U,V,N) ; T reste intensive lorsque les grandeurs extensives sont multipliées par λ."],
+        ["Changement d’échelle thermodynamique", "S(λU, λV, λN) ≈ λS(U,V,N) dans la limite thermodynamique ; T reste intensive. Cette extensivité suppose notamment l’additivité et des effets de bord négligeables."],
         ["Cas équiprobable", "Si pᵢ = 1/Ω sur Ω états accessibles, alors S = k_B ln Ω"]
       ],
-      example: "Deux systèmes identiques, indépendants et à l’équilibre à la même température peuvent être réunis. L’énergie et l’entropie totales doublent, tout comme le volume et la quantité de matière, mais la température reste inchangée : c’est une grandeur intensive. À l’échelle microscopique, la distribution canonique reste pondérée par exp(−Eᵢ/(k_B T)) ; T règle la population relative des états d’énergie différente.",
+      example: "Deux systèmes identiques, indépendants et à l’équilibre à la même température peuvent être réunis sans interaction significative entre eux. L’énergie et l’entropie totales doublent, tout comme le volume et la quantité de matière, mais la température reste inchangée : c’est une grandeur intensive. À l’échelle microscopique, la distribution canonique reste pondérée par exp(−Eᵢ/(k_B T)) ; T règle la population relative des états d’énergie différente.",
       distinctions: [
         "Ne pas confondre ensembles microcanonique et canonique : dans ce dernier, le système échange de l’énergie avec un réservoir à température fixée.",
         "La température n’est pas une probabilité : elle paramètre la distribution canonique par l’intermédiaire de β = 1/(k_B T).",
@@ -121,7 +121,7 @@ export const entropySeries = {
       position: "C’est ici que l’entropie devient un pont entre microphysique et grandeurs macroscopiques : la température caractérise la sensibilité de l’entropie à l’énergie, tandis que la distribution canonique décrit comment cette température pondère les états. Cela prépare le passage des descriptions microscopiques aux comportements macroscopiques."
     },
     {
-      number: "04",
+      order: 4,
       slug: "changement-echelle-agregation-information",
       title: "Changer d’échelle : agréger les états et l’information",
       question: "Que devient l’information lorsqu’on conditionne, marginalise ou regroupe des états ?",
@@ -152,7 +152,7 @@ export const entropySeries = {
       position: "Cette étape explicite le rôle du niveau de description. Elle prépare la comparaison entre distributions physiques et distributions prédictives de tokens."
     },
     {
-      number: "05",
+      order: 5,
       slug: "entropie-physique-llm-temperature",
       title: "De la physique aux LLMs : comparer sans confondre",
       question: "Qu’est-ce qui est réellement commun entre Shannon, Boltzmann, Gibbs et l’entropie prédictive d’un LLM ?",
@@ -160,7 +160,7 @@ export const entropySeries = {
       notions: [
         ["Entropie informationnelle", "Mesure définie sur une variable aléatoire et sa distribution."],
         ["Entropie thermodynamique/statistique", "Grandeur physique reliée à la description statistique d’un système et exprimée en J/K."],
-        ["Température de sampling", "Paramètre de décodage T qui transforme les logits zᵢ en softmax(zᵢ/τ) ; elle règle la dispersion des probabilités, sans être une température thermodynamique."],
+        ["Température de sampling", "Paramètre de décodage positif τ qui transforme les logits zᵢ en softmax(zᵢ/τ) ; elle règle la dispersion des probabilités, sans être une température thermodynamique."],
         ["Entropie prédictive", "Entropie d’une distribution conditionnelle sur les tokens possibles, pour un contexte et une tokenisation donnés."]
       ],
       relations: [
@@ -172,7 +172,7 @@ export const entropySeries = {
       ],
       example: "Pour des logits [4, 2, 0], diviser par une température τ faible accentue les écarts après softmax ; lorsque τ tend vers 0, la distribution se concentre sur le token au logit maximal (sauf égalité). Lorsque τ augmente fortement, elle tend vers une distribution uniforme sur le vocabulaire fini. Le rôle mathématique rappelle celui de T dans les poids de Boltzmann, mais les logits ne sont pas des énergies physiques et la température de sampling n’est pas mesurée en kelvins.",
       distinctions: [
-        "La température de sampling des LLMs est un paramètre algorithmique sans unité thermodynamique ; elle ne se mesure pas en kelvins.",
+        "La température de sampling τ des LLMs est un paramètre algorithmique positif, sans unité thermodynamique ; elle ne se mesure pas en kelvins.",
         "Une entropie prédictive faible ne garantit pas une sortie vraie ; une entropie élevée ne prouve pas que le modèle ignore la réponse.",
         "Perplexité, cross-entropy, entropie d’un token et entropie d’une séquence doivent être définies selon le protocole de mesure."
       ],
