@@ -12,7 +12,7 @@ export interface SeriesResource {
 }
 
 export interface SeriesRevisionStep {
-  number: string;
+  order: number;
   slug: string;
   articleSlug?: string;
   title: string;
