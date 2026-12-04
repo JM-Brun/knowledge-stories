@@ -2,7 +2,15 @@
 
 > Statut : carte provisoire associée aux StoryBlueprints de la PR #368. Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
 
-## 1. Carte de dépendances
+## 1. Identifiants éditoriaux et carte de dépendances
+
+Les numéros éventuels sont des métadonnées d’ordre, jamais des titres ni des identifiants visibles. Les articles et ancres utilisent des noms sémantiques :
+
+- `configurations-entropie-boltzmann` — Des configurations à l’entropie de Boltzmann
+- `incertitude-entropie-shannon` — Quantifier l’incertitude : l’entropie de Shannon
+- `probabilites-temperature-entropie-gibbs` — De la probabilité à la température : l’entropie de Gibbs
+- `changement-echelle-agregation-information` — Changer d’échelle : agréger les états et l’information
+- `entropie-physique-llm-temperature` — De la physique aux LLMs : comparer sans confondre
 
 - 01 Micro/macro-états → 03 Gibbs et ensembles : le comptage est un point d'appui pour décrire des distributions d'états.
 - 02 Shannon → 04 Changement d'échelle : les identités conditionnelles et l'information mutuelle s'appuient sur les notions de surprise et d'entropie.
@@ -30,6 +38,7 @@
 | Deuxième principe / irréversibilité | Hors objectif | Hors objectif | Mention limitée, non démontrée | Hors objectif | Limites | Recherche supplémentaire nécessaire |
 | Entropie prédictive des classes | — | Pas de duplication | — | Renvoi | Réutilisation J05 | J05 #157 |
 | Entropie prédictive des tokens | — | Hors périmètre | — | Hors périmètre | Comparaison minimale | LLM Lab |
+| Température de sampling | — | — | Analogie contrôlée | — | Comparaison centrale | LLM Lab |
 | Cross-entropy / NLL / perplexité | — | Hors périmètre | — | Hors périmètre | Renvoi | LLM Lab |
 | Décodage / température / top-k / top-p | — | Hors périmètre | Hors périmètre | Hors périmètre | Anti-sujet | LLM Lab |
 
@@ -50,7 +59,7 @@
 
 - Démonstration du deuxième principe, irréversibilité microscopique/macroscopique et systèmes hors équilibre : non couverts par ce parcours court ; ne pas les laisser apparaître comme acquis.
 - Dérivation complète des ensembles microcanonique, canonique et grand canonique : hors périmètre du blueprint 03 provisoire.
-- Cross-entropy, NLL, perplexité, température de sampling et stratégies de décodage : propriété LLM Lab.
+- Cross-entropy, NLL, perplexité et stratégies de décodage : propriété LLM Lab. La température de sampling est introduite uniquement dans la comparaison finale, sans refaire le cours technique de décodage.
 - Impureté des arbres et Random Forest : propriété J13.
 - Exercices et flashcards : P3, après stabilisation des articles.
 
@@ -61,3 +70,8 @@
 3. Une mention d'un claim bloqué par Wiki Knowledge #321 ne peut pas être présentée comme résultat établi.
 4. Les dépendances éditoriales ne doivent pas être recopiées dans le graphe scientifique canonique.
 5. Le parcours et la carte restent provisoires jusqu'à arbitrage éditorial et revue des preuves.
+
+
+## 6. Garde-fou sur la température et le passage à l’échelle
+
+La page Gibbs doit expliquer la température thermodynamique dans l’ensemble canonique : `pᵢ = exp(−Eᵢ/(k_B T))/Z` et `1/T = (∂S/∂U)ᵥ,ₙ` à l’équilibre. La page comparative peut rapprocher cette pondération de `softmax(logits/T)` dans un LLM, en précisant que la température de sampling est algorithmique, sans unité kelvin, et que les logits ne sont pas des énergies physiques. Ne pas présenter la température comme une explication des lois de scaling des LLMs ni confondre limite thermodynamique et scaling des modèles.
