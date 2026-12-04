@@ -145,17 +145,17 @@ mais la stabilité de $\widehat\beta$ dépend de la géométrie de $X^\top X$. L
 
 Dans l'expérience précédente, la relation $x_2=x_1+\delta z$ permet d'aller plus loin que l'intuition géométrique. Avec une constante dans le modèle et pour $\delta\neq0$ :
 
-$
+$$
 \operatorname{span}(\mathbf 1,x_1,x_2)=\operatorname{span}(\mathbf 1,x_1,z),
-$
+$$
 
 car $z=(x_2-x_1)/\delta$. L'espace engendré par les colonnes de la matrice de conception ne dépend donc pas de la valeur non nulle de $\delta$. En moindres carrés ordinaires, les valeurs ajustées sont la projection de $y$ sur cet espace : elles sont donc exactement les mêmes pour $\delta=0{,}05$ et $\delta=0{,}005$, en arithmétique exacte. La petite différence éventuelle observée dans un logiciel vient uniquement des arrondis et de la précision numérique.
 
 La réécriture des contributions montre où se cache l'instabilité :
 
-$
+$$
 \beta_1x_1+\beta_2x_2=(\beta_1+\beta_2)x_1+(\delta\beta_2)z.
-$
+$$
 
 Les données déterminent ici les deux coordonnées associées à $x_1$ et $z$ dans une base stable. Mais, lorsque $\delta$ diminue, représenter la même contribution selon $x_2=x_1+\delta z$ impose une valeur de $\beta_2$ inversement proportionnelle à $\delta$. Dans les résultats du tableau, $\beta_1+\beta_2\approx4{,}9964$ et $\delta\beta_2\approx-0{,}2174$ dans les deux cas, alors que les deux coefficients individuels changent fortement.
 
