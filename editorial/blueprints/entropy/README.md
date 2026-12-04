@@ -59,7 +59,7 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 ## 4. Points non couverts intentionnellement
 
 - Démonstration du deuxième principe, irréversibilité microscopique/macroscopique et systèmes hors équilibre : non couverts par ce parcours court ; ne pas les laisser apparaître comme acquis.
-- Dérivation complète des ensembles microcanonique, canonique et grand canonique : hors périmètre du blueprint 03 provisoire.
+- Dérivation complète des ensembles microcanonique, canonique et grand canonique : hors périmètre de la fiche Gibbs provisoire.
 - Cross-entropy, NLL, perplexité et stratégies de décodage : propriété LLM Lab. La température de sampling est introduite uniquement dans la comparaison finale, sans refaire le cours technique de décodage.
 - Impureté des arbres et Random Forest : propriété J13.
 - Exercices et flashcards : P3, après stabilisation des articles.
