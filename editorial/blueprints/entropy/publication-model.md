@@ -45,11 +45,11 @@ La fiche ne doit pas contenir un texte d'article simplement raccourci. Sa forme 
 
 Le parcours provisoire issu de l’audit P0 reste composé de cinq fiches, identifiées par leur sens plutôt que par leur numéro :
 
-1. **Des configurations à l’entropie de Boltzmann** — micro-états, macro-états, multiplicité et relation de Boltzmann sous hypothèses.
-2. **Quantifier l’incertitude : l’entropie de Shannon** — surprise d’une issue, espérance, entropie discrète de Shannon, bits et nats.
-3. **De la probabilité à la température : l’entropie de Gibbs** — états, probabilités, contraintes, ensemble canonique et lien avec Boltzmann dans le cas équiprobable.
-4. **Changer d’échelle : agréger les états et l’information** — marginalisation, conditionnement, information mutuelle et coarse-graining.
-5. **De la physique aux LLMs : comparer sans confondre** — objets, variables, distributions, unités et interprétations de Shannon, Boltzmann, Gibbs et entropie prédictive des LLM.
+- **Des configurations à l’entropie de Boltzmann** — micro-états, macro-états, multiplicité et relation de Boltzmann sous hypothèses.
+- **Quantifier l’incertitude : l’entropie de Shannon** — surprise d’une issue, espérance, entropie discrète de Shannon, bits et nats.
+- **De la probabilité à la température : l’entropie de Gibbs** — états, probabilités, contraintes, ensemble canonique et lien avec Boltzmann dans le cas équiprobable.
+- **Changer d’échelle : agréger les états et l’information** — marginalisation, conditionnement, information mutuelle et coarse-graining.
+- **De la physique aux LLMs : comparer sans confondre** — objets, variables, distributions, unités et interprétations de Shannon, Boltzmann, Gibbs et entropie prédictive des LLM.
 
 Ce parcours reste soumis à validation éditoriale. Les fondations et claims scientifiques restent soumis aux preuves de Wiki Knowledge #321.
 
