@@ -10,8 +10,8 @@ Ne pas reprendre uniformément les neuf journées. Les audits antérieurs des J0
 
 Ordre de traitement retenu :
 
-1. **J06 — paradoxe de Simpson** : transformer le dossier très avancé en article autonome ; c'est la prochaine rédaction prioritaire.
-2. **J09 — fonctions de perte** : réconcilier le nouvel exemple numérique avec l'audit historique, puis rédiger autour du mauvais objectif optimisé.
+1. **J06 — paradoxe de Simpson** : relire indépendamment la première version en PR #405, vérifier les citations et contrôler le rendu avant toute promotion.
+2. **J09 — fonctions de perte** : relire la première version autonome de la [PR #406](https://github.com/JM-Brun/knowledge-stories/pull/406), vérifier les localisateurs et contrôler le transfert vers la décision de capacité.
 3. **J07 — multicolinéarité** : vérifier les chiffres et les sources, puis rédiger l'expérience sur l'instabilité des coefficients.
 4. **J05 — incertitude prédictive** : reprendre le récit et rendre la conséquence décisionnelle concrète.
 5. **J02–J04** : corrections ciblées et validation éditoriale, sans réécriture générale.
@@ -25,10 +25,10 @@ Ordre de traitement retenu :
 | J03 — quartette d'Anscombe | Article existant ; revue statistique du 30/11 | Démontrer que les mêmes résumés et coefficients peuvent masquer des structures différentes | Relecture novice ; contrôler la place de « statistique suffisante » ; atelier, durée HTML, responsive et accessibilité. Préserver les arrondis et la précision ajoutés à l'audit. |
 | J04 — covariance et dépendance | Article existant ; revue algébrique du 30/11 | Faire voir le coût de l'hypothèse d'indépendance et le rôle de la covariance | Vérifier l'alignement article/atelier ; rendre explicite la conséquence opérationnelle d'une incertitude sous-estimée ; contrôles HTML et accessibilité. Ne pas présenter l'effectif équivalent comme un nombre universel d'observations indépendantes. |
 | J05 — entropie et incertitude prédictive | Article existant ; revue de cohérence avec l'atelier du 30/11 | Distinguer les sources d'incertitude plutôt que réduire toute incertitude à un score unique | Recentrer le récit sur une mauvaise décision concrète : collecter davantage de données alors que la cible est intrinsèquement ambiguë, ou traiter une instabilité de modèle comme une incertitude irréductible. Séparer incertitude épistémique, variabilité/ambiguïté irréductible et erreur de spécification. |
-| J06 — paradoxe de Simpson | Squelette détaillé ; pas d'article dans `calendar/days/` | Exemple construit à deux strates, inversion brute, standardisation et graphe causal | Rédiger l'article ; transformer les tableaux en récit lisible ; vérifier les sources/localisateurs ; ajouter une figure seulement si elle clarifie les poids ; créer/relire l'atelier séparément ; contrôler le rendu. |
-| J07 — multicolinéarité | Squelette détaillé ; pas d'article dans `calendar/days/` | Démonstration exacte : même espace de prédiction, coefficients individuels instables | Reproduire les chiffres dans un script/version contrôlée ; documenter les données synthétiques ; vérifier les références et localisateurs ; rédiger sans dériver vers un cours de régression ou de régularisation ; distinguer explicitement prédiction, interprétation et causalité. |
+| J06 — paradoxe de Simpson | Première version autonome dans [PR #405](https://github.com/JM-Brun/knowledge-stories/pull/405), en brouillon ; manifeste toujours au statut `outline` | Inversion construite à deux strates, calcul explicite des poids, distinction entre standardisation et effet causal | Relecture scientifique et causale indépendante ; relecture novice et durée réelle ; atelier séparé ; revue visuelle desktop/mobile et accessibilité. Sources et localisateurs vérifiés. Tests, contrôles et rendu Quarto du calendrier réussis sur le commit final de PR #405 ; déploiement Pages ignoré. |
+| J07 — multicolinéarité | Squelette détaillé ; pas d'article dans `calendar/days/` ; issue #159 documente une dépendance Wiki Knowledge absente | Démonstration exacte : même espace de prédiction, coefficients individuels instables | Ingestion ciblée de sources et validation d'un concept canonique dans Wiki Knowledge ; reproduire les chiffres dans un script/version contrôlée et documenter les données ; ensuite rédiger sans dériver vers un cours de régression ou de régularisation ; distinguer explicitement prédiction, interprétation et causalité. |
 | J08 — 7/10 contre 70/100 | Squelette détaillé ; audit de profondeur du 25/11 | Même estimation ponctuelle, mais force d'évidence différente | Vérifier les références et localisateurs ; rédiger en maintenant distincts vraisemblance, rapport de vraisemblance, p-value et probabilité du paramètre ; conserver la convention bilatérale du test exact ; valider calculs et rendu. |
-| J09 — choix de la perte | Squelette détaillé ; audit de profondeur du 25/11, exemple depuis modifié | Le choix de la perte définit la quantité statistique ciblée | Réconcilier l'ancien exemple `(0,0,0,0,10)` de l'audit avec le nouvel exemple `(0,0,0,10,10)` du squelette. Les deux sont valides mais ne doivent pas être mélangés : le squelette actuel donne moyenne 4, somme des carrés 120, médiane 0, somme absolue 20 et quantile empirique 0,8 égal à 10. Mettre à jour la traçabilité, vérifier les sources et rédiger autour d'une décision dont la perte optimisée ne correspond pas au besoin métier. |
+| J09 — choix de la perte | Première version autonome dans [PR #406](https://github.com/JM-Brun/knowledge-stories/pull/406), en brouillon ; manifeste toujours au statut `skeleton` | Même série construite, trois pertes et trois cibles ; choix du quantile relié au coût relatif de sous-capacité et de surcapacité | Relecture scientifique indépendante des hypothèses et du transfert métier ; relecture novice et durée réelle ; atelier séparé ; revue desktop/mobile et accessibilité. Sources et localisateurs vérifiés. Tests, contrôles et rendu Quarto du calendrier réussis sur le commit final de la PR #406 ; déploiement Pages ignoré. |
 | J10 — géométrie de la descente de gradient | Squelette détaillé ; audit de profondeur du 25/11 | Quadratique anisotrope, facteurs de contraction par direction et rôle du conditionnement | Vérifier sources et localisateurs ; rédiger sans transformer l'article en cours général d'optimisation ; maintenir les garanties dans le cadre quadratique/convexe annoncé ; valider figures et rendu. |
 
 ## Contrôles déjà documentés
@@ -57,7 +57,7 @@ A est meilleur dans chacune des deux strates, mais B est meilleur dans la compar
 
 La démonstration soutient une conclusion descriptive sur l'effet de composition. Elle ne prouve pas l'efficacité causale de A. La rédaction doit maintenir cette séparation : l'ajustement neutralise la différence de composition mesurée, tandis qu'une interprétation causale requiert des hypothèses d'identification supplémentaires (notamment échangeabilité conditionnelle, positivité et cohérence).
 
-Le squelette cite Simpson (1951) et Hernán & Robins (*What If*) avec des localisateurs annoncés. Il reste à relire les passages dans les sources intégrales et à relier chaque affirmation précise à son passage ; la présence d'une référence dans le dossier ne constitue pas encore une validation de citation dans l'article.
+La première version de l'article est ouverte dans [PR #405](https://github.com/JM-Brun/knowledge-stories/pull/405), en brouillon. Elle cite Simpson (1951) pour la portée historique des tableaux de contingence et Hernán & Robins (*What If*) pour la standardisation et les hypothèses d'identification. Les titres, métadonnées et localisateurs ont été contrôlés dans les textes consultés ; Simpson ne doit pas être présenté comme la source de l'exemple numérique construit. La cohérence arithmétique et bibliographique ne vaut ni validation scientifique indépendante ni validation du rendu.
 
 ## Contrôle ciblé du J07
 
@@ -74,17 +74,19 @@ Les résultats du squelette sont cohérents aux arrondis près. L'explication pa
 
 ## Contrôle ciblé du J09
 
-Le squelette actuel utilise `y = (0,0,0,10,10)` :
+La première version autonome est ouverte dans [PR #406](https://github.com/JM-Brun/knowledge-stories/pull/406). Elle conserve le jeu actuel `y = (0,0,0,10,10)` et ne mélange pas l'ancien exemple `(0,0,0,0,10)`, qui reste dans l'audit de profondeur historique.
 
-- moyenne et minimiseur quadratique : 4 ;
-- somme des carrés au minimum : 120 ;
-- médiane et minimiseur absolu : 0 ;
-- somme des erreurs absolues au minimum : 20 ;
-- quantile empirique d'ordre 0,8, avec la convention inverse de la fonction de répartition : 10.
+Les valeurs ont été recalculées indépendamment :
 
-Ces valeurs sont cohérentes. L'ancien audit J08–J10 documente un autre jeu, `(0,0,0,0,10)`, avec moyenne 2, somme des carrés 80, médiane 0 et somme absolue 10. Il faut conserver l'un des deux exemples dans la future page et mettre à jour l'autre document au moment de la rédaction. Recommandation : conserver le jeu actuel à deux valeurs hautes, qui rend plus visible la différence entre moyenne, médiane et quantile 80 %.
+- moyenne et minimiseur quadratique : 4 ; somme des carrés minimale : 120 ; MSE : 24 ;
+- médiane et minimiseur absolu : 0 ; somme des erreurs absolues minimale : 20 ; MAE : 4 ;
+- quantile empirique d'ordre 0,8, défini par l'inverse de la fonction de répartition empirique : 10 ;
+- perte pinball au minimum : somme 6, moyenne 1,2 ;
+- avec un coût unitaire de sous-capacité quatre fois supérieur au coût de surcapacité, le quantile cible vaut 0,8 ; les deux décisions extrêmes illustrées donnent un coût empirique de 80 pour une capacité 0 et de 30 pour une capacité 10.
 
-L'enjeu éditorial ne doit pas rester « L1 contre L2 ». Il faut montrer une décision où une prédiction centrale, une prévision haute ou un coût asymétrique répondent à des questions différentes. Distinguer la cible statistique, la fonction optimisée, la généralisation hors échantillon et la règle de décision.
+Le fil narratif traduit le choix de la perte en conséquence de décision : la moyenne, la médiane et le quantile ne sont pas trois estimations concurrentes d'une même quantité. Le choix du quantile découle ici d'une hypothèse de coûts explicite, pas d'une supériorité générale.
+
+La relecture scientifique indépendante, la vérification finale des sources et localisateurs, le rendu, la durée réelle, l'accessibilité et l'atelier restent à effectuer. Le manifeste conserve J09 au statut `skeleton`.
 
 ## Contrat commun de passage en article
 
