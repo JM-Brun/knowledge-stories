@@ -172,7 +172,7 @@ export const entropySeries = {
         ["Température physique", "pᵢ ∝ exp(−Eᵢ/(k_B T)) dans l’ensemble canonique : la température pondère les états selon leur énergie."],
         ["Exemple LLM à trois logits", "Pour z = (4, 2, 0), τ = 0,5 donne p ≈ (0,9817 ; 0,0180 ; 0,0003), tandis que τ = 2 donne p ≈ (0,6652 ; 0,2447 ; 0,0900), plus diffuse."]
       ],
-      example: "Pour des logits [4, 2, 0], diviser par une température τ faible accentue les écarts après softmax ; lorsque τ tend vers 0, la distribution se concentre sur le token au logit maximal (sauf égalité). Lorsque τ augmente fortement, elle tend vers une distribution uniforme sur le vocabulaire fini. Le rôle mathématique rappelle celui de T dans les poids de Boltzmann, mais les logits ne sont pas des énergies physiques et la température de sampling n’est pas mesurée en kelvins.",
+      example: "Pour trois états physiques d’énergies (0, ε, 2ε), la loi canonique donne p ≈ (0,665 ; 0,245 ; 0,090) lorsque k_B T = ε, puis p ≈ (0,507 ; 0,307 ; 0,186) lorsque k_B T = 2ε : la distribution s’aplatit quand T augmente. Pour trois tokens de logits (4, 2, 0), τ = 0,5 donne p ≈ (0,9817 ; 0,0180 ; 0,0003), contre p ≈ (0,6652 ; 0,2447 ; 0,0900) pour τ = 2. Le parallèle porte sur la concentration d’une distribution ; les logits ne sont pas des énergies physiques et τ n’est pas une température mesurée en kelvins.",
       distinctions: [
         "La température de sampling τ des LLMs est un paramètre algorithmique positif, sans unité thermodynamique ; elle ne se mesure pas en kelvins.",
         "Une entropie prédictive faible ne garantit pas une sortie vraie ; une entropie élevée ne prouve pas que le modèle ignore la réponse.",
