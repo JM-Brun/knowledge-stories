@@ -1,94 +1,102 @@
 ---
-title: "Atelier 01 — Auditer un indicateur"
+title: "Atelier 01 — Auditer la fabrication d'un jeu de données"
 description: "Exercices et corrections pour accompagner le jour 01 du calendrier 2026."
 ---
 
 > **Temps indicatif : 8 à 10 minutes.** Atelier associé au [jour 01](../days/jour-01.html).
-> **Consigne** — Répondez avant d'ouvrir la correction. L'objectif est de distinguer ce qu'une mesure décrit, ce qu'elle représente et ce qu'une décision lui fait faire.
+> **Consigne** — Avant d'interpréter un résultat, reconstituez comment les observations ont été produites, sélectionnées et transformées.
 
 ## Exercices
 
-### 1. Temps de présence et expérience de visite
+### 1. Du signal Bluetooth au parcours d'un visiteur
 
-Un musée utilise des capteurs pour estimer le temps passé par les visiteurs dans différentes zones. Une équipe propose d'utiliser la durée de présence comme indicateur de l'intérêt suscité par les œuvres.
+Une étude du Louvre utilise des capteurs Bluetooth pour analyser les déplacements dans certaines zones du musée. Les capteurs enregistrent les signaux des téléphones détectables, avec un identifiant pseudonymisé et des horodatages. Les chercheurs relient ensuite les détections pour reconstruire des parcours. Ils nettoient les enregistrements et excluent certaines zones de plusieurs analyses.
 
-1. Quel est le construit que l'équipe cherche à approcher ?
-2. Quelle variable est effectivement observée ?
-3. Pourquoi la durée de présence peut-elle être un proxy incomplet de l'intérêt ou de l'appréciation ?
-4. Citez deux situations qui peuvent augmenter le temps passé dans une zone sans traduire un intérêt accru pour l'œuvre.
-5. Si la durée est mesurée sans erreur, cela suffit-il à en faire une mesure valide de l'intérêt ? Distinguez exactitude et validité de construit.
+1. Quelle est l'unité directement détectée par le dispositif ? Est-ce la même chose qu'un visiteur ?
+2. Quels choix matériels et contextuels déterminent les personnes et les déplacements qui peuvent être observés ?
+3. Pourquoi le taux de couverture du dispositif ne suffit-il pas à établir la représentativité des parcours enregistrés ?
+4. Pourquoi exclure une zone peut-il améliorer la comparabilité d'une analyse tout en modifiant la population ou les situations représentées ?
+5. Quelles informations devraient être conservées pour rendre ces choix auditables ?
 
-### 2. Fiabilité des correspondances et cible d'apprentissage
+### 2. Observations, estimations et projections
 
-Un réseau de transport souhaite améliorer la fiabilité des déplacements. Il dispose du statut de chaque correspondance (manquée/réussie), puis calcule un taux de correspondances manquées par ligne et par période. Un modèle est entraîné à prédire ce statut pour chaque itinéraire.
+Un dossier d'infrastructure combine des comptages de trafic, des études de clientèle, des prévisions à long terme et plusieurs scénarios économiques. Ces matériaux servent à construire un bilan prévisionnel.
 
-1. Distinguez le construit, la variable observée, le proxy et la cible du modèle.
-2. Le statut d'une correspondance et le taux de correspondances manquées sont-ils la même variable ? Expliquez le passage de l'un à l'autre.
-3. Le modèle apprend-il à prédire toute la fiabilité et l'accessibilité du réseau ?
+1. Classez les éléments suivants selon leur statut : comptage réalisé sur une route, prévision de trafic à quinze ans, estimation issue d'une enquête de clientèle, hypothèse de prix du pétrole.
+2. Pourquoi ne faut-il pas les traiter comme des observations de même nature ?
+3. Quelles métadonnées faut-il conserver pour chaque source : période, population, méthode, territoire, hypothèses, incertitude ?
+4. Si deux scénarios donnent des résultats différents, quelles informations permettent de comprendre d'où vient l'écart ?
 
-### 3. Classification : catégories et information perdue
+### 3. Catégoriser, c'est aussi définir ce qui sera enregistré
 
 Un service classe les demandes d'aide dans quatre catégories : « logement », « emploi », « santé » et « autre ». Les situations combinant plusieurs difficultés doivent être rangées dans une seule catégorie.
 
 1. Quel avantage ce classement apporte-t-il à l'organisation ?
-2. Quelles informations risquent de disparaître lors du classement ?
+2. Quelles informations risquent de disparaître au moment de la saisie ?
 3. Proposez une modification qui conserve une partie de la complexité sans rendre le système inexploitable.
+4. Quelles règles de comptage faudra-t-il définir si plusieurs catégories peuvent être attribuées à une même demande ?
 
-### 4. Prédire n'est pas intervenir
+### 4. Quand la publication change la population observée
 
-Un modèle estime le risque qu'un voyageur manque une correspondance. Le réseau envisage de modifier les horaires ou de retenir certains véhicules lorsque le score est élevé.
+Un organisme publie les résultats moyens de plusieurs établissements. Après la publication, certains établissements voient davantage d'élèves se retirer des évaluations, notamment parmi les élèves les moins performants.
 
-1. Pourquoi une variable associée au risque n'est-elle pas nécessairement une cause de l'abandon ?
-2. Pourquoi ne peut-on pas conclure qu'une action sur un prédicteur réduira le risque ?
-3. Quelles données et quel protocole permettraient d'évaluer l'effet de l'accompagnement ?
+1. Pourquoi la population évaluée après publication peut-elle différer de celle évaluée auparavant ?
+2. Dans quelles conditions une moyenne peut-elle progresser sans amélioration équivalente du niveau de l'ensemble des élèves ?
+3. Quelles variables complémentaires faut-il suivre pour distinguer évolution des résultats et évolution de la participation ?
+4. Pourquoi faut-il documenter séparément les retraits, les absences et les exemptions ?
 
-### 5. Votre grille d'audit
+### 5. Votre grille d'audit de provenance
 
-Choisissez un indicateur utilisé dans une organisation (taux de réussite, satisfaction, productivité, engagement, délai de traitement…). Formulez une question pour chacun des points suivants :
+Choisissez un jeu de données que vous connaissez (données de ventes, fréquentation, enquêtes, capteurs, données publiques…). Formulez une question pour chacun des points suivants :
 
-- la valeur ou le phénomène visé ;
-- les observations et catégories retenues ;
-- les dimensions laissées de côté ;
-- les personnes qui ont choisi la cible ;
-- les conséquences lorsque l'indicateur devient un objectif ;
-- le risque de *value capture* : l'indicateur finit-il par redéfinir la valeur qu'il devait seulement représenter ?
-- les informations qualitatives ou locales qui pourraient compléter l'analyse.
+- le phénomène documenté et l'usage prévu ;
+- la population, le territoire et la période couverts ;
+- l'unité effectivement observée ;
+- le dispositif, le protocole et la fréquence de collecte ;
+- les règles de saisie et de catégorisation ;
+- les opérations de nettoyage, de rapprochement et de transformation ;
+- les exclusions, les valeurs manquantes et les observations non accessibles ;
+- la traçabilité des sources et des versions ;
+- les informations complémentaires qui permettraient de documenter les angles morts.
 
 <details>
 <summary>Afficher la correction raisonnée</summary>
 
-### 1. Temps de présence et expérience de visite
+### 1. Du signal Bluetooth au parcours d'un visiteur
 
-1. Le construit est l'intérêt ou la qualité de l'expérience de visite, qui peut inclure attention, compréhension, émotion, apprentissage et appréciation.
-2. La variable observée est une durée de présence estimée à partir des appareils détectés dans une zone.
-3. La durée peut refléter l'intérêt, mais aussi l'attente, la congestion, le repos, l'orientation ou la configuration des lieux.
-4. Par exemple : attendre un proche ou patienter dans une file ; s'asseoir pour se reposer. D'autres réponses sont possibles.
-5. Non. Une mesure peut être exacte pour la durée observée sans être valide comme mesure de l'intérêt. L'exactitude concerne le temps mesuré ; la validité de construit concerne le lien entre ce temps et l'expérience que l'on prétend représenter.
+1. L'unité directement détectée est un appareil Bluetooth repérable, pas une personne. Assimiler un appareil à un visiteur suppose qu'il soit porté par une seule personne et reste avec elle pendant le déplacement.
+2. Le modèle de capteur, l'activation et la détectabilité du Bluetooth, la portée radio, l'emplacement des capteurs, les contraintes du bâtiment et les périodes de fonctionnement définissent la couverture réelle.
+3. Le taux de couverture indique la proportion estimée de visiteurs détectés. Il ne dit pas si les visiteurs détectés ressemblent aux autres selon leur âge, leurs habitudes d'équipement, leur comportement ou leur parcours.
+4. Une zone de billetterie ou de repos peut produire des durées qui ne sont pas comparables à celles d'une zone d'exposition. L'exclure peut rendre une comparaison plus cohérente, mais les résultats ne décrivent alors plus l'ensemble des usages du musée. L'exclusion doit être explicite et justifiée.
+5. Il faut conserver au minimum le protocole, la carte ou la description des zones couvertes, les périodes de fonctionnement, les règles de pseudonymisation, les contrôles qualité, les critères d'exclusion et les effectifs avant et après chaque filtre.
 
-### 2. Fiabilité des correspondances et cible d'apprentissage
+### 2. Observations, estimations et projections
 
-1. Le construit est la fiabilité et l'accessibilité des déplacements. La variable observée est le statut individuel d'une correspondance ; ce statut sert de proxy partiel et devient la cible binaire du modèle.
-2. Non. Le statut est une variable binaire par trajet. Le taux agrège ces statuts sur une ligne, une population et une période définies.
-3. Non. Le modèle estime la probabilité de manquer une correspondance selon les variables et la définition retenues. Il n'apprend pas directement la couverture du réseau, l'accessibilité physique, le confort ou l'adéquation des horaires.
+1. Le comptage routier est une observation réalisée dans un lieu et à une date donnés. La prévision à quinze ans est une projection conditionnelle à des hypothèses. L'enquête de clientèle produit une estimation à partir d'un échantillon et d'une méthode d'enquête. Le prix futur du pétrole est une hypothèse de scénario, sauf s'il s'agit d'une valeur historique observée.
+2. Ces matériaux n'ont ni la même unité, ni la même couverture, ni le même statut épistémique. Une projection n'est pas une mesure ; une estimation dépend d'un plan d'échantillonnage et d'une méthode ; une hypothèse décrit un futur possible.
+3. Il faut documenter la source, la date, la période de référence, la population, le territoire, la méthode de collecte ou de calcul, les hypothèses, les unités, les transformations et les incertitudes.
+4. Il faut comparer les hypothèses qui changent entre scénarios, les sources communes, les paramètres fixés et les paramètres variables. Un écart n'est interprétable que si sa provenance peut être retracée.
 
-### 3. Catégories et information perdue
+### 3. Catégoriser, c'est aussi définir ce qui sera enregistré
 
-1. Le classement facilite l'orientation, le comptage, la comparaison et l'allocation de ressources.
-2. Les demandes multi-problèmes, les interactions entre difficultés, les circonstances particulières et les situations qui ne correspondent pas aux catégories prévues.
-3. Autoriser plusieurs catégories, conserver un champ de contexte libre ou distinguer le motif principal des motifs associés. Ces solutions ont des coûts de collecte et d'analyse à expliciter.
+1. Le classement facilite l'orientation des demandes, le comptage, la comparaison et l'allocation de ressources.
+2. Les situations multi-problèmes, les interactions entre difficultés, les circonstances particulières et les cas qui ne correspondent pas aux catégories prévues peuvent disparaître ou être réduits à « autre ».
+3. On peut autoriser plusieurs catégories, conserver un champ de contexte ou distinguer un motif principal des motifs associés. Chaque solution a un coût de saisie et de traitement.
+4. Il faut préciser si une demande est comptée une fois ou dans chaque catégorie, comment sont calculés les totaux et comment éviter de comparer des dénominateurs incompatibles.
 
-### 4. Prédire n'est pas intervenir
+### 4. Quand la publication change la population observée
 
-1. Une association prédictive peut provenir d'une cause commune, d'une variable intermédiaire ou d'un facteur de confusion. Elle n'établit pas à elle seule une relation causale.
-2. Modifier un horaire ou retenir un véhicule ne garantit pas d'améliorer la correspondance : cela peut retarder d'autres voyageurs ou déplacer le problème sur une autre ligne. La prédiction estime un risque sous les conditions observées ; l'intervention pose une autre question.
-3. Il faut définir l'action (par exemple retenir un véhicule), le résultat (correspondance réussie), la population et l'horizon temporel, puis comparer les résultats sous un protocole crédible, en tenant compte des effets sur les autres lignes et voyageurs.
+1. Les établissements, les familles ou les élèves peuvent modifier leur participation en réaction aux conséquences associées aux résultats publiés. Le mécanisme de sélection évolue donc dans le temps.
+2. Si les élèves les moins performants sont davantage retirés des évaluations, la moyenne des participants peut augmenter alors que le niveau de l'ensemble des élèves progresse moins, voire pas du tout.
+3. Il faut suivre les résultats, les effectifs éligibles, les taux de participation et leur évolution, idéalement avec des informations permettant de caractériser les élèves absents ou retirés.
+4. Ces situations ont des mécanismes différents. Les agréger dans une seule catégorie « non évalué » masque les raisons de l'absence et peut empêcher de comprendre les changements de composition de l'échantillon.
 
-### 5. Votre grille d'audit
+### 5. Votre grille d'audit de provenance
 
-Une bonne réponse ne consiste pas à déclarer l'indicateur « bon » ou « mauvais », ni à laisser la métrique capturer la valeur visée. Elle précise la question à laquelle il répond, les hypothèses nécessaires, les informations qu'il ne contient pas et les conséquences de son utilisation.
+Une bonne grille ne se contente pas de demander si les données sont « propres ». Elle permet de retracer la chaîne complète entre le phénomène étudié et le fichier analysé : origine, population, protocole, unités, transformations et exclusions. Elle signale aussi les informations qui manquent pour reproduire ou discuter cette chaîne. Un jeu de données sans provenance suffisante peut rester exploitable pour certains usages, mais ses limites deviennent difficiles à établir.
 
 </details>
 
-## Retour à l'enquête
+## Retour à l'article
 
 Revenir à l'[article du jour 01](../days/jour-01.html).
