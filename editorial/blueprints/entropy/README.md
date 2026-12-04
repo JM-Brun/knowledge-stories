@@ -6,11 +6,11 @@
 
 Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancres et noms de fichiers sont sémantiques. Les articles et ancres utilisent des noms sémantiques :
 
-- `configurations-entropie-boltzmann` — Des configurations à l’entropie de Boltzmann
-- `incertitude-entropie-shannon` — Quantifier l’incertitude : l’entropie de Shannon
-- `probabilites-temperature-entropie-gibbs` — De la probabilité à la température : l’entropie de Gibbs
-- `changement-echelle-agregation-information` — Changer d’échelle : agréger les états et l’information
-- `entropie-physique-llm-temperature` — De la physique aux LLMs : comparer sans confondre
+- [`configurations-entropie-boltzmann.md`](configurations-entropie-boltzmann.md) — Des configurations à l’entropie de Boltzmann
+- [`incertitude-entropie-shannon.md`](incertitude-entropie-shannon.md) — Quantifier l’incertitude : l’entropie de Shannon
+- [`probabilites-temperature-entropie-gibbs.md`](probabilites-temperature-entropie-gibbs.md) — De la probabilité à la température : l’entropie de Gibbs
+- [`changement-echelle-agregation-information.md`](changement-echelle-agregation-information.md) — Changer d’échelle : agréger les états et l’information
+- [`entropie-physique-llm-temperature.md`](entropie-physique-llm-temperature.md) — De la physique aux LLMs : comparer sans confondre
 
 - Des configurations à l’entropie de Boltzmann → De la probabilité à la température : la multiplicité fournit le cas équiprobable de l’entropie de Gibbs.
 - Entropie de Shannon → Changer d’échelle : les identités conditionnelles et l'information mutuelle s'appuient sur les notions de surprise et d'entropie.
