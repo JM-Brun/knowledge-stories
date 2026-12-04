@@ -168,7 +168,7 @@ Il n'existe pas de règle selon laquelle le résultat stratifié serait toujours
 
 ## Mettre en pratique
 
-L'[atelier 06 — Reconstruire une inversion et choisir une population de référence](../exercices/jour-06.html) proposera des tableaux à recalculer, une standardisation avec d'autres poids et une discussion des hypothèses nécessaires à une interprétation causale.
+Un atelier séparé sera préparé après validation de l'article. Il proposera des tableaux à recalculer, une standardisation avec d'autres poids et une discussion des hypothèses nécessaires à une interprétation causale.
 
 ## Sources
 
