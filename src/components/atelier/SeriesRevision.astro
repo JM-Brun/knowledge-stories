@@ -14,7 +14,7 @@ const steps = series.steps;
 
   <header class="series-hero">
     <p class="eyebrow">Atelier · Parcours de révision</p>
-    <div class="hero-meta"><span>{steps.length} étapes</span><span>Modélisation éditoriale</span><span>Version de travail</span></div>
+    <div class="hero-meta"><span>Parcours de révision</span><span>Modélisation éditoriale</span><span>Version de travail</span></div>
     <h1>{series.title}</h1>
     <p class="lead">{series.question}</p>
     <p class="promise">{series.promise}</p>
@@ -47,7 +47,7 @@ const steps = series.steps;
       <ol class="dependency-list">
         {series.dependencies.map((dependency) => (
           <li>
-            <span class="dependency-path">{dependency.from.map((id) => steps.find((step) => step.number === id)?.title ?? id).join(" + ")} <span aria-hidden="true">→</span> {steps.find((step) => step.number === dependency.to)?.title ?? dependency.to}</span>
+            <span class="dependency-path">{dependency.from.map((id) => steps.find((step) => step.slug === id)?.title ?? id).join(" + ")} <span aria-hidden="true">→</span> {steps.find((step) => step.slug === dependency.to)?.title ?? dependency.to}</span>
             <span class="dependency-kind">{dependency.relation}</span>
             <p>{dependency.description}</p>
           </li>
@@ -58,7 +58,7 @@ const steps = series.steps;
   )}
 
   <section class="revision" aria-labelledby="revision-title">
-    <div class="section-title"><p class="eyebrow">Fiches autonomes</p><h2 id="revision-title">Les {steps.length} étapes</h2></div>
+    <div class="section-title"><p class="eyebrow">Fiches autonomes</p><h2 id="revision-title">Les fiches du parcours</h2></div>
     <p class="revision-intro">Chaque fiche doit pouvoir être relue indépendamment. Les formules sont accompagnées de leur objet et de leurs conditions ; les exemples servent de contrôles minimaux, pas de démonstrations exhaustives.</p>
     {steps.map((step, index) => (
       <article class="step-card" id={`step-${step.slug}`}>
@@ -81,7 +81,7 @@ const steps = series.steps;
           <section class="evidence-block"><h4>Références et statut des preuves</h4><p>{step.evidenceStatus}</p></section>
           {step.articleSlug && <a class="source-article-link" href={import.meta.env.BASE_URL + "atelier/" + step.articleSlug + "/"}>Lire la version de travail <span aria-hidden="true">↗</span></a>}
         </div>
-        {index < steps.length - 1 && <a class="next-step" href={`#step-${steps[index + 1]?.slug}`}>Passer à l’étape suivante <span aria-hidden="true">↓</span></a>}
+        {index < steps.length - 1 && <a class="next-step" href={`#step-${steps[index + 1]?.slug}`}>Poursuivre le parcours <span aria-hidden="true">↓</span></a>}
       </article>
     ))}
   </section>
