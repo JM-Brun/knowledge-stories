@@ -52,7 +52,7 @@ Mettre le monde en données répond à un objectif pratique : rendre des observa
 </div>
 </div>
 
-Cette grille est une synthèse pédagogique des mécanismes décrits par Nguyen, et non une taxonomie formelle proposée telle quelle par l'auteur.
+Cette grille est une synthèse pédagogique proposée dans cet article. Elle articule les mécanismes de standardisation décrits par Nguyen avec les opérations concrètes de collecte et de sélection mises en évidence par les études de cas.
 
 ## Comment un parcours devient-il une donnée ? {#exemple-engagement}
 
@@ -73,21 +73,21 @@ Le cas est instructif parce que chaque étape transforme le matériau disponible
 </div>
 <div class="story-hero-grid">
 <div class="story-building">
-<span class="building-label">CE QUE L'ON VOUDRAIT COMPRENDRE</span>
-<strong>L'expérience devant une œuvre</strong>
-<span class="sensor-tag">Attention · intérêt · émotion · appréciation</span>
+<span class="building-label">LE PHÉNOMÈNE À DOCUMENTER</span>
+<strong>Les déplacements des visiteurs</strong>
+<span class="sensor-tag">Personnes · parcours · temps de présence</span>
 </div>
 <div class="story-building flagged">
-<span class="building-label">CE QUE LE DISPOSITIF OBSERVE</span>
-<strong>Durée de présence</strong>
-<span class="sensor-tag">Passage et temps dans une zone équipée</span>
+<span class="building-label">CE QUE LE DISPOSITIF ENREGISTRE</span>
+<strong>Des appareils détectables</strong>
+<span class="sensor-tag">Identifiant pseudonymisé · zone · horodatages</span>
 </div>
 </div>
 <div class="story-hero-verdict">
 <span>≠</span>
-<span>Une mesure comportementale renseigne une dimension du phénomène sans en révéler, à elle seule, le sens.</span>
+<span>Le capteur enregistre des signaux d'appareils ; le parcours d'une personne est reconstruit à partir de ces traces.</span>
 </div>
-<figcaption>Les capteurs documentent des parcours et des durées ; ils ne mesurent pas directement l'expérience esthétique.</figcaption>
+<figcaption>La population observée dépend de la couverture des capteurs et de la détectabilité des appareils, pas seulement du nombre de visiteurs du musée.</figcaption>
 </figure>
 
 ## Pourquoi mettre le monde en données ? {#donnees-portables}
