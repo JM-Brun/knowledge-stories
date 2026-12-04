@@ -37,10 +37,6 @@ C'est le rôle de la covariance : mesurer la contribution de ces variations comm
 </div>
 </details>
 
-## La question
-
-Pourquoi la variance de $X+Y$ n'est-elle pas toujours égale à la somme des variances de $X$ et de $Y$ ? Parce que le résultat dépend aussi de la manière dont les deux variables fluctuent ensemble.
-
 ## Un exemple calculé : deux variables qui évoluent ensemble {#exemple-calcule}
 
 Considérons trois couples équiprobables :
@@ -235,8 +231,6 @@ Augmenter le nombre de capteurs réduit la partie indépendante $\sigma^2/m$, ma
 
 **Ne confondons pas biais et variance.** Si tous les capteurs partagent plutôt un décalage systématique constant $b$, alors $\mathbb E[X_i]=\theta+b$ : la moyenne conserve ce biais. Un biais commun n'est pas une variance ; le moyennage ne le corrige pas non plus.
 
-Le même raisonnement vaut pour des modèles qui partagent les mêmes données, variables ou défauts : augmenter leur nombre ne garantit pas de diversifier leurs erreurs.
-
 ## De la somme à une combinaison pondérée
 
 La formule précédente concerne deux variables à poids égaux. Pour un vecteur aléatoire $X=(X_1,\ldots,X_m)^\top$ et des poids $w=(w_1,\ldots,w_m)^\top$, la variance de l'agrégat linéaire s'écrit :
@@ -280,18 +274,13 @@ Ainsi, $\operatorname{Cov}(X,Y)=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y]=0$. Pourt
 
 ## Transfert : agréger des modèles ou des mesures {#transfert-agregation}
 
-Dans un ensemble de modèles, considérons les erreurs de prédiction $E_i=\widehat Y_i-Y$. La variance de l'erreur moyenne dépend des covariances entre ces erreurs, exactement comme pour les capteurs. Si les modèles se trompent sur les mêmes observations, leur moyenne apporte moins de réduction de variance que si leurs erreurs se compensent partiellement.
-
-Cela ne signifie pas qu'une faible covariance garantit un bon ensemble : les modèles peuvent partager un biais, être mal calibrés ou être individuellement peu performants. Il faut donc examiner les résidus ou erreurs sur un jeu de validation commun, et pas seulement compter les modèles ou comparer leurs prédictions entre elles.
-
-La règle opérationnelle est simple : **évaluer la diversité des erreurs, pas le nombre de prédicteurs.**
-
+Dans un ensemble de modèles, notons $E_i=\widehat Y_i-Y$ leurs erreurs sur un même jeu de validation. La variance de leur erreur moyenne dépend des covariances entre modèles : s'ils échouent sur les mêmes observations, leur agrégation réduit moins la variance que si leurs erreurs se compensent. Cela ne garantit pas qu'une faible covariance produise un bon ensemble : biais commun, mauvaise calibration et faible qualité individuelle restent possibles.
 
 ### Un cas LLM : dix mille prompts ne font pas toujours dix mille observations indépendantes
 
-Un benchmark peut contenir des milliers de prompts issus des mêmes modèles de questions, documents sources ou familles de tâches. Si plusieurs prompts sont des paraphrases proches, leurs erreurs risquent d'être corrélées. La taille nominale du benchmark surestime alors la quantité d'information indépendante disponible.
+Un benchmark peut contenir des prompts issus des mêmes documents, familles de tâches ou modèles de questions. Des paraphrases proches peuvent produire des erreurs corrélées : le nombre de lignes surestime alors l'information indépendante. Il faut examiner les dépendances et, si le plan d'évaluation le justifie, regrouper l'incertitude par source, famille de prompts ou tâche.
 
-Le même phénomène apparaît lorsqu'on agrège plusieurs modèles : si leurs erreurs se concentrent sur les mêmes exemples, leur moyenne réduit moins la variance qu'attendu. Il faut donc examiner les dépendances entre erreurs et, lorsque c'est pertinent, construire les intervalles d'incertitude en regroupant les observations par source, famille de prompts ou tâche. Compter les lignes ne suffit pas ; il faut comprendre ce qui les relie.
+La règle opérationnelle est simple : **évaluer la diversité des erreurs et la structure des observations, pas leur seul nombre.**
 
 ### Cent prompts corrélés peuvent-ils n'en valoir que cinq ?
 
@@ -312,7 +301,7 @@ m_{\mathrm{eff}}=\frac{m}{1+(m-1)\rho}.
 $$
 
 
-Dans le modèle particulier où toutes les paires d'observations ont la même corrélation $\rho$ (matrice de corrélation échangeable), le facteur de variance est $1+(m-1)\rho$. La matrice doit rester semi-définie positive : pour $m$ observations, cela impose $-1/(m-1)\leq\rho\leq1$. Il est algébriquement de même forme que le *design effect* de Kish pour une grappe de taille $m$ et une corrélation intragrappe commune (Kish, 1965, p. 162). L'analogie porte sur la formule de variance, pas sur le plan d'échantillonnage : les prompts ne constituent pas nécessairement une grappe au sens d'un sondage. Il s'agit ici d'un modèle simplifié de dépendance commune, pas d'une formule universelle pour tout benchmark.
+Cette égalité repose sur un modèle échangeable : variances égales et corrélation identique pour chaque paire. Sa structure algébrique est celle du *design effect* d'une grappe de taille $m$ avec corrélation intragrappe commune (Kish, 1965, p. 162), mais un benchmark de prompts n'est pas nécessairement un plan de sondage en grappes. La matrice doit aussi rester semi-définie positive, donc $-1/(m-1)\leq\rho\leq1$.
 
 Avec 100 prompts de même variance et de corrélation commune $\rho=0{,}2$ entre toutes les paires, on obtient :
 
@@ -325,7 +314,7 @@ $$
 
 Le benchmark contient bien 100 lignes. Mais, pour la variance de la moyenne dans ce modèle simplifié, elles apportent autant d'information que moins de cinq observations indépendantes. C'est l'effet de la redondance : ajouter des paraphrases proches augmente le volume du jeu de données sans augmenter proportionnellement l'information indépendante.
 
-**Cette quantité n'est pas un nombre universel d'observations « réelles ».** Elle repose ici sur des variances égales et une corrélation commune ; des structures en grappes, des corrélations hétérogènes ou des poids inégaux demandent d'autres calculs. Elle sert à rendre visible le coût de la dépendance, pas à remplacer automatiquement le plan d'analyse ou les degrés de liberté d'un test.
+**Cet effectif équivalent n'est pas un décompte universel d'observations réelles.** Avec des variances ou corrélations hétérogènes, il faut un modèle adapté ; il ne remplace ni le plan d'analyse ni les degrés de liberté d'un test.
 
 ## Mettre en pratique
 
