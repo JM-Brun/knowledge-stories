@@ -12,7 +12,10 @@ export interface SeriesResource {
 }
 
 export interface SeriesRevisionStep {
-  order: number;
+  /** Internal ordering for semantic series; not displayed as an article identifier. */
+  order?: number;
+  /** Legacy order label retained for existing series data. */
+  number?: string;
   slug: string;
   articleSlug?: string;
   title: string;
