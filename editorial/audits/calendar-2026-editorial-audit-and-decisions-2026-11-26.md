@@ -630,3 +630,83 @@ Ne pas employer « perte d'information » comme une formule générique : préci
 - J06–J24 : squelettes au statut `outline`, pas d'articles publiés ; l'évaluation porte sur le cadrage disponible.
 - Cette mise à jour n'atteste pas une revue ligne à ligne des sources bibliographiques de chaque dossier, ni une validation des démonstrations non encore exécutées.
 - Aucun changement n'est apporté aux pages publiques ou aux squelettes dans cette passe : elle actualise les décisions et évite une réécriture prématurée.
+
+
+---
+
+## Suivi opérationnel recentré — J01 à J10 (4 décembre 2026)
+
+### Portée de cette mise à jour
+
+À la demande de l'auteur, le travail éditorial actif est limité aux **dix premières journées**. Les évaluations J11–J24 ci-dessus sont conservées comme historique documentaire, mais ne constituent plus une file de travail active. Aucune modification, nouvelle issue ou rédaction ne doit être engagée sur J11–J24 dans cette phase.
+
+Cette section devient le point de pilotage courant pour J01–J10. Les issues individuelles existantes restent propriétaires des validations propres à chaque journée ; le présent audit conserve la synthèse, les frontières éditoriales et les décisions transversales. Ne pas dupliquer leurs checklists.
+
+### 1. Progression éditoriale à préserver
+
+Les dix journées forment quatre mouvements, plutôt qu'une simple succession de notions :
+
+1. **Produire les données — J01–J02.** J01 examine ce que le processus de mesure, de représentation et de transformation rend visible ou invisible. J02 examine quelles unités entrent dans l'échantillon et quelle population les observations permettent réellement de représenter.
+2. **Comprendre l'information — J03–J05.** J03 montre que des résumés et une droite similaires peuvent masquer des structures différentes. J04 établit comment la dépendance modifie la variance d'un agrégat. J05 distingue la dispersion d'une prédiction du désaccord entre modèles.
+3. **Raisonner sur les modèles et les preuves — J06–J08.** J06 traite l'inversion sous agrégation et les conditions d'une interprétation causale. J07 sépare stabilité des prédictions et stabilité des coefficients. J08 examine ce qu'une observation apporte comme évidence contre une hypothèse.
+4. **Construire un apprentissage — J09–J10.** J09 relie la fonction de perte à la quantité statistique ciblée. J10 montre comment la géométrie de l'objectif conditionne la stabilité et la vitesse de l'optimisation.
+
+Cette progression doit rester intelligible sans transformer les renvois en prérequis. Chaque article doit poser sa question, définir les notions indispensables et démontrer sa contribution.
+
+### 2. Frontières conceptuelles vérifiées
+
+| Journées | Question distincte à maintenir | Répétition à éviter |
+|---|---|---|
+| J01 / J02 | Construction et représentation d'une variable / sélection des unités observées | Réduire les deux à un message général sur les biais des données |
+| J03 / J07 | Structures différentes malgré des résumés et ajustements similaires / coordonnées de coefficients fragiles dans une base quasi redondante | Employer indistinctement « mêmes statistiques » et « mêmes coefficients » |
+| J03 / J04 | Information perdue par les résumés / dépendance qui change la variance d'une somme | Refaire en J04 le plaidoyer générique pour visualiser les données |
+| J04 / J05 | Dépendance entre variables et erreurs / incertitude d'une distribution et désaccord entre modèles | Présenter covariance et information mutuelle comme deux mesures interchangeables |
+| J02 / J06 | Sélection et population représentée / inversion après stratification et identification causale | Traiter tout ajustement comme une correction automatique du biais |
+| J05 / J08 | Incertitude prédictive et désaccord / évidence des observations contre une hypothèse paramétrique | Confondre entropie, vraisemblance et p-value |
+| J08 / J09 | Inférence sur un paramètre / quantité statistique ciblée par la perte | Présenter le minimiseur d'une perte comme une preuve statistique |
+| J09 / J10 | Choix de l'objectif / difficulté géométrique de son optimisation | Confondre mauvaise cible statistique et convergence lente |
+
+### 3. État de travail par journée
+
+Les statuts ci-dessous distinguent l'existence d'un article publié, la maturité du dossier, les modifications proposées et la validation effective. « Publié » dans le manifeste ne signifie pas que tous les contrôles éditoriaux, scientifiques et d'accessibilité sont clos.
+
+| Jour | État observé au 4 décembre | Décision et travail restant |
+|---|---|---|
+| J01 | Page publique actuelle sur les limites des données ; revue de fond et décisions antérieures consignées notamment dans #286 et #228. | Ne pas réécrire par réflexe. Terminer l'inspection du rendu réel, des figures, des liens et de l'accessibilité ; confirmer durée et autonomie. Conserver la distinction entre mesure, proxy et phénomène représenté. |
+| J02 | Article public sur échantillonnage et sélection ; issue individuelle #154. | Vérifier une dernière fois population cible, mécanisme de sélection, non-réponse, positivité/support et stabilité des poids ; contrôler l'alignement entre exemple, figures et validation ML. Éviter de refaire un développement causal qui appartient à J06. |
+| J03 | Article public sur le quartette d'Anscombe ; issue #155. | Préserver la précision « à l'arrondi près » et la distinction entre statistiques descriptives et géométrie des données. Revoir la densité et la durée annoncée (environ 18–20 min lors de l'audit) sans retirer la démonstration qui fait la valeur du sujet. |
+| J04 | Article public sur covariance et agrégation ; issue #156. | Les calculs et conventions principales ont déjà été contrôlés. Restent le rendu réel des figures, l'accessibilité, les liens et la durée ; ne pas engager de réécriture structurelle sans défaut démontré. |
+| J05 | Article public selon le manifeste ; issue #157. La version actuelle porte sur entropie prédictive, information mutuelle et désaccord entre modèles. | Conserver la réserve selon laquelle un consensus ne prouve pas une incertitude irréductible. Vérifier rendu, liens, accessibilité et durée ; ne pas déplacer vers J05 le traitement approfondi de la calibration réservé à J18 (hors périmètre actif actuel). |
+| J06 | Squelette recentré ; PR #393 ouverte en brouillon. | Après revue de cette modification, rédiger l'article autour de l'inversion de Simpson. Nommer la population cible des poids de standardisation ; expliciter échangeabilité conditionnelle, positivité, cohérence et mesure pré-traitement. Maintenir médiateur/collider en bref, seulement si cela sert la démonstration. |
+| J07 | Squelette modifié dans la PR #397 ouverte en brouillon. Les calculs de l'exemple avaient été reproduits indépendamment. | Vérifier la synchronisation du titre dans le manifeste du calendrier ; ajouter les références avec localisateurs précis et un protocole reproductible ; rédiger l'article autonome. La démonstration de l'égalité des espaces colonnes établit l'invariance OLS pour tout δ non nul dans la construction retenue ; elle ne prouve pas la stabilité hors échantillon. |
+| J08 | Squelette précisé dans la PR #395 ouverte en brouillon ; valeurs numériques contrôlées indépendamment. | Vérifier les références et localisateurs ; maintenir la convention du test bilatéral exact et nommer sans ambiguïté le rapport L(p̂)/L(0,5). Distinguer estimation, vraisemblance, p-value et probabilité du paramètre avant rédaction. |
+| J09 | Squelette enrichi dans la PR #396 ouverte en brouillon ; minimisateurs empiriques vérifiés. | Vérifier les références et les conditions populationnelles ; conserver les conditions de minimisation quadratique, absolue et quantile avec les conventions explicites. Distinguer perte, risque empirique, risque populationnel, métrique et décision. |
+| J10 | Squelette examiné ; démonstration quadratique et bornes de stabilité cohérentes dans le cadre annoncé. | Vérifier une référence d'optimisation et ses localisateurs ; rédiger en gardant la garantie 0 < η < 2/λmax dans son cadre quadratique convexe. L'ajout du pas constant optimal est facultatif, pas un préalable. |
+
+Les PR #393, #395, #396 et #397 sont des modifications de dossiers éditoriaux, pas des articles publiés. Les états mergeable rapportés lors des contrôles ponctuels ne valent pas validation CI. Les exécutions des workflows sur la PR #397 étaient skipped parce qu'elle était en brouillon ; aucun build Quarto ou rendu navigateur n'est revendiqué ici.
+
+### 4. Ordre de travail recommandé
+
+1. **Réconcilier J07** : mettre à jour le titre et le résumé français du jour 7 dans le manifeste pour qu'ils correspondent au titre du squelette ; vérifier les destinations et le rendu de la carte calendrier. Revoir les références/localisateurs et la reproductibilité de l'expérience.
+2. **Terminer la revue des PR éditoriales J06–J09** : examiner chaque diff, éviter les changements additionnels non nécessaires et documenter les validations réellement exécutées. Ne pas fusionner sur la seule base de mergeable.
+3. **Rédiger J06–J10 dans l'ordre de la progression** : J06 puis J07, J08, J09 et J10. Pour chaque article, partir de la démonstration centrale, vérifier les sources et les calculs, puis construire le récit autour de ce mécanisme.
+4. **Fermer les validations de J01–J05** en s'appuyant sur les issues existantes : rendu réel, figures, liens, clavier/mobile et durée. Commencer par les défauts observables plutôt que par une réécriture de fond.
+5. **Effectuer la revue transversale finale J01–J10** : vérifier les transitions entre les quatre blocs, les frontières du tableau ci-dessus, les renvois, l'autonomie de chaque page et l'absence de répétitions.
+6. **Ne décider de l'intégration/publication qu'après validation** du contenu, du rendu et de l'accessibilité. Une page déjà marquée published dans le manifeste ne doit pas être considérée comme définitivement validée par ce seul statut.
+
+### 5. Critères de sortie communs
+
+Une journée est prête à intégrer seulement lorsque les preuves suivantes sont disponibles :
+
+- **Exactitude** : définitions, hypothèses, conventions, calculs et interprétations vérifiés ; les résultats synthétiques sont identifiés comme tels.
+- **Démonstration** : le lecteur peut suivre un mécanisme complet, pas seulement lire une liste de notions ou une formule.
+- **Valeur professionnelle** : le transfert vers l'analyse, la modélisation ou la décision est démontré par une conséquence concrète.
+- **Frontières** : la contribution est distincte des journées voisines ; les renvois ne sont pas des prérequis cachés.
+- **Pédagogie** : article autonome, transitions utiles, notation définie, durée réelle compatible avec la cible de 7–15 minutes (20 exceptionnellement).
+- **Édition** : les exercices et corrections restent dans les ateliers ; le calendrier n'est pas transformé en cahier d'exercices.
+- **Rendu et accessibilité** : build contrôlé, MathJax et figures vérifiés dans le HTML, affichage desktop/mobile, navigation clavier et alternatives textuelles examinés.
+- **Traçabilité** : références/localisateurs, calculs reproductibles, PR/runs et limites de validation consignés dans l'issue propriétaire et dans cet audit quand cela modifie une décision transversale.
+
+### 6. Hors périmètre explicite
+
+J11–J24 sont gelés pour cette phase. Les constats déjà consignés à leur sujet sont conservés comme contexte historique ; ils ne doivent pas générer de PR, d'issues ou de tâches éditoriales tant que le périmètre J01–J10 n'est pas réévalué. Cette restriction évite de disperser le travail et ne signifie pas que les journées ultérieures sont abandonnées.
