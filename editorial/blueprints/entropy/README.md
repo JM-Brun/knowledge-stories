@@ -12,10 +12,10 @@ Les numéros éventuels sont des métadonnées d’ordre, jamais des titres ni d
 - `changement-echelle-agregation-information` — Changer d’échelle : agréger les états et l’information
 - `entropie-physique-llm-temperature` — De la physique aux LLMs : comparer sans confondre
 
-- 01 Micro/macro-états → 03 Gibbs et ensembles : le comptage est un point d'appui pour décrire des distributions d'états.
-- 02 Shannon → 04 Changement d'échelle : les identités conditionnelles et l'information mutuelle s'appuient sur les notions de surprise et d'entropie.
-- 03 Gibbs → 04 Changement d'échelle : contexte physique pour discuter des descriptions fines et agrégées.
-- 02 + 03 + 04 → 05 Comparaison : la synthèse exige de distinguer objets probabilisés, conventions et interprétations.
+- Des configurations à l’entropie de Boltzmann → De la probabilité à la température : la multiplicité fournit le cas équiprobable de l’entropie de Gibbs.
+- Entropie de Shannon → Changer d’échelle : les identités conditionnelles et l'information mutuelle s'appuient sur les notions de surprise et d'entropie.
+- Entropie de Gibbs → Changer d’échelle : contexte physique pour discuter des descriptions fines et agrégées.
+- Shannon + Gibbs + changement d’échelle → Comparaison physique/LLM : la synthèse exige de distinguer objets probabilisés, conventions et interprétations.
 - J05 → 05 : ressource connexe, non-prérequis ; ne pas réexpliquer l'entropie prédictive de classes et l'information mutuelle entre modèle et prédiction.
 - J13 → 02 : renvoi applicatif seulement ; J13 conserve l'impureté des arbres.
 - LLM Lab → 05 : approfondissement technique ; les pages LLM restent propriétaires des distributions de tokens, logits, softmax, NLL, cross-entropy, perplexité et décodage.
@@ -41,7 +41,7 @@ Les numéros éventuels sont des métadonnées d’ordre, jamais des titres ni d
 | Température thermodynamique / ensemble canonique | — | — | Principal | — | Comparaison | Wiki #321 / source de mécanique statistique |
 | Température de sampling | — | — | Renvoi | — | Comparaison centrale | LLM Lab |
 | Cross-entropy / NLL / perplexité | — | Hors périmètre | — | Hors périmètre | Renvoi | LLM Lab |
-| Décodage / température / top-k / top-p | — | Hors périmètre | Hors périmètre | Hors périmètre | Anti-sujet | LLM Lab |
+| Décodage / top-k / top-p | — | Hors périmètre | Hors périmètre | Hors périmètre | Renvoi | LLM Lab |
 
 ## 3. Couverture des objectifs de sortie
 
