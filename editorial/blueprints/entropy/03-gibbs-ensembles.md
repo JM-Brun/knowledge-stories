@@ -1,4 +1,4 @@
-# StoryBlueprint 03 — De Gibbs aux ensembles statistiques
+# StoryBlueprint — De la probabilité à la température : l’entropie de Gibbs
 
 > Statut : provisoire. Claims physiques bloqués tant que #321 ne fournit pas les preuves nécessaires.
 
@@ -9,7 +9,7 @@
 - **Durée :** 10–15 min.
 
 ## Périmètre maîtrisé
-La page couvre : (1) ensemble statistique comme description probabiliste d'états possibles, (2) forme de Gibbs, (3) cas équiprobable et lien avec Boltzmann, (4) un exemple simple si les preuves le permettent. Elle ne prétend pas dériver exhaustivement les ensembles microcanonique, canonique et grand canonique, ni le deuxième principe ou l'irréversibilité. Le deuxième principe est contextualisé, pas démontré. Si une démonstration complète est indispensable, créer une piste séparée plutôt qu'une sixième page automatique.
+La page couvre : (1) ensemble statistique comme description probabiliste d'états possibles, (2) forme de Gibbs, (3) cas équiprobable et lien avec Boltzmann, (4) ensemble canonique et température, (5) un exemple simple si les preuves le permettent. Elle ne prétend pas dériver exhaustivement les ensembles microcanonique, canonique et grand canonique, ni le deuxième principe ou l'irréversibilité. Le deuxième principe est contextualisé, pas démontré. Si une démonstration complète est indispensable, créer une piste séparée plutôt qu'une sixième page automatique.
 
 ## Objectifs observables
 Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum_i p_i\ln p_i\), retrouver \(S=k_B\ln\Omega\) dans le cas équiprobable, et identifier l'ensemble et les contraintes comme éléments du modèle.
@@ -19,8 +19,10 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 2. Définir états accessibles, probabilités et normalisation.
 3. Introduire l'entropie statistique de Gibbs.
 4. Démontrer le cas équiprobable.
-5. Présenter un seul exemple physique, uniquement si les contraintes sont explicites et sourcées.
-6. Distinguer identité mathématique, interprétation physique et grandeur thermodynamique.
+5. Introduire l’ensemble canonique : `pᵢ = exp(−Eᵢ/(k_B T))/Z` et définir la fonction de partition.
+6. Relier la température à la pente de l’entropie : `1/T = (∂S/∂U)ᵥ,ₙ`, en précisant le cadre d’équilibre.
+7. Présenter un seul exemple physique, uniquement si les contraintes sont explicites et sourcées.
+8. Distinguer identité mathématique, interprétation physique et grandeur thermodynamique.
 7. Énoncer ce qui n'est pas démontré : dynamique, irréversibilité et deuxième principe.
 
 ## Claims et preuves
@@ -30,13 +32,15 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 | Cas équiprobable → Boltzmann | Démonstration conditionnelle, à sourcer | Algèbre + cadre de comptage |
 | Contraintes et ensemble déterminent la distribution pertinente | **Bloqué #321** | Source et hypothèses |
 | Lien statistique / thermodynamique | **Bloqué #321** | Source physique et conditions |
+| Distribution canonique et facteur de Boltzmann | **Bloqué #321** | Source de mécanique statistique, normalisation et rôle de Z |
+| Définition thermodynamique de T par la dérivée de S | **Bloqué #321** | Source de thermodynamique, contraintes constantes explicites |
 | Formulation précise du deuxième principe | À vérifier | Source de thermodynamique |
 
 ## Exemple et figure
 Petit ensemble d'états à probabilités non uniformes, calcul de S puis cas uniforme. Ne pas présenter une distribution arbitraire comme un état d'équilibre. Schéma espace des états → probabilités → entropie.
 
 ## Limites
-Un ensemble statistique n'est pas un système physique supplémentaire. Une distribution mathématique ne prouve pas l'équilibre. Ne pas déduire le deuxième principe de la seule formule de Gibbs, ni assimiler toute entropie de Shannon à une entropie thermodynamique.
+Un ensemble statistique n'est pas un système physique supplémentaire. Une distribution mathématique ne prouve pas l'équilibre. Ne pas déduire le deuxième principe de la seule formule de Gibbs, ni assimiler toute entropie de Shannon à une entropie thermodynamique. La température n’est pas une mesure directe de l’entropie : dans le cadre usuel, son inverse est la dérivée de l’entropie par rapport à l’énergie interne, à volume et quantité de matière constants.
 
 ## Liens
 Pré-requis recommandé 01 ; connexion à 02 ; prépare 04. Transition : que devient l'information quand on change de niveau d'observation ?
