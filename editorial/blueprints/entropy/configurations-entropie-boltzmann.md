@@ -17,6 +17,7 @@ Le lecteur sait distinguer micro/macro-état, dénombrer les configurations comp
 3. Regrouper les configurations selon une observable macroscopique.
 4. Calculer les multiplicités de chaque classe.
 5. Introduire `S = k_B ln Ω` et expliquer explicitement pourquoi le logarithme de la multiplicité constitue l’entropie de Boltzmann dans le cadre équiprobable.
+6. Montrer pourquoi le logarithme est adapté à la composition : pour deux systèmes indépendants, `Ω_AB = Ω_A Ω_B`, donc `S_AB = S_A + S_B` sous les mêmes hypothèses.
 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
