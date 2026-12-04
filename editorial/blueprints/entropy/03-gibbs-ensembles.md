@@ -23,7 +23,7 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 6. Relier la température à la pente de l’entropie : `1/T = (∂S/∂U)ᵥ,ₙ`, en précisant le cadre d’équilibre.
 7. Présenter un seul exemple physique, uniquement si les contraintes sont explicites et sourcées.
 8. Distinguer identité mathématique, interprétation physique et grandeur thermodynamique.
-7. Énoncer ce qui n'est pas démontré : dynamique, irréversibilité et deuxième principe.
+9. Énoncer ce qui n'est pas démontré : dynamique, irréversibilité et deuxième principe.
 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
