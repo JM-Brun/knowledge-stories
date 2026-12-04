@@ -24,6 +24,7 @@ Une CI verte valide les contrôles automatisés exécutés ; elle ne vaut pas va
 ## 2. J04 — resserrement éditorial en cours
 
 Page : `calendar/days/jour-04.qmd`  
+PR de révision : [#401](https://github.com/JM-Brun/knowledge-stories/pull/401) (ouverte ; CI en cours au moment de la revue).  
 Issue propriétaire : [#156](https://github.com/JM-Brun/knowledge-stories/issues/156)  
 Audit scientifique antérieur : [revue covariance et effectif équivalent du 30 novembre](jour-04-covariance-effective-sample-size-review-2026-11-30.md).
 
