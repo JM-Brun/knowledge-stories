@@ -4,7 +4,7 @@
 
 ## Rôle
 - **Question :** quand deux domaines utilisent-ils une expression mathématique apparentée, et pourquoi cela ne signifie-t-il pas qu'ils mesurent la même chose ?
-- **Promesse :** comparer les entropies de Shannon, Boltzmann et Gibbs, puis comprendre le parallèle limité entre température thermodynamique et température de sampling des LLMs.
+- **Promesse :** comparer les entropies de Shannon, Boltzmann et Gibbs, puis comprendre le parallèle limité entre température thermodynamique et température de sampling τ des LLMs.
 - **Public :** pages 02 et 03 recommandées ; définitions rappelées brièvement.
 - **Durée :** 8–12 min.
 
@@ -32,7 +32,7 @@ Le lecteur peut identifier l'objet de chaque entropie, expliquer le lien formel 
 | Cette mesure ne suffit pas à établir vérité/compréhension/qualité | À argumenter | Sources et portée de la métrique |
 
 ## Exemple et média
-Petit tableau de logits et de distributions après softmax pour deux températures contrastées. Montrer les limites T→0 et T élevée, puis juxtaposer le schéma extensif/intensif en physique. Ne pas construire un démonstrateur de décodage. Matrice comparative lisible plutôt qu’une infographie chargée.
+Tableau de logits et de distributions après softmax pour τ = 0,5 et τ = 2 ; ajouter un exemple canonique à trois niveaux d’énergie pour montrer l’effet de T thermodynamique. Montrer les limites T→0 et T élevée, puis juxtaposer le schéma extensif/intensif en physique. Ne pas construire un démonstrateur de décodage. Matrice comparative lisible plutôt qu’une infographie chargée.
 
 ## Anti-duplication
 J05 reste propriétaire de l'entropie prédictive de classes et de l'information mutuelle entre modèle et prédiction. LLM Lab conserve l’explication technique complète des logits, softmax, tokenisation, cross-entropy, NLL, perplexité, compression et stratégies de décodage. Cette page ne garde que le parallèle conceptuel de température. 3Blue1Brown peut être référencé comme ressource pédagogique, sans copier visuels ni transcription.
