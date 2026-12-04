@@ -4,7 +4,7 @@
 
 ## Rôle
 - **Question :** comment passer du comptage des configurations à une description probabiliste d'un système physique ?
-- **Promesse :** comprendre une distribution sur des états physiques, l'entropie de Gibbs et le cas équiprobable associé à Boltzmann, sans confondre entropie statistique et thermodynamique.
+- **Promesse :** comprendre une distribution sur des états physiques, l’entropie de Gibbs, le rôle de la température dans l’ensemble canonique et le passage à l’échelle thermodynamique.
 - **Public :** probabilités discrètes ; page 01 recommandée, mais définitions reprises.
 - **Durée :** 10–15 min.
 
