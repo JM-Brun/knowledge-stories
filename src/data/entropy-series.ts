@@ -89,21 +89,21 @@ export const entropySeries = {
       number: "03",
       slug: "probabilites-temperature-entropie-gibbs",
       title: "De la probabilité à la température : l’entropie de Gibbs",
-      question: "Comment attribuer une entropie à une distribution de probabilité sur les états d’un système physique ?",
+      question: "Comment l’entropie de Gibbs relie-t-elle la distribution des états, leur énergie et la température ?",
       idea: "Gibbs généralise le comptage à des micro-états de probabilités différentes. Dans l’ensemble canonique à l’équilibre, la température fixe la pondération relative des états d’énergie différente : elle contrôle la concentration de la distribution, sans être une simple mesure du désordre.",
       notions: [
         ["Ensemble statistique", "Description probabiliste d’un ensemble de systèmes ou de réalisations compatibles avec des contraintes macroscopiques."],
         ["Ensemble canonique", "Modèle d’un système en équilibre thermique avec un réservoir, à température T fixée ; les états sont pondérés selon leur énergie."],
         ["Température thermodynamique", "Paramètre qui fixe la distribution canonique via β = 1/(k_B T) ; elle relie l’énergie et l’entropie à l’équilibre."],
         ["Facteur de Boltzmann", "Poids relatif exp(−Eᵢ/(k_B T)) attribué à un état d’énergie Eᵢ, après normalisation par la fonction de partition."],
-        ["Grandeur intensive / extensive", "La température est intensive ; l’énergie, le volume, la quantité de matière et l’entropie sont extensifs dans le cadre thermodynamique usuel."]
-        ,["Constante de Boltzmann", "Constante k_B qui relie l’échelle énergétique à la température et donne à l’entropie physique son unité J/K."]
+        ["Grandeur intensive / extensive", "La température est intensive ; l’énergie, le volume, la quantité de matière et l’entropie sont extensifs dans le cadre thermodynamique usuel."],
+        ["Constante de Boltzmann", "Constante k_B qui relie l’échelle énergétique à la température et donne à l’entropie physique son unité J/K."]
       ],
       relations: [
         ["Entropie de Gibbs", "S = −k_B Σᵢ pᵢ ln pᵢ"],
         ["Distribution canonique", "pᵢ = exp(−Eᵢ/(k_B T)) / Z, avec Z = Σᵢ exp(−Eᵢ/(k_B T))"],
         ["Température et entropie", "1/T = (∂S/∂U)ᵥ,ₙ, à l’équilibre"],
-        ["Changement d’échelle thermodynamique", "S(λU, λV, λN) = λS(U,V,N) ; T reste intensive lorsque les grandeurs extensives sont multipliées par λ."]
+        ["Changement d’échelle thermodynamique", "S(λU, λV, λN) = λS(U,V,N) ; T reste intensive lorsque les grandeurs extensives sont multipliées par λ."],
         ["Cas équiprobable", "Si pᵢ = 1/Ω sur Ω états accessibles, alors S = k_B ln Ω"]
       ],
       example: "Deux systèmes identiques, indépendants et à l’équilibre à la même température peuvent être réunis. L’énergie et l’entropie totales doublent, tout comme le volume et la quantité de matière, mais la température reste inchangée : c’est une grandeur intensive. À l’échelle microscopique, la distribution canonique reste pondérée par exp(−Eᵢ/(k_B T)) ; T règle la population relative des états d’énergie différente.",
@@ -160,17 +160,17 @@ export const entropySeries = {
       notions: [
         ["Entropie informationnelle", "Mesure définie sur une variable aléatoire et sa distribution."],
         ["Entropie thermodynamique/statistique", "Grandeur physique reliée à la description statistique d’un système et exprimée en J/K."],
-        ["Température de sampling", "Paramètre de décodage T qui transforme les logits zᵢ en softmax(zᵢ/T) ; elle règle la dispersion des probabilités, sans être une température thermodynamique."],
+        ["Température de sampling", "Paramètre de décodage T qui transforme les logits zᵢ en softmax(zᵢ/τ) ; elle règle la dispersion des probabilités, sans être une température thermodynamique."],
         ["Entropie prédictive", "Entropie d’une distribution conditionnelle sur les tokens possibles, pour un contexte et une tokenisation donnés."]
       ],
       relations: [
         ["Shannon", "H(X) = −Σᵢ pᵢ log pᵢ"],
         ["Gibbs physique", "S = −k_B Σᵢ pᵢ ln pᵢ"],
         ["Boltzmann", "S = k_B ln Ω, dans le cas équiprobable pertinent"],
-        ["LLM — distribution", "pᵢ(T) = softmax(zᵢ/T) ; l’entropie H(T|c) dépend alors du contexte, des logits et de la température de sampling."],
+        ["LLM — distribution", "pᵢ(τ) = softmax(zᵢ/τ) ; l’entropie H(X_next|c;τ) dépend du contexte, des logits et de la température de sampling τ."],
         ["Température physique", "pᵢ ∝ exp(−Eᵢ/(k_B T)) dans l’ensemble canonique : la température pondère les états selon leur énergie."]
       ],
-      example: "Pour des logits [4, 2, 0], diviser par une température T faible accentue les écarts après softmax ; lorsque T tend vers 0, la distribution se concentre sur le token au logit maximal (sauf égalité). Lorsque T augmente fortement, elle tend vers une distribution uniforme sur le vocabulaire fini. Le rôle mathématique rappelle celui de T dans les poids de Boltzmann, mais les logits ne sont pas des énergies physiques et la température de sampling n’est pas mesurée en kelvins.",
+      example: "Pour des logits [4, 2, 0], diviser par une température T faible accentue les écarts après softmax ; lorsque T tend vers 0, la distribution se concentre sur le token au logit maximal (sauf égalité). Lorsque τ augmente fortement, elle tend vers une distribution uniforme sur le vocabulaire fini. Le rôle mathématique rappelle celui de T dans les poids de Boltzmann, mais les logits ne sont pas des énergies physiques et la température de sampling n’est pas mesurée en kelvins.",
       distinctions: [
         "La température de sampling des LLMs est un paramètre algorithmique sans unité thermodynamique ; elle ne se mesure pas en kelvins.",
         "Une entropie prédictive faible ne garantit pas une sortie vraie ; une entropie élevée ne prouve pas que le modèle ignore la réponse.",
