@@ -11,13 +11,13 @@ description: "Une même série de demandes conduit à trois prévisions optimale
 > **À la fin** — Vous saurez relier une perte quadratique à la moyenne, une perte absolue à la médiane et une perte quantile à un quantile ; surtout, vous saurez expliquer pourquoi ce choix doit correspondre à la décision visée.
 
 <nav class="story-route" aria-label="Les quatre étapes du raisonnement">
-<a href="#meme-donnees"><span>01</span><strong>Mêmes données</strong></a>
+<a href="#quelle-question"><span>01</span><strong>La question</strong></a>
 <a href="#trois-pertes"><span>02</span><strong>Trois objectifs</strong></a>
 <a href="#decision"><span>03</span><strong>Une décision</strong></a>
 <a href="#generalisation"><span>04</span><strong>Généraliser</strong></a>
 </nav>
 
-## Une prévision, mais quelle question ?
+## Une prévision, mais quelle question ? {#quelle-question}
 
 Une équipe doit dimensionner une capacité quotidienne pour absorber une demande. Une capacité trop faible laisse des demandes sans réponse ; une capacité trop élevée mobilise des ressources inutilisées. Le bon niveau dépend donc de ce que coûte chaque erreur.
 
@@ -31,7 +31,7 @@ On commence volontairement par un modèle très simple : il prédit une valeur c
 
 Cet exemple est construit pour isoler le mécanisme. Cinq observations ne suffiraient évidemment pas à dimensionner une capacité réelle ni à estimer précisément une distribution de demande.
 
-## Trois pertes, trois prédictions optimales
+## Trois pertes, trois prédictions optimales {#trois-pertes}
 
 Une perte transforme l'écart entre une observation et une prédiction en une quantité à pénaliser. Le risque empirique est la moyenne de ces pertes sur les observations :
 
@@ -116,7 +116,7 @@ En effet, $F_n(0)=3/5=0{,}6$ et $F_n(10)=1$. Le seuil de 80 % n'est franchi qu'�
 
 Les trois résultats ne sont pas trois estimations concurrentes d'une même quantité. Ils répondent à trois objectifs différents. Il serait également trompeur de comparer directement les risques numériques 24, 4 et 1,2 : chaque perte définit sa propre échelle et sa propre priorité.
 
-## Le choix devient une décision de capacité
+## Le choix devient une décision de capacité {#decision}
 
 Revenons à l'équipe. Supposons qu'une unité de demande non satisfaite coûte quatre fois plus cher qu'une unité de capacité inutilisée. Notons $c_u=4$ le coût unitaire de sous-capacité et $c_o=1$ celui de surcapacité.
 
@@ -141,7 +141,7 @@ Sur notre série, comparons deux décisions extrêmes. Une capacité de 0 laisse
 
 Cette relation est un cas de décision sous perte asymétrique. Elle donne un sens métier au paramètre $\tau$ : ce n'est pas un réglage décoratif du modèle, mais une traduction des conséquences relatives des deux types d'erreur.
 
-## Ce que le modèle apprend — et ce qu'il n'apprend pas
+## Ce que le modèle apprend — et ce qu'il n'apprend pas {#generalisation}
 
 Dans cet exemple, le modèle est constant. Avec des variables explicatives $X$, la même logique s'applique conditionnellement à chaque profil :
 
