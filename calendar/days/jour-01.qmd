@@ -24,7 +24,7 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 <span class="story-question-mark" aria-hidden="true">?</span>
 <div>
 <strong>La question directrice</strong>
-<p>Si un indicateur s'améliore, la valeur que nous cherchons à améliorer progresse-t-elle nécessairement avec lui ?</p>
+<p>Avant de demander ce que montrent les données, savons-nous comment elles ont été produites — et ce qu'elles ne pouvaient pas enregistrer ?</p>
 </div>
 </div>
 
@@ -42,12 +42,12 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 
 ## L'idée en une minute
 
-Mettre le monde en données répond à un objectif pratique : rendre des observations comparables, agrégeables et utilisables pour décider. Pour y parvenir, on décontextualise, catégorise et mesure. Ces opérations facilitent le calcul, mais elles déterminent aussi ce qui devient visible — et ce qui disparaît.
+Mettre le monde en données répond à un objectif pratique : rendre des observations comparables, agrégeables et utilisables. Mais un jeu de données ne préexiste pas à sa collecte. Il dépend d'un dispositif, d'une population accessible, d'une période, de règles d'enregistrement, de nettoyage et d'exclusion. Décontextualiser, catégoriser et mesurer rendent les observations calculables ; ces opérations déterminent aussi ce qui devient visible — et ce qui reste hors champ.
 
 <div class="story-insight">
 <div class="insight-pair">
 <div><strong class="insight-positive">Finalité</strong><p>Comparer des situations, agréger des observations et coordonner des décisions.</p></div>
-<div><strong class="insight-positive">Opérations</strong><p><strong>Décontextualiser</strong>, <strong>catégoriser</strong> et <strong>mesurer</strong> pour produire des données calculables.</p></div>
+<div><strong class="insight-positive">Opérations</strong><p>Définir un dispositif et une population, enregistrer, nettoyer, sélectionner, catégoriser et mesurer.</p></div>
 <div><strong class="insight-bad">Contrepartie</strong><p>Le contexte se réduit, certaines différences disparaissent et les métriques ne retiennent qu'une partie de la valeur visée.</p></div>
 <div><strong class="insight-bad">Rétroaction</strong><p>Quand une métrique guide l'action, les comportements peuvent à leur tour modifier ce qui sera mesuré.</p></div>
 </div>
@@ -55,15 +55,17 @@ Mettre le monde en données répond à un objectif pratique : rendre des observa
 
 Cette grille est une synthèse pédagogique des mécanismes décrits par Nguyen, et non une taxonomie formelle proposée telle quelle par l'auteur.
 
-## Que révèle un temps de présence ? {#exemple-engagement}
+## Comment un parcours devient-il une donnée ? {#exemple-engagement}
 
-Pour étudier la fréquentation du Louvre, Yoshimura, Krebs et Ratti ont exploité les signaux de capteurs Bluetooth installés dans l'aile Denon. En reliant les détections successives, ils reconstituent des parcours et estiment le temps passé par les visiteurs dans différentes zones du musée. Leur objectif est notamment de comprendre comment la densité de visiteurs influe sur leur présence : la fréquentation peut rendre un espace attractif, mais une foule trop importante finit aussi par décourager les visiteurs d'y entrer ou d'y rester. Ces observations alimentent des simulations de circulation dans le musée.
+L'étude de Yoshimura, Krebs et Ratti sur les visiteurs du Louvre permet d'observer la fabrication d'un jeu de données à partir d'un phénomène difficile à mesurer directement : les déplacements dans un musée. Entre avril et août 2010, les chercheurs ont installé huit capteurs Bluetooth dans l'aile Denon, répartis sur plusieurs niveaux. Leur emplacement n'était pas déterminé uniquement par le protocole scientifique : les contraintes administratives, techniques et de sécurité du musée, ainsi que les zones inaccessibles au public, limitaient les lieux où les capteurs pouvaient être posés.
 
-Ce résultat montre ce que la mesure rend possible : repérer des régularités dans les déplacements et étudier les effets de l'affluence à l'échelle d'un bâtiment. Mais que signifie, au juste, un temps de présence élevé ?
+Le dispositif n'enregistre pas directement des visiteurs. Il détecte les signaux des téléphones dont le Bluetooth est activé et rend l'appareil détectable. Pour chaque appareil repéré, un capteur horodate le début et la fin de la détection. Les chercheurs transforment ensuite ces événements en durées de présence par zone ; en reliant les détections d'un même appareil entre plusieurs capteurs, ils reconstruisent des séquences de déplacement. L'identifiant de l'appareil est remplacé par une empreinte cryptographique. **L'unité effectivement suivie est donc un appareil détectable, utilisé comme approximation d'un visiteur** — ce qui suppose notamment qu'un appareil corresponde à une personne et que cette personne le garde avec elle.
 
-Imaginons un visiteur devant la Joconde. S'attarde-t-il parce qu'il admire la peinture, parce que sa célébrité rend la rencontre incontournable, parce qu'il cherche à prendre une photographie ou simplement parce que la foule ralentit sa progression ? Ces explications sont très différentes, mais peuvent produire une même durée observée. **Le temps passé dans une zone ne permet pas, à lui seul, de distinguer l'intérêt artistique de l'aura médiatique, ni même de savoir si le visiteur regarde effectivement l'œuvre.** La Joconde illustre ici une limite de l'interprétation ; l'étude ne mesure pas l'appréciation des œuvres.
+La constitution du jeu de données comporte ensuite des décisions moins visibles. Les capteurs n'ont pas tous fonctionné pendant les mêmes périodes ; les chercheurs ont nettoyé les enregistrements pour corriger les incohérences, puis retenu 80 693 appareils uniques pour l'analyse. Ils ont aussi écarté deux zones de certaines analyses : l'une correspondait à l'espace de vente des billets, où l'attente allongeait artificiellement la durée de présence ; l'autre se trouvait près de l'escalier de la Victoire de Samothrace, utilisé aussi comme lieu de repos. Ces observations étaient réelles, mais elles ne décrivaient pas le même type d'expérience que les autres zones. Les exclure rendait certaines comparaisons plus cohérentes ; cela modifiait aussi le périmètre des résultats.
 
-Les auteurs estiment par ailleurs qu'environ 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone. Cette faible couverture invite à la prudence sur la représentativité des parcours observés. Mais ce problème est distinct du précédent : même si tous les visiteurs étaient détectés, les capteurs ne révéleraient toujours ni leurs motivations, ni leurs émotions, ni leur jugement esthétique.
+Enfin, en comparant les appareils détectés aux ventes de billets, les auteurs estiment qu'environ 8,2 % des visiteurs avaient activé le Bluetooth. Ce taux renseigne la couverture du dispositif, pas la représentativité de l'échantillon : les visiteurs équipés d'un téléphone détectable peuvent différer des autres. Le dispositif ne voit ni les personnes sans appareil détectable, ni les visiteurs qui désactivent le Bluetooth, et il ne permet pas de savoir si une personne regarde une œuvre, attend quelqu'un ou traverse simplement la salle.
+
+Le cas est instructif parce que chaque étape transforme le matériau disponible : **un phénomène devient un signal, les signaux deviennent des événements horodatés, les événements sont reliés en trajectoires, puis certaines observations sont nettoyées ou exclues avant l'analyse.** Les résultats dépendent donc autant de ce protocole et de ses limites que des calculs effectués ensuite.
 
 <figure class="story-hero" aria-label="Contraste entre la valeur visée et la mesure utilisée">
 <div class="story-hero-top">
