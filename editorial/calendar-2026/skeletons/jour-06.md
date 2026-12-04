@@ -72,7 +72,7 @@ L'article ne doit pas s'arrêter à la morale « corrélation n'est pas causalit
 **Frontières à préserver :**
 - J02 traite du mécanisme de sélection des unités et de la population représentée ; J06 traite de la composition des groupes comparés et de l'inversion sous agrégation.
 - J17 traite du choix et de l'interprétation des métriques de classification ; J06 traite du raisonnement causal derrière une comparaison.
-- Ne pas transformer J06 en catalogue de biais causaux. En revanche, la question « contrôler davantage peut-il empirer l'analyse ? » exige trois rôles distincts illustrés par des graphes minimaux : confondeur (ajustement utile sous hypothèses), médiateur (ajustement qui change l'effet visé) et collider (ajustement qui ouvre un chemin non causal).
+- Ne pas transformer J06 en catalogue de biais causaux. Le confondeur suffit à expliquer l'inversion et à introduire les conditions d'un ajustement défendable. Signaler brièvement que toutes les variables associées au traitement ne doivent pas être ajustées ; réserver les démonstrations sur médiateurs et colliders à un contenu dédié.
 
 ## 4. Expérience centrale : reconstruire l'inversion
 
@@ -163,8 +163,6 @@ Ces renvois sont facultatifs. L'article doit définir lui-même les termes néce
 - **Simpson (1951)** — E. H. Simpson, “The Interpretation of Interaction in Contingency Tables”, *Journal of the Royal Statistical Society: Series B*, 13(2), 238–241. DOI : https://doi.org/10.1111/j.2517-6161.1951.tb00088.x ; notice éditeur : https://academic.oup.com/jrsssb/article/13/2/238/7026675. Cette contribution historique traite de l’interprétation de l’interaction dans les tableaux de contingence 2×2×2 et met en garde contre une lecture mécanique des tableaux conditionnels. Ne pas lui attribuer seule la définition pédagogique moderne du « paradoxe de Simpson », ni l’exemple numérique construit ici.
 
 - **Hernán & Robins (2020)** — *Causal Inference: What If*, version PDF consultée du 2 janvier 2024 : https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/01/hernanrobins_WhatIf_2jan24.pdf ; page officielle : https://miguelhernan.org/whatifbook. Localisateurs imprimés : §2.3 « Standardization », pp. 19–20, pour la moyenne des risques conditionnels selon la distribution de la population cible ; §§3.1–3.4, pp. 27–33, pour les conditions d’identification, l’échangeabilité, la positivité et la cohérence. Utiliser ces sections pour qualifier les limites de l’interprétation causale ; la standardisation descriptive ne suffit pas à elle seule à identifier un effet.
-
-- **Greenland, Pearl & Robins (1999)** — “Causal Diagrams for Epidemiologic Research”, *Epidemiology*, 10(1), 37–48. DOI : https://doi.org/10.1097/00001648-199901000-00008 ; PMID : https://pubmed.ncbi.nlm.nih.gov/9888278/ ; copie consultable : https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/7/36891/files/2020/01/Greenland-Pearl-and-Robins-1999.pdf. Localisateurs utiles : pp. 40–43 sur chemins ouverts, causes communes et ajustement ; p. 43, figure 6 et texte associé, pour l’ajustement sur un effet commun/collider. Cette source soutient le raisonnement par DAG et la réserve contre l’ajustement automatique.
 
 Pour la rédaction, associer chaque affirmation à un localisateur précis et vérifier le contexte dans le texte intégral. L’exemple numérique construit ne doit pas être attribué à une source externe.
 
