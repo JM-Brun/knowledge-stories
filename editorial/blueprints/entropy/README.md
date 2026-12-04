@@ -16,13 +16,13 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 - Entropie de Shannon → Changer d’échelle : les identités conditionnelles et l'information mutuelle s'appuient sur les notions de surprise et d'entropie.
 - Entropie de Gibbs → Changer d’échelle : contexte physique pour discuter des descriptions fines et agrégées.
 - Shannon + Gibbs + changement d’échelle → Comparaison physique/LLM : la synthèse exige de distinguer objets probabilisés, conventions et interprétations.
-- J05 → 05 : ressource connexe, non-prérequis ; ne pas réexpliquer l'entropie prédictive de classes et l'information mutuelle entre modèle et prédiction.
-- J13 → 02 : renvoi applicatif seulement ; J13 conserve l'impureté des arbres.
-- LLM Lab → 05 : approfondissement technique ; les pages LLM restent propriétaires des distributions de tokens, logits, softmax, NLL, cross-entropy, perplexité et décodage.
+- J05 → De la physique aux LLMs : ressource connexe, non-prérequis ; ne pas réexpliquer l'entropie prédictive de classes et l'information mutuelle entre modèle et prédiction.
+- J13 → Quantifier l’incertitude : renvoi applicatif seulement ; J13 conserve l'impureté des arbres.
+- LLM Lab → De la physique aux LLMs : approfondissement technique ; les pages LLM restent propriétaires des distributions de tokens, logits, softmax, NLL, cross-entropy, perplexité et décodage.
 
 ## 2. Matrice de couverture
 
-| Notion / objectif | 01 | 02 | 03 | 04 | 05 | Source de validation / frontière |
+| Notion / objectif | Boltzmann | Shannon | Gibbs | Agrégation | Physique / LLM | Source de validation / frontière |
 |---|---:|---:|---:|---:|---:|---|
 | Micro-état / macro-état | Principal | — | Réemploi | Réemploi | Rappel | Wiki #321 |
 | Multiplicité / dénombrement | Principal | — | Réemploi | — | Rappel | Wiki #321 |
@@ -45,16 +45,16 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 
 ## 3. Couverture des objectifs de sortie
 
-| Objectif global | Pages contributrices | Test de réussite |
+| Objectif global | Fiches contributrices | Test de réussite |
 |---|---|---|
-| Distinguer multiplicité et incertitude probabiliste | 01, 02, 05 | Expliquer pourquoi le comptage et l'espérance de surprise ne sont pas la même opération |
-| Calculer Shannon sur une variable discrète | 02, 04 | Refaire un calcul de H et d'information mutuelle |
-| Expliquer Boltzmann et le rôle des micro-états | 01, 03, 05 | Identifier les hypothèses et le cas équiprobable |
-| Lire Gibbs comme une distribution sur des états physiques | 03, 05 | Identifier p_i, l'ensemble et les contraintes |
-| Distinguer description statistique et thermodynamique | 03, 05 | Nommer les limites des claims physiques présentés |
-| Comprendre l'effet d'un changement de description | 04 | Construire marginale, conditionnelle et agrégation |
-| Situer l'entropie prédictive LLM sans confusion | 05 | Identifier la variable token et la condition sur le contexte |
-| Détecter les analogies abusives | 05 | Justifier au moins trois rejets ou restrictions d'analogie |
+| Distinguer multiplicité et incertitude probabiliste | Boltzmann, Shannon, Physique / LLM | Expliquer pourquoi le comptage et l'espérance de surprise ne sont pas la même opération |
+| Calculer Shannon sur une variable discrète | Shannon, Agrégation | Refaire un calcul de H et d'information mutuelle |
+| Expliquer Boltzmann et le rôle des micro-états | Boltzmann, Gibbs, Physique / LLM | Identifier les hypothèses et le cas équiprobable |
+| Lire Gibbs comme une distribution sur des états physiques | Gibbs, Physique / LLM | Identifier p_i, l'ensemble et les contraintes |
+| Distinguer description statistique et thermodynamique | Gibbs, Physique / LLM | Nommer les limites des claims physiques présentés |
+| Comprendre l'effet d'un changement de description | Agrégation | Construire marginale, conditionnelle et agrégation |
+| Situer l'entropie prédictive LLM sans confusion | Physique / LLM | Identifier la variable token et la condition sur le contexte |
+| Détecter les analogies abusives | Physique / LLM | Justifier au moins trois rejets ou restrictions d'analogie |
 
 ## 4. Points non couverts intentionnellement
 
