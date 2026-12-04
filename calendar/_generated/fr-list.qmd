@@ -1,6 +1,6 @@
 <div class="direct-access">
 <ol>
-<li><a href="days/jour-01.html">Ce que les chiffres ne savent pas voir</a> — Décontextualisation, classification, objectivité mécanique et capture de valeur : ce que les indicateurs laissent hors champ.</li>
+<li><a href="days/jour-01.html">Ce que les chiffres ne savent pas voir</a> — Comment les dispositifs de collecte, les règles de sélection et les transformations déterminent ce qu&#39;un jeu de données rend observable.</li>
 <li><a href="days/jour-02.html">50 000 réponses valent-elles mieux que 1 000 ?</a> — Population, échantillonnage et biais de sélection.</li>
 <li><a href="days/jour-03.html">Quatre jeux, une même droite</a> — Quartette d’Anscombe : des données différentes peuvent partager les mêmes statistiques et la même droite de régression.</li>
 <li><a href="days/jour-04.html">Quand la covariance change-t-elle la variance d&#39;une somme ?</a> — Moments, covariance et dépendance.</li>
