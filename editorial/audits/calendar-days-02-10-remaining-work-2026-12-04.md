@@ -100,15 +100,21 @@ Chaque journée doit passer les contrôles suivants avant d'être annoncée comm
 8. **Qualité de lecture** : durée réelle de 7 à 20 minutes, hiérarchie claire, pas de remplissage ni de commentaires évidents.
 9. **Qualité technique** : build Quarto, liens, ancres, formules, figures, responsive, clavier, textes alternatifs et lecteur d'écran vérifiés.
 
-## Séquence d'exécution restante
+## Suivi opérationnel
 
-- [ ] J06 : rédiger l'article à partir du squelette, puis contrôler citations, figures et atelier.
-- [ ] J07 : figer un script de reproduction des chiffres, vérifier les références, puis rédiger.
-- [ ] J09 : mettre à jour l'audit historique pour le jeu numérique retenu, puis rédiger.
-- [ ] J05 : réviser l'exemple narratif et la distinction des incertitudes.
-- [ ] J02–J04 : terminer les relectures novice et les contrôles de rendu/accessibilité déjà listés dans leurs audits.
-- [ ] J08 et J10 : vérifier les sources et localisateurs, rédiger, puis contrôler le rendu.
-- [ ] Pour chaque page : vérifier que les tests automatisés contrôlent le contenu réellement présent sans figer inutilement la formulation éditoriale.
+Les tâches restent dans leurs issues propriétaires ; cet audit n'est pas un backlog parallèle :
+
+- J02 : [#154](https://github.com/JM-Brun/knowledge-stories/issues/154)
+- J03 : [#155](https://github.com/JM-Brun/knowledge-stories/issues/155)
+- J04 : [#156](https://github.com/JM-Brun/knowledge-stories/issues/156)
+- J05 : [#157](https://github.com/JM-Brun/knowledge-stories/issues/157)
+- J06 : [#158](https://github.com/JM-Brun/knowledge-stories/issues/158)
+- J07 : [#159](https://github.com/JM-Brun/knowledge-stories/issues/159)
+- J08 : [#160](https://github.com/JM-Brun/knowledge-stories/issues/160)
+- J09 : [#161](https://github.com/JM-Brun/knowledge-stories/issues/161)
+- J10 : [#162](https://github.com/JM-Brun/knowledge-stories/issues/162)
+
+L'ordre de traitement proposé dans cet audit est une recommandation éditoriale, pas un statut de tâche. Toute modification du périmètre ou de la priorité doit être enregistrée dans l'issue concernée. Les audits ciblés restent des preuves datées et ne se substituent pas aux issues.
 
 ## Ce que cet audit ne prétend pas avoir fait
 
