@@ -72,7 +72,7 @@ L'article ne doit pas s'arrêter à la morale « corrélation n'est pas causalit
 **Frontières à préserver :**
 - J02 traite du mécanisme de sélection des unités et de la population représentée ; J06 traite de la composition des groupes comparés et de l'inversion sous agrégation.
 - J17 traite du choix et de l'interprétation des métriques de classification ; J06 traite du raisonnement causal derrière une comparaison.
-- Ne pas transformer J06 en catalogue de biais causaux. En revanche, la question « contrôler davantage peut-il empirer l'analyse ? » exige trois rôles distincts illustrés par des graphes minimaux : confondeur (ajustement utile sous hypothèses), médiateur (ajustement qui change l'effet visé) et collider (ajustement qui ouvre un chemin non causal).
+- Ne pas transformer J06 en catalogue de biais causaux. Le confondeur suffit à expliquer l'inversion et à introduire les conditions d'un ajustement défendable. Signaler brièvement que toutes les variables associées au traitement ne doivent pas être ajustées ; réserver les démonstrations sur médiateurs et colliders à un contenu dédié.
 
 ## 4. Expérience centrale : reconstruire l'inversion
 
@@ -103,30 +103,23 @@ La comparaison s'inverse à nouveau : A est meilleur sous cette composition comm
 
 Ne pas présenter les taux construits comme des preuves de l'efficacité réelle d'un traitement. Leur rôle est de révéler le mécanisme arithmétique de l'inversion.
 
-## 5. Graphe causal : quand ajuster aide, change la question ou nuit
+## 5. Graphe causal : pourquoi la comparaison brute est trompeuse
 
-Le premier graphe représente un **confondeur** : le niveau de risque ($Z$) influence à la fois le choix du traitement ($X$) et le résultat ($Y$), tandis que le traitement peut lui aussi influencer le résultat.
+Le niveau de risque ($Z$) influence à la fois le choix du traitement ($X$) et la probabilité de guérison ($Y$). Le traitement peut lui aussi influencer le résultat :
 
 $$
 Z \rightarrow X,\qquad Z \rightarrow Y,\qquad X \rightarrow Y.
 $$
 
-Le chemin arrière $X \leftarrow Z \rightarrow Y$ crée une association entre traitement et résultat qui ne passe pas par le traitement. Comparer les taux bruts mélange donc l'association recherchée et les différences de pronostic. Ajuster sur $Z$ peut fermer ce chemin et rendre la comparaison plus pertinente **si** $Z$ suffit à contrôler les causes communes pertinentes, si chaque traitement est possible dans chaque strate (positivité), et si traitement, résultat et population cible sont correctement définis.
+Le chemin $X \leftarrow Z \rightarrow Y$ est un chemin de confusion : les patients ne reçoivent pas les traitements au hasard, et leur pronostic influence à la fois le traitement reçu et l'issue. La comparaison brute mélange donc deux choses : l'écart associé au traitement et l'écart de risque entre les groupes.
 
-Mais toutes les variables associées au traitement ne doivent pas être ajustées. Deux graphes courts doivent faire apparaître pourquoi :
+Comparer les traitements à niveau de risque identique, ou standardiser sur une même distribution de risque, neutralise cette différence de composition **dans la mesure où le risque est correctement mesuré et où les deux traitements sont représentés dans chaque strate**. C'est précisément ce que montre l'exemple numérique.
 
-- **Médiateur :** $X \rightarrow M \rightarrow Y$. Si l'on cherche l'effet total de $X$ sur $Y$, ajuster sur $M$ bloque le chemin qui transmet une partie de cet effet. On ne répond plus à la même question : on cherche au mieux un effet direct, sous des hypothèses supplémentaires. Le médiateur est une conséquence du traitement, pas un confondeur préexistant.
-- **Collider :** $X \rightarrow C \leftarrow Y$. Si $C$ est un effet commun de $X$ et de $Y$, conditionner sur $C$ peut ouvrir une association entre ses deux causes, même lorsque celles-ci sont indépendantes dans la population.
+Cette correction descriptive ne suffit toutefois pas à établir un effet causal. Il faut notamment que les facteurs de confusion pertinents aient été mesurés et correctement pris en compte (échangeabilité conditionnelle), que chaque traitement puisse être observé dans les strates de la population cible (positivité), et que le traitement et le résultat soient définis sans ambiguïté (cohérence).
 
-Un contre-exemple calculable rend ce second piège concret : supposons que $X$ et $Y$ soient deux variables binaires indépendantes, chacune de probabilité $1/2$, et que $C=1$ dès que $X=1$ **ou** $Y=1$. Dans la population, $P(Y=1\mid X=1)=P(Y=1\mid X=0)=1/2$. Parmi les seuls individus tels que $C=1$, en revanche,
-$$
-P(Y=1\mid X=1,C=1)=1/2,\qquad
-P(Y=1\mid X=0,C=1)=1.
-$$
-Conditionner sur le collider a donc créé une association négative entre deux variables qui étaient indépendantes.
+**La leçon n'est donc pas « ajuster sur tout ».** Une variable associée au traitement n'est pas nécessairement un facteur de confusion : elle peut être une conséquence du traitement ou un effet commun de plusieurs variables. L'ajuster peut alors changer la quantité estimée, voire créer un biais. Le choix des variables d'ajustement doit être justifié par leur rôle causal et leur ordre temporel, pas par une sélection automatique de colonnes.
 
-**Point critique :** le paradoxe de Simpson décrit une inversion sous agrégation ; il ne révèle pas automatiquement la bonne variable d'ajustement. La stratification est une opération descriptive. Son interprétation causale dépend du graphe, de l'ordre temporel et des hypothèses d'identification. Ne jamais transformer « contrôler toutes les variables disponibles » en règle universelle.
-
+Le paradoxe de Simpson révèle qu'une agrégation peut inverser une comparaison ; il ne désigne pas, à lui seul, la bonne analyse causale.
 ## 6. Contribution pour un data scientist
 
 Le lecteur doit repartir avec un diagnostic réutilisable pour les comparaisons de modèles, de traitements, de produits ou de populations :
@@ -170,8 +163,6 @@ Ces renvois sont facultatifs. L'article doit définir lui-même les termes néce
 - **Simpson (1951)** — E. H. Simpson, “The Interpretation of Interaction in Contingency Tables”, *Journal of the Royal Statistical Society: Series B*, 13(2), 238–241. DOI : https://doi.org/10.1111/j.2517-6161.1951.tb00088.x ; notice éditeur : https://academic.oup.com/jrsssb/article/13/2/238/7026675. Cette contribution historique traite de l’interprétation de l’interaction dans les tableaux de contingence 2×2×2 et met en garde contre une lecture mécanique des tableaux conditionnels. Ne pas lui attribuer seule la définition pédagogique moderne du « paradoxe de Simpson », ni l’exemple numérique construit ici.
 
 - **Hernán & Robins (2020)** — *Causal Inference: What If*, version PDF consultée du 2 janvier 2024 : https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/01/hernanrobins_WhatIf_2jan24.pdf ; page officielle : https://miguelhernan.org/whatifbook. Localisateurs imprimés : §2.3 « Standardization », pp. 19–20, pour la moyenne des risques conditionnels selon la distribution de la population cible ; §§3.1–3.4, pp. 27–33, pour les conditions d’identification, l’échangeabilité, la positivité et la cohérence. Utiliser ces sections pour qualifier les limites de l’interprétation causale ; la standardisation descriptive ne suffit pas à elle seule à identifier un effet.
-
-- **Greenland, Pearl & Robins (1999)** — “Causal Diagrams for Epidemiologic Research”, *Epidemiology*, 10(1), 37–48. DOI : https://doi.org/10.1097/00001648-199901000-00008 ; PMID : https://pubmed.ncbi.nlm.nih.gov/9888278/ ; copie consultable : https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/7/36891/files/2020/01/Greenland-Pearl-and-Robins-1999.pdf. Localisateurs utiles : pp. 40–43 sur chemins ouverts, causes communes et ajustement ; p. 43, figure 6 et texte associé, pour l’ajustement sur un effet commun/collider. Cette source soutient le raisonnement par DAG et la réserve contre l’ajustement automatique.
 
 Pour la rédaction, associer chaque affirmation à un localisateur précis et vérifier le contexte dans le texte intégral. L’exemple numérique construit ne doit pas être attribué à une source externe.
 
