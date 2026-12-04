@@ -57,47 +57,38 @@ La décontextualisation, la catégorisation et la mesure sont donc des **moyens*
 
 ## Que révèle un temps de présence ? {#exemple-engagement}
 
-L'étude de Yoshimura, Krebs et Ratti utilise huit capteurs Bluetooth dans l'aile Denon du Louvre. Les appareils détectés servent à estimer les déplacements et les temps de présence des visiteurs ; ils ne permettent pas d'identifier directement une personne ni de savoir ce qu'elle regarde. Une présence prolongée près de la Victoire de Samothrace peut correspondre à l'observation de la sculpture, mais aussi à une pause sur les marches voisines. Près du guichet, elle peut simplement traduire une attente. **La durée décrit donc une présence dans une zone, pas l'attention portée à l'œuvre ni son appréciation esthétique.** ([Yoshimura, Krebs & Ratti](https://doi.org/10.1109/MPRV.2017.33)).
+Comment savoir si un musée attire ses visiteurs, et ce qui les retient dans une salle ? Les observations directes et les questionnaires apportent des éléments de réponse, mais ils couvrent difficilement les déplacements de milliers de personnes. Yoshimura, Krebs et Ratti ont exploré une autre voie : pendant 24 jours, sept capteurs Bluetooth ont été déployés le long d'un parcours de l'aile Denon du Louvre pour enregistrer les passages d'appareils détectables et leurs horaires. Les journaux de deux capteurs ont ensuite été écartés en raison d'un défaut de synchronisation. Ces traces permettent de reconstituer des séquences de visite et d'estimer des durées de présence dans plusieurs zones du musée — pas de suivre le regard de chaque visiteur devant chaque tableau.
 
-Cette collecte ne concernait en outre qu'une fraction des visiteurs : les auteurs estiment qu'environ 8,2 % avaient activé le Bluetooth sur leur téléphone. Cette sélection limite la représentativité des observations. Deux limites doivent ainsi être distinguées : les appareils détectables ne représentent pas nécessairement tous les visiteurs, et la durée détectée ne renseigne pas sur leur expérience. Entretiens et questionnaires pourraient éclairer leurs attentes ou leur satisfaction, mais ces dimensions ne sont pas contenues dans les signaux Bluetooth.
+L'étude cherche notamment à comprendre comment la densité de visiteurs dans un espace influence le temps qu'on y passe. Le résultat est plus subtil qu'une simple relation entre fréquentation et attractivité : une présence plus importante peut d'abord attirer d'autres visiteurs, mais, lorsque l'espace devient trop encombré, produire l'effet inverse. La foule finit alors par dissuader certains visiteurs de rester, voire d'entrer. Les auteurs exploitent ces régularités pour alimenter des simulations de circulation dans le musée. La mesure comportementale devient ainsi utile à une question concrète de gestion des flux.
 
-<figure class="coverage-figure" aria-label="Environ 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone, selon l'estimation des auteurs">
-<div class="coverage-stat">
-<strong class="coverage-value">8,2<span>%</span></strong>
-<div class="coverage-copy">
-<strong>Visiteurs potentiellement détectables</strong>
-<span>Estimation fondée sur la comparaison avec les ventes de billets</span>
-</div>
-</div>
-<div class="coverage-scale" role="img" aria-label="Une barre représentant 8,2 % sur une échelle de 0 à 100 %">
-<span></span>
-</div>
-<div class="coverage-scale-labels"><span>0 %</span><span>100 % des visiteurs</span></div>
-<figcaption>Cette estimation indique la faible couverture du dispositif, pas la représentativité des visiteurs détectés. Elle ne permet pas de décrire les caractéristiques des 8,2 % observés.</figcaption>
-</figure>
+Mais revenons à une question que les capteurs ne peuvent pas trancher. Si un visiteur reste longtemps devant la Joconde, est-ce parce qu'il apprécie particulièrement sa composition et sa technique ? Parce qu'il connaît sa réputation et veut voir l'œuvre la plus célèbre du Louvre ? Parce qu'il cherche un angle pour prendre une photographie, ou parce que la foule ralentit simplement son passage ? Ces explications peuvent produire une durée de présence similaire. L'aura médiatique de l'œuvre, l'intérêt artistique, les attentes du visiteur et les contraintes de circulation ne sont pas la même chose.
+
+La durée observée peut donc être un indice utile du comportement dans le musée, mais elle ne mesure directement ni l'attention, ni l'émotion, ni la qualité artistique. **Le capteur enregistre une présence dans une zone ; il ne sait pas ce que la personne regarde, ce qu'elle en pense, ni pourquoi elle s'attarde.** L'exemple de la Joconde est ici une illustration de cette limite d'interprétation, pas un résultat spécifique de l'étude.
+
+La couverture du dispositif impose une autre précaution. Les auteurs estiment qu'environ 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone. En rapprochant les parcours détectés des ventes de billets, ils extrapolent les séquences de visite et les durées de présence à l'ensemble des visiteurs, puis utilisent ces estimations dans leurs simulations. Le chiffre de 8,2 % renseigne donc sur la faible part des visiteurs directement détectables ; il ne dit pas, à lui seul, si les comportements observés sont représentatifs. Et même une couverture parfaite n'aurait pas révélé les motivations des visiteurs : **augmenter le nombre de traces ne transforme pas une mesure de présence en mesure d'appréciation.**
 
 <figure class="story-hero" aria-label="Contraste entre la valeur visée et la mesure utilisée">
 <div class="story-hero-top">
-<span class="eyebrow">LE PREMIER DÉCALAGE</span>
+<span class="eyebrow">LE DÉCALAGE À RETENIR</span>
 <span class="status-pill">Proxy ≠ valeur</span>
 </div>
 <div class="story-hero-grid">
 <div class="story-building">
-<span class="building-label">CE QUE L'ON VEUT APPROCHER</span>
-<strong>Qualité de l'expérience de visite</strong>
-<span class="sensor-tag">Attention · compréhension · intérêt · appréciation</span>
+<span class="building-label">CE QUE L'ON VOUDRAIT COMPRENDRE</span>
+<strong>L'expérience devant une œuvre</strong>
+<span class="sensor-tag">Attention · intérêt · émotion · appréciation</span>
 </div>
 <div class="story-building flagged">
-<span class="building-label">CE QUE L'ON OBSERVE</span>
-<strong>Durée</strong>
-<span class="sensor-tag">Temps de présence ou d'écoute</span>
+<span class="building-label">CE QUE LE DISPOSITIF OBSERVE</span>
+<strong>Durée de présence</strong>
+<span class="sensor-tag">Passage et temps dans une zone équipée</span>
 </div>
 </div>
 <div class="story-hero-verdict">
 <span>≠</span>
-<span>Une mesure comportementale peut renseigner une dimension de la valeur sans la définir.</span>
+<span>Une mesure comportementale renseigne une dimension du phénomène sans en révéler, à elle seule, le sens.</span>
 </div>
-<figcaption>La durée est un comportement observable, pas une mesure directe de la qualité de l'expérience.</figcaption>
+<figcaption>Les capteurs documentent des parcours et des durées ; ils ne mesurent pas directement l'expérience esthétique.</figcaption>
 </figure>
 
 ## Pourquoi mettre le monde en données ? {#donnees-portables}
