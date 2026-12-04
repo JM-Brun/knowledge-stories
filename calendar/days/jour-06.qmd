@@ -30,7 +30,7 @@ Considérons un exemple clinique entièrement construit. Une équipe compare deu
 
 Mais cette comparaison agrège des patients dont le pronostic initial n'est pas réparti de la même façon entre les traitements. Avant de conclure, il faut ouvrir les groupes.
 
-*Les nombres qui suivent sont construits pour illustrer le mécanisme statistique. Ils ne proviennent ni d'un essai clinique ni d'une étude d'efficacité.*
+
 
 ## À risque identique, le classement s'inverse {#decomposer}
 
