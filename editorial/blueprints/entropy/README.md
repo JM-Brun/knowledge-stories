@@ -4,7 +4,7 @@
 
 ## 1. Identifiants éditoriaux et carte de dépendances
 
-Les numéros éventuels sont des métadonnées d’ordre, jamais des titres ni des identifiants visibles. Les articles et ancres utilisent des noms sémantiques :
+Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancres et noms de fichiers sont sémantiques. Les articles et ancres utilisent des noms sémantiques :
 
 - `configurations-entropie-boltzmann` — Des configurations à l’entropie de Boltzmann
 - `incertitude-entropie-shannon` — Quantifier l’incertitude : l’entropie de Shannon
@@ -75,4 +75,4 @@ Les numéros éventuels sont des métadonnées d’ordre, jamais des titres ni d
 
 ## 6. Garde-fou sur la température et le passage à l’échelle
 
-La page Gibbs doit expliquer la température thermodynamique dans l’ensemble canonique : `pᵢ = exp(−Eᵢ/(k_B T))/Z` et `1/T = (∂S/∂U)ᵥ,ₙ` à l’équilibre. La page comparative peut rapprocher cette pondération de `softmax(logits/T)` dans un LLM, en précisant que la température de sampling est algorithmique, sans unité kelvin, et que les logits ne sont pas des énergies physiques. Ne pas présenter la température comme une explication des lois de scaling des LLMs ni confondre limite thermodynamique et scaling des modèles.
+La page « De la probabilité à la température : l’entropie de Gibbs » doit expliquer la température thermodynamique dans l’ensemble canonique : `pᵢ = exp(−Eᵢ/(k_B T))/Z` et `1/T = (∂S/∂U)ᵥ,ₙ` à l’équilibre. La page « De la physique aux LLMs : comparer sans confondre » peut rapprocher cette pondération de `softmax(logits/T)` dans un LLM, en précisant que la température de sampling est algorithmique, sans unité kelvin, et que les logits ne sont pas des énergies physiques. Ne pas présenter la température comme une explication des lois de scaling des LLMs ni confondre limite thermodynamique et scaling des modèles.
