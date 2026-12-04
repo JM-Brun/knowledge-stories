@@ -5,7 +5,7 @@
 ## Rôle
 - **Question :** quand deux domaines utilisent-ils une expression mathématique apparentée, et pourquoi cela ne signifie-t-il pas qu'ils mesurent la même chose ?
 - **Promesse :** comparer les entropies de Shannon, Boltzmann et Gibbs, puis comprendre le parallèle limité entre température thermodynamique et température de sampling τ des LLMs.
-- **Public :** pages 02 et 03 recommandées ; définitions rappelées brièvement.
+- **Public :** fiches « Quantifier l’incertitude : l’entropie de Shannon » et « De la probabilité à la température : l’entropie de Gibbs » recommandées ; définitions rappelées brièvement.
 - **Durée :** 8–12 min.
 
 ## Objectifs observables
