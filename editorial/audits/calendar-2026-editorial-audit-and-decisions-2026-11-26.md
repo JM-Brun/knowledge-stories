@@ -517,3 +517,116 @@ Les issues [#154](https://github.com/JM-Brun/knowledge-stories/issues/154), [#15
 - `calendar-2026-article-quality-review-2026-11-25.md` est un diagnostic antérieur ; conserver ses critères non repris comme provenance, mais ne pas créer de tâches à partir de ses cases ouvertes sans comparaison avec les articles et issues actuels.
 
 **Règle de pilotage :** une seule issue propriétaire par contrôle opérationnel ; les audits gardent les preuves, hypothèses, limites et décisions datées. Ne pas recopier des checklists entières dans ce rapport ni créer des workflows CI par journée.
+
+
+## Réévaluation éditoriale des dossiers courants — 4 décembre 2026
+
+### Périmètre et méthode
+
+Cette mise à jour réconcilie les décisions antérieures avec l'état réellement présent dans le dépôt au 4 décembre 2026. Elle ne crée pas un second audit concurrent.
+
+- La source de statut est `calendar/data/calendar-2026.json` : J01–J05 sont publiées ; J06–J24 sont au statut `outline` et renvoient vers leurs squelettes.
+- Les dossiers examinés sont `editorial/calendar-2026/skeletons/jour-06.md` à `jour-24.md`.
+- Les audits individuels et contrôles déjà consignés pour J01–J08 restent la provenance des vérifications antérieures. Cette passe ne les transforme pas en validations définitives.
+- Une intention éditoriale, même bien construite, n'est pas une preuve de qualité d'article. Pour J06–J24, les verdicts ci-dessous évaluent le potentiel et le cadrage du squelette, pas un texte final, son rendu ou sa validation scientifique.
+- Les critères appliqués sont ceux de la charte : valeur conceptuelle, force narrative, transfert réel vers la Data Science, exactitude des hypothèses, contribution distinctive et frontières avec les autres journées.
+
+### Conclusion actualisée
+
+Le calendrier n'a pas besoin d'un remplacement massif de sujets. La plupart des thèmes sont pertinents et certains dossiers ont déjà une vraie question scientifique. Le problème principal est l'inégalité de maturité et, pour quelques journées, le risque de rester au niveau d'une présentation de méthode.
+
+La référence J01 ne doit pas être imitée par une accroche artificiellement philosophique. Ce qui doit être reproduit est son exigence : partir d'une question concrète, rendre visible une limite ou une tension réelle, construire la démonstration qui la révèle, puis donner au lecteur une compréhension réutilisable.
+
+La précédente réponse conversationnelle a classé certains sujets trop rapidement à partir des titres. Cette mise à jour corrige ce biais : J10, J14 et J19 ont des dispositifs plus solides que ne le laissait entendre une lecture des seuls titres ; J13 présente en revanche une incohérence précise entre son titre et son contenu.
+
+### Évaluation des journées J06–J24
+
+L'échelle est qualitative : **fort** signifie que la question et le mécanisme peuvent porter une enquête autonome ; **solide sous condition** signifie que le sujet est pertinent mais que sa contribution doit être rendue visible ; **à recadrer** signifie qu'un écart de promesse, un chevauchement ou une faiblesse de dispositif doit être résolu avant rédaction.
+
+| Jour | Contribution intellectuelle attendue | Diagnostic du dossier courant | Décision |
+|---|---|---|---|
+| J06 | Une inversion sous agrégation révèle le rôle des poids et oblige à distinguer comparaison descriptive et effet causal. | Dossier précis : tableau de contingence, standardisation et DAG. Bonne profondeur. Le paradoxe de Simpson ne prouve pas à lui seul la confusion ; les hypothèses d'identification doivent rester explicites. | **Conserver.** Maintenir le cadrage causal soigneux déjà établi ; limiter médiateur et collider à ce qui sert la question. |
+| J07 | Les prédictions peuvent être stables alors que l'attribution des coefficients ne l'est pas. | Très bonne tension entre ajustement prédictif et identifiabilité des paramètres ; expérience de colinéarité parfaite puis quasi-colinéarité. | **Conserver.** Faire de la distinction « prédire / attribuer / expliquer » la synthèse, sans glisser vers une interprétation causale. |
+| J08 | Une estimation ponctuelle ne constitue pas à elle seule une preuve contre une hypothèse. | Bonne transformation d'un exercice élémentaire en raisonnement sur vraisemblance, taille d'échantillon et test binomial. Les conventions du test bilatéral et la distinction p-value / probabilité du paramètre doivent être irréprochables. | **Conserver.** Réutiliser les contrôles numériques antérieurs ; stabiliser terminologie et convention avant rédaction. |
+| J09 | La perte choisie détermine la quantité statistique ciblée par le modèle. | Sujet conceptuellement fort : moyenne, médiane et quantile conditionnels. L'exemple asymétrique permet une découverte calculable. Risque de juxtaposer pertes, risques et coûts sans expliquer leurs niveaux respectifs. | **Conserver.** Faire dériver les minimisateurs ; séparer risque empirique, risque populationnel, métrique de compte rendu et décision métier. |
+| J10 | La géométrie de l'objectif impose des contraintes différentes selon les directions. | Démonstration progressive 1D puis quadratique anisotrope, valeurs propres et condition de stabilité. Transfert concret vers mise à l'échelle et préconditionnement. | **Conserver.** La hauteur vient de la géométrie et du conditionnement, pas d'une analogie de vallée seule. Encadrer les garanties au cas quadratique et aux hypothèses annoncées. |
+| J11 | Une erreur d'entraînement plus grande peut produire une meilleure généralisation. | Bonne question et expérience possible en faisant varier la pénalité. Le dossier reste assez générique sur la contribution et le transfert. | **Conserver sous condition.** Montrer concrètement ce que la contrainte empêche ; distinguer régularisation, sélection d'hyperparamètre et validation. |
+| J12 | Le réentraînement sur des échantillons différents révèle la variabilité d'un modèle. | Question mieux ciblée que le titre : comparer des distributions de prédictions issues de rééchantillonnages. Le titre peut faire croire qu'on oppose stabilité et précision de manière universelle. | **Conserver, préciser le titre.** Préférer une formulation centrée sur la variabilité des prédictions ou la sensibilité aux données. Distinguer stabilité, biais, variance, précision et robustesse hors distribution. |
+| J13 | Un arbre choisit localement une question de séparation selon un critère d'impureté. | Le contenu traite de CART, du gain de Gini et du caractère glouton du split. Le titre « Apprendre en posant des questions » peut évoquer l'apprentissage actif ou l'interrogation d'un oracle, ce qui n'est pas le sujet. | **Recadrer le titre avant rédaction.** Proposition : « Comment un arbre choisit-il sa première question ? ». Garder le piège du choix local non optimal globalement et la distinction importance de variable / causalité. |
+| J14 | Le boosting construit une fonction additive par corrections successives, et non par vote d'arbres indépendants. | Bonne progression baseline → résidus → apprenant correcteur → mise à jour. La généralisation de l'interprétation par résidus est dangereuse : elle dépend de la perte ; pour une perte générale, parler de pseudo-résidus / gradient négatif. | **Conserver.** Construire une itération numérique complète et expliciter le cas de perte quadratique avant de généraliser. |
+| J15 | Une évaluation n'a de sens qu'au regard de la population et du scénario de prédiction visés. | Bonne question méthodologique, avec choix de l'unité indépendante et du protocole. | **Conserver.** Organiser l'article autour de la cible de généralisation, pas d'un catalogue de splits. Préserver la frontière avec J23 (chronologie) et J16 (fuite). |
+| J16 | Un score excellent peut provenir d'une information indisponible au moment de la prédiction. | Très bon dispositif narratif et audit de pipeline. La fuite est présentée comme un défaut de protocole, pas seulement une erreur de code. | **Conserver.** Faire reconstituer la chronologie de disponibilité de chaque variable ; ne pas réduire l'article à une checklist de fuites. |
+| J17 | Une métrique peut être excellente tout en étant inutile pour la tâche réelle. | Exemple de classe à 99 % et baseline majoritaire efficace. Le dossier relie métriques, prévalence, seuil et coûts. | **Conserver.** Garder le centre sur l'évaluation de classification et la métrique ; renvoyer le calcul de décision optimale à J24. |
+| J18 | Une probabilité annoncée à 80 % doit correspondre à une fréquence observée proche de 80 % dans les conditions considérées. | Bonne distinction classement / calibration, avec pièges de calibration globale et par sous-groupe. Le diagramme de fiabilité peut donner une illusion de précision si l'incertitude des bins est ignorée. | **Conserver.** Montrer effectifs et incertitude par bin ; préciser que calibration parfaite ne garantit ni discrimination ni utilité décisionnelle. |
+| J19 | Une différence mesurée entre modèles doit être rapportée à son incertitude et à son intérêt pratique. | Le plan apparié observation par observation est pertinent et évite de traiter les scores comme indépendants. Le sujet est plus riche qu'un simple cours sur les intervalles. | **Conserver.** Définir l'unité statistique et le protocole de rééchantillonnage ; séparer significativité, taille d'effet et seuil d'intérêt pratique. |
+| J20 | Une amélioration observée après plusieurs changements ne permet pas d'attribuer le gain à l'un d'eux. | Très bon sujet sur la conception expérimentale et l'attribution. Le dossier reconnaît les interactions et les limites des ablations. | **Conserver en priorité.** Construire un exemple où l'ablation naïve donne une conclusion trompeuse ; distinguer effet isolé, interaction, stochasticité et budget expérimental. |
+| J21 | Une projection conserve ce qu'un critère privilégie, pas nécessairement ce qui est utile à une tâche. | Bonne porte d'entrée vers ACP, géométrie et perte d'information. La tension dépasse la technique si l'on montre qu'une forte variance expliquée ne garantit pas la pertinence prédictive. | **Conserver.** Faire de la question « quelle structure et pour quel usage ? » le fil directeur ; préciser les limites linéaires et dépendantes de l'échelle de l'ACP. |
+| J22 | Un algorithme peut produire des groupes sans que ceux-ci correspondent à des catégories naturelles. | Le dossier identifie correctement la dépendance à la représentation, à la distance et à l'initialisation, ainsi que l'absence de garantie d'une structure naturelle. | **Conserver en transformant l'angle.** Ne pas faire un tutoriel k-means. Faire varier représentation / échelle / distance et montrer que les groupes obtenus sont conditionnels aux choix de modélisation. |
+| J23 | Une prévision doit être évaluée avec les seules informations disponibles à son origine temporelle. | Le dossier est nuancé : un split aléatoire n'est pas universellement invalide ; il peut être inadapté à une cible de prévision à origine croissante. Bonne attention aux baselines et horizons. | **Conserver.** Centrer sur l'information disponible à la date de prévision et la cible d'évaluation ; distinguer dérive, dépendance, saisonnalité et fuite temporelle. |
+| J24 | Une bonne estimation probabiliste ne détermine pas seule l'action à entreprendre. | Très bonne conclusion conceptuelle : coûts attendus, seuils et contraintes. Le dossier peut faire le lien entre probabilité et décision sans confondre calibration et utilité. | **Conserver en priorité.** Construire un cas chiffré et une analyse de sensibilité ; traiter les contraintes de capacité comme une vraie contrainte d'allocation, pas comme un simple changement de seuil. |
+
+### Incohérences et frontières à résoudre
+
+#### J13 — titre et contenu ne désignent pas la même idée
+
+Le titre actuel peut être compris comme de l'apprentissage actif : un système choisit quelles observations faire annoter ou quelles questions poser. Or le squelette explique la sélection gloutonne d'un split dans un arbre de décision. Ce n'est pas une nuance de formulation, mais une ambiguïté sur le sujet enseigné.
+
+Décision recommandée : conserver le contenu CART et modifier le titre en « Comment un arbre choisit-il sa première question ? » (ou équivalent). Si l'intention était réellement l'apprentissage actif, il faudrait alors un autre dossier, un autre exemple et un autre objectif pédagogique ; ne pas mélanger les deux.
+
+#### J11 / J12 — complexité contrainte versus variabilité d'échantillonnage
+
+Les deux journées peuvent être complémentaires :
+- J11 : comment une contrainte explicite sur le modèle modifie l'ajustement et la généralisation ;
+- J12 : comment les estimations ou prédictions changent lorsque l'échantillon d'entraînement change.
+
+Ne pas traiter deux fois le compromis biais-variance. J11 doit expliquer la pénalisation ; J12 la distribution des résultats sous rééchantillonnage. La stabilité n'est pas synonyme de justesse.
+
+#### J15 / J16 / J23 — validité de l'évaluation
+
+- J15 définit la cible de généralisation et l'unité indépendante (nouveaux individus, groupes, sites ou périodes).
+- J16 montre une violation de disponibilité de l'information dans le pipeline (fuite).
+- J23 traite le scénario temporel où l'information doit être disponible à une origine de prévision donnée.
+
+Ces trois journées ne doivent pas devenir trois variantes de « ne pas faire de split aléatoire ». Chacune répond à une question distincte.
+
+#### J17 / J18 / J19 / J24 — quatre niveaux de jugement
+
+- J17 : qualité d'un classement / d'une classification selon la métrique et le seuil ;
+- J18 : fiabilité des probabilités annoncées ;
+- J19 : incertitude sur une différence de performance ;
+- J24 : conséquences d'une action fondée sur une probabilité et une fonction de coût.
+
+Cette séparation constitue une progression intellectuelle forte, même si les journées restent autonomes.
+
+#### J03 / J07 / J21 — information et représentation
+
+- J03 : plusieurs structures de données peuvent partager des résumés statistiques et une droite ajustée ;
+- J07 : plusieurs paramètres peuvent être difficilement distinguables dans un modèle donné ;
+- J21 : une projection optimise un critère de conservation de variance.
+
+Ne pas employer « perte d'information » comme une formule générique : préciser ce qui est perdu, par quelle transformation, et au regard de quelle tâche.
+
+### Arbitrages éditoriaux transversaux
+
+1. **Ne pas réécrire tous les titres.** Les titres actuels de J06–J12 et J14–J24 sont globalement compréhensibles. La correction urgente est J13 ; J12 mérite une formulation moins ambiguë.
+2. **Ne pas augmenter artificiellement la profondeur.** Un sujet mathématique comme J10 peut être une excellente enquête sans être transformé en essai philosophique. La prise de hauteur doit émerger du mécanisme démontré.
+3. **Ne pas confondre une expérience de pensée et une preuve empirique.** Les données synthétiques doivent être identifiées comme telles ; les résultats calculés doivent être reproductibles ; les interprétations causales exigent leurs hypothèses.
+4. **Réserver les ateliers aux exercices.** Les articles du calendrier doivent garder leur progression narrative autonome ; les questions d'entraînement et corrections détaillées restent dans les espaces de pratique.
+5. **Ne pas présenter les squelettes comme des contenus prêts.** Les champs génériques encore présents (sources à vérifier, résultats à calculer, contribution à préciser) sont des tâches de préparation, pas des éléments à publier.
+6. **Ne pas ouvrir une nouvelle issue pour chaque remarque.** Les validations individuelles déjà propriétaires restent la voie de suivi ; cette mise à jour sert à arbitrer la cohérence éditoriale transversale.
+
+### Ordre de travail révisé
+
+1. **J13 — corriger l'incohérence titre / sujet** avant tout développement.
+2. **J11 / J12 — verrouiller les frontières** avant rédaction afin d'éviter une répétition du compromis biais-variance.
+3. **J15 / J16 / J23 — formaliser les trois scénarios distincts** dans les introductions et expériences.
+4. **J17 / J18 / J19 / J24 — préserver les quatre niveaux de jugement** dans les conclusions et renvois.
+5. **J09 / J10 / J14 / J20 / J21 / J22 — passer de la promesse à une expérience chiffrée ou une démonstration vérifiable**, en conservant les limites propres à chaque méthode.
+6. **J06 / J07 / J08 — réutiliser les contrôles déjà consignés**, ne pas recommencer les vérifications numériques sans raison.
+
+### État et limites au 4 décembre
+
+- J01–J05 : publiées selon le manifeste de calendrier ; leurs audits individuels et issues de validation restent la référence pour les travaux résiduels.
+- J06–J24 : squelettes au statut `outline`, pas d'articles publiés ; l'évaluation porte sur le cadrage disponible.
+- Cette mise à jour n'atteste pas une revue ligne à ligne des sources bibliographiques de chaque dossier, ni une validation des démonstrations non encore exécutées.
+- Aucun changement n'est apporté aux pages publiques ou aux squelettes dans cette passe : elle actualise les décisions et évite une réécriture prématurée.
