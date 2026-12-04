@@ -16,7 +16,7 @@ Le lecteur peut identifier l'objet de chaque entropie, expliquer le lien formel 
 2. Montrer la structure formelle Shannon/Gibbs et le facteur \(k_B\).
 3. Rappeler le cas équiprobable de Boltzmann.
 4. Présenter un exemple minimal de distribution de tokens, sans refaire les calculs LLM.
-5. Comparer `pᵢ ∝ exp(−Eᵢ/(k_B T))` et `softmax(logits/τ)` : dans les deux cas, T règle la concentration d’une distribution, mais les grandeurs sous-jacentes sont différentes.
+5. Comparer `pᵢ ∝ exp(−Eᵢ/(k_B T))` et `softmax(logits/τ)` : dans les deux cas, T et τ règlent respectivement la concentration des distributions physique et algorithmique, mais les grandeurs sous-jacentes sont différentes.
 6. Rappeler que, dans le cadre thermodynamique usuel, T est intensive alors que U et S sont extensives ; distinguer ce passage à l’échelle des lois de scaling des modèles LLM.
 7. Formuler les limites de l’analogie : unités, objets probabilisés, mécanismes et domaines de validité.
 8. Conclure par une grille de lecture : quelle variable, quelle distribution, quel ensemble, quelles unités, quelles hypothèses ?
@@ -38,7 +38,7 @@ Petit tableau de logits et de distributions après softmax pour deux températur
 J05 reste propriétaire de l'entropie prédictive de classes et de l'information mutuelle entre modèle et prédiction. LLM Lab conserve l’explication technique complète des logits, softmax, tokenisation, cross-entropy, NLL, perplexité, compression et stratégies de décodage. Cette page ne garde que le parallèle conceptuel de température. 3Blue1Brown peut être référencé comme ressource pédagogique, sans copier visuels ni transcription.
 
 ## Limites
-Une forme algébrique commune ne prouve pas une équivalence ontologique ou opérationnelle. Dans un système canonique fini, T basse favorise les états de plus faible énergie et T élevée tend vers une pondération uniforme ; dans un LLM, ces limites concernent les logits et le vocabulaire, pas des énergies physiques. Comparer des valeurs exige d'aligner variables, distributions, base logarithmique, unités et protocole. Ne pas inférer intelligence, créativité ou compréhension d'une seule mesure d'entropie.
+Une forme algébrique commune ne prouve pas une équivalence ontologique ou opérationnelle. Dans un système canonique fini, T thermodynamique basse favorise les états de plus faible énergie et T thermodynamique élevée tend vers une pondération uniforme ; dans un LLM, ces limites concernent les logits et le vocabulaire, pas des énergies physiques. Comparer des valeurs exige d'aligner variables, distributions, base logarithmique, unités et protocole. Ne pas inférer intelligence, créativité ou compréhension d'une seule mesure d'entropie.
 
 ## Liens
 Réutilise 01–04, J05, J13 et LLM Lab. Sortie : lecteur capable de qualifier un rapprochement avant généralisation.
