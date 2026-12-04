@@ -183,5 +183,5 @@ L'[atelier 06 — Reconstruire une inversion et choisir une population de réfé
 <nav class="day-nav" aria-label="Navigation du calendrier">
 <a href="jour-05.html">← Jour 05 · Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?</a>
 <a href="../index.html">Le calendrier complet</a>
-<a href="jour-07.html">Jour 07 · La suite du calendrier →</a>
+<a href="../index.html">Explorer les autres journées →</a>
 </nav>
