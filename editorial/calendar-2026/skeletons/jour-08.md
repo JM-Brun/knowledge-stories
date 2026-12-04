@@ -59,7 +59,7 @@ Une pièce est lancée dix fois : sept piles, trois faces. Une équipe annonce :
 
 Le premier résultat est exact comme estimation du maximum de vraisemblance. La conclusion, elle, est trop rapide.
 
-**Tension narrative :** comment la même estimation $\widehat p=0{,}7$ peut-elle être compatible avec une conclusion prudente sur dix lancers, mais constituer une preuve beaucoup plus forte sur cent lancers ?
+**Tension narrative :** comment la même estimation $\widehat p=0{,}7$ peut-elle être laisser une grande incertitude sur dix lancers, alors que cent lancers apportent des éléments bien plus difficiles à concilier avec l'hypothèse $p=0{,}5$ ?
 
 ## 4. Première étape — ce que maximise la vraisemblance
 
@@ -124,9 +124,9 @@ R_{100}
 \approx3745.
 $$
 
-Le même taux observé favorise davantage la valeur ajustée par rapport à $p=0{,}5$ lorsque davantage de lancers ont été observés.
+Ce rapport est un **rapport de vraisemblance généralisé** : il compare la vraisemblance maximisée sur l'ensemble des valeurs possibles de $p$ à celle obtenue sous la contrainte $p=0{,}5$. Le même taux observé favorise davantage le modèle non contraint par rapport à cette hypothèse nulle lorsque davantage de lancers ont été observés.
 
-**Précaution d'interprétation :** ce rapport compare la vraisemblance maximisée à celle de l'hypothèse nulle. Il ne donne pas la probabilité que $p=0{,}7$ soit vrai, ni la probabilité que la pièce soit biaisée. La vraisemblance n'est pas une distribution de probabilité sur le paramètre.
+**Précaution d'interprétation :** ce rapport ne donne ni la probabilité que $p=0{,}7$ soit vrai, ni la probabilité que la pièce soit biaisée. Ce n'est pas un facteur de Bayes : aucune distribution a priori sur $p$ n'a été spécifiée et intégrée. La vraisemblance n'est pas une distribution de probabilité sur le paramètre.
 
 ## 6. Une vérification fréquentiste — le test binomial exact
 
