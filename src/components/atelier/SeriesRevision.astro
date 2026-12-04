@@ -28,7 +28,6 @@ const steps = series.steps;
       {steps.map((step, index) => (
         <li>
           <a href={`#step-${step.slug}`}>
-            
             <strong>{step.title}</strong>
             <span class="progression-arrow" aria-hidden="true">{index === steps.length - 1 ? "●" : "↓"}</span>
           </a>
