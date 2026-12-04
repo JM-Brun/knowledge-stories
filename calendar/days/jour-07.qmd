@@ -4,7 +4,7 @@ subtitle: "Jour 7 · Multicolinéarité, identifiabilité et stabilité prédict
 description: "Comment des prédictions peuvent rester identiques alors que les coefficients d'un modèle deviennent grands, opposés et difficiles à interpréter."
 ---
 
-> **Environ 12 à 15 minutes** — Un modèle prédit correctement la consommation d'un logement à partir de deux variables presque proportionnelles. Pourtant, à mesure que la seconde variable se rapproche de la première, leurs coefficients deviennent très grands et de signes opposés. Les prédictions, elles, ne bougent presque pas.
+> **Environ 12 à 15 minutes** — Un modèle prédit correctement la consommation d'un logement à partir de deux variables presque proportionnelles. Pourtant, à mesure que la seconde variable se rapproche de la première, leurs coefficients deviennent très grands et de signes opposés. Les prédictions, elles, ne bougent pas.
 >
 > **Prérequis** — Régression linéaire et lecture d'un coefficient. Les notions de matrice de conception et d'identifiabilité sont introduites au fil de l'article.
 >
@@ -64,6 +64,40 @@ La géométrie aide à comprendre pourquoi. La régression cherche une combinais
 \]
 
 Si deux colonnes pointent presque dans la même direction, plusieurs combinaisons de coefficients produisent des prédictions très proches. Le modèle peut donc être assez stable dans l'espace des prédictions, tout en étant sensible dans les coordonnées utilisées pour attribuer une contribution à chaque variable.
+
+
+<figure>
+<svg viewBox="0 0 760 310" role="img" aria-labelledby="collinear-title collinear-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+  <title id="collinear-title">Deux prédicteurs presque colinéaires</title>
+  <desc id="collinear-desc">Schéma projeté de deux vecteurs presque parallèles, x1 et x2. La différence entre leurs extrémités, égale à delta fois z, est beaucoup plus petite que les vecteurs eux-mêmes. Une combinaison de coefficients de grande amplitude et de signes opposés peut donc représenter une contribution de taille modérée.</desc>
+  <defs>
+    <marker id="j07-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2563eb"/></marker>
+    <marker id="j07-arrow-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#c2410c"/></marker>
+    <marker id="j07-arrow-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#7e22ce"/></marker>
+  </defs>
+  <line x1="95" y1="255" x2="95" y2="35" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="95" y1="255" x2="690" y2="255" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="95" cy="255" r="4" fill="#334155"/>
+  <path d="M95 255 L575 105" stroke="#2563eb" stroke-width="4" fill="none" marker-end="url(#j07-arrow-blue)"/>
+  <path d="M95 255 L575 78" stroke="#c2410c" stroke-width="4" fill="none" marker-end="url(#j07-arrow-orange)"/>
+  <path d="M575 105 L575 78" stroke="#7e22ce" stroke-width="3" stroke-dasharray="6 4" fill="none" marker-end="url(#j07-arrow-purple)"/>
+  <g font-size="17" font-weight="700">
+    <text x="520" y="139" fill="#2563eb">x₁</text>
+    <text x="590" y="74" fill="#c2410c">x₂</text>
+    <text x="590" y="105" fill="#7e22ce">δz</text>
+  </g>
+  <g fill="#475569" font-size="13">
+    <text x="106" y="278">origine</text>
+    <text x="385" y="292" text-anchor="middle">Deux directions presque confondues</text>
+    <text x="380" y="35" text-anchor="middle">Schéma projeté — écart volontairement agrandi pour être visible</text>
+  </g>
+  <rect x="125" y="55" width="270" height="72" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="145" y="83" font-size="15" fill="#0f172a">x₂ − x₁ = δz</text>
+  <text x="145" y="108" font-size="13" fill="#334155">Une petite différence entre colonnes</text>
+</svg>
+<figcaption>Les colonnes sont représentées par des vecteurs dans une projection à deux dimensions. Lorsque leur différence est petite, une combinaison de coefficients opposés peut amplifier cette différence sans modifier fortement la prédiction résultante.</figcaption>
+</figure>
+
 
 Une image mentale : deux axes presque confondus. Un point peut être localisé avec précision dans le plan, alors que ses coordonnées selon ces deux axes sont très sensibles à une petite rotation ou à une petite perturbation. Les coordonnées changent davantage que le point représenté.
 
