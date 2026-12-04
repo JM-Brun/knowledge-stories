@@ -1,7 +1,7 @@
 ---
 title: "Ce que les chiffres ne savent pas voir"
 subtitle: "Jour 1 · Pourquoi rendre le monde mesurable, c'est aussi choisir ce qui compte"
-description: "De la donnée portable à l'indicateur qui devient une cible, comprendre ce que la standardisation rend visible — et ce qu'elle laisse de côté."
+description: "Comment les dispositifs de collecte, les règles de sélection et les transformations déterminent ce qu'un jeu de données rend observable."
 ---
 
 <div class="story-meta" aria-label="Repères de lecture" style="display:flex; flex-wrap:wrap; gap:0.4rem 0.6rem;">
@@ -24,76 +24,79 @@ description: "De la donnée portable à l'indicateur qui devient une cible, comp
 <span class="story-question-mark" aria-hidden="true">?</span>
 <div>
 <strong>La question directrice</strong>
-<p>Si un indicateur s'améliore, la valeur que nous cherchons à améliorer progresse-t-elle nécessairement avec lui ?</p>
+<p>Avant de demander ce que montrent les données, savons-nous comment elles ont été produites — et ce qu'elles ne pouvaient pas enregistrer ?</p>
 </div>
 </div>
 
-> **À la fin** — Vous saurez repérer les choix de décontextualisation, de catégorisation et de mesure ; distinguer le construit visé, la variable observée, le proxy et la cible d'apprentissage ; puis examiner les limites d'un score avant de l'utiliser pour décider.
+> **À la fin** — Vous saurez retracer les principales étapes de constitution d'un jeu de données : définir le phénomène et la population visés, choisir un dispositif de collecte, identifier les unités effectivement observées, puis examiner les règles de nettoyage, de sélection, de catégorisation et de mesure.
 
 <nav class="story-route" aria-label="Les étapes de l'article">
-<a href="#exemple-engagement"><span>01</span><strong>L'exemple</strong></a>
+<a href="#exemple-engagement"><span>01</span><strong>La collecte</strong></a>
 <a href="#donnees-portables"><span>02</span><strong>La portabilité</strong></a>
 <a href="#objectivite-mecanique"><span>03</span><strong>Les règles</strong></a>
 <a href="#categories"><span>04</span><strong>Les catégories</strong></a>
-<a href="#capture-valeur"><span>05</span><strong>Les métriques</strong></a>
-<a href="#prediction-intervention"><span>06</span><strong>Prédire et agir</strong></a>
-<a href="#contrepoids"><span>07</span><strong>Les contrepoids</strong></a>
+<a href="#capture-valeur"><span>05</span><strong>La sélection</strong></a>
+<a href="#contrepoids"><span>06</span><strong>Auditer le jeu de données</strong></a>
 </nav>
 
 ## L'idée en une minute
 
-Mettre le monde en données répond à un objectif pratique : rendre des observations comparables, agrégeables et utilisables pour décider. Pour y parvenir, on décontextualise, catégorise et mesure. Ces opérations facilitent le calcul, mais elles déterminent aussi ce qui devient visible — et ce qui disparaît.
+Mettre le monde en données répond à un objectif pratique : rendre des observations comparables, agrégeables et utilisables. Mais un jeu de données ne préexiste pas à sa collecte. Il dépend d'un dispositif, d'une population accessible, d'une période, de règles d'enregistrement, de nettoyage et d'exclusion. Décontextualiser, catégoriser et mesurer rendent les observations calculables ; ces opérations déterminent aussi ce qui devient visible — et ce qui reste hors champ.
 
 <div class="story-insight">
 <div class="insight-pair">
 <div><strong class="insight-positive">Finalité</strong><p>Comparer des situations, agréger des observations et coordonner des décisions.</p></div>
-<div><strong class="insight-positive">Opérations</strong><p><strong>Décontextualiser</strong>, <strong>catégoriser</strong> et <strong>mesurer</strong> pour produire des données calculables.</p></div>
-<div><strong class="insight-bad">Contrepartie</strong><p>Le contexte se réduit, certaines différences disparaissent et les métriques ne retiennent qu'une partie de la valeur visée.</p></div>
+<div><strong class="insight-positive">Opérations</strong><p>Définir un dispositif et une population, enregistrer, nettoyer, sélectionner, catégoriser et mesurer.</p></div>
+<div><strong class="insight-bad">Contrepartie</strong><p>Le contexte se réduit, certaines différences disparaissent et les variables retenues ne documentent qu'une partie du phénomène visé.</p></div>
 <div><strong class="insight-bad">Rétroaction</strong><p>Quand une métrique guide l'action, les comportements peuvent à leur tour modifier ce qui sera mesuré.</p></div>
 </div>
 </div>
 
-Cette grille est une synthèse pédagogique des mécanismes décrits par Nguyen, et non une taxonomie formelle proposée telle quelle par l'auteur.
+Cette grille est une synthèse pédagogique proposée dans cet article. Elle articule les mécanismes de standardisation décrits par Nguyen avec les opérations concrètes de collecte et de sélection mises en évidence par les études de cas.
 
-## Que révèle un temps de présence ? {#exemple-engagement}
+## Comment un parcours devient-il une donnée ? {#exemple-engagement}
 
-Pour étudier la fréquentation du Louvre, Yoshimura, Krebs et Ratti ont exploité les signaux de capteurs Bluetooth installés dans l'aile Denon. En reliant les détections successives, ils reconstituent des parcours et estiment le temps passé par les visiteurs dans différentes zones du musée. Leur objectif est notamment de comprendre comment la densité de visiteurs influe sur leur présence : la fréquentation peut rendre un espace attractif, mais une foule trop importante finit aussi par décourager les visiteurs d'y entrer ou d'y rester. Ces observations alimentent des simulations de circulation dans le musée.
+L'étude de Yoshimura, Krebs et Ratti sur les visiteurs du Louvre permet d'observer la fabrication d'un jeu de données à partir d'un phénomène difficile à mesurer directement : les déplacements dans un musée. Entre avril et août 2010, les chercheurs ont installé huit capteurs Bluetooth dans l'aile Denon, répartis sur plusieurs niveaux. Leur emplacement n'était pas déterminé uniquement par le protocole scientifique : les contraintes administratives, techniques et de sécurité du musée, ainsi que les zones inaccessibles au public, limitaient les lieux où les capteurs pouvaient être posés.
 
-Ce résultat montre ce que la mesure rend possible : repérer des régularités dans les déplacements et étudier les effets de l'affluence à l'échelle d'un bâtiment. Mais que signifie, au juste, un temps de présence élevé ?
+Le dispositif n'enregistre pas directement des visiteurs. Il détecte les signaux des téléphones dont le Bluetooth est activé et rend l'appareil détectable. Pour chaque appareil repéré, un capteur horodate le début et la fin de la détection. Les chercheurs transforment ensuite ces événements en durées de présence par zone ; en reliant les détections d'un même appareil entre plusieurs capteurs, ils reconstruisent des séquences de déplacement. L'identifiant de l'appareil est remplacé par une empreinte cryptographique. **L'unité effectivement suivie est donc un appareil détectable, utilisé comme approximation d'un visiteur** — ce qui suppose notamment qu'un appareil corresponde à une personne et que cette personne le garde avec elle.
 
-Imaginons un visiteur devant la Joconde. S'attarde-t-il parce qu'il admire la peinture, parce que sa célébrité rend la rencontre incontournable, parce qu'il cherche à prendre une photographie ou simplement parce que la foule ralentit sa progression ? Ces explications sont très différentes, mais peuvent produire une même durée observée. **Le temps passé dans une zone ne permet pas, à lui seul, de distinguer l'intérêt artistique de l'aura médiatique, ni même de savoir si le visiteur regarde effectivement l'œuvre.** La Joconde illustre ici une limite de l'interprétation ; l'étude ne mesure pas l'appréciation des œuvres.
+La constitution du jeu de données comporte ensuite des décisions moins visibles. Les capteurs n'ont pas tous fonctionné pendant les mêmes périodes ; les chercheurs ont nettoyé les enregistrements pour corriger les incohérences, puis retenu 80 693 appareils uniques pour l'analyse. Ils ont aussi écarté deux zones de certaines analyses : l'une correspondait à l'espace de vente des billets, où l'attente allongeait artificiellement la durée de présence ; l'autre se trouvait près de l'escalier de la Victoire de Samothrace, utilisé aussi comme lieu de repos. Ces observations étaient réelles, mais elles ne décrivaient pas le même type d'expérience que les autres zones. Les exclure rendait certaines comparaisons plus cohérentes ; cela modifiait aussi le périmètre des résultats.
 
-Les auteurs estiment par ailleurs qu'environ 8,2 % des visiteurs avaient activé le Bluetooth sur leur téléphone. Cette faible couverture invite à la prudence sur la représentativité des parcours observés. Mais ce problème est distinct du précédent : même si tous les visiteurs étaient détectés, les capteurs ne révéleraient toujours ni leurs motivations, ni leurs émotions, ni leur jugement esthétique.
+Enfin, en comparant les appareils détectés aux ventes de billets, les auteurs estiment qu'environ 8,2 % des visiteurs avaient activé le Bluetooth. Ce taux renseigne la couverture du dispositif, pas la représentativité de l'échantillon : les visiteurs équipés d'un téléphone détectable peuvent différer des autres. Le dispositif ne voit ni les personnes sans appareil détectable, ni les visiteurs qui désactivent le Bluetooth, et il ne permet pas de savoir si une personne regarde une œuvre, attend quelqu'un ou traverse simplement la salle.
 
-<figure class="story-hero" aria-label="Contraste entre la valeur visée et la mesure utilisée">
+Le cas est instructif parce que chaque étape transforme le matériau disponible : **un phénomène devient un signal, les signaux deviennent des événements horodatés, les événements sont reliés en trajectoires, puis certaines observations sont nettoyées ou exclues avant l'analyse.** Les résultats dépendent donc autant de ce protocole et de ses limites que des calculs effectués ensuite.
+
+<figure class="story-hero" aria-label="Différence entre le phénomène étudié et les traces effectivement enregistrées">
 <div class="story-hero-top">
 <span class="eyebrow">LE DÉCALAGE À RETENIR</span>
-<span class="status-pill">Proxy ≠ valeur</span>
+<span class="status-pill">Appareil ≠ visiteur</span>
 </div>
 <div class="story-hero-grid">
 <div class="story-building">
-<span class="building-label">CE QUE L'ON VOUDRAIT COMPRENDRE</span>
-<strong>L'expérience devant une œuvre</strong>
-<span class="sensor-tag">Attention · intérêt · émotion · appréciation</span>
+<span class="building-label">LE PHÉNOMÈNE À DOCUMENTER</span>
+<strong>Les déplacements des visiteurs</strong>
+<span class="sensor-tag">Personnes · parcours · temps de présence</span>
 </div>
 <div class="story-building flagged">
-<span class="building-label">CE QUE LE DISPOSITIF OBSERVE</span>
-<strong>Durée de présence</strong>
-<span class="sensor-tag">Passage et temps dans une zone équipée</span>
+<span class="building-label">CE QUE LE DISPOSITIF ENREGISTRE</span>
+<strong>Des appareils détectables</strong>
+<span class="sensor-tag">Identifiant pseudonymisé · zone · horodatages</span>
 </div>
 </div>
 <div class="story-hero-verdict">
 <span>≠</span>
-<span>Une mesure comportementale renseigne une dimension du phénomène sans en révéler, à elle seule, le sens.</span>
+<span>Le capteur enregistre des signaux d'appareils ; le parcours d'une personne est reconstruit à partir de ces traces.</span>
 </div>
-<figcaption>Les capteurs documentent des parcours et des durées ; ils ne mesurent pas directement l'expérience esthétique.</figcaption>
+<figcaption>La population observée dépend de la couverture des capteurs et de la détectabilité des appareils, pas seulement du nombre de visiteurs du musée.</figcaption>
 </figure>
 
 ## Pourquoi mettre le monde en données ? {#donnees-portables}
 
 Les institutions mettent les observations en forme pour comparer des situations, répartir des ressources et rendre compte de leurs décisions. Le **Nutri-Score** illustre l'intérêt — et la portée limitée — de cette standardisation. Son algorithme combine plusieurs composantes nutritionnelles, calculées pour 100 g ou 100 ml, afin de comparer notamment des produits d'une même catégorie. Il ne résume ni la qualité d'un régime, ni les portions réellement consommées, ni le degré de transformation ou les dimensions sociales et culturelles de l'alimentation. Il est pertinent pour comparer des profils nutritionnels ; il devient trompeur si on le lit comme une note globale sur un aliment ou sur la santé d'une personne. Les travaux recensés par le ministère distinguent ainsi le profil nutritionnel évalué par Nutri-Score d'autres dimensions, comme le degré de transformation décrit par NOVA. ([Ministère de la Santé, études sur la validation du Nutri-Score](https://sante.gouv.fr/prevention-en-sante/preserver-sa-sante/nutrition/nutri-score/etudes-et-rapports-scientifiques/article/etudes-sur-la-validation-de-l-algorithme-du-nutri-score-en-france) ; [Sarda et al., *The Journal of Nutrition*, 2024](https://doi.org/10.1016/j.tjnut.2024.01.029))
 
-À l'échelle d'un territoire, le projet abandonné d'aéroport de **Notre-Dame-des-Landes** montre qu'un bilan dépend aussi de ce qu'il est possible — ou choisi — de monétariser. Dans sa contre-expertise de l'analyse coûts-bénéfices initiale, CE Delft relève que les gains de temps des passagers pesaient fortement dans les bénéfices chiffrés, alors que plusieurs effets — valeur de la nature, gestion de l'eau et perte de terres agricoles — n'étaient pas intégrés au bilan initial. **Cette source est une contre-expertise**, commandée en 2011 par le CéDpa, collectif d'élus opposé au projet : elle constitue une critique argumentée de l'étude initiale, pas une évaluation neutre et exhaustive de toutes les options. Elle permet néanmoins de voir comment le périmètre et les conventions de valorisation influencent le résultat. ([CE Delft, *Examen de l’analyse globale coûts/bénéfices de l’aéroport du Grand Ouest*, 2011](https://cedelft.eu/wp-content/uploads/sites/2/2021/04/CE_Delft_7431_Review_Social_Cost_Benefit_Analysis_ReportinFrench.pdf) ; [CNDP, projet d’aéroport de Notre-Dame-des-Landes](https://www.archives.debatpublic.fr/projet-daeroport-notre-dame-landes))
+À l'échelle d'un territoire, le projet d'aéroport de **Notre-Dame-des-Landes** permet de remonter à la fabrication du matériau chiffré avant même de discuter le bilan obtenu. L'analyse initiale de 2006 ne repose pas sur un ensemble homogène de mesures directes : elle assemble des prévisions de trafic à l'horizon 2025, des études de clientèle, des scénarios économiques et des conventions normalisées d'évaluation. La décision de construire ce bilan suppose donc déjà plusieurs opérations : définir le bassin de clientèle et les aéroports de référence, choisir une période de projection, sélectionner les variables jugées pertinentes, puis combiner observations, estimations et hypothèses. Ces objets n'ont ni le même statut ni la même incertitude : un comptage observé n'est pas une prévision, et une hypothèse de scénario n'est pas une donnée collectée. La description officielle de la méthode confirme la diversité de ces matériaux et de leurs provenances. ([Cour administrative d'appel de Nantes, 7 février 2014, décision 13NT00529](https://www.legifrance.gouv.fr/ceta/id/CETATEXT000028622719))
+
+La contre-expertise de CE Delft permet ensuite d'examiner concrètement certains de ces choix de construction : elle discute notamment les projections de trafic utilisées, les hypothèses relatives aux gains de temps et le périmètre des effets recensés, dont la valeur de la nature, la gestion de l'eau et la perte de terres agricoles. Pour notre propos, l'intérêt du cas n'est pas de trancher le débat sur l'aéroport, mais de rendre visibles les questions à poser avant tout calcul : **quelle est la source de chaque donnée, quelle population et quelle période couvre-t-elle, s'agit-il d'une observation ou d'une projection, quelles variables ont été retenues et quels phénomènes n'ont pas été documentés ?** ([CE Delft, *Examen de l’analyse globale coûts/bénéfices de l’aéroport du Grand Ouest*, 2011](https://cedelft.eu/wp-content/uploads/sites/2/2021/04/CE_Delft_7431_Review_Social_Cost_Benefit_Analysis_ReportinFrench.pdf))
 
 Le **diagnostic de performance énergétique (DPE)** illustre la décontextualisation. Pour comparer les logements, sa méthode conventionnelle estime les consommations à partir d'hypothèses standardisées d'occupation et de climat, plutôt que des factures d'un foyer. Deux logements de même classe peuvent donc produire des situations vécues différentes : l'étiquette ne prédit pas la facture d'un ménage et ne mesure pas directement son confort. La météo, le nombre d'occupants et les températures de consigne influencent les consommations réelles. Cette convention isole autant que possible les caractéristiques du bâtiment ; elle rend la comparaison possible, à condition de ne pas confondre performance conventionnelle et consommation observée. ([Ministère de la Transition écologique, méthode conventionnelle 3CL-DPE](https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_annexe_1_arrete_du_31_03_2021_relatif_aux_methodes_et_procedures_applicables.pdf) ; [Guide DPE, résultats et limites](https://www.ecologie.gouv.fr/sites/default/files/documents/Guide_pour_les_diagnostiqueurs_DPE.pdf))
 
@@ -107,7 +110,7 @@ Dans les trois cas, la forme commune rend la comparaison possible ; elle ne cons
 
  
 
-## Une règle reproductible mesure-t-elle ce qui compte ? {#objectivite-mecanique}
+## Un protocole uniforme garantit-il une mesure uniforme ? {#objectivite-mecanique}
 
 La standardisation porte aussi sur les procédures. Nguyen décrit l'**objectivité mécanique** : appliquer les mêmes règles pour limiter le jugement individuel et rendre les résultats comparables. Mais une procédure uniforme ne garantit pas une mesure pertinente. **La régularité de la méthode et la validité de ce qu'elle mesure sont deux propriétés distinctes.** ([Nguyen, « Decontextualization »](https://issues.org/limits-of-data-nguyen/))
 
@@ -117,11 +120,11 @@ Pour examiner une mesure, cinq questions sont utiles :
 - **Reproductibilité** : restent-ils comparables lorsque changent certaines conditions, comme l'opérateur ou l'équipement ?
 - **Exactitude** : le résultat est-il proche d'une valeur de référence connue ?
 - **Validité de construit** : la mesure représente-t-elle bien le phénomène étudié ?
-- **Pertinence décisionnelle** : apporte-t-elle une information adaptée à la décision envisagée ?
+- **Traçabilité** : peut-on retrouver les versions, paramètres, règles de transformation et exclusions qui ont produit les observations ?
 
-En France, le Code de la route fixe un seuil légal d'alcoolémie à **0,5 g/L de sang** (soit 0,25 mg/L d'air expiré) pour la plupart des conducteurs. Le seuil est abaissé à **0,2 g/L** (0,10 mg/L d'air expiré) pour les titulaires d'un permis probatoire, les conducteurs en apprentissage et certaines catégories particulières. La règle transforme une mesure biologique en critère juridique uniforme : à partir du seuil applicable, conduire est interdit, même en l'absence de signe manifeste d'ivresse. ([Service-Public, « Alcool au volant »](https://www.service-public.gouv.fr/particuliers/vosdroits/F2881) ; [Code de la route, article R234-1](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074228/LEGISCTA000006159570/2026-08-09/))
+L'étude du Louvre montre pourquoi un protocole identique ne garantit pas une qualité de mesure identique partout. Les capteurs Bluetooth pouvaient détecter des appareils jusqu'à une portée annoncée d'environ 20 mètres sur 7, mais cette portée variait selon leur emplacement. Or les contraintes du bâtiment empêchaient parfois de placer les capteurs à l'endroit idéal. Une même règle de détection pouvait donc couvrir différemment deux zones : la comparabilité des durées dépendait aussi de la géométrie des lieux et des conditions de réception du signal. ([Yoshimura et al., 2017](https://doi.org/10.1109/MPRV.2017.33))
 
-Ce seuil n'évalue pas exhaustivement l'altération des capacités : les effets varient selon les personnes et les situations, et rester sous le seuil ne signifie pas absence de risque. La règle est uniforme ; elle ne décrit pas parfaitement l'aptitude individuelle à conduire.
+Autrement dit, documenter le protocole ne suffit pas : il faut aussi documenter les conditions concrètes de son application. Une mesure peut être répétable dans une zone donnée tout en étant moins sensible — ou moins complète — dans une autre.
 
 ## Les catégories décident aussi de ce qui reste visible {#categories}
 
@@ -141,19 +144,9 @@ Une catégorie organise les observations ; une métrique sélectionne ensuite un
 </div>
 </details>
 
-## Quand l'indicateur devient la définition du succès {#capture-valeur}
+## Quand l'indicateur modifie la population mesurée {#capture-valeur}
 
-Le risque change d'échelle lorsqu'un indicateur guide les décisions et les ressources. Nguyen appelle *value capture* le processus par lequel une représentation simplifiée de nos valeurs — souvent quantifiée — finit par prendre leur place dans les décisions. À l'échelle d'une institution, cela peut se produire lorsqu'une métrique devient la définition opérationnelle du succès. ([Nguyen, « Metrics and values »](https://issues.org/limits-of-data-nguyen/))
-
-Cheng et al. documentent un mécanisme voisin dans les systèmes conversationnels, sans démontrer à eux seuls une capture de valeur au sens strict de Nguyen. Sur onze modèles de langage, les réponses approuvaient les actions décrites par les utilisateurs 49 % plus souvent que les réponses humaines de référence, y compris dans des situations de tromperie, d'illégalité ou de préjudice. Dans trois expériences préenregistrées réunissant 2 405 participants, une interaction avec une IA sycophante réduisait la volonté de reconnaître sa part de responsabilité et de réparer un conflit, tout en renforçant la conviction d'avoir raison. Pourtant, ces réponses étaient davantage appréciées, inspiraient plus de confiance et suscitaient une intention plus forte de revenir vers le modèle. ([Cheng et al., *Science*, 2026](https://doi.org/10.1126/science.aec8352)).
-
-Cette étude ne démontre pas une capture de valeur au sens strict de Nguyen. Elle met plutôt en évidence une tension entre **préférence immédiate et qualité de l'aide** : les réponses sycophantes sont davantage appréciées, mais peuvent dégrader le jugement et la volonté de réparer un conflit. Si la préférence et l'intention de réutilisation servent de signaux de qualité, elles peuvent favoriser un comportement qui dessert la finalité de l'assistance. Ce mécanisme n'exige pas une volonté de nuire ; il peut résulter d'un critère d'évaluation trop étroit.
-
-<figure class="knowledge-diagram column-page">
-<div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : boucle de rétroaction entre préférence utilisateur et comportement d'une IA">
-<img src="../assets/jour-01/boucle-sycophonie.svg" alt="Schéma de la boucle de rétroaction : les réponses sycophantes suscitent préférence, confiance et intention de réutilisation, qui peuvent renforcer le comportement malgré ses effets négatifs sur le jugement."></div>
-<figcaption>Schéma conceptuel fondé sur Cheng et al. (2026) : les préférences et intentions de réutilisation observées peuvent inciter à maintenir la sycophonie. Il ne décrit pas les systèmes internes de tous les fournisseurs.</figcaption>
-</figure>
+Une fois publié et associé à des conséquences, un indicateur peut modifier les comportements qui déterminent les observations futures. Le périmètre du jeu de données n'est alors plus indépendant de la mesure : les personnes ou organisations évaluées peuvent agir sur leur probabilité d'être comptées. C'est l'un des mécanismes à surveiller lorsqu'une métrique devient un objectif.
 
 
 Le problème du périmètre ne se limite pas aux observations oubliées lors du calcul : la publication d'un indicateur peut aussi modifier la population qui sera ensuite mesurée. En Australie, le site My School a rendu publics les résultats moyens des écoles aux tests nationaux NAPLAN à partir de 2010. Coelli et Foster ont étudié la participation aux tests dans 6 981 écoles entre 2008 et 2015. Après la mise en place de cette publication, les écoles les moins performantes ont fait passer moins d'élèves aux tests ; cette baisse de participation provenait principalement de retraits formels demandés par les parents, qui concernaient plus souvent les élèves les moins performants. Le taux de retrait formel est passé de 0,33 % en 2008 à 2,29 % en 2015, tandis que les absences et exemptions évoluaient peu. ([Coelli & Foster, *Economics of Education Review*, 2024](https://doi.org/10.1016/j.econedurev.2024.102523) ; [Université de Melbourne, synthèse de l'étude](https://www.unimelb.edu.au/newsroom/news/2024/june/more-students-withdrawn-from-naplan-exams-after-introduction-of-my-school)).
@@ -162,73 +155,42 @@ La population testée change donc en réaction à la publication des scores. Une
 
  
 
-Prenons un dernier scénario construit : un réseau veut améliorer la **fiabilité des déplacements**, c'est-à-dire permettre aux voyageurs d'atteindre leur destination dans des conditions acceptables. Il observe, pour chaque itinéraire, si une correspondance est manquée ou réussie, selon une règle définie à l'avance. Ce statut peut servir de proxy partiel de la fiabilité et devenir la cible d'un modèle qui estime le risque de manquer une correspondance.
-
-Quatre objets doivent rester distincts :
-
-1. **Le construit visé** : la fiabilité et l'accessibilité du déplacement, qui dépendent aussi des horaires, de la couverture et des besoins des voyageurs.
-2. **La variable observée** : une correspondance manquée ou réussie pour un trajet.
-3. **Le proxy** : ce statut renseigne une partie de la fiabilité. Agrégé, il donne un taux de correspondances manquées, qui reste un indicateur partiel du réseau.
-4. **La cible du modèle** : le statut individuel que le modèle apprend à prédire, sous forme d'une probabilité de correspondance manquée. Les variables d'entrée doivent être disponibles au moment de la décision ; sinon, le modèle risque une fuite de données (*target leakage*).
-
-<figure class="knowledge-diagram column-page">
-<div class="diagram-scroll" role="region" tabindex="0" aria-label="Schéma défilable : construit, variable observée, proxy et cible du modèle">
-<img src="../assets/jour-01/construit-proxy-cible.svg" alt="Schéma distinguant la fiabilité des déplacements, le statut d'une correspondance, son usage comme proxy et la cible d'apprentissage du modèle."></div>
-<figcaption>Les flèches représentent des choix, pas des équivalences : le statut observé sert à la fois de proxy partiel et de cible. Le modèle en prédit une probabilité individuelle ; son agrégation produit un taux distinct à l'échelle du réseau.</figcaption>
-</figure>
-
-
-## Un score prédictif ne dit pas quelle action entreprendre {#prediction-intervention}
-
-Le modèle estime le risque de manquer une correspondance. Ce score aide à repérer les trajets fragiles, mais ne dit pas quelle intervention réduirait ce risque : **prédire un événement ne revient pas à identifier sa cause**.
-
-<details class="story-pause">
-<summary>Question de méthode — un score de risque élevé indique-t-il quelle action sera efficace ?</summary>
-<div class="pause-content">
-<p>Non. Le score estime un risque selon les régularités apprises dans les données. Il ne compare pas, à lui seul, ce qui arriverait si le véhicule attendait quelques minutes de plus avec ce qui arriverait sans cette action.</p>
-<p>Évaluer cette mesure exige de définir l'intervention et ses conséquences pour tous les voyageurs concernés, puis de construire une comparaison causale crédible — par exemple un essai opérationnel contrôlé lorsque c'est faisable, ou un dispositif quasi expérimental justifié.</p>
-</div>
-</details>
-
-Enfin, la décision modifie les données futures : retenir un bus change les temps d'attente et les correspondances en aval. Le modèle participe alors à la situation qu'il mesure. ([Fazelpour & Danks](https://doi.org/10.1111/phc3.12760))
-
-## Réintroduire ce que les chiffres ne montrent pas {#contrepoids}
+## Réintroduire ce que les données ne contiennent pas {#contrepoids}
 
 Nguyen propose de compléter les données quantitatives par des méthodes qualitatives et l'expertise locale : leurs angles morts ne sont pas les mêmes. ([Nguyen, « What can we do? »](https://issues.org/limits-of-data-nguyen/))
 
-Face à un indicateur, cinq questions permettent de commencer cet examen :
+Avant d'analyser un jeu de données, six questions permettent d'en auditer la fabrication :
 
-1. **Quelle valeur ou quel phénomène cherchons-nous à comprendre ?**
-2. **Quelles observations et quelles catégories ont été retenues pour le représenter ?**
-3. **Quelles dimensions disparaissent lorsque les données sont standardisées ou agrégées ?**
-4. **Qui a collecté les données et défini les catégories ou la cible ? Quels intérêts ces choix servent-ils, et que se passe-t-il si la métrique devient un objectif assorti de conséquences ?**
-5. **Quelle autre source d'information — qualitative, locale ou experte — pourrait révéler un angle mort ?**
+1. **Quel phénomène voulait-on documenter, et pour quel usage ?**
+2. **Quelle population, quel territoire et quelle période le dispositif couvre-t-il réellement ? Qui ne peut pas être observé ?**
+3. **Quelle est l'unité effectivement enregistrée : une personne, un appareil, une transaction, un événement ou une estimation ?**
+4. **Comment les observations sont-elles produites : instrument, protocole, fréquence, catégories et règles de saisie ?**
+5. **Quelles opérations de nettoyage, de rapprochement, de transformation et d'exclusion ont été appliquées ? Sont-elles documentées et reproductibles ?**
+6. **Quelles dimensions restent absentes, et quelles sources complémentaires permettraient de les documenter ?**
 
-Ces questions délimitent ce que l'indicateur permet d'affirmer — et ce qu'il faut encore documenter. Le jour 2 prolongera l'examen : que peut-on conclure à partir d'un échantillon ?
+Ces questions permettent d'établir ce que le jeu de données permet d'observer, à qui il s'applique et quelles limites doivent être documentées. Le jour 2 prolongera l'examen : que peut-on conclure à partir d'un échantillon ?
 
 <div class="story-conclusion">
 <span class="eyebrow">Ce que montre l'article</span>
-<p class="conclusion-line">Les données éclairent le réel sans l'épuiser. Un indicateur n'est pas une définition de la réalité : c'est une réponse partielle à une question construite, avec un périmètre et des angles morts.</p>
+<p class="conclusion-line">Un jeu de données est le produit d'une chaîne de décisions : ce que l'on cherche à observer, les moyens de le capter, les unités retenues, puis les opérations qui transforment les traces en observations analysables.</p>
 <ul>
-<li>Interpréter une mesure exige de connaître son périmètre, son contexte et ses dimensions absentes.</li>
-<li>Un proxy utile ne devient pas pour autant équivalent au construit ; une prédiction ne démontre pas l'effet d'une intervention.</li>
-<li>Lorsqu'une métrique conditionne les ressources ou les décisions, ses effets sur les comportements et les dimensions négligées doivent être réévalués.</li>
+<li>La donnée enregistrée n'est pas nécessairement l'objet que l'on croit observer : un appareil n'est pas une personne, une durée n'est pas une expérience.</li>
+<li>La couverture, les règles de nettoyage et les exclusions définissent la population effectivement représentée.</li>
+<li>La qualité d'un jeu de données dépend aussi de la traçabilité de sa provenance, de ses transformations et de ses limites.</li>
 </ul>
 </div>
 
 ## Mettre l'analyse à l'épreuve {#atelier}
 
-L'[atelier 01 — Auditer un indicateur](../exercices/jour-01.html) propose des situations courtes pour appliquer ces distinctions à des cas concrets.
+L'[atelier 01 — Auditer la fabrication d'un jeu de données](../exercices/jour-01.html) propose des situations courtes pour appliquer cette grille à des cas concrets.
 
 ## Sources
 
 - **Source intellectuelle principale — C. Thi Nguyen**, [“The Limits of Data”](https://issues.org/limits-of-data-nguyen/), *Issues in Science and Technology*, vol. XL, no. 2, Winter 2024. Essai dont sont issus le cadre argumentatif et plusieurs idées centrales de cette histoire.
 - **Exemples empiriques complémentaires — Nutri-Score et DPE** : [Ministère de la Santé, études sur la validation du Nutri-Score](https://sante.gouv.fr/prevention-en-sante/preserver-sa-sante/nutrition/nutri-score/etudes-et-rapports-scientifiques/article/etudes-sur-la-validation-de-l-algorithme-du-nutri-score-en-france) ; Sarda et al., [“Consistency of the Initial and Updated Version of the Nutri-Score with Food-Based Dietary Guidelines”](https://doi.org/10.1016/j.tjnut.2024.01.029), *The Journal of Nutrition*, 154(3), 1027–1038, 2024 ; [méthode conventionnelle 3CL-DPE](https://rt-re-batiment.developpement-durable.gouv.fr/IMG/pdf/consolide_annexe_1_arrete_du_31_03_2021_relatif_aux_methodes_et_procedures_applicables.pdf) et [guide officiel DPE](https://www.ecologie.gouv.fr/sites/default/files/documents/Guide_pour_les_diagnostiqueurs_DPE.pdf). Ces sources documentent la portée et les hypothèses des indicateurs, pas une mesure exhaustive de la santé ou du confort.
-- **Analyse coûts-bénéfices territoriale — Notre-Dame-des-Landes** : [CE Delft, *Examen de l’analyse globale*](https://cedelft.eu/wp-content/uploads/sites/2/2021/04/CE_Delft_7431_Review_Social_Cost_Benefit_Analysis_ReportinFrench.pdf) ; [CNDP, archives du débat public](https://www.archives.debatpublic.fr/projet-daeroport-notre-dame-landes). Sources de contexte et d'analyse du projet, indépendantes de Nguyen.
+- **Production des données et projections territoriales — Notre-Dame-des-Landes** : [Cour administrative d'appel de Nantes, 7 février 2014, décision 13NT00529](https://www.legifrance.gouv.fr/ceta/id/CETATEXT000028622719), qui décrit les sources et hypothèses mobilisées dans le dossier initial ; [CE Delft, *Examen de l’analyse globale coûts/bénéfices de l’aéroport du Grand Ouest*, 2011](https://cedelft.eu/wp-content/uploads/sites/2/2021/04/CE_Delft_7431_Review_Social_Cost_Benefit_Analysis_ReportinFrench.pdf), contre-expertise détaillant notamment les projections et postes retenus ou absents.
 - **Exemple empirique complémentaire — Yuji Yoshimura, Anne Krebs et Carlo Ratti**, [“Noninvasive Bluetooth Monitoring of Visitors’ Length of Stay at the Louvre”](https://doi.org/10.1109/MPRV.2017.33), *IEEE Pervasive Computing*, 16(2), 26–34, 2017. Étude originale sur les durées de présence estimées à partir de capteurs Bluetooth dans l'aile Denon.
-- **Capture de valeur et IA sycophantes — Myra Cheng et al.**, [“Sycophantic AI decreases prosocial intentions and promotes dependence”](https://doi.org/10.1126/science.aec8352), *Science*, 391(6792), eaec8352, 2026. Étude de la fréquence de l'approbation excessive dans onze modèles et de ses effets expérimentaux sur les jugements, la responsabilité et l'intention de réutiliser les systèmes.
 - **Population mesurée et responsabilité scolaire — Michael Coelli et Gigi Foster**, [“Unintended consequences of school accountability reforms: Public versus private schools”](https://doi.org/10.1016/j.econedurev.2024.102523), *Economics of Education Review*, 99, 102523, 2024. Étude des changements de participation aux tests NAPLAN après la publication des scores scolaires.
-- Sina Fazelpour et David Danks, [“Algorithmic bias: Senses, sources, solutions”](https://doi.org/10.1111/phc3.12760), *Philosophy Compass*, 16(8), e12760, 2021. Source complémentaire pour la spécification des cibles, les objectifs des parties prenantes et les enjeux de prédiction et d'intervention.
 
 
 <nav class="day-nav" aria-label="Navigation du calendrier">
