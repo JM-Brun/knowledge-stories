@@ -1,5 +1,5 @@
 ---
-title: "Deux variables, une même information : que valent leurs coefficients ?"
+title: "Deux variables presque redondantes : que valent leurs coefficients ?"
 day: 7
 calendar: "2026"
 status: "skeleton"
@@ -30,7 +30,7 @@ Ce document est un **dossier de conception**, pas un article destiné à être p
 
 ---
 
-# Jour 07 — Deux variables, une même information : que valent leurs coefficients ?
+# Jour 07 — Deux variables presque redondantes : que valent leurs coefficients ?
 
 ## 1. Décision éditoriale
 
@@ -120,7 +120,7 @@ Ajuster le même modèle linéaire avec constante pour deux valeurs de $\delta$ 
 | $\delta=0{,}05$ | 0,9999884 | 9,344 | −4,348 | 0,1301 |
 | $\delta=0{,}005$ | 0,9999999 | 48,475 | −43,478 | 0,1301 |
 
-Les prédictions ajustées sont identiques à l'arrondi près dans les deux cas, de même que la somme des carrés des résidus. Pourtant, les coefficients individuels deviennent beaucoup plus grands et opposés lorsque les deux colonnes se rapprochent.
+Les prédictions ajustées et la somme des carrés des résidus sont identiques dans les deux cas (à l'erreur numérique près). Ce n'est pas une coïncidence propre aux valeurs choisies : pour tout $\\delta\\neq0$, les deux modèles ont exactement le même espace de prédiction. Pourtant, les coefficients individuels deviennent beaucoup plus grands et opposés lorsque les deux colonnes se rapprochent.
 
 **À faire dans l'article :**
 - fournir les données ou le code de génération de manière reproductible ;
