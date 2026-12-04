@@ -710,3 +710,24 @@ Une journée est prête à intégrer seulement lorsque les preuves suivantes son
 ### 6. Hors périmètre explicite
 
 J11–J24 sont gelés pour cette phase. Les constats déjà consignés à leur sujet sont conservés comme contexte historique ; ils ne doivent pas générer de PR, d'issues ou de tâches éditoriales tant que le périmètre J01–J10 n'est pas réévalué. Cette restriction évite de disperser le travail et ne signifie pas que les journées ultérieures sont abandonnées.
+
+### 7. Suivi CI et manifeste J07 — 4 décembre 2026
+
+La PR [#400](https://github.com/JM-Brun/knowledge-stories/pull/400), qui documente le suivi actif J01–J10, est fusionnée. Ses workflows `Quality checks` et `Publish Knowledge Stories and Quarto calendar` ont tous deux conclu avec succès sur le commit contrôlé.
+
+La PR [#399](https://github.com/JM-Brun/knowledge-stories/pull/399) synchronise le titre et le résumé de J07 dans le manifeste canonique. Le premier passage de `Quality checks` a échoué pendant `Unit tests`, et non pendant le build Quarto. Le diagnostic des tests a isolé deux incohérences :
+- le manifeste portait le nouveau titre J07, mais les fragments calendrier générés (`fr-doors.qmd` et `en-doors.qmd`) conservaient l'ancien titre ;
+- le fragment `fr-list.qmd` devait lui aussi refléter le résumé J07 actualisé.
+
+Les trois fragments concernés ont été réalignés sur le manifeste. La correction est limitée à J07 ; les résumés génériques des autres journées restent inchangés. Le rendu Quarto du passage précédent avait réussi, mais cela ne valide pas les fragments modifiés depuis.
+
+Au dernier contrôle, le nouveau commit de la PR #399 était `38c9934bb9f4012012017589e7a8976bf1d02c24`, la PR était ouverte et déclarée fusionnable par GitHub. Les deux workflows associés étaient encore en attente ; aucun résultat vert ne doit être annoncé avant leur conclusion.
+
+**Travail restant sur J07 :**
+1. Attendre et vérifier les conclusions des deux workflows sur le commit ci-dessus ; si un test échoue, diagnostiquer le log exact avant toute nouvelle modification.
+2. Confirmer que le test `committed Quarto fragments are generated from the canonical calendar manifest` passe, afin de vérifier la cohérence entre source canonique et artefacts générés.
+3. Vérifier le diff final de la PR #399 et son état de fusionnabilité après les checks ; ne pas assimiler `mergeable` à une validation CI.
+4. Après intégration, reprendre le travail éditorial J07 : références et localisateurs précis, protocole reproductible, rédaction de l'article autonome, puis contrôle du rendu réel.
+
+**Point de méthode :** lorsqu'un manifeste calendrier change, exécuter `npm run calendar:generate` plutôt que modifier manuellement un seul fragment. Les fragments sont des artefacts dérivés ; le manifeste reste la source canonique. Les contrôles automatisés doivent vérifier cette relation de dérivation.
+
