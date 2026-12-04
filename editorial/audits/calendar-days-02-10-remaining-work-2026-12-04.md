@@ -70,7 +70,7 @@ Les résultats du jeu synthétique ont été recalculés indépendamment, puis v
 
 Pour tout δ non nul, les colonnes `(1, x1, x2)` engendrent le même espace que `(1, x1, z)`, puisque `x2 = x1 + δz`. Les valeurs ajustées sont donc identiques en arithmétique exacte pour les deux constructions, tandis que les coefficients individuels changent fortement. L'article expose cette propriété et fournit le code de reproduction.
 
-La première version autonome est ouverte dans [PR #407](https://github.com/JM-Brun/knowledge-stories/pull/407), en brouillon. Elle distingue colinéarité parfaite (non-identifiabilité) et quasi-colinéarité (sensibilité numérique), puis sépare stabilité des prédictions, interprétation des coefficients et identification causale.
+La première version autonome est ouverte dans [PR #407](https://github.com/JM-Brun/knowledge-stories/pull/407), en brouillon. Elle distingue colinéarité parfaite (non-identifiabilité) et quasi-colinéarité (sensibilité numérique), puis sépare stabilité des prédictions, interprétation des coefficients et identification causale. Le lien vers J06 reste textuel tant que la PR #405 n'est pas fusionnée : aucun lien n'est créé vers une page encore absente de main.
 
 La dépendance documentaire a été traitée par une PR source-only dans Wiki Knowledge ([PR #444](https://github.com/JM-Brun/wiki-knowledge/pull/444)) avec deux notices :
 - `src-james-witten-hastie-tibshirani-islr-2e` — ISLR 2e éd., §3.3.3, pp. 101–103 ;
@@ -78,7 +78,7 @@ La dépendance documentaire a été traitée par une PR source-only dans Wiki Kn
 
 **Limites actuelles :** les notices sont au statut `draft`; le registre généré n'a pas été synchronisé et les contrôles `wk-semantic check-corpus` et `wk-lint` ne sont pas exécutés. Aucun `ExtractionArtifact` n'est persisté, aucun concept canonique n'est créé ou validé. La présence des notices et des localisateurs ne vaut pas ingestion sémantique complète.
 
-Restent à effectuer : revue scientifique indépendante des formulations et diagnostics ; contrôle du rendu Quarto, des liens et de la durée réelle ; relecture novice ; figure avec alternative textuelle ; responsive et accessibilité. Sur le commit `55b9a9c`, les quality checks (tests unitaires, check, build) et le rendu Quarto du calendrier ont réussi (runs #1602 et #1604). La vérification visuelle de J07, les liens/ancres, la durée réelle, le responsive et l'accessibilité restent à faire ; le déploiement Pages a été ignoré sur l'événement PR.
+Restent à effectuer : revue scientifique indépendante des formulations et diagnostics ; contrôle du rendu Quarto, des liens et de la durée réelle ; relecture novice ; figure avec alternative textuelle ; responsive et accessibilité. Sur le commit article `55b9a9c`, les quality checks (tests unitaires, check, build) et le rendu Quarto du calendrier ont réussi (runs #1602 et #1604). Le rendu Quarto confirme que `days/jour-07.qmd` est bien traité (`[8/13] days/jour-07.qmd`). La vérification visuelle de J07, les liens/ancres, la durée réelle, le responsive et l'accessibilité restent à faire ; le déploiement Pages a été ignoré sur l'événement PR.
 
 ## Contrôle ciblé du J09
 
