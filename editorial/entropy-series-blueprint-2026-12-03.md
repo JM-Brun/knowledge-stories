@@ -20,9 +20,9 @@ Le parcours doit montrer les structures communes, les objets auxquels elles s'ap
 - identifier les limites des rapprochements interdisciplinaires.
 
 **Public :** lecteurs intéressés par mathématiques, data science, physique et IA ; probabilités élémentaires souhaitables.  
-**Format proposé :** 9 articles essentiels, 7–15 minutes chacun (20 minutes maximum si une démonstration le justifie). Chaque article reste autonome. Exercices, flashcards et approfondissements sont des ressources dérivées facultatives.
+**Format proposé :** cinq articles essentiels, 7–15 minutes chacun (20 minutes maximum si une démonstration le justifie). Chaque article reste autonome. Exercices, flashcards et approfondissements sont des ressources dérivées facultatives.
 
-## 2. Parcours proposé — 9 pages
+## 2. Parcours proposé — cinq pages essentielles
 
 La progression suit les dépendances pédagogiques, pas l'ordre historique.
 
@@ -40,14 +40,11 @@ La progression suit les dépendances pédagogiques, pas l'ordre historique.
 
 ### Transitions à rendre explicites
 
-- 01→02 : compter ne suffit plus lorsque les possibilités ne sont pas équiprobables.
-- 02→03 : passer de l'incertitude d'une variable aux micro-états d'un système physique.
-- 03→04 : relier multiplicité microscopique et évolution macroscopique.
-- 04→05 : construire une formulation statistique commune sans confondre les interprétations.
-- 05→06 : comprendre l'effet du niveau de description et de l'agrégation.
-- 06→07 : appliquer une mesure à une distribution conditionnelle de tokens, objet différent d'un système physique.
-- 07→08 : distinguer mesure d'une distribution et procédure de génération.
-- 08→09 : synthétiser les structures communes et leurs limites.
+- Des configurations à Boltzmann → Shannon : le comptage fournit une multiplicité ; Shannon généralise la mesure à une distribution non uniforme.
+- Shannon → Gibbs : passer d’une distribution abstraite à une distribution sur des états physiques.
+- Boltzmann + Gibbs → changement d’échelle : comprendre les descriptions fines et agrégées.
+- Shannon + Gibbs + changement d’échelle → comparaison physique/LLM : rapprocher les formes sans confondre les objets.
+- Comparaison → LLM Lab : approfondir la température de sampling et le décodage dans leur cadre technique propre.
 
 ### Graphe indicatif
 
@@ -71,73 +68,15 @@ Une flèche représente ici une dépendance pédagogique, pas nécessairement un
 
 ## 3. Squelettes par article
 
-### 01 — Combien de façons d'être ?
-- **Objectif :** distinguer micro-état, macro-état et multiplicité.
-- **Raisonnement :** système discret simple (particules/objets dans deux compartiments) ; énumération des configurations ; regroupement en macro-états ; comparaison des multiplicités.
-- **Média :** visualisation de dénombrement si elle rend le rapport micro/macro intelligible.
-- **Confusions :** entropie n'est pas synonyme de désordre visuel ; macro-état ≠ configuration microscopique.
-- **Sortie :** intuition de multiplicité, sans prétendre avoir déjà expliqué la thermodynamique.
+La série est cadrée autour de cinq contributions, en cohérence avec l’audit P0 du corpus. Les noms de fichiers et identifiants éditoriaux sont sémantiques ; l’ordre pédagogique est conservé séparément.
 
-### 02 — Mesurer l'incertitude
-- **Objectif :** calculer surprise et entropie discrète ; interpréter bits/nats.
-- **Raisonnement :** pièce équilibrée/biaisée ; surprise ; espérance de surprise ; formule de Shannon ; cas déterministe/uniforme ; lien encadré avec compression sans perte.
-- **Média :** distributions comparées et entropie calculée.
-- **Application ML courte (encadré, pas une page supplémentaire) :** « Quand Shannon aide à choisir une séparation ». Dans un nœud de classification, les fréquences empiriques des classes définissent une distribution ; son entropie mesure l'impureté du nœud. Pour un split candidat, comparer l'entropie pondérée des enfants à celle du parent :
-  \[
-  \Delta H=H(\text{parent})-\frac{n_L}{n}H(L)-\frac{n_R}{n}H(R).
-  \]
-  Le gain d'information est la réduction pondérée d'entropie ; si \(S\) désigne la branche issue du split, il s'écrit \(I(Y;S)=H(Y)-H(Y\mid S)\). Présenter cela comme une application de Shannon, pas comme une nouvelle entropie.
-- **Exemple chiffré possible :** un nœud contient 10 observations (6 A, 4 B), donc \(H_{parent}\approx0{,}971\) bit. Une première partition donne les enfants (4 A, 1 B) et (2 A, 3 B) : l'entropie pondérée vaut ≈ 0,846 bit et le gain ≈ 0,125 bit. Une seconde donne (5 A, 0 B) et (1 A, 4 B) : l'entropie pondérée vaut ≈ 0,361 bit et le gain ≈ 0,610 bit. La seconde partition est préférée selon ce critère sur cet échantillon ; ces valeurs ne démontrent pas une meilleure généralisation.
+- `configurations-entropie-boltzmann` : micro-états, macro-états, multiplicité et relation de Boltzmann sous hypothèses.
+- `incertitude-entropie-shannon` : surprise, espérance, entropie discrète, bits et nats ; pas de développement Random Forest (J13 en est propriétaire).
+- `probabilites-temperature-entropie-gibbs` : entropie de Gibbs, ensemble canonique, température thermodynamique et distinction intensif/extensif.
+- `changement-echelle-agregation-information` : marginalisation, conditionnement, information mutuelle et coarse-graining ; perte descriptive distincte de dissipation physique.
+- `entropie-physique-llm-temperature` : comparaison contrôlée des distributions physiques et de tokens ; température de sampling traitée comme analogie limitée, renvoi technique vers LLM Lab.
 
-- **Lien avec la forêt :** un random forest entraîne plusieurs arbres ; le critère d'entropie, lorsqu'il est choisi, intervient localement dans la sélection des splits de chaque arbre. Il ne mesure pas l'entropie globale de la forêt et n'est pas le mécanisme d'agrégation des arbres.
-- **Confusions :** surprise d'une issue ≠ entropie moyenne ; forte entropie ≠ information utile dans tous les contextes ; impureté d'un nœud ≠ erreur de classification ni performance de généralisation.
-- **Source Devoteam :** à conserver comme ressource secondaire d'accroche, pas comme autorité scientifique. Son rapprochement avec le « désordre thermodynamique » ne doit pas être repris ; sa description de Gini comme focalisé sur la classe majoritaire est trop réductrice. Corriger la formulation « entropie globale des feuilles » en réduction locale pondérée de l'impureté au split courant. Les formules et le comportement de l'implémentation doivent être contrôlés sur la documentation scikit-learn et le concept canonique Wiki Knowledge.
-
-
-### 03 — Boltzmann : compter les mondes possibles
-- **Objectif :** interpréter (S=k_B\ln\Omega), les hypothèses et le rôle de la multiplicité.
-- **Raisonnement :** reprendre le système discret ; compter les micro-états ; introduire le logarithme ; expliciter ensemble et contraintes ; expliquer la dominance statistique des macro-états de grande multiplicité dans le cadre considéré.
-- **Média :** dénombrement et comparaison des multiplicités.
-- **Confusions :** pas de comptage naïf universel ; « désordre » reste une métaphore limitée.
-
-### 04 — De la statistique à la thermodynamique
-- **Objectif :** distinguer description statistique et grandeur thermodynamique ; expliquer le deuxième principe dans son cadre.
-- **Raisonnement :** diffusion ou mise en contact de systèmes ; micro-trajectoires et tendance macro ; états accessibles ; conditions du deuxième principe ; réversibilité microscopique/irréversibilité macroscopique.
-- **Média :** schéma d'un processus thermique ou de diffusion.
-- **Confusions :** le deuxième principe n'implique pas que toute grandeur locale augmente ; un sous-système peut perdre de l'entropie si l'environnement est pris en compte.
-
-### 05 — Une formule, plusieurs interprétations
-- **Objectif :** écrire Gibbs et retrouver Boltzmann dans le cas équiprobable.
-- **Raisonnement :** distribution discrète ; (H=-\sum_i p_i\log p_i) ; facteur (k_B) ; si (p_i=1/\Omega), alors (S=k_B\ln\Omega) ; distinguer identité formelle, variables, interprétation et unités.
-- **Média :** dérivation pas à pas et tableau comparatif.
-- **Confusions :** structure mathématique commune ne signifie pas interchangeabilité de toutes les applications.
-- **À préciser :** logarithme naturel/base quelconque, entropie sans dimension/physique, variables et ensemble statistique.
-
-### 06 — Changer d'échelle, changer de description
-- **Objectif :** expliquer marginalisation, conditionnement, information mutuelle et coarse-graining.
-- **Raisonnement :** comparer description détaillée/agrégée ; mesurer ce qui reste distinguable ; variables jointes et marginales ; information mutuelle ; précautions lors du transfert à la physique.
-- **Média :** exemple à deux variables puis schéma micro/macro.
-- **Confusions :** perte descriptive ≠ dissipation physique ; émergence ≠ entropie.
-- **Lien transversal :** si l'encadré de la page 02 introduit le gain d'information des arbres, cette page peut en rappeler l'identité comme information mutuelle entre l'étiquette et la variable de split, sans refaire l'exemple ni développer les arbres.
-
-### 07 — L'entropie d'un modèle de langage
-- **Objectif :** lire une distribution de tokens, interpréter son entropie et distinguer entropie prédictive/perplexité.
-- **Raisonnement :** contexte et tokens candidats ; distribution concentrée/diffuse ; calcul ; dépendance au contexte et à la tokenisation ; perplexité comme transformation d'une cross-entropy moyenne dans un protocole défini ; limites pour vérité, compréhension et fiabilité.
-- **Média :** visualisation contrôlée d'une distribution de tokens.
-- **Confusions :** entropie élevée ≠ ignorance certaine ; entropie faible ≠ vérité ; entropie prédictive ≠ entropie thermodynamique du réseau.
-- **Anti-duplication :** auditer J05 et son issue [#157](https://github.com/JM-Brun/knowledge-stories/issues/157). Ne pas réécrire l'article existant sur entropie prédictive, information mutuelle et désaccord entre modèles. Réutiliser ses acquis ; réserver cette page à l'objet token/LLM et à ses mesures propres.
-
-### 08 — De l'incertitude à la génération
-- **Objectif :** distinguer greedy et sampling ; expliquer température, top-k et top-p.
-- **Raisonnement :** logits et softmax ; sélection gloutonne/tirage ; effet de la température ; top-k/top-p ; diversité et qualité ; la température transforme la distribution d'échantillonnage, elle ne modifie pas les connaissances du modèle.
-- **Média :** démonstrateur sur une distribution fixe.
-- **Confusions :** température de sampling ≠ température physique ; diversité ≠ créativité ou qualité.
-
-### 09 — Ce que l'entropie nous apprend — et ne nous apprend pas
-- **Objectif :** comparer objets, distributions, unités, interprétations ; repérer analogies légitimes et abusives.
-- **Contenu :** matrice Shannon/Boltzmann/Gibbs/LLM ; communs et différences ; distinction entropie/information/désordre/complexité ; limites de l'analogie ; ouvertures vers entropie quantique, systèmes vivants et hors équilibre.
-- **Média :** matrice comparative et carte conceptuelle.
-- **Critère de sortie :** expliquer le lien mathématique et les limites de l'identification.
+La page de Gibbs doit rester dans une durée cible de 10–15 minutes. Si l’explication de la température et du passage à l’échelle la surcharge, réduire le périmètre plutôt que créer automatiquement une sixième page. La rédaction reste bloquée jusqu’à la validation globale des cinq fiches et des preuves dans Wiki Knowledge #321.
 
 ---
 
