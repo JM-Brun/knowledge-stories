@@ -138,9 +138,9 @@ H_0:p=0{,}5
 H_1:p\neq0{,}5.
 $$
 
-Sous $H_0$, le nombre de piles suit une loi binomiale $\operatorname{Bin}(n,0{,}5)$. La p-value est la probabilité, sous l'hypothèse nulle, d'obtenir un résultat au moins aussi incompatible avec $H_0$ que celui observé, selon la définition bilatérale retenue.
+Sous $H_0$, le nombre de piles suit une loi binomiale $\operatorname{Bin}(n,0{,}5)$. La p-value est la probabilité, sous l'hypothèse nulle, d'obtenir un résultat au moins aussi incompatible avec $H_0$ que celui observé, selon la convention bilatérale retenue. Ici, on utilise la convention usuelle du test binomial symétrique : additionner les deux probabilités de queue au moins aussi éloignées de l'espérance sous $p=0{,}5$. Pour $7/10$, cela donne $P(X\leq3)+P(X\geq7)$ ; pour $70/100$, $P(X\leq30)+P(X\geq70)$. Dans ces deux cas symétriques, cela revient à doubler la probabilité de la queue observée.
 
-Valeurs à vérifier avec une implémentation exacte et à documenter dans l'article :
+Valeurs obtenues par le calcul binomial exact avec cette convention :
 
 | Données | p-value bilatérale exacte |
 |---|---:|
@@ -149,7 +149,7 @@ Valeurs à vérifier avec une implémentation exacte et à documenter dans l'art
 
 La conclusion change nettement : sept piles sur dix ne constituent pas une preuve forte contre l'équilibre dans un si petit échantillon ; soixante-dix sur cent constituent un résultat beaucoup plus difficile à expliquer sous $p=0{,}5$.
 
-Ne jamais écrire que la p-value est la probabilité que $H_0$ soit vraie. Elle est calculée **en supposant** $H_0$ et dépend du test choisi. Ne pas confondre non-rejet de $H_0$ et preuve que la pièce est équilibrée.
+Ne jamais écrire que la p-value est la probabilité que $H_0$ soit vraie. Elle est calculée **en supposant** $H_0$ et dépend du test choisi. Ne pas confondre non-rejet de $H_0$ et preuve que la pièce est équilibrée. La convention bilatérale doit rester visible : pour d'autres modèles ou d'autres hypothèses nulles, plusieurs définitions de test exact bilatéral peuvent conduire à des p-values différentes.
 
 ## 7. Ce que l'exemple suppose — et ce qu'il ne démontre pas
 
