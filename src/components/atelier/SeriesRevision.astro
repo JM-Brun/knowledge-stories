@@ -24,7 +24,7 @@ const steps = series.steps;
   <section class="overview" aria-labelledby="overview-title">
     <div class="section-title"><p class="eyebrow">Le fil directeur</p><h2 id="overview-title">{series.progressionTitle}</h2></div>
     <p class="overview-copy">{series.overview}</p>
-    <ol class="progression" aria-label="Progression des étapes">
+    <ol class="progression" aria-label="Progression des fiches">
       {steps.map((step, index) => (
         <li>
           <a href={`#step-${step.slug}`}>
@@ -42,7 +42,7 @@ const steps = series.steps;
 
   {series.dependencies.length > 0 && (
     <section class="dependencies" aria-labelledby="dependencies-title">
-      <div class="section-title"><p class="eyebrow">Carte des dépendances</p><h2 id="dependencies-title">Les étapes ne forment pas nécessairement une chaîne</h2></div>
+      <div class="section-title"><p class="eyebrow">Carte des dépendances</p><h2 id="dependencies-title">Les fiches ne forment pas nécessairement une chaîne</h2></div>
       <p class="overview-copy">Ces liens décrivent des dépendances pédagogiques ; ils ne représentent pas des relations scientifiques canoniques.</p>
       <ol class="dependency-list">
         {series.dependencies.map((dependency) => (
