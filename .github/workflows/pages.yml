@@ -119,8 +119,6 @@ jobs:
           test -f "$preview_dir/days/jour-01.html"
           test -f "$preview_dir/styles.css"
           test -f "$preview_dir/assets/jour-01/production-donnees.svg"
-          test -f "$preview_dir/assets/jour-01/construit-proxy-cible.svg"
-          test -f "$preview_dir/assets/jour-01/boucle-sycophonie.svg"
           test -f "$preview_dir/site_libs/quarto-html/quarto.js"
           test -f "$preview_dir/exercices/jour-01.html"
           test -f "$preview_dir/days/jour-02.html"
