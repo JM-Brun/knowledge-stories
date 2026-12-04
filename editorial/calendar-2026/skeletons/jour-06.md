@@ -24,7 +24,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 - [x] Concept canonique `correlation-and-causation` repéré dans Wiki Knowledge ; statut `draft`, donc référence de travail et non dépendance publiée.
 - [x] Références bibliographiques et localisateurs de base vérifiés ; rattachement précis des affirmations à chaque source à finaliser dans l’article.
-- [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
+- [x] Exemple et calcul spécifiés ; cohérence arithmétique des taux bruts et standardisés contrôlée le 2026-12-04. Sources et interprétation causale à vérifier avant rédaction.
 - [ ] Angle distinctif et contribution pédagogique formulés.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
 
@@ -120,6 +120,7 @@ Cette correction descriptive ne suffit toutefois pas à établir un effet causal
 **La leçon n'est donc pas « ajuster sur tout ».** Une variable associée au traitement n'est pas nécessairement un facteur de confusion : elle peut être une conséquence du traitement ou un effet commun de plusieurs variables. L'ajuster peut alors changer la quantité estimée, voire créer un biais. Le choix des variables d'ajustement doit être justifié par leur rôle causal et leur ordre temporel, pas par une sélection automatique de colonnes.
 
 Le paradoxe de Simpson révèle qu'une agrégation peut inverser une comparaison ; il ne désigne pas, à lui seul, la bonne analyse causale.
+
 ## 6. Contribution pour un data scientist
 
 Le lecteur doit repartir avec un diagnostic réutilisable pour les comparaisons de modèles, de traitements, de produits ou de populations :
