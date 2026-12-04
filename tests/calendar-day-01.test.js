@@ -21,12 +21,13 @@ test("published day 1 title and description match the canonical manifest", () =>
   assert.match(englishCalendarDoors, /What the Numbers Cannot See/);
 });
 
-test("the story distinguishes Nguyen's representation filters from downstream metric use", () => {
-  assert.match(day, /Décontextualiser les observations/);
-  // Keep the representation operation distinct from the downstream institutional use of a metric.
+test("the story distinguishes Nguyen's representation operations from downstream metric use", () => {
+  assert.match(day, /décontextualisation/);
+  assert.match(day, /catégoriser|catégories/);
+  // Keep the representation operations distinct from the downstream institutional use of a metric.
   assert.match(day, /Une catégorie organise les observations ; une métrique sélectionne ensuite une propriété à mesurer/);
   assert.match(day, /métrique devient la définition opérationnelle du succès/);
-  assert.match(day, /pas une taxonomie formelle proposée telle quelle par l'auteur/);
+  assert.match(day, /synthèse pédagogique des mécanismes décrits par Nguyen/);
   assert.match(day, /objectivité mécanique/);
   assert.match(day, /classification/);
   assert.match(day, /value capture/);
@@ -34,11 +35,11 @@ test("the story distinguishes Nguyen's representation filters from downstream me
 });
 
 test("the model example distinguishes construct, observed variable, proxy and target", () => {
-  assert.match(day, /construit ou la valeur visée/);
-  assert.match(day, /variable observable/);
+  assert.match(day, /construit visé/);
+  assert.match(day, /variable observée/);
   assert.match(day, /proxy partiel/);
   assert.match(day, /cible du modèle/);
-  assert.match(day, /probabilité estimée/);
+  assert.match(day, /probabilité de correspondance manquée/);
   assert.match(day, /taux de correspondances manquées, qui reste un indicateur partiel du réseau/);
 });
 
@@ -46,8 +47,7 @@ test("the article preserves source attribution and links to the companion worksh
   assert.ok(day.includes("https://issues.org/limits-of-data-nguyen/"));
   assert.match(day, /Filiation intellectuelle — C\. Thi Nguyen/);
   assert.match(day, /Cette histoire reprend et réorganise plusieurs arguments centraux/);
-  assert.match(day, /sans démontrer à eux seuls une capture de valeur au sens strict de Nguyen/);
-  assert.match(day, /cette étude ne montre pas que les utilisateurs adoptent une métrique comme leur propre définition du bien/);
+  assert.match(day, /Cette étude ne démontre pas une capture de valeur au sens strict de Nguyen/);
   assert.ok(day.includes("https://doi.org/10.1126/science.aec8352"));
   assert.ok(day.includes("https://doi.org/10.1016/j.econedurev.2024.102523"));
   assert.ok(day.includes("https://doi.org/10.1111/phc3.12760"));
