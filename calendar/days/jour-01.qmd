@@ -31,7 +31,7 @@ description: "Comment les dispositifs de collecte, les règles de sélection et 
 > **À la fin** — Vous saurez retracer les principales étapes de constitution d'un jeu de données : définir le phénomène et la population visés, choisir un dispositif de collecte, identifier les unités effectivement observées, puis examiner les règles de nettoyage, de sélection, de catégorisation et de mesure.
 
 <nav class="story-route" aria-label="Les étapes de l'article">
-<a href="#exemple-engagement"><span>01</span><strong>L'exemple</strong></a>
+<a href="#exemple-engagement"><span>01</span><strong>La collecte</strong></a>
 <a href="#donnees-portables"><span>02</span><strong>La portabilité</strong></a>
 <a href="#objectivite-mecanique"><span>03</span><strong>Les règles</strong></a>
 <a href="#categories"><span>04</span><strong>Les catégories</strong></a>
@@ -69,7 +69,7 @@ Le cas est instructif parce que chaque étape transforme le matériau disponible
 <figure class="story-hero" aria-label="Différence entre le phénomène étudié et les traces effectivement enregistrées">
 <div class="story-hero-top">
 <span class="eyebrow">LE DÉCALAGE À RETENIR</span>
-<span class="status-pill">Proxy ≠ valeur</span>
+<span class="status-pill">Appareil ≠ visiteur</span>
 </div>
 <div class="story-hero-grid">
 <div class="story-building">
