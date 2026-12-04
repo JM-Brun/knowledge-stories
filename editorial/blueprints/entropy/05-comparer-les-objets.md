@@ -17,8 +17,9 @@ Le lecteur peut identifier l'objet de chaque entropie, expliquer le lien formel 
 3. Rappeler le cas équiprobable de Boltzmann.
 4. Présenter un exemple minimal de distribution de tokens, sans refaire les calculs LLM.
 5. Comparer `pᵢ ∝ exp(−Eᵢ/(k_B T))` et `softmax(logits/T)` : dans les deux cas, T règle la concentration d’une distribution, mais les grandeurs sous-jacentes sont différentes.
-6. Distinguer le passage micro/macro et la limite thermodynamique des lois de scaling des modèles LLM ; la température n’explique pas ces dernières.
-7. Conclure par une grille de lecture : quelle variable, quelle distribution, quel ensemble, quelles unités, quelles hypothèses ?
+6. Rappeler que, dans le cadre thermodynamique usuel, T est intensive alors que U et S sont extensives ; distinguer ce passage à l’échelle des lois de scaling des modèles LLM.
+7. Distinguer le passage micro/macro et la limite thermodynamique des lois de scaling des modèles LLM ; la température n’explique pas ces dernières.
+8. Conclure par une grille de lecture : quelle variable, quelle distribution, quel ensemble, quelles unités, quelles hypothèses ?
 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
@@ -31,7 +32,7 @@ Le lecteur peut identifier l'objet de chaque entropie, expliquer le lien formel 
 | Cette mesure ne suffit pas à établir vérité/compréhension/qualité | À argumenter | Sources et portée de la métrique |
 
 ## Exemple et média
-Petit tableau de logits et de distributions après softmax pour deux températures contrastées. Montrer les limites T→0 et T élevée, sans construire un démonstrateur de décodage. Matrice comparative lisible plutôt qu’une infographie chargée.
+Petit tableau de logits et de distributions après softmax pour deux températures contrastées. Montrer les limites T→0 et T élevée, puis juxtaposer le schéma extensif/intensif en physique. Ne pas construire un démonstrateur de décodage. Matrice comparative lisible plutôt qu’une infographie chargée.
 
 ## Anti-duplication
 J05 reste propriétaire de l'entropie prédictive de classes et de l'information mutuelle entre modèle et prédiction. LLM Lab conserve l’explication technique complète des logits, softmax, tokenisation, cross-entropy, NLL, perplexité, compression et stratégies de décodage. Cette page ne garde que le parallèle conceptuel de température. 3Blue1Brown peut être référencé comme ressource pédagogique, sans copier visuels ni transcription.
