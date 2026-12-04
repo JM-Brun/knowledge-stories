@@ -41,9 +41,12 @@ test("the story foregrounds data collection, coverage, cleaning and selection", 
 test("the article distinguishes direct observations, estimates and projections", () => {
   assert.match(day, /prévisions de trafic/);
   assert.match(day, /études de clientèle/);
-  assert.match(day, /observations, estimations et hypothèses/);
+  assert.match(day, /combinait en outre des observations, des prévisions de trafic/);
+  assert.match(day, /hypothèses économiques/);
   assert.match(day, /comptage observé n'est pas une prévision/);
   assert.match(day, /Cour administrative d'appel de Nantes/);
+  assert.match(day, /taux de condamnation des trafiquants/);
+  assert.match(day, /réduire cette pauvreté contribue généralement à réduire la traite/);
 });
 
 test("the article preserves source attribution and links to the aligned workshop", () => {
