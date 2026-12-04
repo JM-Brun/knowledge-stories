@@ -129,6 +129,16 @@ $$
 
 Une même série conduit donc à trois prédictions optimales : 4, 0 et 10. Aucune n'est « la bonne » sans préciser la question. La moyenne est pertinente si l'on cherche le centre au sens quadratique ; la médiane si l'on veut minimiser l'erreur absolue ; le quantile 80 % si l'on veut une prévision située au niveau correspondant de la distribution.
 
+### Pourquoi ces trois critères donnent-ils ces trois cibles ?
+
+Le futur article ne doit pas seulement énoncer les résultats : il doit faire apparaître les conditions de minimisation.
+
+- Pour la perte quadratique, dériver $R_2(a)$ donne $R_2'(a)=2(a-\bar y)$. Le minimum est donc atteint en $a=\bar y=4$.
+- Pour la perte absolue, la dérivée n'existe pas aux observations. La condition de sous-gradient indique qu'un minimiseur doit avoir au plus la moitié des observations strictement en dessous et au plus la moitié strictement au-dessus : c'est la définition d'une médiane. Ici, la médiane vaut 0.
+- Pour la perte quantile, la condition de minimisation s'écrit $F_n(a-)\leq\tau\leq F_n(a)$, où $F_n(a-)$ est la limite à gauche de la fonction de répartition empirique. Avec $\tau=0{,}8$, on a $F_n(10-)=0{,}6$ et $F_n(10)=1$ : le minimiseur est donc 10.
+
+Cette dernière condition permet aussi d'expliquer pourquoi un quantile peut ne pas être unique lorsque la distribution empirique comporte des plateaux ou des masses particulières. Il faut distinguer la définition du quantile retenue et l'ensemble des minimiseurs de la perte.
+
 Les valeurs sont construites pour rendre le mécanisme visible. Le quantile empirique est défini ici par l'inverse de la fonction de répartition empirique ; d'autres conventions d'interpolation existent pour les quantiles d'échantillon et doivent être précisées dans les logiciels.
 
 **Point central à démontrer :** le choix de la perte ne change pas seulement la manière de noter un modèle. Il change la quantité que l'optimisation cherche à estimer.
