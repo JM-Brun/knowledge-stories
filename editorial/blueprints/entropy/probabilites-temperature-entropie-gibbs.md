@@ -5,7 +5,7 @@
 ## Rôle
 - **Question :** comment passer du comptage des configurations à une description probabiliste d'un système physique ?
 - **Promesse :** comprendre une distribution sur des états physiques, l’entropie de Gibbs, le rôle de la température dans l’ensemble canonique et le passage à l’échelle thermodynamique.
-- **Public :** probabilités discrètes ; page 01 recommandée, mais définitions reprises.
+- **Public :** probabilités discrètes ; fiche « Des configurations à l’entropie de Boltzmann » recommandée, mais définitions reprises.
 - **Durée :** 10–15 min.
 
 ## Périmètre maîtrisé
@@ -15,7 +15,7 @@ La page couvre : (1) ensemble statistique comme description probabiliste d'état
 Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum_i p_i\ln p_i\), retrouver \(S=k_B\ln\Omega\) dans le cas équiprobable, expliquer la pondération canonique par T et distinguer grandeurs intensives et extensives.
 
 ## Progression
-1. Reprendre les micro/macro-états de 01.
+1. Reprendre les micro/macro-états de la fiche « Des configurations à l’entropie de Boltzmann ».
 2. Définir états accessibles, probabilités et normalisation.
 3. Introduire l'entropie statistique de Gibbs.
 4. Démontrer le cas équiprobable.
@@ -45,7 +45,7 @@ Petit ensemble d'états à probabilités non uniformes, calcul de S puis cas uni
 Un ensemble statistique n'est pas un système physique supplémentaire. Une distribution mathématique ne prouve pas l'équilibre. Ne pas déduire le deuxième principe de la seule formule de Gibbs, ni assimiler toute entropie de Shannon à une entropie thermodynamique. La température n’est pas une mesure directe de l’entropie : dans le cadre usuel, son inverse est la dérivée de l’entropie par rapport à l’énergie interne, à volume et quantité de matière constants.
 
 ## Liens
-Pré-requis recommandé 01 ; connexion à 02 ; prépare 04. Transition : que devient l'information quand on change de niveau d'observation ?
+Pré-requis recommandé : « Des configurations à l’entropie de Boltzmann » ; connexion à « Quantifier l’incertitude : l’entropie de Shannon » ; prépare « Changer d’échelle : agréger les états et l’information ». Transition : que devient l'information quand on change de niveau d'observation ?
 
 ## Acceptation
 - [ ] Ensemble et contraintes définis.
