@@ -47,7 +47,7 @@ Mettre le monde en données répond à un objectif pratique : rendre des observa
 <div class="insight-pair">
 <div><strong class="insight-positive">Finalité</strong><p>Comparer des situations, agréger des observations et coordonner des décisions.</p></div>
 <div><strong class="insight-positive">Opérations</strong><p>Définir un dispositif et une population, enregistrer, nettoyer, sélectionner, catégoriser et mesurer.</p></div>
-<div><strong class="insight-bad">Contrepartie</strong><p>Le contexte se réduit, certaines différences disparaissent et les métriques ne retiennent qu'une partie de la valeur visée.</p></div>
+<div><strong class="insight-bad">Contrepartie</strong><p>Le contexte se réduit, certaines différences disparaissent et les variables retenues ne documentent qu'une partie du phénomène visé.</p></div>
 <div><strong class="insight-bad">Rétroaction</strong><p>Quand une métrique guide l'action, les comportements peuvent à leur tour modifier ce qui sera mesuré.</p></div>
 </div>
 </div>
@@ -168,7 +168,7 @@ Avant d'analyser un jeu de données, six questions permettent d'en auditer la fa
 5. **Quelles opérations de nettoyage, de rapprochement, de transformation et d'exclusion ont été appliquées ? Sont-elles documentées et reproductibles ?**
 6. **Quelles dimensions restent absentes, et quelles sources complémentaires permettraient de les documenter ?**
 
-Ces questions délimitent ce que l'indicateur permet d'affirmer — et ce qu'il faut encore documenter. Le jour 2 prolongera l'examen : que peut-on conclure à partir d'un échantillon ?
+Ces questions permettent d'établir ce que le jeu de données permet d'observer, à qui il s'applique et quelles limites doivent être documentées. Le jour 2 prolongera l'examen : que peut-on conclure à partir d'un échantillon ?
 
 <div class="story-conclusion">
 <span class="eyebrow">Ce que montre l'article</span>
@@ -182,7 +182,7 @@ Ces questions délimitent ce que l'indicateur permet d'affirmer — et ce qu'il 
 
 ## Mettre l'analyse à l'épreuve {#atelier}
 
-L'[atelier 01 — Auditer un indicateur](../exercices/jour-01.html) propose des situations courtes pour appliquer ces distinctions à des cas concrets.
+L'[atelier 01 — Auditer la fabrication d'un jeu de données](../exercices/jour-01.html) propose des situations courtes pour appliquer cette grille à des cas concrets.
 
 ## Sources
 
