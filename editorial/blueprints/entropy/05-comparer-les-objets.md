@@ -16,7 +16,7 @@ Le lecteur peut identifier l'objet de chaque entropie, expliquer le lien formel 
 2. Montrer la structure formelle Shannon/Gibbs et le facteur \(k_B\).
 3. Rappeler le cas équiprobable de Boltzmann.
 4. Présenter un exemple minimal de distribution de tokens, sans refaire les calculs LLM.
-5. Comparer `pᵢ ∝ exp(−Eᵢ/(k_B T))` et `softmax(logits/T)` : dans les deux cas, T règle la concentration d’une distribution, mais les grandeurs sous-jacentes sont différentes.
+5. Comparer `pᵢ ∝ exp(−Eᵢ/(k_B T))` et `softmax(logits/τ)` : dans les deux cas, T règle la concentration d’une distribution, mais les grandeurs sous-jacentes sont différentes.
 6. Rappeler que, dans le cadre thermodynamique usuel, T est intensive alors que U et S sont extensives ; distinguer ce passage à l’échelle des lois de scaling des modèles LLM.
 7. Distinguer le passage micro/macro et la limite thermodynamique des lois de scaling des modèles LLM ; la température n’explique pas ces dernières.
 8. Conclure par une grille de lecture : quelle variable, quelle distribution, quel ensemble, quelles unités, quelles hypothèses ?
