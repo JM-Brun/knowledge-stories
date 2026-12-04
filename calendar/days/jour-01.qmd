@@ -120,7 +120,7 @@ Pour examiner une mesure, cinq questions sont utiles :
 - **Reproductibilité** : restent-ils comparables lorsque changent certaines conditions, comme l'opérateur ou l'équipement ?
 - **Exactitude** : le résultat est-il proche d'une valeur de référence connue ?
 - **Validité de construit** : la mesure représente-t-elle bien le phénomène étudié ?
-- **Pertinence décisionnelle** : apporte-t-elle une information adaptée à la décision envisagée ?
+- **Traçabilité** : peut-on retrouver les versions, paramètres, règles de transformation et exclusions qui ont produit les observations ?
 
 L'étude du Louvre montre pourquoi un protocole identique ne garantit pas une qualité de mesure identique partout. Les capteurs Bluetooth pouvaient détecter des appareils jusqu'à une portée annoncée d'environ 20 mètres sur 7, mais cette portée variait selon leur emplacement. Or les contraintes du bâtiment empêchaient parfois de placer les capteurs à l'endroit idéal. Une même règle de détection pouvait donc couvrir différemment deux zones : la comparabilité des durées dépendait aussi de la géométrie des lieux et des conditions de réception du signal. ([Yoshimura et al., 2017](https://doi.org/10.1109/MPRV.2017.33))
 
