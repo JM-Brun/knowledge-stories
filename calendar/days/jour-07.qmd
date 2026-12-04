@@ -156,14 +156,19 @@ z = np.array([-0.3, 0.2, 0.1, -0.2, 0.25, -0.15, 0.3, -0.2])
 eps = np.array([0.1, -0.2, 0.15, -0.1, 0.05, 0.2, -0.15, -0.05])
 y = 5 * x1 + eps
 
+fitted_values = []
+
 for delta in (0.05, 0.005):
     x2 = x1 + delta * z
     X = np.column_stack((np.ones_like(x1), x1, x2))
     beta = np.linalg.lstsq(X, y, rcond=None)[0]
     fitted = X @ beta
+    fitted_values.append(fitted)
     rss = np.sum((y - fitted) ** 2)
     corr = np.corrcoef(x1, x2)[0, 1]
     print(delta, corr, beta, rss)
+
+assert np.allclose(fitted_values[0], fitted_values[1])
 ```
 
 </details>
