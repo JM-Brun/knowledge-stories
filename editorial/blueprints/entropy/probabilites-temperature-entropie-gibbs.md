@@ -21,7 +21,7 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 4. Démontrer le cas équiprobable.
 5. Introduire l’ensemble canonique : `pᵢ = exp(−Eᵢ/(k_B T))/Z` et définir la fonction de partition.
 6. Relier la température à la pente de l’entropie : `1/T = (∂S/∂U)ᵥ,ₙ`, en précisant le cadre d’équilibre.
-7. Montrer le rôle de T dans le passage à l’échelle : les grandeurs extensives (U, S, V, N) croissent avec la taille du système, tandis que T reste intensive ; utiliser deux systèmes identiques à la même température comme exemple.
+7. Montrer le rôle de T dans le passage à l’échelle : les grandeurs extensives (U, S, V, N) croissent avec la taille du système, tandis que T reste intensive ; préciser que cela suppose un système homogène et une limite thermodynamique où les effets de bord sont négligeables ; utiliser deux systèmes identiques à la même température comme exemple.
 8. Présenter un seul exemple physique, uniquement si les contraintes sont explicites et sourcées.
 9. Distinguer identité mathématique, interprétation physique et grandeur thermodynamique.
 10. Énoncer ce qui n'est pas démontré : dynamique, irréversibilité et deuxième principe.
