@@ -59,7 +59,7 @@ Une pièce est lancée dix fois : sept piles, trois faces. Une équipe annonce :
 
 Le premier résultat est exact comme estimation du maximum de vraisemblance. La conclusion, elle, est trop rapide.
 
-**Tension narrative :** comment la même estimation $\widehat p=0{,}7$ peut-elle être compatible avec une conclusion prudente sur dix lancers, mais constituer une preuve beaucoup plus forte sur cent lancers ?
+**Tension narrative :** comment la même estimation $\widehat p=0{,}7$ peut-elle être laisser une grande incertitude sur dix lancers, alors que cent lancers apportent des éléments bien plus difficiles à concilier avec l'hypothèse $p=0{,}5$ ?
 
 ## 4. Première étape — ce que maximise la vraisemblance
 
@@ -124,9 +124,9 @@ R_{100}
 \approx3745.
 $$
 
-Le même taux observé favorise davantage la valeur ajustée par rapport à $p=0{,}5$ lorsque davantage de lancers ont été observés.
+Ce rapport est un **rapport de vraisemblance généralisé** : il compare la vraisemblance maximisée sur l'ensemble des valeurs possibles de $p$ à celle obtenue sous la contrainte $p=0{,}5$. Le même taux observé favorise davantage le modèle non contraint par rapport à cette hypothèse nulle lorsque davantage de lancers ont été observés.
 
-**Précaution d'interprétation :** ce rapport compare la vraisemblance maximisée à celle de l'hypothèse nulle. Il ne donne pas la probabilité que $p=0{,}7$ soit vrai, ni la probabilité que la pièce soit biaisée. La vraisemblance n'est pas une distribution de probabilité sur le paramètre.
+**Précaution d'interprétation :** ce rapport ne donne ni la probabilité que $p=0{,}7$ soit vrai, ni la probabilité que la pièce soit biaisée. Ce n'est pas un facteur de Bayes : aucune distribution a priori sur $p$ n'a été spécifiée et intégrée. La vraisemblance n'est pas une distribution de probabilité sur le paramètre.
 
 ## 6. Une vérification fréquentiste — le test binomial exact
 
@@ -138,9 +138,9 @@ H_0:p=0{,}5
 H_1:p\neq0{,}5.
 $$
 
-Sous $H_0$, le nombre de piles suit une loi binomiale $\operatorname{Bin}(n,0{,}5)$. La p-value est la probabilité, sous l'hypothèse nulle, d'obtenir un résultat au moins aussi incompatible avec $H_0$ que celui observé, selon la définition bilatérale retenue.
+Sous $H_0$, le nombre de piles suit une loi binomiale $\operatorname{Bin}(n,0{,}5)$. La p-value est la probabilité, sous l'hypothèse nulle, d'obtenir un résultat au moins aussi incompatible avec $H_0$ que celui observé, selon la convention bilatérale retenue. Ici, on utilise la convention usuelle du test binomial symétrique : additionner les deux probabilités de queue au moins aussi éloignées de l'espérance sous $p=0{,}5$. Pour $7/10$, cela donne $P(X\leq3)+P(X\geq7)$ ; pour $70/100$, $P(X\leq30)+P(X\geq70)$. Dans ces deux cas symétriques, cela revient à doubler la probabilité de la queue observée.
 
-Valeurs à vérifier avec une implémentation exacte et à documenter dans l'article :
+Valeurs obtenues par le calcul binomial exact avec cette convention :
 
 | Données | p-value bilatérale exacte |
 |---|---:|
@@ -149,7 +149,7 @@ Valeurs à vérifier avec une implémentation exacte et à documenter dans l'art
 
 La conclusion change nettement : sept piles sur dix ne constituent pas une preuve forte contre l'équilibre dans un si petit échantillon ; soixante-dix sur cent constituent un résultat beaucoup plus difficile à expliquer sous $p=0{,}5$.
 
-Ne jamais écrire que la p-value est la probabilité que $H_0$ soit vraie. Elle est calculée **en supposant** $H_0$ et dépend du test choisi. Ne pas confondre non-rejet de $H_0$ et preuve que la pièce est équilibrée.
+Ne jamais écrire que la p-value est la probabilité que $H_0$ soit vraie. Elle est calculée **en supposant** $H_0$ et dépend du test choisi. Ne pas confondre non-rejet de $H_0$ et preuve que la pièce est équilibrée. La convention bilatérale doit rester visible : pour d'autres modèles ou d'autres hypothèses nulles, plusieurs définitions de test exact bilatéral peuvent conduire à des p-values différentes.
 
 ## 7. Ce que l'exemple suppose — et ce qu'il ne démontre pas
 
