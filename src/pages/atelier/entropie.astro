@@ -10,12 +10,12 @@ import { entropySeries } from "../../data/entropy-series";
       <div class="section-title"><p class="eyebrow">Synthèse transversale</p><h2 id="comparison-title">Une structure commune, des objets différents</h2></div>
       <div class="comparison-table-wrap" role="region" aria-label="Tableau comparatif des entropies" tabindex="0">
         <table>
-          <thead><tr><th>Cadre</th><th>Objet probabilisé</th><th>Expression</th><th>Unité / interprétation</th></tr></thead>
+          <thead><tr><th>Cadre</th><th>Objet probabilisé</th><th>Expression</th><th>Unité / interprétation</th><th>Rôle de la température</th></tr></thead>
           <tbody>
-            <tr><th>Shannon</th><td>Variable aléatoire discrète</td><td>−Σ pᵢ log pᵢ</td><td>bit ou nat · incertitude moyenne</td></tr>
-            <tr><th>Boltzmann</th><td>Micro-états compatibles équiprobables</td><td>k<sub>B</sub> ln Ω</td><td>J/K · multiplicité dans le cadre considéré</td></tr>
-            <tr><th>Gibbs</th><td>Distribution sur des états physiques</td><td>−k<sub>B</sub> Σ pᵢ ln pᵢ</td><td>J/K · entropie statistique physique</td></tr>
-            <tr><th>LLM</th><td>Distribution conditionnelle sur tokens</td><td>−Σ p(t|c) log p(t|c)</td><td>bit ou nat · incertitude prédictive</td></tr>
+            <tr><th>Shannon</th><td>Variable aléatoire discrète</td><td>−Σ pᵢ log pᵢ</td><td>bit ou nat · incertitude moyenne</td><td>Pas de paramètre de température dans la définition de Shannon.</td></tr>
+            <tr><th>Boltzmann</th><td>Micro-états compatibles équiprobables</td><td>k<sub>B</sub> ln Ω</td><td>J/K · multiplicité dans le cadre considéré</td><td>Dans le cadre microcanonique, la température se relie à la pente de S(U) ; elle n’est pas le paramètre de comptage.</td></tr>
+            <tr><th>Gibbs</th><td>Distribution sur des états physiques</td><td>−k<sub>B</sub> Σ pᵢ ln pᵢ</td><td>J/K · entropie statistique physique</td><td>Dans l’ensemble canonique, T pondère les états par exp(−Eᵢ/(k<sub>B</sub>T)) / Z.</td></tr>
+            <tr><th>LLM</th><td>Distribution conditionnelle sur tokens</td><td>−Σ p(t|c) log p(t|c)</td><td>bit ou nat · incertitude prédictive</td><td>Le paramètre algorithmique τ règle softmax(zᵢ/τ) ; il n’est pas une température thermodynamique.</td></tr>
           </tbody>
         </table>
       </div>
