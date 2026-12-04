@@ -5,7 +5,7 @@
 ## Rôle
 - **Question :** que perd-on ou conserve-t-on lorsqu'on passe d'une description détaillée à une description agrégée ?
 - **Promesse :** distinguer marginalisation, conditionnement, information mutuelle et coarse-graining ; ne pas confondre perte descriptive et dissipation physique.
-- **Public :** probabilités discrètes ; pages 02 et 03 recommandées.
+- **Public :** probabilités discrètes ; fiches Shannon et Gibbs recommandées.
 - **Durée :** 9–13 min.
 
 ## Objectifs observables
@@ -35,7 +35,7 @@ Table de contingence binaire avec calculs exacts ; réutiliser le même univers 
 Information mutuelle ≠ causalité ; conditionnement ≠ intervention. Agrégation peut supprimer des distinctions de représentation, sans impliquer une destruction physique d'information. « Émergence » n'est pas synonyme d'entropie. Ne pas reprendre l'exemple de désaccord de J05 ni les arbres de J13.
 
 ## Liens
-Pages 02/03 recommandées ; connexion à J05 pour une application distincte ; prépare 05. Transition : une forme mathématique commune implique-t-elle qu'on mesure le même objet ?
+Fiches Shannon et Gibbs recommandées ; connexion à J05 pour une application distincte ; prépare la comparaison physique/LLM. Transition : une forme mathématique commune implique-t-elle qu'on mesure le même objet ?
 
 ## Acceptation
 - [ ] Table et calculs vérifiés.
