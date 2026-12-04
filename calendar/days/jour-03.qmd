@@ -4,7 +4,7 @@ subtitle: "Jour 3 · Ce que les statistiques résumées ne voient pas"
 description: "Le quartette d’Anscombe révèle comment des données très différentes peuvent produire les mêmes statistiques et la même droite de régression."
 ---
 
-> **Environ 18 à 20 minutes** — Découvrir ce que les statistiques résumées conservent et effacent, puis apprendre à utiliser une visualisation pour mettre une hypothèse à l'épreuve.
+> **Environ 14 à 15 minutes** — Découvrir ce que les statistiques résumées conservent et effacent, puis apprendre à utiliser une visualisation pour mettre une hypothèse à l'épreuve.
 >
 > **Prérequis** — Savoir calculer une moyenne. La variance et la corrélation sont introduites dans l'article.
 >
@@ -191,28 +191,6 @@ Avant de présenter un résultat statistique ou d'ajuster un modèle, l'analyste
 
 Le choix du graphique doit découler de la question, pas d'une collection de visualisations systématiques. On ne choisit pas le même outil pour examiner une distribution marginale, une relation entre variables et une évolution temporelle.
 
-## Un résumé est une compression avec perte
-
-La moyenne transforme une série de $n$ valeurs en un seul nombre :
-
-
-$$
-(x_1,\ldots,x_n)\longmapsto\overline x.
-$$
-
-
-Cette transformation est plusieurs-vers-un : des séries différentes produisent la même moyenne. Une fois les valeurs remplacées par leur moyenne, on ne peut pas reconstruire leur dispersion, leurs queues ou leur ordre temporel.
-
-Cette perte d'information n'est pas forcément un défaut. Un résumé est utile précisément parce qu'il simplifie. Il facilite une comparaison, un suivi ou une communication. Le problème apparaît lorsque l'on demande au résumé de répondre à une question qu'il ne conserve pas.
-
-La notion de **statistique suffisante** formalise, dans un modèle probabiliste donné, un résumé qui conserve toute l'information pertinente sur un paramètre. Ce statut dépend du modèle et de la question : il ne se déduit pas du seul fait qu'un résumé est commode.
-
-La bonne question n'est donc pas « faut-il résumer ou montrer toutes les données ? », mais **quelles propriétés faut-il préserver pour la décision que l'on veut prendre ?**
-
-- Si la queue de distribution détermine le risque, la moyenne seule est insuffisante.
-- Si l'on cherche une tendance temporelle, il faut conserver l'ordre des observations.
-- Si l'on étudie une relation, il faut examiner la structure conjointe, pas seulement les résumés marginaux.
-
 ## Le lien avec les deux premières journées
 
 Les trois premières journées forment une chaîne de raisonnement, sans être les étapes d'une recette automatique :
@@ -229,17 +207,7 @@ Cette distinction est utile avant tout apprentissage : elle évite de demander a
 
 ## Transfert vers le Machine Learning : ne pas s'arrêter au score global
 
-Un score agrégé est lui aussi un résumé. Une accuracy globale, une erreur moyenne ou une corrélation calculée sur toutes les observations peuvent masquer des performances très différentes selon les sous-groupes, les périodes ou les types d'entrée.
-
-Avant d'interpréter un score, demandez-vous :
-
-- quelle population et quelles observations contribuent au calcul ;
-- si les erreurs sont concentrées dans certains groupes ;
-- si quelques valeurs extrêmes dominent la moyenne ;
-- si le résultat reste stable dans le temps.
-
-Le lien avec les journées précédentes est direct : la qualité de la mesure (jour 1), la sélection des observations (jour 2) et le choix des résumés (jour 3) conditionnent ce que le score d'un modèle permet réellement de conclure.
-
+Un score agrégé est lui aussi un résumé : une accuracy globale ou une erreur moyenne peut masquer des performances différentes selon les groupes.
 
 ### Même erreur moyenne, profils de performance différents
 
@@ -252,9 +220,7 @@ Deux modèles sont évalués sur deux groupes de même poids. On mesure une pert
 
 Les deux modèles ont exactement la même perte moyenne globale. Pourtant, B est meilleur dans le premier groupe et moins bon dans le second. Le score global ne permet pas de savoir lequel est préférable sans préciser la population cible et le coût associé aux erreurs dans chaque groupe.
 
-Les nombres sont construits pour illustrer l'agrégation, pas issus d'une expérience. L'exemple ne démontre pas qu'un modèle est globalement meilleur : il montre que la moyenne répond à une question pondérée précise. Si les groupes n'ont pas le même poids dans la population de déploiement, la moyenne pertinente change.
-
-Le transfert est direct : avant d'interpréter une métrique globale, examiner les groupes qui la composent, leurs poids et la distribution des erreurs. Les sous-groupes doivent être définis par une question ou un protocole, et non multipliés après coup jusqu'à trouver une différence.
+Les nombres sont construits. Ils montrent que la moyenne répond à une question pondérée précise : si les groupes n'ont pas le même poids dans la population de déploiement, la moyenne pertinente change. Examiner les erreurs par groupe permet donc de vérifier ce que le score global masque ; les groupes doivent être définis par une question ou un protocole, pas multipliés après coup.
 
 ## Mettre en pratique
 
