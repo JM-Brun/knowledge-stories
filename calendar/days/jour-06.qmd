@@ -10,7 +10,7 @@ description: "Comment deux traitements peuvent être classés dans un sens au se
 >
 > **À la fin** — Vous saurez reconstruire une inversion de Simpson, repérer le rôle des dénominateurs et comprendre pourquoi une comparaison ajustée ne devient pas automatiquement une conclusion causale.
 
-<nav class="story-route" aria-label="Les quatre étapes de l'enquête">
+<nav class="story-route" aria-label="Les quatre étapes du raisonnement">
 <a href="#resultat-global"><span>01</span><strong>Le résultat global</strong></a>
 <a href="#decomposer"><span>02</span><strong>Ouvrir les groupes</strong></a>
 <a href="#poids"><span>03</span><strong>Comprendre l'inversion</strong></a>
@@ -19,7 +19,7 @@ description: "Comment deux traitements peuvent être classés dans un sens au se
 
 ## Deux traitements, trois résultats incompatibles en apparence {#resultat-global}
 
-Une équipe hospitalière compare deux traitements, A et B. Elle suit un résultat simple : la guérison. Pour comprendre les écarts de pronostic, elle distingue deux niveaux de risque définis avant le traitement : faible et élevé.
+Considérons un exemple clinique entièrement construit. Une équipe compare deux traitements, A et B, et suit un résultat simple : la guérison. Pour comprendre les écarts de pronostic, elle distingue deux niveaux de risque définis avant le traitement : faible et élevé.
 
 À la lecture du bilan global, B semble écraser A : près de 73 % de guérisons contre 9 %. Si l'on devait choisir sur ce seul tableau, la conclusion semblerait évidente.
 
@@ -122,9 +122,9 @@ Le niveau de risque peut influencer à la fois le traitement reçu et la probabi
 Z\rightarrow X,\qquad Z\rightarrow Y,\qquad X\rightarrow Y,
 \]
 
-où (Z) désigne le niveau de risque, (X) le traitement et (Y) la guérison.
+où $Z$ désigne le niveau de risque, $X$ le traitement et $Y$ la guérison.
 
-Le chemin (X\leftarrow Z\rightarrow Y) relie le traitement et le résultat par une cause commune : le risque initial. C'est un chemin de confusion. Comparer les taux globaux sans tenir compte de (Z) mélange l'association liée au traitement et celle liée au pronostic.
+Le chemin $X\leftarrow Z\rightarrow Y$ relie le traitement et le résultat par une cause commune : le risque initial. C'est un chemin de confusion. Comparer les taux globaux sans tenir compte de (Z) mélange l'association liée au traitement et celle liée au pronostic.
 
 Stratifier ou standardiser sur le niveau de risque neutralise cette différence de composition **si ce niveau est mesuré correctement et si les strates sont suffisamment comparables**. Mais, pour interpréter le résultat comme un effet causal, il faut davantage.
 
