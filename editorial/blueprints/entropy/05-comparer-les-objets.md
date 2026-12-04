@@ -18,7 +18,7 @@ Le lecteur peut identifier l'objet de chaque entropie, expliquer le lien formel 
 4. Présenter un exemple minimal de distribution de tokens, sans refaire les calculs LLM.
 5. Comparer `pᵢ ∝ exp(−Eᵢ/(k_B T))` et `softmax(logits/τ)` : dans les deux cas, T règle la concentration d’une distribution, mais les grandeurs sous-jacentes sont différentes.
 6. Rappeler que, dans le cadre thermodynamique usuel, T est intensive alors que U et S sont extensives ; distinguer ce passage à l’échelle des lois de scaling des modèles LLM.
-7. Distinguer le passage micro/macro et la limite thermodynamique des lois de scaling des modèles LLM ; la température n’explique pas ces dernières.
+7. Formuler les limites de l’analogie : unités, objets probabilisés, mécanismes et domaines de validité.
 8. Conclure par une grille de lecture : quelle variable, quelle distribution, quel ensemble, quelles unités, quelles hypothèses ?
 
 ## Claims et preuves
