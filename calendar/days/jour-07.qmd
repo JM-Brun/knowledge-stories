@@ -216,7 +216,7 @@ Quelques outils répondent à des questions différentes :
   \operatorname{VIF}_j=\frac{1}{1-R_j^2}.
   \]
 
-  Dans le cadre usuel des moindres carrés avec erreurs homoscédastiques, ce facteur multiplie la variance de l'estimateur de $\\beta_j$ par rapport au cas où $x_j$ serait orthogonal aux autres prédicteurs, à dispersion de $x_j$ identique ; son écart-type est multiplié par $\\sqrt{\\operatorname{VIF}_j}$. Plus $R_j^2$ est proche de 1, plus cette variance est amplifiée. Le VIF décrit une propriété de la géométrie des prédicteurs, pas la qualité globale du modèle ni son pouvoir prédictif.
+  Dans le cadre usuel des moindres carrés avec erreurs homoscédastiques, ce facteur multiplie la variance de l'estimateur de $\beta_j$ par rapport au cas où $x_j$ serait orthogonal aux autres prédicteurs, à dispersion de $x_j$ identique ; son écart-type est multiplié par $\sqrt{\operatorname{VIF}_j}$. Plus $R_j^2$ est proche de 1, plus cette variance est amplifiée. Le VIF décrit une propriété de la géométrie des prédicteurs, pas la qualité globale du modèle ni son pouvoir prédictif.
 
   Il n'existe pas de seuil universel qui impose de supprimer une variable. L'interprétation dépend de l'objectif, de la taille de l'échantillon, de la précision recherchée et du contexte scientifique.
 - **Sensibilité des coefficients.** Réajuster le modèle après de petites perturbations, sur des sous-échantillons ou par rééchantillonnage permet d'observer si l'attribution individuelle est robuste.
