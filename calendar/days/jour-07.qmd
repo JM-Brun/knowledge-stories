@@ -4,7 +4,7 @@ subtitle: "Jour 7 · Multicolinéarité, identifiabilité et stabilité prédict
 description: "Comment des prédictions peuvent rester identiques alors que les coefficients d'un modèle deviennent grands, opposés et difficiles à interpréter."
 ---
 
-> **Environ 12 à 15 minutes** — Un modèle prédit correctement la consommation d'un logement à partir de deux variables presque proportionnelles. Pourtant, à mesure que la seconde variable se rapproche de la première, leurs coefficients deviennent très grands et de signes opposés. Les prédictions, elles, ne bougent pas.
+> **Environ 12 à 15 minutes** — Un modèle ajuste la consommation observée d'un logement à partir de deux variables presque proportionnelles. Pourtant, à mesure que la seconde variable se rapproche de la première, leurs coefficients deviennent très grands et de signes opposés. Les prédictions, elles, ne bougent pas.
 >
 > **Prérequis** — Régression linéaire et lecture d'un coefficient. Les notions de matrice de conception et d'identifiabilité sont introduites au fil de l'article.
 >
@@ -99,7 +99,7 @@ Si deux colonnes pointent presque dans la même direction, plusieurs combinaison
 </figure>
 
 
-Une image mentale : deux axes presque confondus. Un point peut être localisé avec précision dans le plan, alors que ses coordonnées selon ces deux axes sont très sensibles à une petite rotation ou à une petite perturbation. Les coordonnées changent davantage que le point représenté.
+La figure représente cette redondance comme deux directions presque confondues : la combinaison représentée peut rester stable alors que ses coordonnées dans cette base changent fortement.
 
 ## Une expérience où les prédictions ne changent pas {#experience}
 
@@ -141,6 +141,8 @@ On ajuste le même modèle, avec constante, pour deux valeurs de $\delta$ :
 | $\delta=0{,}005$ | 0,9999999 | 48,475 | −43,478 | 0,13007 |
 
 La corrélation se rapproche encore de 1. Les coefficients deviennent beaucoup plus grands et opposés. Pourtant, la somme des carrés des résidus (RSS) et les prédictions ajustées sont identiques à la précision numérique près.
+
+Précision importante : ici, on ne perturbe pas les observations de $y$ ni on ne rééchantillonne les logements. On modifie la représentation du second prédicteur en faisant varier $\\delta$. L'exemple isole ainsi un changement de coordonnées dans un même espace de prédiction. Il illustre la fragilité de l'attribution des coefficients, mais ne constitue pas à lui seul une expérience de sensibilité au bruit de mesure.
 
 
 <details class="story-pause">
