@@ -38,7 +38,7 @@ Tableau de logits et de distributions après softmax pour τ = 0,5 et τ = 2 ; a
 J05 reste propriétaire de l'entropie prédictive de classes et de l'information mutuelle entre modèle et prédiction. LLM Lab conserve l’explication technique complète des logits, softmax, tokenisation, cross-entropy, NLL, perplexité, compression et stratégies de décodage. Cette page ne garde que le parallèle conceptuel de température. 3Blue1Brown peut être référencé comme ressource pédagogique, sans copier visuels ni transcription.
 
 ## Limites
-Une forme algébrique commune ne prouve pas une équivalence ontologique ou opérationnelle. Dans un système canonique fini, T thermodynamique basse favorise les états de plus faible énergie et T thermodynamique élevée tend vers une pondération uniforme ; dans un LLM, ces limites concernent les logits et le vocabulaire, pas des énergies physiques. Comparer des valeurs exige d'aligner variables, distributions, base logarithmique, unités et protocole. Ne pas inférer intelligence, créativité ou compréhension d'une seule mesure d'entropie.
+Une forme algébrique commune ne prouve pas une équivalence ontologique ou opérationnelle. Dans un système canonique à spectre borné inférieur, la limite T→0⁺ concentre la probabilité sur les états fondamentaux (avec partage entre dégénérescences éventuelles), tandis que T→∞ tend vers l'uniformité sur un espace d'états fini. Pour le sampling, τ→0⁺ concentre la distribution sur les logits maximaux (en cas d'égalité, sur les maxima), tandis que τ→∞ tend vers l'uniformité sur le vocabulaire fini. Comparer des valeurs exige d'aligner variables, distributions, base logarithmique, unités et protocole. Ne pas inférer intelligence, créativité ou compréhension d'une seule mesure d'entropie.
 
 ## Liens
 Réutilise les fiches Boltzmann, Shannon, Gibbs et Agrégation, ainsi que J05, J13 et LLM Lab. Sortie : lecteur capable de qualifier un rapprochement avant généralisation.
@@ -48,4 +48,12 @@ Réutilise les fiches Boltzmann, Shannon, Gibbs et Agrégation, ainsi que J05, J
 - [ ] Liens LLM Lab et J05 vérifiés.
 - [ ] Aucun développement LLM redondant.
 - [ ] Chaque analogie assortie de conditions et limites.
-\n\n## Références de contrôle\n- David Tong, *Statistical Physics*, §§1.2–1.3 : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/\n- Jonathan Bain, *Notes on Entropy*, §§1–3 : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf\n- MIT OpenCourseWare, *Information and Entropy*, unités 8–9 : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/\n- Documentation et notes techniques LLM Lab : à référencer sur les pages versionnées réellement utilisées.\n\nLe parallèle de température est une comparaison de forme de distribution, non une identité physique. Les détails de sampling restent dans LLM Lab.\n
+
+
+## Références de contrôle
+- David Tong, *Statistical Physics*, §§1.2.1, 1.3.1–1.3.3 : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html
+- Jonathan Bain, *Notes on Entropy*, §§1–3 : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
+- MIT OpenCourseWare, *Information and Entropy*, chap. 8 « Inference » et chap. 9 « Principle of Maximum Entropy » : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/
+- Documentation et notes techniques LLM Lab : à référencer sur les pages versionnées réellement utilisées.
+
+Le parallèle de température est une comparaison de forme de distribution, non une identité physique. Les détails de sampling restent dans LLM Lab.
