@@ -29,7 +29,17 @@ Distinguer loi jointe, marginale et conditionnelle ; calculer \(H(X\mid Y)\) et 
 | Perte descriptive ≠ dissipation physique | À contrôler | Bain, §§1–3 ; séparer entropie thermodynamique, statistique et informationnelle |
 
 ## Exemple et figure
-Table de contingence binaire avec calculs exacts ; réutiliser le même univers d'états pour illustrer une agrégation. Afficher probabilités et unités. Figure en deux panneaux : table jointe/marginales puis partition des états fins en classes grossières.
+Utiliser une loi jointe binaire explicite, en bits :
+
+| \(P(X,Y)\) | \(Y=0\) | \(Y=1\) | \(P(X)\) |
+|---|---:|---:|---:|
+| \(X=0\) | 0,4 | 0,1 | 0,5 |
+| \(X=1\) | 0,1 | 0,4 | 0,5 |
+| \(P(Y)\) | 0,5 | 0,5 | 1 |
+
+Les marginales sont uniformes, donc \(H(X)=H(Y)=1\) bit. Les lois conditionnelles ont les probabilités \(0,8\) et \(0,2\), d'où \(H(X\mid Y)=h_2(0,2)\approx0,722\) bit et \(I(X;Y)=H(X)-H(X\mid Y)\approx0,278\) bit. La table vérifie aussi \(H(X,Y)=H(Y)+H(X\mid Y)\approx1,722\) bits.
+
+Pour le coarse-graining, considérer l'état fin \(W=(X,Y)\) et ne conserver que \(Y\) : la projection \(W\mapsto Y\) est déterministe et \(H(W)=H(Y)+H(W\mid Y)\). La quantité \(H(W\mid Y)=H(X\mid Y)\) représente les distinctions sur \(X\) qui ne sont plus récupérables à partir de \(Y\). Figure en deux panneaux : table jointe/marginales puis projection de l'état fin vers la variable conservée.
 
 ## Limites
 Information mutuelle ≠ causalité ; conditionnement ≠ intervention. Agrégation peut supprimer des distinctions de représentation, sans impliquer une destruction physique d'information. « Émergence » n'est pas synonyme d'entropie. Ne pas reprendre l'exemple de désaccord de J05 ni les arbres de J13.
