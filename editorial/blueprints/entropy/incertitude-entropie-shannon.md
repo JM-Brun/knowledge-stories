@@ -1,6 +1,6 @@
 # StoryBlueprint — Quantifier l’incertitude : l’entropie de Shannon
 
-> Statut : provisoire ; contrôle des définitions et propriétés par des références universitaires.
+> Statut : revue des définitions, propriétés et calculs élémentaires terminée ; validation éditoriale, visuelle et pédagogique restante.
 
 ## Rôle
 - **Question :** comment résumer l'incertitude associée à une distribution de probabilités ?
@@ -18,11 +18,10 @@ Calculer \(-\log p(x)\), calculer \(H(X)=-\sum_xp(x)\log p(x)\), distinguer surp
 4. Calculer les cas déterministe, uniforme et biaisé.
 5. Expliciter bits/nats.
 
-
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
 |---|---|---|
-| Surprise définie par la probabilité de l'issue | Démontrable | Définition \(I(x)=-\log p(x)\) et calcul |
+| Surprise définie par la probabilité de l'issue | Vérifié algébriquement | Définition (I(x)=-\log p(x)) et calcul ; Bain, §3 |
 | Entropie = espérance de surprise | Vérifié algébriquement | \(H(X)=\mathbb E[-\log p(X)]=-\sum_xp(x)\log p(x)\) |
 | Maximum uniforme à support fini fixé | Vérifié algébriquement | \(D_{\mathrm{KL}}(p\|u)=\log n-H(p)\geq0\), où \(u\) est uniforme sur le support de taille \(n\) |
 | Bits / nats | Vérifié algébriquement | \(H_{\mathrm{bits}}=H_{\mathrm{nats}}/\ln2\) |
@@ -54,7 +53,6 @@ Connexion facultative à 01 ; prépare 04. Renvois vers J05 et J13 sans en faire
 - [x] Maximum uniforme contrôlé par \(D_{\mathrm{KL}}(p\|u)=\log n-H(p)\geq0\) ; conversion \(H_{\mathrm{bits}}=H_{\mathrm{nats}}/\ln2\).
 - [x] Références de base vérifiées dans MIT OCW, chap. 1, 5 et 6 ; le détour codage est retiré du noyau.
 - [ ] Renvois exacts et durée à confirmer sur la fiche de révision rédigée.
-
 
 ## Références de contrôle
 - MIT OpenCourseWare, *Information and Entropy*, chapitres 1 « Bits », 5 « Probability » et 6 « Communications » : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/
