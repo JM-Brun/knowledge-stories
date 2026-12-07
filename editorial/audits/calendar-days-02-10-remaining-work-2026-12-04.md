@@ -206,3 +206,8 @@ La PR #410 est mergeable. Restent la revue scientifique indépendante, la relect
 Une précision a été ajoutée à la preuve de la [PR #410](https://github.com/JM-Brun/knowledge-stories/pull/410) : dans le jeu construit, la matrice `(1, x1, z)` est de rang 3 ; les coefficients sont donc uniques pour tout `delta != 0`. L'égalité des espaces de prédiction ne dépend pas de cette condition de rang.
 
 Head courant : `40999817ae6ec74f70711fbb02796400507a05e0`. Les contrôles précédemment réussis sur `bc76d7e` ne couvrent pas ce head. Quality checks (run #1641) et build Quarto (run #1643) ont été relancés et restent en cours ; ne pas revendiquer leur réussite avant leur conclusion.
+
+
+### Résultat intermédiaire des contrôles J07 — 7 décembre 2026, 10:52 UTC
+
+Sur le head `40999817ae6ec74f70711fbb02796400507a05e0`, Quality checks run #1641 est réussi. Le build Quarto run #1643 est encore en cours, sur le rendu du calendrier. Les runs #1639, #1640 et #1642 annulés pendant la transition draft → ready ne sont pas retenus comme preuves. Mettre à jour ce statut après conclusion de #1643.
