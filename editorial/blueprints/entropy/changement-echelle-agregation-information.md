@@ -23,7 +23,7 @@ Distinguer loi jointe, marginale et conditionnelle ; calculer \(H(X\mid Y)\) et 
 | Claim | Statut | Preuve requise |
 |---|---|---|
 | Identités entropiques discrètes et règle de chaîne | Vérifié algébriquement | MIT OCW, chap. 5 « Probability » et chap. 6 « Communications » ; calcul sur la table jointe |
-| Non-négativité de l'information mutuelle | Vérifié algébriquement | (I(X;Y)=D_{\mathrm{KL}}(P_{XY}\|P_XP_Y)\geq0) ; MIT OCW, chap. 6 |
+| Non-négativité de l'information mutuelle | Vérifié algébriquement | I(X;Y) = D_KL(P_XY || P_X P_Y) ≥ 0 ; MIT OCW, chap. 6 |
 | Agrégation déterministe = fusion de distinctions | Démontrable | Définition et exemple |
 | Coarse-graining physique lié aux descriptions macro | Lien qualifié, non assimilé à la projection probabiliste | Bain, §2.2, notes sur le coarse-graining des distributions de Gibbs ; Tong, §1.2 |
 | Perte descriptive ≠ dissipation physique | Distinction de périmètre établie | Bain, §§1–3 ; l'exemple de projection est informationnel et ne modélise ni transfert de chaleur ni dissipation |
