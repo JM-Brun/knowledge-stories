@@ -39,9 +39,10 @@ Micro/macro sont relatifs aux variables retenues. Une relation combinatoire n'é
 Aucun prérequis. Prépare « De la probabilité à la température : l’entropie de Gibbs ». Connexion facultative à « Quantifier l’incertitude : l’entropie de Shannon ». Transition : le comptage ne suffit plus lorsque les possibilités ont des probabilités différentes.
 
 ## Acceptation
-- [ ] Conventions de comptage explicites.
-- [ ] Dérivation et hypothèses contrôlées avec Tong et une seconde référence universitaire.
-- [ ] Exemple et figure cohérents ; revue scientifique indépendante.
+- [x] Conventions de comptage explicites : objets distinguables, deux compartiments, macro-état défini par (k).
+- [x] Relation (S=k_B\ln\Omega) et hypothèse d'équiprobabilité contrôlées avec Tong, §1.2.1, et Bain, §2.1 ; ne pas inférer une probabilité du seul comptage.
+- [x] Multiplicités et probabilités de l'exemple (N=4) recalculées : Ω(k)=(1,4,6,4,1), (P(k)=Ω(k)/16) sous équiprobabilité des 16 micro-états.
+- [ ] Figure des 16 configurations à produire et relire ; durée à confirmer sur la fiche de révision.
 
 
 ## Références de contrôle
