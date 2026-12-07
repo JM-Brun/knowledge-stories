@@ -17,15 +17,15 @@ Calculer \(-\log p(x)\), calculer \(H(X)=-\sum_xp(x)\log p(x)\), distinguer surp
 3. Passer à son espérance : l'entropie.
 4. Calculer les cas déterministe, uniforme et biaisé.
 5. Expliciter bits/nats.
-6. Évoquer le codage sans perte uniquement avec ses hypothèses.
+
 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
 |---|---|---|
 | Surprise définie par la probabilité de l'issue | Démontrable | Définition et calcul |
 | Entropie = espérance de surprise | À contrôler | MIT OCW, unités 1–3 et 8–9 ; Cover–Thomas si besoin |
-| Maximum uniforme à support fini fixé | À contrôler | MIT OCW, manuel de cours ; démonstration par concavité |
-| Lien au codage | À contrôler | MIT OCW, unité 3 ; expliciter le cadre du codage sans perte |
+| Maximum uniforme à support fini fixé | Vérifié algébriquement | (D_{KL}(p\|u)=\log n-H(p)\geq0), où (u) est uniforme sur le support de taille (n) |
+
 
 ## Exemple et média
 Pièce équilibrée et pièce biaisée, calculs complets, plus cas déterministe \(H=0\). Figure comparant deux distributions avec leurs entropies recalculées. Pas d'exemple Random Forest ni de split chiffré.
@@ -37,9 +37,10 @@ J05 (#157) conserve l'explication de l'entropie prédictive, du surprisal et de 
 Connexion facultative à 01 ; prépare 04. Renvois vers J05 et J13 sans en faire des prérequis. Transition : comment cette structure probabiliste intervient-elle en physique ?
 
 ## Acceptation
-- [ ] Calculs vérifiés indépendamment.
-- [ ] Calculs et propriétés contrôlés avec MIT OCW et, si nécessaire, Cover–Thomas.
-- [ ] Renvois exacts, durée confirmée sur texte rédigé.
+- [x] Calculs vérifiés indépendamment : (H(0,8;0,2)=0,721928\ldots) bit et surprisal de l'issue de probabilité 0,2 : (2,321928\ldots) bits.
+- [x] Maximum uniforme contrôlé par (D_{KL}(p\|u)=\log n-H(p)\geq0) ; conversion (H_{bits}=H_{nats}/\ln2).
+- [x] Références de base vérifiées dans MIT OCW, chap. 1, 5 et 6 ; le détour codage est retiré du noyau.
+- [ ] Renvois exacts et durée à confirmer sur la fiche de révision rédigée.
 
 
 ## Références de contrôle
