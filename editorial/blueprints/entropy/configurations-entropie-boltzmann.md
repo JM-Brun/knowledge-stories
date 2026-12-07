@@ -1,6 +1,6 @@
 # StoryBlueprint — Des configurations à l’entropie de Boltzmann
 
-> Statut : provisoire, non validé scientifiquement ni éditorialement. Claims physiques bloqués par Wiki Knowledge #321.
+> Statut : provisoire, non validé scientifiquement ni éditorialement. Claims à contrôler avec des références universitaires secondaires ; aucune collation du texte allemand n'est requise.
 
 ## Rôle
 - **Question :** pourquoi un même macro-état peut-il correspondre à plusieurs configurations microscopiques ?
@@ -23,14 +23,14 @@ Le lecteur sait distinguer micro/macro-état, dénombrer les configurations comp
 | Claim | Statut | Preuve requise |
 |---|---|---|
 | Un macro-état regroupe plusieurs micro-états | Démontrable dans l'exemple | Dénombrement explicite |
-| La multiplicité dépend du modèle, des contraintes et de la description | À sourcer | Source de mécanique statistique |
-| La relation de Boltzmann et ses hypothèses | **Bloqué #321** | Source primaire/ouvrage, extrait localisé |
-| Rôle dimensionnel de \(k_B\) | **Bloqué #321** | Source physique et contrôle d'unités |
+| La multiplicité dépend du modèle, des contraintes et de la description | À contrôler | Tong, §1.2 ; Bain, §2.1 |
+| La relation de Boltzmann et ses hypothèses | À contrôler | Tong, §1.2.1 ; Bain, §2.1 ; préciser si Ω compte les micro-états d'un macro-état ou ceux accessibles à énergie fixée |
+| Rôle dimensionnel de \(k_B\) | À contrôler | Tong, §1.2 ; contrôle dimensionnel indépendant |
 
-Ne pas affirmer que le macro-état de multiplicité maximale est toujours observé, ni que multiplicité = désordre. Le comptage seul ne détermine ni dynamique ni probabilité. L’article doit dire dès son ouverture que Ω est la multiplicité et que `k_B ln Ω` est l’entropie, sous les hypothèses du modèle.
+Ne pas affirmer que le macro-état de multiplicité maximale est toujours observé, ni que multiplicité = désordre. La multiplicité ne devient une probabilité de macro-état que si une loi sur les micro-états est spécifiée ; sous équiprobabilité, P(M)=Ω(M)/Ω_total. Le comptage seul ne détermine ni dynamique ni probabilité. L’article doit dire dès son ouverture que Ω est la multiplicité et que `k_B ln Ω` est l’entropie, sous les hypothèses du modèle.
 
 ## Exemple et média
-Système d'objets distinguables répartis entre deux compartiments ; tableau exhaustif des configurations puis regroupement par nombre d'objets dans un compartiment. Fixer toutes les conventions. Figure à deux niveaux : micro-états puis classes macroscopiques avec leur cardinal. Pas d'animation suggérant une évolution physique.
+Prendre N objets distinguables, chacun placé dans l'un de deux compartiments. Les 2^N affectations sont les micro-états ; le macro-état « k objets dans A » contient Ω(k)=C(N,k) micro-états. Pour N=4, les multiplicités sont 1, 4, 6, 4, 1 et les probabilités des macro-états deviennent 1/16, 1/4, 3/8, 1/4, 1/16. En général, si les 2^N micro-états sont équiprobables, P(k)=Ω(k)/2^N : c'est l'hypothèse qui relie multiplicité et probabilité du macro-état. Figure : les 16 configurations regroupées en cinq classes. Ne pas suggérer une évolution temporelle.
 
 ## Limites
 Micro/macro sont relatifs aux variables retenues. Une relation combinatoire n'établit pas à elle seule une loi dynamique. La formule de Boltzmann n'est pas interchangeable sans précaution avec Shannon.
@@ -40,5 +40,13 @@ Aucun prérequis. Prépare « De la probabilité à la température : l’entrop
 
 ## Acceptation
 - [ ] Conventions de comptage explicites.
-- [ ] Dérivation et hypothèses de Boltzmann validées par #321.
+- [ ] Dérivation et hypothèses contrôlées avec Tong et une seconde référence universitaire.
 - [ ] Exemple et figure cohérents ; revue scientifique indépendante.
+
+
+## Références de contrôle
+- David Tong, *Statistical Physics*, §1.2.1 « Entropy and the Second Law of Thermodynamics » : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html
+- Jonathan Bain, *Notes on Entropy*, §2.1 « Boltzmannian Statistical Mechanics » : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
+- Daniel F. Styer, *Statistical Mechanics* : https://www2.oberlin.edu/physics/dstyer/StatMech/book.pdf
+
+Le but est de contrôler le modèle, le comptage et les hypothèses avec des exposés pédagogiques fiables. Le texte allemand de 1877 n'est pas un prérequis.

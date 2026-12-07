@@ -1,6 +1,6 @@
 # StoryBlueprint — Changer d'échelle : conditionnement, information et coarse-graining
 
-> Statut : provisoire ; claims physiques sur le coarse-graining bloqués par #321.
+> Statut : provisoire ; identités probabilistes à vérifier par calcul et références universitaires ; les implications physiques doivent rester qualifiées.
 
 ## Rôle
 - **Question :** que perd-on ou conserve-t-on lorsqu'on passe d'une description détaillée à une description agrégée ?
@@ -22,11 +22,11 @@ Distinguer loi jointe, marginale et conditionnelle ; calculer \(H(X\mid Y)\) et 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
 |---|---|---|
-| Identités entropiques discrètes | **À valider #321** | Dérivation et source Shannon |
-| Non-négativité de l'information mutuelle | **À valider #321** | Démonstration |
+| Identités entropiques discrètes et règle de chaîne | À contrôler | MIT OCW, chap. 5 « Probability » et chap. 6 « Communications » ; démonstration sur table jointe |
+| Non-négativité de l'information mutuelle | À contrôler | MIT OCW, chap. 6 ; démonstration par inégalité de Gibbs / divergence KL |
 | Agrégation déterministe = fusion de distinctions | Démontrable | Définition et exemple |
-| Coarse-graining physique lié aux descriptions macro | **Bloqué #321** | Source physique, conditions |
-| Perte descriptive ≠ dissipation physique | **À sourcer #321** | Distinction conceptuelle référencée |
+| Coarse-graining physique lié aux descriptions macro | À contrôler si conservé | Tong, §1.2 ; Bain, §2.1–2.2 |
+| Perte descriptive ≠ dissipation physique | À contrôler | Bain, §§1–3 ; séparer entropie thermodynamique, statistique et informationnelle |
 
 ## Exemple et figure
 Table de contingence binaire avec calculs exacts ; réutiliser le même univers d'états pour illustrer une agrégation. Afficher probabilités et unités. Figure en deux panneaux : table jointe/marginales puis partition des états fins en classes grossières.
@@ -40,5 +40,13 @@ Fiches Shannon et Gibbs recommandées ; connexion à J05 pour une application di
 ## Acceptation
 - [ ] Table et calculs vérifiés.
 - [ ] Corrélation/causalité distinguées.
-- [ ] Claims physiques sourcés.
+- [ ] Toute interprétation physique est limitée et référencée ; les calculs probabilistes sont vérifiés indépendamment.
 - [ ] Figure ne suggérant pas une évolution physique fictive.
+
+
+## Références de contrôle
+- MIT OpenCourseWare, *Information and Entropy*, chap. 5 « Probability » et chap. 6 « Communications » : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/
+- Jonathan Bain, *Notes on Entropy*, §1 (thermodynamic entropy), §2 (statistical mechanics), §3 (Shannon entropy) : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
+- David Tong, *Statistical Physics*, §1.2 : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/
+
+Les identités de marginalisation, conditionnement et information mutuelle seront vérifiées par calcul sur une table de probabilités explicite. Le coarse-graining physique ne sera pas assimilé à une dissipation réelle.

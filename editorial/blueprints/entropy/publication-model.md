@@ -51,7 +51,7 @@ Le parcours provisoire issu de l’audit P0 reste composé de cinq fiches, ident
 - **Changer d’échelle : agréger les états et l’information** — marginalisation, conditionnement, information mutuelle et coarse-graining.
 - **De la physique aux LLMs : comparer sans confondre** — objets, variables, distributions, unités et interprétations de Shannon, Boltzmann, Gibbs et entropie prédictive des LLM.
 
-Ce parcours reste soumis à validation éditoriale. Les fondations et claims scientifiques restent soumis aux preuves de Wiki Knowledge #321.
+Ce parcours reste soumis à validation éditoriale et scientifique. Les claims doivent être soutenus par des sources secondaires fiables, avec localisateurs et hypothèses ; les sources primaires ne sont mobilisées que si elles résolvent une question scientifique ou pédagogique précise.
 
 ## Architecture de publication à privilégier
 
@@ -81,14 +81,14 @@ La publication anticipée des squelettes ne signifie pas que les claims non vér
 - Les exemples sont calculables et vérifiables.
 - Les confusions fréquentes et limites sont visibles, pas reléguées dans les futurs articles.
 - Les contenus de J05, J13 et LLM Lab sont réutilisés par renvoi, sans duplication.
-- Les claims non validés par les preuves de Wiki Knowledge #321 ne sont pas présentés comme établis.
+- Les claims dont la source, les hypothèses ou le domaine de validité ne sont pas vérifiés ne sont pas présentés comme établis.
 - Le rendu est responsive, accessible, navigable et lisible sur mobile.
 - Les futurs articles peuvent être rédigés à partir des fiches sans réinventer la progression.
 
 ## Séquencement de production
 
 1. Finaliser l'audit anti-duplication et arbitrer le parcours.
-2. Valider les preuves scientifiques nécessaires dans Wiki Knowledge #321.
+2. Contrôler les claims essentiels avec des manuels, cours universitaires ou revues de synthèse fiables ; utiliser Wiki Knowledge pour la traçabilité et les distinctions conceptuelles, sans imposer une ingestion primaire systématique.
 3. Stabiliser les cinq fiches de révision et la synthèse de série.
 4. Implémenter et relire le rendu public de révision ; publier cette vue avant les articles.
 5. Rédiger les articles à partir des fiches, dans l'ordre pédagogique.
@@ -107,4 +107,17 @@ Avant cette décision, le travail autorisé concerne exclusivement la modélisat
 
 Le déblocage exige une décision explicite d'acceptation de l'ensemble par revue scientifique, éditoriale et pédagogique. Toute modification substantielle ultérieure de la modélisation impose de réexaminer les éléments affectés et, si nécessaire, de suspendre à nouveau la rédaction.
 
-**État au 2026-12-04 : BLOQUÉ.** Les cinq StoryBlueprints restent provisoires ; la modélisation complète n'est ni validée ni publiée.
+**État au 2026-12-07 : BLOQUÉ.** Les cinq StoryBlueprints restent provisoires ; la modélisation complète n'est ni validée ni publiée.
+
+
+## Mise à jour du périmètre des preuves — 2026-12-07
+
+La série a pour objectif la vulgarisation scientifique rigoureuse. Une source secondaire universitaire fiable peut suffire à établir et expliquer un résultat, à condition de localiser précisément le passage et de contrôler les hypothèses. Les extractions de textes primaires, captures et empreintes ne sont pas des prérequis génériques. La distinction reste stricte entre résultat établi, hypothèse du modèle, convention mathématique et interprétation pédagogique.
+
+Références de base actuellement retenues :
+- Tong, *Statistical Physics*, §§1.2.1–1.2.2 et §§1.3.1–1.3.3 : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html
+- Sigrist, ETH Zürich, *Statistical Physics*, §§2.1–2.5 : https://edu.itp.phys.ethz.ch/hs14/StatPhys/Lecture-Notes.pdf
+- Bain, *Notes on Entropy*, §§1–3 : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
+- MIT OpenCourseWare, *Information and Entropy*, chapitres 1, 5, 6, 8 et 9 : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/
+
+Cette mise à jour ne lève pas la porte de validation globale : le parcours, les cinq fiches et la vue publique de révision doivent encore être revus ensemble.
