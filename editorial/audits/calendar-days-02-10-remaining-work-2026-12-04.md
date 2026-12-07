@@ -187,3 +187,8 @@ Le diagnostic de divergence de la [PR #407](https://github.com/JM-Brun/knowledge
 - La PR #407 est fermée ; l'issue de suivi reste #159 et pointe désormais vers #410.
 
 La revue scientifique, le rendu Quarto et la revue visuelle/accessibilité restent à effectuer. La dépendance documentaire Wiki Knowledge #444 reste en brouillon ; aucune ingestion sémantique complète n'est revendiquée.
+
+
+### Correction de statut J09 après fusion — 7 décembre 2026
+
+La [PR #406](https://github.com/JM-Brun/knowledge-stories/pull/406) est fusionnée (merge commit `3d8c03281ab15328675db1308ea51c85fc3d75d1`) et `calendar/days/jour-09.qmd` est intégré à `main`. La Quality checks du merge commit est réussie ; le workflow Pages déclenché sur le push est annulé, donc aucun déploiement réussi n'est revendiqué à partir de ce run. Les validations scientifique indépendante, novice, durée réelle, rendu visuel, accessibilité, atelier et décision humaine restent ouvertes. Le manifeste ne doit pas être promu sur la seule base de la fusion.
