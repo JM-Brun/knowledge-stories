@@ -9,7 +9,7 @@ canonicalConcept: "Maximum de vraisemblance (maximum-de-vraisemblance)"
 
 # Squelette éditorial — calendrier 2026
 
-Ce document est un **dossier de conception**, pas un article destiné à être publié tel quel. Il sera converti en article autonome dans \`calendar/days/jour-08.qmd\` après vérification des concepts, calculs et sources.
+Ce document est un **dossier de conception**, pas un article destiné à être publié tel quel. Il sera converti en article autonome dans `calendar/days/jour-08.qmd` après vérification des concepts, calculs et sources.
 
 ## Contrat de rédaction
 
@@ -34,7 +34,7 @@ Ce document est un **dossier de conception**, pas un article destiné à être p
 
 ## 1. Décision éditoriale
 
-**Décision : transformer l'exercice élémentaire « retrouver le biais d'une pièce » en enquête sur la différence entre estimer un paramètre et disposer de preuves contre une hypothèse.**
+**Décision : transformer l'exercice élémentaire « retrouver le biais d'une pièce » en démonstration de la différence entre estimer un paramètre et disposer de preuves contre une hypothèse.**
 
 **Question directrice :** Si sept lancers sur dix donnent pile, que sait-on réellement du biais de la pièce ?
 
@@ -145,7 +145,7 @@ Valeurs obtenues par le calcul binomial exact avec cette convention :
 | Données | p-value bilatérale exacte |
 |---|---:|
 | 7/10 | 0,34375 |
-| 70/100 | environ $7{,}85\\times10^{-5}$ |
+| 70/100 | environ $7{,}85\times10^{-5}$ |
 
 La conclusion change nettement : sept piles sur dix ne constituent pas une preuve forte contre l'équilibre dans un si petit échantillon ; soixante-dix sur cent constituent un résultat beaucoup plus difficile à expliquer sous $p=0{,}5$.
 
