@@ -218,3 +218,8 @@ Sur le head `40999817ae6ec74f70711fbb02796400507a05e0`, Quality checks run #1641
 Sur le head `40999817ae6ec74f70711fbb02796400507a05e0` de la [PR #410](https://github.com/JM-Brun/knowledge-stories/pull/410), les deux workflows PR sont réussis : Quality checks run #1641 et build Quarto / publication run #1643. Le rendu du calendrier et les vérifications de publication sont passés. Le job de déploiement est ignoré sur événement PR ; aucun déploiement public n'est revendiqué. La PR est mergeable.
 
 La revue scientifique indépendante, la relecture novice, la durée réelle, l'inspection visuelle desktop/mobile, les liens/ancres et l'accessibilité restent ouvertes. La validation humaine et le statut du manifeste ne sont pas déduits de la CI.
+
+
+### Vérification du manifeste après les intégrations — 7 décembre 2026
+
+Lecture directe de `calendar/data/calendar-2026.json` : J01–J05 sont au statut `published` ; J06, J07, J08, J09 et J10 restent au statut `outline`. Les fichiers articles intégrés ou présents dans des PR ne modifient pas implicitement ce statut. Les issues individuelles #158, #159, #160 et #161 ont été synchronisées pour refléter cette distinction.
