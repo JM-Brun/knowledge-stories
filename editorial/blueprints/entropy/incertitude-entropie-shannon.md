@@ -40,7 +40,7 @@ Utiliser une pièce équilibrée, une pièce biaisée et un cas déterministe :
   L'issue rare a un surprisal de \(-\log_2(0,2)=2,321928\ldots\) bits.
 - Déterministe : \(p=(1;0)\), donc \(H=0\).
 
-La figure compare les distributions et leurs entropies. Elle doit rendre visible la différence entre surprise d'une issue et espérance sur toutes les issues. Pas d'exemple Random Forest ni de split chiffré.
+La figure comporte deux panneaux à échelle commune : loi équilibrée et loi biaisée, avec les probabilités au-dessus des barres et les surprisals correspondants sous les issues ; afficher à côté l'entropie moyenne (1 bit puis 0,722 bit). Le cas déterministe reste un repère textuel \(H=0\), sans troisième graphique. Texte alternatif : « Deux distributions binaires sont comparées ; la loi biaisée a une entropie moyenne plus faible, mais son issue rare porte un surprisal plus élevé. » Ne pas assimiler entropie et désordre. Pas d'exemple Random Forest ni de split chiffré.
 
 ## Anti-duplication et limites
 J05 (#157) conserve l'explication de l'entropie prédictive, du surprisal et de l'information mutuelle dans le contexte des prédictions de classes et du désaccord de modèles. J13 conserve l'application aux arbres : renvoi bref seulement. LLM Lab conserve tokens, cross-entropy, NLL et perplexité. L'entropie ne mesure pas seule sens, vérité ou valeur.
