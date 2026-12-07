@@ -39,7 +39,7 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 | Deuxième principe / irréversibilité | Hors objectif | Hors objectif | Mention de frontière uniquement | Hors objectif | Limites | Tong, §1.2.1 ; ne pas prétendre le démontrer dans cette série |
 | Entropie prédictive des classes | — | Pas de duplication | — | Renvoi | Réutilisation J05 | J05 #157 |
 | Entropie prédictive des tokens | — | Hors périmètre | — | Hors périmètre | Comparaison minimale | LLM Lab |
-| Température thermodynamique / ensemble canonique | — | — | Principal | — | Comparaison | Tong / ETH Zürich / Styer |
+| Température thermodynamique / ensemble canonique | — | — | Principal | — | Comparaison | Tong / ETH Zürich |
 | Température de sampling | — | — | Renvoi | — | Comparaison centrale | LLM Lab |
 | Cross-entropy / NLL / perplexité | — | Hors périmètre | — | Hors périmètre | Renvoi | LLM Lab |
 | Décodage / top-k / top-p | — | Hors périmètre | Hors périmètre | Hors périmètre | Renvoi | LLM Lab |
@@ -73,11 +73,9 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 4. Les dépendances éditoriales ne doivent pas être recopiées dans le graphe scientifique canonique.
 5. Le parcours et la carte restent provisoires jusqu'à arbitrage éditorial et revue des preuves.
 
-
 ## 6. Garde-fou sur l’analogie des températures
 
 La page « De la probabilité à la température : l’entropie de Gibbs » doit expliquer la température thermodynamique dans l’ensemble canonique : `pᵢ = exp(−Eᵢ/(k_B T))/Z` et `1/T = (∂S/∂U)ᵥ,ₙ` à l’équilibre. La page « De la physique aux LLMs : comparer sans confondre » peut rapprocher cette pondération de `softmax(logits/τ)` dans un LLM, en précisant que la température de sampling est algorithmique, sans unité kelvin, et que les logits ne sont pas des énergies physiques. Dans la série, noter \(T\) la température thermodynamique et \(\tau\) la température de sampling afin d'éviter une collision de symboles. LLM Lab emploie actuellement \(T\) dans sa formule de sampling ; la correspondance est conventionnelle. Ne pas présenter la température comme une explication des lois de scaling des LLMs.
-
 
 ## 7. Références de contrôle scientifique
 
@@ -85,12 +83,11 @@ La validation du noyau physique repose prioritairement sur des références seco
 
 - David Tong, *Statistical Physics*, §§1.2.1–1.2.2, §§1.3.1–1.3.3 — entropie microcanonique, température, ensemble canonique et entropie de Gibbs : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html
 - Manfred Sigrist, ETH Zürich, *Statistical Physics* (2014), §§2.1–2.5 — ensembles classiques et fluctuations : https://edu.itp.phys.ethz.ch/hs14/StatPhys/Lecture-Notes.pdf
-- Daniel F. Styer, *Statistical Mechanics*, §§4.3–4.4 — entropie canonique et microcanonique : https://www2.oberlin.edu/physics/dstyer/StatMech/book.pdf
+
 - MIT OpenCourseWare, *Information and Entropy*, chap. 1 « Bits », chap. 5 « Probability », chap. 6 « Communications », chap. 8 « Inference » et chap. 9 « Principle of Maximum Entropy » : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/
 - Jonathan Bain, *Notes on Entropy*, §§1–3 — comparaison thermodynamique, Boltzmann, Gibbs et Shannon : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
 
 Les sources primaires restent facultatives, utiles pour l'attribution historique ou la résolution d'une ambiguïté scientifique spécifique. Aucune collation du texte allemand de Boltzmann ou du fac-similé original de Gibbs n'est exigée.
-
 
 ## 8. Logique de progression retenue
 
