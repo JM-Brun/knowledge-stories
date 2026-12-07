@@ -15,18 +15,17 @@ Le lecteur peut identifier l'objet de chaque entropie, expliquer le lien formel 
 1. Construire une matrice objets/distributions/unités/interprétations.
 2. Montrer la structure formelle Shannon/Gibbs et le facteur \(k_B\).
 3. Rappeler le cas équiprobable de Boltzmann.
-4. Présenter un exemple minimal de distribution de tokens, sans refaire les calculs LLM.
-5. Comparer les deux distributions normalisées :
-
-\[
-p_i^{\mathrm{phys}}=\frac{e^{-E_i/(k_BT)}}{Z}=\operatorname{softmax}\!\left(-\frac{E}{k_BT}\right)_i,
-\qquad
-p_i^{\mathrm{LLM}}=\operatorname{softmax}\!\left(\frac{z}{\tau}\right)_i.
-\]
-
-Dans les deux cas, le paramètre positif règle la concentration de la distribution. Pour éviter la collision de notation, la série réserve (T) à la température thermodynamique et note τ la température de sampling ; LLM Lab écrit actuellement (T) dans sa formule de décodage. Cette différence de symbole est conventionnelle, pas physique.
-6. Formuler les limites de l’analogie : unités, objets probabilisés, mécanismes et domaines de validité.
-7. Conclure par une grille de lecture : quelle variable, quelle distribution, quel ensemble, quelles unités, quelles hypothèses ?
+4. Réutiliser l'exemple de distribution de tokens déjà calculé dans LLM Lab, sans refaire les calculs de logits et de softmax.
+5. Comparer les distributions normalisées :
+   \[
+   p_i^{\mathrm{phys}}=\frac{e^{-E_i/(k_BT)}}{Z}
+   =\operatorname{softmax}\!\left(-\frac{E}{k_BT}\right)_i,
+   \qquad
+   p_i^{\mathrm{LLM}}=\operatorname{softmax}\!\left(\frac{z}{\tau}\right)_i.
+   \]
+6. Comparer les limites : \(T\to0^+\) et \(T\to\infty\) pour un système canonique fini à spectre borné inférieurement ; \(\tau\to0^+\) et \(\tau\to\infty\) pour un vocabulaire fini.
+7. Formuler les limites de l’analogie : unités, objets probabilisés, mécanismes et domaines de validité.
+8. Conclure par une grille de lecture : quelle variable, quelle distribution, quel ensemble, quelles unités, quelles hypothèses ?
 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
@@ -35,17 +34,19 @@ Dans les deux cas, le paramètre positif règle la concentration de la distribut
 | Boltzmann comme cas équiprobable | À contrôler | Tong, §§1.2–1.3 ; Bain, §§2.1–2.2 |
 | Entropie prédictive LLM = entropie d'une distribution conditionnelle sur les tokens pour un préfixe fixé | Vérifié dans LLM Lab | [Entropie prédictive](https://jm-brun.github.io/llm-lab/fr/entropy.html), source `site/fr/entropy.qmd` |
 | Température de sampling = division des logits par un paramètre positif avant softmax | Vérifié dans LLM Lab | [Stratégies avancées de décodage, § Température](https://jm-brun.github.io/llm-lab/fr/decoding-strategies.html#temperature), source `site/fr/decoding-strategies.qmd` ; [Probabilités de sortie](https://jm-brun.github.io/llm-lab/fr/probabilites.html) |
-| Température LLM et température thermodynamique sont analogues sans être identiques | À démontrer | Comparaison mathématique des distributions ; expliciter les transformations de signe et d'échelle sans identifier les paramètres |
+| Température LLM et température thermodynamique ont un rôle formel apparenté sans être identiques | Vérifié par comparaison des expressions | Même opérateur softmax appliqué à des scores différents ; les arguments sont sans dimension, mais les paramètres et leurs unités/interprétations ne sont pas identifiés |
 | L'entropie prédictive ne suffit pas à établir vérité, calibration ou qualité factuelle | Vérifié dans LLM Lab | [Entropie prédictive](https://jm-brun.github.io/llm-lab/fr/entropy.html) et [Probabilités de sortie](https://jm-brun.github.io/llm-lab/fr/probabilites.html) |
 
 ## Exemple et média
-Réutiliser l'exemple canonique à deux niveaux déjà calculé dans la fiche Gibbs et l'exemple à quatre tokens de LLM Lab ; ne pas créer un second jeu de nombres qui ferait doublon. Construire une matrice comparative des objets, distributions, paramètres, unités et interprétations. Montrer les limites (T\to0^+) et (T\to\infty) côté physique, τ\to0^+) et τ\to\infty) côté sampling. Ne pas construire un démonstrateur de décodage.
+Réutiliser l'exemple canonique à deux niveaux déjà calculé dans la fiche Gibbs et l'exemple à quatre tokens de LLM Lab ; ne pas créer un second jeu de nombres qui ferait doublon. Construire une matrice comparative des objets, distributions, paramètres, unités et interprétations. La température de sampling est notée \(\tau\) dans cette série pour la distinguer de \(T\), température thermodynamique. LLM Lab écrit actuellement \(T\) dans sa formule de décodage ; il s'agit du même paramètre algorithmique, avec une convention de symbole différente. Ne pas construire un démonstrateur de décodage.
 
 ## Anti-duplication
 J05 reste propriétaire de l'entropie prédictive de classes et de l'information mutuelle entre modèle et prédiction. LLM Lab conserve l’explication technique complète des logits, softmax, tokenisation, cross-entropy, NLL, perplexité, compression et stratégies de décodage. Cette page ne garde que le parallèle conceptuel de température. 3Blue1Brown peut être référencé comme ressource pédagogique, sans copier visuels ni transcription.
 
 ## Limites
-Une forme algébrique commune ne prouve pas une équivalence ontologique ou opérationnelle. Les deux expressions appliquent une softmax à des scores mis à l'échelle, mais les scores et les échelles n'ont pas la même signification. L'argument physique ( -E_i/(k_BT) ) est sans dimension ; les logits et τ sont des scores numériques du modèle et leur échelle est algorithmique. Il n'existe aucune identification physique entre (z_i) et (E_i), ni entre τ et (k_BT). Dans un système canonique à spectre borné inférieur, la limite T→0⁺ concentre la probabilité sur les états fondamentaux (avec partage entre dégénérescences éventuelles), tandis que T→∞ tend vers l'uniformité sur un espace d'états fini. Pour le sampling, τ→0⁺ concentre la distribution sur les logits maximaux (en cas d'égalité, sur les maxima), tandis que τ→∞ tend vers l'uniformité sur le vocabulaire fini. Comparer des valeurs exige d'aligner variables, distributions, base logarithmique, unités et protocole. Ne pas inférer intelligence, créativité ou compréhension d'une seule mesure d'entropie.
+Une forme algébrique commune ne prouve pas une équivalence ontologique ou opérationnelle. Les deux expressions appliquent une softmax à des scores mis à l'échelle, mais les scores et les échelles n'ont pas la même signification. L'argument physique \(-E_i/(k_BT)\) est sans dimension ; les logits \(z_i\) et le paramètre \(\tau\) sont des grandeurs numériques du modèle, sans unité thermodynamique. Il n'existe aucune identification physique entre \(z_i\) et \(E_i\), ni entre \(\tau\) et \(k_BT\).
+
+Dans un système canonique à spectre borné inférieurement, la limite \(T\to0^+\) concentre la probabilité sur les états fondamentaux (avec partage entre dégénérescences éventuelles), tandis que \(T\to\infty\) tend vers l'uniformité sur un espace d'états fini. Pour le sampling, \(\tau\to0^+\) concentre la distribution sur les logits maximaux (en cas d'égalité, sur les maxima), tandis que \(\tau\to\infty\) tend vers l'uniformité sur le vocabulaire fini. Comparer des valeurs exige d'aligner variables, distributions, base logarithmique, unités et protocole. Ne pas inférer intelligence, créativité ou compréhension d'une seule mesure d'entropie.
 
 ## Liens
 Réutilise les fiches Boltzmann, Shannon, Gibbs et Agrégation, ainsi que J05, J13 et LLM Lab. Sortie : lecteur capable de qualifier un rapprochement avant généralisation.
