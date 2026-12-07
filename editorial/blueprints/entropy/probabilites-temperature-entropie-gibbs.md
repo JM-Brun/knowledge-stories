@@ -34,7 +34,13 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 | Température thermodynamique `1/T = (∂S/∂U)ᵥ,ₙ` | À contrôler | Tong, §1.2.2 ; préciser les variables maintenues constantes |
 
 ## Exemple et figure
-Système à deux niveaux d'énergie E₀ et E₁ : comparer les poids `exp(−E₀/(k_B T))` et `exp(−E₁/(k_B T))`, normaliser, puis refaire le calcul à deux températures. Cet exemple rend visible le rôle de T sans prétendre modéliser un gaz réel.
+Système à deux niveaux non dégénérés, \(E_0=0\) et \(E_1=\varepsilon>0\). La fonction de partition vaut \(Z=1+e^{-\varepsilon/(k_BT)}\), et la probabilité du niveau excité :
+
+\[
+p_1(T)=\frac{1}{1+e^{\varepsilon/(k_BT)}}.
+\]
+
+En posant \(T_0=\varepsilon/k_B\), on obtient \(p_1(T_0)=1/(1+e)\approx0,269\). À température doublée, \(p_1(2T_0)=1/(1+e^{1/2})\approx0,378\). La probabilité du niveau fondamental est \(p_0=1-p_1\). Ce calcul montre que l'augmentation de T rend ici la distribution moins concentrée sur l'état fondamental ; il ne prétend pas modéliser un gaz réel. Figure : deux diagrammes de probabilités comparant \(T_0\) et \(2T_0\).
 
 ## Limites
 Un ensemble statistique est une représentation probabiliste, pas un système physique supplémentaire. Une distribution arbitraire ne prouve pas l'équilibre. La loi canonique obtenue par réservoir suppose un couplage suffisamment faible et un réservoir beaucoup plus grand. La maximisation d'entropie est une règle d'inférence sous contraintes ; elle ne décrit pas à elle seule une dynamique ni une relaxation physique. Les deux routes peuvent conduire à la même forme mathématique sans avoir la même interprétation. Ne pas déduire le deuxième principe de la seule formule de Gibbs, ni assimiler toute entropie de Shannon à une entropie thermodynamique. La relation `1/T = (∂S/∂U)ᵥ,ₙ` concerne l'entropie thermodynamique à l'équilibre.
