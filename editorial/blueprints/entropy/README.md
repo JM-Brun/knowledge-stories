@@ -1,6 +1,6 @@
 # Série Entropie — carte pédagogique et couverture des blueprints
 
-> Statut : carte provisoire associée aux StoryBlueprints de la PR #368. Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
+> Statut : cinq StoryBlueprints et revue scientifique claim par claim stabilisés ; revue pédagogique globale et validation éditoriale encore ouvertes. Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
 
 ## 1. Identifiants éditoriaux et carte de dépendances
 
@@ -71,7 +71,7 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 2. Chaque objectif global doit avoir au moins une page qui l'enseigne explicitement et un test de réussite.
 3. Un claim dont les hypothèses ou la source de contrôle ne sont pas établies doit rester qualifié ; une référence bibliographique seule ne vaut pas vérification.
 4. Les dépendances éditoriales ne doivent pas être recopiées dans le graphe scientifique canonique.
-5. Le parcours et la carte restent provisoires jusqu'à arbitrage éditorial et revue des preuves.
+5. Le parcours et la carte restent provisoires jusqu'à validation pédagogique et éditoriale globale ; la revue scientifique claim par claim est documentée dans les PR #416 et #417.
 
 ## 6. Garde-fou sur l’analogie des températures
 
