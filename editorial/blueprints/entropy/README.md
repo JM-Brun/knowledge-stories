@@ -12,10 +12,10 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 - [`changement-echelle-agregation-information.md`](changement-echelle-agregation-information.md) — Changer d’échelle : agréger les états et l’information
 - [`entropie-physique-llm-temperature.md`](entropie-physique-llm-temperature.md) — De la physique aux LLMs : comparer sans confondre
 
-- Des configurations à l’entropie de Boltzmann → De la probabilité à la température : la multiplicité fournit le cas équiprobable de l’entropie de Gibbs.
-- Entropie de Shannon → Changer d’échelle : les identités conditionnelles et l'information mutuelle s'appuient sur les notions de surprise et d'entropie.
-- Entropie de Gibbs → Changer d’échelle : contexte physique pour discuter des descriptions fines et agrégées.
-- Shannon + Gibbs + changement d’échelle → Comparaison physique/LLM : la synthèse exige de distinguer objets probabilisés, conventions et interprétations.
+- **Deux entrées complémentaires** : Boltzmann part du comptage des micro-états ; Shannon part d'une distribution de probabilités et de la surprise. Ces deux portes d'entrée ne sont pas l'une la conséquence de l'autre.
+- **Boltzmann → Gibbs** : le cas équiprobable relie multiplicité et entropie d'une distribution ; le cadre canonique introduit des probabilités non uniformes.
+- **Shannon + Gibbs → Agrégation** : les identités probabilistes sont communes, mais les objets et interprétations doivent rester distincts.
+- **Boltzmann + Shannon + Gibbs + Agrégation → Comparaison** : la synthèse confronte les objets probabilisés, conventions, unités et interprétations.
 - J05 → De la physique aux LLMs : ressource connexe, non-prérequis ; ne pas réexpliquer l'entropie prédictive de classes et l'information mutuelle entre modèle et prédiction.
 - J13 → Quantifier l’incertitude : renvoi applicatif seulement ; J13 conserve l'impureté des arbres.
 - LLM Lab → De la physique aux LLMs : approfondissement technique ; les pages LLM restent propriétaires des distributions de tokens, logits, softmax, NLL, cross-entropy, perplexité et décodage.
@@ -29,13 +29,13 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 | Relation de Boltzmann | Principal, sous hypothèses | — | Dérivation du cas équiprobable | — | Synthèse | Tong / Bain |
 | Surprise d'une issue | — | Principal | — | Rappel | Rappel | MIT OCW / Cover–Thomas |
 | Entropie discrète de Shannon | — | Principal | Comparaison | Utilisée | Comparaison | MIT OCW / Cover–Thomas |
-| Bits / nats | — | Principal | Comparaison d'unités | Contrôle des calculs | Comparaison | Tong / ETH Zürich |
+| Bits / nats | — | Principal | Comparaison d'unités | Contrôle des calculs | Comparaison | MIT OCW, chap. 1 |
 | Entropie statistique de Gibbs | — | — | Principal | Contexte | Comparaison | Tong / ETH Zürich / Bain |
 | Ensembles et contraintes | — | — | Principal | Contexte | Rappel | Tong / ETH Zürich |
 | Conditionnement / marginalisation | — | Rappel | — | Principal | Rappel | MIT OCW / Cover–Thomas |
 | Information mutuelle | — | Renvoi J05 | — | Principal | Rappel | MIT OCW / Cover–Thomas ; J05 #157 |
 | Coarse-graining | Intuition de partition | — | Contexte | Principal | Rappel | Bain / Tong |
-| Deuxième principe / irréversibilité | Hors objectif | Hors objectif | Mention limitée, non démontrée | Hors objectif | Limites | Recherche supplémentaire nécessaire |
+| Deuxième principe / irréversibilité | Hors objectif | Hors objectif | Mention de frontière uniquement | Hors objectif | Limites | Tong, §1.2.1 ; ne pas prétendre le démontrer dans cette série |
 | Entropie prédictive des classes | — | Pas de duplication | — | Renvoi | Réutilisation J05 | J05 #157 |
 | Entropie prédictive des tokens | — | Hors périmètre | — | Hors périmètre | Comparaison minimale | LLM Lab |
 | Température thermodynamique / ensemble canonique | — | — | Principal | — | Comparaison | Tong / ETH Zürich / Styer |
@@ -82,10 +82,23 @@ La page « De la probabilité à la température : l’entropie de Gibbs » doit
 
 La validation du noyau physique repose prioritairement sur des références secondaires universitaires, pas sur la collation des textes fondateurs :
 
-- David Tong, *Statistical Physics*, §§1.1–1.3 — micro/macro-états, microcanonique, canonique, entropie de Gibbs, fluctuations : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/
-- Manfred Sigrist, ETH Zürich, *Statistical Physics*, §§2.1–2.5 — ensembles et fluctuations : https://itp-www-beisert.ethz.ch/hs14/StatPhys/Lecture-Notes.pdf
+- David Tong, *Statistical Physics*, §§1.2.1–1.2.2, §§1.3.1–1.3.3 et §1.4.3 — entropie microcanonique, température, ensemble canonique, entropie de Gibbs, grandeurs extensives/intensives : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html
+- Manfred Sigrist, ETH Zürich, *Statistical Physics* (2014), §§2.1–2.5 — ensembles classiques et fluctuations : https://edu.itp.phys.ethz.ch/hs14/StatPhys/Lecture-Notes.pdf
 - Daniel F. Styer, *Statistical Mechanics*, §§4.3–4.4 — entropie canonique et microcanonique : https://isis2.oberlin.edu/physics/dstyer/StatMech/book.pdf
-- MIT OpenCourseWare, *Information and Entropy*, unités 8–9 — inférence et maximum d'entropie : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/
+- MIT OpenCourseWare, *Information and Entropy*, chap. 1 « Bits », chap. 5 « Probability », chap. 6 « Communications », chap. 8 « Inference » et chap. 9 « Principle of Maximum Entropy » : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/
 - Jonathan Bain, *Notes on Entropy*, §§1–3 — comparaison thermodynamique, Boltzmann, Gibbs et Shannon : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
 
 Les sources primaires restent facultatives, utiles pour l'attribution historique ou la résolution d'une ambiguïté scientifique spécifique. Aucune collation du texte allemand de Boltzmann ou du fac-similé original de Gibbs n'est exigée.
+
+
+## 8. Logique de progression retenue
+
+Le parcours est composé de deux entrées complémentaires puis de trois étapes de mise en relation :
+
+1. **Compter (Boltzmann)** : un macro-état regroupe des micro-états ; la multiplicité est un cardinal, pas encore une probabilité.
+2. **Pondérer (Shannon)** : une distribution attribue des probabilités ; l'entropie est l'espérance de la surprise, pas la surprise d'une issue.
+3. **Physique statistique (Gibbs)** : une distribution sur les états physiques permet de passer du cas équiprobable à des poids non uniformes ; l'ensemble canonique relie ces poids à un réservoir thermique.
+4. **Changer de description (agrégation)** : marginaliser ou fusionner des états modifie l'information disponible ; cette perte descriptive ne doit pas être confondue avec une dissipation physique.
+5. **Comparer sans confondre** : les expressions mathématiques apparentées ne rendent pas identiques les objets, unités, mécanismes ou interprétations.
+
+Le parcours ne raconte pas une histoire linéaire où Shannon « découlerait » de Boltzmann. La page Shannon est une entrée autonome dans la théorie de l'information ; elle devient ensuite un outil de comparaison et d'analyse des transformations de description.
