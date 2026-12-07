@@ -22,8 +22,9 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 5. Introduire l’ensemble canonique : `pᵢ = exp(−Eᵢ/(k_B T))/Z` et définir la fonction de partition.
 6. Relier la température à la pente de l’entropie : `1/T = (∂S/∂U)ᵥ,ₙ`, en précisant le cadre d’équilibre.
 7. Présenter un seul exemple physique à deux niveaux d'énergie : calculer les poids de Boltzmann, les normaliser, puis comparer deux températures.
-8. Distinguer identité mathématique, interprétation physique et grandeur thermodynamique.
-9. Énoncer ce qui n'est pas démontré : dynamique, irréversibilité et deuxième principe.
+8. Présenter en contrepoint bref le maximum d'entropie sous contrainte d'énergie moyenne : même famille exponentielle, autre justification ; ne pas développer le calcul variationnel.
+9. Distinguer identité mathématique, interprétation physique et grandeur thermodynamique.
+10. Énoncer ce qui n'est pas démontré : dynamique, irréversibilité et deuxième principe.
 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
@@ -49,10 +50,11 @@ Un ensemble statistique est une représentation probabiliste, pas un système ph
 Pré-requis recommandé : « Des configurations à l’entropie de Boltzmann » ; connexion à « Quantifier l’incertitude : l’entropie de Shannon » ; prépare « Changer d’échelle : agréger les états et l’information ». Transition : que devient l'information quand on change de niveau d'observation ?
 
 ## Acceptation
-- [ ] Ensemble et contraintes définis.
-- [ ] Formules, unités et cas équiprobable validés.
-- [ ] Aucun claim non sourcé sur équilibre/irréversibilité.
-- [ ] Durée compatible avec 10–15 min.
+- [x] Ensemble canonique, échange d'énergie et hypothèses de réservoir définis.
+- [x] Formules, unités et cas équiprobable contrôlés avec Tong, §§1.2.2 et 1.3.1–1.3.3, et Bain, §2.2.
+- [x] Exemple à deux niveaux recalculé : (p_1(T_0)=0,269), (p_1(2T_0)=0,378), avec (T_0=\varepsilon/k_B).
+- [x] Justification physique par réservoir distinguée du principe inférentiel de maximum d'entropie (MIT OCW, chap. 9).
+- [ ] Durée et charge cognitive à confirmer sur la fiche de révision.
 
 
 ## Références de contrôle
