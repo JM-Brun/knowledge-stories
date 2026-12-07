@@ -57,7 +57,7 @@ Pré-requis recommandé : « Des configurations à l’entropie de Boltzmann » 
 ## Références de contrôle
 - David Tong, *Statistical Physics*, §§1.2.1–1.2.2 et §§1.3.1–1.3.3 : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html
 - Manfred Sigrist, ETH Zürich, *Statistical Physics* (2014), §§2.1–2.3 : https://edu.itp.phys.ethz.ch/hs14/StatPhys/Lecture-Notes.pdf
-- Daniel F. Styer, *Statistical Mechanics*, §§4.3–4.4 : https://isis2.oberlin.edu/physics/dstyer/StatMech/book.pdf
+- Daniel F. Styer, *Statistical Mechanics*, §§4.3–4.4 : https://www2.oberlin.edu/physics/dstyer/StatMech/book.pdf
 - Jonathan Bain, *Notes on Entropy*, §2.2 : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
 
 Ces références secondaires sont suffisantes pour la dérivation pédagogique ; Gibbs et Jaynes restent des repères historiques facultatifs.
