@@ -59,7 +59,7 @@ Une pièce est lancée dix fois : sept piles, trois faces. Une équipe annonce :
 
 Le premier résultat est exact comme estimation du maximum de vraisemblance. La conclusion, elle, est trop rapide.
 
-**Tension narrative :** comment la même estimation $\widehat p=0{,}7$ peut-elle être laisser une grande incertitude sur dix lancers, alors que cent lancers apportent des éléments bien plus difficiles à concilier avec l'hypothèse $p=0{,}5$ ?
+**Tension narrative :** comment la même estimation $\widehat p=0{,}7$ peut-elle laisser une grande incertitude sur dix lancers, alors que cent lancers apportent des éléments bien plus difficiles à concilier avec l'hypothèse $p=0{,}5$ ?
 
 ## 4. Première étape — ce que maximise la vraisemblance
 
@@ -185,11 +185,11 @@ Les corrections doivent distinguer estimateur, vraisemblance, p-value et probabi
 
 ## 10. Sources à vérifier
 
-- Casella & Berger, *Statistical Inference* : vraisemblance, estimation du maximum de vraisemblance et tests du rapport de vraisemblance ; relever les chapitres et localisateurs exacts.
-- Wasserman, *All of Statistics* : estimation, tests et modèle binomial ; vérifier les sections pertinentes.
-- Une référence fiable sur le test binomial exact et la définition de la p-value ; relever la convention bilatérale utilisée.
+- **Casella & Berger (2002), *Statistical Inference*, 2e éd.** : §7.2.2, pp. 315–323, pour le maximum de vraisemblance ; §8.2.1, pp. 374–379, pour les tests du rapport de vraisemblance ; §8.3.4, pp. 397–400, pour les p-values ; §8.5.2, pp. 414–415, pour l'interprétation du rapport de vraisemblance comme mesure d'évidence. Cette dernière section traite de deux hypothèses simples : ne pas la présenter comme une justification directe de toute interprétation composite.
+- **Wasserman (2004), *All of Statistics*** : §9.3, p. 122 et suivantes, pour le maximum de vraisemblance ; §10.2, p. 156 et suivantes, pour les p-values ; §10.6, p. 164 et suivantes, pour le test du rapport de vraisemblance ; exercice 15 du chapitre 10 pour le cas binomial.
+- **R, package `stats`, documentation `binom.test`** : référence opérationnelle pour le test binomial exact et la convention bilatérale. Pour le cas particulier $p_0=0{,}5$, la loi binomiale est symétrique : la convention centrale (deux fois la plus petite queue) donne ici les mêmes valeurs que la convention de somme des probabilités au plus égales à celle de l'observation. Ne pas généraliser cette équivalence à $p_0\ne0{,}5$.
 
-Associer chaque source à une affirmation précise. Les chiffres de l'exemple doivent être reproduits par calcul, et non repris sans vérification.
+Associer chaque source à une affirmation précise. Les chiffres de l'exemple doivent être reproduits par calcul, et non repris sans vérification. La version de R et la convention bilatérale retenue doivent être indiquées dans l'article final.
 
 ## 11. Plan de l'article
 
