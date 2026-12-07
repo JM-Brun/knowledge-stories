@@ -34,7 +34,7 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 | Contraintes et ensemble déterminent la distribution pertinente | À contrôler | Tong, §1.3 ; ETH Zürich, §§2.1–2.3 |
 | Lien statistique / thermodynamique | À contrôler | Tong, §1.2.2 ; Callen ou manuel de thermodynamique à sélectionner |
 | Distribution canonique et facteur de Boltzmann | À contrôler | Tong, §§1.3.1–1.3.3 ; ETH Zürich, §2.3 |
-| Définition thermodynamique de T par la dérivée de S | **Bloqué #321** | Source de thermodynamique, contraintes constantes explicites |
+| Définition thermodynamique de T par la dérivée de S | À contrôler | Tong, §1.2.2 ; préciser les variables maintenues constantes |
 | Grandeurs extensives / intensives et limite thermodynamique | À contrôler | Tong, §§1.2–1.3 ; ETH Zürich, §2.5 |
 | Formulation précise du deuxième principe | À vérifier | Source de thermodynamique |
 
