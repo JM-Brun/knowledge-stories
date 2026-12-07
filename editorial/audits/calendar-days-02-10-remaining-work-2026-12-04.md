@@ -172,3 +172,54 @@ Cet addendum actualise les statuts opérationnels sans réécrire l'état histor
 - Le manifeste du calendrier ne change pas par simple fusion d'une PR article.
 - Les ateliers restent des livrables séparés et ne bloquent pas la revue scientifique de l'article principal, sauf si leur contenu est déjà référencé comme prérequis.
 - Les validations navigateur/lecteur d'écran ne sont pas revendiquées par les builds CI.
+
+
+---
+
+## Addendum — remplacement de la PR J07 (7 décembre 2026)
+
+Le diagnostic de divergence de la [PR #407](https://github.com/JM-Brun/knowledge-stories/pull/407) a conduit à la fermer comme remplacée. Sa branche était en avance de 18 commits et en retard de 2 sur `main`, avec des modifications concurrentes du dossier d'audit. La rédaction de l'article a été reprise depuis le `main` courant dans [PR #410](https://github.com/JM-Brun/knowledge-stories/pull/410).
+
+- Le diff de #410 est limité à `calendar/days/jour-07.qmd` (267 lignes) ; aucune modification d'audit n'y est dupliquée.
+- Comparaison Git : branche en avance d'un commit, sans retard ; PR signalée mergeable.
+- Head : `181d6d72de1a20aaf13372dd2884bf5725920211`.
+- Aucun contrôle automatisé n'est encore revendiqué sur ce head. Les anciens contrôles #1612/#1614 ne couvrent pas cette reprise.
+- La PR #407 est fermée ; l'issue de suivi reste #159 et pointe désormais vers #410.
+
+La revue scientifique, le rendu Quarto et la revue visuelle/accessibilité restent à effectuer. La dépendance documentaire Wiki Knowledge #444 reste en brouillon ; aucune ingestion sémantique complète n'est revendiquée.
+
+
+### Correction de statut J09 après fusion — 7 décembre 2026
+
+La [PR #406](https://github.com/JM-Brun/knowledge-stories/pull/406) est fusionnée (merge commit `3d8c03281ab15328675db1308ea51c85fc3d75d1`) et `calendar/days/jour-09.qmd` est intégré à `main`. La Quality checks du merge commit est réussie ; le workflow Pages déclenché sur le push est annulé, donc aucun déploiement réussi n'est revendiqué à partir de ce run. Les validations scientifique indépendante, novice, durée réelle, rendu visuel, accessibilité, atelier et décision humaine restent ouvertes. Le manifeste ne doit pas être promu sur la seule base de la fusion.
+
+
+### Contrôles de la reprise J07 — 7 décembre 2026
+
+Sur le head `bc76d7e9c0a91a2fca03a4686177943400c47def` de la [PR #410](https://github.com/JM-Brun/knowledge-stories/pull/410), Quality checks (run #1634) et le build Quarto / publication sur événement PR (run #1636) sont réussis. Le run Pages est un build de pull request et ne constitue pas un déploiement public. La reproduction indépendante du jeu numérique confirme les coefficients, corrélations, RSS et l'égalité des prédictions à environ `1.6e-13` près.
+
+La PR #410 est mergeable. Restent la revue scientifique indépendante, la relecture novice et la durée réelle, l'inspection visuelle desktop/mobile, la vérification des liens/ancres et l'accessibilité. Ne pas promouvoir le statut du manifeste sur la seule base des contrôles automatisés.
+
+
+### Précision de rang et head courant J07 — 7 décembre 2026
+
+Une précision a été ajoutée à la preuve de la [PR #410](https://github.com/JM-Brun/knowledge-stories/pull/410) : dans le jeu construit, la matrice `(1, x1, z)` est de rang 3 ; les coefficients sont donc uniques pour tout `delta != 0`. L'égalité des espaces de prédiction ne dépend pas de cette condition de rang.
+
+Head courant : `40999817ae6ec74f70711fbb02796400507a05e0`. Les contrôles précédemment réussis sur `bc76d7e` ne couvrent pas ce head. Quality checks (run #1641) et build Quarto (run #1643) ont été relancés et restent en cours ; ne pas revendiquer leur réussite avant leur conclusion.
+
+
+### Résultat intermédiaire des contrôles J07 — 7 décembre 2026, 10:52 UTC
+
+Sur le head `40999817ae6ec74f70711fbb02796400507a05e0`, Quality checks run #1641 est réussi. Le build Quarto run #1643 est encore en cours, sur le rendu du calendrier. Les runs #1639, #1640 et #1642 annulés pendant la transition draft → ready ne sont pas retenus comme preuves. Mettre à jour ce statut après conclusion de #1643.
+
+
+### Conclusion des contrôles J07 — 7 décembre 2026
+
+Sur le head `40999817ae6ec74f70711fbb02796400507a05e0` de la [PR #410](https://github.com/JM-Brun/knowledge-stories/pull/410), les deux workflows PR sont réussis : Quality checks run #1641 et build Quarto / publication run #1643. Le rendu du calendrier et les vérifications de publication sont passés. Le job de déploiement est ignoré sur événement PR ; aucun déploiement public n'est revendiqué. La PR est mergeable.
+
+La revue scientifique indépendante, la relecture novice, la durée réelle, l'inspection visuelle desktop/mobile, les liens/ancres et l'accessibilité restent ouvertes. La validation humaine et le statut du manifeste ne sont pas déduits de la CI.
+
+
+### Vérification du manifeste après les intégrations — 7 décembre 2026
+
+Lecture directe de `calendar/data/calendar-2026.json` : J01–J05 sont au statut `published` ; J06, J07, J08, J09 et J10 restent au statut `outline`. Les fichiers articles intégrés ou présents dans des PR ne modifient pas implicitement ce statut. Les issues individuelles #158, #159, #160 et #161 ont été synchronisées pour refléter cette distinction.
