@@ -22,11 +22,11 @@ Distinguer loi jointe, marginale et conditionnelle ; calculer \(H(X\mid Y)\) et 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
 |---|---|---|
-| Identités entropiques discrètes et règle de chaîne | À contrôler | MIT OCW, chap. 5 « Probability » et chap. 6 « Communications » ; démonstration sur table jointe |
-| Non-négativité de l'information mutuelle | À contrôler | MIT OCW, chap. 6 ; démonstration par inégalité de Gibbs / divergence KL |
+| Identités entropiques discrètes et règle de chaîne | Vérifié algébriquement | MIT OCW, chap. 5 « Probability » et chap. 6 « Communications » ; calcul sur la table jointe |
+| Non-négativité de l'information mutuelle | Vérifié algébriquement | (I(X;Y)=D_{\mathrm{KL}}(P_{XY}\|P_XP_Y)\geq0) ; MIT OCW, chap. 6 |
 | Agrégation déterministe = fusion de distinctions | Démontrable | Définition et exemple |
-| Coarse-graining physique lié aux descriptions macro | À contrôler si conservé | Tong, §1.2 ; Bain, §2.1–2.2 |
-| Perte descriptive ≠ dissipation physique | À contrôler | Bain, §§1–3 ; séparer entropie thermodynamique, statistique et informationnelle |
+| Coarse-graining physique lié aux descriptions macro | Lien qualifié, non assimilé à la projection probabiliste | Bain, §2.2, notes sur le coarse-graining des distributions de Gibbs ; Tong, §1.2 |
+| Perte descriptive ≠ dissipation physique | Distinction de périmètre établie | Bain, §§1–3 ; l'exemple de projection est informationnel et ne modélise ni transfert de chaleur ni dissipation |
 
 ## Exemple et figure
 Utiliser une loi jointe binaire explicite, en bits :
@@ -48,9 +48,10 @@ Information mutuelle ≠ causalité ; conditionnement ≠ intervention. Agrégat
 Fiches Shannon et Gibbs recommandées ; connexion à J05 pour une application distincte ; prépare la comparaison physique/LLM. Transition : une forme mathématique commune implique-t-elle qu'on mesure le même objet ?
 
 ## Acceptation
-- [ ] Table et calculs vérifiés.
-- [ ] Corrélation/causalité distinguées.
-- [ ] Toute interprétation physique est limitée et référencée ; les calculs probabilistes sont vérifiés indépendamment.
+- [x] Table et calculs vérifiés indépendamment : \(H(X\mid Y)=0,721928\ldots\) bit, \(I(X;Y)=0,278072\ldots\) bit et \(H(X,Y)=1,721928\ldots\) bits.
+- [x] Non-négativité de l'information mutuelle contrôlée par sa représentation en divergence KL.
+- [x] Corrélation/causalité distinguées ; aucune interprétation causale tirée de la table.
+- [x] Toute interprétation physique est limitée et référencée ; la projection est explicitement descriptive, pas une dissipation.
 - [ ] Figure ne suggérant pas une évolution physique fictive.
 
 
