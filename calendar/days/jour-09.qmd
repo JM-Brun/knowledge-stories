@@ -1,0 +1,201 @@
+---
+title: "Que demande-t-on à un modèle quand on choisit sa perte ?"
+subtitle: "Jour 9 · Moyenne, médiane, quantile et décision"
+description: "Une même série de demandes conduit à trois prévisions optimales différentes. Le choix de la perte détermine ce que le modèle apprend à viser."
+---
+
+> **Environ 10 à 12 minutes** — Cinq journées de demande, trois prédictions possibles : 4, 0 ou 10. Les données sont identiques. Ce qui change, c'est la question posée au modèle.
+>
+> **Prérequis** — Savoir calculer une moyenne et lire une série ordonnée. Les pertes et leur minimisation sont introduites progressivement.
+>
+> **À la fin** — Vous saurez relier une perte quadratique à la moyenne, une perte absolue à la médiane et une perte quantile à un quantile ; surtout, vous saurez expliquer pourquoi ce choix doit correspondre à la décision visée.
+
+<nav class="story-route" aria-label="Les quatre étapes du raisonnement">
+<a href="#quelle-question"><span>01</span><strong>La question</strong></a>
+<a href="#trois-pertes"><span>02</span><strong>Trois objectifs</strong></a>
+<a href="#decision"><span>03</span><strong>Une décision</strong></a>
+<a href="#generalisation"><span>04</span><strong>Généraliser</strong></a>
+</nav>
+
+## Une prévision, mais quelle question ? {#quelle-question}
+
+Une équipe doit dimensionner une capacité quotidienne pour absorber une demande. Une capacité trop faible laisse des demandes sans réponse ; une capacité trop élevée mobilise des ressources inutilisées. Le bon niveau dépend donc de ce que coûte chaque erreur.
+
+Sur cinq journées, la demande observée est :
+
+$$
+y=(0,0,0,10,10).
+$$
+
+On commence volontairement par un modèle très simple : il prédit une valeur constante $a$, quelle que soit la journée. Les données ne changent pas ; seul le critère utilisé pour choisir $a$ va varier.
+
+Cet exemple est construit pour isoler le mécanisme. Cinq observations ne suffiraient évidemment pas à dimensionner une capacité réelle ni à estimer précisément une distribution de demande.
+
+## Trois pertes, trois prédictions optimales {#trois-pertes}
+
+Une perte transforme l'écart entre une observation et une prédiction en une quantité à pénaliser. Le risque empirique est la moyenne de ces pertes sur les observations :
+
+$$
+R(a)=\frac{1}{5}\sum_{i=1}^{5}\ell(y_i,a).
+$$
+
+Choisir une perte, c'est donc choisir ce que l'optimisation va chercher à rendre petit.
+
+### La perte quadratique vise la moyenne
+
+Avec la perte quadratique, une erreur de taille 10 coûte cent fois plus qu'une erreur de taille 1 :
+
+$$
+R_2(a)=\frac{1}{5}\sum_{i=1}^{5}(y_i-a)^2.
+$$
+
+En développant puis en dérivant :
+
+$$
+R_2'(a)=2(a-\bar y).
+$$
+
+Le minimum est atteint lorsque $a=\bar y$. Ici :
+
+$$
+\widehat a_2=\frac{0+0+0+10+10}{5}=4.
+$$
+
+La somme des carrés vaut $120$, soit un risque moyen de $24$.
+
+La prédiction 4 répartit l'erreur quadratique entre les journées calmes et les journées chargées. Elle représente le centre de la série au sens de la perte quadratique ; elle ne décrit pas une journée typique, puisque aucune journée observée n'a une demande de 4.
+
+### La perte absolue vise la médiane
+
+Avec la perte absolue, une erreur de taille 10 coûte dix fois plus qu'une erreur de taille 1 :
+
+$$
+R_1(a)=\frac{1}{5}\sum_{i=1}^{5}|y_i-a|.
+$$
+
+La somme des distances est minimisée par une médiane. Dans notre série, la valeur centrale est 0 :
+
+$$
+\widehat a_1=0.
+$$
+
+La somme des erreurs absolues vaut $20$, soit un risque moyen de $4$.
+
+Cette prédiction décrit le niveau dépassé par au moins la moitié des observations et non la charge moyenne à absorber. Si l'équipe dimensionne sa capacité à 0, elle accepte de ne pas couvrir les deux journées de forte demande.
+
+### La perte quantile vise un quantile choisi
+
+La moyenne et la médiane ne répondent pas à toutes les questions. Pour viser un quantile d'ordre $\tau$, on peut utiliser la perte *pinball* :
+
+$$
+\rho_\tau(u)=u\left(\tau-\mathbb{1}_{u<0}\right),
+\qquad u=y-a.
+$$
+
+Elle pénalise différemment la sous-prévision et la sur-prévision. Pour $\tau=0{,}8$, une demande supérieure à la prévision reçoit un poids de $0{,}8$ ; une demande inférieure reçoit un poids de $0{,}2$.
+
+Le minimiseur est un quantile empirique d'ordre $0{,}8$. Avec la convention explicite
+
+$$
+Q_n(\tau)=\inf\{y:F_n(y)\geq\tau\},
+$$
+
+où $F_n$ est la fonction de répartition empirique, on obtient ici :
+
+$$
+\widehat a_{0{,}8}=10.
+$$
+
+En effet, $F_n(0)=3/5=0{,}6$ et $F_n(10)=1$. Le seuil de 80 % n'est franchi qu'à 10.
+
+| Perte | Prédiction minimisant le risque | Quantité ciblée |
+|---|---:|---|
+| Quadratique | 4 | Moyenne |
+| Absolue | 0 | Médiane |
+| Quantile, $\tau=0{,}8$ | 10 | Quantile 80 % |
+
+Les trois résultats ne sont pas trois estimations concurrentes d'une même quantité. Ils répondent à trois objectifs différents. Il serait également trompeur de comparer directement les risques numériques 24, 4 et 1,2 : chaque perte définit sa propre échelle et sa propre priorité.
+
+## Le choix devient une décision de capacité {#decision}
+
+Revenons à l'équipe. Supposons qu'une unité de demande non satisfaite coûte quatre fois plus cher qu'une unité de capacité inutilisée. Notons $c_u=4$ le coût unitaire de sous-capacité et $c_o=1$ celui de surcapacité.
+
+Pour une capacité choisie $a$, le coût journalier simplifié s'écrit :
+
+$$
+L(y,a)=c_u(y-a)_+ + c_o(a-y)_+,
+$$
+
+avec $(z)_+=\max(z,0)$. Le premier terme pénalise la demande qui dépasse la capacité ; le second, la capacité restée inutilisée.
+
+Minimiser le coût moyen associé revient à viser le quantile :
+
+$$
+\tau=\frac{c_u}{c_u+c_o}
+=\frac{4}{4+1}=0{,}8.
+$$
+
+Le quantile 80 % n'a donc pas été choisi parce qu'il serait intrinsèquement meilleur que la moyenne ou la médiane. Il découle ici d'une hypothèse de coûts : manquer une unité de capacité est quatre fois plus coûteux qu'en mobiliser une inutilement.
+
+Sur notre série, comparons deux décisions extrêmes. Une capacité de 0 laisse manquer 20 unités au total sur les deux journées chargées : le coût est $4\times20=80$. Une capacité de 10 laisse 10 unités inutilisées pendant chacune des trois journées calmes : le coût est $1\times30=30$. La capacité 10 minimise donc ce coût empirique dans cet exemple. Si les coûts relatifs changent, le quantile pertinent change aussi.
+
+Cette relation est un cas de décision sous perte asymétrique. Elle donne un sens métier au paramètre $\tau$ : ce n'est pas un réglage décoratif du modèle, mais une traduction des conséquences relatives des deux types d'erreur.
+
+## Ce que le modèle apprend — et ce qu'il n'apprend pas {#generalisation}
+
+Dans cet exemple, le modèle est constant. Avec des variables explicatives $X$, la même logique s'applique conditionnellement à chaque profil :
+
+$$
+\begin{aligned}
+a_2^*(x)&=\mathbb E[Y\mid X=x],\\
+a_1^*(x)&\in\operatorname{Med}(Y\mid X=x),\\
+a_\tau^*(x)&=Q_\tau(Y\mid X=x).
+\end{aligned}
+$$
+
+Sous les conditions usuelles d'existence, minimiser le risque quadratique conditionnel cible la moyenne conditionnelle ; minimiser le risque absolu cible une médiane conditionnelle ; minimiser la perte *pinball* cible le quantile conditionnel.
+
+Mais trois niveaux doivent rester distincts :
+
+1. **La cible statistique** : moyenne, médiane ou quantile que l'on souhaite estimer.
+2. **L'apprentissage** : minimisation d'un risque empirique sur un échantillon, avec un modèle et une procédure d'entraînement donnés.
+3. **La décision** : capacité, stock, seuil ou action retenue à partir de la prévision et des contraintes réelles.
+
+Le minimiseur empirique n'est pas automatiquement le meilleur prédicteur sur les journées futures. Il faut encore que les données soient pertinentes pour la population visée, que le modèle généralise et que le contexte de déploiement ne change pas de façon déterminante. Le choix d'une perte ne corrige ni un échantillonnage biaisé, ni une variable omise, ni une rupture de distribution.
+
+Il faut aussi distinguer la perte d'entraînement de la métrique de suivi. On peut entraîner un modèle à prévoir un quantile élevé, puis suivre séparément le taux de dépassement, le coût de sous-capacité, le coût de surcapacité et la qualité de service. Un score global unique peut masquer un compromis opérationnel devenu inacceptable.
+
+## Le réflexe à conserver
+
+Avant de choisir une fonction de perte, expliciter la question à laquelle la prévision doit répondre :
+
+- Cherche-t-on une moyenne, une médiane ou un quantile de la distribution ?
+- Quelle erreur est la plus coûteuse, et dans quelle unité ?
+- La fonction de perte traduit-elle réellement ce coût, ou n'est-elle qu'un substitut commode ?
+- La métrique d'évaluation mesure-t-elle la même chose que l'objectif d'entraînement ?
+- La population future et les conditions de décision ressemblent-elles suffisamment aux données utilisées ?
+
+La bonne perte n'est pas celle qui produit le score le plus flatteur sur un jeu de validation. C'est celle qui cible la quantité statistique cohérente avec la décision, sous des hypothèses explicites — puis dont les conséquences sont évaluées dans le contexte réel.
+
+## À retenir
+
+- La perte quadratique cible la moyenne ; la perte absolue cible une médiane ; la perte *pinball* cible un quantile.
+- Une même série peut donc conduire à plusieurs prédictions optimales, sans contradiction.
+- Un quantile élevé peut être pertinent lorsque la sous-prévision coûte plus cher que la sur-prévision.
+- La cible statistique, l'objectif d'entraînement, la métrique d'évaluation et la décision finale sont quatre objets liés, mais distincts.
+- Minimiser le risque empirique ne garantit pas de minimiser le coût futur.
+
+## Sources
+
+- **Tilmann Gneiting (2011)**, [“Making and Evaluating Point Forecasts”](https://doi.org/10.1198/jasa.2011.r10138), *Journal of the American Statistical Association*, 106(494), 746–762, §§1.3 et 3.3. Établit le lien entre score quadratique et moyenne, score absolu et médiane, puis score linéaire asymétrique et quantile ; insiste sur l'accord nécessaire entre score et fonction statistique visée.
+- **Roger Koenker et Gilbert Bassett Jr. (1978)**, [“Regression Quantiles”](https://doi.org/10.2307/1913643), *Econometrica*, 46(1), 33–50, introduction (§1) et §3, « Regression Quantiles ». L'introduction situe le problème des quantiles d'échantillon dans le modèle de localisation ; §3 écrit explicitement leur minimisation par perte linéaire asymétrique et sa généralisation à la régression.
+
+Le rapport de coûts 4:1 est une hypothèse pédagogique. Dans une application, il devrait être estimé avec les responsables métier à partir des conséquences réelles d'une demande non satisfaite et d'une capacité inutilisée.
+
+## Connexion utile
+
+- [Jour 2 — 50 000 réponses valent-elles mieux que 1 000 ?](jour-02.html) : une cible statistique n'a de sens que relativement à la population et au processus qui produisent les observations.
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="../index.html">Le calendrier complet</a>
+</nav>
