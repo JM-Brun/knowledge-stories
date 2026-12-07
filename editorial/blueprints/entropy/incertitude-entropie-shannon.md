@@ -58,6 +58,6 @@ Connexion facultative à 01 ; prépare 04. Renvois vers J05 et J13 sans en faire
 
 ## Références de contrôle
 - MIT OpenCourseWare, *Information and Entropy*, chapitres 1 « Bits », 5 « Probability » et 6 « Communications » : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/
-- 
+- Jonathan Bain, *Notes on Entropy*, §3 « Shannon Entropy » : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
 
 La fiche Shannon déjà existante dans Wiki Knowledge reste un support de cohérence ; la progression de l'article ne dépend pas d'une nouvelle ingestion primaire.
