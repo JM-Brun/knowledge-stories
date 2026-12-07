@@ -143,7 +143,7 @@ Le dépôt possède déjà une vue de révision de travail dans l'Atelier :
 - \`src/pages/atelier/entropie.astro\) rend le parcours et les cinq fiches ;
 - \`src/pages/atelier/entropie-synthese.astro\) rend la synthèse transversale.
 
-Ces deux routes Atelier restent explicitement \`noindex\) : ce sont des surfaces de revue, pas la publication publique finale. La donnée \`entropy-series.ts\) est la source de contenu de cette vue ; ne pas créer un second YAML/JSON ou un autre registre parallèle. Les StoryBlueprints restent les spécifications de conception et de preuve ; les données de révision en sont la transposition pédagogique.
+Ces deux routes Atelier restent explicitement `noindex` : ce sont des surfaces de revue, pas la publication publique finale. La donnée `entropy-series.ts` est la source de contenu de cette vue ; ne pas créer un second YAML/JSON ou un autre registre parallèle. Les StoryBlueprints restent les spécifications de conception et de preuve ; les données de révision en sont la transposition pédagogique.
 
 Après validation globale, la route publique dédiée devra réutiliser cette donnée et le composant existant autant que possible. Ne pas indexer ni publier la vue finale avant l'acceptation explicite du parcours.
 
