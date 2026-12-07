@@ -28,7 +28,7 @@ Le lecteur peut identifier l'objet de chaque entropie, expliquer le lien formel 
 | Boltzmann comme cas équiprobable | À contrôler | Tong, §§1.2–1.3 ; Bain, §§2.1–2.2 |
 | Entropie prédictive LLM = distribution conditionnelle de tokens | Source LLM Lab existante ; vérifier lien/version | Page canonique et protocole |
 | Température de sampling = transformation des logits avant softmax | À contrôler | Documentation LLM Lab versionnée ; formule et limites T→0 et T élevée |
-| Température LLM et température thermodynamique sont analogues sans être identiques | À démontrer | Comparaison mathématique des distributions, objets, unités et mécanismes |
+| Température LLM et température thermodynamique sont analogues sans être identiques | À démontrer | Comparaison mathématique des distributions ; expliciter les transformations de signe et d'échelle sans identifier les paramètres |
 | Cette mesure ne suffit pas à établir vérité/compréhension/qualité | À argumenter | Sources et portée de la métrique |
 
 ## Exemple et média
@@ -38,7 +38,7 @@ Tableau de logits et de distributions après softmax pour τ = 0,5 et τ = 2 ; a
 J05 reste propriétaire de l'entropie prédictive de classes et de l'information mutuelle entre modèle et prédiction. LLM Lab conserve l’explication technique complète des logits, softmax, tokenisation, cross-entropy, NLL, perplexité, compression et stratégies de décodage. Cette page ne garde que le parallèle conceptuel de température. 3Blue1Brown peut être référencé comme ressource pédagogique, sans copier visuels ni transcription.
 
 ## Limites
-Une forme algébrique commune ne prouve pas une équivalence ontologique ou opérationnelle. Dans un système canonique à spectre borné inférieur, la limite T→0⁺ concentre la probabilité sur les états fondamentaux (avec partage entre dégénérescences éventuelles), tandis que T→∞ tend vers l'uniformité sur un espace d'états fini. Pour le sampling, τ→0⁺ concentre la distribution sur les logits maximaux (en cas d'égalité, sur les maxima), tandis que τ→∞ tend vers l'uniformité sur le vocabulaire fini. Comparer des valeurs exige d'aligner variables, distributions, base logarithmique, unités et protocole. Ne pas inférer intelligence, créativité ou compréhension d'une seule mesure d'entropie.
+Une forme algébrique commune ne prouve pas une équivalence ontologique ou opérationnelle. Le rapprochement porte sur le rôle d'un paramètre d'échelle dans la concentration d'une distribution ; il ne fournit pas une identification physique entre `zᵢ` et `Eᵢ`, ni entre `τ` et `k_B T`. Dans un système canonique à spectre borné inférieur, la limite T→0⁺ concentre la probabilité sur les états fondamentaux (avec partage entre dégénérescences éventuelles), tandis que T→∞ tend vers l'uniformité sur un espace d'états fini. Pour le sampling, τ→0⁺ concentre la distribution sur les logits maximaux (en cas d'égalité, sur les maxima), tandis que τ→∞ tend vers l'uniformité sur le vocabulaire fini. Comparer des valeurs exige d'aligner variables, distributions, base logarithmique, unités et protocole. Ne pas inférer intelligence, créativité ou compréhension d'une seule mesure d'entropie.
 
 ## Liens
 Réutilise les fiches Boltzmann, Shannon, Gibbs et Agrégation, ainsi que J05, J13 et LLM Lab. Sortie : lecteur capable de qualifier un rapprochement avant généralisation.
