@@ -27,8 +27,8 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 | Micro-état / macro-état | Principal | — | Réemploi | Réemploi | Rappel | références universitaires secondaires |
 | Multiplicité / dénombrement | Principal | — | Réemploi | — | Rappel | références secondaires |
 | Relation de Boltzmann | Principal, sous hypothèses | — | Dérivation du cas équiprobable | — | Synthèse | Tong / Bain |
-| Surprise d'une issue | — | Principal | — | Rappel | Rappel | MIT OCW / Cover–Thomas |
-| Entropie discrète de Shannon | — | Principal | Comparaison | Utilisée | Comparaison | MIT OCW / Cover–Thomas |
+| Surprise d'une issue | — | Principal | — | Rappel | Rappel | MIT OCW, chap. 1 et 5 / Bain, §3 |
+| Entropie discrète de Shannon | — | Principal | Comparaison | Utilisée | Comparaison | MIT OCW, chap. 1, 5 et 6 / Bain, §3 |
 | Bits / nats | — | Principal | Comparaison d'unités | Contrôle des calculs | Comparaison | MIT OCW, chap. 1 |
 | Entropie statistique de Gibbs | — | — | Principal | Contexte | Comparaison | Tong / ETH Zürich / Bain |
 | Ensembles et contraintes | — | — | Principal | Contexte | Rappel | Tong / ETH Zürich |
