@@ -1,6 +1,6 @@
 # StoryBlueprint — De la probabilité à la température : l’entropie de Gibbs
 
-> Statut : provisoire. Claims physiques à contrôler avec des cours universitaires de mécanique statistique ; l'extraction primaire exhaustive n'est pas un prérequis.
+> Statut : revue mathématique et bibliographique ciblée terminée ; validation éditoriale, visuelle et pédagogique restante.
 
 ## Rôle
 - **Question :** comment passer du comptage des configurations à une description probabiliste d'un système physique ?
@@ -56,11 +56,10 @@ Pré-requis recommandé : « Des configurations à l’entropie de Boltzmann » 
 - [x] Justification physique par réservoir distinguée du principe inférentiel de maximum d'entropie (MIT OCW, chap. 9).
 - [ ] Durée et charge cognitive à confirmer sur la fiche de révision.
 
-
 ## Références de contrôle
 - David Tong, *Statistical Physics*, §§1.2.1–1.2.2 et §§1.3.1–1.3.3 : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html
 - Manfred Sigrist, ETH Zürich, *Statistical Physics* (2014), §§2.1–2.3 : https://edu.itp.phys.ethz.ch/hs14/StatPhys/Lecture-Notes.pdf
-- Daniel F. Styer, *Statistical Mechanics*, §§4.3–4.4 : https://www2.oberlin.edu/physics/dstyer/StatMech/book.pdf
+
 - Jonathan Bain, *Notes on Entropy*, §2.2 : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
 - MIT OpenCourseWare, *Information and Entropy*, chap. 8 « Inference » et chap. 9 « Principle of Maximum Entropy » : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/
 
