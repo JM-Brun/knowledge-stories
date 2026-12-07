@@ -30,7 +30,7 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 | Claim | Statut | Preuve requise |
 |---|---|---|
 | Forme de Gibbs pour une distribution discrète normalisée | Vérifié | Tong, §1.3.3, équation (1.30) ; Bain, §2.2 ; préciser que le logarithme est naturel |
-| Cas équiprobable → Boltzmann | Vérifié algébriquement | (p_i=1/\Omega\) pour Ω états donne (S_G=k_B\ln\Omega) ; Tong, §1.3.3 |
+| Cas équiprobable → Boltzmann | Vérifié algébriquement | Pour Ω états équiprobables, S_G = −k_B × Ω × (1/Ω) × ln(1/Ω) = k_B ln Ω ; Tong, §1.3.3 |
 | Distribution canonique issue du contact avec un réservoir | Vérifié sous hypothèses | Tong, §1.3.1 ; Bain, §2.2 ; réservoir beaucoup plus grand, échange d'énergie et couplage suffisamment faible |
 | Température thermodynamique `1/T = (∂S/∂U)ᵥ,ₙ` | Vérifié | Tong, §1.2.2 ; dérivée à volume et nombre de particules fixés dans le cadre d'équilibre |
 
