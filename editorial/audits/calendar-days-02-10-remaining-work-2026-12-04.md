@@ -199,3 +199,10 @@ La [PR #406](https://github.com/JM-Brun/knowledge-stories/pull/406) est fusionn�
 Sur le head `bc76d7e9c0a91a2fca03a4686177943400c47def` de la [PR #410](https://github.com/JM-Brun/knowledge-stories/pull/410), Quality checks (run #1634) et le build Quarto / publication sur événement PR (run #1636) sont réussis. Le run Pages est un build de pull request et ne constitue pas un déploiement public. La reproduction indépendante du jeu numérique confirme les coefficients, corrélations, RSS et l'égalité des prédictions à environ `1.6e-13` près.
 
 La PR #410 est mergeable. Restent la revue scientifique indépendante, la relecture novice et la durée réelle, l'inspection visuelle desktop/mobile, la vérification des liens/ancres et l'accessibilité. Ne pas promouvoir le statut du manifeste sur la seule base des contrôles automatisés.
+
+
+### Précision de rang et head courant J07 — 7 décembre 2026
+
+Une précision a été ajoutée à la preuve de la [PR #410](https://github.com/JM-Brun/knowledge-stories/pull/410) : dans le jeu construit, la matrice `(1, x1, z)` est de rang 3 ; les coefficients sont donc uniques pour tout `delta != 0`. L'égalité des espaces de prédiction ne dépend pas de cette condition de rang.
+
+Head courant : `40999817ae6ec74f70711fbb02796400507a05e0`. Les contrôles précédemment réussis sur `bc76d7e` ne couvrent pas ce head. Quality checks (run #1641) et build Quarto (run #1643) ont été relancés et restent en cours ; ne pas revendiquer leur réussite avant leur conclusion.
