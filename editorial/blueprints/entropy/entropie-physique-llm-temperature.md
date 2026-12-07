@@ -17,9 +17,8 @@ Le lecteur peut identifier l'objet de chaque entropie, expliquer le lien formel 
 3. Rappeler le cas équiprobable de Boltzmann.
 4. Présenter un exemple minimal de distribution de tokens, sans refaire les calculs LLM.
 5. Comparer `pᵢ ∝ exp(−Eᵢ/(k_B T))` et `softmax(logits/τ)` : dans les deux cas, le paramètre de température règle la concentration de la distribution correspondante, mais les grandeurs sous-jacentes sont différentes.
-6. Rappeler que, dans le cadre thermodynamique usuel, T est intensive alors que U et S sont extensives ; distinguer ce passage à l’échelle des lois de scaling des modèles LLM.
-7. Formuler les limites de l’analogie : unités, objets probabilisés, mécanismes et domaines de validité.
-8. Conclure par une grille de lecture : quelle variable, quelle distribution, quel ensemble, quelles unités, quelles hypothèses ?
+6. Formuler les limites de l’analogie : unités, objets probabilisés, mécanismes et domaines de validité.
+7. Conclure par une grille de lecture : quelle variable, quelle distribution, quel ensemble, quelles unités, quelles hypothèses ?
 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
@@ -32,7 +31,7 @@ Le lecteur peut identifier l'objet de chaque entropie, expliquer le lien formel 
 | Cette mesure ne suffit pas à établir vérité/compréhension/qualité | À argumenter | Sources et portée de la métrique |
 
 ## Exemple et média
-Tableau de logits et de distributions après softmax pour τ = 0,5 et τ = 2 ; ajouter un exemple canonique à trois niveaux d’énergie pour montrer l’effet de T thermodynamique. Montrer les limites T→0 et T élevée, puis juxtaposer le schéma extensif/intensif en physique. Ne pas construire un démonstrateur de décodage. Matrice comparative lisible plutôt qu’une infographie chargée.
+Tableau de logits et de distributions après softmax pour τ = 0,5 et τ = 2 ; ajouter un exemple canonique à trois niveaux d’énergie pour montrer l’effet de T thermodynamique. Montrer les limites T→0 et T élevée. Ne pas construire un démonstrateur de décodage. Matrice comparative lisible plutôt qu’une infographie chargée.
 
 ## Anti-duplication
 J05 reste propriétaire de l'entropie prédictive de classes et de l'information mutuelle entre modèle et prédiction. LLM Lab conserve l’explication technique complète des logits, softmax, tokenisation, cross-entropy, NLL, perplexité, compression et stratégies de décodage. Cette page ne garde que le parallèle conceptuel de température. 3Blue1Brown peut être référencé comme ressource pédagogique, sans copier visuels ni transcription.
