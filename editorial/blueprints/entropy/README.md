@@ -16,9 +16,9 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 - **Boltzmann → Gibbs** : le cas équiprobable relie multiplicité et entropie d'une distribution ; le cadre canonique introduit des probabilités non uniformes.
 - **Shannon + Gibbs → Agrégation** : les identités probabilistes sont communes, mais les objets et interprétations doivent rester distincts.
 - **Boltzmann + Shannon + Gibbs + Agrégation → Comparaison** : la synthèse confronte les objets probabilisés, conventions, unités et interprétations.
-- J05 → De la physique aux LLMs : ressource connexe, non-prérequis ; ne pas réexpliquer l'entropie prédictive de classes et l'information mutuelle entre modèle et prédiction.
-- J13 → Quantifier l’incertitude : renvoi applicatif seulement ; J13 conserve l'impureté des arbres.
-- LLM Lab → De la physique aux LLMs : approfondissement technique ; les pages LLM restent propriétaires des distributions de tokens, logits, softmax, NLL, cross-entropy, perplexité et décodage.
+- De la physique aux LLMs → J05 : ressource connexe, non-prérequis ; ne pas réexpliquer l'entropie prédictive de classes et l'information mutuelle entre modèle et prédiction.
+- Quantifier l’incertitude → J13 : renvoi applicatif seulement ; J13 conserve l'impureté des arbres.
+- De la physique aux LLMs → LLM Lab : approfondissement technique ; les pages LLM restent propriétaires des distributions de tokens, logits, softmax, NLL, cross-entropy, perplexité et décodage.
 
 ## 2. Matrice de couverture
 
@@ -33,8 +33,8 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 | Entropie statistique de Gibbs | — | — | Principal | Contexte | Comparaison | Tong / ETH Zürich / Bain |
 | Ensembles et contraintes | — | — | Principal | Contexte | Rappel | Tong / ETH Zürich |
 | Maximum d'entropie sous contrainte | — | — | Contrepoint bref | — | Comparaison | MIT OCW, chap. 8–9 |
-| Conditionnement / marginalisation | — | Rappel | — | Principal | Rappel | MIT OCW / Cover–Thomas |
-| Information mutuelle | — | Renvoi J05 | — | Principal | Rappel | MIT OCW / Cover–Thomas ; J05 #157 |
+| Conditionnement / marginalisation | — | Rappel | — | Principal | Rappel | MIT OCW, chap. 5–6 |
+| Information mutuelle | — | Renvoi J05 | — | Principal | Rappel | MIT OCW, chap. 6 ; J05 #157 |
 | Coarse-graining | Intuition de partition | — | Contexte | Principal | Rappel | Bain / Tong |
 | Deuxième principe / irréversibilité | Hors objectif | Hors objectif | Mention de frontière uniquement | Hors objectif | Limites | Tong, §1.2.1 ; ne pas prétendre le démontrer dans cette série |
 | Entropie prédictive des classes | — | Pas de duplication | — | Renvoi | Réutilisation J05 | J05 #157 |
@@ -54,7 +54,7 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 | Lire Gibbs comme une distribution sur des états physiques | Gibbs, Physique / LLM | Identifier p_i, l'ensemble et les contraintes |
 | Distinguer description statistique et thermodynamique | Gibbs, Physique / LLM | Nommer les limites des claims physiques présentés |
 | Comprendre l'effet d'un changement de description | Agrégation | Construire marginale, conditionnelle et agrégation |
-| Situer l'entropie prédictive LLM sans confusion | Physique / LLM | Identifier la variable token et la condition sur le contexte |
+| Situer l'entropie prédictive des tokens sans duplication | Physique / LLM | Identifier la variable token et la condition sur le contexte ; renvoi vers LLM Lab pour les détails techniques |
 | Détecter les analogies abusives | Physique / LLM | Justifier au moins trois rejets ou restrictions d'analogie |
 
 ## 4. Points non couverts intentionnellement
@@ -100,3 +100,36 @@ Le parcours est composé de deux entrées complémentaires puis de trois étapes
 5. **Comparer sans confondre** : les expressions mathématiques apparentées ne rendent pas identiques les objets, unités, mécanismes ou interprétations.
 
 Le parcours ne raconte pas une histoire linéaire où Shannon « découlerait » de Boltzmann. La page Shannon est une entrée autonome dans la théorie de l'information ; elle devient ensuite un outil de comparaison et d'analyse des transformations de description.
+
+
+## 9. Revue pédagogique préparatoire et spécifications visuelles — 2026-12-07
+
+La revue scientifique claim par claim est terminée ; cette section prépare la revue pédagogique globale. Les durées ci-dessous sont des estimations de conception, pas des mesures sur des articles rédigés.
+
+| Étape | Durée cible | Charge centrale | Prérequis / rôle dans le parcours |
+|---|---:|---|---|
+| Boltzmann | 8–12 min | Un modèle fini, un dénombrement, une hypothèse d'équiprobabilité | Aucun ; première entrée par le comptage |
+| Shannon | 8–12 min | Surprise, espérance, trois distributions, bits/nats | Probabilités discrètes ; entrée autonome |
+| Gibbs | 10–15 min | Entropie de Gibbs, ensemble canonique, réservoir, exemple à deux niveaux ; MaxEnt en contrepoint bref | Boltzmann recommandé, Shannon utile |
+| Agrégation | 9–13 min | Une table jointe, marginales/conditionnelles, information mutuelle, projection déterministe | Shannon et Gibbs recommandés |
+| Physique / LLM | 8–12 min | Une comparaison formelle, une matrice d'objets et de paramètres, limites | Les quatre fiches précédentes |
+
+Durée cumulée estimée : 43–64 minutes. Cette somme ne doit pas être présentée comme une durée de lecture mesurée ; chaque page reste autonome et consultable séparément.
+
+### Intention des cinq figures
+
+1. **Boltzmann** : seize configurations regroupées visuellement selon les cinq valeurs de \(k\), avec multiplicité et probabilité conditionnelle à l'équiprobabilité. Pas de flèche temporelle.
+2. **Shannon** : comparaison équilibrée/biaisée, probabilités, surprisals et entropies moyennes sur une même échelle.
+3. **Gibbs** : deux distributions à deux niveaux, \(T_0\) et \(2T_0\), avec les mêmes axes et les valeurs \(p_0,p_1\).
+4. **Agrégation** : table jointe et marginales, puis projection \(W\mapsto Y\) ; la perte est descriptive, pas thermique.
+5. **Physique / LLM** : matrice parallèle des objets, scores, distributions, paramètres, unités et interprétations ; la forme commune ne doit pas devenir un signe d'équivalence.
+
+Toutes les figures devront avoir un texte alternatif informatif, ne pas reposer uniquement sur la couleur et conserver les hypothèses dans la légende ou la note immédiatement associée.
+
+### Contrôle de charge cognitive
+
+- La fiche Gibbs est la plus dense : maintenir le calcul variationnel de Jaynes comme un contrepoint d'un paragraphe au maximum, sans dérivation détaillée.
+- La fiche Agrégation ne doit pas ajouter un second exemple après la table jointe ; la projection \(W\mapsto Y\) réutilise la même loi.
+- La fiche finale ne refait aucun calcul de logits ou de softmax : elle réutilise l'exemple LLM Lab et se concentre sur les différences d'objet et d'interprétation.
+- La fiche Shannon ne développe pas les théorèmes de codage ; ce détour n'est pas nécessaire aux objectifs du parcours.
+- La durée effective, les transitions et la couverture réelle des objectifs ne pourront être validées qu'après rédaction des cinq fiches de révision et revue du rendu public.
