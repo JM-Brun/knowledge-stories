@@ -172,3 +172,18 @@ Cet addendum actualise les statuts opérationnels sans réécrire l'état histor
 - Le manifeste du calendrier ne change pas par simple fusion d'une PR article.
 - Les ateliers restent des livrables séparés et ne bloquent pas la revue scientifique de l'article principal, sauf si leur contenu est déjà référencé comme prérequis.
 - Les validations navigateur/lecteur d'écran ne sont pas revendiquées par les builds CI.
+
+
+---
+
+## Addendum — remplacement de la PR J07 (7 décembre 2026)
+
+Le diagnostic de divergence de la [PR #407](https://github.com/JM-Brun/knowledge-stories/pull/407) a conduit à la fermer comme remplacée. Sa branche était en avance de 18 commits et en retard de 2 sur `main`, avec des modifications concurrentes du dossier d'audit. La rédaction de l'article a été reprise depuis le `main` courant dans [PR #410](https://github.com/JM-Brun/knowledge-stories/pull/410).
+
+- Le diff de #410 est limité à `calendar/days/jour-07.qmd` (267 lignes) ; aucune modification d'audit n'y est dupliquée.
+- Comparaison Git : branche en avance d'un commit, sans retard ; PR signalée mergeable.
+- Head : `181d6d72de1a20aaf13372dd2884bf5725920211`.
+- Aucun contrôle automatisé n'est encore revendiqué sur ce head. Les anciens contrôles #1612/#1614 ne couvrent pas cette reprise.
+- La PR #407 est fermée ; l'issue de suivi reste #159 et pointe désormais vers #410.
+
+La revue scientifique, le rendu Quarto et la revue visuelle/accessibilité restent à effectuer. La dépendance documentaire Wiki Knowledge #444 reste en brouillon ; aucune ingestion sémantique complète n'est revendiquée.
