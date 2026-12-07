@@ -31,7 +31,7 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 | Entropie discrète de Shannon | — | Principal | Comparaison | Utilisée | Comparaison | MIT OCW / Cover–Thomas |
 | Bits / nats | — | Principal | Comparaison d'unités | Contrôle des calculs | Comparaison | MIT OCW, chap. 1 |
 | Entropie statistique de Gibbs | — | — | Principal | Contexte | Comparaison | Tong / ETH Zürich / Bain |
-| Ensembles et contraintes | — | — | Principal | Contexte | Rappel | Tong / ETH Zürich |
+| Ensembles et contraintes | — | — | Principal | Contexte | Rappel | Tong / ETH Zürich |\n| Maximum d'entropie sous contrainte | — | — | Contrepoint bref | — | Comparaison | MIT OCW, chap. 8–9 |
 | Conditionnement / marginalisation | — | Rappel | — | Principal | Rappel | MIT OCW / Cover–Thomas |
 | Information mutuelle | — | Renvoi J05 | — | Principal | Rappel | MIT OCW / Cover–Thomas ; J05 #157 |
 | Coarse-graining | Intuition de partition | — | Contexte | Principal | Rappel | Bain / Tong |
@@ -97,7 +97,7 @@ Le parcours est composé de deux entrées complémentaires puis de trois étapes
 
 1. **Compter (Boltzmann)** : un macro-état regroupe des micro-états ; la multiplicité est un cardinal, pas encore une probabilité.
 2. **Pondérer (Shannon)** : une distribution attribue des probabilités ; l'entropie est l'espérance de la surprise, pas la surprise d'une issue.
-3. **Physique statistique (Gibbs)** : une distribution sur les états physiques permet de passer du cas équiprobable à des poids non uniformes ; l'ensemble canonique relie ces poids à un réservoir thermique.
+3. **Physique statistique (Gibbs)** : une distribution sur les états physiques permet de passer du cas équiprobable à des poids non uniformes ; l'ensemble canonique relie ces poids à un réservoir thermique. Le principe de Jaynes fournit un contrepoint inférentiel sous contraintes, sans se substituer à la justification physique.
 4. **Changer de description (agrégation)** : marginaliser ou fusionner des états modifie l'information disponible ; cette perte descriptive ne doit pas être confondue avec une dissipation physique.
 5. **Comparer sans confondre** : les expressions mathématiques apparentées ne rendent pas identiques les objets, unités, mécanismes ou interprétations.
 
