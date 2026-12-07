@@ -223,3 +223,35 @@ La revue scientifique indépendante, la relecture novice, la durée réelle, l'i
 ### Vérification du manifeste après les intégrations — 7 décembre 2026
 
 Lecture directe de `calendar/data/calendar-2026.json` : J01–J05 sont au statut `published` ; J06, J07, J08, J09 et J10 restent au statut `outline`. Les fichiers articles intégrés ou présents dans des PR ne modifient pas implicitement ce statut. Les issues individuelles #158, #159, #160 et #161 ont été synchronisées pour refléter cette distinction.
+
+
+---
+
+## Addendum — état consolidé après intégrations et déploiement (7 décembre 2026, 12:55 UTC)
+
+Ce complément remplace les statuts opérationnels antérieurs qui décrivaient encore J07 comme une PR ouverte ou un déploiement en attente. Il conserve les validations éditoriales comme étapes distinctes.
+
+### J07 — article intégré et site déployé
+
+- [PR #410](https://github.com/JM-Brun/knowledge-stories/pull/410) fusionnée à 11:53:01 UTC, merge commit `0b99647ae681975bbcb7a37170fb3b1a42dec3e6`.
+- Quality checks sur le merge commit : run #1647 réussi. Le workflow Pages #1649 sur ce commit intermédiaire a été annulé.
+- Après fusion de la PR d'audit #411, le commit consolidé `79f8ffc78573d806c73cfddb50016298643a6b5f` a été déployé : Quality checks #1648 et Pages #1650 réussis, y compris le rendu Quarto, la vérification de publication et le déploiement.
+- L'article J07 est donc présent dans le site déployé. Le manifeste `calendar/data/calendar-2026.json` conserve néanmoins J07 au statut `outline` : la journée n'est pas promue dans le calendrier.
+- Restent la revue scientifique indépendante, la relecture novice et la durée réelle, l'inspection visuelle desktop/mobile, les liens/ancres, l'accessibilité et la décision éditoriale.
+
+### Audit documentaire
+
+- [PR #411](https://github.com/JM-Brun/knowledge-stories/pull/411) fusionnée ; ce document consolidé est désormais dans `main`.
+- La PR #411 n'ajoute pas de workflow ni de nouveau mécanisme de validation. Le suivi individuel reste dans les issues #158–#161.
+
+### J08 — préparation statistique
+
+- L'ancienne [PR #409](https://github.com/JM-Brun/knowledge-stories/pull/409) est fermée comme remplacée.
+- [PR #412](https://github.com/JM-Brun/knowledge-stories/pull/412) reprend le squelette depuis le `main` courant ; son diff est limité à `editorial/calendar-2026/skeletons/jour-08.md`, la branche est en avance de deux commits et sans retard.
+- Vérification des localisateurs : Casella–Berger §7.2.2, §8.2.1, §8.3.4 et §8.5.2 ; Wasserman §9.3, §10.2, §10.6 et exercice 15 du chapitre 10 (p. 173). §8.5.2 de Casella–Berger concerne le rapport de vraisemblance comme évidence entre deux hypothèses simples ; ne pas lui faire porter une interprétation générale des hypothèses composites.
+- La convention bilatérale R est désormais documentée à partir du code source officiel : `binom.test` expose en R-devel `two.sided.method = c("minlike", "central")`, avec `minlike` par défaut. Pour (p_0=0{,}5), les deux conventions coïncident dans 7/10 et 70/100 ; ce n'est pas général pour (p_0\ne0{,}5). La version et la méthode devront être indiquées dans l'article.
+- Le squelette reste un dossier de préparation ; les sources intégrales et la correspondance claim → localisateur sont à finaliser avant rédaction. Le manifeste conserve J08 au statut `outline`.
+
+### Statuts du manifeste vérifiés
+
+J01–J05 : `published`. J06–J10 : `outline`. La fusion des articles et le déploiement technique ne modifient pas ces statuts.
