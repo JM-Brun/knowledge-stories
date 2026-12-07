@@ -30,8 +30,8 @@ Le lecteur peut identifier l'objet de chaque entropie, expliquer le lien formel 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
 |---|---|---|
-| Pour une même distribution discrète, l'entropie de Gibbs est (k_B) fois l'entropie de Shannon en nats | Vérifié par les définitions | Tong, §1.3.3 ; Bain, §2.2 et §3 ; même distribution et même support requis |
-| Boltzmann comme cas équiprobable de Gibbs | Vérifié algébriquement | (p_i=1/\Omega\Rightarrow -k_B\sum_i p_i\ln p_i=k_B\ln\Omega) ; Tong, §1.3.3 ; Bain, §2.2 |
+| Pour une même distribution discrète, l'entropie de Gibbs est \(k_B\) fois l'entropie de Shannon en nats | Vérifié par les définitions | Tong, §1.3.3 ; Bain, §2.2 et §3 ; même distribution et même support requis |
+| Boltzmann comme cas équiprobable de Gibbs | Vérifié algébriquement | Pour Ω états équiprobables, l'entropie de Gibbs vaut −k_B × Ω × (1/Ω) × ln(1/Ω) = k_B ln Ω ; Tong, §1.3.3 ; Bain, §2.2 |
 | Entropie prédictive LLM = entropie d'une distribution conditionnelle sur les tokens pour un préfixe fixé | Vérifié dans LLM Lab | [Entropie prédictive](https://jm-brun.github.io/llm-lab/fr/entropy.html), source `site/fr/entropy.qmd` |
 | Température de sampling = division des logits par un paramètre positif avant softmax | Vérifié dans LLM Lab | [Stratégies avancées de décodage, § Température](https://jm-brun.github.io/llm-lab/fr/decoding-strategies.html#temperature), source `site/fr/decoding-strategies.qmd` ; [Probabilités de sortie](https://jm-brun.github.io/llm-lab/fr/probabilites.html) |
 | Température LLM et température thermodynamique ont un rôle formel apparenté sans être identiques | Vérifié par comparaison des expressions | Même opérateur softmax appliqué à des scores différents ; les arguments sont sans dimension, mais les paramètres et leurs unités/interprétations ne sont pas identifiés |
