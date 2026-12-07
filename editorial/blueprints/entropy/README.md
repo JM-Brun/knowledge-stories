@@ -31,7 +31,8 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 | Entropie discrète de Shannon | — | Principal | Comparaison | Utilisée | Comparaison | MIT OCW / Cover–Thomas |
 | Bits / nats | — | Principal | Comparaison d'unités | Contrôle des calculs | Comparaison | MIT OCW, chap. 1 |
 | Entropie statistique de Gibbs | — | — | Principal | Contexte | Comparaison | Tong / ETH Zürich / Bain |
-| Ensembles et contraintes | — | — | Principal | Contexte | Rappel | Tong / ETH Zürich |\n| Maximum d'entropie sous contrainte | — | — | Contrepoint bref | — | Comparaison | MIT OCW, chap. 8–9 |
+| Ensembles et contraintes | — | — | Principal | Contexte | Rappel | Tong / ETH Zürich |
+| Maximum d'entropie sous contrainte | — | — | Contrepoint bref | — | Comparaison | MIT OCW, chap. 8–9 |
 | Conditionnement / marginalisation | — | Rappel | — | Principal | Rappel | MIT OCW / Cover–Thomas |
 | Information mutuelle | — | Renvoi J05 | — | Principal | Rappel | MIT OCW / Cover–Thomas ; J05 #157 |
 | Coarse-graining | Intuition de partition | — | Contexte | Principal | Rappel | Bain / Tong |
