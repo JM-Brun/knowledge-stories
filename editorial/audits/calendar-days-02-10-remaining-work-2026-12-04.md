@@ -192,3 +192,10 @@ La revue scientifique, le rendu Quarto et la revue visuelle/accessibilité reste
 ### Correction de statut J09 après fusion — 7 décembre 2026
 
 La [PR #406](https://github.com/JM-Brun/knowledge-stories/pull/406) est fusionnée (merge commit `3d8c03281ab15328675db1308ea51c85fc3d75d1`) et `calendar/days/jour-09.qmd` est intégré à `main`. La Quality checks du merge commit est réussie ; le workflow Pages déclenché sur le push est annulé, donc aucun déploiement réussi n'est revendiqué à partir de ce run. Les validations scientifique indépendante, novice, durée réelle, rendu visuel, accessibilité, atelier et décision humaine restent ouvertes. Le manifeste ne doit pas être promu sur la seule base de la fusion.
+
+
+### Contrôles de la reprise J07 — 7 décembre 2026
+
+Sur le head `bc76d7e9c0a91a2fca03a4686177943400c47def` de la [PR #410](https://github.com/JM-Brun/knowledge-stories/pull/410), Quality checks (run #1634) et le build Quarto / publication sur événement PR (run #1636) sont réussis. Le run Pages est un build de pull request et ne constitue pas un déploiement public. La reproduction indépendante du jeu numérique confirme les coefficients, corrélations, RSS et l'égalité des prédictions à environ `1.6e-13) près.
+
+La PR #410 est mergeable. Restent la revue scientifique indépendante, la relecture novice et la durée réelle, l'inspection visuelle desktop/mobile, la vérification des liens/ancres et l'accessibilité. Ne pas promouvoir le statut du manifeste sur la seule base des contrôles automatisés.
