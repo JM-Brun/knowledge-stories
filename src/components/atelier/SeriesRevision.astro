@@ -90,7 +90,7 @@ const steps = series.steps;
 
   {series.relatedResources && series.relatedResources.length > 0 && (
     <section class="related-resources" aria-labelledby="related-resources-title">
-      <h2 id="related-resources-title">Réutiliser les ressources existantes</h2>
+      <h2 id="related-resources-title">Références et ressources</h2>
       <ul>{series.relatedResources.map((resource) => <li><a href={resource.url}>{resource.title}</a><span>{resource.role}</span></li>)}</ul>
     </section>
   )}

@@ -104,7 +104,7 @@ Le parcours ne raconte pas une histoire linéaire où Shannon « découlerait »
 
 ## 9. Revue pédagogique préparatoire et spécifications visuelles — 2026-12-07
 
-La revue scientifique claim par claim est terminée ; cette section prépare la revue pédagogique globale. Les durées ci-dessous sont des estimations de conception, pas des mesures sur des articles rédigés.
+La revue scientifique claim par claim est terminée ; cette section prépare la revue pédagogique globale. Les durées ci-dessous sont des cibles estimées pour les futurs articles développés, pas pour les fiches de révision ni des mesures sur des textes déjà rédigés.
 
 | Étape | Durée cible | Charge centrale | Prérequis / rôle dans le parcours |
 |---|---:|---|---|
@@ -117,6 +117,8 @@ La revue scientifique claim par claim est terminée ; cette section prépare la 
 Durée cumulée estimée : 43–64 minutes. Cette somme ne doit pas être présentée comme une durée de lecture mesurée ; chaque page reste autonome et consultable séparément.
 
 ### Intention des cinq figures
+
+Ces briefs visuels concernent d'abord les futurs articles. Une version simplifiée ne sera reprise dans la vue de révision que si elle apporte une aide réelle à la compréhension.
 
 1. **Boltzmann** : seize configurations regroupées visuellement selon les cinq valeurs de \(k\), avec multiplicité et probabilité conditionnelle à l'équiprobabilité. Pas de flèche temporelle.
 2. **Shannon** : comparaison équilibrée/biaisée, probabilités, surprisals et entropies moyennes sur une même échelle.
@@ -133,3 +135,18 @@ Toutes les figures devront avoir un texte alternatif informatif, ne pas reposer 
 - La fiche finale ne refait aucun calcul de logits ou de softmax : elle réutilise l'exemple LLM Lab et se concentre sur les différences d'objet et d'interprétation.
 - La fiche Shannon ne développe pas les théorèmes de codage ; ce détour n'est pas nécessaire aux objectifs du parcours.
 - La durée effective, les transitions et la couverture réelle des objectifs ne pourront être validées qu'après rédaction des cinq fiches de révision et revue du rendu public.
+
+
+## 10. Implémentation de la vue de révision — état du dépôt
+
+Le dépôt possède déjà une vue de révision de travail dans l'Atelier :
+- `src/data/entropy-series.ts` contient les données de révision des cinq fiches, leurs dépendances et leurs ressources ;
+- `src/components/atelier/SeriesRevision.astro` assure le rendu générique ;
+- `src/pages/atelier/entropie.astro` rend le parcours et les cinq fiches ;
+- `src/pages/atelier/entropie-synthese.astro` rend la synthèse transversale.
+
+Ces deux routes Atelier restent explicitement `noindex` : ce sont des surfaces de revue, pas la publication publique finale. La donnée `entropy-series.ts` est la source de contenu de cette vue ; ne pas créer un second YAML/JSON ou un autre registre parallèle. Les StoryBlueprints restent les spécifications de conception et de preuve ; les données de révision en sont la transposition pédagogique.
+
+Après validation globale, la route publique dédiée devra réutiliser cette donnée et le composant existant autant que possible. Ne pas indexer ni publier la vue finale avant l'acceptation explicite du parcours.
+
+**État au 2026-12-07 :** la donnée et la synthèse de travail viennent d'être synchronisées avec les blueprints revus. Il reste à contrôler le rendu Astro, les ancres, les liens, l'accessibilité mobile et les figures avant toute publication.
