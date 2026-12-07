@@ -153,7 +153,7 @@ export const entropySeries = {
       relations: [
         ["Surprise", "I(x) = −log₂ p(x), en bits."],
         ["Entropie", "H(X) = −Σₓ p(x) log₂ p(x), en bits."],
-        ["Maximum uniforme", "Sur un support fini de taille n, H(X) ≤ log₂ n ; l’égalité vaut pour la loi uniforme."],
+        ["Maximum uniforme", "D_KL(p || u) = log₂ n − H(X) ≥ 0 ; sur un support fini de taille n, l’égalité H(X) = log₂ n vaut pour la loi uniforme u."],
         ["Variable déterministe", "Si une issue a probabilité 1, alors H(X) = 0."]
       ],
       example:
@@ -229,7 +229,7 @@ export const entropySeries = {
       ],
       relations: [
         ["Règle de chaîne", "H(X,Y) = H(Y) + H(X|Y)."],
-        ["Information mutuelle", "I(X;Y) = H(X) − H(X|Y) = D_KL(P_XY || P_X P_Y) ≥ 0."],
+        ["Information mutuelle", "I(X;Y) = H(X) − H(X|Y) = D_KL(P_XY || P_X P_Y) ≥ 0, en bits si log₂ est utilisé."],
         ["Projection déterministe", "Si W = (X,Y) et que seule Y est conservée, H(W) = H(Y) + H(W|Y) ; H(W|Y) quantifie les distinctions restantes sur X."]
       ],
       example:
