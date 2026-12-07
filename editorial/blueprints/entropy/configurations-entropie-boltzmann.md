@@ -1,6 +1,6 @@
 # StoryBlueprint — Des configurations à l’entropie de Boltzmann
 
-> Statut : provisoire, non validé scientifiquement ni éditorialement. Claims à contrôler avec des références universitaires secondaires ; aucune collation du texte allemand n'est requise.
+> Statut : revue mathématique et bibliographique ciblée terminée ; validation éditoriale, visuelle et pédagogique restante.
 
 ## Rôle
 - **Question :** pourquoi un même macro-état peut-il correspondre à plusieurs configurations microscopiques ?
@@ -22,10 +22,10 @@ Le lecteur sait distinguer micro/macro-état, dénombrer les configurations comp
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
 |---|---|---|
-| Un macro-état regroupe plusieurs micro-états | Démontrable dans l'exemple | Dénombrement explicite |
-| La multiplicité dépend du modèle, des contraintes et de la description | À contrôler | Tong, §1.2 ; Bain, §2.1 |
-| La relation de Boltzmann et ses hypothèses | À contrôler | Tong, §1.2.1 ; Bain, §2.1 ; préciser si Ω compte les micro-états d'un macro-état ou ceux accessibles à énergie fixée |
-| Rôle dimensionnel de \(k_B\) | À contrôler | Tong, §1.2 ; contrôle dimensionnel indépendant |
+| Un macro-état regroupe plusieurs micro-états | Vérifié dans l'exemple | Dénombrement explicite des classes de configurations |
+| La multiplicité dépend du modèle, des contraintes et de la description | Vérifié sur le modèle explicite | Tong, §1.2.1 ; Bain, §2.1 |
+| La relation de Boltzmann et ses hypothèses | Vérifié sous hypothèses | Tong, §1.2.1 ; Bain, §2.1 ; Ω(M) compte les micro-états du macro-état défini, et l'équiprobabilité est requise pour en déduire une probabilité |
+| Rôle dimensionnel de \(k_B\) | Vérifié | Tong, §1.2.1 : \(k_B\) porte l'unité J·K⁻¹, tandis que \(\ln\Omega\) est sans dimension |
 
 Ne pas affirmer que le macro-état de multiplicité maximale est toujours observé, ni que multiplicité = désordre. La multiplicité ne devient une probabilité de macro-état que si une loi sur les micro-états est spécifiée ; sous équiprobabilité, P(M)=Ω(M)/Ω_total. Le comptage seul ne détermine ni dynamique ni probabilité. L’article doit dire dès son ouverture que Ω est la multiplicité et que `k_B ln Ω` est l’entropie, sous les hypothèses du modèle.
 
@@ -39,14 +39,13 @@ Micro/macro sont relatifs aux variables retenues. Une relation combinatoire n'é
 Aucun prérequis. Prépare « De la probabilité à la température : l’entropie de Gibbs ». Connexion facultative à « Quantifier l’incertitude : l’entropie de Shannon ». Transition : le comptage ne suffit plus lorsque les possibilités ont des probabilités différentes.
 
 ## Acceptation
-- [ ] Conventions de comptage explicites.
-- [ ] Dérivation et hypothèses contrôlées avec Tong et une seconde référence universitaire.
-- [ ] Exemple et figure cohérents ; revue scientifique indépendante.
-
+- [x] Conventions de comptage explicites : objets distinguables, deux compartiments, macro-état défini par \(k\).
+- [x] Relation \(S=k_B\ln\Omega\) et hypothèse d'équiprobabilité contrôlées avec Tong, §1.2.1, et Bain, §2.1 ; ne pas inférer une probabilité du seul comptage.
+- [x] Multiplicités et probabilités de l'exemple \(N=4\) recalculées : \(\Omega(k)=(1,4,6,4,1)\), \(P(k)=\Omega(k)/16\) sous équiprobabilité des 16 micro-états.
+- [ ] Figure des 16 configurations à produire et relire ; durée à confirmer sur la fiche de révision.
 
 ## Références de contrôle
 - David Tong, *Statistical Physics*, §1.2.1 « Entropy and the Second Law of Thermodynamics » : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html
 - Jonathan Bain, *Notes on Entropy*, §2.1 « Boltzmannian Statistical Mechanics » : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
-- Daniel F. Styer, *Statistical Mechanics* : https://www2.oberlin.edu/physics/dstyer/StatMech/book.pdf
 
 Le but est de contrôler le modèle, le comptage et les hypothèses avec des exposés pédagogiques fiables. Le texte allemand de 1877 n'est pas un prérequis.

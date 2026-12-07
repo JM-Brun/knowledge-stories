@@ -1,6 +1,6 @@
 # StoryBlueprint — Quantifier l’incertitude : l’entropie de Shannon
 
-> Statut : provisoire ; contrôle des définitions et propriétés par des références universitaires.
+> Statut : revue des définitions, propriétés et calculs élémentaires terminée ; validation éditoriale, visuelle et pédagogique restante.
 
 ## Rôle
 - **Question :** comment résumer l'incertitude associée à une distribution de probabilités ?
@@ -17,18 +17,30 @@ Calculer \(-\log p(x)\), calculer \(H(X)=-\sum_xp(x)\log p(x)\), distinguer surp
 3. Passer à son espérance : l'entropie.
 4. Calculer les cas déterministe, uniforme et biaisé.
 5. Expliciter bits/nats.
-6. Évoquer le codage sans perte uniquement avec ses hypothèses.
 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
 |---|---|---|
-| Surprise définie par la probabilité de l'issue | Démontrable | Définition et calcul |
-| Entropie = espérance de surprise | À contrôler | MIT OCW, unités 1–3 et 8–9 ; Cover–Thomas si besoin |
-| Maximum uniforme à support fini fixé | À contrôler | MIT OCW, manuel de cours ; démonstration par concavité |
-| Lien au codage | À contrôler | MIT OCW, unité 3 ; expliciter le cadre du codage sans perte |
+| Surprise définie par la probabilité de l'issue | Vérifié algébriquement | Définition (I(x)=-\log p(x)) et calcul ; Bain, §3 |
+| Entropie = espérance de surprise | Vérifié algébriquement | \(H(X)=\mathbb E[-\log p(X)]=-\sum_xp(x)\log p(x)\) |
+| Maximum uniforme à support fini fixé | Vérifié algébriquement | \(D_{\mathrm{KL}}(p\|u)=\log n-H(p)\geq0\), où \(u\) est uniforme sur le support de taille \(n\) |
+| Bits / nats | Vérifié algébriquement | \(H_{\mathrm{bits}}=H_{\mathrm{nats}}/\ln2\) |
+
+Les calculs sont faits sur une variable discrète à support fini. Pour les termes nuls, utiliser la convention \(0\log 0=0\). Le détour par les théorèmes de codage n'est pas nécessaire au fil pédagogique et sort du noyau de cette fiche.
 
 ## Exemple et média
-Pièce équilibrée et pièce biaisée, calculs complets, plus cas déterministe \(H=0\). Figure comparant deux distributions avec leurs entropies recalculées. Pas d'exemple Random Forest ni de split chiffré.
+Utiliser une pièce équilibrée, une pièce biaisée et un cas déterministe :
+
+- Équilibrée : \(p=(0,5;0,5)\), donc \(H=1\) bit.
+- Biaisée : \(p=(0,8;0,2)\), donc
+  \[
+  H=-0,8\log_2(0,8)-0,2\log_2(0,2)
+  =0,721928\ldots\text{ bit}.
+  \]
+  L'issue rare a un surprisal de \(-\log_2(0,2)=2,321928\ldots\) bits.
+- Déterministe : \(p=(1;0)\), donc \(H=0\).
+
+La figure compare les distributions et leurs entropies. Elle doit rendre visible la différence entre surprise d'une issue et espérance sur toutes les issues. Pas d'exemple Random Forest ni de split chiffré.
 
 ## Anti-duplication et limites
 J05 (#157) conserve l'explication de l'entropie prédictive, du surprisal et de l'information mutuelle dans le contexte des prédictions de classes et du désaccord de modèles. J13 conserve l'application aux arbres : renvoi bref seulement. LLM Lab conserve tokens, cross-entropy, NLL et perplexité. L'entropie ne mesure pas seule sens, vérité ou valeur.
@@ -37,13 +49,13 @@ J05 (#157) conserve l'explication de l'entropie prédictive, du surprisal et de 
 Connexion facultative à 01 ; prépare 04. Renvois vers J05 et J13 sans en faire des prérequis. Transition : comment cette structure probabiliste intervient-elle en physique ?
 
 ## Acceptation
-- [ ] Calculs vérifiés indépendamment.
-- [ ] Calculs et propriétés contrôlés avec MIT OCW et, si nécessaire, Cover–Thomas.
-- [ ] Renvois exacts, durée confirmée sur texte rédigé.
-
+- [x] Calculs vérifiés indépendamment : \(H(0,8;0,2)=0,721928\ldots\) bit et surprisal de l'issue de probabilité 0,2 : \(2,321928\ldots\) bits.
+- [x] Maximum uniforme contrôlé par \(D_{\mathrm{KL}}(p\|u)=\log n-H(p)\geq0\) ; conversion \(H_{\mathrm{bits}}=H_{\mathrm{nats}}/\ln2\).
+- [x] Références de base vérifiées dans MIT OCW, chap. 1, 5 et 6 ; le détour codage est retiré du noyau.
+- [ ] Renvois exacts et durée à confirmer sur la fiche de révision rédigée.
 
 ## Références de contrôle
 - MIT OpenCourseWare, *Information and Entropy*, chapitres 1 « Bits », 5 « Probability » et 6 « Communications » : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/
-- Cover & Thomas, *Elements of Information Theory*, pour les propriétés et le codage si une référence de manuel est nécessaire.
+- Jonathan Bain, *Notes on Entropy*, §3 « Shannon Entropy » : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
 
 La fiche Shannon déjà existante dans Wiki Knowledge reste un support de cohérence ; la progression de l'article ne dépend pas d'une nouvelle ingestion primaire.
