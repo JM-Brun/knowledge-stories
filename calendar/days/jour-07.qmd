@@ -257,11 +257,11 @@ Les deux ouvrages sont complémentaires : le premier donne une entrée pédagogi
 ## Connexions utiles
 
 - [Jour 3 — Quatre jeux, une même droite](jour-03.html) : les résumés et les ajustements peuvent masquer des structures différentes.
-- Jour 6 — Paradoxe de Simpson : une association conditionnelle et une comparaison agrégée ne répondent pas à la même question. L'article correspondant est intégré au dépôt ; sa validation éditoriale reste distincte.
+- [Jour 6 — Paradoxe de Simpson](jour-06.html) : une association conditionnelle et une comparaison agrégée ne répondent pas à la même question. L'article correspondant est intégré au dépôt ; sa validation éditoriale reste distincte.
 - La régularisation sera abordée dans une journée ultérieure : elle stabilise parfois une solution, au prix d'un choix supplémentaire sur la pénalisation.
 
 <nav class="day-nav" aria-label="Navigation du calendrier">
-<span>Jour 6 · Paradoxe de Simpson</span>
+<a href="jour-06.html">← Jour 06 · Paradoxe de Simpson</a>
 <a href="../index.html">Le calendrier complet</a>
-<span>Suite du calendrier</span>
+<span>Jour 08 · En préparation</span>
 </nav>
