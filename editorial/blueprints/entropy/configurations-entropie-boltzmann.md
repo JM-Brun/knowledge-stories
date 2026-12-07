@@ -1,6 +1,6 @@
 # StoryBlueprint — Des configurations à l’entropie de Boltzmann
 
-> Statut : provisoire, non validé scientifiquement ni éditorialement. Claims physiques bloqués par Wiki Knowledge #321.
+> Statut : provisoire, non validé scientifiquement ni éditorialement. Claims à contrôler avec des références universitaires secondaires ; aucune collation du texte allemand n'est requise.
 
 ## Rôle
 - **Question :** pourquoi un même macro-état peut-il correspondre à plusieurs configurations microscopiques ?
@@ -23,8 +23,8 @@ Le lecteur sait distinguer micro/macro-état, dénombrer les configurations comp
 | Claim | Statut | Preuve requise |
 |---|---|---|
 | Un macro-état regroupe plusieurs micro-états | Démontrable dans l'exemple | Dénombrement explicite |
-| La multiplicité dépend du modèle, des contraintes et de la description | À sourcer | Source de mécanique statistique |
-| La relation de Boltzmann et ses hypothèses | **Bloqué #321** | Source primaire/ouvrage, extrait localisé |
+| La multiplicité dépend du modèle, des contraintes et de la description | À contrôler | Tong, §1.2 ; Bain, §2.1 |
+| La relation de Boltzmann et ses hypothèses | À contrôler | Tong, §1.2 ; Bain, §2.1 ; vérifier la convention de Ω |
 | Rôle dimensionnel de \(k_B\) | **Bloqué #321** | Source physique et contrôle d'unités |
 
 Ne pas affirmer que le macro-état de multiplicité maximale est toujours observé, ni que multiplicité = désordre. Le comptage seul ne détermine ni dynamique ni probabilité. L’article doit dire dès son ouverture que Ω est la multiplicité et que `k_B ln Ω` est l’entropie, sous les hypothèses du modèle.
@@ -40,5 +40,6 @@ Aucun prérequis. Prépare « De la probabilité à la température : l’entrop
 
 ## Acceptation
 - [ ] Conventions de comptage explicites.
-- [ ] Dérivation et hypothèses de Boltzmann validées par #321.
+- [ ] Dérivation et hypothèses contrôlées avec Tong et une seconde référence universitaire.
 - [ ] Exemple et figure cohérents ; revue scientifique indépendante.
+\n\n## Références de contrôle\n- David Tong, *Statistical Physics*, §§1.1–1.2 : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/\n- Jonathan Bain, *Notes on Entropy*, §2.1 : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf\n- Daniel F. Styer, *Statistical Mechanics* : https://isis2.oberlin.edu/physics/dstyer/StatMech/book.pdf\n\nLe but est de contrôler le modèle, le comptage et les hypothèses avec des exposés pédagogiques fiables. Le texte allemand de 1877 n'est pas un prérequis.\n
