@@ -25,7 +25,7 @@ Le lecteur sait distinguer micro/macro-état, dénombrer les configurations comp
 | Un macro-état regroupe plusieurs micro-états | Démontrable dans l'exemple | Dénombrement explicite |
 | La multiplicité dépend du modèle, des contraintes et de la description | À contrôler | Tong, §1.2 ; Bain, §2.1 |
 | La relation de Boltzmann et ses hypothèses | À contrôler | Tong, §1.2 ; Bain, §2.1 ; vérifier la convention de Ω |
-| Rôle dimensionnel de \(k_B\) | **Bloqué #321** | Source physique et contrôle d'unités |
+| Rôle dimensionnel de \(k_B\) | À contrôler | Tong, §1.2 ; contrôle dimensionnel indépendant |
 
 Ne pas affirmer que le macro-état de multiplicité maximale est toujours observé, ni que multiplicité = désordre. Le comptage seul ne détermine ni dynamique ni probabilité. L’article doit dire dès son ouverture que Ω est la multiplicité et que `k_B ln Ω` est l’entropie, sous les hypothèses du modèle.
 
