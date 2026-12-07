@@ -26,11 +26,11 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 |---|---:|---:|---:|---:|---:|---|
 | Micro-état / macro-état | Principal | — | Réemploi | Réemploi | Rappel | références universitaires secondaires |
 | Multiplicité / dénombrement | Principal | — | Réemploi | — | Rappel | références secondaires |
-| Relation de Boltzmann | Principal, sous hypothèses | — | Dérivation du cas équiprobable | — | Synthèse | Wiki #321 |
+| Relation de Boltzmann | Principal, sous hypothèses | — | Dérivation du cas équiprobable | — | Synthèse | Tong / Bain |
 | Surprise d'une issue | — | Principal | — | Rappel | Rappel | MIT OCW / Cover–Thomas |
-| Entropie discrète de Shannon | — | Principal | Comparaison | Utilisée | Comparaison | Shannon / Wiki #321 |
-| Bits / nats | — | Principal | Comparaison d'unités | Contrôle des calculs | Comparaison | Wiki #321 |
-| Entropie statistique de Gibbs | — | — | Principal | Contexte | Comparaison | Jaynes / Wiki #321 |
+| Entropie discrète de Shannon | — | Principal | Comparaison | Utilisée | Comparaison | MIT OCW / Cover–Thomas |
+| Bits / nats | — | Principal | Comparaison d'unités | Contrôle des calculs | Comparaison | Tong / ETH Zürich |
+| Entropie statistique de Gibbs | — | — | Principal | Contexte | Comparaison | Tong / ETH Zürich / Bain |
 | Ensembles et contraintes | — | — | Principal | Contexte | Rappel | Wiki #321 |
 | Conditionnement / marginalisation | — | Rappel | — | Principal | Rappel | Wiki #321 |
 | Information mutuelle | — | Renvoi J05 | — | Principal | Rappel | MIT OCW / Cover–Thomas ; J05 #157 |
