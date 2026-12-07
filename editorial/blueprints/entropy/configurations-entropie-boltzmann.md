@@ -1,6 +1,6 @@
 # StoryBlueprint — Des configurations à l’entropie de Boltzmann
 
-> Statut : provisoire, non validé scientifiquement ni éditorialement. Claims à contrôler avec des références universitaires secondaires ; aucune collation du texte allemand n'est requise.
+> Statut : revue mathématique et bibliographique ciblée terminée ; validation éditoriale, visuelle et pédagogique restante.
 
 ## Rôle
 - **Question :** pourquoi un même macro-état peut-il correspondre à plusieurs configurations microscopiques ?
@@ -22,7 +22,7 @@ Le lecteur sait distinguer micro/macro-état, dénombrer les configurations comp
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
 |---|---|---|
-| Un macro-état regroupe plusieurs micro-états | Démontrable dans l'exemple | Dénombrement explicite |
+| Un macro-état regroupe plusieurs micro-états | Vérifié dans l'exemple | Dénombrement explicite des classes de configurations |
 | La multiplicité dépend du modèle, des contraintes et de la description | Vérifié sur le modèle explicite | Tong, §1.2.1 ; Bain, §2.1 |
 | La relation de Boltzmann et ses hypothèses | Vérifié sous hypothèses | Tong, §1.2.1 ; Bain, §2.1 ; Ω(M) compte les micro-états du macro-état défini, et l'équiprobabilité est requise pour en déduire une probabilité |
 | Rôle dimensionnel de \(k_B\) | Vérifié | Tong, §1.2.1 : \(k_B\) porte l'unité J·K⁻¹, tandis que \(\ln\Omega\) est sans dimension |
@@ -44,10 +44,8 @@ Aucun prérequis. Prépare « De la probabilité à la température : l’entrop
 - [x] Multiplicités et probabilités de l'exemple \(N=4\) recalculées : \(\Omega(k)=(1,4,6,4,1)\), \(P(k)=\Omega(k)/16\) sous équiprobabilité des 16 micro-états.
 - [ ] Figure des 16 configurations à produire et relire ; durée à confirmer sur la fiche de révision.
 
-
 ## Références de contrôle
 - David Tong, *Statistical Physics*, §1.2.1 « Entropy and the Second Law of Thermodynamics » : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html
 - Jonathan Bain, *Notes on Entropy*, §2.1 « Boltzmannian Statistical Mechanics » : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
-- Daniel F. Styer, *Statistical Mechanics* : https://www2.oberlin.edu/physics/dstyer/StatMech/book.pdf
 
 Le but est de contrôler le modèle, le comptage et les hypothèses avec des exposés pédagogiques fiables. Le texte allemand de 1877 n'est pas un prérequis.
