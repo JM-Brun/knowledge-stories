@@ -4,7 +4,7 @@
 
 ## Rôle
 - **Question :** comment résumer l'incertitude associée à une distribution de probabilités ?
-- **Promesse :** distinguer surprise réalisée et entropie moyenne ; calculer l'entropie d'une variable discrète en bits ou en nats.
+- **Promesse :** distinguer surprise réalisée et entropie moyenne ; calculer l'entropie d'une variable discrète en bits ou en nats, sans confondre incertitude moyenne et valeur d'une issue.
 - **Public :** probabilités discrètes et logarithmes.
 - **Durée :** 8–12 min. Entrée autonome, indépendante de « Des configurations à l’entropie de Boltzmann ».
 
@@ -40,4 +40,10 @@ Connexion facultative à 01 ; prépare 04. Renvois vers J05 et J13 sans en faire
 - [ ] Calculs vérifiés indépendamment.
 - [ ] Calculs et propriétés contrôlés avec MIT OCW et, si nécessaire, Cover–Thomas.
 - [ ] Renvois exacts, durée confirmée sur texte rédigé.
-\n\n## Références de contrôle\n- MIT OpenCourseWare, *Information and Entropy*, unités 1–3 et 8–9 : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/\n- Cover & Thomas, *Elements of Information Theory*, pour les propriétés et le codage si une référence de manuel est nécessaire.\n\nLa fiche Shannon déjà existante dans Wiki Knowledge reste un support de cohérence ; la progression de l'article ne dépend pas d'une nouvelle ingestion primaire.\n
+
+
+## Références de contrôle
+- MIT OpenCourseWare, *Information and Entropy*, chapitres 1 « Bits », 5 « Probability » et 6 « Communications » : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/
+- Cover & Thomas, *Elements of Information Theory*, pour les propriétés et le codage si une référence de manuel est nécessaire.
+
+La fiche Shannon déjà existante dans Wiki Knowledge reste un support de cohérence ; la progression de l'article ne dépend pas d'une nouvelle ingestion primaire.
