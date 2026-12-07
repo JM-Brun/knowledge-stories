@@ -125,3 +125,50 @@ L'ordre de traitement proposé dans cet audit est une recommandation éditoriale
 - Il ne remplace pas les audits détaillés J02–J05 et J08–J10.
 - Il ne valide aucun rendu navigateur, responsive, lecteur d'écran ou déploiement.
 - Il ne demande pas de nouvelle infrastructure, de workflow ou de registre : le suivi reste dans les dossiers éditoriaux existants.
+
+
+---
+
+## Addendum — synchronisation des états GitHub (7 décembre 2026)
+
+Cet addendum actualise les statuts opérationnels sans réécrire l'état historique consigné le 4 décembre. Les tableaux et priorités précédents décrivent la situation à leur date ; les informations ci-dessous les remplacent pour le pilotage courant.
+
+### J06 — paradoxe de Simpson
+
+- [PR #405](https://github.com/JM-Brun/knowledge-stories/pull/405) fusionnée dans `main` le 7 décembre, merge commit `aaad21aae1d048f1041c57409b307ce1ba72a198`.
+- Source intégrée : `calendar/days/jour-06.qmd`, blob `bd1948e5ac9bb2e8be696fe76f3332af4f28d6d0`.
+- Quality checks et workflow de publication réussis sur le merge commit ; le déploiement Pages est donc passé par le pipeline avec succès.
+- Cela ne constitue pas une revue visuelle, une validation d'accessibilité ni une décision éditoriale.
+- Le manifeste et la page calendrier doivent rester au statut non publié tant que la décision éditoriale n'a pas été prise.
+- Reste : revue scientifique indépendante du raisonnement causal, relecture novice et durée réelle, inspection navigateur desktop/mobile, clavier et lecteur d'écran, atelier séparé, puis décision humaine.
+
+### J07 — multicolinéarité
+
+- La première version autonome est dans [PR #407](https://github.com/JM-Brun/knowledge-stories/pull/407), désormais ouverte en revue (non brouillon).
+- Head observé : `cc0d5aab47fec855a4f50fa2954c7d0e4495527c`. GitHub signalait la PR non mergeable lors de la synchronisation.
+- Les contrôles verts historiques ne couvrent pas ce head ; les runs postérieurs ont été ignorés ou annulés. Aucune CI verte ne doit être revendiquée pour la version courante.
+- Le diagnostic VIF a été précisé : régression auxiliaire avec constante, distinction inflation de variance / écart-type, hypothèses usuelles et absence de seuil universel.
+- Reste : diagnostiquer la non-mergeabilité, vérifier les dépendances documentaires Wiki Knowledge et les sources, relancer les contrôles sur le head final, puis revue scientifique, novice, visuelle et accessibilité.
+
+### J09 — fonctions de perte
+
+- La première version autonome est dans [PR #406](https://github.com/JM-Brun/knowledge-stories/pull/406), ouverte en revue et mergeable lors de la synchronisation.
+- Head observé : `e8afd775eb5053deb8592d87f4d0c2a9b16bc69a`.
+- Tests, `npm run check`, build applicatif, rendu Quarto et vérifications de publication réussis sur ce head ; le déploiement Pages est ignoré sur l'événement PR.
+- Les calculs et les localisateurs Gneiting (2011) et Koenker–Bassett (1978) sont documentés.
+- Reste : revue scientifique indépendante du lien entre coûts et quantile, relecture novice et durée réelle, revue visuelle desktop/mobile, accessibilité, atelier séparé et décision humaine.
+
+### Ordre de travail révisé
+
+1. **J06** : terminer la validation de la version intégrée ; ne pas confondre succès du pipeline et validation de contenu.
+2. **J09** : effectuer la revue scientifique indépendante ; les contrôles techniques du head courant sont déjà disponibles.
+3. **J07** : résoudre la non-mergeabilité et rétablir une validation CI sur le head courant avant toute fusion.
+4. **J08** : reprendre le dossier existant seulement après clarification des sources et conventions statistiques ; ne pas créer un second squelette.
+5. **J02–J05** : conserver les corrections ciblées et les validations encore ouvertes ; ne pas relancer une réécriture générale.
+
+### Règles de synchronisation
+
+- Les issues #158, #159 et #161 restent les suivis individuels des J06, J07 et J09.
+- Le manifeste du calendrier ne change pas par simple fusion d'une PR article.
+- Les ateliers restent des livrables séparés et ne bloquent pas la revue scientifique de l'article principal, sauf si leur contenu est déjà référencé comme prérequis.
+- Les validations navigateur/lecteur d'écran ne sont pas revendiquées par les builds CI.
