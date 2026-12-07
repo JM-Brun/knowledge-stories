@@ -12,7 +12,7 @@
 La page suit un fil unique : une distribution sur des états → entropie de Gibbs → cas équiprobable → distribution canonique obtenue par contact avec un réservoir thermique. Elle ne dérive pas exhaustivement les trois ensembles et ne démontre ni le deuxième principe ni l'irréversibilité. Les grandeurs extensives/intensives, l'équivalence détaillée des ensembles et la démonstration du deuxième principe ne sont pas des objectifs de cette fiche.
 
 ## Objectifs observables
-Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum_i p_i\ln p_i\), retrouver \(S=k_B\ln\Omega\) dans le cas équiprobable, expliquer pourquoi la température fixe la pondération canonique, retrouver cette distribution par maximisation sous contraintes et distinguer une justification physique d'un principe d'inférence.
+Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum_i p_i\ln p_i\), retrouver \(S=k_B\ln\Omega\) dans le cas équiprobable, expliquer pourquoi la température fixe la pondération canonique et reconnaître que le maximum d'entropie sous contrainte d'énergie moyenne fournit une justification inférentielle distincte.
 
 ## Progression
 1. Reprendre les micro/macro-états de la fiche « Des configurations à l’entropie de Boltzmann ».
@@ -52,7 +52,7 @@ Pré-requis recommandé : « Des configurations à l’entropie de Boltzmann » 
 ## Acceptation
 - [x] Ensemble canonique, échange d'énergie et hypothèses de réservoir définis.
 - [x] Formules, unités et cas équiprobable contrôlés avec Tong, §§1.2.2 et 1.3.1–1.3.3, et Bain, §2.2.
-- [x] Exemple à deux niveaux recalculé : (p_1(T_0)=0,269), (p_1(2T_0)=0,378), avec (T_0=\varepsilon/k_B).
+- [x] Exemple à deux niveaux recalculé : \(p_1(T_0)=0,269\), \(p_1(2T_0)=0,378\), avec \(T_0=\varepsilon/k_B\).
 - [x] Justification physique par réservoir distinguée du principe inférentiel de maximum d'entropie (MIT OCW, chap. 9).
 - [ ] Durée et charge cognitive à confirmer sur la fiche de révision.
 
