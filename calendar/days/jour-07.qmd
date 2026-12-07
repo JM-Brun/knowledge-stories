@@ -180,7 +180,7 @@ Ce résultat est exact dans cette construction, et pas seulement un effet d'arro
 \operatorname{span}(\mathbf 1,x_1,z),
 \]
 
-puisque $z=(x_2-x_1)/\delta$. Les deux modèles ont donc le même espace de prédiction. En moindres carrés ordinaires, la projection de $y$ sur cet espace est la même : les valeurs ajustées ne dépendent pas de la valeur non nulle de $\delta$.
+puisque $z=(x_2-x_1)/\delta$. Les deux modèles ont donc le même espace de prédiction. Dans le jeu construit ici, les colonnes $(\mathbf 1,x_1,z)$ sont linéairement indépendantes : la matrice de conception est de rang 3, et les coefficients sont donc uniques pour tout $\delta\ne0$. L'égalité des espaces, elle, ne dépend pas de cette condition de rang. En moindres carrés ordinaires, la projection de $y$ sur cet espace est la même : les valeurs ajustées ne dépendent pas de la valeur non nulle de $\delta$.
 
 La réécriture des contributions révèle où se trouve l'instabilité :
 
