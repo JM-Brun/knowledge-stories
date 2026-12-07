@@ -23,8 +23,8 @@ Le lecteur sait distinguer micro/macro-état, dénombrer les configurations comp
 | Claim | Statut | Preuve requise |
 |---|---|---|
 | Un macro-état regroupe plusieurs micro-états | Démontrable dans l'exemple | Dénombrement explicite |
-| La multiplicité dépend du modèle, des contraintes et de la description | À contrôler | Tong, §1.2 ; Bain, §2.1 |
-| La relation de Boltzmann et ses hypothèses | À contrôler | Tong, §1.2.1 ; Bain, §2.1 ; préciser si Ω compte les micro-états d'un macro-état ou ceux accessibles à énergie fixée |
+| La multiplicité dépend du modèle, des contraintes et de la description | Vérifié sur le modèle explicite | Tong, §1.2.1 ; Bain, §2.1 |
+| La relation de Boltzmann et ses hypothèses | Vérifié sous hypothèses | Tong, §1.2.1 ; Bain, §2.1 ; \\(\\Omega(M)\\) compte les micro-états du macro-état défini, et l'équiprobabilité est requise pour en déduire une probabilité |
 | Rôle dimensionnel de \(k_B\) | À contrôler | Tong, §1.2 ; contrôle dimensionnel indépendant |
 
 Ne pas affirmer que le macro-état de multiplicité maximale est toujours observé, ni que multiplicité = désordre. La multiplicité ne devient une probabilité de macro-état que si une loi sur les micro-états est spécifiée ; sous équiprobabilité, P(M)=Ω(M)/Ω_total. Le comptage seul ne détermine ni dynamique ni probabilité. L’article doit dire dès son ouverture que Ω est la multiplicité et que `k_B ln Ω` est l’entropie, sous les hypothèses du modèle.
