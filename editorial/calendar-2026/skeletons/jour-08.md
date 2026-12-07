@@ -9,7 +9,7 @@ canonicalConcept: "Maximum de vraisemblance (maximum-de-vraisemblance)"
 
 # Squelette éditorial — calendrier 2026
 
-Ce document est un **dossier de conception**, pas un article destiné à être publié tel quel. Il sera converti en article autonome dans \`calendar/days/jour-08.qmd\` après vérification des concepts, calculs et sources.
+Ce document est un **dossier de conception**, pas un article destiné à être publié tel quel. Il sera converti en article autonome dans `calendar/days/jour-08.qmd` après vérification des concepts, calculs et sources.
 
 ## Contrat de rédaction
 
@@ -34,7 +34,7 @@ Ce document est un **dossier de conception**, pas un article destiné à être p
 
 ## 1. Décision éditoriale
 
-**Décision : transformer l'exercice élémentaire « retrouver le biais d'une pièce » en enquête sur la différence entre estimer un paramètre et disposer de preuves contre une hypothèse.**
+**Décision : transformer l'exercice élémentaire « retrouver le biais d'une pièce » en démonstration de la différence entre estimer un paramètre et disposer de preuves contre une hypothèse.**
 
 **Question directrice :** Si sept lancers sur dix donnent pile, que sait-on réellement du biais de la pièce ?
 
@@ -108,6 +108,8 @@ $$
 R=\frac{L(\widehat p)}{L(0{,}5)}.
 $$
 
+La convention de notation varie selon les ouvrages. Ici, $R$ compare la vraisemblance du modèle non contraint à celle du modèle nul, donc $R\geq1$. Casella–Berger notent généralement le rapport inverse $\lambda=\sup_{H_0}L/\sup_{p}L\leq1$ ; Wasserman utilise la statistique $2\log R$. Garder cette distinction explicite évite de comparer des rapports inverses sous le même nom.
+
 Pour 7 piles sur 10 :
 
 $$
@@ -145,7 +147,7 @@ Valeurs obtenues par le calcul binomial exact avec cette convention :
 | Données | p-value bilatérale exacte |
 |---|---:|
 | 7/10 | 0,34375 |
-| 70/100 | environ $7{,}85\\times10^{-5}$ |
+| 70/100 | environ $7{,}85\times10^{-5}$ |
 
 La conclusion change nettement : sept piles sur dix ne constituent pas une preuve forte contre l'équilibre dans un si petit échantillon ; soixante-dix sur cent constituent un résultat beaucoup plus difficile à expliquer sous $p=0{,}5$.
 
@@ -183,11 +185,11 @@ Les exercices complets sont réservés à l'atelier. L'article peut se terminer 
 
 Les corrections doivent distinguer estimateur, vraisemblance, p-value et probabilité bayésienne.
 
-## 10. Sources à vérifier
+## 10. Sources et localisateurs
 
 - **Casella & Berger (2002), *Statistical Inference*, 2e éd.** : §7.2.2, pp. 315–323, pour le maximum de vraisemblance ; §8.2.1, pp. 374–379, pour les tests du rapport de vraisemblance ; §8.3.4, pp. 397–400, pour les p-values ; §8.5.2, pp. 414–415, pour l'interprétation du rapport de vraisemblance comme mesure d'évidence. Cette dernière section traite de deux hypothèses simples : ne pas la présenter comme une justification directe de toute interprétation composite.
-- **Wasserman (2004), *All of Statistics*** : §9.3, p. 122 et suivantes, pour le maximum de vraisemblance ; §10.2, p. 156 et suivantes, pour les p-values ; §10.6, p. 164 et suivantes, pour le test du rapport de vraisemblance ; exercice 15 du chapitre 10 pour le cas binomial.
-- **R, package `stats`, documentation `binom.test`** : référence opérationnelle pour le test binomial exact et la convention bilatérale. Pour le cas particulier $p_0=0{,}5$, la loi binomiale est symétrique : la convention centrale (deux fois la plus petite queue) donne ici les mêmes valeurs que la convention de somme des probabilités au plus égales à celle de l'observation. Ne pas généraliser cette équivalence à $p_0\ne0{,}5$.
+- **Wasserman (2004), *All of Statistics*** : §9.3, pp. 122–123, pour le maximum de vraisemblance ; §10.2, pp. 156–158, pour les p-values ; §10.6, pp. 164–165, pour le test du rapport de vraisemblance ; exercice 15 du chapitre 10, p. 173, pour le test du rapport de vraisemblance binomial.
+- **R, package `stats`, `binom.test`** : la documentation décrit le test binomial exact, mais ne suffit pas à elle seule à documenter la convention bilatérale. Le code source officiel R actuel expose `two.sided.method = c("minlike", "central")` ; la valeur par défaut est `"minlike"`, qui additionne les probabilités binomiales inférieures ou égales à celle de l'observation. La méthode `"central"` double la plus petite probabilité de queue. Pour \(p_0=0{,}5\), la symétrie donne ici les mêmes valeurs pour les deux méthodes, pour 7/10 comme pour 70/100. Cette équivalence ne se généralise pas à \(p_0\ne0{,}5\). Dans l'article, préciser la version de R et la méthode utilisée ; ne pas laisser entendre que la documentation de l'API décrit à elle seule l'algorithme. Voir [la documentation de `binom.test`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/binom.test.html) et [son code source officiel](https://svn.r-project.org/R/trunk/src/library/stats/R/binom.test.R).
 
 Associer chaque source à une affirmation précise. Les chiffres de l'exemple doivent être reproduits par calcul, et non repris sans vérification. La version de R et la convention bilatérale retenue doivent être indiquées dans l'article final.
 
