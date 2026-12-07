@@ -1,6 +1,6 @@
 # StoryBlueprint — De la physique aux LLMs : comparer sans confondre
 
-> Statut : provisoire ; synthèse comparative provisoire ; contrôles scientifiques à effectuer avec les références secondaires et les sources techniques LLM Lab.
+> Statut : comparaison formelle et liens techniques LLM Lab vérifiés ; revue éditoriale globale restante.
 
 ## Rôle
 - **Question :** quand deux domaines utilisent-ils une expression mathématique apparentée, et pourquoi cela ne signifie-t-il pas qu'ils mesurent la même chose ?
@@ -56,7 +56,6 @@ Réutilise les fiches Boltzmann, Shannon, Gibbs et Agrégation, ainsi que J05, J
 - [x] Liens LLM Lab vérifiés sur les pages canoniques FR/EN : entropie prédictive, probabilités de sortie et stratégies de décodage.
 - [x] Aucun développement LLM technique supplémentaire : logits, softmax, NLL, perplexité et décodage restent dans LLM Lab.
 - [x] Chaque analogie assortie de conditions et limites ; convention \(T\) physique / \(\tau\) sampling explicitée.
-
 
 ## Références de contrôle
 - David Tong, *Statistical Physics*, §§1.2.1, 1.3.1–1.3.3 : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html
