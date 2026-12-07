@@ -138,10 +138,10 @@ Toutes les figures devront avoir un texte alternatif informatif, ne pas reposer 
 ## 10. Implémentation de la vue de révision — état du dépôt
 
 Le dépôt possède déjà une vue de révision de travail dans l'Atelier :
-- \`src/data/entropy-series.ts\) contient les données de révision des cinq fiches, leurs dépendances et leurs ressources ;
-- \`src/components/atelier/SeriesRevision.astro\) assure le rendu générique ;
-- \`src/pages/atelier/entropie.astro\) rend le parcours et les cinq fiches ;
-- \`src/pages/atelier/entropie-synthese.astro\) rend la synthèse transversale.
+- `src/data/entropy-series.ts` contient les données de révision des cinq fiches, leurs dépendances et leurs ressources ;
+- `src/components/atelier/SeriesRevision.astro` assure le rendu générique ;
+- `src/pages/atelier/entropie.astro` rend le parcours et les cinq fiches ;
+- `src/pages/atelier/entropie-synthese.astro` rend la synthèse transversale.
 
 Ces deux routes Atelier restent explicitement `noindex` : ce sont des surfaces de revue, pas la publication publique finale. La donnée `entropy-series.ts` est la source de contenu de cette vue ; ne pas créer un second YAML/JSON ou un autre registre parallèle. Les StoryBlueprints restent les spécifications de conception et de preuve ; les données de révision en sont la transposition pédagogique.
 
