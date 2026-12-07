@@ -31,10 +31,10 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 | Entropie discrète de Shannon | — | Principal | Comparaison | Utilisée | Comparaison | MIT OCW / Cover–Thomas |
 | Bits / nats | — | Principal | Comparaison d'unités | Contrôle des calculs | Comparaison | Tong / ETH Zürich |
 | Entropie statistique de Gibbs | — | — | Principal | Contexte | Comparaison | Tong / ETH Zürich / Bain |
-| Ensembles et contraintes | — | — | Principal | Contexte | Rappel | Wiki #321 |
-| Conditionnement / marginalisation | — | Rappel | — | Principal | Rappel | Wiki #321 |
+| Ensembles et contraintes | — | — | Principal | Contexte | Rappel | Tong / ETH Zürich |
+| Conditionnement / marginalisation | — | Rappel | — | Principal | Rappel | MIT OCW / Cover–Thomas |
 | Information mutuelle | — | Renvoi J05 | — | Principal | Rappel | MIT OCW / Cover–Thomas ; J05 #157 |
-| Coarse-graining | Intuition de partition | — | Contexte | Principal | Rappel | Wiki #321 |
+| Coarse-graining | Intuition de partition | — | Contexte | Principal | Rappel | Bain / Tong |
 | Deuxième principe / irréversibilité | Hors objectif | Hors objectif | Mention limitée, non démontrée | Hors objectif | Limites | Recherche supplémentaire nécessaire |
 | Entropie prédictive des classes | — | Pas de duplication | — | Renvoi | Réutilisation J05 | J05 #157 |
 | Entropie prédictive des tokens | — | Hors périmètre | — | Hors périmètre | Comparaison minimale | LLM Lab |
