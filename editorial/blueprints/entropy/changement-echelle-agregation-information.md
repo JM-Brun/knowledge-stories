@@ -1,6 +1,6 @@
 # StoryBlueprint — Changer d'échelle : conditionnement, information et coarse-graining
 
-> Statut : provisoire ; identités probabilistes à vérifier par calcul et références universitaires ; les implications physiques doivent rester qualifiées.
+> Statut : identités probabilistes et exemples numériques vérifiés ; lien physique qualifié ; validation éditoriale et visuelle restante.
 
 ## Rôle
 - **Question :** que perd-on ou conserve-t-on lorsqu'on passe d'une description détaillée à une description agrégée ?
@@ -24,7 +24,7 @@ Distinguer loi jointe, marginale et conditionnelle ; calculer \(H(X\mid Y)\) et 
 |---|---|---|
 | Identités entropiques discrètes et règle de chaîne | Vérifié algébriquement | MIT OCW, chap. 5 « Probability » et chap. 6 « Communications » ; calcul sur la table jointe |
 | Non-négativité de l'information mutuelle | Vérifié algébriquement | I(X;Y) = D_KL(P_XY || P_X P_Y) ≥ 0 ; MIT OCW, chap. 6 |
-| Agrégation déterministe = fusion de distinctions | Démontrable | Définition et exemple |
+| Agrégation déterministe = fusion de distinctions | Vérifié sur l'exemple | Définition de la projection (W\mapsto Y) et identité (H(W)=H(Y)+H(W\mid Y)) |
 | Coarse-graining physique lié aux descriptions macro | Lien qualifié, non assimilé à la projection probabiliste | Bain, §2.2, notes sur le coarse-graining des distributions de Gibbs ; Tong, §1.2 |
 | Perte descriptive ≠ dissipation physique | Distinction de périmètre établie | Bain, §§1–3 ; l'exemple de projection est informationnel et ne modélise ni transfert de chaleur ni dissipation |
 
@@ -54,10 +54,9 @@ Fiches Shannon et Gibbs recommandées ; connexion à J05 pour une application di
 - [x] Toute interprétation physique est limitée et référencée ; la projection est explicitement descriptive, pas une dissipation.
 - [ ] Figure ne suggérant pas une évolution physique fictive.
 
-
 ## Références de contrôle
 - MIT OpenCourseWare, *Information and Entropy*, chap. 5 « Probability » et chap. 6 « Communications » : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/
 - Jonathan Bain, *Notes on Entropy*, §1 (thermodynamic entropy), §2 (statistical mechanics), §3 (Shannon entropy) : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
 - David Tong, *Statistical Physics*, §1.2 : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/
 
-Les identités de marginalisation, conditionnement et information mutuelle seront vérifiées par calcul sur une table de probabilités explicite. Le coarse-graining physique ne sera pas assimilé à une dissipation réelle.
+Les identités de marginalisation, conditionnement et information mutuelle ont été vérifiées par calcul sur une table de probabilités explicite. Le coarse-graining physique reste un rapprochement qualifié, non assimilé à la projection probabiliste.
