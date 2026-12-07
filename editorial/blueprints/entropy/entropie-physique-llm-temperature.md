@@ -1,6 +1,6 @@
 # StoryBlueprint — De la physique aux LLMs : comparer sans confondre
 
-> Statut : provisoire ; synthèse comparative, non validée scientifiquement ni éditorialement.
+> Statut : provisoire ; synthèse comparative provisoire ; contrôles scientifiques à effectuer avec les références secondaires et les sources techniques LLM Lab.
 
 ## Rôle
 - **Question :** quand deux domaines utilisent-ils une expression mathématique apparentée, et pourquoi cela ne signifie-t-il pas qu'ils mesurent la même chose ?
@@ -24,11 +24,11 @@ Le lecteur peut identifier l'objet de chaque entropie, expliquer le lien formel 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
 |---|---|---|
-| Structure mathématique apparentée Shannon/Gibbs | **À valider #321** | Sources Shannon/Jaynes et définitions alignées |
-| Boltzmann comme cas équiprobable | **Bloqué #321** | Preuves des fiches Boltzmann et Gibbs |
+| Structure mathématique apparentée Shannon/Gibbs | À contrôler | Tong, §1.3.3 ; Bain, §§2–3 ; MIT OCW, unités 8–9 |
+| Boltzmann comme cas équiprobable | À contrôler | Tong, §§1.2–1.3 ; Bain, §§2.1–2.2 |
 | Entropie prédictive LLM = distribution conditionnelle de tokens | Source LLM Lab existante ; vérifier lien/version | Page canonique et protocole |
-| Température de sampling = transformation des logits avant softmax | À sourcer | Documentation technique LLM Lab ; formule et effet des limites T→0 et T élevée |
-| Température LLM et température thermodynamique sont analogues sans être identiques | À argumenter | Comparaison des distributions, objets, unités et mécanismes |
+| Température de sampling = transformation des logits avant softmax | À contrôler | Documentation LLM Lab versionnée ; formule et limites T→0 et T élevée |
+| Température LLM et température thermodynamique sont analogues sans être identiques | À démontrer | Comparaison mathématique des distributions, objets, unités et mécanismes |
 | Cette mesure ne suffit pas à établir vérité/compréhension/qualité | À argumenter | Sources et portée de la métrique |
 
 ## Exemple et média
@@ -48,3 +48,4 @@ Réutilise les fiches Boltzmann, Shannon, Gibbs et Agrégation, ainsi que J05, J
 - [ ] Liens LLM Lab et J05 vérifiés.
 - [ ] Aucun développement LLM redondant.
 - [ ] Chaque analogie assortie de conditions et limites.
+\n\n## Références de contrôle\n- David Tong, *Statistical Physics*, §§1.2–1.3 : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/\n- Jonathan Bain, *Notes on Entropy*, §§1–3 : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf\n- MIT OpenCourseWare, *Information and Entropy*, unités 8–9 : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/\n- Documentation et notes techniques LLM Lab : à référencer sur les pages versionnées réellement utilisées.\n\nLe parallèle de température est une comparaison de forme de distribution, non une identité physique. Les détails de sampling restent dans LLM Lab.\n
