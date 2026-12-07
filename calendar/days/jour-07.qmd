@@ -1,0 +1,267 @@
+---
+title: "Deux variables presque redondantes : que valent leurs coefficients ?"
+subtitle: "Jour 7 · Multicolinéarité, identifiabilité et stabilité prédictive"
+description: "Comment des prédictions peuvent rester identiques alors que les coefficients d'un modèle deviennent grands, opposés et difficiles à interpréter."
+---
+
+> **Environ 12 à 15 minutes** — Un modèle ajuste la consommation observée d'un logement à partir de deux variables presque proportionnelles. Pourtant, à mesure que la seconde variable se rapproche de la première, leurs coefficients deviennent très grands et de signes opposés. Les prédictions, elles, ne bougent pas.
+>
+> **Prérequis** — Régression linéaire et lecture d'un coefficient. Les notions de matrice de conception et d'identifiabilité sont introduites au fil de l'article.
+>
+> **À la fin** — Vous saurez distinguer colinéarité parfaite et quasi-colinéarité, et expliquer pourquoi la stabilité des prédictions ne garantit pas celle des coefficients.
+
+<nav class="story-route" aria-label="Les quatre étapes du raisonnement">
+<a href="#attribution"><span>01</span><strong>Le problème d'attribution</strong></a>
+<a href="#identifiabilite"><span>02</span><strong>Ce qui est identifiable</strong></a>
+<a href="#experience"><span>03</span><strong>L'expérience numérique</strong></a>
+<a href="#diagnostic"><span>04</span><strong>Décider quoi diagnostiquer</strong></a>
+</nav>
+
+## Deux variables, deux coefficients qui se contredisent {#attribution}
+
+Imaginons un modèle qui prédit la consommation énergétique d'un logement à partir de sa surface et d'une mesure de volume. Ces deux variables décrivent des dimensions différentes, mais dans le parc immobilier observé, elles sont presque proportionnelles.
+
+Le modèle s'écrit :
+
+\[
+\widehat y_i=\widehat\beta_0+\widehat\beta_1x_{i1}+\widehat\beta_2x_{i2}.
+\]
+
+Dans l'expérience qui suit, on rapproche progressivement la seconde variable de la première. Les coefficients deviennent beaucoup plus grands et de signes opposés, alors que les prédictions restent identiques. Le phénomène n'indique pas que la surface et le volume ont réellement des effets physiques opposés : il met en évidence une difficulté d'attribution dans ce modèle.
+
+Que faut-il croire ? Le modèle est-il mauvais ? La surface réduit-elle la consommation tandis que le volume l'augmente ? Ou les données ne permettent-elles tout simplement pas de séparer leurs contributions ?
+
+La dernière possibilité est le sujet de cette journée. **Un modèle peut bien déterminer une combinaison de variables sans déterminer de manière fiable la contribution individuelle de chacune.**
+
+## Colinéarité parfaite : une infinité d'attributions {#identifiabilite}
+
+Commençons par le cas le plus simple : les deux prédicteurs sont exactement identiques, $x_{i2}=x_{i1}$.
+
+Le modèle devient :
+
+\[
+\widehat y_i
+=\widehat\beta_0+
+(\widehat\beta_1+\widehat\beta_2)x_{i1}.
+\]
+
+Les prédictions dépendent de la somme des deux coefficients, pas de leur répartition. Les couples $(5,0)$, $(3,2)$ et $(10,-5)$ produisent exactement la même droite : leur somme vaut 5.
+
+Ce n'est pas un défaut de l'algorithme d'optimisation. Les données ne contiennent pas l'information nécessaire pour distinguer ces paramètres. La matrice de conception — la matrice dont les colonnes sont la constante et les prédicteurs — n'a pas le rang nécessaire pour identifier séparément les deux coefficients.
+
+On parle de **colinéarité parfaite** : une colonne est une combinaison linéaire exacte des autres. Le problème est alors structurel. Il n'existe pas une attribution unique des coefficients compatible avec les observations.
+
+La situation est différente lorsque les variables sont presque, mais pas exactement, redondantes.
+
+## Quasi-colinéarité : une solution unique, mais fragile
+
+Lorsque les colonnes sont seulement proches de la dépendance linéaire, le modèle peut avoir une solution numérique unique. Mais de petites perturbations des données peuvent provoquer de grands déplacements des coefficients.
+
+La géométrie aide à comprendre pourquoi. La régression cherche une combinaison des colonnes de la matrice de conception $X$ :
+
+\[
+\widehat y=X\widehat\beta.
+\]
+
+Si deux colonnes pointent presque dans la même direction, plusieurs combinaisons de coefficients produisent des prédictions très proches. Le modèle peut donc être assez stable dans l'espace des prédictions, tout en étant sensible dans les coordonnées utilisées pour attribuer une contribution à chaque variable.
+
+<figure>
+<svg viewBox="0 0 760 310" role="img" aria-labelledby="collinear-title collinear-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+  <title id="collinear-title">Deux prédicteurs presque colinéaires</title>
+  <desc id="collinear-desc">Schéma projeté de deux vecteurs presque parallèles, x1 et x2. La différence entre leurs extrémités, égale à delta fois z, est beaucoup plus petite que les vecteurs eux-mêmes. Une combinaison de coefficients de grande amplitude et de signes opposés peut donc représenter une contribution de taille modérée.</desc>
+  <defs>
+    <marker id="j07-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2563eb"/></marker>
+    <marker id="j07-arrow-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#c2410c"/></marker>
+    <marker id="j07-arrow-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#7e22ce"/></marker>
+  </defs>
+  <line x1="95" y1="255" x2="95" y2="35" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="95" y1="255" x2="690" y2="255" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="95" cy="255" r="4" fill="#334155"/>
+  <path d="M95 255 L575 105" stroke="#2563eb" stroke-width="4" fill="none" marker-end="url(#j07-arrow-blue)"/>
+  <path d="M95 255 L575 78" stroke="#c2410c" stroke-width="4" fill="none" marker-end="url(#j07-arrow-orange)"/>
+  <path d="M575 105 L575 78" stroke="#7e22ce" stroke-width="3" stroke-dasharray="6 4" fill="none" marker-end="url(#j07-arrow-purple)"/>
+  <g font-size="17" font-weight="700">
+    <text x="520" y="139" fill="#2563eb">x₁</text>
+    <text x="590" y="74" fill="#c2410c">x₂</text>
+    <text x="590" y="105" fill="#7e22ce">δz</text>
+  </g>
+  <g fill="#475569" font-size="13">
+    <text x="106" y="278">origine</text>
+    <text x="385" y="292" text-anchor="middle">Deux directions presque confondues</text>
+    <text x="380" y="35" text-anchor="middle">Schéma projeté — écart volontairement agrandi pour être visible</text>
+  </g>
+  <rect x="125" y="55" width="270" height="72" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="145" y="83" font-size="15" fill="#0f172a">x₂ − x₁ = δz</text>
+  <text x="145" y="108" font-size="13" fill="#334155">Une petite différence entre colonnes</text>
+</svg>
+<figcaption>Les colonnes sont représentées par des vecteurs dans une projection à deux dimensions. Lorsque leur différence est petite, une combinaison de coefficients opposés peut amplifier cette différence sans modifier fortement la prédiction résultante.</figcaption>
+</figure>
+
+La figure représente cette redondance comme deux directions presque confondues : la combinaison représentée peut rester stable alors que ses coordonnées dans cette base changent fortement.
+
+## Une expérience où les prédictions ne changent pas {#experience}
+
+Construisons huit observations. Le premier prédicteur est :
+
+\[
+x_1=(0,1,2,3,4,5,6,7).
+\]
+
+Ajoutons une petite perturbation $z$ :
+
+\[
+z=(-0{,}3;0{,}2;0{,}1;-0{,}2;0{,}25;-0{,}15;0{,}3;-0{,}2).
+\]
+
+Le second prédicteur est presque identique au premier :
+
+\[
+x_2=x_1+\delta z.
+\]
+
+Enfin, construisons une cible légèrement bruitée :
+
+\[
+y=5x_1+\varepsilon,
+\]
+
+avec :
+
+\[
+\varepsilon=(0{,}1;-0{,}2;0{,}15;-0{,}1;0{,}05;0{,}2;-0{,}15;-0{,}05).
+\]
+
+On ajuste le même modèle, avec constante, pour deux valeurs de $\delta$ :
+
+| Écart entre les prédicteurs | Corrélation | Coefficient de $x_1$ | Coefficient de $x_2$ | RSS |
+|---|---:|---:|---:|---:|
+| $\delta=0{,}05$ | 0,9999884 | 9,344 | −4,348 | 0,13007 |
+| $\delta=0{,}005$ | 0,9999999 | 48,475 | −43,478 | 0,13007 |
+
+La corrélation se rapproche encore de 1. Les coefficients deviennent beaucoup plus grands et opposés. Pourtant, la somme des carrés des résidus (RSS) et les prédictions ajustées sont identiques à la précision numérique près.
+
+Précision importante : ici, on ne perturbe pas les observations de $y$ ni on ne rééchantillonne les logements. On modifie la représentation du second prédicteur en faisant varier $\delta$. L'exemple isole ainsi un changement de coordonnées dans un même espace de prédiction. Il illustre la fragilité de l'attribution des coefficients, mais ne constitue pas à lui seul une expérience de sensibilité au bruit de mesure.
+
+<details class="story-pause">
+<summary>Reproduire l'expérience en Python</summary>
+
+Le calcul tient en quelques lignes avec NumPy. Le modèle inclut explicitement une constante et utilise la solution des moindres carrés.
+
+```python
+import numpy as np
+
+x1 = np.arange(8, dtype=float)
+z = np.array([-0.3, 0.2, 0.1, -0.2, 0.25, -0.15, 0.3, -0.2])
+eps = np.array([0.1, -0.2, 0.15, -0.1, 0.05, 0.2, -0.15, -0.05])
+y = 5 * x1 + eps
+
+fitted_values = []
+
+for delta in (0.05, 0.005):
+    x2 = x1 + delta * z
+    X = np.column_stack((np.ones_like(x1), x1, x2))
+    beta = np.linalg.lstsq(X, y, rcond=None)[0]
+    fitted = X @ beta
+    fitted_values.append(fitted)
+    rss = np.sum((y - fitted) ** 2)
+    corr = np.corrcoef(x1, x2)[0, 1]
+    print(delta, corr, beta, rss)
+
+assert np.allclose(fitted_values[0], fitted_values[1])
+```
+
+</details>
+
+Ce résultat est exact dans cette construction, et pas seulement un effet d'arrondi. Pour tout $\delta\ne0$ :
+
+\[
+\operatorname{span}(\mathbf 1,x_1,x_2)
+=
+\operatorname{span}(\mathbf 1,x_1,z),
+\]
+
+puisque $z=(x_2-x_1)/\delta$. Les deux modèles ont donc le même espace de prédiction. En moindres carrés ordinaires, la projection de $y$ sur cet espace est la même : les valeurs ajustées ne dépendent pas de la valeur non nulle de $\delta$.
+
+La réécriture des contributions révèle où se trouve l'instabilité :
+
+\[
+\beta_1x_1+\beta_2x_2
+=(\beta_1+\beta_2)x_1+(\delta\beta_2)z.
+\]
+
+Dans les deux ajustements, on retrouve approximativement :
+
+\[
+\beta_1+\beta_2\approx4{,}9964,
+\qquad
+\delta\beta_2\approx-0{,}2174.
+\]
+
+Ces deux quantités restent stables. En revanche, lorsque $\delta$ est divisé par dix, le coefficient $\beta_2$ est multiplié par dix pour représenter la même contribution selon la base presque redondante $(x_1,x_2)$.
+
+**Les prédictions dépendent de l'espace engendré par les variables ; les coefficients sont les coordonnées choisies pour représenter ces prédictions dans cette base.** Une base presque redondante rend ces coordonnées fragiles.
+
+Cette expérience est volontairement construite pour isoler le mécanisme. Elle ne signifie pas que toute paire de variables corrélées produira exactement les mêmes prédictions après perturbation. Elle montre qu'un bon ajustement ne suffit pas à justifier une interprétation individuelle des coefficients.
+
+## Ce que les diagnostics peuvent dire {#diagnostic}
+
+Une corrélation proche de 1 entre deux variables est un signal utile, mais elle ne résume pas toute la dépendance entre plusieurs prédicteurs. Une variable peut être approximativement reconstruite par une combinaison de plusieurs autres, même si aucune corrélation paire à paire ne paraît extrême.
+
+Quelques outils répondent à des questions différentes :
+
+- **Corrélations entre paires de variables.** Elles repèrent des redondances simples, mais ne détectent pas toutes les dépendances multivariées.
+- **Variance Inflation Factor (VIF).** Pour le prédicteur $j$, on ajuste une régression auxiliaire de $x_j$ sur les autres prédicteurs (avec constante) et on note $R_j^2$ son coefficient de détermination. On définit alors :
+
+  \[
+  \operatorname{VIF}_j=\frac{1}{1-R_j^2}.
+  \]
+
+  Dans le cadre usuel des moindres carrés avec erreurs homoscédastiques, ce facteur multiplie la variance de l'estimateur de $\beta_j$ par rapport au cas où $x_j$ serait orthogonal aux autres prédicteurs, à dispersion de $x_j$ identique ; son écart-type est multiplié par $\sqrt{\operatorname{VIF}_j}$. Plus $R_j^2$ est proche de 1, plus cette variance est amplifiée. Le VIF décrit une propriété de la géométrie des prédicteurs, pas la qualité globale du modèle ni son pouvoir prédictif.
+
+  Il n'existe pas de seuil universel qui impose de supprimer une variable. L'interprétation dépend de l'objectif, de la taille de l'échantillon, de la précision recherchée et du contexte scientifique.
+- **Sensibilité des coefficients.** Réajuster le modèle après de petites perturbations, sur des sous-échantillons ou par rééchantillonnage permet d'observer si l'attribution individuelle est robuste.
+- **Stabilité prédictive.** Comparer séparément les prédictions et les performances hors échantillon évite de confondre l'instabilité des paramètres avec celle du modèle utilisé pour prédire.
+
+Le diagnostic doit partir de la question scientifique ou métier. Pour prédire, des variables redondantes peuvent rester utiles si les performances sur la population cible sont stables. Pour expliquer ou attribuer une contribution à chaque variable, leur redondance devient un problème central.
+
+## Que faire : cela dépend de ce que l'on cherche
+
+Il n'existe pas de remède automatique.
+
+- **Regrouper ou retirer des variables** peut simplifier le modèle, à condition que ce choix ait un sens dans le domaine. Supprimer systématiquement la variable la plus corrélée peut éliminer une information utile.
+- **Repenser la représentation** peut être préférable : construire une mesure synthétique, utiliser une différence ou choisir une variable directement liée au mécanisme étudié.
+- **Collecter des observations plus informatives** peut aider si le protocole permet de rencontrer des cas où les prédicteurs varient indépendamment.
+- **Régulariser** peut stabiliser les coefficients, mais la pénalisation ajoute un choix méthodologique. Elle ne crée pas l'information absente des données ; les coefficients dépendent alors aussi de la pénalité retenue.
+
+Une dernière distinction est essentielle : un coefficient de régression multiple décrit une association conditionnelle aux autres variables incluses et à la spécification du modèle. Même parfaitement stable, il ne devient pas pour autant un effet causal. La stabilité numérique et l'identification causale sont deux problèmes différents.
+
+## Le réflexe à conserver
+
+Face à deux variables presque redondantes, ne demandez pas seulement si le modèle prédit bien. Demandez aussi quelle quantité est effectivement identifiée.
+
+1. Vérifier comment les variables sont construites et pourquoi elles se ressemblent.
+2. Examiner les dépendances entre prédicteurs, y compris multivariées.
+3. Comparer la stabilité des coefficients à celle des prédictions.
+4. Définir si l'objectif est prédictif, descriptif ou explicatif avant de choisir un remède.
+5. Refuser d'attribuer une contribution individuelle lorsque les données ne permettent pas de la distinguer.
+
+La multicolinéarité ne rend pas automatiquement un modèle inutilisable. Elle révèle plutôt une limite de ce que l'on peut interpréter à partir de ses paramètres. **Prédire une combinaison et expliquer séparément ses composantes ne sont pas la même tâche.**
+
+## Sources
+
+- **Gareth James, Daniela Witten, Trevor Hastie et Robert Tibshirani (2021)**, *An Introduction to Statistical Learning: with Applications in R*, 2e éd., Springer, chapitre 3, §3.3.3 « Potential Problems », sous-partie « Collinearity », pp. 101–103. [DOI : 10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1). Introduction pédagogique aux effets de la colinéarité sur l'interprétation, les erreurs standards et le VIF.
+- **David A. Belsley, Edwin Kuh et Roy E. Welsch (1980)**, *Regression Diagnostics: Identifying Influential Data and Sources of Collinearity*, Wiley, chapitre 3 « Detecting and Assessing Collinearity », pp. 85–191. [DOI : 10.1002/0471725153](https://doi.org/10.1002/0471725153). Référence approfondie pour les diagnostics multivariés et les limites des corrélations simples.
+
+Les deux ouvrages sont complémentaires : le premier donne une entrée pédagogique, le second développe les diagnostics. Les calculs de l'expérience numérique sont reproduits dans l'article ; ils ne sont pas attribués à ces ouvrages.
+
+## Connexions utiles
+
+- [Jour 3 — Quatre jeux, une même droite](jour-03.html) : les résumés et les ajustements peuvent masquer des structures différentes.
+- Jour 6 — Paradoxe de Simpson : une association conditionnelle et une comparaison agrégée ne répondent pas à la même question. L'article correspondant est encore en revue dans une PR distincte.
+- La régularisation sera abordée dans une journée ultérieure : elle stabilise parfois une solution, au prix d'un choix supplémentaire sur la pénalisation.
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<span>Jour 6 · Paradoxe de Simpson</span>
+<a href="../index.html">Le calendrier complet</a>
+<span>Suite du calendrier</span>
+</nav>
