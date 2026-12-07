@@ -126,12 +126,12 @@ Cette mise à jour ne lève pas la porte de validation globale : le parcours, le
 ## Implémentation de revue existante — 2026-12-07
 
 Une surface de revue noindex existe déjà dans l'Atelier :
-- Données de révision : \`src/data/entropy-series.ts\).
-- Rendu générique : \`src/components/atelier/SeriesRevision.astro\).
-- Parcours et cinq fiches : \`src/pages/atelier/entropie.astro\).
-- Synthèse transversale : \`src/pages/atelier/entropie-synthese.astro\).
+- Données de révision : `src/data/entropy-series.ts`.
+- Rendu générique : `src/components/atelier/SeriesRevision.astro`.
+- Parcours et cinq fiches : `src/pages/atelier/entropie.astro`.
+- Synthèse transversale : `src/pages/atelier/entropie-synthese.astro`.
 
-Ces routes sont des surfaces de revue, pas la vue publique finale décrite plus haut. Elles doivent rester \`noindex\` jusqu'à validation globale. La donnée \`entropy-series.ts\) est la source de contenu de la vue de révision ; ne pas créer un second registre YAML/JSON. Les StoryBlueprints sont les spécifications de conception et de preuve, tandis que le fichier TypeScript contient leur transposition pédagogique pour le rendu.
+Ces routes sont des surfaces de revue, pas la vue publique finale décrite plus haut. Elles doivent rester `noindex` jusqu'à validation globale. La donnée `entropy-series.ts` est la source de contenu de la vue de révision ; ne pas créer un second registre YAML/JSON. Les StoryBlueprints sont les spécifications de conception et de preuve, tandis que le fichier TypeScript contient leur transposition pédagogique pour le rendu.
 
 Après validation explicite, créer la route publique dédiée en réutilisant cette donnée et le composant générique, plutôt que de recopier manuellement les fiches. Le contenu de la synthèse transversale doit rester aligné avec les cinq fiches et les sources secondaires contrôlées.
 
