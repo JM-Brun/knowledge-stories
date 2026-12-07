@@ -9,7 +9,7 @@
 - **Durée :** 10–15 min.
 
 ## Périmètre maîtrisé
-La page suit un fil unique : une distribution sur des états → entropie de Gibbs → cas équiprobable → distribution canonique obtenue par contact avec un réservoir thermique. Elle ne dérive pas exhaustivement les trois ensembles et ne démontre ni le deuxième principe ni l'irréversibilité. Les grandeurs extensives/intensives ne sont pas un objectif de cette fiche ; les réserver à un approfondissement si nécessaire.
+La page suit un fil unique : une distribution sur des états → entropie de Gibbs → cas équiprobable → distribution canonique obtenue par contact avec un réservoir thermique. Elle ne dérive pas exhaustivement les trois ensembles et ne démontre ni le deuxième principe ni l'irréversibilité. Les grandeurs extensives/intensives, l'équivalence détaillée des ensembles et la démonstration du deuxième principe ne sont pas des objectifs de cette fiche.
 
 ## Objectifs observables
 Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum_i p_i\ln p_i\), retrouver \(S=k_B\ln\Omega\) dans le cas équiprobable, expliquer pourquoi la température fixe la pondération canonique, retrouver cette distribution par maximisation sous contraintes et distinguer une justification physique d'un principe d'inférence.
@@ -21,10 +21,9 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 4. Démontrer le cas équiprobable.
 5. Introduire l’ensemble canonique : `pᵢ = exp(−Eᵢ/(k_B T))/Z` et définir la fonction de partition.
 6. Relier la température à la pente de l’entropie : `1/T = (∂S/∂U)ᵥ,ₙ`, en précisant le cadre d’équilibre.
-7. Montrer le rôle de T dans le passage à l’échelle : les grandeurs extensives (U, S, V, N) croissent avec la taille du système, tandis que T reste intensive ; préciser que cela suppose un système homogène et une limite thermodynamique où les effets de bord sont négligeables ; utiliser deux systèmes identiques à la même température comme exemple.
-8. Présenter un seul exemple physique, uniquement si les contraintes sont explicites et sourcées.
-9. Distinguer identité mathématique, interprétation physique et grandeur thermodynamique.
-10. Énoncer ce qui n'est pas démontré : dynamique, irréversibilité et deuxième principe.
+7. Présenter un seul exemple physique à deux niveaux d'énergie : calculer les poids de Boltzmann, les normaliser, puis comparer deux températures.
+8. Distinguer identité mathématique, interprétation physique et grandeur thermodynamique.
+9. Énoncer ce qui n'est pas démontré : dynamique, irréversibilité et deuxième principe.
 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
@@ -33,10 +32,6 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 | Cas équiprobable → Boltzmann | Démonstration conditionnelle | Algèbre + Tong, §1.3.3 |
 | Distribution canonique issue du contact avec un réservoir | À contrôler | Tong, §1.3, en particulier §1.3.1 ; Sigrist, ETH, §2.3 |
 | Température thermodynamique `1/T = (∂S/∂U)ᵥ,ₙ` | À contrôler | Tong, §1.2.2 ; préciser les variables maintenues constantes |
-| Distribution canonique et facteur de Boltzmann | À contrôler | Tong, §§1.3.1–1.3.3 ; ETH Zürich, §2.3 |
-| Définition thermodynamique de T par la dérivée de S | À contrôler | Tong, §1.2.2 ; préciser les variables maintenues constantes |
-| Grandeurs extensives / intensives et limite thermodynamique | À contrôler | Tong, §§1.2–1.3 ; ETH Zürich, §2.5 |
-| Formulation précise du deuxième principe | À vérifier | Source de thermodynamique |
 
 ## Exemple et figure
 Système à deux niveaux d'énergie E₀ et E₁ : comparer les poids `exp(−E₀/(k_B T))` et `exp(−E₁/(k_B T))`, normaliser, puis refaire le calcul à deux températures. Cet exemple rend visible le rôle de T sans prétendre modéliser un gaz réel.
