@@ -6,186 +6,273 @@ export const entropySeries = {
     "Que mesure l’entropie dans une théorie de l’information, en physique statistique et dans un modèle de langage — et à quelles conditions ces usages peuvent-ils être rapprochés ?",
   promise:
     "Un parcours de révision en cinq fiches pour comprendre les objets, les distributions, les formules et les limites des analogies, sans réduire l’entropie à une notion vague de désordre.",
-  progressionTitle: "De la multiplicité à la température",
-  overview: "On part du nombre de configurations compatibles avec un état macroscopique, puis on apprend à mesurer une distribution. La mécanique statistique relie cette distribution à l’énergie et à la température ; le changement d’échelle de description prépare enfin une comparaison rigoureuse avec les distributions de tokens des LLMs.",
-  dependencyNote: "Les deux premières entrées sont indépendantes. Les titres et les ancres identifient les idées ; l’ordre de lecture est conservé séparément dans les métadonnées.",
+  progressionTitle: "Deux entrées, trois mises en relation",
+  overview:
+    "Boltzmann et Shannon constituent deux entrées complémentaires, non une chaîne historique ou logique. Gibbs relie ensuite une distribution aux contraintes physiques et à la température ; l’agrégation rend mesurables les distinctions perdues lors d’un changement de description ; la dernière fiche compare les formes mathématiques sans assimiler les objets ni les mécanismes.",
+  dependencyNote:
+    "Les fiches Boltzmann et Shannon sont deux portes d’entrée indépendantes. Les liens indiquent des dépendances pédagogiques ; ils ne représentent pas des relations scientifiques canoniques.",
   dependencies: [
-    { from: ["configurations-entropie-boltzmann"], to: "probabilites-temperature-entropie-gibbs", relation: "Prépare", description: "Le comptage des micro-états fournit un point d’appui pour décrire une distribution sur les états physiques." },
-    { from: ["incertitude-entropie-shannon"], to: "changement-echelle-agregation-information", relation: "Prépare", description: "Les notions de surprise et d’entropie rendent lisibles le conditionnement et l’information mutuelle." },
-    { from: ["probabilites-temperature-entropie-gibbs"], to: "changement-echelle-agregation-information", relation: "Contexte", description: "La description statistique physique donne un contexte au passage entre descriptions fines et agrégées." },
-    { from: ["incertitude-entropie-shannon", "probabilites-temperature-entropie-gibbs", "changement-echelle-agregation-information"], to: "entropie-physique-llm-temperature", relation: "Convergent", description: "La comparaison finale exige de distinguer objets probabilisés, conventions et interprétations." }
+    {
+      from: ["configurations-entropie-boltzmann"],
+      to: "probabilites-temperature-entropie-gibbs",
+      relation: "Prépare",
+      description:
+        "Le cas équiprobable relie multiplicité et entropie d’une distribution ; l’ensemble canonique introduit ensuite des probabilités non uniformes."
+    },
+    {
+      from: ["incertitude-entropie-shannon"],
+      to: "changement-echelle-agregation-information",
+      relation: "Prépare",
+      description:
+        "La surprise et l’entropie rendent lisibles le conditionnement, la marginalisation et l’information mutuelle."
+    },
+    {
+      from: ["probabilites-temperature-entropie-gibbs"],
+      to: "changement-echelle-agregation-information",
+      relation: "Contexte",
+      description:
+        "La description statistique physique donne un contexte au passage entre descriptions fines et agrégées, sans assimiler ce passage à une dissipation."
+    },
+    {
+      from: [
+        "configurations-entropie-boltzmann",
+        "incertitude-entropie-shannon",
+        "probabilites-temperature-entropie-gibbs",
+        "changement-echelle-agregation-information"
+      ],
+      to: "entropie-physique-llm-temperature",
+      relation: "Convergent",
+      description:
+        "La comparaison finale confronte objets probabilisés, distributions, conventions, unités et interprétations."
+    }
   ],
   relatedResources: [
-    { title: "J05 — Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?", role: "Application connexe ; ne pas redévelopper l’entropie prédictive de classes.", url: "https://jm-brun.github.io/knowledge-stories/calendar/days/jour-05.html" },
-    { title: "J13 — Squelette sur l’impureté des arbres", role: "Référence de conception ; l’application aux arbres reste dans J13.", url: "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-13.md" },
-    { title: "LLM Lab — Entropie", role: "Approfondissement des distributions de tokens ; logits, surprisal et décodage restent dans LLM Lab.", url: "https://jm-brun.github.io/llm-lab/fr/entropy.html" }
+    {
+      title: "David Tong — Statistical Physics",
+      role: "Référence de contrôle pour Boltzmann, température, ensemble canonique et entropie de Gibbs (§§1.2.1–1.2.2, 1.3.1–1.3.3).",
+      url: "https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html"
+    },
+    {
+      title: "Jonathan Bain — Notes on Entropy",
+      role: "Exposé secondaire sur Boltzmann, Gibbs, Shannon et le coarse-graining (§§2.1–3).",
+      url: "https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf"
+    },
+    {
+      title: "MIT OpenCourseWare — Information and Entropy",
+      role: "Probabilités, communications, inférence et maximum d’entropie (chap. 1, 5, 6, 8 et 9).",
+      url: "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/"
+    },
+    {
+      title: "J05 — Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?",
+      role: "Application connexe ; ne pas redévelopper l’entropie prédictive de classes et l’information mutuelle entre modèle et prédiction.",
+      url: "https://jm-brun.github.io/knowledge-stories/calendar/days/jour-05.html"
+    },
+    {
+      title: "J13 — Squelette sur l’impureté des arbres",
+      role: "Référence de conception ; l’application aux arbres reste dans J13.",
+      url: "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-13.md"
+    },
+    {
+      title: "LLM Lab — Entropie prédictive",
+      role: "Approfondissement des distributions conditionnelles de tokens ; logits, surprisal et décodage restent dans LLM Lab.",
+      url: "https://jm-brun.github.io/llm-lab/fr/entropy.html"
+    }
   ],
-  status: "Modélisation provisoire — revue scientifique et éditoriale requise",
+  status:
+    "Revue scientifique ciblée achevée ; validation pédagogique et éditoriale globale encore requise",
   audience:
-    "Lecteurs intéressés par les mathématiques, la data science, la physique et l’intelligence artificielle. Probabilités discrètes et logarithmes souhaitables.",
+    "Lecteurs intéressés par les mathématiques, la data science, la physique et l’intelligence artificielle.",
   prerequisites:
-    "Savoir manipuler des probabilités discrètes, des sommes et des logarithmes. Les rappels nécessaires sont intégrés aux fiches.",
+    "Probabilités discrètes, sommes et logarithmes. Les rappels nécessaires sont intégrés aux fiches ; Boltzmann et Shannon restent deux entrées indépendantes.",
   steps: [
     {
       order: 1,
       slug: "configurations-entropie-boltzmann",
       title: "Des configurations à l’entropie de Boltzmann",
-      question: "Pourquoi le nombre de configurations microscopiques compatibles avec un même état macroscopique permet-il de définir une entropie ?",
-      idea: "Un macro-état regroupe une multiplicité Ω de micro-états. Lorsque ces micro-états sont équiprobables dans le cadre considéré, l’entropie de Boltzmann vaut S = k_B ln Ω : le comptage devient ainsi une mesure logarithmique de la multiplicité, et non l’entropie elle-même.",
+      question:
+        "Pourquoi un même macro-état peut-il correspondre à plusieurs configurations microscopiques ?",
+      idea:
+        "Un macro-état regroupe une multiplicité Ω de micro-états. Cette multiplicité est un cardinal, pas encore une probabilité. Si les micro-états accessibles sont équiprobables, la probabilité du macro-état est proportionnelle à Ω et l’entropie de Boltzmann vaut S = k_B ln Ω.",
       notions: [
         ["Micro-état", "Description microscopique complète retenue pour le modèle."],
         ["Macro-état", "Description macroscopique qui regroupe plusieurs micro-états."],
-        ["Multiplicité", "Nombre Ω de micro-états compatibles avec un macro-état donné ; c’est la quantité comptée avant de construire l’entropie de Boltzmann."]
+        ["Multiplicité", "Nombre Ω(M) de micro-états compatibles avec un macro-état M ; ce nombre est compté avant de construire l’entropie."]
       ],
       relations: [
-        ["Multiplicité", "Ω(M) = nombre de micro-états compatibles avec M."],
-        ["Entropie de Boltzmann", "S = k_B ln Ω, lorsque les Ω micro-états accessibles sont équiprobables dans le cadre considéré."],
-        ["Composition de systèmes indépendants", "Si Ω_AB = Ω_A Ω_B, alors S_AB = k_B ln Ω_AB = S_A + S_B : le logarithme transforme la multiplication des multiplicités en addition des entropies."]
+        ["Multiplicité", "Pour quatre objets distinguables répartis entre deux compartiments, Ω(k) = C(4,k) = (1, 4, 6, 4, 1)."],
+        ["Probabilité du macro-état", "Si les 16 micro-états sont équiprobables, P(k) = Ω(k)/16 = (1/16, 1/4, 3/8, 1/4, 1/16)."],
+        ["Entropie de Boltzmann", "S = k_B ln Ω, sous l’hypothèse d’équiprobabilité des micro-états accessibles."],
+        ["Composition", "Si Ω_AB = Ω_A Ω_B pour deux systèmes indépendants, alors S_AB = S_A + S_B sous les mêmes hypothèses."]
       ],
-      example: "Trois objets distinguables répartis entre deux boîtes donnent 2³ = 8 micro-états. Si le macro-état est défini par le nombre n d’objets dans la première boîte, les multiplicités sont Ω(n) = C(3,n) : 1, 3, 3 et 1. Pour n = 1, par exemple, trois micro-états distincts réalisent le même macro-état ; l’entropie de Boltzmann associée vaut alors k_B ln 3 si ces états sont équiprobables.",
+      example:
+        "Quatre objets distinguables peuvent chacun se trouver dans l’un de deux compartiments : il existe 2⁴ = 16 micro-états. Le macro-état « k objets dans A » a pour multiplicité Ω(k) = C(4,k), soit 1, 4, 6, 4 et 1. Sous équiprobabilité des 16 micro-états, les probabilités des cinq macro-états sont 1/16, 1/4, 3/8, 1/4 et 1/16.",
       distinctions: [
         "Un macro-état n’est pas un micro-état.",
-        "Une multiplicité élevée ne signifie pas simplement un désordre visuel plus grand.",
-        "Le comptage dépend des objets distinguables, des contraintes et de la définition des états accessibles."
+        "La multiplicité n’est pas une probabilité ; l’équiprobabilité est l’hypothèse qui relie les deux.",
+        "Le comptage dépend des objets distinguables, des contraintes et de la définition des états accessibles.",
+        "Une multiplicité élevée ne signifie pas simplement un désordre visuel plus grand."
       ],
       takeaways: [
         "Définir les états accessibles avant de les compter.",
         "Distinguer configuration détaillée et description agrégée.",
-        "Le logarithme de la multiplicité conduit à l’entropie de Boltzmann sous hypothèse d’équiprobabilité ; il rend l’entropie additive lorsque les multiplicités de systèmes indépendants se multiplient."
+        "Le logarithme de la multiplicité conduit à l’entropie de Boltzmann sous hypothèse d’équiprobabilité."
       ],
-      evidenceStatus: "Références primaires, versions et localisateurs précis à consolider avant validation scientifique.",
-      position: "Cette étape donne un premier sens précis à l’entropie : elle croît avec le nombre de micro-états compatibles, de façon logarithmique. Dès que les états ne sont plus équiprobables, il faut passer à une description probabiliste plus générale."
+      evidenceStatus:
+        "Revue ciblée terminée avec les sources secondaires Tong, §1.2.1, et Bain, §2.1. Le comptage et l’hypothèse d’équiprobabilité sont vérifiés ; la figure reste à produire et la validation globale reste requise.",
+      position:
+        "Cette étape donne un premier sens précis à l’entropie par le comptage. Shannon constitue une entrée complémentaire : au lieu de compter des configurations, on part directement d’une distribution de probabilités."
     },
     {
       order: 2,
       slug: "incertitude-entropie-shannon",
       title: "Quantifier l’incertitude : l’entropie de Shannon",
-      question: "Comment quantifier l’incertitude associée à une variable aléatoire discrète ?",
-      idea: "La surprise d’une issue dépend de sa probabilité ; l’entropie de Shannon est l’espérance de cette surprise sous la distribution considérée.",
+      question:
+        "Comment résumer l’incertitude associée à une distribution de probabilités ?",
+      idea:
+        "La surprise d’une issue dépend de sa probabilité ; l’entropie de Shannon est l’espérance de cette surprise sous la distribution considérée.",
       notions: [
         ["Surprise", "Quantité d’information associée à une issue de probabilité p : elle augmente lorsque p diminue."],
-        ["Entropie de Shannon", "Moyenne de la surprise pour une variable aléatoire discrète."],
+        ["Entropie de Shannon", "Espérance de la surprise pour une variable aléatoire discrète."],
         ["Bit et nat", "Unités dépendant de la base du logarithme : base 2 pour les bits, base e pour les nats."]
       ],
       relations: [
-        ["Surprise", "I(x) = −log₂ p(x)  (en bits)"],
-        ["Entropie", "H(X) = −Σₓ p(x) log₂ p(x)"],
+        ["Surprise", "I(x) = −log₂ p(x), en bits."],
+        ["Entropie", "H(X) = −Σₓ p(x) log₂ p(x), en bits."],
+        ["Maximum uniforme", "Sur un support fini de taille n, H(X) ≤ log₂ n ; l’égalité vaut pour la loi uniforme."],
         ["Variable déterministe", "Si une issue a probabilité 1, alors H(X) = 0."]
       ],
-      example: "Pour une pièce équilibrée, H(X) = 1 bit. Pour une pièce donnant pile avec probabilité 0,75 et face avec probabilité 0,25, H(X) ≈ 0,811 bit. La distribution équilibrée est plus incertaine avant l’observation.",
+      example:
+        "Pour une pièce équilibrée, p = (0,5 ; 0,5) et H = 1 bit. Pour une pièce biaisée, p = (0,8 ; 0,2) et H ≈ 0,722 bit ; l’issue de probabilité 0,2 porte un surprisal de ≈ 2,322 bits. Dans le cas déterministe p = (1 ; 0), H = 0.",
       distinctions: [
         "La surprise d’une issue n’est pas l’entropie moyenne de la variable.",
         "L’entropie dépend de la distribution et de la variable décrite, pas de l’utilité pratique de l’information.",
-        "L’impureté d’un nœud d’arbre de décision est une application de cette mesure, pas une nouvelle entropie."
+        "Une entropie élevée indique une distribution plus diffuse ; elle ne garantit ni vérité, ni utilité, ni qualité."
       ],
       takeaways: [
         "L’entropie est une espérance, pas une propriété d’une issue isolée.",
         "Préciser la base du logarithme et l’unité.",
-        "Une entropie élevée indique une distribution plus diffuse, pas automatiquement une meilleure information."
+        "Pour un support fini fixé, la loi uniforme maximise l’entropie."
       ],
-      evidenceStatus: "Références primaires, versions et localisateurs précis à consolider avant validation scientifique.",
-      position: "La mesure probabiliste fournit le langage nécessaire pour passer du simple comptage à une distribution sur les états d’un système."
+      evidenceStatus:
+        "Définitions, calculs, maximum uniforme par divergence KL et conversion bits/nats contrôlés. Références secondaires : MIT OCW, chap. 1, 5 et 6 ; Bain, §3. La figure et la durée réelle restent à valider.",
+      position:
+        "Shannon fournit le langage probabiliste nécessaire pour étudier les distributions. Gibbs applique une forme statistique apparentée à des états physiques soumis à des contraintes thermodynamiques."
     },
     {
       order: 3,
       slug: "probabilites-temperature-entropie-gibbs",
       title: "De la probabilité à la température : l’entropie de Gibbs",
-      question: "Comment l’entropie de Gibbs relie-t-elle la distribution des états, leur énergie et la température ?",
-      idea: "Gibbs généralise le comptage à des micro-états de probabilités différentes. Dans l’ensemble canonique à l’équilibre, la température fixe la pondération relative des états d’énergie différente : elle contrôle la concentration de la distribution, sans être une simple mesure du désordre.",
+      question:
+        "Comment l’entropie de Gibbs relie-t-elle la distribution des états, leur énergie et la température ?",
+      idea:
+        "Gibbs décrit une distribution sur des états physiques qui ne sont pas nécessairement équiprobables. Dans l’ensemble canonique à l’équilibre, la température fixe la pondération relative des états d’énergie différente. Le maximum d’entropie sous contrainte d’énergie moyenne fournit une justification inférentielle distincte de la dérivation par réservoir.",
       notions: [
-        ["Ensemble statistique", "Description probabiliste d’un ensemble de systèmes ou de réalisations compatibles avec des contraintes macroscopiques."],
-        ["Ensemble canonique", "Modèle d’un système en équilibre thermique avec un réservoir, à température T fixée, ainsi que V et N dans le cadre usuel ; les états sont pondérés selon leur énergie."],
-        ["Température thermodynamique", "Paramètre qui fixe la distribution canonique via β = 1/(k_B T) ; elle relie l’énergie et l’entropie à l’équilibre."],
-        ["Facteur de Boltzmann", "Poids relatif exp(−Eᵢ/(k_B T)) attribué à un état d’énergie Eᵢ, après normalisation par la fonction de partition."],
-        ["Grandeur intensive / extensive", "La température est intensive ; l’énergie, le volume, la quantité de matière et l’entropie sont extensifs pour un système homogène dans la limite thermodynamique, lorsque les effets de bord et les interactions non additives sont négligeables."],
-        ["Constante de Boltzmann", "Constante k_B qui relie l’échelle énergétique à la température et donne à l’entropie physique son unité J/K."]
+        ["Ensemble statistique", "Description probabiliste d’un système à partir des états compatibles avec les contraintes retenues."],
+        ["Ensemble canonique", "Modèle d’un système en équilibre thermique avec un grand réservoir à température T fixée ; le système échange de l’énergie avec le réservoir."],
+        ["Entropie de Gibbs", "Entropie statistique d’une distribution discrète normalisée sur des états physiques."],
+        ["Température thermodynamique", "À l’équilibre, 1/T = (∂S/∂U) à volume et nombre de particules fixés ; dans l’ensemble canonique, β = 1/(k_B T)."],
+        ["Maximum d’entropie", "Principe d’inférence qui maximise l’entropie sous contraintes, notamment une énergie moyenne fixée."]
       ],
       relations: [
-        ["Entropie de Gibbs", "S = −k_B Σᵢ pᵢ ln pᵢ"],
-        ["Distribution canonique", "pᵢ = exp(−Eᵢ/(k_B T)) / Z, avec Z = Σᵢ exp(−Eᵢ/(k_B T))"],
-        ["Température et entropie", "1/T = (∂S/∂U)ᵥ,ₙ, à l’équilibre"],
-        ["Changement d’échelle thermodynamique", "S(λU, λV, λN) ≈ λS(U,V,N) dans la limite thermodynamique ; T reste intensive. Cette extensivité suppose notamment l’additivité et des effets de bord négligeables."],
-        ["Exemple canonique à trois niveaux", "Pour E = (0, ε, 2ε), k_B T = ε donne p ≈ (0,665 ; 0,245 ; 0,090) ; k_B T = 2ε donne p ≈ (0,507 ; 0,307 ; 0,186), plus diffuse."],
-        ["Cas équiprobable", "Si pᵢ = 1/Ω sur Ω états accessibles, alors S = k_B ln Ω"]
+        ["Entropie de Gibbs", "S_G = −k_B Σᵢ pᵢ ln pᵢ, avec le logarithme naturel."],
+        ["Distribution canonique", "pᵢ = exp(−Eᵢ/(k_B T))/Z, avec Z = Σᵢ exp(−Eᵢ/(k_B T))."],
+        ["Température et entropie", "1/T = (∂S/∂U)_{V,N}, à l’équilibre."],
+        ["Cas équiprobable", "Si pᵢ = 1/Ω sur Ω états, alors S_G = k_B ln Ω : on retrouve Boltzmann."],
+        ["Maximum d’entropie", "Sous normalisation et contrainte d’énergie moyenne, maximiser −Σᵢ pᵢ ln pᵢ conduit à pᵢ ∝ exp(−λEᵢ). L’identification λ = 1/(k_B T) demande une interprétation thermodynamique de la contrainte."]
       ],
-      example: "Deux systèmes identiques, indépendants et à l’équilibre à la même température peuvent être réunis sans interaction significative entre eux. L’énergie et l’entropie totales doublent, tout comme le volume et la quantité de matière, mais la température reste inchangée : c’est une grandeur intensive. À l’échelle microscopique, la distribution canonique reste pondérée par exp(−Eᵢ/(k_B T)) ; T règle la population relative des états d’énergie différente.",
+      example:
+        "Considérons deux niveaux non dégénérés E₀ = 0 et E₁ = ε. La probabilité du niveau excité est p₁(T) = 1/(1 + exp(ε/(k_B T))). Pour T₀ = ε/k_B, p₁ ≈ 0,269 ; à 2T₀, p₁ ≈ 0,378. Le niveau excité devient plus probable quand T augmente, dans ce modèle canonique à deux niveaux.",
       distinctions: [
-        "Ne pas confondre ensembles microcanonique et canonique : dans ce dernier, le système échange de l’énergie avec un réservoir à température fixée.",
-        "La température n’est pas une probabilité : elle paramètre la distribution canonique par l’intermédiaire de β = 1/(k_B T).",
-        "La formule de Boltzmann ne s’applique pas comme un simple comptage sans définir les états accessibles et les hypothèses."
+        "Ne pas confondre ensemble microcanonique et ensemble canonique : dans ce dernier, le système échange de l’énergie avec un réservoir.",
+        "La dérivation par réservoir est une justification physique d’équilibre ; MaxEnt est un principe d’inférence sous contraintes.",
+        "Les deux routes peuvent conduire à la même famille exponentielle sans avoir les mêmes prémisses.",
+        "La formule ne démontre ni dynamique, ni irréversibilité, ni deuxième principe."
       ],
       takeaways: [
-        "L’entropie physique statistique porte sur une distribution d’états physiques.",
-        "La température intervient dans les poids de Boltzmann ; elle est intensive et vérifie 1/T = (∂S/∂U)ᵥ,ₙ à l’équilibre.",
-        "Boltzmann est le cas équiprobable de cette formulation statistique ; le passage à l’échelle thermodynamique distingue grandeurs extensives et intensives."
+        "L’entropie de Gibbs porte sur une distribution d’états physiques.",
+        "La température intervient dans les poids de Boltzmann de l’ensemble canonique.",
+        "Boltzmann est le cas équiprobable de cette formulation statistique."
       ],
-      evidenceStatus: "Références primaires, versions et localisateurs précis à consolider avant validation scientifique.",
-      position: "C’est ici que l’entropie devient un pont entre microphysique et grandeurs macroscopiques : la température caractérise la sensibilité de l’entropie à l’énergie, tandis que la distribution canonique décrit comment cette température pondère les états. Cela prépare le passage des descriptions microscopiques aux comportements macroscopiques."
+      evidenceStatus:
+        "Formules, hypothèses du réservoir, distinction réservoir/MaxEnt et exemple à deux niveaux contrôlés avec Tong, §§1.2.2 et 1.3.1–1.3.3, Bain §2.2 et MIT OCW, chap. 8–9. La figure et la validation globale restent à faire.",
+      position:
+        "Après avoir défini une distribution sur des états physiques, on peut demander ce qui est conservé ou perdu lorsqu’on change le niveau de description. La fiche suivante traite ce problème avec une loi jointe explicite."
     },
     {
       order: 4,
       slug: "changement-echelle-agregation-information",
       title: "Changer d’échelle : agréger les états et l’information",
-      question: "Que devient l’information lorsqu’on conditionne, marginalise ou regroupe des états ?",
-      idea: "Une description moins détaillée peut rendre certaines distinctions invisibles. L’entropie conditionnelle et l’information mutuelle quantifient des aspects complémentaires de cette dépendance.",
+      question:
+        "Que perd-on ou conserve-t-on lorsqu’on passe d’une description détaillée à une description agrégée ?",
+      idea:
+        "Marginalisation, conditionnement et information mutuelle décrivent des aspects différents d’une loi jointe. Une projection déterministe peut supprimer des distinctions descriptives ; cela ne signifie pas qu’une dissipation physique a eu lieu.",
       notions: [
-        ["Entropie conditionnelle", "Incertitude moyenne sur Y lorsque X est connu."],
-        ["Information mutuelle", "Quantité d’information partagée par deux variables aléatoires."],
+        ["Entropie conditionnelle", "Incertitude moyenne sur X lorsque Y est connu."],
+        ["Information mutuelle", "Quantité d’information partagée par deux variables aléatoires ; elle mesure une dépendance statistique, pas une causalité."],
         ["Marginalisation", "Opération qui élimine une variable en sommant la loi jointe sur ses valeurs possibles."],
-        ["Coarse-graining", "Regroupement de micro-états en catégories plus grossières."]
+        ["Coarse-graining", "Regroupement d’états fins en catégories plus grossières."]
       ],
       relations: [
-        ["Règle de chaîne", "H(X,Y) = H(X) + H(Y|X)"],
-        ["Information mutuelle", "I(X;Y) = H(Y) − H(Y|X)"],
-        ["Agrégation déterministe", "Si Y = f(X), alors H(Y) ≤ H(X)."]
+        ["Règle de chaîne", "H(X,Y) = H(Y) + H(X|Y)."],
+        ["Information mutuelle", "I(X;Y) = H(X) − H(X|Y) = D_KL(P_XY || P_X P_Y) ≥ 0."],
+        ["Projection déterministe", "Si W = (X,Y) et que seule Y est conservée, H(W) = H(Y) + H(W|Y) ; H(W|Y) quantifie les distinctions restantes sur X."]
       ],
-      example: "Si X décrit précisément la face d’un dé à six faces et Y indique seulement pair ou impair, la variable Y conserve une partie de la distinction portée par X, mais ne permet plus de retrouver la face exacte.",
+      example:
+        "Prenons P(0,0)=P(1,1)=0,4 et P(0,1)=P(1,0)=0,1. Les marginales de X et Y sont uniformes : H(X)=H(Y)=1 bit. On obtient H(X|Y)≈0,722 bit, I(X;Y)≈0,278 bit et H(X,Y)≈1,722 bits. Si l’état fin W=(X,Y) est projeté sur Y, les distinctions portées par X ne sont plus récupérables à partir de la seule variable Y.",
       distinctions: [
-        "Perte d’information descriptive et dissipation physique ne sont pas synonymes.",
-        "La marginalisation et le coarse-graining sont des opérations mathématiques dont l’interprétation dépend du modèle.",
-        "L’information mutuelle est symétrique : I(X;Y) = I(Y;X)."
+        "L’information mutuelle mesure une dépendance statistique, pas une relation causale.",
+        "Conditionnement et intervention ne sont pas synonymes.",
+        "La perte descriptive et la dissipation physique ne sont pas synonymes.",
+        "Le coarse-graining physique et la projection probabiliste sont rapprochés avec précaution, pas identifiés."
       ],
       takeaways: [
         "Toujours préciser quelles variables sont observées et lesquelles sont masquées.",
-        "Une agrégation déterministe ne peut pas augmenter l’entropie de la variable agrégée au sens de Shannon.",
+        "La règle de chaîne sépare l’information conservée et l’incertitude conditionnelle.",
         "Une perte de résolution descriptive ne prouve pas une transformation physique."
       ],
-      evidenceStatus: "Références primaires, versions et localisateurs précis à consolider avant validation scientifique.",
-      position: "Cette étape explicite le rôle du niveau de description. Elle prépare la comparaison entre distributions physiques et distributions prédictives de tokens."
+      evidenceStatus:
+        "Table jointe, marginales, entropies conditionnelles, information mutuelle et projection vérifiées par calcul. MIT OCW, chap. 5–6 ; rapprochement physique limité à Bain §2.2. Figure et validation globale restantes.",
+      position:
+        "Cette étape montre comment les mesures dépendent du niveau de description. La comparaison finale peut maintenant confronter une distribution physique à une distribution prédictive de tokens, sans confondre leurs objets."
     },
     {
       order: 5,
       slug: "entropie-physique-llm-temperature",
       title: "De la physique aux LLMs : comparer sans confondre",
-      question: "Qu’est-ce qui est réellement commun entre Shannon, Boltzmann, Gibbs et l’entropie prédictive d’un LLM ?",
-      idea: "En physique, la température paramètre une distribution d’états via les facteurs de Boltzmann. Dans un LLM, la température de sampling divise les logits avant softmax et règle la dispersion de la distribution du prochain token. La parenté est mathématique — contrôler la concentration d’une distribution — mais les objets, les unités et les mécanismes physiques sont différents.",
+      question:
+        "Qu’est-ce qui est réellement commun entre Shannon, Boltzmann, Gibbs et l’entropie prédictive d’un LLM ?",
+      idea:
+        "Les distributions canoniques et les distributions de tokens peuvent partager une forme softmax après mise à l’échelle de scores. Les objets, les scores, les unités et les mécanismes restent différents : une ressemblance mathématique ne crée pas une identité physique.",
       notions: [
         ["Entropie informationnelle", "Mesure définie sur une variable aléatoire et sa distribution."],
         ["Entropie thermodynamique/statistique", "Grandeur physique reliée à la description statistique d’un système et exprimée en J/K."],
-        ["Température de sampling", "Paramètre de décodage positif τ qui transforme les logits zᵢ en softmax(zᵢ/τ) ; elle règle la dispersion des probabilités, sans être une température thermodynamique."],
+        ["Température de sampling", "Paramètre algorithmique positif τ qui divise les logits avant softmax ; il règle la concentration de la distribution sans unité thermodynamique."],
         ["Entropie prédictive", "Entropie d’une distribution conditionnelle sur les tokens possibles, pour un contexte et une tokenisation donnés."]
       ],
       relations: [
-        ["Shannon", "H(X) = −Σᵢ pᵢ log pᵢ"],
-        ["Gibbs physique", "S = −k_B Σᵢ pᵢ ln pᵢ"],
-        ["Boltzmann", "S = k_B ln Ω, dans le cas équiprobable pertinent"],
-        ["LLM — distribution", "pᵢ(τ) = softmax(zᵢ/τ) ; l’entropie H(X_next|c;τ) dépend du contexte, des logits et de la température de sampling τ."],
-        ["Température physique", "pᵢ ∝ exp(−Eᵢ/(k_B T)) dans l’ensemble canonique : la température pondère les états selon leur énergie."],
-        ["Exemple LLM à trois logits", "Pour z = (4, 2, 0), τ = 0,5 donne p ≈ (0,9817 ; 0,0180 ; 0,0003), tandis que τ = 2 donne p ≈ (0,6652 ; 0,2447 ; 0,0900), plus diffuse."]
+        ["Shannon", "H(X) = −Σᵢ pᵢ log pᵢ."],
+        ["Gibbs physique", "S_G = −k_B Σᵢ pᵢ ln pᵢ."],
+        ["Boltzmann", "S_B = k_B ln Ω dans le cas équiprobable pertinent."],
+        ["Physique", "pᵢ = softmax(−E/(k_B T))ᵢ dans l’ensemble canonique."],
+        ["LLM", "pᵢ = softmax(z/τ)ᵢ ; l’entropie prédictive dépend du contexte, des logits, du tokenizer et de τ."]
       ],
-      example: "Pour trois états physiques d’énergies (0, ε, 2ε), la loi canonique donne p ≈ (0,665 ; 0,245 ; 0,090) lorsque k_B T = ε, puis p ≈ (0,507 ; 0,307 ; 0,186) lorsque k_B T = 2ε : la distribution s’aplatit quand T augmente. Pour trois tokens de logits (4, 2, 0), τ = 0,5 donne p ≈ (0,9817 ; 0,0180 ; 0,0003), contre p ≈ (0,6652 ; 0,2447 ; 0,0900) pour τ = 2. Le parallèle porte sur la concentration d’une distribution ; les logits ne sont pas des énergies physiques et τ n’est pas une température mesurée en kelvins.",
+      example:
+        "Côté physique, le système canonique non dégénéré à deux niveaux donne p₁≈0,269 à T₀=ε/k_B et p₁≈0,378 à 2T₀. Côté LLM, LLM Lab réutilise quatre logits z=(ln 6, ln 2, 0, 0), qui donnent p=(0,6 ; 0,2 ; 0,1 ; 0,1) à τ=1 ; le même exemple donne environ (0,857 ; 0,095 ; 0,024 ; 0,024) à τ=0,5 et (0,418 ; 0,241 ; 0,171 ; 0,171) à τ=2. Il s’agit du même exemple de décodage que dans LLM Lab, pas d’un nouveau modèle physique.",
       distinctions: [
-        "La température de sampling τ des LLMs est un paramètre algorithmique positif, sans unité thermodynamique ; elle ne se mesure pas en kelvins.",
+        "Les logits ne sont pas des énergies physiques.",
+        "La température de sampling τ n’est pas k_B T et ne se mesure pas en kelvins.",
         "Une entropie prédictive faible ne garantit pas une sortie vraie ; une entropie élevée ne prouve pas que le modèle ignore la réponse.",
-        "Perplexité, cross-entropy, entropie d’un token et entropie d’une séquence doivent être définies selon le protocole de mesure."
+        "La forme softmax commune ne prouve pas une équivalence ontologique ou opérationnelle."
       ],
       takeaways: [
         "Comparer les objets probabilisés avant de comparer les formules.",
-        "La température physique pondère des états selon leur énergie dans un modèle thermodynamique ; la température LLM transforme des logits pour régler le hasard du décodage.",
-        "Le passage à l’échelle micro/macro en physique relève notamment de la statistique des grands nombres d’états ; le scaling des modèles LLM relève d’autres lois. La température aide à comparer les distributions, mais n’explique pas à elle seule ces lois de mise à l’échelle."
+        "La température physique pondère des états selon leur énergie ; τ redimensionne les logits pour le décodage.",
+        "Les détails techniques des logits, de la softmax, de la NLL, de la perplexité et du décodage restent dans LLM Lab."
       ],
-      evidenceStatus: "Références primaires, versions et localisateurs précis à consolider avant validation scientifique.",
-      position: "La température fournit un point de comparaison particulièrement parlant entre physique statistique et génération de texte : dans les deux cas, elle modifie la concentration d’une distribution. La comparaison s’arrête là où diffèrent les objets et les mécanismes. Les lois de passage à l’échelle des systèmes physiques et des modèles d’IA doivent être étudiées séparément."
+      evidenceStatus:
+        "Pages LLM Lab FR/EN sur les probabilités de sortie, l’entropie prédictive et la température de décodage vérifiées dans le dépôt et sur le site publié. Tong §1.3.1 pour la distribution canonique. Figure et validation globale restantes.",
+      position:
+        "La température est un fil conducteur utile parce qu’elle modifie la concentration d’une distribution dans les deux cadres. La comparaison s’arrête là où diffèrent les objets, les unités et les mécanismes."
     }
   ]
 } as const satisfies SeriesRevisionData;
