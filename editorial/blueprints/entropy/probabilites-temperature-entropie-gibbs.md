@@ -4,7 +4,7 @@
 
 ## Rôle
 - **Question :** comment passer du comptage des configurations à une description probabiliste d'un système physique ?
-- **Promesse :** comprendre une distribution sur des états physiques, l’entropie de Gibbs, le rôle de la température dans l’ensemble canonique.
+- **Promesse :** comprendre une distribution sur des états physiques, l’entropie de Gibbs, le rôle de la température dans l’ensemble canonique et le lien, distinct, avec le principe du maximum d'entropie.
 - **Public :** probabilités discrètes ; fiche « Des configurations à l’entropie de Boltzmann » recommandée, mais définitions reprises.
 - **Durée :** 10–15 min.
 
@@ -12,7 +12,7 @@
 La page suit un fil unique : une distribution sur des états → entropie de Gibbs → cas équiprobable → distribution canonique obtenue par contact avec un réservoir thermique. Elle ne dérive pas exhaustivement les trois ensembles et ne démontre ni le deuxième principe ni l'irréversibilité. Les grandeurs extensives/intensives ne sont pas un objectif de cette fiche ; les réserver à un approfondissement si nécessaire.
 
 ## Objectifs observables
-Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum_i p_i\ln p_i\), retrouver \(S=k_B\ln\Omega\) dans le cas équiprobable, expliquer pourquoi la température fixe la pondération canonique et distinguer une distribution d'équilibre d'une distribution arbitraire.
+Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum_i p_i\ln p_i\), retrouver \(S=k_B\ln\Omega\) dans le cas équiprobable, expliquer pourquoi la température fixe la pondération canonique, retrouver cette distribution par maximisation sous contraintes et distinguer une justification physique d'un principe d'inférence.
 
 ## Progression
 1. Reprendre les micro/macro-états de la fiche « Des configurations à l’entropie de Boltzmann ».
@@ -42,7 +42,7 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 Système à deux niveaux d'énergie E₀ et E₁ : comparer les poids `exp(−E₀/(k_B T))` et `exp(−E₁/(k_B T))`, normaliser, puis refaire le calcul à deux températures. Cet exemple rend visible le rôle de T sans prétendre modéliser un gaz réel.
 
 ## Limites
-Un ensemble statistique est une représentation probabiliste, pas un système physique supplémentaire. Une distribution arbitraire ne prouve pas l'équilibre. La loi canonique suppose le cadre du système en contact thermique avec un réservoir et un couplage suffisamment faible. Ne pas déduire le deuxième principe de la seule formule de Gibbs, ni assimiler toute entropie de Shannon à une entropie thermodynamique. La relation `1/T = (∂S/∂U)ᵥ,ₙ` concerne l'entropie thermodynamique à l'équilibre.
+Un ensemble statistique est une représentation probabiliste, pas un système physique supplémentaire. Une distribution arbitraire ne prouve pas l'équilibre. La loi canonique obtenue par réservoir suppose un couplage suffisamment faible et un réservoir beaucoup plus grand. La maximisation d'entropie est une règle d'inférence sous contraintes ; elle ne décrit pas à elle seule une dynamique ni une relaxation physique. Les deux routes peuvent conduire à la même forme mathématique sans avoir la même interprétation. Ne pas déduire le deuxième principe de la seule formule de Gibbs, ni assimiler toute entropie de Shannon à une entropie thermodynamique. La relation `1/T = (∂S/∂U)ᵥ,ₙ` concerne l'entropie thermodynamique à l'équilibre.
 
 ## Liens
 Pré-requis recommandé : « Des configurations à l’entropie de Boltzmann » ; connexion à « Quantifier l’incertitude : l’entropie de Shannon » ; prépare « Changer d’échelle : agréger les états et l’information ». Transition : que devient l'information quand on change de niveau d'observation ?
@@ -60,4 +60,4 @@ Pré-requis recommandé : « Des configurations à l’entropie de Boltzmann » 
 - Daniel F. Styer, *Statistical Mechanics*, §§4.3–4.4 : https://www2.oberlin.edu/physics/dstyer/StatMech/book.pdf
 - Jonathan Bain, *Notes on Entropy*, §2.2 : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
 
-Ces références secondaires sont suffisantes pour la dérivation pédagogique ; Gibbs et Jaynes restent des repères historiques facultatifs.
+Ces références secondaires suffisent pour la dérivation pédagogique. Jaynes est mobilisé pour distinguer l'inférence par maximum d'entropie de la justification physique par réservoir ; aucune collation de son article original n'est requise.
