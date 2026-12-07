@@ -47,6 +47,6 @@ Aucun prérequis. Prépare « De la probabilité à la température : l’entrop
 ## Références de contrôle
 - David Tong, *Statistical Physics*, §1.2.1 « Entropy and the Second Law of Thermodynamics » : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html
 - Jonathan Bain, *Notes on Entropy*, §2.1 « Boltzmannian Statistical Mechanics » : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
-- Daniel F. Styer, *Statistical Mechanics* : https://isis2.oberlin.edu/physics/dstyer/StatMech/book.pdf
+- Daniel F. Styer, *Statistical Mechanics* : https://www2.oberlin.edu/physics/dstyer/StatMech/book.pdf
 
 Le but est de contrôler le modèle, le comptage et les hypothèses avec des exposés pédagogiques fiables. Le texte allemand de 1877 n'est pas un prérequis.
