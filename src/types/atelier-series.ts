@@ -1,5 +1,5 @@
 export interface SeriesDependency {
-  from: string[];
+  from: readonly string[];
   to: string;
   relation: string;
   description: string;
