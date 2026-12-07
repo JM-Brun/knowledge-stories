@@ -59,5 +59,6 @@ Pré-requis recommandé : « Des configurations à l’entropie de Boltzmann » 
 - Manfred Sigrist, ETH Zürich, *Statistical Physics* (2014), §§2.1–2.3 : https://edu.itp.phys.ethz.ch/hs14/StatPhys/Lecture-Notes.pdf
 - Daniel F. Styer, *Statistical Mechanics*, §§4.3–4.4 : https://www2.oberlin.edu/physics/dstyer/StatMech/book.pdf
 - Jonathan Bain, *Notes on Entropy*, §2.2 : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
+- MIT OpenCourseWare, *Information and Entropy*, chap. 8 « Inference » et chap. 9 « Principle of Maximum Entropy » : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/
 
 Ces références secondaires suffisent pour la dérivation pédagogique. Jaynes est mobilisé pour distinguer l'inférence par maximum d'entropie de la justification physique par réservoir ; aucune collation de son article original n'est requise.
