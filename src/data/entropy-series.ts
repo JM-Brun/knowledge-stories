@@ -63,6 +63,11 @@ export const entropySeries = {
       url: "https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/"
     },
     {
+      title: "Sigrist — Statistical Physics (ETH Zürich)",
+      role: "Contrôle complémentaire des ensembles canoniques et des fluctuations (§§2.3, 2.5).",
+      url: "https://edu.itp.phys.ethz.ch/hs14/StatPhys/Lecture-Notes.pdf"
+    },
+    {
       title: "J05 — Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?",
       role: "Application connexe ; ne pas redévelopper l’entropie prédictive de classes et l’information mutuelle entre modèle et prédiction.",
       url: "https://jm-brun.github.io/knowledge-stories/calendar/days/jour-05.html"
@@ -73,9 +78,19 @@ export const entropySeries = {
       url: "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-13.md"
     },
     {
+      title: "LLM Lab — Probabilités de sortie",
+      role: "Définition de la distribution conditionnelle issue des logits et distinction entre probabilité, calibration et vérité.",
+      url: "https://jm-brun.github.io/llm-lab/fr/probabilites.html"
+    },
+    {
       title: "LLM Lab — Entropie prédictive",
-      role: "Approfondissement des distributions conditionnelles de tokens ; logits, surprisal et décodage restent dans LLM Lab.",
+      role: "Entropie de la distribution de tokens conditionnelle au contexte.",
       url: "https://jm-brun.github.io/llm-lab/fr/entropy.html"
+    },
+    {
+      title: "LLM Lab — Température de décodage",
+      role: "Exemple à quatre tokens réutilisé dans la fiche finale ; les détails de sampling restent dans LLM Lab.",
+      url: "https://jm-brun.github.io/llm-lab/fr/decoding-strategies.html#temperature"
     }
   ],
   status:
@@ -254,7 +269,8 @@ export const entropySeries = {
         ["Gibbs physique", "S_G = −k_B Σᵢ pᵢ ln pᵢ."],
         ["Boltzmann", "S_B = k_B ln Ω dans le cas équiprobable pertinent."],
         ["Physique", "pᵢ = softmax(−E/(k_B T))ᵢ dans l’ensemble canonique."],
-        ["LLM", "pᵢ = softmax(z/τ)ᵢ ; l’entropie prédictive dépend du contexte, des logits, du tokenizer et de τ."]
+        ["LLM", "pᵢ = softmax(z/τ)ᵢ ; l’entropie prédictive dépend du contexte, des logits, du tokenizer et de τ."],
+        ["Entropie prédictive", "H(X_next|c) = −Σₜ p(t|c) log p(t|c), pour un préfixe c et une tokenisation donnés."]
       ],
       example:
         "Côté physique, le système canonique non dégénéré à deux niveaux donne p₁≈0,269 à T₀=ε/k_B et p₁≈0,378 à 2T₀. Côté LLM, LLM Lab réutilise quatre logits z=(ln 6, ln 2, 0, 0), qui donnent p=(0,6 ; 0,2 ; 0,1 ; 0,1) à τ=1 ; le même exemple donne environ (0,857 ; 0,095 ; 0,024 ; 0,024) à τ=0,5 et (0,418 ; 0,241 ; 0,171 ; 0,171) à τ=2. Il s’agit du même exemple de décodage que dans LLM Lab, pas d’un nouveau modèle physique.",
