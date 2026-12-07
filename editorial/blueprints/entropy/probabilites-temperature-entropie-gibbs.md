@@ -29,10 +29,10 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
 |---|---|---|
-| Forme de Gibbs pour une distribution discrète normalisée | À contrôler | Tong, §1.3.3, équations (1.29)–(1.30) ; Bain, §2.2 |
+| Forme de Gibbs pour une distribution discrète normalisée | Vérifié | Tong, §1.3.3, équation (1.30) ; Bain, §2.2 ; préciser que le logarithme est naturel |
 | Cas équiprobable → Boltzmann | Démonstration conditionnelle | Algèbre + Tong, §1.3.3 |
-| Distribution canonique issue du contact avec un réservoir | À contrôler | Tong, §1.3, en particulier §1.3.1 ; Sigrist, ETH, §2.3 |
-| Température thermodynamique `1/T = (∂S/∂U)ᵥ,ₙ` | À contrôler | Tong, §1.2.2 ; préciser les variables maintenues constantes |
+| Distribution canonique issue du contact avec un réservoir | Vérifié sous hypothèses | Tong, §1.3.1 ; Bain, §2.2 ; réservoir beaucoup plus grand, échange d'énergie et couplage suffisamment faible |
+| Température thermodynamique `1/T = (∂S/∂U)ᵥ,ₙ` | Vérifié | Tong, §1.2.2 ; dérivée à volume et nombre de particules fixés dans le cadre d'équilibre |
 
 ## Exemple et figure
 Système à deux niveaux non dégénérés, \(E_0=0\) et \(E_1=\varepsilon>0\). La fonction de partition vaut \(Z=1+e^{-\varepsilon/(k_BT)}\), et la probabilité du niveau excité :
