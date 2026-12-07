@@ -1,6 +1,6 @@
 # StoryBlueprint — Quantifier l’incertitude : l’entropie de Shannon
 
-> Statut : provisoire ; validation des claims documentaires dans Wiki Knowledge #321.
+> Statut : provisoire ; contrôle des définitions et propriétés par des références universitaires.
 
 ## Rôle
 - **Question :** comment résumer l'incertitude associée à une distribution de probabilités ?
@@ -23,9 +23,9 @@ Calculer \(-\log p(x)\), calculer \(H(X)=-\sum_xp(x)\log p(x)\), distinguer surp
 | Claim | Statut | Preuve requise |
 |---|---|---|
 | Surprise définie par la probabilité de l'issue | Démontrable | Définition et calcul |
-| Entropie = espérance de surprise | **À valider #321** | Shannon (1948), localisation |
-| Maximum uniforme à support fini fixé | **À valider #321** | Démonstration ou référence |
-| Lien au codage | **À valider #321** | Théorème et hypothèses de codage |
+| Entropie = espérance de surprise | À contrôler | MIT OCW, unités 1–3 et 8–9 ; Cover–Thomas si besoin |
+| Maximum uniforme à support fini fixé | À contrôler | MIT OCW, manuel de cours ; démonstration par concavité |
+| Lien au codage | À contrôler | MIT OCW, unité 3 ; expliciter le cadre du codage sans perte |
 
 ## Exemple et média
 Pièce équilibrée et pièce biaisée, calculs complets, plus cas déterministe \(H=0\). Figure comparant deux distributions avec leurs entropies recalculées. Pas d'exemple Random Forest ni de split chiffré.
@@ -38,5 +38,6 @@ Connexion facultative à 01 ; prépare 04. Renvois vers J05 et J13 sans en faire
 
 ## Acceptation
 - [ ] Calculs vérifiés indépendamment.
-- [ ] Claims Shannon soutenus par #321.
+- [ ] Calculs et propriétés contrôlés avec MIT OCW et, si nécessaire, Cover–Thomas.
 - [ ] Renvois exacts, durée confirmée sur texte rédigé.
+\n\n## Références de contrôle\n- MIT OpenCourseWare, *Information and Entropy*, unités 1–3 et 8–9 : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/\n- Cover & Thomas, *Elements of Information Theory*, pour les propriétés et le codage si une référence de manuel est nécessaire.\n\nLa fiche Shannon déjà existante dans Wiki Knowledge reste un support de cohérence ; la progression de l'article ne dépend pas d'une nouvelle ingestion primaire.\n
