@@ -106,7 +106,7 @@ Pour rendre la différence tangible, comparer l'hypothèse nulle $H_0:p=0{,}5$ �
 
 $$
 R=\frac{L(\widehat p)}{L(0{,}5)}.
-$
+$$
 
 La convention de notation varie selon les ouvrages. Ici, $R$ compare la vraisemblance du modèle non contraint à celle du modèle nul, donc $R\geq1$. Casella–Berger notent généralement le rapport inverse $\lambda=\sup_{H_0}L/\sup_{p}L\leq1$ ; Wasserman utilise la statistique $2\log R$. Garder cette distinction explicite évite de comparer des rapports inverses sous le même nom.
 
