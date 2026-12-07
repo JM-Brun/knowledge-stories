@@ -211,3 +211,10 @@ Head courant : `40999817ae6ec74f70711fbb02796400507a05e0`. Les contrôles préc�
 ### Résultat intermédiaire des contrôles J07 — 7 décembre 2026, 10:52 UTC
 
 Sur le head `40999817ae6ec74f70711fbb02796400507a05e0`, Quality checks run #1641 est réussi. Le build Quarto run #1643 est encore en cours, sur le rendu du calendrier. Les runs #1639, #1640 et #1642 annulés pendant la transition draft → ready ne sont pas retenus comme preuves. Mettre à jour ce statut après conclusion de #1643.
+
+
+### Conclusion des contrôles J07 — 7 décembre 2026
+
+Sur le head `40999817ae6ec74f70711fbb02796400507a05e0` de la [PR #410](https://github.com/JM-Brun/knowledge-stories/pull/410), les deux workflows PR sont réussis : Quality checks run #1641 et build Quarto / publication run #1643. Le rendu du calendrier et les vérifications de publication sont passés. Le job de déploiement est ignoré sur événement PR ; aucun déploiement public n'est revendiqué. La PR est mergeable.
+
+La revue scientifique indépendante, la relecture novice, la durée réelle, l'inspection visuelle desktop/mobile, les liens/ancres et l'accessibilité restent ouvertes. La validation humaine et le statut du manifeste ne sont pas déduits de la CI.
