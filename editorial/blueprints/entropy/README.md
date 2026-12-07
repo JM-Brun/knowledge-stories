@@ -104,7 +104,7 @@ Le parcours ne raconte pas une histoire linéaire où Shannon « découlerait »
 
 ## 9. Revue pédagogique préparatoire et spécifications visuelles — 2026-12-07
 
-La revue scientifique claim par claim est terminée ; cette section prépare la revue pédagogique globale. Les durées ci-dessous sont des estimations de conception, pas des mesures sur des articles rédigés.
+La revue scientifique claim par claim est terminée ; cette section prépare la revue pédagogique globale. Les durées ci-dessous sont des cibles estimées pour les futurs articles développés, pas pour les fiches de révision ni des mesures sur des textes déjà rédigés.
 
 | Étape | Durée cible | Charge centrale | Prérequis / rôle dans le parcours |
 |---|---:|---|---|
@@ -117,6 +117,8 @@ La revue scientifique claim par claim est terminée ; cette section prépare la 
 Durée cumulée estimée : 43–64 minutes. Cette somme ne doit pas être présentée comme une durée de lecture mesurée ; chaque page reste autonome et consultable séparément.
 
 ### Intention des cinq figures
+
+Ces briefs visuels concernent d'abord les futurs articles. Une version simplifiée ne sera reprise dans la vue de révision que si elle apporte une aide réelle à la compréhension.
 
 1. **Boltzmann** : seize configurations regroupées visuellement selon les cinq valeurs de \(k\), avec multiplicité et probabilité conditionnelle à l'équiprobabilité. Pas de flèche temporelle.
 2. **Shannon** : comparaison équilibrée/biaisée, probabilités, surprisals et entropies moyennes sur une même échelle.
