@@ -133,3 +133,18 @@ Toutes les figures devront avoir un texte alternatif informatif, ne pas reposer 
 - La fiche finale ne refait aucun calcul de logits ou de softmax : elle réutilise l'exemple LLM Lab et se concentre sur les différences d'objet et d'interprétation.
 - La fiche Shannon ne développe pas les théorèmes de codage ; ce détour n'est pas nécessaire aux objectifs du parcours.
 - La durée effective, les transitions et la couverture réelle des objectifs ne pourront être validées qu'après rédaction des cinq fiches de révision et revue du rendu public.
+
+
+## 10. Implémentation de la vue de révision — état du dépôt
+
+Le dépôt possède déjà une vue de révision de travail dans l'Atelier :
+- \`src/data/entropy-series.ts\) contient les données de révision des cinq fiches, leurs dépendances et leurs ressources ;
+- \`src/components/atelier/SeriesRevision.astro\) assure le rendu générique ;
+- \`src/pages/atelier/entropie.astro\) rend le parcours et les cinq fiches ;
+- \`src/pages/atelier/entropie-synthese.astro\) rend la synthèse transversale.
+
+Ces deux routes Atelier restent explicitement \`noindex\) : ce sont des surfaces de revue, pas la publication publique finale. La donnée \`entropy-series.ts\) est la source de contenu de cette vue ; ne pas créer un second YAML/JSON ou un autre registre parallèle. Les StoryBlueprints restent les spécifications de conception et de preuve ; les données de révision en sont la transposition pédagogique.
+
+Après validation globale, la route publique dédiée devra réutiliser cette donnée et le composant existant autant que possible. Ne pas indexer ni publier la vue finale avant l'acceptation explicite du parcours.
+
+**État au 2026-12-07 :** la donnée et la synthèse de travail viennent d'être synchronisées avec les blueprints revus. Il reste à contrôler le rendu Astro, les ancres, les liens, l'accessibilité mobile et les figures avant toute publication.
