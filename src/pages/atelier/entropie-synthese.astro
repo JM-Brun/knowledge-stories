@@ -14,7 +14,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <p class="eyebrow">Atelier · Synthèse transversale</p>
       <h1>L’entropie : une famille de mesures, plusieurs niveaux de description</h1>
       <p class="lead">L’entropie apparaît lorsqu’on décrit des possibilités, une distribution ou un système à une certaine échelle. Le mot est commun, mais les objets étudiés ne le sont pas toujours. Pour comprendre les liens, il faut suivre ce qui est compté, ce qui est probabilisé, ce qui est observé et ce qui est ignoré.</p>
-      <p class="status">Synthèse de travail · Les relations pédagogiques sont établies ; la validation scientifique globale des preuves reste requise.</p>
+      <p class="status">Synthèse de travail · La revue scientifique claim par claim est achevée ; le rendu, l’accessibilité et la validation pédagogique globale restent à contrôler.</p>
     </header>
 
     <section class="thesis" aria-labelledby="thesis-title">
@@ -75,7 +75,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <span class="layer">05 · Modèles génératifs</span>
           <h3>Entropie prédictive et température de sampling</h3>
           <p>Un modèle de langage définit, pour un contexte et une tokenisation donnés, une distribution conditionnelle sur le prochain token. Son entropie décrit la dispersion de cette distribution, pas la vérité du texte généré.</p>
-          <div class="formula">H(T|c) = −Σ<sub>t</sub> p(t|c) log p(t|c)</div>
+          <div class="formula">H(X<sub>next</sub>|c) = −Σ<sub>t</sub> p(t|c) log p(t|c)</div>
           <p class="connection"><strong>Relation clé</strong> La température de sampling τ transforme les logits par softmax(z/τ). Elle règle la concentration de la distribution ; ce paramètre algorithmique n’est pas une température physique.</p>
           <a href="/knowledge-stories/atelier/entropie/#step-entropie-physique-llm-temperature">Fiche — Physique et LLMs ↗</a>
         </article>
@@ -102,7 +102,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         </article>
         <article>
           <h3>Entropie ↔ changement d’échelle</h3>
-          <p>La description macroscopique regroupe des configurations microscopiques. Les identités d’entropie conditionnelle et d’information mutuelle précisent ce qui est conservé ou perdu lorsqu’on change de variables ou de niveau d’observation. En physique, l’extensivité est une propriété conditionnelle des systèmes additifs dans la limite thermodynamique ; elle n’est pas une règle universelle pour tout système.</p>
+          <p>La description macroscopique regroupe des configurations microscopiques. Les identités d’entropie conditionnelle et d’information mutuelle précisent ce qui est conservé ou perdu lorsqu’on change de variables ou de niveau d’observation. Pour une projection déterministe W → Y, l’identité H(W) = H(Y) + H(W|Y) sépare l’information conservée de l’incertitude résiduelle sur la description fine. Cette perte est descriptive ; elle n’est pas en elle-même une dissipation physique.</p>
         </article>
         <article>
           <h3>Température physique ↔ température de sampling</h3>
@@ -123,7 +123,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             <tr><th>Boltzmann</th><td>Micro-états compatibles équiprobables</td><td>Logarithme de la multiplicité</td><td>J/K · physique statistique</td></tr>
             <tr><th>Gibbs</th><td>Distribution sur des états physiques</td><td>Dispersion probabiliste des états</td><td>J/K · physique statistique</td></tr>
             <tr><th>Shannon</th><td>Variable aléatoire</td><td>Surprise moyenne / incertitude</td><td>bit ou nat · théorie de l’information</td></tr>
-            <tr><th>Conditionnelle</th><td>Distribution conditionnelle de X sachant Y</td><td>Incertitude restante après observation de Y</td><td>bit ou nat · théorie de l’information</td></tr>
+            <tr><th>Conditionnelle</th><td>Distribution de X sachant Y</td><td>Incertitude restante après observation de Y</td><td>bit ou nat · théorie de l’information</td></tr>
+            <tr><th>Information mutuelle</th><td>Paire de variables aléatoires</td><td>Dépendance statistique entre X et Y</td><td>bit ou nat · théorie de l’information</td></tr>
             <tr><th>Prédictive LLM</th><td>Prochain token sachant un contexte</td><td>Dispersion de la distribution de génération</td><td>bit ou nat · mesure dépendante du contexte et du tokenizer</td></tr>
           </tbody>
         </table>
@@ -136,12 +137,27 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <p class="eyebrow">Un pont utile, pas une confusion</p>
         <h2 id="temperature-title">Pourquoi la température est un bon fil conducteur</h2>
       </div>
-      <p>Dans un ensemble canonique, une température plus élevée rend relativement moins coûteux les états de plus haute énergie : la distribution s’étale davantage. Dans un LLM, augmenter τ rend les probabilités issues des logits moins concentrées : davantage de tokens deviennent plausibles. Les deux opérations modifient une distribution, mais l’une découle d’un modèle d’équilibre thermique et l’autre d’un choix de décodage.</p>
+      <p>Dans un ensemble canonique, augmenter T réduit la pénalisation relative des états de plus haute énergie : leur poids relatif augmente et la distribution tend à s’aplatir. Dans un LLM, augmenter τ rend les probabilités issues des logits moins concentrées : davantage de tokens deviennent plausibles. Les deux opérations modifient une distribution, mais l’une découle d’un modèle d’équilibre thermique et l’autre d’un choix de décodage.</p>
       <div class="temperature-grid">
         <div><span>Physique</span><strong>p<sub>i</sub> ∝ exp(−E<sub>i</sub>/(k<sub>B</sub>T))</strong><p>T est une grandeur thermodynamique, exprimée en kelvins.</p></div>
         <div><span>LLM</span><strong>p<sub>i</sub> = softmax(z<sub>i</sub>/τ)</strong><p>τ est un paramètre algorithmique, sans unité kelvin.</p></div>
       </div>
       <p class="note">Ni la température de sampling ni l’entropie prédictive ne suffisent à expliquer les lois de scaling des modèles, leur intelligence, leur vérité ou leur qualité. Les lois d’échelle des modèles et la limite thermodynamique sont des sujets distincts.</p>
+    </section>
+
+    <section class="sources" aria-labelledby="sources-title">
+      <div class="section-heading">
+        <p class="eyebrow">Références de contrôle</p>
+        <h2 id="sources-title">Des sources secondaires localisées</h2>
+        <p>Les preuves et hypothèses sont contrôlées à partir de manuels et de cours universitaires ; aucune ingestion des textes fondateurs n’est requise pour ce parcours de vulgarisation.</p>
+      </div>
+      <ul class="sources-list">
+        <li><a href="https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html">David Tong — Statistical Physics</a><span>§§1.2.1–1.2.2 et §§1.3.1–1.3.3 : Boltzmann, température, ensemble canonique et entropie de Gibbs.</span></li>
+        <li><a href="https://edu.itp.phys.ethz.ch/hs14/StatPhys/Lecture-Notes.pdf">Manfred Sigrist — Statistical Physics, ETH Zürich</a><span>§2.3 pour l’ensemble canonique ; §2.5 pour les fluctuations.</span></li>
+        <li><a href="https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf">Jonathan Bain — Notes on Entropy</a><span>§§2.1–3 : Boltzmann, Gibbs, Shannon et distinctions entre cadres.</span></li>
+        <li><a href="https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/">MIT OpenCourseWare — Information and Entropy</a><span>Chapitres 1, 5, 6, 8 et 9 : information, probabilités, communications et maximum d’entropie.</span></li>
+        <li><a href="https://jm-brun.github.io/llm-lab/fr/probabilites.html">LLM Lab — Probabilités de sortie</a>, <a href="https://jm-brun.github.io/llm-lab/fr/entropy.html">Entropie prédictive</a> et <a href="https://jm-brun.github.io/llm-lab/fr/decoding-strategies.html#temperature">Température de décodage</a><span>Références techniques pour la distribution de tokens et le sampling.</span></li>
+      </ul>
     </section>
 
     <section class="boundaries" aria-labelledby="boundaries-title">
@@ -154,7 +170,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <p><strong>Ce qui varie :</strong> les objets considérés, le statut des probabilités, les contraintes, les unités, l’interprétation et les mécanismes sous-jacents.</p>
         <p><strong>Ce qu’il ne faut pas conclure :</strong> « entropie » ne signifie pas toujours désordre ; une entropie élevée ne prouve pas l’absence de structure ; une faible entropie prédictive ne garantit pas la vérité ; une analogie de formule ne démontre pas une équivalence physique.</p>
       </div>
-      <h3>Facettes connexes à approfondir séparément</h3>
+      <h3>Facettes connexes hors périmètre de cette série</h3>
       <ul class="frontiers">
         <li><strong>Entropie différentielle :</strong> variables continues ; dépend de la mesure et change avec les transformations de coordonnées, contrairement à l’entropie discrète.</li>
         <li><strong>Entropie relative (divergence de Kullback–Leibler) :</strong> compare deux distributions et n’est pas une entropie absolue ; elle est centrale en statistique et en apprentissage.</li>
@@ -214,6 +230,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   .temperature-grid p { margin: 0; color: var(--muted); font-size: .8rem; }
   .takeaways { display: grid; gap: .7rem; }
   .takeaways p { margin: 0; padding: .9rem 1rem; background: #f5f2ea; color: #55534b; font-size: .86rem; }
+  .sources-list { display: grid; gap: .75rem; max-width: 66rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  .sources-list li { display: grid; gap: .2rem; padding: .8rem 1rem; border: 1px solid var(--line); background: #fbf9f3; color: #55534b; font-size: .82rem; line-height: 1.6; }
+  .sources-list a { width: fit-content; color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+  .sources-list span { color: var(--muted); font-size: .78rem; }
   .frontiers { display: grid; gap: .6rem; max-width: 66rem; padding-left: 1.2rem; color: #55534b; font-size: .84rem; line-height: 1.7; }
   .conclusion { max-width: 65rem; margin: 2rem 0; padding-left: 1rem; border-left: 3px solid #315b45; color: var(--ink); font: 500 1.2rem/1.6 var(--serif); }
   .back-link-bottom { margin-top: 2rem; }
