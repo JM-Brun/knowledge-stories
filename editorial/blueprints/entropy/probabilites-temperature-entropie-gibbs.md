@@ -1,6 +1,6 @@
 # StoryBlueprint — De la probabilité à la température : l’entropie de Gibbs
 
-> Statut : provisoire. Claims physiques bloqués tant que #321 ne fournit pas les preuves nécessaires.
+> Statut : provisoire. Claims physiques à contrôler avec des cours universitaires de mécanique statistique ; l'extraction primaire exhaustive n'est pas un prérequis.
 
 ## Rôle
 - **Question :** comment passer du comptage des configurations à une description probabiliste d'un système physique ?
@@ -29,13 +29,13 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
 |---|---|---|
-| Forme de Gibbs pour une distribution d'états définis | **Bloqué #321** | Jaynes / source de mécanique statistique, extrait localisé |
-| Cas équiprobable → Boltzmann | Démonstration conditionnelle, à sourcer | Algèbre + cadre de comptage |
-| Contraintes et ensemble déterminent la distribution pertinente | **Bloqué #321** | Source et hypothèses |
-| Lien statistique / thermodynamique | **Bloqué #321** | Source physique et conditions |
-| Distribution canonique et facteur de Boltzmann | **Bloqué #321** | Source de mécanique statistique, normalisation et rôle de Z |
+| Forme de Gibbs pour une distribution d'états définis | À contrôler | Tong, §1.3.3 ; ETH Zürich, §2.1–2.3 ; Bain, §2.2 |
+| Cas équiprobable → Boltzmann | Démonstration conditionnelle | Algèbre + Tong, §1.3.3 |
+| Contraintes et ensemble déterminent la distribution pertinente | À contrôler | Tong, §1.3 ; ETH Zürich, §§2.1–2.3 |
+| Lien statistique / thermodynamique | À contrôler | Tong, §1.2.2 ; Callen ou manuel de thermodynamique à sélectionner |
+| Distribution canonique et facteur de Boltzmann | À contrôler | Tong, §§1.3.1–1.3.3 ; ETH Zürich, §2.3 |
 | Définition thermodynamique de T par la dérivée de S | **Bloqué #321** | Source de thermodynamique, contraintes constantes explicites |
-| Grandeurs extensives / intensives et limite thermodynamique | À sourcer | Source de thermodynamique, conditions d’extensivité et exemple de mise à l’échelle |
+| Grandeurs extensives / intensives et limite thermodynamique | À contrôler | Tong, §§1.2–1.3 ; ETH Zürich, §2.5 |
 | Formulation précise du deuxième principe | À vérifier | Source de thermodynamique |
 
 ## Exemple et figure
@@ -52,3 +52,4 @@ Pré-requis recommandé : « Des configurations à l’entropie de Boltzmann » 
 - [ ] Formules, unités et cas équiprobable validés.
 - [ ] Aucun claim non sourcé sur équilibre/irréversibilité.
 - [ ] Durée compatible avec 10–15 min.
+\n\n## Références de contrôle\n- David Tong, *Statistical Physics*, §§1.2–1.3 : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/\n- Manfred Sigrist, ETH Zürich, *Statistical Physics*, §§2.1–2.5 : https://itp-www-beisert.ethz.ch/hs14/StatPhys/Lecture-Notes.pdf\n- Daniel F. Styer, *Statistical Mechanics*, §§4.3–4.4 : https://isis2.oberlin.edu/physics/dstyer/StatMech/book.pdf\n- Jonathan Bain, *Notes on Entropy*, §2.2 : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf\n\nCes références secondaires sont suffisantes pour la dérivation pédagogique ; Gibbs et Jaynes restent des repères historiques facultatifs.\n
