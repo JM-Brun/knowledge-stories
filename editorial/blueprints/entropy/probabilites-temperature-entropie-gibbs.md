@@ -22,7 +22,8 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire l'entropie s
 5. **Dériver les poids canoniques par contact avec un réservoir.** À partir de l'équiprobabilité des micro-états du système total isolé et de la multiplicité du réservoir, obtenir \(p_i\propto e^{-\beta E_i}\), avec \(\beta=1/(k_BT)\), puis normaliser par \(Z=\sum_i e^{-\beta E_i}\). Pour la distribution canonique d'équilibre, l'entropie statistique de Gibbs \\(S_G[p^{\\mathrm{eq}}]\\) correspond à l'entropie thermodynamique \\(S_{\\mathrm{th}}\\) du système dans le cadre considéré. Définir la température par la pente \(1/T=(\partial S_{\mathrm{th}}/\partial U)_{V,N}\).
 6. Calculer l'exemple à deux niveaux pour \(T_0\) et \(2T_0\).
 7. Présenter en contrepoint bref le maximum d'entropie sous contrainte d'énergie moyenne : même famille exponentielle, autre justification ; aucun calcul variationnel détaillé.
-8. Conclure par les limites : la formule ne démontre ni dynamique, ni irréversibilité, ni deuxième principe.
+8. Relier brièvement l'additivité à la composition : pour des sous-systèmes statistiquement indépendants, l'entropie de Gibbs de la loi jointe est additive. En présence de dépendance, la correction est portée par l'information mutuelle ; renvoyer le calcul détaillé à la fiche Agrégation.
+9. Conclure par les limites : la formule ne démontre ni dynamique, ni irréversibilité, ni deuxième principe.
 
 ### Repère : microcanonique et canonique
 
@@ -51,7 +52,7 @@ p_1(T)=\frac{1}{1+e^{\varepsilon/(k_BT)}}.
 En posant \(T_0=\varepsilon/k_B\), on obtient \(p_1(T_0)=1/(1+e)\approx0,269\). À température doublée, \(p_1(2T_0)=1/(1+e^{1/2})\approx0,378\). La probabilité du niveau fondamental est \(p_0=1-p_1\). Ce calcul montre que l'augmentation de T rend ici la distribution moins concentrée sur l'état fondamental ; il ne prétend pas modéliser un gaz réel. Figure : deux panneaux strictement à la même échelle, \(T=T_0\) puis \(T=2T_0\), chacun avec deux barres \(p_0\) et \(p_1\) et les valeurs numériques affichées ; conserver les niveaux \(E_0=0\) et \(E_1=\varepsilon\) dans la légende. Texte alternatif : « Dans un système canonique non dégénéré à deux niveaux, la probabilité du niveau excité passe d'environ 0,269 à 0,378 quand la température double. » Ne pas représenter un gaz réel ni une trajectoire temporelle.
 
 ## Limites
-Un ensemble statistique est une représentation probabiliste, pas un système physique supplémentaire. Une distribution arbitraire ne prouve pas l'équilibre. La loi canonique obtenue par réservoir suppose un couplage suffisamment faible et un réservoir beaucoup plus grand. La maximisation d'entropie est une règle d'inférence sous contraintes ; elle ne décrit pas à elle seule une dynamique ni une relaxation physique. Les deux routes peuvent conduire à la même forme mathématique sans avoir la même interprétation. Ne pas déduire le deuxième principe de la seule formule de Gibbs, ni assimiler toute entropie de Shannon à une entropie thermodynamique. La relation \(1/T=(\partial S_{\mathrm{th}}/\partial U)_{V,N}\) concerne l'entropie thermodynamique à l'équilibre ; ne pas la présenter comme une définition de l'entropie d'une distribution arbitraire.
+Un ensemble statistique est une représentation probabiliste, pas un système physique supplémentaire. Une distribution arbitraire ne prouve pas l'équilibre. L'additivité de Gibbs vaut pour des distributions indépendantes ; pour des sous-systèmes corrélés, elle ne peut être invoquée sans terme de dépendance (information mutuelle). La loi canonique obtenue par réservoir suppose un couplage suffisamment faible et un réservoir beaucoup plus grand. La maximisation d'entropie est une règle d'inférence sous contraintes ; elle ne décrit pas à elle seule une dynamique ni une relaxation physique. Les deux routes peuvent conduire à la même forme mathématique sans avoir la même interprétation. Ne pas déduire le deuxième principe de la seule formule de Gibbs, ni assimiler toute entropie de Shannon à une entropie thermodynamique. La relation \(1/T=(\partial S_{\mathrm{th}}/\partial U)_{V,N}\) concerne l'entropie thermodynamique à l'équilibre ; ne pas la présenter comme une définition de l'entropie d'une distribution arbitraire.
 
 ## Liens
 Pré-requis recommandé : « Des configurations à l’entropie de Boltzmann » ; connexion à « Quantifier l’incertitude : l’entropie de Shannon » ; prépare « Changer d’échelle : agréger les états et l’information ». Transition : que devient l'information quand on change de niveau d'observation ?
@@ -62,6 +63,7 @@ Pré-requis recommandé : « Des configurations à l’entropie de Boltzmann » 
 - [x] Exemple à deux niveaux recalculé : \(p_1(T_0)=0,269\), \(p_1(2T_0)=0,378\), avec \(T_0=\varepsilon/k_B\).
 - [x] Justification physique par réservoir distinguée du principe inférentiel de maximum d'entropie (MIT OCW, chap. 9).
 - [ ] Durée et charge cognitive à confirmer sur la fiche de révision.
+- [ ] Localiser le résultat d'additivité de Gibbs et sa correction par dépendance avant de le déclarer validé ; ne pas développer cette démonstration dans la fiche.
 
 ## Références de contrôle
 - David Tong, *Statistical Physics*, §§1.2.1–1.2.2 et §§1.3.1–1.3.3 : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html
