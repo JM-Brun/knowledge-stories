@@ -1,0 +1,201 @@
+---
+title: "Sept piles sur dix : est-ce assez pour conclure ?"
+subtitle: "Jour 8 · Vraisemblance, estimation et évidence statistique"
+description: "Pourquoi 7 piles sur 10 et 70 sur 100 donnent la même estimation, mais pas les mêmes éléments contre l'hypothèse d'une pièce équilibrée."
+---
+
+> **Environ 12 à 15 minutes** — Dix lancers donnent sept piles. Cent lancers en donnent soixante-dix. La proportion est la même ; ce que l'on peut conclure ne l'est pas.
+>
+> **Prérequis** — Probabilités élémentaires, fractions et logarithmes. La vraisemblance et le test sont introduits progressivement.
+>
+> **À la fin** — Vous saurez retrouver le maximum de vraisemblance d'un modèle binomial et distinguer estimation ponctuelle, rapport de vraisemblance et p-value.
+
+<nav class="story-route" aria-label="Les quatre étapes du raisonnement">
+<a href="#une-estimation"><span>01</span><strong>Estimer un paramètre</strong></a>
+<a href="#meme-taux"><span>02</span><strong>Comparer les échantillons</strong></a>
+<a href="#test-exact"><span>03</span><strong>Tester une hypothèse</strong></a>
+<a href="#limites"><span>04</span><strong>Interpréter avec prudence</strong></a>
+</nav>
+
+## Sept piles sur dix : la pièce est-elle biaisée ? {#une-estimation}
+
+Une pièce est lancée dix fois. Sept fois, elle tombe sur pile. Une conclusion semble s'imposer : la fréquence observée est de 70 %, donc la probabilité d'obtenir pile serait de 70 % et la pièce serait biaisée.
+
+La première partie du raisonnement est correcte comme **estimation**. La seconde va trop vite. Une série de dix lancers peut produire sept piles simplement par fluctuation, même si la pièce est parfaitement équilibrée.
+
+Pour séparer ces deux affirmations, posons un modèle explicite. Chaque lancer est une variable de Bernoulli, indépendante des autres, avec une probabilité constante (p) d'obtenir pile. On observe (k) piles au cours de (n) lancers. La question est alors double :
+
+- quelle valeur de (p) rend les observations les plus compatibles avec ce modèle ?
+- les observations sont-elles suffisamment surprenantes si la pièce est équilibrée, c'est-à-dire si (p=0{,}5) ?
+
+Ces questions sont liées, mais elles ne sont pas équivalentes.
+
+## Ce que signifie maximiser la vraisemblance
+
+La vraisemblance mesure la compatibilité des observations avec une valeur donnée du paramètre. Pour une séquence contenant (k) piles et (n-k) faces, elle s'écrit :
+
+[
+L(p)=p^k(1-p)^{n-k}, qquad 0leq pleq1.
+]
+
+On considère ici la séquence observée. Si l'on ne retient que le nombre total de piles, sa probabilité comporte en plus le facteur combinatoire (inom nk). Ce facteur ne dépend pas de (p) : il ne change donc pas la valeur qui maximise la vraisemblance.
+
+Pour trouver cette valeur, il est plus simple de travailler avec le logarithme :
+
+[
+ell(p)=log L(p)=klog p+(n-k)log(1-p).
+]
+
+Pour (0<p<1), sa dérivée est :
+
+[
+ell'(p)=rac{k}{p}-rac{n-k}{1-p}.
+]
+
+En annulant cette dérivée, on obtient :
+
+[
+rac{k}{p}=rac{n-k}{1-p}
+quadLongrightarrowquad
+k(1-p)=p(n-k)
+quadLongrightarrowquad
+widehat p=rac{k}{n}.
+]
+
+La dérivée seconde est négative sur l'intervalle intérieur : il s'agit bien d'un maximum. Lorsque toutes les observations sont identiques ((k=0) ou (k=n)), le maximum se trouve respectivement en (p=0) ou (p=1).
+
+Pour sept piles sur dix :
+
+[
+widehat p=rac{7}{10}=0{,}7.
+]
+
+Le maximum de vraisemblance fournit donc une estimation ponctuelle de 70 %. Il ne dit pas, à lui seul, si cette valeur est précisément connue, si l'écart à 50 % est convaincant ou si une décision doit être prise.
+
+## Même proportion, quantité d'information différente {#meme-taux}
+
+Comparons maintenant deux expériences :
+
+| Expérience | Piles | Lancers | Fréquence | Maximum de vraisemblance |
+|---|---:|---:|---:|---:|
+| A | 7 | 10 | 70 % | 0,70 |
+| B | 70 | 100 | 70 % | 0,70 |
+
+Le modèle donne exactement la même estimation dans les deux cas. Pourtant, il serait étonnant d'accorder le même poids à sept piles sur dix et à soixante-dix piles sur cent : la seconde observation est plus difficile à expliquer par une simple fluctuation autour de 50 %.
+
+Pour quantifier cette différence, comparons la vraisemblance maximisée à celle obtenue sous l'hypothèse d'une pièce équilibrée :
+
+[
+R=rac{L(widehat p)}{L(0{,}5)}.
+]
+
+Ce rapport est supérieur ou égal à 1 puisque le numérateur maximise la vraisemblance sur toutes les valeurs possibles de (p), tandis que le dénominateur impose (p=0{,}5). On l'appelle ici rapport de vraisemblance généralisé. Certaines références utilisent le rapport inverse (lambda=L(0{,}5)/L(widehat p)), inférieur ou égal à 1 ; il faut donc toujours vérifier la convention.
+
+Pour l'expérience A :
+
+[
+R_{10}
+=rac{0{,}7^7,0{,}3^3}{0{,}5^{10}}
+approx 2{,}28.
+]
+
+Pour l'expérience B :
+
+[
+R_{100}
+=rac{0{,}7^{70},0{,}3^{30}}{0{,}5^{100}}
+approx 3745{,}42.
+]
+
+Les deux échantillons ont la même fréquence observée, mais la vraisemblance maximisée est beaucoup plus grande relativement à celle de l'hypothèse équilibrée dans le second cas.
+
+Ce rapport compare deux ajustements de vraisemblance. Il **ne donne pas** la probabilité que la pièce soit biaisée, ni celle que (p=0{,}7) soit vrai. Ce n'est pas un facteur de Bayes : pour calculer une probabilité a posteriori du paramètre, il faudrait notamment spécifier une distribution a priori et intégrer la vraisemblance sur les valeurs possibles de (p).
+
+## Une autre lecture : le test binomial exact {#test-exact}
+
+On peut poser directement la question suivante :
+
+[
+H_0:p=0{,}5
+qquad	ext{contre}qquad
+H_1:p
+eq0{,}5.
+]
+
+Sous (H_0), le nombre (X) de piles suit une loi binomiale (operatorname{Bin}(n,0{,}5)). Une p-value mesure, en supposant l'hypothèse nulle vraie, la probabilité d'obtenir un résultat au moins aussi incompatible avec elle que celui observé, selon la statistique et la convention de test retenues.
+
+Pour rendre le calcul transparent dans cet exemple symétrique, on additionne les deux queues au moins aussi éloignées de l'espérance (n/2) que le résultat observé. Pour 7 piles sur 10 :
+
+[
+p_{mathrm{exact}}
+=P(Xleq3)+P(Xgeq7)
+=2P(Xgeq7)
+=0{,}34375.
+]
+
+Pour 70 piles sur 100 :
+
+[
+p_{mathrm{exact}}
+=P(Xleq30)+P(Xgeq70)
+=2P(Xgeq70)
+approx 0{,}0000785.
+]
+
+| Données | Rapport (R) | p-value bilatérale exacte |
+|---|---:|---:|
+| 7 piles sur 10 | 2,28 | 0,34375 |
+| 70 piles sur 100 | 3 745,42 | 0,0000785 |
+
+Les deux calculs racontent une histoire cohérente : sept piles sur dix ne constituent pas un résultat particulièrement rare sous l'hypothèse d'équilibre ; soixante-dix piles sur cent le sont beaucoup plus.
+
+La convention bilatérale doit toutefois être précisée. Pour le test binomial exact, plusieurs définitions sont possibles. Les méthodes dites *central* et *minlike* donnent ici les mêmes valeurs parce que (p_0=0{,}5) rend la loi symétrique et que les observations sont symétriques autour de l'espérance. Cette égalité ne vaut pas en général pour une hypothèse nulle (p_0
+eq0{,}5). Dans R, la fonction `stats::binom.test` expose ces deux méthodes dans son implémentation ; la méthode par défaut actuelle est `minlike`.
+
+## Ce que ces résultats autorisent à dire — et ce qu'ils n'autorisent pas {#limites}
+
+Une p-value de 0,34375 ne signifie pas qu'il y a 34,375 % de chances que la pièce soit équilibrée. Elle signifie que, si (p=0{,}5) et le modèle binomial sont vrais, la probabilité d'obtenir un résultat au moins aussi extrême selon le test retenu vaut 0,34375.
+
+De même, une petite p-value ne mesure pas directement l'importance pratique d'un écart. Elle ne donne pas non plus la probabilité que l'hypothèse nulle soit vraie. Elle indique à quel point les observations seraient inhabituelles sous cette hypothèse, compte tenu du modèle et de la procédure de test.
+
+Il faut également distinguer trois situations :
+
+- **Ne pas rejeter (H_0)** : les données ne fournissent pas, avec le seuil et le test choisis, des éléments suffisants contre l'équilibre. Cela ne prouve pas que la pièce est équilibrée.
+- **Rejeter (H_0)** : les données sont suffisamment incompatibles avec l'équilibre selon la règle de décision retenue. Cela ne prouve pas que le modèle binomial est correct ni que la pièce présente un biais stable de 20 points.
+- **Estimer (p)** : (widehat p=0{,}7) est la valeur qui maximise la vraisemblance dans les deux expériences. Cette estimation ponctuelle ne résume pas toute l'incertitude d'échantillonnage.
+
+Enfin, le calcul suppose que les lancers sont indépendants, que la probabilité (p) reste constante et que le protocole de lancer et d'observation est stable. Une pièce qui change de comportement, des lancers dépendants ou un dispositif défectueux peuvent invalider le modèle. Accumuler davantage de données réduit l'incertitude **sous le modèle** ; cela ne corrige pas un modèle inadéquat.
+
+Dans une application de Data Science, la même distinction apparaît lorsqu'on observe un taux de clic, de conversion, de défaut ou de prédictions correctes. Une proportion mesurée est une estimation. Pour savoir si elle s'écarte réellement d'une référence, il faut tenir compte de la taille de l'échantillon, du processus qui produit les observations et de l'hypothèse précise que l'on veut examiner. Et pour décider si cet écart compte, il faut encore considérer ses conséquences pratiques.
+
+## Le réflexe à conserver
+
+Avant de conclure à partir d'une proportion, séparez les questions :
+
+1. **Quelle quantité est estimée ?** Ici, la probabilité (p) d'obtenir pile.
+2. **Quel modèle relie les observations au paramètre ?** Ici, des lancers indépendants de probabilité constante.
+3. **Quelle hypothèse veut-on mettre à l'épreuve ?** Ici, (p=0{,}5).
+4. **Quelle procédure quantifie l'incompatibilité ?** Un rapport de vraisemblance ou un test exact, avec une convention explicitée.
+5. **Quelle décision doit être prise ?** Détecter un écart, en mesurer l'importance ou agir sont des objectifs distincts.
+
+La même fréquence peut correspondre à des niveaux d'information très différents. **Estimer un paramètre n'est pas démontrer une hypothèse.** La taille de l'échantillon, le modèle et la question posée déterminent ce que les observations permettent réellement de conclure.
+
+## Sources
+
+- **George Casella et Roger L. Berger (2002)**, *Statistical Inference*, 2e éd., Duxbury. §7.2.2, pp. 315–323, pour le maximum de vraisemblance ; §8.2.1, pp. 374–379, pour les tests du rapport de vraisemblance ; §8.3.4, pp. 397–400, pour les p-values ; §8.5.2, pp. 414–415, pour l'interprétation du rapport de vraisemblance comme mesure d'évidence entre deux hypothèses simples. Cette dernière portée ne doit pas être généralisée sans précaution aux hypothèses composites.
+- **Larry Wasserman (2004)**, *All of Statistics: A Concise Course in Statistical Inference*, Springer. §9.3, pp. 122–123, pour le maximum de vraisemblance ; §10.2, pp. 156–158, pour les p-values ; §10.6, pp. 164–165, pour le test du rapport de vraisemblance ; exercice 15 du chapitre 10, p. 173, pour le cas binomial.
+- **R Project**, documentation de [`stats::binom.test`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/binom.test.html) et [code source officiel](https://svn.r-project.org/R/trunk/src/library/stats/R/binom.test.R). L'implémentation consultée expose `two.sided.method = c("minlike", "central")`, avec `minlike` par défaut. La version de R doit être indiquée si l'on reproduit ces résultats avec le logiciel.
+
+Les calculs numériques de l'article sont reproduits directement à partir du modèle binomial ; ils ne sont pas attribués aux ouvrages cités.
+
+## Connexions utiles
+
+- [Jour 2 — 50 000 réponses valent-elles mieux que 1 000 ?](jour-02.html) : la taille ne compense pas un mécanisme de sélection qui ne représente pas la population visée.
+- [Jour 5 — Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?](jour-05.html) : entropie d'une distribution prédictive et vraisemblance d'un modèle répondent à des questions différentes.
+- [Jour 9 — Que demande-t-on à un modèle quand on choisit sa perte ?](jour-09.html) : la quantité estimée dépend de l'objectif mathématique choisi.
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="jour-07.html">← Jour 07 · Deux variables presque redondantes</a>
+<a href="../index.html">Le calendrier complet</a>
+<a href="jour-09.html">Jour 09 · Que demande-t-on à un modèle quand on choisit sa perte ? →</a>
+</nav>
