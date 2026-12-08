@@ -12,14 +12,14 @@
 La page suit un fil unique : une distribution sur des états → entropie de Gibbs → cas équiprobable → distribution canonique obtenue par contact avec un réservoir thermique. Elle ne dérive pas exhaustivement les trois ensembles et ne démontre ni le deuxième principe ni l'irréversibilité. Les grandeurs extensives/intensives, l'équivalence détaillée des ensembles et la démonstration du deuxième principe ne sont pas des objectifs de cette fiche.
 
 ## Objectifs observables
-Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum_i p_i\ln p_i\), retrouver \(S=k_B\ln\Omega\) dans le cas équiprobable, expliquer pourquoi la température fixe la pondération canonique et reconnaître que le maximum d'entropie sous contrainte d'énergie moyenne fournit une justification inférentielle distincte.
+Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire l'entropie statistique de Gibbs \(S_G[p]=-k_B\sum_i p_i\ln p_i\), retrouver l'entropie de Boltzmann \(S_B=k_B\ln\Omega\) dans le cas équiprobable, expliquer pourquoi la température fixe la pondération canonique et reconnaître que le maximum d'entropie sous contrainte d'énergie moyenne fournit une justification inférentielle distincte.
 
 ## Progression
 1. Reprendre les micro/macro-états de la fiche Boltzmann et rappeler la condition d'équiprobabilité.
-2. Définir l'entropie de Gibbs pour une distribution discrète normalisée.
-3. Retrouver Boltzmann dans le cas équiprobable.
+2. Définir l'entropie statistique de Gibbs \(S_G[p]=-k_B\sum_i p_i\ln p_i\) pour une distribution discrète normalisée.
+3. Retrouver \(S_B=k_B\ln\Omega\) dans le cas équiprobable.
 4. **Distinguer les ensembles avant de dériver une loi.** Dans l'ensemble microcanonique, le système isolé est décrit à énergie, volume et nombre de particules fixés ; les micro-états accessibles de la coquille d'énergie sont équiprobables dans le modèle retenu. Dans l'ensemble canonique, le système échange de l'énergie avec un réservoir : volume, nombre de particules et température sont fixés, tandis que l'énergie du système fluctue.
-5. **Dériver les poids canoniques par contact avec un réservoir.** À partir de l'équiprobabilité des micro-états du système total isolé et de la multiplicité du réservoir, obtenir \(p_i\propto e^{-\beta E_i}\), avec \(\beta=1/(k_BT)\), puis normaliser par \(Z=\sum_i e^{-\beta E_i}\). Relier enfin \(T\) à la pente de l'entropie thermodynamique à volume et nombre de particules fixés.
+5. **Dériver les poids canoniques par contact avec un réservoir.** À partir de l'équiprobabilité des micro-états du système total isolé et de la multiplicité du réservoir, obtenir \(p_i\propto e^{-\beta E_i}\), avec \(\beta=1/(k_BT)\), puis normaliser par \(Z=\sum_i e^{-\beta E_i}\). À l'équilibre, relier l'entropie statistique de Gibbs à l'entropie thermodynamique de l'état décrit ; définir la température par la pente \(1/T=(\partial S_{\\mathrm{th}}/\partial U)_{V,N}\).
 6. Calculer l'exemple à deux niveaux pour \(T_0\) et \(2T_0\).
 7. Présenter en contrepoint bref le maximum d'entropie sous contrainte d'énergie moyenne : même famille exponentielle, autre justification ; aucun calcul variationnel détaillé.
 8. Conclure par les limites : la formule ne démontre ni dynamique, ni irréversibilité, ni deuxième principe.
@@ -36,10 +36,10 @@ Le passage au canonique ne signifie pas que l'énergie n'est plus conservée : l
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
 |---|---|---|
-| Forme de Gibbs pour une distribution discrète normalisée | Vérifié | Tong, §1.3.3, équation (1.30) ; Bain, §2.2 ; préciser que le logarithme est naturel |
-| Cas équiprobable → Boltzmann | Vérifié algébriquement | Pour Ω états équiprobables, S_G = −k_B × Ω × (1/Ω) × ln(1/Ω) = k_B ln Ω ; Tong, §1.3.3 |
+| Forme de Gibbs pour une distribution discrète normalisée | Vérifié | (S_G[p]=-k_B\sum_i p_i\ln p_i) ; Tong, §1.3.3, équation (1.30) ; Bain, §2.2 ; logarithme naturel |
+| Cas équiprobable → Boltzmann | Vérifié algébriquement | Pour \(\Omega\) états équiprobables, \(S_G[p]=-k_B\sum_i(1/\Omega)\ln(1/\Omega)=k_B\ln\Omega=S_B\) ; Tong, §1.3.3 |
 | Distribution canonique issue du contact avec un réservoir | Vérifié sous hypothèses | Tong, §1.3.1 ; Bain, §2.2 ; réservoir beaucoup plus grand, échange d'énergie et couplage suffisamment faible |
-| Température thermodynamique `1/T = (∂S/∂U)ᵥ,ₙ` | Vérifié | Tong, §1.2.2 ; dérivée à volume et nombre de particules fixés dans le cadre d'équilibre |
+| Température thermodynamique \(1/T=(\partial S_{\mathrm{th}}/\partial U)_{V,N}\) | Vérifié | Tong, §1.2.2 ; dérivée de l'entropie thermodynamique à volume et nombre de particules fixés, à l'équilibre |
 
 ## Exemple et figure
 Système à deux niveaux non dégénérés, \(E_0=0\) et \(E_1=\varepsilon>0\). La fonction de partition vaut \(Z=1+e^{-\varepsilon/(k_BT)}\), et la probabilité du niveau excité :
@@ -51,7 +51,7 @@ p_1(T)=\frac{1}{1+e^{\varepsilon/(k_BT)}}.
 En posant \(T_0=\varepsilon/k_B\), on obtient \(p_1(T_0)=1/(1+e)\approx0,269\). À température doublée, \(p_1(2T_0)=1/(1+e^{1/2})\approx0,378\). La probabilité du niveau fondamental est \(p_0=1-p_1\). Ce calcul montre que l'augmentation de T rend ici la distribution moins concentrée sur l'état fondamental ; il ne prétend pas modéliser un gaz réel. Figure : deux panneaux strictement à la même échelle, \(T=T_0\) puis \(T=2T_0\), chacun avec deux barres \(p_0\) et \(p_1\) et les valeurs numériques affichées ; conserver les niveaux \(E_0=0\) et \(E_1=\varepsilon\) dans la légende. Texte alternatif : « Dans un système canonique non dégénéré à deux niveaux, la probabilité du niveau excité passe d'environ 0,269 à 0,378 quand la température double. » Ne pas représenter un gaz réel ni une trajectoire temporelle.
 
 ## Limites
-Un ensemble statistique est une représentation probabiliste, pas un système physique supplémentaire. Une distribution arbitraire ne prouve pas l'équilibre. La loi canonique obtenue par réservoir suppose un couplage suffisamment faible et un réservoir beaucoup plus grand. La maximisation d'entropie est une règle d'inférence sous contraintes ; elle ne décrit pas à elle seule une dynamique ni une relaxation physique. Les deux routes peuvent conduire à la même forme mathématique sans avoir la même interprétation. Ne pas déduire le deuxième principe de la seule formule de Gibbs, ni assimiler toute entropie de Shannon à une entropie thermodynamique. La relation `1/T = (∂S/∂U)ᵥ,ₙ` concerne l'entropie thermodynamique à l'équilibre.
+Un ensemble statistique est une représentation probabiliste, pas un système physique supplémentaire. Une distribution arbitraire ne prouve pas l'équilibre. La loi canonique obtenue par réservoir suppose un couplage suffisamment faible et un réservoir beaucoup plus grand. La maximisation d'entropie est une règle d'inférence sous contraintes ; elle ne décrit pas à elle seule une dynamique ni une relaxation physique. Les deux routes peuvent conduire à la même forme mathématique sans avoir la même interprétation. Ne pas déduire le deuxième principe de la seule formule de Gibbs, ni assimiler toute entropie de Shannon à une entropie thermodynamique. La relation \(1/T=(\partial S_{\mathrm{th}}/\partial U)_{V,N}\) concerne l'entropie thermodynamique à l'équilibre ; ne pas la présenter comme une définition de l'entropie d'une distribution arbitraire.
 
 ## Liens
 Pré-requis recommandé : « Des configurations à l’entropie de Boltzmann » ; connexion à « Quantifier l’incertitude : l’entropie de Shannon » ; prépare « Changer d’échelle : agréger les états et l’information ». Transition : que devient l'information quand on change de niveau d'observation ?
