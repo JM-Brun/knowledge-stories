@@ -1,6 +1,6 @@
 # Série Entropie — carte pédagogique et couverture des blueprints
 
-> Statut : cinq StoryBlueprints définis et revue scientifique claim par claim documentée ; affinements ciblés sur l'agrégation et la comparaison intégrés à `main` ; correction Shannon en revue (#427) et clarification Gibbs en revue (#428) ; validation pédagogique globale et éditoriale encore ouvertes. Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
+> Statut au 2026-12-08 : cinq StoryBlueprints et revue scientifique claim par claim documentés ; affinements agrégation/comparaison (#426), Shannon (#427) et Gibbs (#428) intégrés à `main` ; validation pédagogique globale et éditoriale encore ouvertes. Le travail restant et les conditions de passage sont synthétisés dans [le document de reprise](../../audits/entropy-series-remaining-work-2026-12-08.md). Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
 
 ## 1. Identifiants éditoriaux et carte de dépendances
 
@@ -167,3 +167,12 @@ Une première version de l'article transversal existe désormais dans Wiki Knowl
 Le graphe contient déjà des pages sur les distributions, les probabilités catégorielles, Shannon, compression et MDL. Il faut donc vérifier les concepts canoniques et les alias avant toute création. L'article candidat ne sera rédigé qu'après validation de cette absence de doublon et contrôle de sources avec localisateurs.
 
 **Conséquence éditoriale :** ne pas alourdir les cinq fiches avec une digression sur les tribus ou l'intégration de Lebesgue. Ajouter au besoin un renvoi de prérequis vers l'article transversal une fois celui-ci validé. La revue scientifique et la validation pédagogique des cinq fiches restent distinctes de ce chantier.
+
+
+## 10. Travail restant et portes de validation — 2026-12-08
+
+Les PR #426, #427 et #428 sont fusionnées. Elles stabilisent les corrections ciblées des blueprints ; elles ne valident pas globalement la série.
+
+Le travail restant est ordonné : arbitrage éditorial global dans #365 → synchronisation de la vue de révision avec les corrections des cinq blueprints → réalisation et contrôle des figures → validation technique, accessibilité et charge cognitive du rendu → décision de publication de la vue de révision → rédaction séquentielle des articles. La rédaction reste bloquée jusqu'à l'acceptation explicite de la modélisation.
+
+Le détail des critères d'acceptation, tâches et responsabilités est maintenu dans [le document de reprise du 8 décembre](../../audits/entropy-series-remaining-work-2026-12-08.md). L'issue #365 reste le suivi opérationnel unique ; ce README est la carte de la série, pas un second backlog.
