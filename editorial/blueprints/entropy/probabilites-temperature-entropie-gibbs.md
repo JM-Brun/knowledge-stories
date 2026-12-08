@@ -19,7 +19,7 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire l'entropie s
 2. Définir l'entropie statistique de Gibbs \(S_G[p]=-k_B\sum_i p_i\ln p_i\) pour une distribution discrète normalisée.
 3. Retrouver \(S_B=k_B\ln\Omega\) dans le cas équiprobable.
 4. **Distinguer les ensembles avant de dériver une loi.** Dans l'ensemble microcanonique, le système isolé est décrit à énergie, volume et nombre de particules fixés ; les micro-états accessibles de la coquille d'énergie sont équiprobables dans le modèle retenu. Dans l'ensemble canonique, le système échange de l'énergie avec un réservoir : volume, nombre de particules et température sont fixés, tandis que l'énergie du système fluctue.
-5. **Dériver les poids canoniques par contact avec un réservoir.** À partir de l'équiprobabilité des micro-états du système total isolé et de la multiplicité du réservoir, obtenir \(p_i\propto e^{-\beta E_i}\), avec \(\beta=1/(k_BT)\), puis normaliser par \(Z=\sum_i e^{-\beta E_i}\). À l'équilibre, relier l'entropie statistique de Gibbs à l'entropie thermodynamique de l'état décrit ; définir la température par la pente \(1/T=(\partial S_{\mathrm{th}}/\partial U)_{V,N}\).
+5. **Dériver les poids canoniques par contact avec un réservoir.** À partir de l'équiprobabilité des micro-états du système total isolé et de la multiplicité du réservoir, obtenir \(p_i\propto e^{-\beta E_i}\), avec \(\beta=1/(k_BT)\), puis normaliser par \(Z=\sum_i e^{-\beta E_i}\). Pour la distribution canonique d'équilibre, l'entropie statistique de Gibbs S_G[p^{eq}] correspond à l'entropie thermodynamique S_th du système dans le cadre considéré. Définir la température par la pente \(1/T=(\partial S_{\mathrm{th}}/\partial U)_{V,N}\).
 6. Calculer l'exemple à deux niveaux pour \(T_0\) et \(2T_0\).
 7. Présenter en contrepoint bref le maximum d'entropie sous contrainte d'énergie moyenne : même famille exponentielle, autre justification ; aucun calcul variationnel détaillé.
 8. Conclure par les limites : la formule ne démontre ni dynamique, ni irréversibilité, ni deuxième principe.
@@ -28,7 +28,7 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire l'entropie s
 
 | Ensemble | Système considéré | Grandeurs fixées | Grandeur qui fluctue | Origine de la loi |
 |---|---|---|---|---|
-| Microcanonique | Système isolé | \(E,V,N\) | Aucune de ces grandeurs macroscopiques dans le modèle idéal | Équiprobabilité des micro-états accessibles à l'énergie considérée |
+| Microcanonique | Système isolé | \(E,V,N\) | Aucune parmi E,V,N ; les micro-états accessibles varient dans la description | Équiprobabilité des micro-états accessibles à l'énergie considérée |
 | Canonique | Système en contact avec un réservoir thermique | \(T,V,N\) | Énergie \(E\) du système | Échange d'énergie avec un réservoir beaucoup plus grand ; \(p_i=e^{-\beta E_i}/Z\) |
 
 Le passage au canonique ne signifie pas que l'énergie n'est plus conservée : l'énergie du sous-système étudié fluctue, tandis que l'énergie totale du système isolé « sous-système + réservoir » reste fixée. La température est le paramètre qui caractérise le réservoir à l'équilibre.
