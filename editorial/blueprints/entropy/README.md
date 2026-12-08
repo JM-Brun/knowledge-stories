@@ -27,7 +27,7 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 | Micro-état / macro-état | Principal | — | Réemploi | Réemploi | Rappel | références universitaires secondaires |
 | Multiplicité / dénombrement | Principal | — | Réemploi | — | Rappel | références secondaires |
 | Relation de Boltzmann | Principal, sous hypothèses | — | Dérivation du cas équiprobable | — | Synthèse | Tong / Bain |
-| Surprise d'une issue | — | Principal | — | Rappel | Rappel | MIT OCW, chap. 1 et 5 / Bain, §3 |
+| Surprise d'une issue | — | Principal | — | — | Rappel | MIT OCW, chap. 1 et 5 / Bain, §3 |
 | Entropie discrète de Shannon | — | Principal | Comparaison | Utilisée | Comparaison | MIT OCW, chap. 1, 5 et 6 / Bain, §3 |
 | Bits / nats | — | Principal | Comparaison d'unités | Contrôle des calculs | Comparaison | MIT OCW, chap. 1 |
 | Entropie statistique de Gibbs | — | — | Principal | Contexte | Comparaison | Tong / ETH Zürich / Bain |
@@ -75,7 +75,7 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 
 ## 6. Garde-fou sur l’analogie des températures
 
-La page « De la probabilité à la température : l’entropie de Gibbs » doit expliquer la température thermodynamique dans l’ensemble canonique : `pᵢ = exp(−Eᵢ/(k_B T))/Z` et `1/T = (∂S/∂U)ᵥ,ₙ` à l’équilibre. La page « De la physique aux LLMs : comparer sans confondre » peut rapprocher cette pondération de `softmax(logits/τ)` dans un LLM, en précisant que la température de sampling est algorithmique, sans unité kelvin, et que les logits ne sont pas des énergies physiques. Dans la série, noter \(T\) la température thermodynamique et \(\tau\) la température de sampling afin d'éviter une collision de symboles. LLM Lab emploie actuellement \(T\) dans sa formule de sampling ; la correspondance est conventionnelle. Ne pas présenter la température comme une explication des lois de scaling des LLMs.
+La page « De la probabilité à la température : l’entropie de Gibbs » doit expliquer la température thermodynamique dans l’ensemble canonique : `pᵢ = exp(−Eᵢ/(k_B T))/Z` et `1/T = (∂S/∂U)ᵥ,ₙ` à l’équilibre. La page « De la physique aux LLMs : comparer sans confondre » peut rapprocher cette pondération de `softmax(logits/τ)` dans un LLM, en précisant que la température de sampling est algorithmique, sans unité kelvin, et que les logits ne sont pas des énergies physiques. Dans la série, noter `T` la température thermodynamique et `τ` la température de sampling afin d'éviter une collision de symboles. LLM Lab emploie actuellement `T` dans sa formule de sampling ; la correspondance est conventionnelle. Ne pas présenter la température comme une explication des lois de scaling des LLMs.
 
 ## 7. Références de contrôle scientifique
 
@@ -83,7 +83,6 @@ La validation du noyau physique repose prioritairement sur des références seco
 
 - David Tong, *Statistical Physics*, §§1.2.1–1.2.2, §§1.3.1–1.3.3 — entropie microcanonique, température, ensemble canonique et entropie de Gibbs : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html
 - Manfred Sigrist, ETH Zürich, *Statistical Physics* (2014), §§2.1–2.5 — ensembles classiques et fluctuations : https://edu.itp.phys.ethz.ch/hs14/StatPhys/Lecture-Notes.pdf
-
 - MIT OpenCourseWare, *Information and Entropy*, chap. 1 « Bits », chap. 5 « Probability », chap. 6 « Communications », chap. 8 « Inference » et chap. 9 « Principle of Maximum Entropy » : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/
 - Jonathan Bain, *Notes on Entropy*, §§1–3 — comparaison thermodynamique, Boltzmann, Gibbs et Shannon : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
 
@@ -100,7 +99,6 @@ Le parcours est composé de deux entrées complémentaires puis de trois étapes
 5. **Comparer sans confondre** : les expressions mathématiques apparentées ne rendent pas identiques les objets, unités, mécanismes ou interprétations.
 
 Le parcours ne raconte pas une histoire linéaire où Shannon « découlerait » de Boltzmann. La page Shannon est une entrée autonome dans la théorie de l'information ; elle devient ensuite un outil de comparaison et d'analyse des transformations de description.
-
 
 ## 9. Revue pédagogique préparatoire et spécifications visuelles — 2026-12-07
 
@@ -136,7 +134,6 @@ Toutes les figures devront avoir un texte alternatif informatif, ne pas reposer 
 - La fiche Shannon ne développe pas les théorèmes de codage ; ce détour n'est pas nécessaire aux objectifs du parcours.
 - La durée effective, les transitions et la couverture réelle des objectifs ne pourront être validées qu'après rédaction des cinq fiches de révision et revue du rendu public.
 
-
 ## 10. Implémentation de la vue de révision — état du dépôt
 
 Le dépôt possède déjà une vue de révision de travail dans l'Atelier :
@@ -149,8 +146,7 @@ Ces deux routes Atelier restent explicitement `noindex` : ce sont des surfaces d
 
 Après validation globale, la route publique dédiée devra réutiliser cette donnée et le composant existant autant que possible. Ne pas indexer ni publier la vue finale avant l'acceptation explicite du parcours.
 
-**État au 2026-12-08 :** `entropy-series.ts` et la synthèse de travail ont été synchronisées le 7 décembre avec l'état antérieur des blueprints. Les changements éditoriaux ultérieurs de l'agrégation/comparaison (PR #426 fusionnée), ainsi que les corrections Shannon (#427) et Gibbs (#428) en revue, ne sont pas encore répercutés dans cette donnée. Ne pas la resynchroniser avant validation globale des cinq StoryBlueprints ; les contrôles Astro, ancres, liens, accessibilité mobile et figures restent à effectuer avant toute publication.
-
+**État au 2026-12-08 :** `entropy-series.ts` et la synthèse de travail ont été synchronisées le 7 décembre avec l'état antérieur des blueprints. Les changements éditoriaux ultérieurs de l'agrégation/comparaison (PR #426 fusionnée), ainsi que les corrections Shannon (#427) et Gibbs (#428) fusionnées, ne sont pas encore répercutés dans cette donnée. Ne pas la resynchroniser avant validation globale des cinq StoryBlueprints ; les contrôles Astro, ancres, liens, accessibilité mobile et figures restent à effectuer avant toute publication.
 
 ## 11. Frontière avec les fondements de la mesure et des probabilités — 2026-12-08
 
@@ -168,8 +164,7 @@ Le graphe contient déjà des pages sur les distributions, les probabilités cat
 
 **Conséquence éditoriale :** ne pas alourdir les cinq fiches avec une digression sur les tribus ou l'intégration de Lebesgue. Ajouter au besoin un renvoi de prérequis vers l'article transversal une fois celui-ci validé. La revue scientifique et la validation pédagogique des cinq fiches restent distinctes de ce chantier.
 
-
-## 10. Travail restant et portes de validation — 2026-12-08
+## 12. Travail restant et portes de validation — 2026-12-08
 
 Les PR #426, #427 et #428 sont fusionnées. Elles stabilisent les corrections ciblées des blueprints ; elles ne valident pas globalement la série.
 
