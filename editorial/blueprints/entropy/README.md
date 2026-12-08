@@ -150,3 +150,20 @@ Ces deux routes Atelier restent explicitement `noindex` : ce sont des surfaces d
 Après validation globale, la route publique dédiée devra réutiliser cette donnée et le composant existant autant que possible. Ne pas indexer ni publier la vue finale avant l'acceptation explicite du parcours.
 
 **État au 2026-12-07 :** la donnée et la synthèse de travail viennent d'être synchronisées avec les blueprints revus. Il reste à contrôler le rendu Astro, les ancres, les liens, l'accessibilité mobile et les figures avant toute publication.
+
+
+## 11. Frontière avec les fondements de la mesure et des probabilités — 2026-12-08
+
+Les cinq fiches supposent une familiarité minimale avec les probabilités discrètes ; elles ne constituent pas une introduction à la théorie de la mesure. La distinction doit rester visible dans le parcours :
+
+- Boltzmann utilise un ensemble fini de micro-états et peut rappeler que la loi uniforme correspond à la mesure de comptage normalisée. Le dénombrement seul ne définit pas la probabilité.
+- Shannon part d'une loi discrète déjà spécifiée. Il enseigne surprise et espérance de surprise, sans prétendre fonder les probabilités.
+- Gibbs travaille avec des distributions physiques, éventuellement non uniformes, et leurs contraintes.
+- Agrégation manipule lois jointes, marginales et conditionnelles.
+- La comparaison finale ne généralise pas ces résultats au-delà de leurs hypothèses.
+
+Un article autonome sur les fondements mesurés des probabilités est à instruire dans Wiki Knowledge : espace mesurable, tribu, mesure, mesure de probabilité, mesure de comptage normalisée, variable aléatoire et loi induite. Il sera transversal aux séries et ne deviendra pas une sixième fiche Entropie.
+
+Le graphe contient déjà des pages sur les distributions, les probabilités catégorielles, Shannon, compression et MDL. Il faut donc vérifier les concepts canoniques et les alias avant toute création. L'article candidat ne sera rédigé qu'après validation de cette absence de doublon et contrôle de sources avec localisateurs.
+
+**Conséquence éditoriale :** ne pas alourdir les cinq fiches avec une digression sur les tribus ou l'intégration de Lebesgue. Ajouter au besoin un renvoi de prérequis vers l'article transversal une fois celui-ci validé. La revue scientifique et la validation pédagogique des cinq fiches restent distinctes de ce chantier.
