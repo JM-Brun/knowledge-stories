@@ -38,7 +38,7 @@ Les étapes sont ordonnées par dépendance. Ne pas les lancer en parallèle.
 
 Cette étape précède l'arbitrage global. Elle ne crée pas de nouveau jalon : elle met les cinq blueprints en cohérence avec les décisions déjà consignées dans Wiki Knowledge §§24–25.
 
-- [ ] Boltzmann : expliciter le passage cardinalité → mesure uniforme → probabilité ; ajouter la formule générale (P(A)=\sum_{m_i\in A}p_i) et les conditions sous lesquelles elle se réduit à (Omega(A)/N).
+- [ ] Boltzmann : expliciter le passage cardinalité → mesure uniforme → probabilité ; ajouter la formule générale \(P(A)=\sum_{m_i\in A}p_i\) et les conditions sous lesquelles elle se réduit à \(\Omega(A)/N\).
 - [x] Boltzmann : intégrer la motivation par composition factorisable, l'équation \\(f(xy)=f(x)+f(y)\\), l'hypothèse de régularité et les limites (interactions, corrélations, contraintes globales, systèmes non additifs).
 - [x] Shannon : intégrer une capsule courte sur entropie et longueur moyenne de code ; conserver les preuves de codage détaillées hors périmètre tant que les localisateurs Cover–Thomas/Kraft ne sont pas disponibles.
 - [ ] Shannon : obtenir les localisateurs Cover–Thomas/Kraft avant d'ajouter une formule ou une preuve de codage.
