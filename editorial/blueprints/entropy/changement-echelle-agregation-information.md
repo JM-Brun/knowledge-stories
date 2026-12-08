@@ -4,20 +4,22 @@
 
 ## Rôle
 - **Question :** que perd-on ou conserve-t-on lorsqu'on passe d'une description détaillée à une description agrégée ?
-- **Promesse :** distinguer marginalisation, conditionnement, information mutuelle et coarse-graining ; ne pas confondre perte descriptive et dissipation physique.
+- **Promesse :** distinguer marginalisation (somme sur une variable), conditionnement (loi sachant une valeur), information mutuelle (dépendance dans une loi jointe) et coarse-graining (regroupement d'états fins) ; ne pas confondre perte de résolution descriptive et dissipation physique.
 - **Public :** probabilités discrètes ; fiches Shannon et Gibbs recommandées.
 - **Durée :** 9–13 min.
 
 ## Objectifs observables
 Distinguer loi jointe, marginale et conditionnelle ; calculer \(H(X\mid Y)\) et \(I(X;Y)\) ; interpréter l'information mutuelle dans le modèle probabiliste ; décrire une agrégation ; expliquer pourquoi perte de distinctions descriptives n'implique pas dissipation physique.
 
-## Progression
-1. Construire une table jointe de deux variables discrètes.
-2. En déduire marginales et conditionnelles.
-3. Calculer \(H(X)\), \(H(X\mid Y)\), \(I(X;Y)=H(X)-H(X\mid Y)\).
-4. Définir une application de coarse-graining qui fusionne des états fins.
-5. Comparer les distinctions accessibles avant/après agrégation.
-6. Faire le pont vers la physique seulement avec un modèle et des hypothèses explicités.
+## Progression pédagogique
+
+1. **Partir d'une description jointe.** Introduire deux variables discrètes \(X\) et \(Y\) et une table \(P(X,Y)\). Préciser que la loi jointe décrit les couples possibles et leurs probabilités.
+2. **Marginaliser : oublier une coordonnée.** Obtenir \(P(Y=y)=\sum_xP(X=x,Y=y)\). La marginale conserve la distribution de \(Y\), mais ne permet généralement plus de retrouver \(X\) ni la loi jointe.
+3. **Conditionner : restreindre la description à une valeur connue.** Définir \(P(X=x\mid Y=y)=P(X=x,Y=y)/P(Y=y)\) lorsque \(P(Y=y)>0\). Distinguer cette loi conditionnelle de la marginale ; le conditionnement n'est ni une intervention ni une relation causale.
+4. **Quantifier la dépendance.** Calculer \(H(X)\), \(H(X\mid Y)\) et \(I(X;Y)=H(X)-H(X\mid Y)\). Interpréter \(I(X;Y)\) comme la réduction moyenne de l'incertitude sur \(X\) apportée par la connaissance de \(Y\), dans cette loi jointe.
+5. **Construire un coarse-graining déterministe.** Poser \(W=(X,Y)\), puis appliquer la projection \(W\mapsto Y\). Les états fins qui partagent la même valeur de \(Y\) sont regroupés dans une même classe ; c'est une partition de l'espace des états, pas une évolution du système.
+6. **Lire ce que la projection ne permet plus de distinguer.** Utiliser \(H(W)=H(Y)+H(W\mid Y)\). Dans cet exemple, \(H(W\mid Y)=H(X\mid Y)\) mesure l'incertitude résiduelle sur la coordonnée supprimée, connaissant \(Y\). Cette quantité caractérise la perte de résolution de la description, pas une quantité d'information physiquement détruite.
+7. **Qualifier le rapprochement physique.** Évoquer le coarse-graining en physique statistique uniquement comme choix de description macro à partir de micro-états ; ne pas assimiler automatiquement cette opération à une dynamique, une dissipation ou une production d'entropie.
 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
@@ -39,10 +41,10 @@ Utiliser une loi jointe binaire explicite, en bits :
 
 Les marginales sont uniformes, donc \(H(X)=H(Y)=1\) bit. Les lois conditionnelles ont les probabilités \(0,8\) et \(0,2\), d'où \(H(X\mid Y)=h_2(0,2)\approx0,722\) bit et \(I(X;Y)=H(X)-H(X\mid Y)\approx0,278\) bit. La table vérifie aussi \(H(X,Y)=H(Y)+H(X\mid Y)\approx1,722\) bits.
 
-Pour le coarse-graining, considérer l'état fin \(W=(X,Y)\) et ne conserver que \(Y\) : la projection \(W\mapsto Y\) est déterministe et \(H(W)=H(Y)+H(W\mid Y)\). La quantité \(H(W\mid Y)=H(X\mid Y)\) représente les distinctions sur \(X\) qui ne sont plus récupérables à partir de \(Y\). Figure en deux panneaux : à gauche, table jointe avec sommes marginales visibles ; à droite, projection déterministe \(W=(X,Y)\mapsto Y\), les deux états ayant le même Y étant regroupés. Annoter \(H(W\mid Y)=0,722\) bit comme distinctions non récupérables à partir de Y. Texte alternatif : « Une loi jointe binaire est marginalisée sur Y ; les deux valeurs de X restent distinguables dans la description fine mais sont fusionnées dans la description agrégée. » Aucun symbole de chaleur, de dissipation ou de flèche temporelle.
+Pour le coarse-graining, considérer l'état fin \(W=(X,Y)\) et ne conserver que \(Y\) : la projection \(W\mapsto Y\) est déterministe et \(H(W)=H(Y)+H(W\mid Y)\). La quantité \(H(W\mid Y)=H(X\mid Y)\) mesure l'incertitude moyenne qui subsiste sur \(X\) lorsque \(Y\) est connu ; elle ne compte pas un nombre de distinctions. Figure en deux panneaux : à gauche, table jointe avec sommes marginales visibles ; à droite, projection déterministe \(W=(X,Y)\mapsto Y\), les deux états ayant le même Y étant regroupés. Annoter \(H(W\mid Y)=0,722\) bit comme incertitude conditionnelle moyenne sur X sachant Y. Texte alternatif : « Une loi jointe binaire est marginalisée sur Y ; les deux valeurs de X restent distinguables dans la description fine mais sont fusionnées dans la description agrégée. » Aucun symbole de chaleur, de dissipation ou de flèche temporelle.
 
 ## Limites
-Information mutuelle ≠ causalité ; conditionnement ≠ intervention. Agrégation peut supprimer des distinctions de représentation, sans impliquer une destruction physique d'information. « Émergence » n'est pas synonyme d'entropie. Ne pas reprendre l'exemple de désaccord de J05 ni les arbres de J13.
+Information mutuelle n'implique pas causalité ; conditionnement n'est pas intervention. La marginalisation somme sur les valeurs d'une variable, tandis que le coarse-graining regroupe des états fins selon une application déterministe : les opérations sont liées dans l'exemple, mais ne sont pas synonymes en général. \\(H(W\\mid Y)\\) quantifie l'incertitude résiduelle sur l'état fin connaissant l'état agrégé ; ce n'est ni une mesure universelle de « l'information perdue », ni une mesure de dissipation. Une perte de résolution descriptive n'implique pas une destruction physique d'information. « Émergence » n'est pas synonyme d'entropie. Ne pas reprendre l'exemple de désaccord de J05 ni les arbres de J13.
 
 ## Liens
 Fiches Shannon et Gibbs recommandées ; connexion à J05 pour une application distincte ; prépare la comparaison physique/LLM. Transition : une forme mathématique commune implique-t-elle qu'on mesure le même objet ?
