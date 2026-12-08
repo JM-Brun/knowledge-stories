@@ -91,7 +91,7 @@ Cette progression ne doit pas être dessinée comme une chaîne de dépendances 
 1. Comparer trois distributions sur le même support : uniforme, biaisée et déterministe.
 2. Définir la surprise d'une issue : $I(x)=-\\log_2 p(x)$.
 3. Justifier brièvement le logarithme : monotonie en probabilité et additivité de la surprise pour des événements indépendants, puisque leurs probabilités se multiplient.
-4. Passer à l'espérance : $H$X$=\\mathbb E[I$X$] = \\sum_x p(x)I(x)$.
+4. Passer à l'espérance : $H(X)=\\mathbb E[I(X)] = \\sum_x p(x)I(x)$.
 5. Calculer et interpréter les contributions des issues.
 6. Présenter le maximum uniforme comme une conséquence importante, puis préciser ce que l'entropie ne mesure pas.
 
@@ -107,7 +107,7 @@ Ce calcul rend visible la différence entre surprise ponctuelle et contribution 
 
 **Pourquoi le logarithme ?** Ne pas se contenter de dire qu'une issue rare est plus surprenante. Montrer que si deux événements sont indépendants, alors $p(x,y)=p(x)p(y)$ et donc $I(x,y)=I(x)+I(y)$. L'indépendance est une condition nécessaire à cette égalité sous cette forme ; ne pas généraliser l'additivité à des événements dépendants.
 
-**Maximum uniforme.** Conserver le résultat $H$X$\\leq\\log_2 n$ pour un support fini de taille $n$, avec égalité pour la loi uniforme. En revanche, déplacer la divergence KL du fil principal vers une conséquence ou une note : $D_{KL}(p\\|u)=\\log_2 n-H(p)\\geq0$. Cela évite d'imposer un nouvel objet mathématique avant que la définition de Shannon soit acquise.
+**Maximum uniforme.** Conserver le résultat $H(X)\\leq\\log_2 n$ pour un support fini de taille $n$, avec égalité pour la loi uniforme. En revanche, déplacer la divergence KL du fil principal vers une conséquence ou une note : $D_{KL}(p\\|u)=\\log_2 n-H(p)\\geq0$. Cela évite d'imposer un nouvel objet mathématique avant que la définition de Shannon soit acquise.
 
 **Probabilités nulles.** Conserver la convention $0\\log 0=0$ dans la somme d'entropie, car elle correspond à la limite $p\\log p\\to0$ lorsque $p\\to0^+$. Distinguer cette convention de la surprise $-\\log 0=+\\infty$ : une issue de probabilité nulle ne se réalise pas sous le modèle.
 
