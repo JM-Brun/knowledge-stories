@@ -16,10 +16,13 @@
 - La vue de révision noindex et sa synthèse ont été synchronisées par la PR #419 (fusionnée le 7 décembre).
 - Les affinements ultérieurs sont intégrés : #426 (agrégation/comparaison), #427 (monotonie Shannon), #428 (ensembles et notations Gibbs). Les trois PR sont fusionnées.
 - La revue conceptuelle transversale est documentée dans [le rapport du 8 décembre](entropy-series-conceptual-review-2026-12-08.md).
+- Le document de reprise initial a été intégré par la PR #429 (fusionnée) ; cette version actualise les exigences transversales documentées ensuite dans Wiki Knowledge §§24–25.
+- Le dossier Wiki Knowledge a depuis précisé le passage comptage → probabilité, la motivation physique de l'additivité, les hypothèses de régularité de l'équation fonctionnelle du logarithme, le lien Shannon/codage/AEP et le prérequis mesure/probabilités. Ces exigences ne sont pas toutes encore intégrées aux blueprints ni vérifiées par localisateurs.
 
 ### Non validé
 
 - Acceptation humaine du parcours complet (question directrice, public, promesse, durée et ordre).
+- Validation source-scoped des compléments §§24–25 de Wiki Knowledge : additivité/extensivité thermodynamique et codage/Kraft restent à étayer par localisateurs. Les identités algébriques de Shannon/Gibbs et la caractérisation logarithmique sont démontrées dans les blueprints avec leurs hypothèses.
 - Acceptation globale des cinq StoryBlueprints et de leurs transitions.
 - Cohérence de la vue de révision après #426–#428 : les données et vues n'ont pas encore été resynchronisées avec ces dernières modifications.
 - Figures finales et leur rendu accessible/responsive.
@@ -31,6 +34,23 @@
 
 Les étapes sont ordonnées par dépendance. Ne pas les lancer en parallèle.
 
+### A0 — Consolider les exigences transversales et leur statut de preuve
+
+Cette étape précède l'arbitrage global. Elle ne crée pas de nouveau jalon : elle met les cinq blueprints en cohérence avec les décisions déjà consignées dans Wiki Knowledge §§24–25.
+
+- [x] Boltzmann : expliciter le passage cardinalité → mesure uniforme → probabilité ; ajouter la formule générale \(P(A)=\sum_{m_i\in A}p_i\) et les conditions sous lesquelles elle se réduit à \(\Omega(A)/N\).
+- [x] Boltzmann : intégrer la motivation par composition factorisable, l'équation \\(f(xy)=f(x)+f(y)\\), l'hypothèse de régularité et les limites (interactions, corrélations, contraintes globales, systèmes non additifs).
+- [x] Shannon : intégrer une capsule courte sur entropie et longueur moyenne de code ; conserver les preuves de codage détaillées hors périmètre tant que les localisateurs Cover–Thomas/Kraft ne sont pas disponibles.
+- [ ] Shannon : obtenir les localisateurs Cover–Thomas/Kraft avant d'ajouter une formule ou une preuve de codage.
+- [x] Shannon : réutiliser les localisateurs Shannon (1948), partie I, §7, théorèmes 3 et 4, pour les séquences typiques des sources étudiées ; ne pas généraliser silencieusement à toute source stationnaire ergodique.
+- [x] Gibbs : signaler l'additivité pour des distributions indépendantes et renvoyer la dépendance à la fiche Agrégation.
+- [x] Gibbs : démontrer l'identité d'additivité pour les lois discrètes indépendantes et sa correction par information mutuelle à partir de la définition ; ne pas la confondre avec l'additivité thermodynamique.
+- [x] Garder le prérequis « Fondements mesurés des probabilités » hors des cinq fiches ; la page Wiki Knowledge reste draft jusqu'à sa validation mathématique et registre.
+- [ ] Vérifier la charge cognitive : chaque ajout doit produire une distinction ou une conséquence ; couper les rappels tautologiques plutôt que dépasser les durées cibles.
+- [x] Marquer séparément les claims déjà vérifiés, ceux dérivés algébriquement et ceux dont les sources/localisateurs restent à établir.
+
+**Sortie attendue :** blueprints alignés sur les exigences transversales, sans promotion prématurée de claims non sourcés. La traçabilité source-scoped reste dans Wiki Knowledge #321.
+
 ### A — Décision éditoriale globale
 
 **Suivi :** issue #365. **Entrées :** cinq StoryBlueprints, README de série, rapport de revue conceptuelle, audit anti-duplication.
@@ -39,7 +59,7 @@ Les étapes sont ordonnées par dépendance. Ne pas les lancer en parallèle.
 - [ ] Confirmer public, promesse, prérequis et durées cibles.
 - [ ] Confirmer les cinq fiches et les deux entrées indépendantes Boltzmann/Shannon.
 - [ ] Valider les transitions et la nature des relations : pédagogique, mathématique, application physique ou renvoi.
-- [ ] Confirmer les frontières avec J05 (#157), J13 et LLM Lab.
+- [ ] Confirmer les frontières avec J05 (#157), J13 et LLM Lab, ainsi que le statut de prérequis transversal distinct de « Fondements mesurés des probabilités ».
 - [ ] Consigner une décision explicite d'acceptation ou les réserves restantes dans #365.
 
 **Sortie attendue :** périmètre et cinq StoryBlueprints acceptés ensemble. Une PR fusionnée ou une revue scientifique claim par claim ne remplace pas cette décision.
@@ -48,7 +68,10 @@ Les étapes sont ordonnées par dépendance. Ne pas les lancer en parallèle.
 
 À commencer seulement après A.
 
-- [ ] Répercuter dans `src/data/entropy-series.ts` les corrections intégrées aux blueprints :
+- [ ] Répercuter dans `src/data/entropy-series.ts` les corrections intégrées et acceptées dans les blueprints :
+  - distinguer cardinalité, mesure uniforme et probabilité ; afficher la condition d'équiprobabilité dans l'exemple Boltzmann ;
+  - qualifier la composition et l'additivité par l'indépendance/factorisation et le régime considéré ; ne pas présenter le logarithme comme unique sans hypothèse de régularité ;
+  - ajouter uniquement le renvoi court sur codage/AEP retenu pour Shannon, avec portée source qualifiée ;
   - remplacer *surprisal* par la terminologie française retenue (« surprise ») ;
   - corriger la monotonie : \\(\\log p\\) croît avec \\(p\\), tandis que \\(-\\log p\\) décroît ;
   - qualifier les entropies avec \\(S_G[p]\\), \\(S_B\\), \\(S_{\\mathrm{th}}\\) ;
@@ -64,9 +87,9 @@ Les étapes sont ordonnées par dépendance. Ne pas les lancer en parallèle.
 
 ### C — Figures et représentation
 
-- [ ] Boltzmann : modèle fini et multiplicités, avec hypothèse d'équiprobabilité.
-- [ ] Shannon : comparer uniforme, biaisée et déterministe ; distinguer surprise, contribution et entropie moyenne sans surcharger la figure.
-- [ ] Gibbs : comparer à échelle identique les probabilités des deux niveaux à \\(T_0\\) et \\(2T_0\\).
+- [ ] Boltzmann : modèle fini, 16 configurations, multiplicité et probabilité explicitement conditionnée par l'équiprobabilité ; schéma composition \\(\\Omega_{AB}=\\Omega_A\\Omega_B\\) puis logarithme, avec hypothèses visibles.
+- [ ] Shannon : comparer uniforme et biaisée ; distinguer surprise, contribution et entropie moyenne. Toute capsule codage/AEP reste textuelle et courte, pas une figure supplémentaire.
+- [ ] Gibbs : comparer à échelle identique les probabilités des deux niveaux à \\(T_0\\) et \\(2T_0\\), sans ajouter un second schéma de composition.
 - [ ] Agrégation : représenter loi jointe, marginales et projection \\(W=(X,Y)\\mapsto Y\\), sans flèche temporelle ni métaphore de dissipation.
 - [ ] Physique/LLM : matrice des objets, scores, distributions, paramètres, unités, interprétations et limites ; ne pas suggérer une identité entre les domaines.
 - [ ] Pour chaque figure : légende autonome, hypothèses, unités, valeurs numériques, alt text informatif, distinction non fondée uniquement sur la couleur et lisibilité mobile.
@@ -144,3 +167,5 @@ Aucun nouveau registre, workflow ou backlog parallèle n'est requis.
 - [PR #426 — agrégation et comparaison](https://github.com/JM-Brun/knowledge-stories/pull/426)
 - [PR #427 — correction Shannon](https://github.com/JM-Brun/knowledge-stories/pull/427)
 - [PR #428 — clarification Gibbs](https://github.com/JM-Brun/knowledge-stories/pull/428)
+- [PR #429 — document de reprise initial, fusionnée](https://github.com/JM-Brun/knowledge-stories/pull/429)
+- [Wiki Knowledge — dossier de recherche, §§24–25](https://github.com/JM-Brun/wiki-knowledge/blob/main/docs/research/entropie-series-preparation.md#24-renforcement-pdagogique--quiprobabilit-logarithme-et-gnralisation-de-gibbs-2026-12-08)

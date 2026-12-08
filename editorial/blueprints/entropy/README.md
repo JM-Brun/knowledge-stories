@@ -1,6 +1,6 @@
 # Série Entropie — carte pédagogique et couverture des blueprints
 
-> Statut au 2026-12-08 : cinq StoryBlueprints et revue scientifique claim par claim documentés ; affinements agrégation/comparaison (#426), Shannon (#427) et Gibbs (#428) intégrés à `main` ; validation pédagogique globale et éditoriale encore ouvertes. Le travail restant et les conditions de passage sont synthétisés dans [le document de reprise](../../audits/entropy-series-remaining-work-2026-12-08.md). Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
+> Statut au 2026-12-08 : cinq StoryBlueprints et revue scientifique claim par claim documentés ; PR #426, #427, #428 et #429 fusionnées. Les compléments transversaux des §§24–25 du dossier Wiki Knowledge sont intégrés dans la branche de révision des blueprints ; les localisateurs sur l'additivité/extensivité thermodynamique et le codage/Kraft restent à compléter ; les identités algébriques de Gibbs et la caractérisation logarithmique sont démontrées dans les blueprints avec leurs hypothèses. Validation pédagogique globale et éditoriale toujours ouvertes. Le travail restant est synthétisé dans [le document de reprise](../../audits/entropy-series-remaining-work-2026-12-08.md). Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
 
 ## 1. Identifiants éditoriaux et carte de dépendances
 
@@ -171,3 +171,15 @@ Les PR #426, #427 et #428 sont fusionnées. Elles stabilisent les corrections ci
 Le travail restant est ordonné : arbitrage éditorial global dans #365 → synchronisation de la vue de révision avec les corrections des cinq blueprints → réalisation et contrôle des figures → validation technique, accessibilité et charge cognitive du rendu → décision de publication de la vue de révision → rédaction séquentielle des articles. La rédaction reste bloquée jusqu'à l'acceptation explicite de la modélisation.
 
 Le détail des critères d'acceptation, tâches et responsabilités est maintenu dans [le document de reprise du 8 décembre](../../audits/entropy-series-remaining-work-2026-12-08.md). L'issue #365 reste le suivi opérationnel unique ; ce README est la carte de la série, pas un second backlog.
+
+
+## 13. Compléments transversaux à intégrer — 2026-12-08
+
+Les §§24–25 du dossier Wiki Knowledge ajoutent des exigences de conception qui ne doivent pas être confondues avec des claims déjà validés :
+
+- **Boltzmann :** expliciter \(P(A)=\Omega(A)/N\) sous équiprobabilité et \(P(A)=\sum_{m_i\in A}p_i\) en général ; motiver l'additivité par la composition de sous-systèmes indépendants ou faiblement couplés ; qualifier l'unicité du logarithme par une hypothèse de régularité.
+- **Shannon :** garder une capsule courte sur le lien entre entropie et longueur moyenne de code ; réutiliser les localisateurs de Shannon (1948) sur les séquences typiques sans généraliser au-delà des sources étudiées ; ne pas développer Kraft sans localisateurs Cover–Thomas.
+- **Gibbs :** démontrer brièvement l'additivité pour les lois discrètes indépendantes et la correction par information mutuelle pour les lois dépendantes ; renvoyer l'interprétation à Agrégation. Cette identité algébrique ne prouve pas l'additivité thermodynamique.
+- **Prérequis transversal :** la mesure et les fondements probabilistes restent un article distinct en brouillon Wiki Knowledge, jamais une sixième fiche Entropie.
+
+Les claims physiques sur l'additivité/extensivité et les résultats de codage restent à contrôler par sources/localisateurs ; les identités algébriques démontrées dans les blueprints sont qualifiées comme telles, sans être confondues avec des résultats thermodynamiques. La validation globale des cinq fiches demeure séparée de la revue scientifique claim par claim.

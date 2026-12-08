@@ -1,6 +1,6 @@
 # StoryBlueprint — Des configurations à l’entropie de Boltzmann
 
-> Statut : revue mathématique et bibliographique ciblée terminée ; validation éditoriale, visuelle et pédagogique restante.
+> Statut : revue du modèle de comptage et des références Boltzmann terminée ; compléments sur l'additivité et la caractérisation logarithmique intégrés comme exigences de conception, avec localisateurs encore à établir ; validation éditoriale, visuelle et pédagogique restante.
 
 ## Rôle
 - **Question :** pourquoi un même macro-état peut-il correspondre à plusieurs configurations microscopiques ?
@@ -16,8 +16,10 @@ Le lecteur sait distinguer micro/macro-état, dénombrer les configurations comp
 2. Énumérer les configurations microscopiques.
 3. Regrouper les configurations selon une observable macroscopique.
 4. Calculer les multiplicités de chaque classe.
-5. Introduire `S = k_B ln Ω` et expliquer explicitement pourquoi le logarithme de la multiplicité constitue l’entropie de Boltzmann dans le cadre équiprobable.
-6. Montrer pourquoi le logarithme est adapté à la composition : pour deux systèmes indépendants, `Ω_AB = Ω_A Ω_B`, donc `S_AB = S_A + S_B` sous les mêmes hypothèses.
+5. **Passer du comptage à la probabilité.** Pour un macro-état \(A\), écrire \(P(A)=\sum_{m_i\in A}p_i\). Sous équiprobabilité des \(N\) micro-états accessibles, cela devient \(P(A)=\Omega(A)/N\). Sans équiprobabilité, la somme des poids reste valable mais la cardinalité seule ne suffit plus.
+6. Introduire \(S_B=k_B\ln\Omega\) comme entropie associée à la multiplicité dans le cadre équiprobable ; distinguer explicitement multiplicité, probabilité du macro-état et entropie.
+7. **Motiver l’additivité avant le logarithme.** Pour deux sous-systèmes indépendants, les multiplicités se composent exactement par produit : \(\Omega_{AB}=\Omega_A\Omega_B\). Si le couplage est négligeable dans l'approximation retenue, cette factorisation est approchée. L’additivité thermodynamique dans ce cadre conduit à chercher \(f(xy)=f(x)+f(y)\). Poser \(g(t)=f(e^t)\) donne \(g(u+v)=g(u)+g(v)\). Si \(g\) est continue en 0, alors \(g(q)=qg(1)\) pour tout rationnel \(q\), puis par continuité \(g(t)=Ct\) pour tout réel \(t\). Ainsi \(f(x)=C\ln x\). La continuité est une hypothèse suffisante ; sans hypothèse de régularité, l'équation de Cauchy admet des solutions pathologiques. L’équation ne fixe pas \(C\), dont l’échelle physique est \(k_B\).
+8. **Borner la portée.** Interactions, corrélations, contraintes globales ou systèmes non additifs peuvent invalider la factorisation simple ; ne pas généraliser l’argument sans vérifier les hypothèses.
 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
@@ -26,23 +28,29 @@ Le lecteur sait distinguer micro/macro-état, dénombrer les configurations comp
 | La multiplicité dépend du modèle, des contraintes et de la description | Vérifié sur le modèle explicite | Tong, §1.2.1 ; Bain, §2.1 |
 | La relation de Boltzmann et ses hypothèses | Vérifié sous hypothèses | Tong, §1.2.1 ; Bain, §2.1 ; Ω(M) compte les micro-états du macro-état défini, et l'équiprobabilité est requise pour en déduire une probabilité |
 | Rôle dimensionnel de \(k_B\) | Vérifié | Tong, §1.2.1 : \(k_B\) porte l'unité J·K⁻¹, tandis que \(\ln\Omega\) est sans dimension |
+| Composition et additivité thermodynamique | À localiser | Sous-systèmes indépendants/factorisables dans le régime extensif usuel ; limites en présence d'interactions, corrélations ou contraintes globales |
+| Caractérisation logarithmique | Démontrée sous hypothèse de continuité | Réduction à l'équation de Cauchy par (g(t)=f(e^t)), puis extension des rationnels aux réels par continuité en 0 ; ne pas affirmer l'unicité sans régularité | \(f(xy)=f(x)+f(y)\), hypothèse de régularité et distinction des solutions pathologiques de Cauchy |
 
-Ne pas affirmer que le macro-état de multiplicité maximale est toujours observé, ni que multiplicité = désordre. La multiplicité ne devient une probabilité de macro-état que si une loi sur les micro-états est spécifiée ; sous équiprobabilité, P(M)=Ω(M)/Ω_total. Le comptage seul ne détermine ni dynamique ni probabilité. L’article doit dire dès son ouverture que Ω est la multiplicité et que `k_B ln Ω` est l’entropie, sous les hypothèses du modèle.
+Ne pas affirmer que le macro-état de multiplicité maximale est toujours observé, ni que multiplicité = désordre. La multiplicité ne devient une probabilité de macro-état que si une loi sur les micro-états est spécifiée ; sous équiprobabilité, \(P(M)=\Omega(M)/\Omega_{\mathrm{total}}\). Plus généralement, \(P(M)=\sum_{m_i\in M}p_i\). Le dénombrement fournit une cardinalité ; la loi uniforme est un choix de mesure obtenu en normalisant la mesure de comptage sur un espace fini. Le comptage seul ne détermine ni dynamique ni probabilité. L’article doit dire dès son ouverture que Ω est la multiplicité et que `k_B ln Ω` est l’entropie, sous les hypothèses du modèle.
 
 ## Exemple et média
 Prendre N objets distinguables, chacun placé dans l'un de deux compartiments. Les 2^N affectations sont les micro-états ; le macro-état « k objets dans A » contient Ω(k)=C(N,k) micro-états. Pour N=4, les multiplicités sont 1, 4, 6, 4, 1 et les probabilités des macro-états deviennent 1/16, 1/4, 3/8, 1/4, 1/16. En général, si les 2^N micro-états sont équiprobables, P(k)=Ω(k)/2^N : c'est l'hypothèse qui relie multiplicité et probabilité du macro-état. Figure : cinq colonnes correspondant à k=0, 1, 2, 3, 4 ; montrer respectivement 1, 4, 6, 4 et 1 configurations microscopiques stylisées, avec le compte Ω(k) et P(k) sous chaque colonne. Utiliser quatre emplacements étiquetés par configuration ; ne pas coder les probabilités par la seule couleur. Texte alternatif : « Les seize configurations binaires de quatre objets distinguables sont regroupées en cinq macro-états, de multiplicité 1, 4, 6, 4, 1. » Aucun axe temporel ni flèche d'évolution.
 
 ## Limites
-Micro/macro sont relatifs aux variables retenues. Une relation combinatoire n'établit pas à elle seule une loi dynamique. La formule de Boltzmann n'est pas interchangeable sans précaution avec Shannon.
+Micro/macro sont relatifs aux variables retenues. Une relation combinatoire n'établit pas à elle seule une loi dynamique. L'additivité simple suppose une composition factorisable de sous-systèmes indépendants ou faiblement couplés dans le régime extensif usuel ; interactions, corrélations et contraintes globales peuvent la remettre en cause. La formule de Boltzmann n'est pas interchangeable sans précaution avec Shannon. La théorie générale de la mesure et la construction axiomatique des probabilités restent hors fiche : un renvoi vers le prérequis transversal suffit.
 
 ## Liens
-Aucun prérequis. Prépare « De la probabilité à la température : l’entropie de Gibbs ». Connexion facultative à « Quantifier l’incertitude : l’entropie de Shannon ». Transition : le comptage ne suffit plus lorsque les possibilités ont des probabilités différentes.
+Aucun prérequis de théorie de la mesure ; le rappel cardinalité / mesure uniforme / probabilité reste limité au besoin de la fiche. Prépare « De la probabilité à la température : l’entropie de Gibbs ». Connexion facultative à « Quantifier l’incertitude : l’entropie de Shannon ». Transition : le comptage ne suffit plus lorsque les possibilités ont des probabilités différentes.
 
 ## Acceptation
 - [x] Conventions de comptage explicites : objets distinguables, deux compartiments, macro-état défini par \(k\).
 - [x] Relation \(S=k_B\ln\Omega\) et hypothèse d'équiprobabilité contrôlées avec Tong, §1.2.1, et Bain, §2.1 ; ne pas inférer une probabilité du seul comptage.
 - [x] Multiplicités et probabilités de l'exemple \(N=4\) recalculées : \(\Omega(k)=(1,4,6,4,1)\), \(P(k)=\Omega(k)/16\) sous équiprobabilité des 16 micro-états.
 - [ ] Figure des 16 configurations à produire et relire ; durée à confirmer sur la fiche de révision.
+- [ ] Localiser et contrôler l'argument physique d'additivité/extensivité ; la caractérisation logarithmique est démontrée dans le blueprint sous hypothèse de continuité.
+- [x] Démonstration de la forme logarithmique relue sous l'hypothèse explicite de continuité en 0.
+- [ ] Ajouter une représentation lisible de la composition (\Omega_{AB}=\Omega_A\Omega_B) et de sa transformation logarithmique, sans animation nécessaire.
+- [ ] Ajouter un renvoi sobre vers le brouillon transversal « Fondements mesurés des probabilités » une fois son statut et son rendu validés dans Wiki Knowledge.
 
 ## Références de contrôle
 - David Tong, *Statistical Physics*, §1.2.1 « Entropy and the Second Law of Thermodynamics » : https://www.damtp.cam.ac.uk/user/tong/statphys/statmechhtml/S1.html
