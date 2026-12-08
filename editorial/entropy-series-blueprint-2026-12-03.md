@@ -1,7 +1,10 @@
-# Série Entropie — parcours et métamodélisation
+# Série Entropie — proposition initiale de parcours et métamodélisation
 
-> **Statut :** proposition de conception, non validée scientifiquement ni éditorialement.  
-> **Date :** 2026-12-03. Ce document est un plan de travail, pas un dossier documentaire ni une autorisation de publication.
+> **Statut documentaire :** version historique, conservée pour traçabilité ; ne constitue plus la référence de conception courante.  
+> **Date de la proposition initiale :** 2026-12-03.  
+> **Remplacement :** la conception courante est portée par la [carte pédagogique et la couverture des cinq StoryBlueprints](blueprints/entropy/README.md), complétées par les cinq fiches liées dans cette carte. La [revue conceptuelle transversale du 8 décembre 2026](audits/entropy-series-conceptual-review-2026-12-08.md) documente les arbitrages et améliorations proposés ; elle ne vaut pas validation globale.
+
+> **Règle de lecture :** les hypothèses, numérotations, matrices et tâches ci-dessous décrivent l'état de réflexion du 3 décembre. Elles ne doivent pas être reprises comme spécifications actuelles lorsqu'elles divergent de la carte à cinq fiches. En particulier, les références aux « neuf étapes » et aux identifiants 01–09 sont obsolètes. Les décisions actuelles doivent être lues dans les documents de conception courants, pas déduites de ce document historique.
 
 ## 1. Intention et promesse
 
