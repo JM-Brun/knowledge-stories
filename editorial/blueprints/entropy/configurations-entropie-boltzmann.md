@@ -18,7 +18,7 @@ Le lecteur sait distinguer micro/macro-état, dénombrer les configurations comp
 4. Calculer les multiplicités de chaque classe.
 5. **Passer du comptage à la probabilité.** Pour un macro-état \(A\), écrire \(P(A)=\sum_{m_i\in A}p_i\). Sous équiprobabilité des \(N\) micro-états accessibles, cela devient \(P(A)=\Omega(A)/N\). Sans équiprobabilité, la somme des poids reste valable mais la cardinalité seule ne suffit plus.
 6. Introduire \(S_B=k_B\ln\Omega\) comme entropie associée à la multiplicité dans le cadre équiprobable ; distinguer explicitement multiplicité, probabilité du macro-état et entropie.
-7. **Motiver l’additivité avant le logarithme.** Pour deux sous-systèmes indépendants, les multiplicités se composent exactement par produit : \(\Omega_{AB}=\Omega_A\Omega_B\). Si le couplage est négligeable dans l'approximation retenue, cette factorisation est approchée. L’additivité thermodynamique dans ce cadre conduit à chercher \(f(xy)=f(x)+f(y)\). Sous une hypothèse de régularité (continuité, mesurabilité ou monotonie adaptée), \(f(x)=C\ln x\). La régularité écarte les solutions pathologiques de l’équation de Cauchy ; l’équation ne fixe pas \(C\), dont l’échelle physique est \(k_B\).
+7. **Motiver l’additivité avant le logarithme.** Pour deux sous-systèmes indépendants, les multiplicités se composent exactement par produit : \(\Omega_{AB}=\Omega_A\Omega_B\). Si le couplage est négligeable dans l'approximation retenue, cette factorisation est approchée. L’additivité thermodynamique dans ce cadre conduit à chercher \(f(xy)=f(x)+f(y)\). Poser \(g(t)=f(e^t)\) donne \(g(u+v)=g(u)+g(v)\). Si \(g\) est continue en 0, alors \(g(q)=qg(1)\) pour tout rationnel \(q\), puis par continuité \(g(t)=Ct\) pour tout réel \(t\). Ainsi \(f(x)=C\ln x\). La continuité est une hypothèse suffisante ; sans hypothèse de régularité, l'équation de Cauchy admet des solutions pathologiques. L’équation ne fixe pas \(C\), dont l’échelle physique est \(k_B\).
 8. **Borner la portée.** Interactions, corrélations, contraintes globales ou systèmes non additifs peuvent invalider la factorisation simple ; ne pas généraliser l’argument sans vérifier les hypothèses.
 
 ## Claims et preuves
@@ -47,7 +47,8 @@ Aucun prérequis de théorie de la mesure ; le rappel cardinalité / mesure unif
 - [x] Relation \(S=k_B\ln\Omega\) et hypothèse d'équiprobabilité contrôlées avec Tong, §1.2.1, et Bain, §2.1 ; ne pas inférer une probabilité du seul comptage.
 - [x] Multiplicités et probabilités de l'exemple \(N=4\) recalculées : \(\Omega(k)=(1,4,6,4,1)\), \(P(k)=\Omega(k)/16\) sous équiprobabilité des 16 micro-états.
 - [ ] Figure des 16 configurations à produire et relire ; durée à confirmer sur la fiche de révision.
-- [ ] Localiser et contrôler l'argument physique d'additivité/extensivité et la portée de l'équation fonctionnelle avant de déclarer ces ajouts vérifiés.
+- [ ] Localiser et contrôler l'argument physique d'additivité/extensivité ; la caractérisation logarithmique est démontrée dans le blueprint sous hypothèse de continuité.
+- [x] Démonstration de la forme logarithmique relue sous l'hypothèse explicite de continuité en 0.
 - [ ] Ajouter une représentation lisible de la composition (\Omega_{AB}=\Omega_A\Omega_B) et de sa transformation logarithmique, sans animation nécessaire.
 - [ ] Ajouter un renvoi sobre vers le brouillon transversal « Fondements mesurés des probabilités » une fois son statut et son rendu validés dans Wiki Knowledge.
 
