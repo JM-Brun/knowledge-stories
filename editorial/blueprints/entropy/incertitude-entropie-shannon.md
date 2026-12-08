@@ -51,7 +51,7 @@ La figure comporte deux panneaux à échelle commune : loi équilibrée et loi b
 J05 (#157) conserve l'explication de l'entropie prédictive, du surprise et de l'information mutuelle dans le contexte des prédictions de classes et du désaccord de modèles. J13 conserve l'application aux arbres : renvoi bref seulement. LLM Lab conserve tokens, cross-entropy, NLL et perplexité. L'entropie ne mesure pas seule sens, vérité ou valeur.
 
 ## Liens
-Connexion facultative à 01 ; prépare 04. Renvois vers J05 et J13 sans en faire des prérequis. Transition : comment cette structure probabiliste intervient-elle en physique ?
+Connexion facultative à « Des configurations à l’entropie de Boltzmann » ; prépare « Changer d’échelle : agréger les états et l’information ». Renvois vers J05 et J13 sans en faire des prérequis. Transition : comment cette structure probabiliste intervient-elle en physique ?
 
 ## Acceptation
 - [x] Calculs vérifiés indépendamment : \(H(0,8;0,2)=0,721928\ldots\) bit et surprise de l'issue de probabilité 0,2 : \(2,321928\ldots\) bits.
