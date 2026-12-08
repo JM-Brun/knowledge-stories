@@ -226,7 +226,6 @@ Les calculs numériques de l'exemple sont reproduits directement à partir de la
 
 - [Jour 7 — Deux variables presque redondantes](jour-07.html) : la colinéarité peut rendre l'estimation des coefficients instable ; ici, l'objet étudié est la courbure de la fonction objectif. Les deux phénomènes peuvent être liés en régression, mais ne sont pas identiques.
 - [Jour 9 — Que demande-t-on à un modèle quand on choisit sa perte ?](jour-09.html) : le choix de la fonction objectif détermine ce que l'optimisation cherche à minimiser.
-- [Jour 11 — Payer pour un modèle plus simple](../index.html) : la régularisation modifie l'objectif et peut aussi modifier sa géométrie.
 
 <nav class="day-nav" aria-label="Navigation du calendrier">
 <a href="jour-09.html">← Jour 09 · Que demande-t-on à un modèle quand on choisit sa perte ?</a>
