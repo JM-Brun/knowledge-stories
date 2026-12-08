@@ -128,15 +128,15 @@ Ne pas développer ici calibration, désaccord entre modèles ou incertitude ép
 
 **Pont mathématique à rendre visible.** Pour une même distribution discrète normalisée sur les états physiques :
 
-[
+\\[
 S_G=-k_B\sum_i p_i\ln p_i = k_B H_{\mathrm{nat}}(P).
-]
+\\]
 
 Dans le cas équiprobable sur $\\Omega$ états :
 
-[
+\\[
 p_i=1/\Omega\quad\Longrightarrow\quad S_G=k_B\ln\Omega.
-]
+\\]
 
 Ces égalités montrent une parenté formelle précise ; elles ne rendent pas identiques l'entropie informationnelle et l'entropie thermodynamique dans toutes leurs interprétations.
 
@@ -156,9 +156,9 @@ Ces égalités montrent une parenté formelle précise ; elles ne rendent pas id
 
 Faire de la règle de chaîne la relation structurante :
 
-[
-H(X,Y)=H$Y$+H(X\mid Y).
-]
+\\[
+H(X,Y)=H(Y)+H(X\mid Y).
+\\]
 
 Elle exprime la décomposition de l'entropie jointe en l'information portée par $Y$ et l'incertitude résiduelle sur $X$ sachant $Y$.
 
@@ -179,11 +179,11 @@ Pour chaque cadre, répondre aux mêmes questions :
 
 Le parallèle entre distribution canonique et softmax de sampling peut être conservé comme comparaison de formes mathématiques :
 
-[
+\\[
 p_i^{\mathrm{phys}}\propto \exp\left(-\frac{E_i}{k_BT}\right),
 \qquad
 p_i^{\mathrm{LLM}}\propto \exp\left(\frac{z_i}{\tau}\right).
-]
+\\]
 
 Le point commun est une pondération exponentielle normalisée. Les objets, les scores, les paramètres et les mécanismes ne sont pas équivalents : les logits ne sont pas des énergies physiques et la température de sampling n'est pas une température thermodynamique. Conserver $T$ pour la température physique et $\\tau$ pour la température de sampling dans cette série.
 
