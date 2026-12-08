@@ -1,6 +1,6 @@
 # StoryBlueprint — De la probabilité à la température : l’entropie de Gibbs
 
-> Statut : revue mathématique et bibliographique ciblée terminée ; validation éditoriale, visuelle et pédagogique restante.
+> Statut : dérivations physiques et cas numériques contrôlés ; ajout d'un rappel sur l'additivité de Gibbs pour les lois indépendantes, avec preuve source-scoped encore à localiser ; validation éditoriale, visuelle et pédagogique restante.
 
 ## Rôle
 - **Question :** comment passer du comptage des configurations à une description probabiliste d'un système physique ?
