@@ -1,6 +1,6 @@
 # StoryBlueprint — Des configurations à l’entropie de Boltzmann
 
-> Statut : revue mathématique et bibliographique ciblée terminée ; validation éditoriale, visuelle et pédagogique restante.
+> Statut : revue du modèle de comptage et des références Boltzmann terminée ; compléments sur l'additivité et la caractérisation logarithmique intégrés comme exigences de conception, avec localisateurs encore à établir ; validation éditoriale, visuelle et pédagogique restante.
 
 ## Rôle
 - **Question :** pourquoi un même macro-état peut-il correspondre à plusieurs configurations microscopiques ?
