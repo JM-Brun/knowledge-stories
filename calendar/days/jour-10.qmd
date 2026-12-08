@@ -1,0 +1,234 @@
+---
+title: "Pourquoi le même pas est-il trop grand dans une direction et trop petit dans l’autre ?"
+subtitle: "Jour 10 · Descente de gradient et conditionnement"
+description: "Une vallée quadratique montre comment la courbure la plus forte limite le taux d’apprentissage, tandis que les directions plates ralentissent la convergence."
+---
+
+> **Environ 10 à 14 minutes** — Dans une vallée étroite, un pas qui avance efficacement dans la longueur peut traverser plusieurs fois les parois. Réduire ce pas évite l'instabilité, mais rend la progression presque imperceptible dans la direction plate.
+>
+> **Prérequis** — Dérivée, gradient, matrice et valeurs propres. Les calculs nécessaires sont rappelés au fil du raisonnement.
+>
+> **À la fin** — Vous saurez retrouver la borne de stabilité d'une descente de gradient sur une quadratique convexe, expliquer le rôle du conditionnement et distinguer stabilité et vitesse de convergence.
+
+<nav class="story-route" aria-label="Les quatre étapes du raisonnement">
+<a href="#un-dimension"><span>01</span><strong>Un pas en 1D</strong></a>
+<a href="#vallee"><span>02</span><strong>Une vallée anisotrope</strong></a>
+<a href="#courbure"><span>03</span><strong>Courbure et conditionnement</strong></a>
+<a href="#pratique"><span>04</span><strong>Agir sur la géométrie</strong></a>
+</nav>
+
+## Un pas peut-il être trop grand ? {#un-dimension}
+
+La descente de gradient minimise une fonction objectif en répétant un déplacement opposé à son gradient :
+
+\[
+x_{t+1}=x_t-\eta\nabla f(x_t),
+\]
+
+où \(\eta>0\) est le taux d'apprentissage, aussi appelé pas. Le gradient indique la direction de la plus forte augmentation locale ; son opposé indique une direction de diminution locale. Mais cette information est locale : elle ne garantit pas qu'un déplacement arbitrairement long fera baisser l'objectif.
+
+Commençons avec une seule variable et une parabole :
+
+\[
+f(x)=x^2,\qquad \nabla f(x)=2x.
+\]
+
+La mise à jour devient :
+
+\[
+x_{t+1}=x_t-2\eta x_t=(1-2\eta)x_t.
+\]
+
+À chaque itération, l'erreur est multipliée par le même facteur. Pour que sa valeur absolue tende vers zéro, il faut :
+
+\[
+|1-2\eta|<1
+\quad\Longleftrightarrow\quad
+0<\eta<1.
+\]
+
+Trois régimes apparaissent :
+
+- Si \(0<\eta<0{,}5\), le point se rapproche du minimum sans le dépasser.
+- Si \(0{,}5<\eta<1\), il franchit le minimum à chaque étape, mais l'amplitude diminue.
+- Si \(\eta>1\), les franchissements s'amplifient : l'algorithme diverge.
+
+À \(\eta=1\), le facteur vaut \(-1\) : le point alterne entre deux positions sans converger. La stabilité dépend donc déjà de la courbure de la fonction. La pente seule ne suffit pas à choisir le pas.
+
+## Une vallée, deux courbures {#vallee}
+
+En plusieurs dimensions, toutes les directions ne présentent pas nécessairement la même courbure. Pour isoler ce phénomène, considérons :
+
+\[
+f(x,y)=\frac12(x^2+100y^2).
+\]
+
+Ses courbes de niveau sont des ellipses très allongées. La fonction est peu courbée selon \(x\), et cent fois plus courbée selon \(y\).
+
+Le gradient et la matrice hessienne sont :
+
+\[
+\nabla f(x,y)=
+\begin{pmatrix}x\\100y\end{pmatrix},
+\qquad
+H=
+\begin{pmatrix}1&0\\0&100\end{pmatrix}.
+\]
+
+Le gradient de cette quadratique est linéaire. Les deux coordonnées évoluent donc indépendamment :
+
+\[
+x_{t+1}=(1-\eta)x_t,
+\qquad
+y_{t+1}=(1-100\eta)y_t.
+\]
+
+Partons de \((x_0,y_0)=(1,1)\), avec un pas \(\eta=0{,}015\). Les facteurs deviennent \(0{,}985\) dans la direction plate et \(-0{,}5\) dans la direction raide.
+
+| Itération | \(x_t\) | \(y_t\) | \(f(x_t,y_t)\) |
+|---:|---:|---:|---:|
+| 0 | 1,0000 | 1,0000 | 50,5000 |
+| 1 | 0,9850 | −0,5000 | 12,9851 |
+| 2 | 0,9702 | 0,2500 | 3,5957 |
+| 3 | 0,9557 | −0,1250 | 1,2379 |
+| 4 | 0,9413 | 0,0625 | 0,6384 |
+
+La coordonnée raide change de signe à chaque étape et son amplitude est divisée par deux. La coordonnée plate, elle, ne diminue que de 1,5 % par itération. Le pas est assez petit pour stabiliser la direction raide, mais cette contrainte rend la progression très lente dans l'autre direction.
+
+Augmentons maintenant le pas à \(\eta=0{,}025\). Les facteurs sont :
+
+\[
+1-\eta=0{,}975,
+\qquad
+1-100\eta=-1{,}5.
+\]
+
+La direction plate continue de se contracter, mais la direction raide diverge. Dès le premier pas, l'objectif passe de \(50{,}5\) à environ \(112{,}9753\).
+
+Le même pas doit donc satisfaire deux exigences contradictoires : ne pas être trop grand pour la direction raide, et ne pas être inutilement petit pour la direction plate. Le problème ne vient pas d'une mauvaise lecture du gradient. Il vient de la géométrie de l'objectif.
+
+## La courbure fixe la stabilité, le conditionnement fixe la difficulté {#courbure}
+
+La matrice hessienne rassemble les courbures locales. Pour une fonction quadratique convexe :
+
+\[
+f(w)=\frac12 w^\top H w,
+\]
+
+avec \(H\) symétrique définie positive, la mise à jour s'écrit :
+
+\[
+w_{t+1}=(I-\eta H)w_t.
+\]
+
+Une matrice symétrique peut être diagonalisée dans une base orthonormée de vecteurs propres. Dans cette base, chaque direction propre évolue indépendamment. Si \(\lambda_i\) est la valeur propre associée à une direction, la coordonnée correspondante est multipliée à chaque étape par :
+
+\[
+1-\eta\lambda_i.
+\]
+
+Pour que toutes les directions convergent vers le minimum, il faut que chaque facteur ait un module strictement inférieur à 1 :
+
+\[
+|1-\eta\lambda_i|<1
+\quad\text{pour toute valeur propre }\lambda_i.
+\]
+
+Comme les valeurs propres sont positives, cette condition équivaut à :
+
+\[
+0<\eta<\frac{2}{\lambda_{\max}}.
+\]
+
+La plus grande valeur propre impose donc la borne supérieure du pas. Dans notre exemple, \(\lambda_{\max}=100\), d'où :
+
+\[
+0<\eta<0{,}02.
+\]
+
+Cette borne est une condition nécessaire et suffisante pour la convergence depuis tout point de départ de la quadratique strictement convexe considérée. Elle ne constitue pas, à elle seule, une garantie générale pour toute fonction différentiable ou non convexe.
+
+Reste à comprendre pourquoi un pas stable peut être si lent. La plus petite valeur propre correspond à la direction la plus plate. Lorsque le pas est contraint par la plus grande, cette direction se contracte peu.
+
+Le rapport entre les courbures extrêmes est le nombre de conditionnement spectral de la hessienne :
+
+\[
+\kappa(H)=\frac{\lambda_{\max}}{\lambda_{\min}}.
+\]
+
+Ici :
+
+\[
+\kappa(H)=\frac{100}{1}=100.
+\]
+
+Un grand nombre de conditionnement signifie que les courbures sont très différentes. Les ellipses de niveau sont alors très allongées et la trajectoire de descente peut zigzaguer : elle corrige fortement la direction raide, puis avance lentement le long de la vallée.
+
+### Le meilleur pas scalaire ne supprime pas le problème
+
+On pourrait chercher un pas constant qui équilibre les deux directions extrêmes. Pour cette quadratique, le pas minimisant le pire facteur de contraction est :
+
+\[
+\eta^\star=\frac{2}{\lambda_{\min}+\lambda_{\max}}
+=\frac{2}{101}\approx0{,}0198.
+\]
+
+Les deux facteurs extrêmes deviennent alors :
+
+\[
+1-\eta^\star\lambda_{\min}
+=\frac{99}{101},
+\qquad
+1-\eta^\star\lambda_{\max}
+=-\frac{99}{101}.
+\]
+
+Leurs modules sont égaux, environ \(0{,}9802\). Le choix équilibre donc la contraction dans les deux directions, mais chacune ne perd qu'environ 2 % de son amplitude à chaque itération dans le pire cas.
+
+Le pas optimal au sens de cette contraction reste donc lent lorsque le conditionnement est élevé. Choisir plus finement le même pas scalaire ne suffit pas à effacer une géométrie très anisotrope.
+
+## Que peut-on faire en pratique ? {#pratique}
+
+Dans un problème réel, la hessienne n'est généralement pas connue explicitement et l'objectif n'est pas nécessairement quadratique. L'exemple reste néanmoins utile : il donne une intuition sur les difficultés que peuvent produire des échelles ou des courbures très différentes.
+
+Plusieurs interventions sont possibles :
+
+- **Mettre les variables à l'échelle.** Une standardisation peut éviter qu'une différence d'unité ou d'amplitude entre variables ne domine artificiellement l'optimisation. Elle ne garantit pas que la hessienne résultante soit bien conditionnée.
+- **Reparamétrer le problème.** Changer de coordonnées peut rendre les directions plus comparables. La transformation doit préserver le sens du problème et être interprétable.
+- **Préconditionner le gradient.** Au lieu d'appliquer le même facteur à toutes les directions, on transforme le gradient pour adapter le déplacement à la géométrie locale. Le choix du préconditionneur a ses propres coûts et conditions de stabilité.
+- **Adapter le pas.** Une recherche linéaire ou un algorithme à taux d'apprentissage adaptatif peut ajuster les déplacements. Cela ne remplace pas l'analyse des hypothèses et ne garantit pas automatiquement une meilleure solution.
+
+Dans une régression, par exemple, des variables exprimées en euros, en mètres et en milliers d'unités peuvent avoir des échelles très différentes. Le problème peut se répercuter sur la géométrie de l'objectif et sur la vitesse de convergence. La mise à l'échelle des variables est alors une première piste, à distinguer d'une correction de la colinéarité ou d'une modification de la fonction de perte.
+
+Enfin, la convergence de l'algorithme et la qualité du modèle sont deux questions distinctes. Une optimisation parfaitement stable peut minimiser une mauvaise fonction objectif, sur des données biaisées ou mal représentatives. Un algorithme qui converge ne garantit ni la pertinence de la cible ni la généralisation sur de nouvelles données.
+
+## Le réflexe à conserver
+
+Face à une descente de gradient lente ou instable, séparez trois diagnostics :
+
+1. **Stabilité :** le pas respecte-t-il les contraintes imposées par les directions de forte courbure ?
+2. **Vitesse :** les directions de faible courbure progressent-elles suffisamment vite ?
+3. **Pertinence :** l'objectif optimisé représente-t-il réellement le problème à résoudre ?
+
+La première question porte sur la possibilité de converger. La deuxième porte sur le temps nécessaire pour y parvenir. La troisième porte sur l'intérêt même de la solution recherchée.
+
+Un taux d'apprentissage n'est donc pas une simple commande de vitesse. Il agit sur toutes les directions à la fois, alors que la géométrie de l'objectif peut leur imposer des exigences très différentes.
+
+## Sources
+
+- **Stephen Boyd et Lieven Vandenberghe (2004)**, *Convex Optimization*, Cambridge University Press, §9.3, p. 466 et suivantes. Le chapitre étudie la direction de gradient négatif et le choix du pas par recherche linéaire exacte ou retour arrière. [Manuel et §9.3](https://www.seas.ucla.edu/~vandenbe/cvxbook/bv_cvxbook.pdf#page=479). La référence est également recensée dans [Wiki Knowledge](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/boyd-vandenberghe-convex-optimization.md).
+- **Cornell University, CS 4220 (2026)**, *Numerical Analysis*, cours du 8 avril 2026, notes sur la descente de gradient pour une quadratique définie positive. La page dérive la dynamique de l'erreur, la condition spectrale et le rôle des valeurs propres. [Notes de cours](https://www.cs.cornell.edu/courses/cs4220/2026sp/lec/2026-04-08.html).
+- **Stephen Brunton**, *Optimization Bootcamp*, chapitre 2, section sur la stabilité et le pas optimal pour une quadratique. La diagonalisation de la matrice d'itération conduit à la condition \(|1-\gamma\lambda_i|<1\). [Support de cours](https://faculty.washington.edu/sbrunton/OptimizationBootcamp.pdf#page=68).
+
+Les calculs numériques de l'exemple sont reproduits directement à partir de la fonction quadratique définie dans l'article. Ils ne sont pas présentés comme des résultats empiriques.
+
+## Connexions utiles
+
+- [Jour 7 — Deux variables presque redondantes](jour-07.html) : la colinéarité peut rendre l'estimation des coefficients instable ; ici, l'objet étudié est la courbure de la fonction objectif. Les deux phénomènes peuvent être liés en régression, mais ne sont pas identiques.
+- [Jour 9 — Que demande-t-on à un modèle quand on choisit sa perte ?](jour-09.html) : le choix de la fonction objectif détermine ce que l'optimisation cherche à minimiser.
+- [Jour 11 — Payer pour un modèle plus simple](../index.html) : la régularisation modifie l'objectif et peut aussi modifier sa géométrie.
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="jour-09.html">← Jour 09 · Que demande-t-on à un modèle quand on choisit sa perte ?</a>
+<a href="../index.html">Le calendrier complet</a>
+</nav>
