@@ -76,7 +76,7 @@ Cette progression ne doit pas être dessinée comme une chaîne de dépendances 
 **Précisions à préserver.**
 
 - Le dénombrement seul ne définit pas une probabilité.
-- La relation (S_B=k_B\ln\Omega) doit rester qualifiée par le cadre statistique et les hypothèses d'équiprobabilité des micro-états accessibles.
+- La relation $S_B=k_B\\ln\\Omega$ doit rester qualifiée par le cadre statistique et les hypothèses d'équiprobabilité des micro-états accessibles.
 - Ne pas introduire de flèche temporelle dans la figure de comptage.
 - Ne pas présenter la relation de Boltzmann comme une formule universelle indépendante du choix des états et du macro-état.
 
@@ -89,27 +89,27 @@ Cette progression ne doit pas être dessinée comme une chaîne de dépendances 
 **Progression recommandée.**
 
 1. Comparer trois distributions sur le même support : uniforme, biaisée et déterministe.
-2. Définir la surprise d'une issue : (I(x)=-\log_2 p(x)).
+2. Définir la surprise d'une issue : $I(x)=-\\log_2 p(x)$.
 3. Justifier brièvement le logarithme : monotonie en probabilité et additivité de la surprise pour des événements indépendants, puisque leurs probabilités se multiplient.
-4. Passer à l'espérance : (H(X)=\mathbb E[I(X)] = \sum_x p(x)I(x)).
+4. Passer à l'espérance : $H$X$=\\mathbb E[I$X$] = \\sum_x p(x)I(x)$.
 5. Calculer et interpréter les contributions des issues.
 6. Présenter le maximum uniforme comme une conséquence importante, puis préciser ce que l'entropie ne mesure pas.
 
-**Exemple calculable à conserver.** Pour (p=(0,8;0,2)) :
+**Exemple calculable à conserver.** Pour $p=(0,8;0,2)$ :
 
-- surprise de l'issue de probabilité (0,8) : (0,321928\ldots) bit ;
-- surprise de l'issue de probabilité (0,2) : (2,321928\ldots) bits ;
-- contribution de la première issue à l'entropie : (0,8\times0,321928\ldots=0,257542\ldots) bit ;
-- contribution de la seconde : (0,2\times2,321928\ldots=0,464386\ldots) bit ;
-- entropie totale : (H=0,721928\ldots) bit.
+- surprise de l'issue de probabilité $0,8$ : $0,321928\\ldots$ bit ;
+- surprise de l'issue de probabilité $0,2$ : $2,321928\\ldots$ bits ;
+- contribution de la première issue à l'entropie : $0,8\\times0,321928\\ldots=0,257542\\ldots$ bit ;
+- contribution de la seconde : $0,2\\times2,321928\\ldots=0,464386\\ldots$ bit ;
+- entropie totale : $H=0,721928\\ldots$ bit.
 
 Ce calcul rend visible la différence entre surprise ponctuelle et contribution à une espérance. Il peut être présenté dans un petit tableau ou une note accompagnant la figure, sans surcharger celle-ci.
 
-**Pourquoi le logarithme ?** Ne pas se contenter de dire qu'une issue rare est plus surprenante. Montrer que si deux événements sont indépendants, alors (p(x,y)=p(x)p(y)) et donc (I(x,y)=I(x)+I(y)). L'indépendance est une condition nécessaire à cette égalité sous cette forme ; ne pas généraliser l'additivité à des événements dépendants.
+**Pourquoi le logarithme ?** Ne pas se contenter de dire qu'une issue rare est plus surprenante. Montrer que si deux événements sont indépendants, alors $p(x,y)=p(x)p(y)$ et donc $I(x,y)=I(x)+I(y)$. L'indépendance est une condition nécessaire à cette égalité sous cette forme ; ne pas généraliser l'additivité à des événements dépendants.
 
-**Maximum uniforme.** Conserver le résultat (H(X)\leq\log_2 n) pour un support fini de taille (n), avec égalité pour la loi uniforme. En revanche, déplacer la divergence KL du fil principal vers une conséquence ou une note : (D_{KL}(p\|u)=\log_2 n-H(p)\geq0). Cela évite d'imposer un nouvel objet mathématique avant que la définition de Shannon soit acquise.
+**Maximum uniforme.** Conserver le résultat $H$X$\\leq\\log_2 n$ pour un support fini de taille $n$, avec égalité pour la loi uniforme. En revanche, déplacer la divergence KL du fil principal vers une conséquence ou une note : $D_{KL}(p\\|u)=\\log_2 n-H(p)\\geq0$. Cela évite d'imposer un nouvel objet mathématique avant que la définition de Shannon soit acquise.
 
-**Probabilités nulles.** Conserver la convention (0\log 0=0) dans la somme d'entropie, car elle correspond à la limite (p\log p\to0) lorsque (p\to0^+). Distinguer cette convention de la surprise (-\log 0=+\infty) : une issue de probabilité nulle ne se réalise pas sous le modèle.
+**Probabilités nulles.** Conserver la convention $0\\log 0=0$ dans la somme d'entropie, car elle correspond à la limite $p\\log p\\to0$ lorsque $p\\to0^+$. Distinguer cette convention de la surprise $-\\log 0=+\\infty$ : une issue de probabilité nulle ne se réalise pas sous le modèle.
 
 **Interprétation et frontière éditoriale.** Distinguer explicitement :
 - surprise : quantité associée à une issue réalisée ;
@@ -132,7 +132,7 @@ Ne pas développer ici calibration, désaccord entre modèles ou incertitude ép
 S_G=-k_B\sum_i p_i\ln p_i = k_B H_{\mathrm{nat}}(P).
 ]
 
-Dans le cas équiprobable sur (Omega) états :
+Dans le cas équiprobable sur $\\Omega$ états :
 
 [
 p_i=1/\Omega\quad\Longrightarrow\quad S_G=k_B\ln\Omega.
@@ -157,10 +157,10 @@ Ces égalités montrent une parenté formelle précise ; elles ne rendent pas id
 Faire de la règle de chaîne la relation structurante :
 
 [
-H(X,Y)=H(Y)+H(X\mid Y).
+H(X,Y)=H$Y$+H(X\mid Y).
 ]
 
-Elle exprime la décomposition de l'entropie jointe en l'information portée par (Y) et l'incertitude résiduelle sur (X) sachant (Y).
+Elle exprime la décomposition de l'entropie jointe en l'information portée par $Y$ et l'incertitude résiduelle sur $X$ sachant $Y$.
 
 **Précision importante.** Une projection déterministe ou un coarse-graining peut faire perdre des distinctions dans la description conservée. Cela ne signifie pas, à soi seul, que de l'information a été physiquement détruite ou qu'une dissipation a eu lieu. La marginalisation, le conditionnement et le coarse-graining ne sont pas synonymes.
 
@@ -185,7 +185,7 @@ p_i^{\mathrm{phys}}\propto \exp\left(-\frac{E_i}{k_BT}\right),
 p_i^{\mathrm{LLM}}\propto \exp\left(\frac{z_i}{\tau}\right).
 ]
 
-Le point commun est une pondération exponentielle normalisée. Les objets, les scores, les paramètres et les mécanismes ne sont pas équivalents : les logits ne sont pas des énergies physiques et la température de sampling n'est pas une température thermodynamique. Conserver (T) pour la température physique et (\tau) pour la température de sampling dans cette série.
+Le point commun est une pondération exponentielle normalisée. Les objets, les scores, les paramètres et les mécanismes ne sont pas équivalents : les logits ne sont pas des énergies physiques et la température de sampling n'est pas une température thermodynamique. Conserver $T$ pour la température physique et $\\tau$ pour la température de sampling dans cette série.
 
 La comparaison reste courte et renvoie vers LLM Lab pour logits, softmax, NLL, cross-entropy, perplexité et décodage.
 
@@ -196,7 +196,7 @@ La carte doit montrer deux entrées indépendantes et plusieurs relations qualif
 - **Entrée Boltzmann** : micro-états → macro-états → multiplicité → relation de Boltzmann sous hypothèses.
 - **Entrée Shannon** : distribution discrète → surprise → espérance de surprise → entropie.
 - **Boltzmann ↔ Gibbs** : le cas équiprobable relie multiplicité et entropie de Gibbs ; l'ensemble canonique introduit des probabilités non uniformes.
-- **Shannon ↔ Gibbs** : la forme fonctionnelle est reliée par le facteur (k_B) et le choix du logarithme naturel, pour une même distribution discrète ; l'interprétation dépend du cadre.
+- **Shannon ↔ Gibbs** : la forme fonctionnelle est reliée par le facteur $k_B$ et le choix du logarithme naturel, pour une même distribution discrète ; l'interprétation dépend du cadre.
 - **Shannon → Agrégation** : lois jointes, marginalisation, conditionnement et information mutuelle.
 - **Gibbs → Agrégation** : contexte physique possible pour les changements de description, sans assimiler agrégation et dissipation.
 - **Synthèse** : Boltzmann, Shannon, Gibbs et les applications LLM sont comparés selon leurs objets, distributions, contraintes, unités et interprétations.
@@ -232,7 +232,7 @@ Améliorations de présentation proposées :
 - limiter « À retenir » à quelques acquis non redondants ;
 - conserver les statuts de preuve et les sources, mais les séparer visuellement du fil pédagogique.
 
-Les cinq briefs visuels existants restent la base. Pour Shannon, la figure doit comparer les lois équilibrée et biaisée sur une échelle commune, indiquer probabilités et surprisals, et donner les entropies moyennes. Les contributions (p(x)I(x)) peuvent être expliquées dans un tableau adjacent ou une note, mais ne doivent pas rendre la figure illisible.
+Les cinq briefs visuels existants restent la base. Pour Shannon, la figure doit comparer les lois équilibrée et biaisée sur une échelle commune, indiquer probabilités et surprisals, et donner les entropies moyennes. Les contributions $p(x)I(x)$ peuvent être expliquées dans un tableau adjacent ou une note, mais ne doivent pas rendre la figure illisible.
 
 Toutes les figures doivent :
 - expliciter les hypothèses dans la légende ou à proximité ;
