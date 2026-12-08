@@ -1,6 +1,6 @@
 # Série Entropie — carte pédagogique et couverture des blueprints
 
-> Statut : cinq StoryBlueprints définis et revue scientifique claim par claim documentée ; affinements pédagogiques ciblés en cours (Shannon, agrégation, comparaison) ; revue pédagogique globale et validation éditoriale encore ouvertes. Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
+> Statut : cinq StoryBlueprints définis et revue scientifique claim par claim documentée ; affinements ciblés sur l'agrégation et la comparaison intégrés à `main` ; correction Shannon en revue (#427) et clarification Gibbs en revue (#428) ; validation pédagogique globale et éditoriale encore ouvertes. Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
 
 ## 1. Identifiants éditoriaux et carte de dépendances
 
@@ -149,7 +149,7 @@ Ces deux routes Atelier restent explicitement `noindex` : ce sont des surfaces d
 
 Après validation globale, la route publique dédiée devra réutiliser cette donnée et le composant existant autant que possible. Ne pas indexer ni publier la vue finale avant l'acceptation explicite du parcours.
 
-**État au 2026-12-07 :** la donnée et la synthèse de travail viennent d'être synchronisées avec les blueprints revus. Il reste à contrôler le rendu Astro, les ancres, les liens, l'accessibilité mobile et les figures avant toute publication.
+**État au 2026-12-08 :** `entropy-series.ts` et la synthèse de travail ont été synchronisées le 7 décembre avec l'état antérieur des blueprints. Les changements éditoriaux ultérieurs de l'agrégation/comparaison (PR #426 fusionnée), ainsi que les corrections Shannon (#427) et Gibbs (#428) en revue, ne sont pas encore répercutés dans cette donnée. Ne pas la resynchroniser avant validation globale des cinq StoryBlueprints ; les contrôles Astro, ancres, liens, accessibilité mobile et figures restent à effectuer avant toute publication.
 
 
 ## 11. Frontière avec les fondements de la mesure et des probabilités — 2026-12-08
