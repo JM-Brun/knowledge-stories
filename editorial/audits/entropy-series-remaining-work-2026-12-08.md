@@ -22,7 +22,7 @@
 ### Non validé
 
 - Acceptation humaine du parcours complet (question directrice, public, promesse, durée et ordre).
-- Validation source-scoped des compléments §§24–25 de Wiki Knowledge : additivité/extensivité, équation fonctionnelle et régularité, codage/Kraft et additivité de Gibbs. Les formulations sont désormais intégrées dans cette branche ; leurs localisateurs restent à compléter.
+- Validation source-scoped des compléments §§24–25 de Wiki Knowledge : additivité/extensivité thermodynamique et codage/Kraft restent à étayer par localisateurs. Les identités algébriques de Shannon/Gibbs et la caractérisation logarithmique sont démontrées dans les blueprints avec leurs hypothèses.
 - Acceptation globale des cinq StoryBlueprints et de leurs transitions.
 - Cohérence de la vue de révision après #426–#428 : les données et vues n'ont pas encore été resynchronisées avec ces dernières modifications.
 - Figures finales et leur rendu accessible/responsive.
@@ -44,7 +44,7 @@ Cette étape précède l'arbitrage global. Elle ne crée pas de nouveau jalon : 
 - [ ] Shannon : obtenir les localisateurs Cover–Thomas/Kraft avant d'ajouter une formule ou une preuve de codage.
 - [x] Shannon : réutiliser les localisateurs Shannon (1948), partie I, §7, théorèmes 3 et 4, pour les séquences typiques des sources étudiées ; ne pas généraliser silencieusement à toute source stationnaire ergodique.
 - [x] Gibbs : signaler l'additivité pour des distributions indépendantes et renvoyer la dépendance à la fiche Agrégation.
-- [ ] Gibbs : obtenir un localisateur source-scoped avant de qualifier le claim d'additivité de vérifié.
+- [x] Gibbs : démontrer l'identité d'additivité pour les lois discrètes indépendantes et sa correction par information mutuelle à partir de la définition ; ne pas la confondre avec l'additivité thermodynamique.
 - [x] Garder le prérequis « Fondements mesurés des probabilités » hors des cinq fiches ; la page Wiki Knowledge reste draft jusqu'à sa validation mathématique et registre.
 - [ ] Vérifier la charge cognitive : chaque ajout doit produire une distinction ou une conséquence ; couper les rappels tautologiques plutôt que dépasser les durées cibles.
 - [x] Marquer séparément les claims déjà vérifiés, ceux dérivés algébriquement et ceux dont les sources/localisateurs restent à établir.
