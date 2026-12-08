@@ -121,7 +121,7 @@ Durée cumulée estimée : 43–64 minutes. Cette somme ne doit pas être prése
 Ces briefs visuels concernent d'abord les futurs articles. Une version simplifiée ne sera reprise dans la vue de révision que si elle apporte une aide réelle à la compréhension.
 
 1. **Boltzmann** : seize configurations regroupées visuellement selon les cinq valeurs de \(k\), avec multiplicité et probabilité conditionnelle à l'équiprobabilité. Pas de flèche temporelle.
-2. **Shannon** : comparaison équilibrée/biaisée, probabilités, surprisals et entropies moyennes sur une même échelle.
+2. **Shannon** : comparaison équilibrée/biaisée, probabilités, valeurs de surprise et entropies moyennes sur une même échelle.
 3. **Gibbs** : deux distributions à deux niveaux, \(T_0\) et \(2T_0\), avec les mêmes axes et les valeurs \(p_0,p_1\).
 4. **Agrégation** : table jointe, marginalisation et conditionnement, puis projection déterministe \(W\mapsto Y\) ; annoter \(H(W\mid Y)\) comme incertitude résiduelle sur l'état fin, pas comme dissipation.
 5. **Physique / LLM** : matrice parallèle des objets, scores, distributions, paramètres, unités et interprétations ; la forme commune ne doit pas devenir un signe d'équivalence.
