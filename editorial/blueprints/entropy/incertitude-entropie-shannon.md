@@ -26,7 +26,7 @@ Calculer \(-\log p(x)\), calculer \(H(X)=-\sum_xp(x)\log p(x)\), distinguer surp
 |---|---|---|
 | Surprise définie par la probabilité de l'issue | Vérifié algébriquement | Définition (I(x)=-\log p(x)) et calcul ; Bain, §3 |
 | Entropie = espérance de surprise | Vérifié algébriquement | \(H(X)=\mathbb E[-\log p(X)]=-\sum_xp(x)\log p(x)\) |
-| Maximum uniforme à support fini fixé | Vérifié algébriquement | \(D_{\mathrm{KL}}(p\|u)=\log_b n-H_b(p)\geq0\), où \(u\) est uniforme sur le support de taille \(n\) et toutes les quantités utilisent la même base \(b\) |
+| Maximum uniforme sur un alphabet fini fixé | Vérifié algébriquement | \(D_{\mathrm{KL}}(p\|u)=\log_b n-H_b(p)\geq0\), où \(u\) est uniforme sur l'alphabet fini fixé de cardinal \(n\) et toutes les quantités utilisent la même base \(b\) |
 | Bits / nats | Vérifié algébriquement | \(H_{\mathrm{bits}}=H_{\mathrm{nats}}/\ln2\) |
 
 Les calculs sont faits sur une variable discrète à support fini. Pour l'entropie, adopter la convention \(0\log 0=0\), qui correspond à la limite \(p\log p\to0\) lorsque \(p\to0^+\). Ne pas confondre cette convention avec la surprise \(-\log 0=+\infty\) : dans le modèle discret considéré, une issue de probabilité nulle ne se réalise pas. Le détour par les théorèmes de codage n'est pas nécessaire au fil pédagogique et sort du noyau de cette fiche.
