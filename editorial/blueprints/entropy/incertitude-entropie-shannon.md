@@ -11,12 +11,15 @@
 ## Objectifs observables
 Calculer \(-\log p(x)\), calculer \(H(X)=-\sum_xp(x)\log p(x)\), distinguer surprise et espérance, expliquer l'effet de la base du logarithme et identifier ce que l'entropie ne mesure pas (vérité, utilité, qualité).
 
-## Progression
-1. Comparer distributions uniforme et biaisée sur le même support.
-2. Définir la surprise d'une issue.
-3. Passer à son espérance : l'entropie.
-4. Calculer les cas déterministe, uniforme et biaisé.
-5. Expliciter bits/nats.
+## Progression pédagogique
+
+1. **Fixer le support et comparer trois lois.** Partir d'une variable binaire et comparer une loi uniforme, une loi biaisée et une loi déterministe. Faire formuler ce qui change lorsque les probabilités se concentrent.
+2. **Mesurer une issue : la surprise.** Définir \(I(x)=-\log_2 p(x)\). La surprise dépend de l'issue considérée : une issue moins probable porte une surprise plus élevée.
+3. **Expliquer le logarithme sans surpromettre.** La fonction logarithmique est décroissante en la probabilité et transforme les produits en sommes. Pour deux événements indépendants, \(p(x,y)=p(x)p(y)\), donc \(I(x,y)=I(x)+I(y)\). Cette propriété motive le choix du logarithme ; la caractérisation axiomatique complète de la mesure de Shannon repose sur des hypothèses supplémentaires, qui ne seront pas démontrées ici.
+4. **Passer de l'issue à la loi.** Définir l'entropie comme l'espérance de la surprise : \(H(X)=\mathbb E[I(X)]=\sum_xp(x)I(x)\). Insister sur la différence entre une surprise réalisée et une moyenne définie par la distribution.
+5. **Calculer les contributions.** Pour la loi biaisée \((0,8;0,2)\), distinguer les surprisals des contributions \(p(x)I(x)\) à l'entropie ; vérifier que leur somme donne \(H(X)\).
+6. **Comparer les trois cas et interpréter.** Le cas déterministe a une entropie nulle ; à support fini fixé, la loi uniforme maximise l'entropie. Terminer par les limites : l'entropie ne mesure ni vérité, ni utilité, ni qualité prédictive.
+7. **Expliciter bits et nats.** La base du logarithme fixe l'unité ; les valeurs changent d'échelle, pas le contenu informationnel de la comparaison.
 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
@@ -26,18 +29,20 @@ Calculer \(-\log p(x)\), calculer \(H(X)=-\sum_xp(x)\log p(x)\), distinguer surp
 | Maximum uniforme à support fini fixé | Vérifié algébriquement | \(D_{\mathrm{KL}}(p\|u)=\log n-H(p)\geq0\), où \(u\) est uniforme sur le support de taille \(n\) |
 | Bits / nats | Vérifié algébriquement | \(H_{\mathrm{bits}}=H_{\mathrm{nats}}/\ln2\) |
 
-Les calculs sont faits sur une variable discrète à support fini. Pour les termes nuls, utiliser la convention \(0\log 0=0\). Le détour par les théorèmes de codage n'est pas nécessaire au fil pédagogique et sort du noyau de cette fiche.
+Les calculs sont faits sur une variable discrète à support fini. Pour l'entropie, adopter la convention \(0\log 0=0\), qui correspond à la limite \(p\log p\to0\) lorsque \(p\to0^+\). Ne pas confondre cette convention avec la surprise \(-\log 0=+\infty\) : dans le modèle discret considéré, une issue de probabilité nulle ne se réalise pas. Le détour par les théorèmes de codage n'est pas nécessaire au fil pédagogique et sort du noyau de cette fiche.
 
 ## Exemple et média
 Utiliser une pièce équilibrée, une pièce biaisée et un cas déterministe :
 
 - Équilibrée : \(p=(0,5;0,5)\), donc \(H=1\) bit.
-- Biaisée : \(p=(0,8;0,2)\), donc
-  \[
-  H=-0,8\log_2(0,8)-0,2\log_2(0,2)
-  =0,721928\ldots\text{ bit}.
-  \]
-  L'issue rare a un surprisal de \(-\log_2(0,2)=2,321928\ldots\) bits.
+- Biaisée : \(p=(0,8;0,2)\). Les deux surprisals et leurs contributions sont :
+
+  | Issue | Probabilité \(p(x)\) | Surprise \(I(x)\) | Contribution \(p(x)I(x)\) |
+  |---|---:|---:|---:|
+  | fréquente | 0,8 | 0,321928 bit | 0,257542 bit |
+  | rare | 0,2 | 2,321928 bits | 0,464386 bit |
+
+  Ainsi, \(H(X)=0,257542+0,464386=0,721928\ldots\) bit. La surprise élevée de l'issue rare ne signifie pas qu'elle contribue à elle seule le plus à l'entropie : la contribution dépend aussi de sa probabilité.
 - Déterministe : \(p=(1;0)\), donc \(H=0\).
 
 La figure comporte deux panneaux à échelle commune : loi équilibrée et loi biaisée, avec les probabilités au-dessus des barres et les surprisals correspondants sous les issues ; afficher à côté l'entropie moyenne (1 bit puis 0,722 bit). Le cas déterministe reste un repère textuel \(H=0\), sans troisième graphique. Texte alternatif : « Deux distributions binaires sont comparées ; la loi biaisée a une entropie moyenne plus faible, mais son issue rare porte un surprisal plus élevé. » Ne pas assimiler entropie et désordre. Pas d'exemple Random Forest ni de split chiffré.
