@@ -1,6 +1,6 @@
 # Série Entropie — carte pédagogique et couverture des blueprints
 
-> Statut : cinq StoryBlueprints et revue scientifique claim par claim stabilisés ; revue pédagogique globale et validation éditoriale encore ouvertes. Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
+> Statut : cinq StoryBlueprints définis et revue scientifique claim par claim documentée ; affinements pédagogiques ciblés en cours (Shannon, agrégation, comparaison) ; revue pédagogique globale et validation éditoriale encore ouvertes. Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
 
 ## 1. Identifiants éditoriaux et carte de dépendances
 
@@ -53,7 +53,7 @@ Les numéros d’ordre sont des métadonnées internes ; les titres, slugs, ancr
 | Expliquer Boltzmann et le rôle des micro-états | Boltzmann, Gibbs, Physique / LLM | Identifier les hypothèses et le cas équiprobable |
 | Lire Gibbs comme une distribution sur des états physiques | Gibbs, Physique / LLM | Identifier p_i, l'ensemble et les contraintes |
 | Distinguer description statistique et thermodynamique | Gibbs, Physique / LLM | Nommer les limites des claims physiques présentés |
-| Comprendre l'effet d'un changement de description | Agrégation | Construire marginale, conditionnelle et agrégation |
+| Comprendre l'effet d'un changement de description | Agrégation | Distinguer marginalisation, conditionnement et projection déterministe ; calculer l'incertitude résiduelle après agrégation |
 | Situer l'entropie prédictive des tokens sans duplication | Physique / LLM | Identifier la variable token et la condition sur le contexte ; renvoi vers LLM Lab pour les détails techniques |
 | Détecter les analogies abusives | Physique / LLM | Justifier au moins trois rejets ou restrictions d'analogie |
 
@@ -96,7 +96,7 @@ Le parcours est composé de deux entrées complémentaires puis de trois étapes
 1. **Compter (Boltzmann)** : un macro-état regroupe des micro-états ; la multiplicité est un cardinal, pas encore une probabilité.
 2. **Pondérer (Shannon)** : une distribution attribue des probabilités ; l'entropie est l'espérance de la surprise, pas la surprise d'une issue.
 3. **Physique statistique (Gibbs)** : une distribution sur les états physiques permet de passer du cas équiprobable à des poids non uniformes ; l'ensemble canonique relie ces poids à un réservoir thermique. Le principe de Jaynes fournit un contrepoint inférentiel sous contraintes, sans se substituer à la justification physique.
-4. **Changer de description (agrégation)** : marginaliser ou fusionner des états modifie l'information disponible ; cette perte descriptive ne doit pas être confondue avec une dissipation physique.
+4. **Changer de description (agrégation)** : marginaliser somme sur une variable, conditionner décrit la loi sachant une valeur, et le coarse-graining regroupe des états fins. L'information mutuelle quantifie la dépendance dans la loi jointe ; l'incertitude conditionnelle caractérise ce qui reste indéterminé après projection. Ces opérations changent la description, sans impliquer par elles-mêmes une dissipation physique.
 5. **Comparer sans confondre** : les expressions mathématiques apparentées ne rendent pas identiques les objets, unités, mécanismes ou interprétations.
 
 Le parcours ne raconte pas une histoire linéaire où Shannon « découlerait » de Boltzmann. La page Shannon est une entrée autonome dans la théorie de l'information ; elle devient ensuite un outil de comparaison et d'analyse des transformations de description.
@@ -123,7 +123,7 @@ Ces briefs visuels concernent d'abord les futurs articles. Une version simplifi�
 1. **Boltzmann** : seize configurations regroupées visuellement selon les cinq valeurs de \(k\), avec multiplicité et probabilité conditionnelle à l'équiprobabilité. Pas de flèche temporelle.
 2. **Shannon** : comparaison équilibrée/biaisée, probabilités, surprisals et entropies moyennes sur une même échelle.
 3. **Gibbs** : deux distributions à deux niveaux, \(T_0\) et \(2T_0\), avec les mêmes axes et les valeurs \(p_0,p_1\).
-4. **Agrégation** : table jointe et marginales, puis projection \(W\mapsto Y\) ; la perte est descriptive, pas thermique.
+4. **Agrégation** : table jointe, marginalisation et conditionnement, puis projection déterministe \(W\mapsto Y\) ; annoter \(H(W\mid Y)\) comme incertitude résiduelle sur l'état fin, pas comme dissipation.
 5. **Physique / LLM** : matrice parallèle des objets, scores, distributions, paramètres, unités et interprétations ; la forme commune ne doit pas devenir un signe d'équivalence.
 
 Toutes les figures devront avoir un texte alternatif informatif, ne pas reposer uniquement sur la couleur et conserver les hypothèses dans la légende ou la note immédiatement associée.
