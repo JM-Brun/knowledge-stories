@@ -1,6 +1,6 @@
 # StoryBlueprint — Quantifier l’incertitude : l’entropie de Shannon
 
-> Statut : revue des définitions, propriétés et calculs élémentaires terminée ; validation éditoriale, visuelle et pédagogique restante.
+> Statut : définitions et calculs élémentaires contrôlés ; capsule codage et ouverture asymptotique intégrées avec portées et niveaux de preuve distincts ; localisateurs Cover–Thomas/Kraft encore requis avant tout développement du codage ; validation éditoriale, visuelle et pédagogique restante.
 
 ## Rôle
 - **Question :** comment résumer l'incertitude associée à une distribution de probabilités ?
@@ -30,6 +30,8 @@ Calculer \(-\log p(x)\), calculer \(H(X)=-\sum_xp(x)\log p(x)\), distinguer surp
 | Entropie = espérance de surprise | Vérifié algébriquement | \(H(X)=\mathbb E[-\log p(X)]=-\sum_xp(x)\log p(x)\) |
 | Maximum uniforme sur un alphabet fini fixé | Vérifié algébriquement | \(D_{\mathrm{KL}}(p\|u)=\log_b n-H_b(p)\geq0\), où \(u\) est uniforme sur l'alphabet fini fixé de cardinal \(n\) et toutes les quantités utilisent la même base \(b\) |
 | Bits / nats | Vérifié algébriquement | \(H_{\mathrm{bits}}=H_{\mathrm{nats}}/\ln2\) |
+| Entropie et longueur moyenne de code sans perte | À localiser | Définir précisément le modèle de source et la classe de codes ; localisateur Cover–Thomas/Kraft encore à extraire |
+| Séquences typiques pour les sources étudiées par Shannon | Localisé avec portée limitée | Shannon (1948), partie I, §7, théorèmes 3 et 4, journal p. 391–392 (réimpression MIT p. 13–14) ; ne pas généraliser à tout cadre stationnaire-ergodique |
 
 Les calculs sont faits sur une variable discrète à support fini. Pour l'entropie, adopter la convention \(0\log 0=0\), qui correspond à la limite \(p\log p\to0\) lorsque \(p\to0^+\). Ne pas confondre cette convention avec la surprise \(-\log 0=+\infty\) : dans le modèle discret considéré, une issue de probabilité nulle ne se réalise pas. La théorie détaillée des codes, l'inégalité de Kraft et les preuves des théorèmes de codage restent hors noyau tant que les localisateurs précis de Cover & Thomas ne sont pas extraits. La capsule doit rester limitée à la relation entropie / longueur moyenne de code et à un renvoi.
 
