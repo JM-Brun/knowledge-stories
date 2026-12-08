@@ -28,7 +28,7 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire l'entropie s
 
 | Ensemble | Système considéré | Grandeurs fixées | Grandeur qui fluctue | Origine de la loi |
 |---|---|---|---|---|
-| Microcanonique | Système isolé | \(E,V,N\) | Aucune parmi E,V,N ; les micro-états accessibles varient dans la description | Équiprobabilité des micro-états accessibles à l'énergie considérée |
+| Microcanonique | Système isolé | \(E,V,N\) | Aucune parmi E,V,N ; le micro-état est pris parmi les états accessibles | Équiprobabilité des micro-états accessibles à l'énergie considérée |
 | Canonique | Système en contact avec un réservoir thermique | \(T,V,N\) | Énergie \(E\) du système | Échange d'énergie avec un réservoir beaucoup plus grand ; \(p_i=e^{-\beta E_i}/Z\) |
 
 Le passage au canonique ne signifie pas que l'énergie n'est plus conservée : l'énergie du sous-système étudié fluctue, tandis que l'énergie totale du système isolé « sous-système + réservoir » reste fixée. La température est le paramètre qui caractérise le réservoir à l'équilibre.
