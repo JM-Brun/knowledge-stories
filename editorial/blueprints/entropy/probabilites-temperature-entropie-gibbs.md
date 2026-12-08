@@ -18,11 +18,20 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire \(S=-k_B\sum
 1. Reprendre les micro/macro-états de la fiche Boltzmann et rappeler la condition d'équiprobabilité.
 2. Définir l'entropie de Gibbs pour une distribution discrète normalisée.
 3. Retrouver Boltzmann dans le cas équiprobable.
-4. Distinguer ensemble microcanonique et ensemble canonique ; préciser ce qui est fixé et ce qui fluctue.
-5. Dériver les poids canoniques par contact avec un grand réservoir, introduire \(Z\), puis relier \(T\) à la pente de l'entropie à volume et nombre de particules fixés.
+4. **Distinguer les ensembles avant de dériver une loi.** Dans l'ensemble microcanonique, le système isolé est décrit à énergie, volume et nombre de particules fixés ; les micro-états accessibles de la coquille d'énergie sont équiprobables dans le modèle retenu. Dans l'ensemble canonique, le système échange de l'énergie avec un réservoir : volume, nombre de particules et température sont fixés, tandis que l'énergie du système fluctue.
+5. **Dériver les poids canoniques par contact avec un réservoir.** À partir de l'équiprobabilité des micro-états du système total isolé et de la multiplicité du réservoir, obtenir \(p_i\propto e^{-\beta E_i}\), avec \(\beta=1/(k_BT)\), puis normaliser par \(Z=\sum_i e^{-\beta E_i}\). Relier enfin \(T\) à la pente de l'entropie thermodynamique à volume et nombre de particules fixés.
 6. Calculer l'exemple à deux niveaux pour \(T_0\) et \(2T_0\).
 7. Présenter en contrepoint bref le maximum d'entropie sous contrainte d'énergie moyenne : même famille exponentielle, autre justification ; aucun calcul variationnel détaillé.
 8. Conclure par les limites : la formule ne démontre ni dynamique, ni irréversibilité, ni deuxième principe.
+
+### Repère : microcanonique et canonique
+
+| Ensemble | Système considéré | Grandeurs fixées | Grandeur qui fluctue | Origine de la loi |
+|---|---|---|---|---|
+| Microcanonique | Système isolé | \(E,V,N\) | Aucune de ces grandeurs macroscopiques dans le modèle idéal | Équiprobabilité des micro-états accessibles à l'énergie considérée |
+| Canonique | Système en contact avec un réservoir thermique | \(T,V,N\) | Énergie \(E\) du système | Échange d'énergie avec un réservoir beaucoup plus grand ; \(p_i=e^{-\beta E_i}/Z\) |
+
+Le passage au canonique ne signifie pas que l'énergie n'est plus conservée dans le système total : c'est l'énergie du sous-système étudié qui fluctue, tandis que celle du système isolé « système + réservoir » reste fixée. La température est le paramètre qui caractérise le réservoir à l'équilibre.
 
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
