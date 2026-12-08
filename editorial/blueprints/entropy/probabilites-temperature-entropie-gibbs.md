@@ -19,7 +19,7 @@ Le lecteur peut expliquer le rôle d'une distribution \(p_i\), lire l'entropie s
 2. Définir l'entropie statistique de Gibbs \(S_G[p]=-k_B\sum_i p_i\ln p_i\) pour une distribution discrète normalisée.
 3. Retrouver \(S_B=k_B\ln\Omega\) dans le cas équiprobable.
 4. **Distinguer les ensembles avant de dériver une loi.** Dans l'ensemble microcanonique, le système isolé est décrit à énergie, volume et nombre de particules fixés ; les micro-états accessibles de la coquille d'énergie sont équiprobables dans le modèle retenu. Dans l'ensemble canonique, le système échange de l'énergie avec un réservoir : volume, nombre de particules et température sont fixés, tandis que l'énergie du système fluctue.
-5. **Dériver les poids canoniques par contact avec un réservoir.** À partir de l'équiprobabilité des micro-états du système total isolé et de la multiplicité du réservoir, obtenir \(p_i\propto e^{-\beta E_i}\), avec \(\beta=1/(k_BT)\), puis normaliser par \(Z=\sum_i e^{-\beta E_i}\). À l'équilibre, relier l'entropie statistique de Gibbs à l'entropie thermodynamique de l'état décrit ; définir la température par la pente \(1/T=(\partial S_{\\mathrm{th}}/\partial U)_{V,N}\).
+5. **Dériver les poids canoniques par contact avec un réservoir.** À partir de l'équiprobabilité des micro-états du système total isolé et de la multiplicité du réservoir, obtenir \(p_i\propto e^{-\beta E_i}\), avec \(\beta=1/(k_BT)\), puis normaliser par \(Z=\sum_i e^{-\beta E_i}\). À l'équilibre, relier l'entropie statistique de Gibbs à l'entropie thermodynamique de l'état décrit ; définir la température par la pente \(1/T=(\partial S_{\mathrm{th}}/\partial U)_{V,N}\).
 6. Calculer l'exemple à deux niveaux pour \(T_0\) et \(2T_0\).
 7. Présenter en contrepoint bref le maximum d'entropie sous contrainte d'énergie moyenne : même famille exponentielle, autre justification ; aucun calcul variationnel détaillé.
 8. Conclure par les limites : la formule ne démontre ni dynamique, ni irréversibilité, ni deuxième principe.
@@ -36,7 +36,7 @@ Le passage au canonique ne signifie pas que l'énergie n'est plus conservée : l
 ## Claims et preuves
 | Claim | Statut | Preuve requise |
 |---|---|---|
-| Forme de Gibbs pour une distribution discrète normalisée | Vérifié | (S_G[p]=-k_B\sum_i p_i\ln p_i) ; Tong, §1.3.3, équation (1.30) ; Bain, §2.2 ; logarithme naturel |
+| Forme de Gibbs pour une distribution discrète normalisée | Vérifié | \(S_G[p]=-k_B\sum_i p_i\ln p_i\) ; Tong, §1.3.3, équation (1.30) ; Bain, §2.2 ; logarithme naturel |
 | Cas équiprobable → Boltzmann | Vérifié algébriquement | Pour \(\Omega\) états équiprobables, \(S_G[p]=-k_B\sum_i(1/\Omega)\ln(1/\Omega)=k_B\ln\Omega=S_B\) ; Tong, §1.3.3 |
 | Distribution canonique issue du contact avec un réservoir | Vérifié sous hypothèses | Tong, §1.3.1 ; Bain, §2.2 ; réservoir beaucoup plus grand, échange d'énergie et couplage suffisamment faible |
 | Température thermodynamique \(1/T=(\partial S_{\mathrm{th}}/\partial U)_{V,N}\) | Vérifié | Tong, §1.2.2 ; dérivée de l'entropie thermodynamique à volume et nombre de particules fixés, à l'équilibre |
