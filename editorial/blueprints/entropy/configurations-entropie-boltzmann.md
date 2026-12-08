@@ -40,7 +40,7 @@ Prendre N objets distinguables, chacun placé dans l'un de deux compartiments. L
 Micro/macro sont relatifs aux variables retenues. Une relation combinatoire n'établit pas à elle seule une loi dynamique. L'additivité simple suppose une composition factorisable de sous-systèmes indépendants ou faiblement couplés dans le régime extensif usuel ; interactions, corrélations et contraintes globales peuvent la remettre en cause. La formule de Boltzmann n'est pas interchangeable sans précaution avec Shannon. La théorie générale de la mesure et la construction axiomatique des probabilités restent hors fiche : un renvoi vers le prérequis transversal suffit.
 
 ## Liens
-Aucun prérequis. Prépare « De la probabilité à la température : l’entropie de Gibbs ». Connexion facultative à « Quantifier l’incertitude : l’entropie de Shannon ». Transition : le comptage ne suffit plus lorsque les possibilités ont des probabilités différentes.
+Aucun prérequis de théorie de la mesure ; le rappel cardinalité / mesure uniforme / probabilité reste limité au besoin de la fiche. Prépare « De la probabilité à la température : l’entropie de Gibbs ». Connexion facultative à « Quantifier l’incertitude : l’entropie de Shannon ». Transition : le comptage ne suffit plus lorsque les possibilités ont des probabilités différentes.
 
 ## Acceptation
 - [x] Conventions de comptage explicites : objets distinguables, deux compartiments, macro-état défini par \(k\).
