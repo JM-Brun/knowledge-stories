@@ -162,7 +162,7 @@ Les cinq fiches supposent une familiarité minimale avec les probabilités discr
 - Agrégation manipule lois jointes, marginales et conditionnelles.
 - La comparaison finale ne généralise pas ces résultats au-delà de leurs hypothèses.
 
-Un article autonome sur les fondements mesurés des probabilités est à instruire dans Wiki Knowledge : espace mesurable, tribu, mesure, mesure de probabilité, mesure de comptage normalisée, variable aléatoire et loi induite. Il sera transversal aux séries et ne deviendra pas une sixième fiche Entropie.
+Une première version de l'article transversal existe désormais dans Wiki Knowledge : [Fondements mesurés des probabilités](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/concepts/fondements-mesures-des-probabilites.md). Elle couvre espace mesurable, tribu, mesure, mesure de probabilité, mesure de comptage normalisée, variable aléatoire et loi induite. Elle reste au statut de brouillon jusqu'à sa revue mathématique et sa validation documentaire. Elle est transversale aux séries et ne devient pas une sixième fiche Entropie.
 
 Le graphe contient déjà des pages sur les distributions, les probabilités catégorielles, Shannon, compression et MDL. Il faut donc vérifier les concepts canoniques et les alias avant toute création. L'article candidat ne sera rédigé qu'après validation de cette absence de doublon et contrôle de sources avec localisateurs.
 
