@@ -22,7 +22,7 @@
 ### Non validé
 
 - Acceptation humaine du parcours complet (question directrice, public, promesse, durée et ordre).
-- Intégration dans les blueprints des compléments §§24–25 de Wiki Knowledge et qualification explicite des claims qui attendent encore des localisateurs.
+- Validation source-scoped des compléments §§24–25 de Wiki Knowledge : additivité/extensivité, équation fonctionnelle et régularité, codage/Kraft et additivité de Gibbs. Les formulations sont désormais intégrées dans cette branche ; leurs localisateurs restent à compléter.
 - Acceptation globale des cinq StoryBlueprints et de leurs transitions.
 - Cohérence de la vue de révision après #426–#428 : les données et vues n'ont pas encore été resynchronisées avec ces dernières modifications.
 - Figures finales et leur rendu accessible/responsive.
@@ -39,13 +39,15 @@ Les étapes sont ordonnées par dépendance. Ne pas les lancer en parallèle.
 Cette étape précède l'arbitrage global. Elle ne crée pas de nouveau jalon : elle met les cinq blueprints en cohérence avec les décisions déjà consignées dans Wiki Knowledge §§24–25.
 
 - [ ] Boltzmann : expliciter le passage cardinalité → mesure uniforme → probabilité ; ajouter la formule générale (P(A)=\sum_{m_i\in A}p_i) et les conditions sous lesquelles elle se réduit à (Omega(A)/N).
-- [ ] Boltzmann : motiver l'additivité par la composition de sous-systèmes indépendants/factorisables dans le régime extensif usuel ; poser (f(xy)=f(x)+f(y)) et qualifier l'unicité régulière du logarithme ; expliciter les limites (interactions, corrélations, contraintes globales, systèmes non additifs).
-- [ ] Shannon : intégrer une capsule courte sur entropie et longueur moyenne de code ; conserver les preuves de codage détaillées hors périmètre tant que les localisateurs Cover–Thomas/Kraft ne sont pas disponibles.
-- [ ] Shannon : réutiliser les localisateurs Shannon (1948), partie I, §7, théorèmes 3 et 4, pour les séquences typiques des sources étudiées ; ne pas généraliser silencieusement à toute source stationnaire ergodique.
-- [ ] Gibbs : signaler l'additivité pour des distributions indépendantes et renvoyer la dépendance à la fiche Agrégation ; obtenir un localisateur avant de qualifier le claim de vérifié.
-- [ ] Garder le prérequis « Fondements mesurés des probabilités » hors des cinq fiches ; la page Wiki Knowledge reste draft jusqu'à sa validation mathématique et registre.
+- [x] Boltzmann : intégrer la motivation par composition factorisable, l'équation \\(f(xy)=f(x)+f(y)\\), l'hypothèse de régularité et les limites (interactions, corrélations, contraintes globales, systèmes non additifs).
+- [x] Shannon : intégrer une capsule courte sur entropie et longueur moyenne de code ; conserver les preuves de codage détaillées hors périmètre tant que les localisateurs Cover–Thomas/Kraft ne sont pas disponibles.
+- [ ] Shannon : obtenir les localisateurs Cover–Thomas/Kraft avant d'ajouter une formule ou une preuve de codage.
+- [x] Shannon : réutiliser les localisateurs Shannon (1948), partie I, §7, théorèmes 3 et 4, pour les séquences typiques des sources étudiées ; ne pas généraliser silencieusement à toute source stationnaire ergodique.
+- [x] Gibbs : signaler l'additivité pour des distributions indépendantes et renvoyer la dépendance à la fiche Agrégation.
+- [ ] Gibbs : obtenir un localisateur source-scoped avant de qualifier le claim d'additivité de vérifié.
+- [x] Garder le prérequis « Fondements mesurés des probabilités » hors des cinq fiches ; la page Wiki Knowledge reste draft jusqu'à sa validation mathématique et registre.
 - [ ] Vérifier la charge cognitive : chaque ajout doit produire une distinction ou une conséquence ; couper les rappels tautologiques plutôt que dépasser les durées cibles.
-- [ ] Marquer séparément les claims déjà vérifiés, ceux dérivés algébriquement et ceux dont les sources/localisateurs restent à établir.
+- [x] Marquer séparément les claims déjà vérifiés, ceux dérivés algébriquement et ceux dont les sources/localisateurs restent à établir.
 
 **Sortie attendue :** blueprints alignés sur les exigences transversales, sans promotion prématurée de claims non sourcés. La traçabilité source-scoped reste dans Wiki Knowledge #321.
 
