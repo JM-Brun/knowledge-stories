@@ -41,6 +41,7 @@ Le passage au canonique ne signifie pas que l'énergie n'est plus conservée : l
 | Cas équiprobable → Boltzmann | Vérifié algébriquement | Pour \(\Omega\) états équiprobables, \(S_G[p]=-k_B\sum_i(1/\Omega)\ln(1/\Omega)=k_B\ln\Omega=S_B\) ; Tong, §1.3.3 |
 | Distribution canonique issue du contact avec un réservoir | Vérifié sous hypothèses | Tong, §1.3.1 ; Bain, §2.2 ; réservoir beaucoup plus grand, échange d'énergie et couplage suffisamment faible |
 | Température thermodynamique \(1/T=(\partial S_{\mathrm{th}}/\partial U)_{V,N}\) | Vérifié | Tong, §1.2.2 ; dérivée de l'entropie thermodynamique à volume et nombre de particules fixés, à l'équilibre |
+| Additivité de Gibbs pour des sous-systèmes indépendants | À localiser | Loi jointe produit ; pour des variables dépendantes, correction liée à l'information mutuelle, renvoyée à la fiche Agrégation |
 
 ## Exemple et figure
 Système à deux niveaux non dégénérés, \(E_0=0\) et \(E_1=\varepsilon>0\). La fonction de partition vaut \(Z=1+e^{-\varepsilon/(k_BT)}\), et la probabilité du niveau excité :
