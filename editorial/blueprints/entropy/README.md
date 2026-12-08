@@ -179,7 +179,7 @@ Les §§24–25 du dossier Wiki Knowledge ajoutent des exigences de conception q
 
 - **Boltzmann :** expliciter \(P(A)=\Omega(A)/N\) sous équiprobabilité et \(P(A)=\sum_{m_i\in A}p_i\) en général ; motiver l'additivité par la composition de sous-systèmes indépendants ou faiblement couplés ; qualifier l'unicité du logarithme par une hypothèse de régularité.
 - **Shannon :** garder une capsule courte sur le lien entre entropie et longueur moyenne de code ; réutiliser les localisateurs de Shannon (1948) sur les séquences typiques sans généraliser au-delà des sources étudiées ; ne pas développer Kraft sans localisateurs Cover–Thomas.
-- **Gibbs :** signaler l'additivité pour les distributions indépendantes et renvoyer à Agrégation pour la dépendance / information mutuelle ; ne pas alourdir la fiche.
+- **Gibbs :** démontrer brièvement l'additivité pour les lois discrètes indépendantes et la correction par information mutuelle pour les lois dépendantes ; renvoyer l'interprétation à Agrégation. Cette identité algébrique ne prouve pas l'additivité thermodynamique.
 - **Prérequis transversal :** la mesure et les fondements probabilistes restent un article distinct en brouillon Wiki Knowledge, jamais une sixième fiche Entropie.
 
 Ces compléments restent à contrôler par sources/localisateurs avant leur promotion en claims validés. La validation globale des cinq fiches demeure séparée de la revue scientifique claim par claim.
