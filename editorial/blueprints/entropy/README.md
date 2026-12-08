@@ -1,6 +1,6 @@
 # Série Entropie — carte pédagogique et couverture des blueprints
 
-> Statut au 2026-12-08 : cinq StoryBlueprints et revue scientifique claim par claim documentés ; PR #426, #427, #428 et #429 fusionnées. Les compléments transversaux des §§24–25 du dossier Wiki Knowledge doivent encore être intégrés et localisés dans les blueprints concernés ; validation pédagogique globale et éditoriale toujours ouvertes. Le travail restant est synthétisé dans [le document de reprise](../../audits/entropy-series-remaining-work-2026-12-08.md). Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
+> Statut au 2026-12-08 : cinq StoryBlueprints et revue scientifique claim par claim documentés ; PR #426, #427, #428 et #429 fusionnées. Les compléments transversaux des §§24–25 du dossier Wiki Knowledge sont intégrés dans la branche de révision des blueprints ; les localisateurs sur additivité/extensivité, équation fonctionnelle, codage/Kraft et additivité de Gibbs restent à compléter. Validation pédagogique globale et éditoriale toujours ouvertes. Le travail restant est synthétisé dans [le document de reprise](../../audits/entropy-series-remaining-work-2026-12-08.md). Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
 
 ## 1. Identifiants éditoriaux et carte de dépendances
 
