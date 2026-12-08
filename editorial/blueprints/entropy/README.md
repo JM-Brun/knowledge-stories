@@ -1,6 +1,6 @@
 # Série Entropie — carte pédagogique et couverture des blueprints
 
-> Statut au 2026-12-08 : cinq StoryBlueprints et revue scientifique claim par claim documentés ; PR #426, #427, #428 et #429 fusionnées. Les compléments transversaux des §§24–25 du dossier Wiki Knowledge sont intégrés dans la branche de révision des blueprints ; les localisateurs sur additivité/extensivité, équation fonctionnelle, codage/Kraft et additivité de Gibbs restent à compléter. Validation pédagogique globale et éditoriale toujours ouvertes. Le travail restant est synthétisé dans [le document de reprise](../../audits/entropy-series-remaining-work-2026-12-08.md). Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
+> Statut au 2026-12-08 : cinq StoryBlueprints et revue scientifique claim par claim documentés ; PR #426, #427, #428 et #429 fusionnées. Les compléments transversaux des §§24–25 du dossier Wiki Knowledge sont intégrés dans la branche de révision des blueprints ; les localisateurs sur l'additivité/extensivité thermodynamique et le codage/Kraft restent à compléter ; les identités algébriques de Gibbs et la caractérisation logarithmique sont démontrées dans les blueprints avec leurs hypothèses. Validation pédagogique globale et éditoriale toujours ouvertes. Le travail restant est synthétisé dans [le document de reprise](../../audits/entropy-series-remaining-work-2026-12-08.md). Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
 
 ## 1. Identifiants éditoriaux et carte de dépendances
 
@@ -182,4 +182,4 @@ Les §§24–25 du dossier Wiki Knowledge ajoutent des exigences de conception q
 - **Gibbs :** démontrer brièvement l'additivité pour les lois discrètes indépendantes et la correction par information mutuelle pour les lois dépendantes ; renvoyer l'interprétation à Agrégation. Cette identité algébrique ne prouve pas l'additivité thermodynamique.
 - **Prérequis transversal :** la mesure et les fondements probabilistes restent un article distinct en brouillon Wiki Knowledge, jamais une sixième fiche Entropie.
 
-Ces compléments restent à contrôler par sources/localisateurs avant leur promotion en claims validés. La validation globale des cinq fiches demeure séparée de la revue scientifique claim par claim.
+Les claims physiques sur l'additivité/extensivité et les résultats de codage restent à contrôler par sources/localisateurs ; les identités algébriques démontrées dans les blueprints sont qualifiées comme telles, sans être confondues avec des résultats thermodynamiques. La validation globale des cinq fiches demeure séparée de la revue scientifique claim par claim.
