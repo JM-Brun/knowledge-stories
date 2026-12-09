@@ -530,3 +530,16 @@ Le blueprint fondations, article 4, inclut maintenant l'intervalle de Minkowski,
 ### État
 
 Ces changements restent des propositions documentaires en brouillon. Aucun article MDX, frontmatter, slug, registre de navigation ou donnée de série n'est modifié dans cette PR. Les migrations attendent la validation humaine de R0 et la revue scientifique des preuves et sources.
+
+
+### Séquence de migration après validation humaine de R0
+
+1. Créer la projection de série des fondations conformément au contrat générique de métadonnées ; ne pas créer un second mécanisme de navigation.
+2. Réaffecter `composition-vitesses-relativite.mdx` à l'article 2 des fondations, compléter la dérivation de Lorentz depuis les postulats et conserver la composition comme application secondaire.
+3. Répartir `temps-propre-paradoxe-jumeaux.mdx` : socle général (intervalle, définition/intégrale, maximalité qualifiée) dans l'article 4 des fondations ; application Simon/Kara (10/6) dans le parcours jumeaux. Préserver les calculs, localisateurs, sources, figures utiles et limites ; éviter la duplication.
+4. Réviser `paradoxe-des-jumeaux.mdx` pour poser la question sans révéler prématurément 10/6 ni 1,8/8,2 ; maintenir les événements et les paramètres nécessaires au raisonnement.
+5. Mettre à jour `src/data/twins-series.ts`, les rôles, appartenances, liens et dépendances selon le contrat générique ; retirer la composition de la série des jumeaux et conserver le parcours essentiel temps propre → simultanéité → asymétrie.
+6. Réconcilier les issues transversales #121 et les issues individuelles #180–#186 uniquement pour les changements décidés ; conserver leurs validations propres.
+7. Valider séparément : sources/claims dans Wiki Knowledge, exactitude des démonstrations, cohérence pédagogique, non-régression des médias et interactions, rendu responsive/accessibilité, puis temps de lecture.
+
+**Condition de départ :** aucune de ces migrations de contenu ou de métadonnées ne doit être engagée avant l'approbation humaine de R0 et la validation documentaire des preuves qui seront déplacées.
