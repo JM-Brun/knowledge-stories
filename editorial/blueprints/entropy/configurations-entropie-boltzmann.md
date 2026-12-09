@@ -1,6 +1,6 @@
 # StoryBlueprint — Des configurations à l’entropie de Boltzmann
 
-> Statut : revue du modèle de comptage et des références Boltzmann terminée ; compléments sur l'additivité et la caractérisation logarithmique intégrés comme exigences de conception, avec localisateurs encore à établir ; validation éditoriale, visuelle et pédagogique restante.
+> Statut : revue du modèle de comptage et des références Boltzmann terminée ; compléments sur l'additivité et la caractérisation logarithmique intégrés ; composition thermodynamique localisée dans Tong §1.2.1 et extensivité qualifiée dans §1.4.3 ; validation éditoriale, visuelle et pédagogique restante.
 
 ## Rôle
 - **Question :** pourquoi un même macro-état peut-il correspondre à plusieurs configurations microscopiques ?
@@ -28,7 +28,7 @@ Le lecteur sait distinguer micro/macro-état, dénombrer les configurations comp
 | La multiplicité dépend du modèle, des contraintes et de la description | Vérifié sur le modèle explicite | Tong, §1.2.1 ; Bain, §2.1 |
 | La relation de Boltzmann et ses hypothèses | Vérifié sous hypothèses | Tong, §1.2.1 ; Bain, §2.1 ; Ω(M) compte les micro-états du macro-état défini, et l'équiprobabilité est requise pour en déduire une probabilité |
 | Rôle dimensionnel de \(k_B\) | Vérifié | Tong, §1.2.1 : \(k_B\) porte l'unité J·K⁻¹, tandis que \(\ln\Omega\) est sans dimension |
-| Composition et additivité thermodynamique | À localiser | Sous-systèmes indépendants/factorisables dans le régime extensif usuel ; limites en présence d'interactions, corrélations ou contraintes globales |
+| Composition et additivité thermodynamique | Localisé avec hypothèses | Tong, §1.2.1 : pour deux systèmes non-interagissants à énergies fixées, \\(\\Omega(E_1,E_2)=\\Omega_1(E_1)\\Omega_2(E_2)\\) et \\(S=S_1+S_2\\) (après (1.2)) ; après mise en contact avec échange d'énergie, (1.4)–(1.5) donnent le comptage par somme et \\(S(E_{\\mathrm{total}})\\geq S_1(E_1)+S_2(E_2)\\), puis l'approximation au partage dominant à grand N. §1.4.3, avant (1.46), formule l'extensivité de S. |
 | Caractérisation logarithmique | Démontrée sous hypothèse de continuité | Réduction à l'équation de Cauchy par (g(t)=f(e^t)), puis extension des rationnels aux réels par continuité en 0 ; ne pas affirmer l'unicité sans régularité | \(f(xy)=f(x)+f(y)\), hypothèse de régularité et distinction des solutions pathologiques de Cauchy |
 
 Ne pas affirmer que le macro-état de multiplicité maximale est toujours observé, ni que multiplicité = désordre. La multiplicité ne devient une probabilité de macro-état que si une loi sur les micro-états est spécifiée ; sous équiprobabilité, \(P(M)=\Omega(M)/\Omega_{\mathrm{total}}\). Plus généralement, \(P(M)=\sum_{m_i\in M}p_i\). Le dénombrement fournit une cardinalité ; la loi uniforme est un choix de mesure obtenu en normalisant la mesure de comptage sur un espace fini. Le comptage seul ne détermine ni dynamique ni probabilité. L’article doit dire dès son ouverture que Ω est la multiplicité et que `k_B ln Ω` est l’entropie, sous les hypothèses du modèle.
