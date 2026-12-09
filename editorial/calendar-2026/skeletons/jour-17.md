@@ -3,30 +3,30 @@ title: "99 % d'accuracy : bon modèle ou mauvais problème ?"
 day: 17
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "11–17 min"
-canonicalConcept: "Calibration probabiliste et métriques (`calibration-probabiliste-et-metriques`, CONCEPT-004) — même page canonique que J18"
+readingTimeTarget: "10–15 min"
+canonicalConcept: "classification-metrics-and-probability-calibration"
 ---
 
 # Squelette éditorial — calendrier 2026
 
-Ce document est un **dossier de conception évolutif**, pas un article destiné à être publié tel quel. Il sera progressivement enrichi, puis converti en article autonome dans `calendar/days/jour-XX.qmd`. Le récit et les concepts doivent avancer ensemble : l'histoire ouvre une enquête, l'explication construit une connaissance réutilisable.
+Ce document est un dossier de conception, pas un article publiable. Il sera converti en article autonome dans `calendar/days/jour-17.qmd` après validation. La connaissance canonique, son statut et ses sources restent dans Wiki Knowledge.
 
-## Contrat de rédaction
+## Contrat éditorial
 
-- Cible : 7 à 20 minutes de lecture réelle ; enrichir par un raisonnement ou fusionner si le noyau reste inférieur à 7 minutes, hiérarchiser ou scinder au-delà de 20 minutes sans perte d'information.
-- Le concept canonique est la source de vérité ; ne pas recopier sa page. Les liens internes ci-dessous sont des repères de travail, jamais une dépendance du futur article public.
-- Knowledge Stories reste généraliste. Les exemples principaux sont non-LLM ; tokenisation, embeddings, attention/QKV, Transformers et génération autorégressive restent dans LLM Lab.
-- Ne pas inventer de source, de chiffre, de statut de concept ou de résultat. Les références listées sont des pistes à vérifier avant rédaction.
-- La progression du calendrier est éditoriale : les connexions ne sont pas automatiquement des prérequis.
-- Chaque article doit rester autonome et expliquer les hypothèses, notations, unités, limites et implications pratiques.
+- Cible : 10–15 minutes ; plage acceptable : 7–20 minutes sans remplissage.
+- J17 traite de la **performance de classification et du déséquilibre de classes** : matrice de confusion, accuracy, précision, rappel, spécificité et seuil.
+- J18 traite de la **qualité des probabilités** : calibration. Ne pas transformer J17 en introduction complète à la calibration.
+- Le récit principal reste sans exercices ; questions et corrections détaillées iront dans un atelier séparé.
+- Ne pas présenter F1, AP ou une autre métrique comme une mesure universelle de qualité. Définir la question à laquelle chaque métrique répond.
+- Les exemples numériques doivent être calculés et vérifiés ; distinguer explicitement données synthétiques et résultats empiriques.
 
-## État
+## État documentaire
 
-- [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
-- [ ] Sources primaires et références vérifiées.
-- [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
-- [ ] Angle distinctif et contribution pédagogique formulés.
-- [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
+- Concept canonique : `classification-metrics-and-probability-calibration`.
+- Page Wiki : `wiki/concepts/calibration-probabiliste-et-metriques.md`.
+- Statut de la fiche : `active`.
+- La fiche couvre à la fois métriques de classification et calibration ; J17 n'en mobilise que les sections nécessaires aux métriques de décision et au déséquilibre.
+- Source explicitement liée dans la fiche : Guo et al. (2017), référence primaire sur la calibration des réseaux neuronaux. Elle ne suffit pas à documenter à elle seule les métriques classiques de classification. Ajouter des références localisées pour les définitions et conventions retenues, notamment celles de la documentation scikit-learn et, si AP est conservée, sa convention de calcul.
 
 ---
 
@@ -34,114 +34,138 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 1. Promesse et question
 
-**Question directrice :** Comment un modèle peut-il atteindre 99 % d'accuracy sans détecter aucun cas important ?
+**Question directrice :** comment un classifieur peut-il afficher 99 % d'accuracy tout en ne détectant aucun cas positif ?
 
-**Objectif observable :** Calculer plusieurs métriques et choisir celles qui correspondent au coût d'une erreur.
+**Objectif observable :** construire et lire une matrice de confusion, calculer les principales métriques, puis expliquer ce que le choix du seuil change.
 
-**Durée cible :** 11–17 minutes.
+**Thèse :** une métrique n'a de sens qu'en regard de la classe recherchée, de la prévalence, du seuil et de l'usage de la prédiction. L'accuracy seule peut masquer l'échec sur la classe rare.
 
-À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
+## 2. Scène d'ouverture : la baseline qui ne détecte rien
 
-## 2. Situation d'entrée et fil narratif
+Considérer 10 000 observations dont 1 % sont positives : 100 positifs et 9 900 négatifs. Un classifieur qui prédit systématiquement « négatif » obtient 9 900 bonnes réponses, donc 99 % d'accuracy, mais son rappel sur la classe positive est nul.
 
-**Scène d'ouverture :** Dans une population où 99 % des cas sont négatifs, un classifieur qui répond toujours « négatif » affiche 99 % d'accuracy.
+Préciser que cette baseline n'est pas nécessairement inutile : elle peut être pertinente pour mesurer la difficulté apparente de la tâche, mais elle ne remplit pas un objectif de détection des positifs.
 
-**Tension à maintenir :** faire évoluer une question concrète vers une explication conceptuelle. Ne pas commencer par une définition encyclopédique. Le récit doit apporter une situation, une décision ou une surprise ; il ne remplace pas l'explication.
+La surprise vient de la coexistence d'une accuracy élevée et d'une absence totale de détection, non d'une prétendue anomalie mathématique.
 
-**Déroulé narratif provisoire :** Établir baseline majoritaire ; construire matrice de confusion ; calculer métriques ; varier seuil ; relier aux conséquences.
+## 3. Construire la matrice de confusion
 
-**Question de relance :** quelle observation ou quel calcul pourrait faire changer l'intuition initiale du lecteur ?
+Définir explicitement la classe positive et les quatre cases :
 
-## 3. Carte de couverture conceptuelle
+- **TP** : positifs correctement détectés ;
+- **FP** : négatifs signalés à tort ;
+- **FN** : positifs manqués ;
+- **TN** : négatifs correctement rejetés.
 
-**Concept pivot :** Calibration probabiliste et métriques (`calibration-probabiliste-et-metriques`, CONCEPT-004) — même page canonique que J18.
+Présenter la matrice avec les lignes correspondant à la réalité et les colonnes à la prédiction, et conserver cette convention dans tout l'article.
 
-**Notions à couvrir :** prévalence, matrice de confusion, accuracy, précision, rappel, spécificité, seuil, coûts d'erreur.
+Formules à établir à partir des cases :
 
-À compléter lors de la revue canonique :
-- **Prérequis à rappeler :** identifier ceux qui sont réellement indispensables et les expliquer brièvement dans l'article.
-- **Distinctions à rendre explicites :** préciser les confusions voisines qui changeraient le raisonnement.
-- **Approfondissements à signaler seulement :** éviter de transformer l'article en chapitre encyclopédique.
-- **Statut de la connaissance :** vérifier le contenu et le statut du concept dans Wiki Knowledge ; un concept draft n'est pas une référence validée.
+- Accuracy = (TP + TN) / (TP + FP + FN + TN).
+- Précision = TP / (TP + FP) : parmi les alertes positives, quelle fraction est correcte ?
+- Rappel / sensibilité = TP / (TP + FN) : parmi les positifs réels, quelle fraction est détectée ?
+- Spécificité = TN / (TN + FP) : parmi les négatifs réels, quelle fraction est correctement rejetée.
+- F1 = 2 × précision × rappel / (précision + rappel), si ces quantités sont définies.
 
-Le futur article devra définir chaque notion centrale, expliquer son mécanisme, préciser ses hypothèses et limites, puis la faire travailler dans un exemple. Il ne doit pas simplement énumérer les concepts.
+Préciser les cas de dénominateur nul : pour la baseline sans aucune prédiction positive, la précision n'est pas définie mathématiquement ; certaines bibliothèques adoptent une convention configurable (souvent zéro). Ne pas confondre convention logicielle et définition.
 
-## 4. Expérience, démonstration ou preuve
+## 4. Une comparaison numérique contrôlée
 
-**Dispositif proposé :** Calculer les métriques d'un classifieur majoritaire puis d'un détecteur qui trouve quelques positifs avec des faux positifs.
+Sur la même population synthétique de 10 000 observations (100 positifs, 9 900 négatifs), comparer :
 
-**Matériel à préparer :**
-- données ou paramètres explicitement documentés ;
-- calculs reproductibles et vérifiés indépendamment ;
-- représentation visuelle seulement si elle rend un mécanisme ou un contraste plus intelligible ;
-- légende, unités, texte alternatif et équivalent textuel pour toute figure.
+| Mesure | Baseline « toujours négatif » | Détecteur illustratif |
+|---|---:|---:|
+| TP | 0 | 60 |
+| FP | 0 | 40 |
+| FN | 100 | 40 |
+| TN | 9 900 | 9 860 |
+| Accuracy | 99,0 % | 99,2 % |
+| Précision | non définie (aucune alerte) | 60,0 % |
+| Rappel | 0 % | 60,0 % |
+| Spécificité | 100 % | 99,596 % |
+| F1 | convention dépendante | 60,0 % |
 
-**Résultat attendu :** à préciser après exécution. Ne pas annoncer un résultat avant de l'avoir calculé ou observé.
+Vérification des calculs du détecteur : 60 + 9 860 = 9 920 prédictions correctes sur 10 000 ; précision 60/(60+40) = 0,60 ; rappel 60/(60+40) = 0,60 ; spécificité 9 860/(9 860+40) ≈ 0,99596 ; F1 = 0,60.
 
-## 5. Angle distinctif — contribution de cette journée
+Ces nombres définissent un exemple construit, pas un résultat observé ni une performance typique. Le détecteur améliore ici l'accuracy de 0,2 point tout en détectant 60 % des positifs, au prix de 40 fausses alertes. L'article doit insister sur le fait que la valeur de cet échange dépend du contexte.
 
-**Piège central à désamorcer :** Une métrique n'est pas une propriété intrinsèque du modèle ; elle dépend de la prévalence, du seuil et de l'usage.
+## 5. Le seuil transforme un score en décision
 
-**Question éditoriale à résoudre avant rédaction :**
-1. Comment les ressources de référence expliquent-elles généralement le sujet ?
-2. Quelle hypothèse implicite, confusion, limite ou conséquence reste peu visible ?
-3. Qu'apporte précisément cette enquête au lecteur ?
-4. Quel exemple ou dispositif lui permet de découvrir cet apport ?
-5. Quelle question de transfert permet de vérifier qu'il l'a compris ?
+Expliquer qu'un classifieur probabiliste ou produisant un score ne fournit pas nécessairement une décision binaire directement : un seuil transforme le score en prédiction positive ou négative.
 
-L'apport peut être une reconstruction pédagogique, une démonstration, un contre-exemple ou une connexion rigoureuse. Ne pas fabriquer une originalité scientifique.
+Faire varier conceptuellement le seuil :
+- seuil plus bas : davantage d'alertes, généralement plus de positifs détectés, mais potentiellement plus de faux positifs ;
+- seuil plus haut : moins d'alertes, généralement moins de faux positifs, mais potentiellement davantage de positifs manqués.
 
-## 6. Transfert vers la pratique
+Ne pas présenter ces évolutions comme strictement monotones pour toutes les métriques sur chaque échantillon, ni supposer que le score est une probabilité bien calibrée. La sélection du seuil doit se faire sur les données de développement en fonction de l'objectif, puis être gelée avant l'évaluation finale.
 
-Fraude, dépistage, modération et alerting.
+## 6. Pourquoi le déséquilibre change la lecture
 
-Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
+La prévalence est la proportion de positifs dans la population évaluée. Quand les positifs sont rares, les vrais négatifs nombreux peuvent dominer l'accuracy.
 
-## 7. Vérification des acquis
+Introduire la courbe précision-rappel et l'Average Precision seulement comme prolongement utile :
+- la précision répond à la question « parmi les alertes, combien sont correctes ? » ;
+- le rappel répond à « quelle part des positifs est retrouvée ? » ;
+- AP résume la courbe précision-rappel selon une convention de calcul donnée et dépend de la prévalence ;
+- une AP doit être accompagnée de la prévalence et du protocole d'évaluation.
 
-**Activité proposée :** Comparer deux modèles avec coûts asymétriques et expliquer pourquoi l'accuracy est insuffisante.
+La ROC-AUC peut compléter l'analyse du classement sur plusieurs seuils, mais ne donne pas directement la précision des alertes au seuil opérationnel. Ne pas faire une encyclopédie des métriques : conserver le fil autour de la matrice de confusion et du choix d'une mesure adaptée.
 
-Prévoir 2 à 4 questions graduées :
-1. compréhension ou calcul direct ;
-2. prédiction de l'effet d'une modification ;
-3. transfert à un autre contexte ;
-4. éventuellement, identification d'une hypothèse insuffisante.
+## 7. Le coût des erreurs n'est pas contenu dans l'accuracy
 
-La correction doit détailler le raisonnement, les conventions et les endroits où une hypothèse intervient.
+Faire comparer deux erreurs :
+- faux négatif : un cas positif n'est pas détecté ;
+- faux positif : une alerte est émise à tort.
 
-## 8. Connexions
+Leur gravité dépend du contexte et des actions déclenchées. Un dépistage, une alerte de maintenance et une détection de fraude n'ont pas les mêmes coûts, capacités de traitement ni conséquences.
 
-J16 (validité du score), J18 (calibration), J19 (incertitude), J24 (décision).
+Préciser que F1 ne représente pas un coût métier : il combine précision et rappel selon une règle mathématique, sans intégrer directement les coûts des erreurs, les contraintes de capacité ou les bénéfices d'une intervention. La décision opérationnelle complète sera approfondie en J24.
 
-Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
+## 8. Distinguer J17 de J16, J18 et J24
 
-## 9. Sources à vérifier
+- **J16 — validité de l'évaluation :** le score est-il obtenu sans fuite d'information et avec un protocole cohérent ?
+- **J17 — métriques de classification :** quelles erreurs le modèle commet-il et comment les résumer à un seuil donné ou sur plusieurs seuils ?
+- **J18 — calibration :** les probabilités annoncées correspondent-elles aux fréquences observées ? Une bonne discrimination n'implique pas une bonne calibration.
+- **J24 — décision :** comment combiner prédictions, coûts, bénéfices et contraintes pour choisir une action ?
 
-Références sur métriques de classification ; vérifier définitions, conventions et traitement des classes rares.
+J17 peut employer des scores ou des probabilités pour illustrer le seuil, mais ne doit pas anticiper l'explication complète des reliability diagrams, du Brier score ou de l'ECE.
 
-Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
+## 9. Transfert : un système d'alerte sur événements rares
 
-## 10. Plan d'article pressenti
+Choisir un cas principal, par exemple la détection de dépassements rares sur des mesures environnementales. Définir :
+- ce qui constitue un positif ;
+- l'unité d'observation et la période ;
+- la prévalence ;
+- le sens concret d'une fausse alerte et d'un dépassement manqué ;
+- la capacité de traitement des alertes.
 
-1. Question concrète et enjeu.
-2. Intuition construite à partir de la situation.
-3. Définitions et distinctions nécessaires.
-4. Mécanisme ou formalisation, avec notation explicitée.
-5. Exemple calculé, expérience ou démonstration.
-6. Limite ou contre-exemple.
-7. Application à une situation de Data Science.
-8. Questions et correction raisonnée.
-9. Synthèse et références.
+Faire expliquer pourquoi le choix d'une métrique dépend de ces éléments. Ne pas affirmer qu'une métrique est « la bonne » sans expliciter l'objectif.
 
-Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
+## 10. Vérification des acquis — atelier séparé
 
-## 11. Critères de passage à l'article
+Créer une page d'atelier hors article avec une matrice de confusion à compléter, un cas de classe rare et deux seuils. Demander de calculer accuracy, précision, rappel et spécificité, puis d'identifier ce que ces chiffres ne permettent pas de conclure. La correction doit expliciter la classe positive, les dénominateurs et les conventions en cas de zéro.
 
-- [ ] L'angle narratif est concret et ne masque pas la question scientifique.
-- [ ] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués.
-- [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
-- [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
-- [ ] Le transfert change effectivement une pratique ou une interprétation.
-- [ ] La correction des exercices teste l'objectif annoncé.
-- [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
-- [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
+## 11. Sources et traçabilité
+
+**Source canonique :** Guo, C., Pleiss, G., Sun, Y. & Weinberger, K. Q. (2017), *On Calibration of Modern Neural Networks*, ICML 2017, https://proceedings.mlr.press/v70/guo17a.html. À réserver principalement à J18 ; ne pas lui attribuer les définitions de toutes les métriques de J17.
+
+**Références à vérifier et localiser avant rédaction :**
+- documentation scikit-learn, *Model evaluation: quantifying the quality of predictions*, pour les définitions, conventions et API des métriques ;
+- documentation scikit-learn, *Precision-Recall* / *Precision-recall curve*, pour l'interprétation de la courbe et de l'Average Precision ;
+- une source pédagogique ou méthodologique de référence sur la matrice de confusion et les conséquences du déséquilibre de classes.
+
+Pour chaque source retenue, noter la version/date de consultation, le passage précis et les affirmations soutenues. La documentation technique peut établir les conventions d'une bibliothèque ; elle ne remplace pas l'explication des choix d'évaluation.
+
+## 12. Critères de passage à l'article
+
+- [ ] La classe positive, la prévalence et l'unité d'observation sont définies.
+- [ ] La matrice de confusion est cohérente et sa convention d'axes est indiquée.
+- [ ] Les métriques sont calculées et leurs dénominateurs explicités.
+- [ ] La baseline à 99 % montre clairement son rappel nul.
+- [ ] L'exemple comparatif est vérifié indépendamment et annoncé comme construit.
+- [ ] Le rôle du seuil et les compromis sont expliqués sans prétendre qu'ils sont universels.
+- [ ] F1 et AP ne sont pas présentés comme des coûts métier ou des mesures de calibration.
+- [ ] Les frontières avec J16, J18 et J24 sont nettes.
+- [ ] Les références sont vérifiées et localisées.
+- [ ] Les exercices sont dans un atelier séparé.
+- [ ] L'article est autonome, accessible et tient en 10–15 minutes environ.
