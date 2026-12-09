@@ -43,7 +43,7 @@ La série existante possède déjà une entrée, des chapitres sur la simultané
 
 ### Parcours essentiel
 
-Entrée narrative → fondations de relativité restreinte → temps propre → simultanéité → asymétrie.
+Entrée narrative → application du temps propre → simultanéité → asymétrie.
 
 ### Branches facultatives
 
@@ -55,21 +55,21 @@ Entrée narrative → fondations de relativité restreinte → temps propre → 
 
 ### Décision éditoriale proposée
 
-Créer un article autonome de fondations plutôt que d'ajouter une longue section technique à l'article sur la simultanéité. Le socle doit construire les notions nécessaires depuis les postulats, expliquer la synchronisation et dériver les transformations de Lorentz avec les hypothèses explicites. Il précède les modules de temps propre et de simultanéité ; la composition des vitesses est traitée comme application secondaire dans l'article 2 des fondations. Cette décision reste soumise à validation.
+Relier la série des jumeaux à un parcours autonome de fondations, sans transformer les fondations en chapitre interne à cette série. Le parcours distinct construit les notions nécessaires depuis les postulats, la synchronisation et les transformations de Lorentz jusqu'à l'intervalle de Minkowski et au temps propre. L'entrée narrative des jumeaux reste accessible sans ce parcours ; les modules calculatoires déclarent les articles de fondations requis. La composition des vitesses est traitée comme application secondaire dans l'article 2 des fondations. Cette décision reste soumise à validation.
 
 ## 4. Carte de progression
 
 | Étape | Question du lecteur | Objectif observable | Prérequis | Concepts | Relation vers la suite |
 |---|---|---|---|---|---|
 | 0 — Entrée | Pourquoi les deux jumeaux ne retrouvent-ils pas nécessairement le même âge ? | Identifier les événements communs et formuler la question sans confondre mouvement relatif et durée vécue | Algèbre élémentaire, vitesse | Événement, ligne d'univers, référentiel | Le récit montre ce qu'il faut apprendre à comparer |
-| 1 — Fondations (nouveau) | Comment décrire les événements et synchroniser des horloges distantes ? | Construire les référentiels inertiels, la synchronisation d'Einstein et les transformations de Lorentz | Étape 0 | Événement, coordonnées, référentiel inertiel, lumière, transformation de Lorentz, γ | Donne les outils nécessaires au calcul des temps propres et à la simultanéité |
-| 2 — Application du temps propre | Quelle durée chaque horloge accumule-t-elle sur sa trajectoire ? | Appliquer la définition et l'intégrale construites dans les fondations, comparer les lignes d'univers et établir 10 ans contre 6 ans | Fondations, article 4 | Temps propre, ligne d'univers, intégrale | Fixe le résultat quantitatif avant l'analyse des dates attribuées |
-| 3 — Simultanéité | Pourquoi les deux référentiels n'attribuent-ils pas la même date au demi-tour ? | Dériver et calculer 1,8 ans et 8,2 ans, en distinguant les événements | Étape 1 | Synchronisation, simultanéité, transformation de Lorentz | Explique la réattribution des dates distantes |
-| 4 — Asymétrie | Pourquoi la réciprocité locale ne rend-elle pas les deux histoires équivalentes ? | Distinguer segments inertiels, changement de référentiel et accélération propre | Étapes 2 et 3 | Ligne d'univers, accélération propre, référentiels successifs | Réunit les résultats du temps propre et de la simultanéité |
+| Fondations (parcours distinct) | Quelles notions les applications mobilisent-elles ? | Construire les événements, référentiels, synchronisation, transformations de Lorentz, intervalle de Minkowski et temps propre dans la série de fondations | Algèbre élémentaire, vitesse, lecture de graphique | Événement, coordonnées, référentiel inertiel, synchronisation, Lorentz, intervalle, temps propre | Prérequis des applications calculatoires ; ne conditionne pas l'entrée narrative |
+| 1 — Application du temps propre | Quelle durée chaque horloge accumule-t-elle sur sa trajectoire ? | Appliquer la définition et l'intégrale construites dans les fondations, comparer les lignes d'univers et établir 10 ans contre 6 ans | Fondations, article 4 | Temps propre, ligne d'univers, intégrale | Fixe le résultat quantitatif avant l'analyse des dates attribuées |
+| 2 — Simultanéité | Pourquoi les deux référentiels n'attribuent-ils pas la même date au demi-tour ? | Appliquer la synchronisation et les transformations de Lorentz, puis calculer 1,8 ans et 8,2 ans en distinguant les événements | Fondations, article 3 | Synchronisation, simultanéité, transformation de Lorentz | Explique la réattribution des dates distantes |
+| 3 — Asymétrie | Pourquoi la réciprocité locale ne rend-elle pas les deux histoires équivalentes ? | Distinguer segments inertiels, changement de référentiel et accélération propre | Étapes 1 et 2 | Ligne d'univers, accélération propre, référentiels successifs | Réunit les résultats du temps propre et de la simultanéité |
 | F2 — Signaux et Doppler | Que reçoivent effectivement les deux voyageurs ? | Calculer les cadences reçues et les distinguer des dates simultanées | Fondations ; temps propre pour comparer les lectures finales | Propagation lumineuse, fréquence, Doppler | Complète le point de vue observationnel |
-| F3 — Trois voyageurs | Que change l'ajout d'une troisième trajectoire ? | Comparer plusieurs temps propres entre événements de rencontre définis | Étape 2 | Temps propre, événements, lignes d'univers | Transfert à une configuration nouvelle |
-| F4 — Inertie et Mach | Le calcul des âges détermine-t-il l'origine des référentiels inertiels ? | Séparer prédiction conditionnelle, identification du référentiel et question sur l'inertie | Étapes 2 et 4 | Accélération propre, inertie, principe de Mach | Approfondissement connexe, non nécessaire |
-| F5 — Deux satellites en orbites opposées | Deux satellites symétriques peuvent-ils vieillir de façon égale sans réfuter la dilatation temporelle ? | Montrer l'égalité de leurs temps propres par symétrie et la distinguer d'une comparaison des taux avec un observateur statique | Étape 2 | Métrique de Schwarzschild, géodésique circulaire, temps propre | Étude de cas avancée, hors parcours essentiel |
+| F3 — Trois voyageurs | Que change l'ajout d'une troisième trajectoire ? | Comparer plusieurs temps propres entre événements de rencontre définis | Étape 1 | Temps propre, événements, lignes d'univers | Transfert à une configuration nouvelle |
+| F4 — Inertie et Mach | Le calcul des âges détermine-t-il l'origine des référentiels inertiels ? | Séparer prédiction conditionnelle, identification du référentiel et question sur l'inertie | Étapes 1 et 3 | Accélération propre, inertie, principe de Mach | Approfondissement connexe, non nécessaire |
+| F5 — Deux satellites en orbites opposées | Deux satellites symétriques peuvent-ils vieillir de façon égale sans réfuter la dilatation temporelle ? | Montrer l'égalité de leurs temps propres par symétrie et la distinguer d'une comparaison des taux avec un observateur statique | Étape 1 + géométrie de Schwarzschild | Métrique de Schwarzschild, géodésique circulaire, temps propre | Étude de cas avancée, hors parcours essentiel |
 
 Les branches facultatives ne doivent pas interrompre le parcours essentiel ni être présentées comme des prérequis. La composition des vitesses n'est pas une branche des jumeaux : le contenu de l'article existant doit être récupéré et intégré à l'article 2 des fondations, sans duplication. Le déplacement effectif des métadonnées de série reste à faire après validation R0.
 
@@ -96,29 +96,18 @@ Les branches facultatives ne doivent pas interrompre le parcours essentiel ni ê
 - **Critère de sortie :** le lecteur peut formuler la question en termes de deux trajectoires entre les mêmes événements.
 - **Statut :** existant ; révision proposée.
 
-### 1. Fondations : événements, référentiels et transformations de Lorentz
+### Pré-requis transversaux — Fondations de la relativité (hors série jumeaux)
 
-- **Rôle dans le parcours :** définitions, mécanisme et dérivation.
-- **Question locale :** comment construire des coordonnées et synchroniser des horloges sans supposer un temps universel ?
-- **Objectif observable :** définir les objets nécessaires et reconstruire les transformations de Lorentz à partir des postulats explicités.
-- **Prérequis :** algèbre élémentaire, vitesse, lecture de graphique.
-- **Concepts introduits :** événement, référentiel inertiel, coordonnées, synchronisation d'Einstein, intervalle invariant, facteur de Lorentz.
-- **Concepts réutilisés :** lumière, horloge, vitesse.
-- **Étapes du raisonnement :**
-  1. Définir un événement par ses coordonnées dans un référentiel et distinguer événement et objet.
-  2. Construire opérationnellement la synchronisation d'horloges distantes par échanges lumineux.
-  3. Énoncer les postulats de la relativité restreinte et les hypothèses de linéarité/homogénéité utilisées.
-  4. Dériver les transformations de Lorentz ; contrôler la conservation de la vitesse de la lumière et définir $γ$.
-- **Claims et preuves publiques :** transformations de Lorentz et synchronisation ; références universitaires et sources primaires à citer dans la version finale.
-- **Démonstration ou calcul à développer :** dérivation guidée des transformations, avec conventions d'axes, signe de la vitesse et unités.
-- **Exemple vérifiable :** transformation des coordonnées d'un même événement entre un quai et un train.
-- **Contre-exemple / limite / idée fausse :** une coordonnée temporelle n'est pas une lecture locale universelle ; deux référentiels peuvent attribuer des dates différentes à des événements distants.
-- **Média envisagé et fonction pédagogique :** diagramme d'horloge lumineuse et animation facultative de synchronisation, avec description textuelle complète.
-- **Transition vers la suite :** « Les transformations donnent une règle précise pour décider quels événements distants sont simultanés. »
-- **Critère de sortie :** le lecteur peut identifier un même événement dans deux référentiels et expliquer comment la synchronisation est construite.
-- **Statut :** nouvel article proposé ; contenu à rechercher et valider.
+- **Rôle dans le parcours :** parcours scientifique distinct, relié aux applications des jumeaux ; ce n'est pas un article ni une étape de la série des jumeaux.
+- **Question locale :** quelles notions doivent être construites avant de calculer des durées propres ou des dates simultanées ?
+- **Objectif observable :** orienter vers les articles de fondations qui construisent les événements et référentiels, la synchronisation et les transformations de Lorentz, puis l'intervalle de Minkowski et le temps propre.
+- **Prérequis :** algèbre élémentaire, vitesse et lecture de graphique ; aucun prérequis relativiste pour lire l'entrée narrative.
+- **Dépendances des applications :** le module temps propre renvoie aux fondations, article 4 ; le module simultanéité renvoie aux fondations, article 3.
+- **Règle de non-duplication :** ne pas redériver les transformations de Lorentz ni la formule du temps propre dans le blueprint des jumeaux ; renvoyer aux articles du parcours de fondations et conserver ici les applications au scénario.
+- **Transition vers la suite :** une fois les outils nécessaires acquis, le lecteur peut calculer les durées propres du scénario Simon/Kara.
+- **Statut :** parcours distinct à produire ; les quatre articles de fondations ne sont pas encore présents dans le catalogue.
 
-### 2. Temps propre : quelle durée chaque horloge accumule-t-elle ?
+### 1. Temps propre : quelle durée chaque horloge accumule-t-elle ?
 
 - **Rôle dans le parcours :** application quantitative d'un résultat construit dans les fondations.
 - **Question locale :** quelle durée chaque horloge accumule-t-elle entre les deux événements de rencontre ?
@@ -139,7 +128,7 @@ Les branches facultatives ne doivent pas interrompre le parcours essentiel ni ê
 - **Critère de sortie :** le lecteur reproduit le calcul 10/6, distingue temps propre et temps coordonné et sait où trouver la preuve générale de maximalité.
 - **Statut :** l'article existant contient déjà définition, intégrale et preuve de maximalité ; la cible R0 est de déplacer le socle général vers l'article 4 des fondations et de conserver ici l'application Simon/Kara. Découpage et migration à valider avant rédaction.
 
-### 3. Simultanéité : pourquoi les dates attribuées changent-elles ?
+### 2. Simultanéité : pourquoi les dates attribuées changent-elles ?
 
 - **Rôle dans le parcours :** mécanisme, calcul et résolution d'une idée fausse.
 - **Question locale :** pourquoi le référentiel d'aller et celui de retour n'associent-ils pas la même date terrestre au demi-tour ?
@@ -161,7 +150,7 @@ Les branches facultatives ne doivent pas interrompre le parcours essentiel ni ê
 - **Critère de sortie :** le lecteur peut reconstruire les deux dates et identifier les événements distincts qu'elles désignent.
 - **Statut :** existant ; clarification des conventions et exercices proposés.
 
-### 4. Asymétrie : pourquoi les descriptions ne sont-elles pas globalement réciproques ?
+### 3. Asymétrie : pourquoi les descriptions ne sont-elles pas globalement réciproques ?
 
 - **Rôle dans le parcours :** explication conceptuelle et comparaison.
 - **Question locale :** si chacun décrit l'autre comme mobile sur un segment inertiel, qu'est-ce qui distingue l'aller-retour ?
@@ -382,7 +371,7 @@ Cette section prévaut sur tout ordre antérieur qui placerait la simultanéité
 1. Entrée narrative autonome : formuler le problème et identifier les événements communs.
 2. Fondations de relativité restreinte : construire les événements, référentiels inertiels, synchronisation, postulats et transformations de Lorentz. Cet article est encore à produire ; il ne faut pas prétendre que le catalogue actuel le contient.
 3. La composition relativiste des vitesses relève de l'article 2 du parcours de fondations, comme application secondaire des transformations de Lorentz ; elle ne constitue ni une étape de la série des jumeaux ni un prérequis au calcul du temps propre.
-4. Application du temps propre : réutiliser la définition et l'intégrale construites dans les fondations, puis établir 10 ans contre 6 ans sous les hypothèses du scénario standard.
+4. Application du temps propre dans la série des jumeaux : réutiliser la définition et l'intégrale construites dans les fondations, puis établir 10 ans contre 6 ans sous les hypothèses du scénario standard.
 5. Simultanéité : expliquer les dates 1,8 ans et 8,2 ans attribuées à des événements terrestres distincts associés au demi-tour.
 6. Asymétrie : synthétiser les résultats précédents et résoudre la réciprocité apparente sans réduire l'explication à l'accélération.
 7. Doppler et trois voyageurs : prolongements facultatifs ; ils ne sont pas nécessaires à la preuve des âges finaux.
