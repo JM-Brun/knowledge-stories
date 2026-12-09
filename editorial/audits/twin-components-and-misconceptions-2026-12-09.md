@@ -184,3 +184,12 @@ Les PR #97 et #100 sont toutes deux **fusionnées** (le 24 novembre 2026). La PR
 **Décision proposée :** réintroduire ce calcul dans l'article d'asymétrie ou dans une synthèse post-parcours, après la construction de la simultanéité. Il complète les deux dates 1,8/8,2 en montrant leur rôle dans la reconstitution de la durée terrestre. Ne pas le replacer dans l'entrée, qui doit rester sans résolution prématurée.
 
 **Statut :** perte de présence explicite confirmée entre les versions fusionnées #100 et #127 ; destination éditoriale à arbitrer.
+
+### Lecture physique à préserver si le calcul est réintroduit
+
+La somme ne doit pas être présentée comme une addition de temps propres ni comme un vieillissement physique instantané de Simon. C'est une **décomposition de la date terrestre attribuée successivement par Kara** :
+- sur le référentiel inertiel aller, l'événement terrestre simultané au demi-tour est daté de 1,8 an ;
+- le changement de référentiel réattribue le même événement du vaisseau à l'événement terrestre daté de 8,2 ans, soit un écart de 6,4 ans entre les deux attributions ;
+- sur le référentiel inertiel retour, la date terrestre progresse de 8,2 à 10 ans, soit 1,8 an.
+
+L'addition reconstruit donc une progression de datations distantes dans deux conventions de simultanéité successives. Elle ne décrit pas une accélération de l'horloge de Simon, et les 6,4 ans ne sont pas un intervalle propre accumulé au demi-tour. Le passage doit être rapproché de la dérivation opérationnelle des dates 1,8/8,2 dans l'article de simultanéité.
