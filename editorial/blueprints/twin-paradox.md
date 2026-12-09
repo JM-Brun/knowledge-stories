@@ -55,7 +55,7 @@ Entrée narrative → fondations de relativité restreinte → temps propre → 
 
 ### Décision éditoriale proposée
 
-Créer un article autonome de fondations plutôt que d'ajouter une longue section technique à l'article sur la simultanéité. Le socle doit construire les notions nécessaires depuis les postulats, expliquer la synchronisation et dériver les transformations de Lorentz avec les hypothèses explicites. Il précède les modules de temps propre et de simultanéité ; la composition des vitesses reste une préparation facultative. Cette décision reste soumise à validation.
+Créer un article autonome de fondations plutôt que d'ajouter une longue section technique à l'article sur la simultanéité. Le socle doit construire les notions nécessaires depuis les postulats, expliquer la synchronisation et dériver les transformations de Lorentz avec les hypothèses explicites. Il précède les modules de temps propre et de simultanéité ; la composition des vitesses est traitée comme application secondaire dans l'article 2 des fondations. Cette décision reste soumise à validation.
 
 ## 4. Carte de progression
 
