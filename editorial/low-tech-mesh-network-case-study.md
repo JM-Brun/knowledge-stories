@@ -22,7 +22,7 @@ L'étude prend MeshFrance et MeshCore comme cas principal, en comparant Meshtast
 
 - **LoRa** désigne une technique de modulation radio à longue portée et faible débit. Ce n'est pas à lui seul un protocole de réseau maillé.
 - **LoRaWAN** est un protocole réseau distinct, dont l'architecture standard est de type « star-of-stars » : les passerelles relaient vers un serveur réseau. Ne pas employer LoRa et LoRaWAN comme synonymes.
-- **MeshCore** est une pile logicielle/firmware libre destinée à des communications textuelles via matériel radio LoRa. Son réseau repose sur des rôles et relais configurés.
+- **MeshCore** est une pile logicielle/firmware de communication textuelle sur matériel radio LoRa. Le dépôt du firmware principal est sous licence MIT, mais l'écosystème n'est pas intégralement libre : la FAQ officielle signale notamment des exceptions pour le firmware T-Deck et les applications mobiles natives.
 - **Meshtastic** est un autre projet open source utilisant LoRa pour des communications hors réseau cellulaire. Ses mécanismes de relais diffèrent de MeshCore.
 - **MeshCore et Meshtastic ne sont pas interopérables au niveau protocolaire**, même si le matériel radio peut parfois être reconfiguré en changeant de firmware.
 
@@ -33,12 +33,12 @@ Sources : [LoRa Alliance — LoRaWAN](https://lora-alliance.org/about-lorawan-ol
 | Sujet | Ce que les sources établissent | Ce qui reste à vérifier |
 |---|---|---|
 | Communication hors Internet | MeshFrance décrit des messages transmis par radio entre boîtiers et répéteurs ; le téléphone peut servir d'interface Bluetooth. | Tests indépendants en coupure réelle ; dépendances à l'installation, aux cartes et services en ligne. |
-| Architecture | MeshCore distingue notamment companions, repeaters et room servers ; les companions ne relaient pas les messages. | Version exacte des firmwares, rôle précis des room servers et changements récents. |
-| Routage | La FAQ officielle du dépôt MeshCore décrit un transfert sélectif vers la destination, et non la retransmission systématique de chaque paquet reçu. | Ne pas reprendre la limite de 64 sauts sans référence officielle versionnée ; mesurer le comportement sous mobilité, pertes, collisions, congestion et changements de topologie. |
+| Architecture | La FAQ MeshCore distingue les companions (clients BLE ou USB, sans relais), les repeaters (transfert sélectif vers la destination) et les room servers (historique de messages et remise aux clients reconnectés, jusqu'aux 32 messages non lus indiqués par la FAQ). Un room server peut aussi répéter avec `set repeat on`, mais ce n'est pas recommandé ; les fonctions d'administration et de relais sont plus complètes dans le firmware repeater. | Associer les comportements à la version de firmware réellement étudiée ; ne pas présenter les rôles comme absolument exclusifs. |
+| Routage | Pour un message direct initial, le chemin est découvert par flooding ; le rapport de livraison retourne la liste des relais et permet à l'émetteur de mémoriser un chemin. Les messages directs suivants embarquent ce chemin et seuls les repeaters correspondants les retransmettent. Si le chemin devient obsolète, le client réessaie puis revient par défaut au flooding. Les messages de groupe, eux, sont floodés ; chaque repeater peut limiter ce trafic avec `set flood.max`. | La FAQ décrit des limites de chemin dépendant de la taille du path hash : 1 octet jusqu'à 64 sauts, 2 octets jusqu'à 32, 3 octets jusqu'à 21. Les repeaters antérieurs au firmware 1.14 ne relaient que les path hashes d'un octet. Associer ces limites à la version et à la compatibilité des nœuds ; ne pas les convertir en portée géographique. |
 | Compatibilité | MeshCore et Meshtastic sont deux protocoles distincts et incompatibles entre eux. | Vérifier les versions et les possibilités de passer d'un firmware à l'autre sur chaque appareil. |
 | Portée | La hauteur, le relief, les antennes et la densité des relais comptent ; le nombre de sauts ne suffit pas à déduire une portée géographique. | Mesures reproductibles par environnement et taux de livraison, pas seulement distances record. |
 | Réglementation française | La bande 869,4–869,65 MHz autorise jusqu'à 500 mW PAR avec conditions d'accès au spectre ou limite de 10 % de temps d'occupation. | Vérifier le texte consolidé et la conformité de chaque configuration (puissance émetteur, pertes, gain d'antenne, duty cycle). |
-| Résilience | Une infrastructure indépendante du réseau mobile et de l'accès Internet peut fournir un canal alternatif. | Aucune source consultée ne démontre une disponibilité garantie, une couverture universelle ou une capacité de secours certifiée. |
+| Dépendances | Le client companion dépend d'un téléphone ou d'un hôte USB, d'une liaison BLE/USB, d'une batterie et d'un firmware compatible. Les cartes et la publication de position sur les cartes Internet sont des services annexes, non nécessaires au transport radio local. Le room server ajoute un stockage local et une fonction de récupération différée. | Cartographier pour chaque déploiement les dépendances énergétiques, logicielles, d'hébergement, de sauvegarde, de pièces, de compétences et de maintenance. |\n| Sécurité et gouvernance | Le dépôt publie une politique de sécurité : correctifs pour la dernière version uniquement et maintenance bénévole sans délai garanti. La FAQ documente des mots de passe d'administration et d'invité par défaut, modifiables, ainsi que l'accès à la clé privée d'un repeater par console USB. | Exiger le changement des secrets par défaut, contrôler l'accès physique/USB, inventorier les clés et leur rotation, documenter la confidentialité des canaux et les métadonnées. Ne pas déduire une garantie de sécurité du seul chiffrement annoncé. |\n| Résilience | Une infrastructure indépendante du réseau mobile et de l'accès Internet peut fournir un canal alternatif. | Aucune source consultée ne démontre une disponibilité garantie, une couverture universelle ou une capacité de secours certifiée. |
 | Coût et maintenance | Des équipements grand public et des répéteurs autonomes peuvent abaisser la barrière d'entrée. | Coût total : matériel, antenne, support, batterie, panneau, remplacement, accès au site, temps bénévole, mises à jour. |
 
 ### Point réglementaire à traiter avec précision
@@ -88,8 +88,8 @@ Référence primaire : [ARCEP, décision n° 2021-1589 (PDF)](https://www.arcep.
 
 | Claim à instruire | Source prioritaire | Contrôle requis |
 |---|---|---|
-| MeshCore est libre et sous licence MIT | Dépôt officiel MeshCore et documentation officielle | Vérifier licence des firmwares, clients et applications séparément. |
-| Un companion MeshCore ne relaie pas | Documentation officielle MeshCore | Vérifier version firmware étudiée. |
+| Le dépôt du firmware MeshCore est sous MIT ; tout l'écosystème n'est pas intégralement open source | Dépôt officiel et FAQ MeshCore | Distinguer firmware principal, firmware T-Deck, applications mobiles natives, clients web et bibliothèques. |
+| Les companions ne relaient pas ; les repeaters transfèrent sélectivement ; les room servers conservent et restituent un historique | FAQ officielle MeshCore, sections 1.2 et 5.2 | Associer aux releases firmware et distinguer le rôle de base de l'option `set repeat on` d'un room server. |
 | Meshtastic utilise le relais de paquets LoRa | Documentation officielle Meshtastic | Décrire précisément les rôles et algorithmes de la version retenue. |
 | Les deux protocoles sont incompatibles | Documentation officielle des deux projets | Ne pas confondre incompatibilité protocolaire et compatibilité matérielle. |
 | 869,4–869,65 MHz : 500 mW PAR, 10 % | Décision ARCEP et texte consolidé | Vérifier les conditions alternatives d'accès au spectre, pas seulement le chiffre de puissance. |
@@ -183,3 +183,54 @@ La différence avec d'autres cartes et relevés communautaires n'est pas une pre
 | Résilience lors d'une coupure réelle | Pas de preuve indépendante suffisante d'un service garanti. | Garder le réseau comme canal complémentaire expérimental/communautaire, pas comme infrastructure de secours certifiée. |
 
 **Décision de recherche :** le dossier peut maintenant décrire l'architecture logicielle, la différence de routage, la réglementation générale et la méthode de comptage communautaire avec des sources datées. Il ne peut pas encore conclure sur la couverture utile, la fiabilité, la résilience opérationnelle ou les performances terrain. Ces dernières exigent des mesures indépendantes ou doivent rester explicitement non établies.
+
+
+## Addendum technique et opérationnel — 10 décembre 2026
+
+Cet addendum précise les rôles, le routage, les limites multi-sauts et les dépendances à partir de la FAQ du dépôt MeshCore et de sa politique de sécurité consultées le 10 décembre 2026. La FAQ est une documentation vivante ; les comportements qui dépendent du firmware doivent être revérifiés au moment de la publication.
+
+### Rôles et stockage
+
+- **Companion** : client de messagerie, relié au téléphone par BLE ou à un hôte par USB série. Il ne relaie pas les paquets.
+- **Repeater** : étend le réseau en transférant sélectivement les paquets vers leur destination ; il ne retransmet pas chaque paquet entendu.
+- **Room server** : service de type BBS qui conserve un historique et restitue aux clients qui se reconnectent les messages non lus (la FAQ indique les 32 derniers). Il peut techniquement être configuré pour répéter avec `set repeat on`, mais le projet ne le recommande pas : le firmware repeater offre les fonctions de relais et d'administration les plus complètes. Séparer les deux rôles est la recommandation documentée.
+
+Référence : [FAQ MeshCore — firmware roles](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md), sections 1.2.3 à 1.2.5 et 5.2.
+
+### Découverte et utilisation des chemins
+
+La FAQ décrit deux modes à distinguer :
+
+1. **Messages directs** : le premier envoi utilise le flooding. Le rapport de livraison revient avec la liste des repeaters traversés ; l'émetteur peut mémoriser ce chemin. Les envois directs suivants incluent le chemin et chaque repeater ne retransmet que si son identifiant correspond à l'étape attendue. Si un repeater mobile ou devenu inaccessible casse le chemin, le client réessaie puis revient par défaut au flooding pour redécouvrir une route.
+2. **Messages de groupe** : ils ne disposent pas d'un chemin A→B préétabli et sont floodés. Un repeater peut limiter ce trafic avec `set flood.max`.
+
+Il serait donc faux de résumer MeshCore comme « aucun flooding » : le flooding intervient pour la découverte initiale, les messages de groupe et le rétablissement par défaut d'un chemin défaillant.
+
+### Limites multi-sauts et compatibilité
+
+La FAQ indique les limites suivantes selon la taille du path hash :
+
+| Taille du path hash | Limite documentée |
+|---|---:|
+| 1 octet | 64 sauts |
+| 2 octets | 32 sauts |
+| 3 octets | 21 sauts |
+
+Cette limite n'est pas une mesure de portée radio. Elle ne prédit ni la probabilité de livraison ni le nombre de relais effectivement disponibles. La FAQ précise aussi que les repeaters en firmware antérieur à 1.14 ne relaient que les chemins d'un octet ; les firmwares 1.14 et ultérieurs prennent en charge les trois tailles. Un réseau mixte peut donc perdre silencieusement les paquets utilisant des chemins de 2 ou 3 octets lorsqu'ils traversent un ancien repeater.
+
+Référence : [FAQ MeshCore — hop limit et multibyte path hashes](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md), sections 2.5 et 3.9. Cette FAQ étant évolutive, archiver la version consultée ou relever le commit documentaire lors de la rédaction finale.
+
+### Dépendances et sécurité opérationnelle
+
+- Le transport radio local ne requiert pas à lui seul un accès Internet ; en revanche, un companion suppose un téléphone ou un hôte USB, une liaison BLE/USB, de l'énergie et des firmwares compatibles.
+- Les cartes Internet, l'envoi de position à une carte et les services web sont des fonctions annexes. Leur indisponibilité ne doit pas être confondue avec l'indisponibilité du transport radio.
+- Le room server introduit une dépendance supplémentaire au stockage et à la disponibilité de ce serveur pour la récupération différée des messages.
+- La FAQ officielle documente des mots de passe initiaux d'administration et d'invité pour les serveurs, tous deux modifiables, ainsi que la possibilité de lire ou remplacer la clé privée d'un repeater par console USB. Une installation réelle doit donc changer les secrets initiaux, restreindre l'accès physique et USB, inventorier les clés et définir une procédure de rotation.
+- La [politique de sécurité du dépôt](https://github.com/meshcore-dev/MeshCore/blob/main/SECURITY.md) indique que les correctifs sont appliqués à la dernière release seulement et que le projet est maintenu bénévolement sans délai de réponse garanti. Cela fait de la veille de version et de la capacité locale de mise à jour des dépendances opérationnelles, pas des détails facultatifs.
+- La documentation indique que le firmware principal est sous MIT, mais que l'écosystème comprend des exceptions, notamment le firmware T-Deck et les applications mobiles natives. Ne pas qualifier indistinctement l'ensemble de la chaîne logicielle de libre.
+
+Références : [FAQ MeshCore](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md), sections 3.3–3.5 ; [SECURITY.md](https://github.com/meshcore-dev/MeshCore/blob/main/SECURITY.md).
+
+### Limites de preuve
+
+Ces éléments établissent les mécanismes décrits par le projet, pas leur efficacité en exploitation. Ils ne démontrent ni taux de livraison, ni latence, ni résistance au brouillage, ni confidentialité de bout en bout dans toutes les configurations, ni disponibilité en situation de crise. Les performances terrain et l'audit indépendant restent des questions ouvertes.
