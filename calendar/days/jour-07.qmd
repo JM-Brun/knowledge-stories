@@ -250,7 +250,7 @@ La multicolinéarité ne rend pas automatiquement un modèle inutilisable. Elle 
 ## Sources
 
 - **Gareth James, Daniela Witten, Trevor Hastie et Robert Tibshirani (2021)**, *An Introduction to Statistical Learning: with Applications in R*, 2e éd., Springer, chapitre 3, §3.3.3 « Potential Problems », sous-partie « Collinearity », pp. 101–103. [DOI : 10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1). Introduction pédagogique aux effets de la colinéarité sur l'interprétation, les erreurs standards et le VIF.
-- **David A. Belsley, Edwin Kuh et Roy E. Welsch (1980)**, *Regression Diagnostics: Identifying Influential Data and Sources of Collinearity*, Wiley, chapitre 3 « Detecting and Assessing Collinearity », pp. 85–191. [DOI : 10.1002/0471725153](https://doi.org/10.1002/0471725153). Référence approfondie pour les diagnostics multivariés et les limites des corrélations simples.
+- **David A. Belsley, Edwin Kuh et Roy E. Welsch (1980)**, *Regression Diagnostics: Identifying Influential Data and Sources of Collinearity*, Wiley, chapitre 3 « Detecting and Assessing Collinearity », pp. 85–191, en particulier l'appendice 3C « The Weakness of Correlation Measures in Providing Diagnostic Information », pp. 185–186. [DOI : 10.1002/0471725153](https://doi.org/10.1002/0471725153). Référence approfondie pour les diagnostics multivariés et les limites des corrélations simples.
 
 Les deux ouvrages sont complémentaires : le premier donne une entrée pédagogique, le second développe les diagnostics. Les calculs de l'expérience numérique sont reproduits dans l'article ; ils ne sont pas attribués à ces ouvrages.
 
