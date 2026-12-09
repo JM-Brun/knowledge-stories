@@ -4,7 +4,7 @@ day: 20
 calendar: "2026"
 status: "skeleton"
 readingTimeTarget: "10–15 min"
-canonicalConcept: "Conception expérimentale et attribution des gains — concept canonique à définir"
+canonicalConcept: "À déterminer après revue de couverture documentaire ; ne pas créer de doublon avec les concepts de validation et d’inférence existants"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -54,7 +54,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** conception expérimentale et attribution des gains — concept canonique à définir dans Wiki Knowledge avant rédaction. Ne pas traiter le slug provisoire comme un identifiant canonique.
+**Concept pivot :** à déterminer après revue de couverture dans Wiki Knowledge. Les concepts actifs `experimental-validation-and-data-leakage` et `statistical-inference-and-uncertainty` couvrent déjà le protocole de validation, le biais de sélection et l'incertitude après sélection. Le concept `experimental-design-and-llm-evaluation` est spécifique aux LLM : il ne doit pas être recyclé comme concept canonique d'un article généraliste. J20 ne justifiera une nouvelle fiche que si la conception expérimentale générale et l'attribution des effets constituent un noyau de connaissance distinct, insuffisamment couvert par les fiches existantes.
 
 **Notions à couvrir :** baseline, ablation, variable contrôlée, protocole, réplication, comparaison appariée, budget expérimental, interaction.
 
@@ -130,7 +130,9 @@ Les cinq références suivantes sont maintenant identifiées et documentées sou
 
 **Articulation avec J15–J19 :** J15 fixe le protocole d'évaluation ; J16 contrôle les fuites ; J17–J18 caractérisent la performance et la qualité probabiliste ; J19 distingue les estimands de comparaison. J20 porte sur la construction du plan expérimental qui permet d'attribuer prudemment les différences observées aux modifications testées.
 
-**Réserve restante :** vérifier si une source supplémentaire sur la sélection adaptative et la réutilisation des jeux de validation est nécessaire, ou si les références déjà intégrées pour J15 et J19 couvrent suffisamment ce point. Ne pas répéter le traitement du biais de sélection ; expliciter seulement son incidence sur les expériences d'ablation.
+**Couverture du biais de sélection :** pas de nouvelle source dédiée à ajouter à ce stade. La fiche active `experimental-validation-and-data-leakage` traite déjà la sélection parmi plusieurs configurations et les garde-fous (validation imbriquée, test indépendant) ; `statistical-inference-and-uncertainty` distingue l'incertitude conditionnelle après sélection de l'évaluation de la procédure de sélection. Ces fiches devront être vérifiées à nouveau après l'ingestion des références de J19. J20 expliquera seulement comment la réutilisation adaptative de la validation affecte l'interprétation d'une série d'ablations, sans redévelopper ces mécanismes. 
+
+**Décision de modélisation en attente :** après ingestion, comparer le périmètre des sources de Montgomery, Meyes, Lipton & Steinhardt, Bouthillier et Fostiropoulos & Itti aux deux fiches générales existantes. Créer un concept dédié uniquement si la conception des expériences, les interactions et l'attribution des effets forment un ensemble cohérent non couvert ; sinon enrichir les relations et le squelette sans créer une fiche redondante.
 
 ## 10. Plan d'article pressenti
 
