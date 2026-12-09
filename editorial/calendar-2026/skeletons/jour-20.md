@@ -3,8 +3,8 @@ title: "Qu'est-ce qui a vraiment amélioré le modèle ?"
 day: 20
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "13–20 min"
-canonicalConcept: "Conception expérimentale et ablation (`conception-experimentale-et-ablation`) — concept général à créer"
+readingTimeTarget: "10–15 min"
+canonicalConcept: "À déterminer après revue de couverture documentaire ; ne pas créer de doublon avec les concepts de validation et d’inférence existants"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -23,7 +23,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 ## État
 
 - [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
-- [ ] Sources primaires et références vérifiées.
+- [ ] Sources primaires et références vérifiées et ingérées dans Wiki Knowledge.
 - [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
 - [ ] Angle distinctif et contribution pédagogique formulés.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
@@ -38,9 +38,9 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Objectif observable :** Concevoir une comparaison qui isole l'effet d'une modification et identifier les limites d'une ablation.
 
-**Durée cible :** 13–20 minutes.
+**Durée cible :** 10–15 minutes.
 
-À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
+À la fin, le lecteur doit être capable de distinguer une comparaison descriptive d'une expérience contrôlée, de proposer un plan minimal pour isoler un effet et d'expliquer pourquoi une ablation isolée ne suffit pas toujours à attribuer un gain. La vérification opérationnelle de ces acquis relève d'un atelier séparé.
 
 ## 2. Situation d'entrée et fil narratif
 
@@ -48,13 +48,13 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Tension à maintenir :** faire évoluer une question concrète vers une explication conceptuelle. Ne pas commencer par une définition encyclopédique. Le récit doit apporter une situation, une décision ou une surprise ; il ne remplace pas l'explication.
 
-**Déroulé narratif provisoire :** Décrire le résultat ; lister hypothèses concurrentes ; établir baseline ; modifier un facteur ; répéter ; examiner interactions et coût.
+**Déroulé narratif provisoire :** constater un gain après plusieurs changements ; formuler les explications concurrentes ; définir une baseline et une métrique primaire ; isoler les modifications ; examiner les interactions ; comparer les coûts et la robustesse avant de conclure.
 
 **Question de relance :** quelle observation ou quel calcul pourrait faire changer l'intuition initiale du lecteur ?
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** Conception expérimentale et ablation (`conception-experimentale-et-ablation`) — concept général à créer.
+**Concept pivot :** à déterminer après revue de couverture dans Wiki Knowledge. Les concepts actifs `experimental-validation-and-data-leakage` et `statistical-inference-and-uncertainty` couvrent déjà le protocole de validation, le biais de sélection et l'incertitude après sélection. Le concept `experimental-design-and-llm-evaluation` est spécifique aux LLM : il ne doit pas être recyclé comme concept canonique d'un article généraliste. J20 ne justifiera une nouvelle fiche que si la conception expérimentale générale et l'attribution des effets constituent un noyau de connaissance distinct, insuffisamment couvert par les fiches existantes.
 
 **Notions à couvrir :** baseline, ablation, variable contrôlée, protocole, réplication, comparaison appariée, budget expérimental, interaction.
 
@@ -68,7 +68,11 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 4. Expérience, démonstration ou preuve
 
-**Dispositif proposé :** Construire un tableau d'ablation pour un pipeline non-LLM simple (par exemple un système de prévision ou de classification tabulaire) ; comparer changements isolés et combinés.
+**Dispositif proposé :** prendre un pipeline tabulaire non-LLM avec une baseline figée et trois modifications candidates (par exemple une transformation, une famille de variables et une étape de régularisation). Définir avant les essais la métrique primaire, les contraintes, le protocole de validation et le budget de calcul. Comparer les modifications isolées, puis un plan factoriel réduit permettant d'observer au moins une interaction plausible.
+
+**Table minimale à produire :** configuration exacte ; différence par rapport à la baseline ; métrique et incertitude ; coût (temps ou ressources) ; protocole et graines ; conclusion autorisée.
+
+**Contrôles :** mêmes partitions et même unité d'évaluation ; mêmes règles de prétraitement ; budget et nombre d'essais documentés ; graines multiples si la stochasticité est une source de variation pertinente. Le test final reste intact jusqu'au gel des choix. Si la sélection utilise les résultats de validation, ne pas présenter cette validation comme une estimation indépendante finale.
 
 **Matériel à préparer :**
 - données ou paramètres explicitement documentés ;
@@ -80,7 +84,14 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 5. Angle distinctif — contribution de cette journée
 
-**Piège central à désamorcer :** Une ablation isolée ne mesure pas toujours un effet causal indépendant lorsque les composants interagissent ; les budgets doivent être comparables.
+**Piège central à désamorcer :** retirer un composant et observer une baisse ne mesure pas nécessairement sa contribution indépendante. Le résultat dépend de la baseline, des composants restants, de l'ordre des modifications, du budget d'optimisation et des interactions. Une ablation est une comparaison conditionnelle à une configuration ; elle ne prouve pas automatiquement un effet causal généralisable.
+
+**Distinctions structurantes :**
+- **Ablation** : retirer ou neutraliser un composant dans une configuration donnée.
+- **Comparaison contrôlée** : ne faire varier qu'un facteur tout en maintenant les autres conditions comparables.
+- **Plan factoriel** : faire varier plusieurs facteurs selon un plan qui permet d'estimer leurs effets et certaines interactions.
+- **Réplication** : répéter l'expérience pour caractériser la variabilité pertinente ; répéter les graines ne remplace pas plusieurs échantillons indépendants.
+- **Attribution** : conclure seulement sur l'effet identifié par le plan expérimental et sa population cible.
 
 **Question éditoriale à résoudre avant rédaction :**
 1. Comment les ressources de référence expliquent-elles généralement le sujet ?
@@ -97,17 +108,9 @@ Recherche appliquée, comparaison de traitements, optimisation de procédés et 
 
 Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
 
-## 7. Vérification des acquis
+## 7. Vérification des acquis — atelier séparé
 
-**Activité proposée :** Proposer un protocole minimal pour départager trois explications concurrentes d'un gain.
-
-Prévoir 2 à 4 questions graduées :
-1. compréhension ou calcul direct ;
-2. prédiction de l'effet d'une modification ;
-3. transfert à un autre contexte ;
-4. éventuellement, identification d'une hypothèse insuffisante.
-
-La correction doit détailler le raisonnement, les conventions et les endroits où une hypothèse intervient.
+L'article du calendrier ne contient pas d'exercices. Un atelier distinct pourra présenter un pipeline modifié en plusieurs endroits et demander au lecteur de construire un plan d'expériences qui distingue effets principaux, interactions et coût. La correction devra expliciter ce que le plan permet d'identifier et ce qu'il laisse indéterminé.
 
 ## 8. Connexions
 
@@ -115,11 +118,21 @@ J15–J16 (validité), J19 (incertitude), J21–J24 (analyse et décision).
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
-## 9. Sources à vérifier
+## 9. Sources identifiées — ingestion en attente
 
-Références de conception expérimentale et ablation à choisir ; ne pas utiliser une page spécialisée LLM comme concept canonique.
+Les cinq références suivantes sont maintenant identifiées et documentées sous forme de notes brutes dans la PR Wiki Knowledge [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593). Elles ne sont pas encore des sources canoniques ingérées.
 
-Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
+- **Montgomery (2021), *Design and Analysis of Experiments*, 10e éd.** Socle général : randomisation, réplication, blocs, plans factoriels et interactions. Ne fournit pas à lui seul un protocole propre aux pipelines ML.
+- **Meyes et al. (2019), *Ablation Studies in Artificial Neural Networks*.** Exemple d'ablation comme sonde de représentations et de robustesse des réseaux. Prépublication ; ne constitue pas une règle universelle de comparaison équitable.
+- **Lipton & Steinhardt (2018), *Troubling Trends in Machine Learning Scholarship*.** Critique l'attribution erronée des gains à la nouveauté architecturale lorsque les différences proviennent notamment du réglage des hyperparamètres. Essai méthodologique, pas démonstration expérimentale causale.
+- **Bouthillier et al. (2021), *Accounting for Variance in Machine Learning Benchmarks*.** Analyse plusieurs sources de variance (échantillonnage, initialisation, augmentation, hyperparamètres) et les compromis de coût. Ses conclusions dépendent des protocoles et tâches étudiés.
+- **Fostiropoulos & Itti (2023), *ABLATOR*.** Étudie l'exécution et l'analyse reproductibles d'essais d'ablation à grande échelle. Le cas d'étude ne définit pas un budget minimal universel.
+
+**Articulation avec J15–J19 :** J15 fixe le protocole d'évaluation ; J16 contrôle les fuites ; J17–J18 caractérisent la performance et la qualité probabiliste ; J19 distingue les estimands de comparaison. J20 porte sur la construction du plan expérimental qui permet d'attribuer prudemment les différences observées aux modifications testées.
+
+**Couverture du biais de sélection :** pas de nouvelle source dédiée à ajouter à ce stade. La fiche active `experimental-validation-and-data-leakage` traite déjà la sélection parmi plusieurs configurations et les garde-fous (validation imbriquée, test indépendant) ; `statistical-inference-and-uncertainty` distingue l'incertitude conditionnelle après sélection de l'évaluation de la procédure de sélection. Ces fiches devront être vérifiées à nouveau après l'ingestion des références de J19. J20 expliquera seulement comment la réutilisation adaptative de la validation affecte l'interprétation d'une série d'ablations, sans redévelopper ces mécanismes. 
+
+**Décision de modélisation en attente :** après ingestion, comparer le périmètre des sources de Montgomery, Meyes, Lipton & Steinhardt, Bouthillier et Fostiropoulos & Itti aux deux fiches générales existantes. Créer un concept dédié uniquement si la conception des expériences, les interactions et l'attribution des effets forment un ensemble cohérent non couvert ; sinon enrichir les relations et le squelette sans créer une fiche redondante.
 
 ## 10. Plan d'article pressenti
 
@@ -130,8 +143,8 @@ Pour chaque référence retenue, relever l'édition/version, le chapitre ou pass
 5. Exemple calculé, expérience ou démonstration.
 6. Limite ou contre-exemple.
 7. Application à une situation de Data Science.
-8. Questions et correction raisonnée.
-9. Synthèse et références.
+8. Synthèse.
+9. Références.
 
 Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
 
@@ -142,6 +155,6 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
 - [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
 - [ ] Le transfert change effectivement une pratique ou une interprétation.
-- [ ] La correction des exercices teste l'objectif annoncé.
+- [ ] L'atelier séparé, s'il est créé, teste l'objectif annoncé.
 - [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
