@@ -3,8 +3,8 @@ title: "Un modèle stable vaut parfois mieux qu'un modèle précis"
 day: 12
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "12–18 min"
-canonicalConcept: "Biais, variance et généralisation (`biais-variance-et-generalisation`, identifiant historique CONCEPT-024) — page canonique draft"
+readingTimeTarget: "10–15 min"
+canonicalConcept: "Biais, variance et généralisation (`bias-variance-and-generalization`) — page canonique draft"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -38,7 +38,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Objectif observable :** Distinguer erreur moyenne et variabilité d'un estimateur ; expliquer le compromis biais-variance dans son cadre de validité.
 
-**Durée cible :** 12–18 minutes.
+**Durée cible :** 10–15 minutes.
 
 À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
 
@@ -54,7 +54,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** Biais, variance et généralisation (`biais-variance-et-generalisation`, identifiant historique CONCEPT-024) — page canonique draft.
+**Concept pivot :** Biais, variance et généralisation (`bias-variance-and-generalization`) — page canonique draft. Le registre Wiki Knowledge confirme cet identifiant sémantique et le statut `draft` ; le slug français du fichier et l’ancien identifiant numérique ne sont pas des identifiants canoniques.
 
 **Notions à couvrir :** erreur irréductible, biais, variance, stabilité, distribution d'entraînement, généralisation.
 
@@ -111,7 +111,7 @@ La correction doit détailler le raisonnement, les conventions et les endroits o
 
 ## 8. Connexions
 
-J11 (complexité), J15 (protocole), J19 (incertitude).
+J11 (régularisation : exemple d’un mécanisme qui modifie le compromis), J15 (protocole), J19 (incertitude). J12 doit isoler la variabilité entre échantillons et la décomposition biais–variance ; ne pas refaire le tutoriel Ridge/Lasso de J11.
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
