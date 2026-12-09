@@ -543,3 +543,50 @@ Ces changements restent des propositions documentaires en brouillon. Aucun artic
 7. Valider séparément : sources/claims dans Wiki Knowledge, exactitude des démonstrations, cohérence pédagogique, non-régression des médias et interactions, rendu responsive/accessibilité, puis temps de lecture.
 
 **Condition de départ :** aucune de ces migrations de contenu ou de métadonnées ne doit être engagée avant l'approbation humaine de R0 et la validation documentaire des preuves qui seront déplacées.
+
+
+## 13.13 Matrice de conservation et de redistribution des articles existants
+
+L'inspection des cinq fichiers MDX existants permet maintenant de définir une migration section par section. Tous sont actuellement en statut frontmatter `review` ; il s'agit de contenus présents dans le catalogue, pas de textes dont la publication finale serait acquise. Aucun de ces fichiers n'est modifié dans les PR #433 ou #569.
+
+| Fichier et section actuelle | Destination cible | Décision de conservation |
+|---|---|---|
+| `composition-vitesses-relativite.mdx` — §1 addition classique | Fondations, article 2 | Conserver comme point de départ galiléen |
+| Même article — §2 lumière et échec galiléen | Fondations, article 2 | Conserver l'invariance de c comme motivation |
+| Même article — §3 origine de la formule | Fondations, article 2 | Réécrire l'amont : dériver Lorentz depuis les postulats avant de dériver la composition |
+| Même article — §4 conséquences | Fondations, article 2 | Conserver l'interprétation du mélange espace-temps ; retirer les renvois qui font des jumeaux la suite immédiate obligatoire |
+| `temps-propre-paradoxe-jumeaux.mdx` — §1 événements, référentiels, trajectoires | Fondations articles 3–4 et application jumeaux | Répartir les définitions générales dans le socle ; garder les événements Simon/Kara dans l'application |
+| Même article — §2 intervalle de Minkowski et temps propre | Fondations, article 4 | Déplacer la définition, la signature, la relation différentielle et l'intégrale |
+| Même article — §3 calcul des deux jumeaux | Jumeaux, module temps propre | Conserver l'application numérique 10/6 et les intégrales du scénario |
+| Même article — §4 maximalité inertielle | Fondations, article 4 | Conserver la preuve, mais borner explicitement Minkowski simplement connexe, événements fixés et trajectoires temporelles admissibles |
+| Même article — §5 accélération non additive | Jumeaux, module asymétrie | Consolider avec la section 4 de l'article asymétrie ; éviter la répétition |
+| Même article — §6 expérience de symétrie | Jumeaux, module asymétrie | Conserver comme contre-exemple à l'explication « l'accélération fait vieillir moins » ; fusionner avec l'expérience déjà présente en asymétrie |
+| Même article — §7 tests expérimentaux (muons, Hafele–Keating, horloges optiques) | Fondations, article 4 | Conserver les trois familles de tests et leurs sources ; prévoir un renvoi bref depuis l'application jumeaux |
+| `simultaneite-relativite-restreinte.mdx` — §1 synchronisation | Fondations, article 3 | Conserver la procédure opérationnelle et ses hypothèses |
+| Même article — §2 référentiels et découpages du maintenant | Fondations, article 3 | Conserver la transformation et la simultanéité relative |
+| Même article — §3 application au demi-tour | Jumeaux, module simultanéité | Conserver les calculs 1,8/8,2, la différence de 6,4 ans et le cas du demi-tour fini |
+| Même article — §4 trois notions | Fondations article 3 + rappel dans jumeaux | Définir lecture locale, date attribuée et signal reçu une fois ; réutiliser sans redéfinir longuement |
+| `asymetrie-paradoxe-jumeaux.mdx` — §§1–3 | Jumeaux, module asymétrie | Conserver réciprocité locale, accéléromètre, référentiels successifs et trajectoire globale |
+| Même article — §4 accélération et vieillissement | Jumeaux, module asymétrie | Conserver comme synthèse ; renvoyer à la preuve générale de maximalité des fondations |
+| Même article — §5 expérience de symétrie | Jumeaux, module asymétrie | Conserver ; fusionner avec le doublon de l'actuel article temps propre |
+
+### Entrée des jumeaux : contenu à dégonfler, médias à préserver
+
+Le fichier `paradoxe-des-jumeaux.mdx` révèle actuellement trop tôt une partie de la résolution :
+
+- `Le scénario de référence` donne déjà les durées 10 ans et 6 ans.
+- `Pourquoi la réciprocité ne conduit-elle pas à une contradiction ?` explique déjà le changement de référentiel et les dates 1,8/8,2.
+- `Explorer le demi-tour` place `<TwinsExplorer />` avant l'article qui construit la simultanéité.
+- `Le résultat en bref` livre la conclusion complète sur la différence d'âge et l'asymétrie.
+
+Cible après validation R0 : conserver le cadre et les paramètres du scénario, mais laisser les durées finales et les dates attribuées aux articles qui les démontrent ; transformer le paragraphe sur la réciprocité en question ouverte ; déplacer l'explorateur interactif dans l'article de simultanéité, après le calcul ; déplacer la synthèse finale après le noyau essentiel.
+
+Le composant `<TwinsExplorer />` doit être conservé, pas supprimé. `<TwinsConceptDiagrams />` doit également être conservé : ses diagrammes de composition, de temps propre et de lignes d'univers devront être distribués dans les articles qui enseignent effectivement ces notions ou dans une synthèse post-parcours. Les alternatives textuelles, interactions clavier, états initiaux et rendus mobiles devront être vérifiés après déplacement.
+
+### Règles de migration
+
+- Ne pas dupliquer une démonstration complète entre fondations et jumeaux ; préférer un résultat démontré une fois et une application qui le cite.
+- Ne pas supprimer les preuves expérimentales ni les références lors du déplacement ; conserver leur provenance et leurs localisateurs.
+- Ne pas confondre déplacement de contenu, changement de `series` / `seriesOrder` / `seriesRole` et ordre des prérequis.
+- Préserver les slugs ou fournir des redirections si une page change d'appartenance ou d'URL.
+- Réexécuter les contrôles de contenu, liens internes, médias, navigation, responsive et accessibilité après migration.
