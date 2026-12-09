@@ -130,6 +130,27 @@ jobs:
           path: ${{ runner.temp }}/day-01-rendered-preview/
           if-no-files-found: warn
           retention-days: 7
+      - name: Upload J07 rendered page for inspection
+        if: github.event_name == 'pull_request'
+        run: |
+          preview_dir="$RUNNER_TEMP/j07-rendered-preview"
+          mkdir -p "$preview_dir/days"
+          cp dist/calendar/days/jour-07.html "$preview_dir/days/"
+          cp dist/calendar/days/jour-06.html "$preview_dir/days/"
+          cp dist/calendar/styles.css "$preview_dir/"
+          cp -R dist/calendar/site_libs "$preview_dir/"
+          cp dist/calendar/index.html "$preview_dir/"
+          test -f "$preview_dir/days/jour-07.html"
+          test -f "$preview_dir/styles.css"
+          test -f "$preview_dir/site_libs/quarto-html/quarto.js"
+      - name: Publish J07 rendered preview artifact
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: j07-rendered-preview
+          path: ${{ runner.temp }}/j07-rendered-preview/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Verify combined publication
         run: |
           test -f dist/index.html
