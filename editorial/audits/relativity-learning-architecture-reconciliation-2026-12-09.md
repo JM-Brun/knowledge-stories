@@ -387,3 +387,61 @@ Priorité réelle :
 - le statut de validation (documentaire, scientifique, éditorial ou rendu).
 
 Ne pas marquer un point comme « à corriger » si le correctif existe déjà dans `main`. Ne pas considérer une correction de texte comme preuve que les tests de rendu ou l'accessibilité sont achevés.
+
+
+### 13.7 Écart exact du graphe pédagogique Wiki Knowledge
+
+La lecture complète de `docs/research/story-packages/twin-paradox.yml` confirme que le graphe Wiki n'est pas simplement « un peu ancien » : il encode une dépendance pédagogique plus forte que celle du parcours public actuel.
+
+État du graphe dans le package :
+- `entry → foundations` (`motivates`) ;
+- `foundations → simultaneity` (`teaches_before`) ;
+- `simultaneity → asymmetry` (`teaches_before`) ;
+- `asymmetry → proper-time` (`teaches_before`).
+
+Or, l'ordre éditorial publié est :
+- entrée narrative ;
+- fondations nécessaires aux démonstrations ;
+- temps propre ;
+- simultanéité ;
+- synthèse de l'asymétrie.
+
+Le graphe actuel fait donc du temps propre une conséquence de l'asymétrie, alors que le parcours publié le présente comme la première grandeur à définir et calculer. Il ne suffit pas d'inverser deux arêtes : le graphe doit représenter séparément **l'ordre de présentation** et **les prérequis réels**.
+
+Modèle conceptuel à proposer pour la révision du package :
+- `entry` motive l'étude des `foundations`, sans être lui-même un prérequis scientifique ;
+- `foundations` est un prérequis pour `proper-time` et `simultaneity` ;
+- `proper-time` et `simultaneity` sont deux modules essentiels distincts, ordonnés dans l'interface par le choix éditorial actuel, mais pas artificiellement reliés par une dépendance scientifique si le contenu ne l'exige pas ;
+- `asymmetry` réutilise les résultats des deux modules et doit donc dépendre des deux ;
+- `doppler`, `three-travelers`, `schwarzschild-orbits` et `mach` restent facultatifs, chacun avec ses prérequis propres ;
+- `velocity-composition` reste une extension de `foundations`, et non un prérequis de l'ensemble du parcours.
+
+**Point de schéma à résoudre avant édition du YAML :** les relations actuelles (`motivates`, `teaches_before`, `extends`) semblent mêler motivation, dépendance et ordre. Vérifier le contrat du schéma et les validateurs Wiki avant d'introduire une relation de séquencement éditorial distincte. Ne pas inventer une nouvelle valeur d'enum sans mise à jour coordonnée du contrat. Si le schéma ne permet pas de représenter les deux dimensions, conserver les prérequis dans les nœuds et l'ordre d'affichage dans une propriété éditoriale explicitement non normative, plutôt que d'encoder une fausse dépendance.
+
+### 13.8 Matrice des prérequis corrigée — proposition à valider
+
+| Nœud | Dépendance scientifique | Position dans le parcours affiché | Statut |
+|---|---|---:|---|
+| Entrée narrative | Aucune relativité formalisée ; scénario et événements communs | 0 | Autonome |
+| Fondations | Algèbre élémentaire, vitesse, lecture de graphique | Après l'entrée, avant les démonstrations | Essentiel pour le parcours novice |
+| Temps propre | Fondations : événement, référentiel inertiel, intervalle de Minkowski | 1 | Essentiel |
+| Simultanéité | Fondations : synchronisation et transformations de Lorentz | 2 | Essentiel |
+| Asymétrie | Temps propre + simultanéité + trajectoires complètes | 3 | Essentiel, synthèse |
+| Composition des vitesses | Transformations de Lorentz | Hors parcours essentiel, avant ou après selon besoin | Préparation facultative |
+| Doppler | Propagation des signaux, fréquence, mouvement relatif ; articulation avec les référentiels | Après le noyau essentiel | Complément |
+| Trois voyageurs | Calcul du temps propre par segments et événements de rencontre | Après le noyau essentiel | Extension |
+| Orbites de Schwarzschild | Temps propre en métrique courbe, géométrie de Schwarzschild | Approfondissement avancé | Extension avancée |
+| Principe de Mach | Inertie, référentiels, limites conceptuelles | Hors parcours essentiel | Approfondissement connexe |
+
+Cette matrice est une proposition de dépendances, pas un remplacement du graphe canonique. Les concepts et claims associés restent ceux du package Wiki.
+
+### 13.9 Prochaine action documentaire
+
+Avant toute modification du package Wiki :
+1. retrouver le contrat exact du champ `learning_path` et les valeurs de relation acceptées ;
+2. vérifier si l'ordre des nœuds est déjà exploité par un consommateur ou un rendu ;
+3. comparer les dépendances proposées ci-dessus aux claims et concepts réellement reliés ;
+4. modifier le package dans le dépôt Wiki uniquement après validation du contrat ;
+5. mettre à jour la provenance et ajouter une note de migration indiquant les anciennes arêtes et leur remplacement.
+
+La PR Knowledge Stories ne doit pas prétendre avoir synchronisé le graphe Wiki : ce travail est explicitement hors de son périmètre.
