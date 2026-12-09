@@ -3,7 +3,7 @@ title: "Payer pour un modèle plus simple"
 day: 11
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "12–18 min"
+readingTimeTarget: "10–15 min"
 canonicalConcept: "Régularisation et complexité du modèle (`regularization-and-model-complexity`) — concept général à créer"
 ---
 
@@ -54,33 +54,90 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** Régularisation et complexité du modèle (`regularization-and-model-complexity`) — concept général à créer.
+**Concept pivot proposé :** régularisation par pénalisation et compromis biais–variance. Le concept général regularization-and-model-complexity n'est pas encore présent dans le registre Wiki Knowledge. Les fiches bias-variance-and-generalization, model-capacity-and-dataset-size et cost-complexity-pruning-of-decision-trees couvrent des notions voisines, mais restent draft ; elles ne sont pas des connaissances validées.
 
-**Notions à couvrir :** surapprentissage, pénalisation L1/L2, contrainte, complexité, sélection de modèle, généralisation, hyperparamètre λ.
+**Notions centrales :** fonction de perte, pénalité L2, paramètre de régularisation λ (appelé alpha dans scikit-learn), rétrécissement des coefficients, erreur d'entraînement et erreur hors échantillon.
 
-À compléter lors de la revue canonique :
-- **Prérequis à rappeler :** identifier ceux qui sont réellement indispensables et les expliquer brièvement dans l'article.
-- **Distinctions à rendre explicites :** préciser les confusions voisines qui changeraient le raisonnement.
-- **Approfondissements à signaler seulement :** éviter de transformer l'article en chapitre encyclopédique.
-- **Statut de la connaissance :** vérifier le contenu et le statut du concept dans Wiki Knowledge ; un concept draft n'est pas une référence validée.
+**Notions secondaires :** L1/Lasso et parcimonie, uniquement comme contraste bref ; validation croisée et sélection d'hyperparamètre, sans en faire un cours général.
 
-Le futur article devra définir chaque notion centrale, expliquer son mécanisme, préciser ses hypothèses et limites, puis la faire travailler dans un exemple. Il ne doit pas simplement énumérer les concepts.
+**Distinctions obligatoires :**
+- Ridge réduit généralement l'amplitude des coefficients, mais ne les annule pas exactement ; ne pas assimiler shrinkage et sélection de variables.
+- Une pénalité n'est pas une garantie d'amélioration : trop faible, elle ne corrige pas le surajustement ; trop forte, elle augmente le biais et peut sous-ajuster.
+- La complexité du modèle, la norme des coefficients et le degré polynomial sont liés dans l'expérience, mais ne sont pas des synonymes.
+- Le jeu de validation sert au choix de λ ; le jeu de test reste à l'écart jusqu'à l'évaluation finale.
+
+La décision de créer un concept canonique général et d'en documenter les sources appartient à Wiki Knowledge. Ne pas créer de fiche redondante dans Knowledge Stories.
 
 ## 4. Expérience, démonstration ou preuve
 
-**Dispositif proposé :** Faire varier λ dans une régression jouet et comparer coefficients, erreur d'entraînement et validation, en gardant le même split.
+**Question expérimentale :** peut-on accepter une erreur d'entraînement plus grande pour obtenir des prédictions plus fiables sur de nouvelles observations ?
 
-**Matériel à préparer :**
-- données ou paramètres explicitement documentés ;
-- calculs reproductibles et vérifiés indépendamment ;
-- représentation visuelle seulement si elle rend un mécanisme ou un contraste plus intelligible ;
-- légende, unités, texte alternatif et équivalent textuel pour toute figure.
+### Dispositif reproductible
 
-**Résultat attendu :** à préciser après exécution. Ne pas annoncer un résultat avant de l'avoir calculé ou observé.
+Construire un signal connu et bruité :
+
+- fonction sous-jacente : \(f(x)=\sin(2\pi x)\) ;
+- 18 observations d'entraînement tirées uniformément sur \([0,1]\) ;
+- bruit gaussien indépendant d'écart-type \(0,25\) ;
+- deux échantillons indépendants de 2 000 observations chacun pour validation et test, issus du même mécanisme ;
+- générateur pseudo-aléatoire NumPy initialisé avec la graine 42.
+
+Comparer des polynômes de degré 12. La base est construite par PolynomialFeatures(degree=12, include_bias=False), puis chaque colonne est standardisée dans un Pipeline avant l'ajustement. La standardisation est ajustée uniquement sur l'entraînement : aucune statistique des jeux de validation ou de test ne doit entrer dans le prétraitement.
+
+Le modèle de référence est une régression polynomiale sans pénalité (moindres carrés). Le modèle régularisé est Ridge :
+
+\[
+\widehat\beta_\lambda
+=\arg\min_\beta
+\left\{
+\sum_{i=1}^{n}(y_i-\widehat y_i(\beta))^2
++\lambda\sum_{j=1}^{p}\beta_j^2
+\right\}.
+\]
+
+L'intercept n'est pas pénalisé. Dans scikit-learn, le paramètre correspondant est alpha et l'objectif documenté est une somme de carrés résiduels plus alpha fois la norme L2 au carré. Ne pas mélanger cette convention avec une version où le risque est divisé par \(n\) : la valeur numérique de λ dépend de la normalisation choisie.
+
+### Résultats de référence à reproduire
+
+Avec le protocole ci-dessus et la grille de valeurs :
+
+\[
+\lambda\in\{0,10^{-8},10^{-7},10^{-6},10^{-5},10^{-4},
+10^{-3},10^{-2},10^{-1},1,10,100\},
+\]
+
+la validation sélectionne \(\lambda=10^{-4}\). Les erreurs quadratiques moyennes obtenues sont :
+
+| Modèle | Erreur entraînement | Erreur validation | Erreur test |
+|---|---:|---:|---:|
+| Polynôme degré 12, sans pénalité | 0,0109 | 15,6877 | 18,5262 |
+| Ridge, \(\lambda=10^{-4}\) | 0,0280 | 0,0761 | 0,0802 |
+| Ridge, \(\lambda=1\) | 0,0552 | 0,1525 | 0,1695 |
+
+Ces nombres sont des résultats d'une simulation déterministe, pas une loi générale. Ils doivent être reproduits par le script final avant d'être repris dans l'article. Le test ne doit jamais servir à sélectionner λ.
+
+**Lecture attendue :** la pénalité augmente ici l'erreur d'entraînement, mais réduit fortement l'erreur hors échantillon. Une pénalité beaucoup trop forte dégrade à nouveau les performances : le compromis n'est pas « plus de régularisation = mieux ».
+
+### Ce que l'expérience permet d'isoler
+
+- La base polynomiale flexible peut suivre les fluctuations propres au petit échantillon.
+- La pénalité L2 réduit l'amplitude des coefficients et stabilise la prédiction.
+- La régularisation introduit un biais supplémentaire ; elle peut réduire la variance et améliorer la prédiction future.
+- Le degré du polynôme reste fixé : l'expérience montre le shrinkage dans une famille donnée, pas une sélection automatique du nombre de variables.
+
+### Visualisations utiles
+
+1. Courbe de la fonction sous-jacente, observations d'entraînement et prédictions pour λ nul, λ sélectionné et λ trop élevé.
+2. Erreur d'entraînement et de validation en fonction de \(\log_{10}(\lambda)\) ; afficher le minimum de validation, sans utiliser le test pour choisir le modèle.
+3. Norme des coefficients en fonction de λ, pour matérialiser le shrinkage.
+
+Chaque figure devra préciser la graine, le protocole, les unités, la légende et un texte alternatif décrivant le contraste. Ne pas ajouter de visualisation si elle répète simplement le tableau.
+
+**Contrepoint L1 :** une phrase ou un petit encadré peut signaler que Lasso peut annuler exactement certains coefficients, contrairement à Ridge en général. Ne pas développer une deuxième expérience ni laisser croire que Lasso identifie toujours les variables causales ou pertinentes.
 
 ## 5. Angle distinctif — contribution de cette journée
 
-**Piège central à désamorcer :** Une pénalité ne rend pas automatiquement le modèle meilleur ; le choix de λ dépend de la validation et de l'échelle des variables.
+**Piège central à désamorcer :** une erreur d'entraînement plus faible n'implique pas une meilleure prédiction future ; la pénalité achète de la stabilité au prix d'un biais supplémentaire, et son intensité doit être choisie sans regarder le jeu de test.
 
 **Question éditoriale à résoudre avant rédaction :**
 1. Comment les ressources de référence expliquent-elles généralement le sujet ?
@@ -93,13 +150,13 @@ L'apport peut être une reconstruction pédagogique, une démonstration, un cont
 
 ## 6. Transfert vers la pratique
 
-Sélection de variables, modèles parcimonieux et contrôle de capacité dans des méthodes statistiques ou prédictives.
+Dans une régression prédictive, expliquer pourquoi standardiser les variables avant Ridge rend la pénalité comparable entre coefficients. Préciser que le prétraitement doit être appris sur le seul ensemble d'entraînement et intégré au pipeline. Distinguer réduction de variance, sélection de variables et interprétation causale.
 
 Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
 
 ## 7. Vérification des acquis
 
-**Activité proposée :** Prédire les effets d'une pénalité trop faible ou trop forte et expliquer pourquoi l'erreur d'entraînement seule ne suffit pas.
+**Activité proposée :** lire une courbe d'erreur d'entraînement et de validation en fonction de λ ; identifier sous-régularisation, compromis utile et sur-régularisation, puis expliquer pourquoi le test ne doit pas servir au réglage.
 
 Prévoir 2 à 4 questions graduées :
 1. compréhension ou calcul direct ;
@@ -111,15 +168,17 @@ La correction doit détailler le raisonnement, les conventions et les endroits o
 
 ## 8. Connexions
 
-J09 (risque), J10 (optimisation), J12 (biais-variance).
+J09 (la fonction de perte définit la quantité ciblée), J10 (l'optimisation trouve un minimum sans garantir la généralisation), J12 (biais-variance et stabilité).
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
 ## 9. Sources à vérifier
 
-Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning* ; vérifier sections et exemples.
+Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning*, 2e éd. (2009), chapitre 5 « Basis Expansions and Regularization », pp. 139–189, et chapitre 7 « Model Assessment and Selection », pp. 219–259. Localiser précisément les passages qui soutiennent le shrinkage, la pénalisation et la sélection du paramètre.
 
-Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
+Documentation officielle scikit-learn, guide des modèles linéaires : objectif Ridge L2, effet de alpha, standardisation des variables et validation croisée ; documentation Lasso pour le contraste sur la parcimonie. Vérifier la version consultée et les conventions de normalisation de l'objectif.
+
+Pour chaque claim, associer une source et un localisateur exacts. Distinguer résultats théoriques, documentation logicielle et résultats de la simulation. Ne pas publier de lien vers un espace privé.
 
 ## 10. Plan d'article pressenti
 
@@ -138,8 +197,8 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 ## 11. Critères de passage à l'article
 
 - [ ] L'angle narratif est concret et ne masque pas la question scientifique.
-- [ ] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués.
-- [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
+- [ ] Le concept pivot et les concepts voisins sont vérifiés dans Wiki Knowledge ; les statuts draft sont signalés et aucun contenu non validé n'est présenté comme canonique.
+- [ ] Le script, les graines, le split, les métriques et les résultats de la simulation sont reproduits indépendamment.
 - [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
 - [ ] Le transfert change effectivement une pratique ou une interprétation.
 - [ ] La correction des exercices teste l'objectif annoncé.
