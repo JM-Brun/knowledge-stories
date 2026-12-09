@@ -1,6 +1,6 @@
 # StoryBlueprint — Quantifier l’incertitude : l’entropie de Shannon
 
-> Statut : définitions et calculs élémentaires contrôlés ; capsule codage et ouverture asymptotique intégrées avec portées et niveaux de preuve distincts ; localisateurs Cover–Thomas/Kraft encore requis avant tout développement du codage ; validation éditoriale, visuelle et pédagogique restante.
+> Statut : définitions et calculs élémentaires contrôlés ; capsule codage et ouverture asymptotique intégrées avec portées et niveaux de preuve distincts ; localisateurs Cover–Thomas/Kraft vérifiés ; capsule de codage à maintenir dans le périmètre court ; validation éditoriale, visuelle et pédagogique restante.
 
 ## Rôle
 - **Question :** comment résumer l'incertitude associée à une distribution de probabilités ?
@@ -19,7 +19,7 @@ Calculer \(-\log p(x)\), calculer \(H(X)=-\sum_xp(x)\log p(x)\), distinguer surp
 4. **Passer de l'issue à la loi.** Définir l'entropie comme l'espérance de la surprise : \(H(X)=\mathbb E[I(X)]=\sum_xp(x)I(x)\). Insister sur la différence entre une surprise réalisée et une moyenne définie par la distribution.
 5. **Calculer les contributions.** Pour la loi biaisée \((0,8;0,2)\), distinguer les valeurs de surprise des contributions \(p(x)I(x)\) à l'entropie ; vérifier que leur somme donne \(H(X)\).
 6. **Comparer les trois cas et interpréter.** Le cas déterministe a une entropie nulle ; à support fini fixé, la loi uniforme maximise l'entropie. Terminer par les limites : l'entropie ne mesure ni vérité, ni utilité, ni qualité prédictive.
-7. **Relier brièvement entropie et codage.** Pour une source discrète et un codage sans perte, les probabilités guident les longueurs de code et l'entropie borne la longueur moyenne dans le cadre de codage considéré. Ne pas développer l'inégalité de Kraft ni un théorème de codage sans localisateur vérifié ; cette fiche ne devient pas un cours de codage.
+7. **Relier brièvement entropie et codage.** Pour une source discrète et un codage sans perte, les probabilités guident les longueurs de code et l'entropie borne inférieurement la longueur moyenne. Cover & Thomas, 2e éd., §5.2, pp. 107–110, établit la condition de Kraft pour les longueurs de codes préfixes ; §5.4, pp. 112–114, établit la borne de longueur moyenne du code optimal. Pour un alphabet D-aire, \\(H_D(X)\\leq L^*<H_D(X)+1\\) symbole de code D-aire par symbole source ; pour des blocs i.i.d. de longueur \\(n\\), le surcoût par symbole est inférieur à \\(1/n\\). Ne pas confondre la condition de Kraft (admissibilité des longueurs) avec la borne sur l'espérance de longueur (résultat d'optimisation). Cette fiche ne devient pas un cours de codage.
 8. **Ouvrir sur les séquences longues.** La surprise d'une séquence est la somme des surprises conditionnelles ; sous indépendance, les surprises et entropies s'additionnent. Pour les sources markoviennes effectivement traitées par Shannon (1948), les résultats sur les séquences typiques doivent être présentés avec leurs hypothèses et localisateurs, sans les généraliser silencieusement au cadre stationnaire-ergodique moderne.
 9. **Expliciter bits et nats.** La base du logarithme fixe l'unité ; les valeurs changent d'échelle, pas le contenu informationnel de la comparaison.
 
@@ -30,10 +30,10 @@ Calculer \(-\log p(x)\), calculer \(H(X)=-\sum_xp(x)\log p(x)\), distinguer surp
 | Entropie = espérance de surprise | Vérifié algébriquement | \(H(X)=\mathbb E[-\log p(X)]=-\sum_xp(x)\log p(x)\) |
 | Maximum uniforme sur un alphabet fini fixé | Vérifié algébriquement | \(D_{\mathrm{KL}}(p\|u)=\log_b n-H_b(p)\geq0\), où \(u\) est uniforme sur l'alphabet fini fixé de cardinal \(n\) et toutes les quantités utilisent la même base \(b\) |
 | Bits / nats | Vérifié algébriquement | \(H_{\mathrm{bits}}=H_{\mathrm{nats}}/\ln2\) |
-| Entropie et longueur moyenne de code sans perte | À localiser | Définir précisément le modèle de source et la classe de codes ; localisateur Cover–Thomas/Kraft encore à extraire |
+| Entropie et longueur moyenne de code sans perte | Localisé | Cover & Thomas, 2e éd., §§5.2–5.4, pp. 107–114 : Kraft caractérise les longueurs admissibles ; le théorème 5.4.1 donne \\(H_D(X)\\leq L^*<H_D(X)+1\\). Pour des blocs i.i.d. de longueur \\(n\\), §5.4, équation (5.37), donne \\(H_D(X)\\leq L_n<H_D(X)+1/n\\). |
 | Séquences typiques pour les sources étudiées par Shannon | Localisé avec portée limitée | Shannon (1948), partie I, §7, théorèmes 3 et 4, journal p. 391–392 (réimpression MIT p. 13–14) ; ne pas généraliser à tout cadre stationnaire-ergodique |
 
-Les calculs sont faits sur une variable discrète à support fini. Pour l'entropie, adopter la convention \(0\log 0=0\), qui correspond à la limite \(p\log p\to0\) lorsque \(p\to0^+\). Ne pas confondre cette convention avec la surprise \(-\log 0=+\infty\) : dans le modèle discret considéré, une issue de probabilité nulle ne se réalise pas. La théorie détaillée des codes, l'inégalité de Kraft et les preuves des théorèmes de codage restent hors noyau tant que les localisateurs précis de Cover & Thomas ne sont pas extraits. La capsule doit rester limitée à la relation entropie / longueur moyenne de code et à un renvoi.
+Les calculs sont faits sur une variable discrète à support fini. Pour l'entropie, adopter la convention \(0\log 0=0\), qui correspond à la limite \(p\log p\to0\) lorsque \(p\to0^+\). Ne pas confondre cette convention avec la surprise \(-\log 0=+\infty\) : dans le modèle discret considéré, une issue de probabilité nulle ne se réalise pas. La théorie détaillée des codes et les preuves complètes des théorèmes de codage restent hors noyau. Les localisateurs utiles sont désormais établis : Cover & Thomas, 2e éd., §5.2, pp. 107–110 (Kraft), §5.3, pp. 110–112 (codes optimaux), §5.4, pp. 112–114 (borne sur la longueur moyenne) et §5.5, pp. 115–117 (codes uniquement décodables). La capsule reste limitée à la relation entropie / longueur moyenne de code et à un renvoi.
 
 ## Exemple et média
 Utiliser une pièce équilibrée, une pièce biaisée et un cas déterministe :
@@ -51,10 +51,10 @@ Utiliser une pièce équilibrée, une pièce biaisée et un cas déterministe :
 
 La figure comporte deux panneaux à échelle commune : loi équilibrée et loi biaisée, avec les probabilités au-dessus des barres et les valeurs de surprise correspondantes sous les issues ; afficher à côté l'entropie moyenne (1 bit puis 0,722 bit). Le cas déterministe reste un repère textuel \(H=0\), sans troisième graphique. Texte alternatif : « Deux distributions binaires sont comparées ; la loi biaisée a une entropie moyenne plus faible, mais son issue rare porte une surprise plus élevée. » Ne pas assimiler entropie et désordre. Pas d'exemple Random Forest ni de split chiffré.
 
-## Passage à l'échelle et codage : limites documentaires
-La page canonique Shannon de Wiki Knowledge comporte désormais une section sur les séquences, la somme des surprises et les séquences typiques, localisée sur Shannon (1948), partie I, §7, théorèmes 3 et 4, pages 391–392 du journal (réimpression MIT, p. 13–14). Réutiliser ce résultat avec sa portée historique et ses hypothèses explicites ; ne pas le reformuler comme une version générale stationnaire-ergodique. Les claims sur Kraft et les théorèmes de codage nécessitent encore des localisateurs précis dans Cover & Thomas avant tout développement.
+## Passage à l'échelle et codage : portée des résultats
+La page canonique Shannon de Wiki Knowledge comporte une section sur les séquences, la somme des surprises et les séquences typiques, localisée sur Shannon (1948), partie I, §7, théorèmes 3 et 4, pages 391–392 du journal (réimpression MIT, p. 13–14). Réutiliser ce résultat avec sa portée historique et ses hypothèses explicites ; ne pas le reformuler comme une version générale stationnaire-ergodique. Pour le codage, les localisateurs Cover & Thomas sont désormais établis : §5.2, pp. 107–110 (condition de Kraft), §5.3, pp. 110–112 (codes optimaux), §5.4, pp. 112–114 (borne sur la longueur moyenne) et §5.5, pp. 115–117 (codes uniquement décodables). La capsule de la progression reste courte ; les preuves complètes sont hors périmètre.
 
-Ne pas confondre additivité exacte pour des variables indépendantes, règle de chaîne pour des variables dépendantes et extensivité thermodynamique : ces propriétés sont reliées mais non synonymes.
+Ne pas confondre l'additivité de la surprise pour des issues indépendantes, la règle de chaîne de l'entropie pour des variables quelconques et l'extensivité thermodynamique : ces propriétés sont reliées mais non synonymes.
 
 ## Anti-duplication et limites
 J05 (#157) conserve l'explication de l'entropie prédictive, de la surprise et de l'information mutuelle dans le contexte des prédictions de classes et du désaccord de modèles. J13 conserve l'application aux arbres : renvoi bref seulement. LLM Lab conserve tokens, cross-entropy, NLL et perplexité. L'entropie ne mesure pas seule sens, vérité ou valeur.
@@ -67,10 +67,11 @@ Connexion facultative à « Des configurations à l’entropie de Boltzmann » ;
 - [x] Maximum uniforme contrôlé par \(D_{\mathrm{KL}}(p\|u)=\log_b n-H_b(p)\geq0\), avec une même base \(b\) ; conversion \(H_{\mathrm{bits}}=H_{\mathrm{nats}}/\ln2\).
 - [x] Références de base vérifiées dans MIT OCW, chap. 1, 5 et 6 ; le détour codage est retiré du noyau.
 - [ ] Renvois exacts et durée à confirmer sur la fiche de révision rédigée.
-- [ ] Vérifier que la capsule codage reste courte et obtenir des localisateurs pour Kraft / longueur moyenne de code avant d'ajouter une formule ou une preuve.
+- [x] Localisateurs Cover & Thomas, 2e éd., §§5.2–5.5, pp. 107–117, vérifiés ; conserver la capsule courte et ne pas ajouter de preuve complète.
 - [x] Localisateurs Shannon (1948), partie I, §7, théorèmes 3 et 4, pages 391–392 : réutilisables pour les séquences typiques des sources étudiées par Shannon ; ne pas généraliser leur portée.
 
 ## Références de contrôle
+- Thomas M. Cover & Joy A. Thomas, *Elements of Information Theory*, 2e éd. (2006), chap. 5, §§5.2–5.5, pp. 107–117 : https://www.wiley.com/en-fr/elements-of-information-theory-2nd-edition-p-9780471748823
 - MIT OpenCourseWare, *Information and Entropy*, chapitres 1 « Bits », 5 « Probability » et 6 « Communications » : https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/readings/
 - Jonathan Bain, *Notes on Entropy*, §3 « Shannon Entropy » : https://research.engineering.nyu.edu/~jbain/tcs_seminar/Notes_Entropy.pdf
 
