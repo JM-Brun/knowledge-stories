@@ -23,9 +23,9 @@ Imaginons un modèle qui prédit la consommation énergétique d'un logement à 
 
 Le modèle s'écrit :
 
-$
+$$
 \widehat y_i=\widehat\beta_0+\widehat\beta_1x_{i1}+\widehat\beta_2x_{i2}.
-$
+$$
 
 Dans l'expérience qui suit, on rapproche progressivement la seconde variable de la première. Les coefficients deviennent beaucoup plus grands et de signes opposés, alors que les prédictions restent identiques. Le phénomène n'indique pas que la surface et le volume ont réellement des effets physiques opposés : il met en évidence une difficulté d'attribution dans ce modèle.
 
@@ -39,11 +39,11 @@ Commençons par le cas le plus simple : les deux prédicteurs sont exactement id
 
 Le modèle devient :
 
-$
+$$
 \widehat y_i
 =\widehat\beta_0+
 (\widehat\beta_1+\widehat\beta_2)x_{i1}.
-$
+$$
 
 Les prédictions dépendent de la somme des deux coefficients, pas de leur répartition. Les couples $(5,0)$, $(3,2)$ et $(10,-5)$ produisent exactement la même droite : leur somme vaut 5.
 
@@ -59,9 +59,9 @@ Lorsque les colonnes sont seulement proches de la dépendance linéaire, le mod�
 
 La géométrie aide à comprendre pourquoi. La régression cherche une combinaison des colonnes de la matrice de conception $X$ :
 
-$
+$$
 \widehat y=X\widehat\beta.
-$
+$$
 
 Si deux colonnes pointent presque dans la même direction, plusieurs combinaisons de coefficients produisent des prédictions très proches. Le modèle peut donc être assez stable dans l'espace des prédictions, tout en étant sensible dans les coordonnées utilisées pour attribuer une contribution à chaque variable.
 
@@ -103,33 +103,33 @@ La figure représente cette redondance comme deux directions presque confondues 
 
 Construisons huit observations. Le premier prédicteur est :
 
-$
+$$
 x_1=(0,1,2,3,4,5,6,7).
-$
+$$
 
 Ajoutons une petite perturbation $z$ :
 
-$
+$$
 z=(-0{,}3;0{,}2;0{,}1;-0{,}2;0{,}25;-0{,}15;0{,}3;-0{,}2).
-$
+$$
 
 Le second prédicteur est presque identique au premier :
 
-$
+$$
 x_2=x_1+\delta z.
-$
+$$
 
 Enfin, construisons une cible légèrement bruitée :
 
-$
+$$
 y=5x_1+\varepsilon,
-$
+$$
 
 avec :
 
-$
+$$
 \varepsilon=(0{,}1;-0{,}2;0{,}15;-0{,}1;0{,}05;0{,}2;-0{,}15;-0{,}05).
-$
+$$
 
 On ajuste le même modèle, avec constante, pour deux valeurs de $\delta$ :
 
@@ -174,28 +174,28 @@ assert np.allclose(fitted_values[0], fitted_values[1])
 
 Ce résultat est exact dans cette construction, et pas seulement un effet d'arrondi. Pour tout $\delta\ne0$ :
 
-$
+$$
 \operatorname{span}(\mathbf 1,x_1,x_2)
 =
 \operatorname{span}(\mathbf 1,x_1,z),
-$
+$$
 
 puisque $z=(x_2-x_1)/\delta$. Les deux modèles ont donc le même espace de prédiction. Dans le jeu construit ici, les colonnes $(\mathbf 1,x_1,z)$ sont linéairement indépendantes : la matrice de conception est de rang 3, et les coefficients sont donc uniques pour tout $\delta\ne0$. L'égalité des espaces, elle, ne dépend pas de cette condition de rang. En moindres carrés ordinaires, la projection de $y$ sur cet espace est la même : les valeurs ajustées ne dépendent pas de la valeur non nulle de $\delta$.
 
 La réécriture des contributions révèle où se trouve l'instabilité :
 
-$
+$$
 \beta_1x_1+\beta_2x_2
 =(\beta_1+\beta_2)x_1+(\delta\beta_2)z.
-$
+$$
 
 Dans les deux ajustements, on retrouve approximativement :
 
-$
+$$
 \beta_1+\beta_2\approx4{,}9964,
 \qquad
 \delta\beta_2\approx-0{,}2174.
-$
+$$
 
 Ces deux quantités restent stables. En revanche, lorsque $\delta$ est divisé par dix, le coefficient $\beta_2$ est multiplié par dix pour représenter la même contribution selon la base presque redondante $(x_1,x_2)$.
 
@@ -212,9 +212,9 @@ Quelques outils répondent à des questions différentes :
 - **Corrélations entre paires de variables.** Elles repèrent des redondances simples, mais ne détectent pas toutes les dépendances multivariées. Les corrélations partielles ne constituent pas non plus un diagnostic infaillible : Belsley, Kuh et Welsch montrent qu'une dépendance proche peut les faire tendre vers $+1$ ou $-1$, y compris pour des paires de variables qui ne participent pas elles-mêmes à cette dépendance (appendice 3C, pp. 185–186).
 - **Variance Inflation Factor (VIF).** Pour le prédicteur $j$, on ajuste une régression auxiliaire de $x_j$ sur les autres prédicteurs (avec constante) et on note $R_j^2$ son coefficient de détermination. On définit alors :
 
-  $
+  $$
   \operatorname{VIF}_j=\frac{1}{1-R_j^2}.
-  $
+  $$
 
   Dans le cadre usuel des moindres carrés avec erreurs homoscédastiques, ce facteur multiplie la variance de l'estimateur de $\beta_j$ par rapport au cas où $x_j$ serait orthogonal aux autres prédicteurs, à dispersion de $x_j$ identique ; son écart-type est multiplié par $\sqrt{\operatorname{VIF}_j}$. Plus $R_j^2$ est proche de 1, plus cette variance est amplifiée. Le VIF décrit une propriété de la géométrie des prédicteurs, pas la qualité globale du modèle ni son pouvoir prédictif.
 
