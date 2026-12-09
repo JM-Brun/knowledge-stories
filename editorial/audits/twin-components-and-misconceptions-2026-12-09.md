@@ -201,7 +201,7 @@ Contrôle effectué le 9 décembre dans `wiki/concepts/paradoxe-des-jumeaux.md` 
 
 - Le concept canonique référence **20 identifiants de source**.
 - Les 20 fiches correspondantes existent sous `wiki/sources/` ; leur champ `lifecycle` est actuellement `draft`.
-- Le package `docs/research/story-packages/twin-paradox.yml` contient **9 approches de sources** et une matrice comparative ; les évaluations visibles portent le statut `unreviewed`.
+- Le package `docs/research/story-packages/twin-paradox.yml` contient **9 approches de sources** et une matrice comparative ; **8 évaluations** portent explicitement le statut `unreviewed`, tandis que l'approche primaire Minkowski n'a pas de champ `review_status` explicite.
 - L'existence d'une fiche, d'une empreinte, d'un claim ou d'un localisateur ne vaut donc pas validation documentaire finale.
 - Wiki Knowledge #167 reste ouvert et demande encore l'audit du corpus, la vérification des localisateurs, la revue des sources prioritaires et la résolution appariée du dossier Vavryčuk–Křížek / Lambare.
 
