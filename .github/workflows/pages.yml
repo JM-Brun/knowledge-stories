@@ -44,6 +44,22 @@ jobs:
           /usr/bin/time -f 'Quarto render: %e s elapsed, %M KiB peak RSS' \
             -o "$timing" quarto render calendar
           tee -a "$GITHUB_STEP_SUMMARY" < "$timing"
+      - name: Verify J07 display mathematics
+        run: |
+          page="dist/calendar/days/jour-07.html"
+          test -f "$page"
+          math_count="$(grep -o 'class="math display"' "$page" | wc -l | tr -d ' ')"
+          echo "J07 display-math blocks rendered by Pandoc: $math_count" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$math_count" -lt 12 ]; then
+            echo "ERROR: expected at least 12 rendered display-math blocks; found $math_count." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          for marker in 'widehat' 'operatorname{VIF}' 'span'; do
+            if ! grep -Fq "$marker" "$page"; then
+              echo "ERROR: missing expected mathematical source marker '$marker' in rendered J07." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+          done
       - name: Render day 5 editorial draft (private preview)
         run: |
           preview_dir="$RUNNER_TEMP/day-05-editorial-preview"
