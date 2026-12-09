@@ -365,7 +365,7 @@ L'audit pédagogique identifie une vraie lacune, toujours pertinente à contrôl
 - l'article d'entrée donne le résultat numérique avant d'avoir construit les fondements ;
 - le parcours jumeaux ne contient pas encore, sous une forme clairement identifiée et accessible, le socle complet reliant postulats, synchronisation, homogénéité/isotropie et transformations.
 
-La proposition de R0 pour les fondations de relativité (quatre articles essentiels) doit résoudre cette lacune. La composition des vitesses demeure une application facultative, pas un substitut à la dérivation des transformations. Il faut donc construire le lien entre les deux parcours sans transformer la préparation actuelle en faux chapitre de fondations.
+La proposition R0 pour les fondations de relativité (quatre articles essentiels) doit résoudre cette lacune. Ces quatre articles ne sont pas encore présents dans le catalogue publié : ils restent à concevoir et rédiger à partir du blueprint fondations et du dossier documentaire Wiki #197. La composition des vitesses demeure une application facultative, pas un substitut à la dérivation des transformations. Il faut donc construire le lien entre les deux parcours sans transformer la préparation actuelle en faux chapitre de fondations.
 
 ### 13.5 Travail restant, révisé après lecture des articles
 
