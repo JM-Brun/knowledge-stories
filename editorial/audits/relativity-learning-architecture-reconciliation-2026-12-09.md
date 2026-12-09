@@ -579,7 +579,7 @@ Le fichier `paradoxe-des-jumeaux.mdx` révèle actuellement trop tôt une partie
 - `Explorer le demi-tour` place `<TwinsExplorer />` avant l'article qui construit la simultanéité.
 - `Le résultat en bref` livre la conclusion complète sur la différence d'âge et l'asymétrie.
 
-Cible après validation R0 : conserver le cadre et les paramètres du scénario, mais laisser les durées finales et les dates attribuées aux articles qui les démontrent ; transformer le paragraphe sur la réciprocité en question ouverte ; déplacer l'explorateur interactif dans l'article de simultanéité, après le calcul ; déplacer la synthèse finale après le noyau essentiel.
+Cible après validation R0 : conserver le cadre et les paramètres du scénario, mais laisser les durées finales et les dates attribuées aux articles qui les démontrent ; transformer le paragraphe sur la réciprocité en question ouverte ; retirer du parcours jumeaux la rubrique « Préparation recommandée — Partir de la mécanique classique » et renvoyer plutôt vers l'article 2 des fondations comme application secondaire ; déplacer l'explorateur interactif dans l'article de simultanéité, après le calcul ; déplacer la synthèse finale après le noyau essentiel.
 
 Le composant `<TwinsExplorer />` doit être conservé, pas supprimé. `<TwinsConceptDiagrams />` doit également être conservé : ses diagrammes de composition, de temps propre et de lignes d'univers devront être distribués dans les articles qui enseignent effectivement ces notions ou dans une synthèse post-parcours. Les alternatives textuelles, interactions clavier, états initiaux et rendus mobiles devront être vérifiés après déplacement.
 
