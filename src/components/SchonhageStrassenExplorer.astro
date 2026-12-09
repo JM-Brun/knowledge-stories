@@ -13,29 +13,29 @@
   <div class="ss-panel" aria-live="polite">
     <div data-ss-panel="0" id="ss-panel-0">
       <h4>1 — Découper et prévoir assez de place</h4>
-      <p>Écrivons les deux entiers en base B = 2ᴹ. Si leurs longueurs sont u et v bits, choisissons K une puissance de deux et M une puissance de deux tels que N = KM ≥ u + v. On complète les suites de blocs par des zéros jusqu'à K blocs :</p>
+      <p>Écrivons les deux entiers en base B = 2ᴹ. Choisissons K = 2ᵏ blocs de M bits, avec N = KM ≥ u + v, où N fixe le <strong>module extérieur</strong> 2ᴺ + 1. On complète les suites de blocs par des zéros jusqu'à K blocs :</p>
       <div class="ss-equation">a = Σ aⱼBʲ = A(B) ; b = Σ bⱼBʲ = C(B)</div>
-      <p>Les polynômes A et C ont au plus K coefficients. Le remplissage par des zéros ne change pas les entiers ; il prépare une transformée de longueur K. La condition N ≥ u + v servira à retrouver le produit entier sans ambiguïté.</p>
+      <p>Pour calculer la convolution, choisissons séparément un exposant n, multiple de K et vérifiant n ≥ 2M + k. Le <strong>module intérieur</strong> 2ⁿ + 1 est plus petit que le module extérieur pour les choix utiles de K ; il permet de reconstruire les coefficients négacycliques sans ambiguïté. N et n ne désignent donc pas le même module.</p>
     </div>
     <div data-ss-panel="1" id="ss-panel-1">
       <h4>2 — Transformer le repliement en convolution négacyclique</h4>
-      <p>On calcule modulo 2ᴺ + 1. Comme B = 2ᴹ et N = KM, on a Bᴷ = 2ᴺ ≡ −1. Dans l'anneau quotient, cela revient à imposer Xᴷ = −1 :</p>
+      <p>Dans le module extérieur 2ᴺ + 1, comme B = 2ᴹ et N = KM, on a Bᴷ = 2ᴺ ≡ −1. Le produit polynomial se réduit donc modulo Xᴷ + 1 :</p>
       <div class="ss-equation">Xᴷ ≡ −1  (modulo Xᴷ + 1)</div>
-      <p>Si D(X) = A(X)C(X), un terme de degré r + K revient donc à l'indice r avec un signe moins. Pour 0 ≤ r &lt; K :</p>
-      <div class="ss-equation">dᵣ = Σᵢ₊ⱼ₌ᵣ aᵢcⱼ − Σᵢ₊ⱼ₌ᵣ₊K aᵢcⱼ</div>
-      <p>C'est la convolution <strong>négacyclique</strong>. En évaluant ensuite X en B = 2ᴹ modulo 2ᴺ + 1, on retrouve le produit ab modulo 2ᴺ + 1.</p>
+      <p>Si D(X) = A(X)C(X), un terme de degré r + K revient à l'indice r avec un signe moins. Pour 0 ≤ r &lt; K :</p>
+      <div class="ss-equation">d̄ᵣ = Σᵢ₊ⱼ₌ᵣ aᵢcⱼ − Σᵢ₊ⱼ₌ᵣ₊K aᵢcⱼ</div>
+      <p>Les coefficients d̄ᵣ sont signés et leurs intervalles ont une largeur au plus K·2²ᴹ. Le module intérieur 2ⁿ + 1, avec n ≥ 2M + k, permet de les relever exactement après la transformée. La convolution négacyclique reconstituée, évaluée en B, donne le produit modulo 2ᴺ + 1.</p>
     </div>
     <div data-ss-panel="2" id="ss-panel-2">
       <h4>3 — Le « twist » qui permet d'utiliser une FFT cyclique</h4>
-      <p>Une FFT ordinaire calcule une convolution cyclique. Ici N est une puissance de deux ; dans l'anneau modulo 2ᴺ + 1, le résidu de 2 est d'ordre 2N. Comme N = KM, ψ = 2ᴹ est donc d'ordre 2K, puis ω = ψ² est une racine primitive K-ième :</p>
-      <div class="ss-equation">ψ = 2ᴹ ; ψᴷ = −1 ; ω = ψ²</div>
-      <p>On multiplie d'abord le coefficient aⱼ par ψʲ et cⱼ par ψʲ. On applique ensuite la DFT cyclique de longueur K avec ω, on multiplie les valeurs transformées terme à terme, puis on applique la DFT inverse et on retire le twist en multipliant le coefficient d'indice r par ψ⁻ʳ.</p>
-      <p>Comme ψ et ω sont des puissances de 2 modulo 2ᴺ + 1, ces facteurs se réalisent par des décalages binaires et des réductions modulaires, avec changement de signe au bouclage. Le modulo est impair : les puissances négatives existent donc bien.</p>
+      <p>Une FFT ordinaire calcule une convolution cyclique. On effectue ici la transformée dans le <strong>module intérieur</strong> 2ⁿ + 1. Comme n est multiple de K, θ = 2ⁿ⁄ᴷ vérifie θᴷ = 2ⁿ ≡ −1 ; ω = θ² est une racine primitive K-ième :</p>
+      <div class="ss-equation">θ = 2ⁿ⁄ᴷ ; θᴷ = −1 ; ω = θ²</div>
+      <p>On multiplie d'abord le coefficient aⱼ par θʲ et cⱼ par θʲ. On applique ensuite la DFT cyclique de longueur K avec ω, on multiplie les valeurs transformées terme à terme dans 2ⁿ + 1, puis on applique la DFT inverse et on retire le twist en multipliant le coefficient d'indice r par θ⁻ʳ.</p>
+      <p>Les racines et leurs différences non triviales sont inversibles dans ce module ; K l'est aussi, car 2ⁿ + 1 est impair. Comme θ et ω sont des puissances de 2, les facteurs se réalisent par des décalages binaires et des réductions modulaires. Les produits ponctuels sont donc des multiplications dans le module intérieur, de taille n bits, et non dans le module extérieur de taille N bits.</p>
     </div>
     <div data-ss-panel="3" id="ss-panel-3">
       <h4>4 — Retrouver le produit entier et récursiver</h4>
-      <p>La transformée donne le produit modulo 2ᴺ + 1. Or, pour des entiers positifs de u et v bits, ab &lt; 2ᵘ⁺ᵛ ≤ 2ᴺ. Le produit est donc déjà compris entre 0 et le modulo : son résidu détermine exactement ab. On n'a pas besoin de reconstruire séparément chaque coefficient de convolution.</p>
-      <p>Les produits terme à terme dans la transformée sont eux-mêmes des multiplications modulaires d'entiers plus petits. Schönhage–Strassen les traite récursivement ; le choix des tailles de blocs et le coût de ces opérations font partie de l'analyse de complexité.</p>
+      <p>Après relèvement des coefficients négacycliques, leur recomposition donne le produit modulo 2ᴺ + 1. Or, pour des entiers positifs de u et v bits, ab &lt; 2ᵘ⁺ᵛ ≤ 2ᴺ. Le résidu extérieur détermine donc exactement ab.</p>
+      <p>Les produits terme à terme ont lieu dans le module intérieur 2ⁿ + 1, avec n plus petit que N pour les choix utiles de K. Schönhage–Strassen applique récursivement la même stratégie à ces multiplications ; le choix de K, de n et le coût des papillons font partie de l'analyse de complexité.</p>
       <div class="ss-result"><span>Complexité en bits</span><strong>O(n log n log log n)</strong><small>Borne classique pour deux entiers de n bits ; elle ne se déduit pas de la seule FFT en O(K log K).</small></div>
     </div>
   </div>
