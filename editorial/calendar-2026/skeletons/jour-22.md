@@ -3,8 +3,8 @@ title: "Peut-on découvrir des groupes sans connaître les réponses ?"
 day: 22
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "13–19 min"
-canonicalConcept: "Apprentissage non supervisé et clustering — concept à relier ou créer après audit"
+readingTimeTarget: "10–15 min"
+canonicalConcept: "À définir après ingestion et audit ; candidat : clustering, partitionnement et validation non supervisés"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -13,7 +13,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## Contrat de rédaction
 
-- Cible : 7 à 20 minutes de lecture réelle ; enrichir par un raisonnement ou fusionner si le noyau reste inférieur à 7 minutes, hiérarchiser ou scinder au-delà de 20 minutes sans perte d'information.
+- Cible : 10 à 15 minutes de lecture réelle ; plage acceptable de 7 à 20 minutes. Enrichir par un raisonnement ou fusionner si le noyau reste inférieur à 7 minutes, hiérarchiser ou scinder au-delà de 20 minutes sans perte d'information.
 - Le concept canonique est la source de vérité ; ne pas recopier sa page. Les liens internes ci-dessous sont des repères de travail, jamais une dépendance du futur article public.
 - Knowledge Stories reste généraliste. Les exemples principaux sont non-LLM ; tokenisation, embeddings, attention/QKV, Transformers et génération autorégressive restent dans LLM Lab.
 - Ne pas inventer de source, de chiffre, de statut de concept ou de résultat. Les références listées sont des pistes à vérifier avant rédaction.
@@ -38,9 +38,9 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Objectif observable :** Dérouler k-means et expliquer la dépendance du résultat à la représentation, la distance et l'initialisation.
 
-**Durée cible :** 13–19 minutes.
+**Durée cible :** 10–15 minutes.
 
-À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
+À la fin, le lecteur doit être capable de calculer une affectation et une mise à jour de centroïdes, d'expliquer l'objectif minimisé par k-means et d'identifier pourquoi un partitionnement obtenu n'est pas nécessairement une structure naturelle.
 
 ## 2. Situation d'entrée et fil narratif
 
@@ -54,9 +54,11 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** Apprentissage non supervisé et clustering — concept à relier ou créer après audit.
+**Concept pivot :** non arrêté. L'audit du registre Wiki Knowledge (9 décembre 2026) ne trouve pas de concept dédié au clustering, à k-means ou à la validation non supervisée. Les concepts `cart` et `decision-trees` concernent le partitionnement supervisé et ne doivent pas être réutilisés comme équivalents.
 
-**Notions à couvrir :** distance, similarité, standardisation, centroïde, k-means, inertie intra-classe, choix de k.
+**Notions à couvrir :** apprentissage non supervisé, partition, représentation des observations, distance euclidienne, mise à l'échelle, centroïde, fonction objectif (somme des carrés intra-cluster), affectation, mise à jour, initialisation, convergence vers un optimum local, choix de k et validation.
+
+**Distinctions structurantes :** k-means n'apprend pas une cible et n'identifie pas des catégories vraies ; il construit une partition qui minimise une fonction objectif sous des choix de représentation, de distance et de k. Les numéros de clusters sont arbitraires. La qualité de l'optimisation ne démontre ni l'existence naturelle des groupes ni leur utilité métier.
 
 À compléter lors de la revue canonique :
 - **Prérequis à rappeler :** identifier ceux qui sont réellement indispensables et les expliquer brièvement dans l'article.
@@ -68,7 +70,11 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 4. Expérience, démonstration ou preuve
 
-**Dispositif proposé :** Exécuter quelques itérations de k-means sur un petit nuage et comparer deux initialisations ou deux mises à l'échelle.
+**Dispositif proposé :** effectuer à la main une itération d'affectation puis de mise à jour des centroïdes sur un petit jeu 1D, puis visualiser la partition dans un plan. Faire varier k ou l'échelle d'une variable pour montrer que le résultat dépend des choix de modélisation. Ne pas fabriquer un résultat de comparaison entre initialisations sans exécuter le calcul.
+
+**Exemple calculable proposé (données construites) :** observations unidimensionnelles \(x=(0,1,2,8,9,10)\), avec \(k=2\) et centres initiaux \(\mu_1=0\), \(\mu_2=8\). L'affectation la plus proche donne \(C_1=\{0,1,2\}\), \(C_2=\{8,9,10\}\). La mise à jour donne \(\mu_1=1\), \(\mu_2=9\). La somme des carrés intra-cluster vaut \((1+0+1)+(1+0+1)=4\). Cette partition est un exemple lisible, pas une preuve que les données possèdent deux catégories naturelles.
+
+**Formalisation à expliciter :** \(J(C,\mu)=\sum_{j=1}^{k}\sum_{x_i\in C_j}\|x_i-\mu_j\|_2^2\). L'étape d'affectation minimise les distances pour des centres fixés ; l'étape de mise à jour minimise la somme des carrés pour des affectations fixées. Chaque étape ne fait pas augmenter l'objectif. Cela n'implique pas un optimum global : l'algorithme dépend de l'initialisation.
 
 **Matériel à préparer :**
 - données ou paramètres explicitement documentés ;
@@ -80,7 +86,9 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 5. Angle distinctif — contribution de cette journée
 
-**Piège central à désamorcer :** Un algorithme produit toujours des groupes même si aucune structure naturelle n'existe ; un cluster n'est pas automatiquement une catégorie réelle.
+**Piège central à désamorcer :** un algorithme produit toujours une partition, même si les données ne contiennent pas de groupes séparés ; un cluster n'est pas automatiquement une catégorie réelle.
+
+**Limites à rendre explicites :** k-means suppose une représentation vectorielle et optimise une dispersion quadratique euclidienne autour de moyennes ; il est sensible aux échelles, aux valeurs aberrantes et à l'initialisation. Il représente mal des groupes non convexes, de densités ou de tailles très différentes. Le choix de k n'est pas donné par l'algorithme. Une silhouette ou une inertie plus faible ne suffit pas à valider une interprétation métier ; comparer plusieurs initialisations, examiner la stabilité, la géométrie et l'utilité externe.
 
 **Question éditoriale à résoudre avant rédaction :**
 1. Comment les ressources de référence expliquent-elles généralement le sujet ?
@@ -97,17 +105,9 @@ Segmentation exploratoire, regroupement de mesures, profils et corpus non étiqu
 
 Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
 
-## 7. Vérification des acquis
+## 7. Vérification des acquis — atelier séparé
 
-**Activité proposée :** Calculer une affectation et un centroïde ; expliquer ce que le résultat ne permet pas d'affirmer.
-
-Prévoir 2 à 4 questions graduées :
-1. compréhension ou calcul direct ;
-2. prédiction de l'effet d'une modification ;
-3. transfert à un autre contexte ;
-4. éventuellement, identification d'une hypothèse insuffisante.
-
-La correction doit détailler le raisonnement, les conventions et les endroits où une hypothèse intervient.
+L'article du calendrier ne contient pas d'exercices. Un atelier distinct pourra faire calculer une affectation, mettre à jour les centroïdes, comparer deux choix de k ou deux échelles, puis interpréter une mesure interne sans la confondre avec une validation métier. La correction doit détailler le raisonnement et les hypothèses.
 
 ## 8. Connexions
 
@@ -115,11 +115,16 @@ J03 (distributions), J04 (covariance), J13 (partitions supervisées).
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
-## 9. Sources à vérifier
+## 9. Sources identifiées — ingestion en attente
 
-Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning* ; vérifier le chapitre et les limites de k-means.
+Quatre notes de sources ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593). Elles ne sont pas encore ingérées ni canoniques.
 
-Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
+- **Jain (2010), « Data clustering: 50 years beyond K-means »**, *Pattern Recognition Letters*, 31(8), 651–666, DOI [10.1016/j.patrec.2009.09.011](https://doi.org/10.1016/j.patrec.2009.09.011). Revue de cadrage sur les hypothèses des méthodes, la représentation, la similarité et la validation.
+- **Lloyd (1982), « Least squares quantization in PCM »**, *IEEE Transactions on Information Theory*, 28(2), 129–137, DOI [10.1109/TIT.1982.1056489](https://doi.org/10.1109/TIT.1982.1056489). Référence algorithmique pour l'alternance affectation/mise à jour et l'objectif quadratique.
+- **Arthur & Vassilvitskii (2007), « k-means++: The advantages of careful seeding »**, SODA 2007, SODA 2007, pp. 1027–1035 ([notice bibliographique Google Research](https://research.google/pubs/k-means-the-advantages-of-careful-seeding/), [PDF auteur](https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf)). Pas de DOI répertorié dans DBLP ; ne pas utiliser l'identifiant 10.5555 comme DOI. Référence sur l'initialisation ; sa garantie ne doit pas être présentée comme une garantie d'optimum global.
+- **Documentation scikit-learn — Clustering**, [guide utilisateur](https://scikit-learn.org/stable/modules/clustering.html), consulté le 9 décembre 2026. Référence d'implémentation et de comparaison des méthodes ; ne remplace pas les sources théoriques.
+
+Les sources ne justifient pas de présenter k-means comme une méthode universelle. Les mesures internes évaluent une géométrie définie, pas la réalité ni l'utilité intrinsèque des groupes.
 
 ## 10. Plan d'article pressenti
 
@@ -130,8 +135,7 @@ Pour chaque référence retenue, relever l'édition/version, le chapitre ou pass
 5. Exemple calculé, expérience ou démonstration.
 6. Limite ou contre-exemple.
 7. Application à une situation de Data Science.
-8. Questions et correction raisonnée.
-9. Synthèse et références.
+8. Synthèse et références.
 
 Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
 
@@ -142,6 +146,6 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
 - [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
 - [ ] Le transfert change effectivement une pratique ou une interprétation.
-- [ ] La correction des exercices teste l'objectif annoncé.
+- [ ] L'atelier séparé, s'il est créé, teste l'objectif annoncé sans interrompre le récit.
 - [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
