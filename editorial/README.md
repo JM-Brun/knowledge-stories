@@ -1,6 +1,6 @@
 # Editorial — index et statut documentaire
 
-Dernière revue de l'inventaire : 2026-12-02.
+Dernière revue de l'inventaire : 2026-12-09.
 
 Ce répertoire contient à la fois les règles éditoriales, les contrats techniques de publication, les dossiers de production et les traces d'audits. Ces objets n'ont pas le même cycle de vie. Cet index indique leur rôle et évite de traiter toute note ancienne comme une règle encore applicable.
 
