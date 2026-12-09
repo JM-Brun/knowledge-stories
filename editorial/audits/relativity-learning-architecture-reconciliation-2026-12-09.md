@@ -481,3 +481,19 @@ L'ordre éditorial est désormais représenté dans la liste : **entrée → fon
 La PR ajoute des assertions de régression couvrant l'ordre, les prérequis et les transitions. Elle reste en brouillon : la validation CLI du package et l'exécution ciblée des tests n'ont pas encore été réalisées. Les workflows de PR sont conditionnés à l'état « prêt pour revue » ; le brouillon évite donc de consommer les crédits CI avant la validation locale.
 
 **Limite restante :** le schéma ne formalise pas encore un champ d'ordre de navigation distinct. La convention de liste est explicite et testée pour ce package, mais ne constitue pas un contrat générique pour un futur moteur de rendu. Si Wiki Knowledge doit ultérieurement piloter directement une navigation publique, il faudra alors concevoir une évolution de schéma versionnée plutôt que détourner les prérequis ou les arêtes.
+
+
+## 13.11 Addendum — synchronisation effective du blueprint des jumeaux
+
+Le blueprint `editorial/blueprints/twin-paradox.md` a été mis à jour sur cette branche. La correction ne se limite pas à une note finale : les sections de parcours, la carte de progression et l'ordre du squelette détaillé ont été alignés.
+
+- Le parcours essentiel est désormais **entrée → fondations → temps propre → simultanéité → asymétrie**.
+- La composition relativiste des vitesses reste une préparation facultative placée avant le noyau dans l'ordre de catalogue, et non un prérequis scientifique supplémentaire.
+- Les modules temps propre et simultanéité dépendent séparément des fondations ; l'asymétrie dépend des deux.
+- Le texte détaillé du temps propre précède maintenant celui de la simultanéité ; leurs transitions et critères de sortie ont été révisés.
+- Les branches Doppler, trois voyageurs, Schwarzschild et Mach restent facultatives ou connexes.
+- L'article de fondations demeure à produire : aucun article publié n'est présenté comme couvrant déjà l'ensemble des postulats, de la synchronisation et de la dérivation de Lorentz.
+
+La section 11 du blueprint explicite les dépendances scientifiques et les distingue de l'ordre éditorial. Elle prévaut sur l'ordre ancien des sections historiques et rend les arbitrages traçables. Les articles publiés n'ont pas été modifiés.
+
+Cette synchronisation documentaire ne constitue ni une validation scientifique finale ni une validation de rendu. La PR Wiki #566 reste ouverte en brouillon ; ses tests n'ont pas été exécutés localement à ce stade.
