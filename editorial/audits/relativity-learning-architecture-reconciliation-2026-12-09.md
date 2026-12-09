@@ -476,7 +476,7 @@ Elle propose les dépendances suivantes :
 | Orbites de Schwarzschild | Temps propre |
 | Principe de Mach | Asymétrie + temps propre |
 
-L'ordre éditorial est désormais représenté dans la liste : **entrée → fondations → composition des vitesses (préparation facultative) → temps propre → simultanéité → asymétrie → Doppler → trois voyageurs**, puis les approfondissements Schwarzschild et Mach. Cela reprend l'ordre de la série publique, tout en insérant les fondations nécessaires avant les démonstrations. Les transitions essentielles suivent `foundations → proper-time → simultaneity → asymmetry`. La dépendance scientifique de l'asymétrie envers les deux modules est exprimée séparément dans `prerequisites`.
+L'ordre du graphe lié est désormais représenté dans la liste : **entrée autonome → fondations → application facultative de composition des vitesses (rattachée aux fondations) → temps propre → simultanéité → asymétrie → Doppler → trois voyageurs**, puis les approfondissements Schwarzschild et Mach. La composition n'est pas un prérequis du temps propre et n'est pas destinée à rester un module interne de la série des jumeaux ; son nœud reste dans ce graphe transversal faute de champ de propriété de parcours dans le schéma. Les transitions essentielles suivent `foundations → proper-time → simultaneity → asymmetry`. La dépendance scientifique de l'asymétrie envers les deux modules est exprimée séparément dans `prerequisites`.
 
 La PR ajoute des assertions de régression couvrant l'ordre, les prérequis et les transitions. Elle reste en brouillon : la validation CLI du package et l'exécution ciblée des tests n'ont pas encore été réalisées. Les workflows de PR sont conditionnés à l'état « prêt pour revue » ; le brouillon évite donc de consommer les crédits CI avant la validation locale.
 
@@ -488,10 +488,10 @@ La PR ajoute des assertions de régression couvrant l'ordre, les prérequis et l
 Le blueprint `editorial/blueprints/twin-paradox.md` a été mis à jour sur cette branche. La correction ne se limite pas à une note finale : les sections de parcours, la carte de progression et l'ordre du squelette détaillé ont été alignés.
 
 - Le parcours essentiel est désormais **entrée → fondations → temps propre → simultanéité → asymétrie**.
-- La composition relativiste des vitesses reste une préparation facultative placée avant le noyau dans l'ordre de catalogue, et non un prérequis scientifique supplémentaire.
+- La composition relativiste des vitesses est désormais attribuée au parcours de fondations, comme application secondaire de l'article 2 ; elle n'est pas un prérequis du temps propre ni une branche de la série des jumeaux. Le catalogue public actuel la conserve encore provisoirement dans la série des jumeaux ; le transfert de métadonnées et de navigation reste à effectuer après validation R0.
 - Les modules temps propre et simultanéité dépendent séparément des fondations ; l'asymétrie dépend des deux.
 - Le texte détaillé du temps propre précède maintenant celui de la simultanéité ; leurs transitions et critères de sortie ont été révisés.
-- Les branches Doppler, trois voyageurs, Schwarzschild et Mach restent facultatives ou connexes.
+- Les branches Doppler, trois voyageurs, Schwarzschild et Mach restent facultatives ou connexes. Le contenu de composition des vitesses est destiné à être récupéré dans l'article 2 des fondations, sans duplication ; son déplacement effectif n'est pas effectué dans cette PR.
 - L'article de fondations demeure à produire : aucun article publié n'est présenté comme couvrant déjà l'ensemble des postulats, de la synchronisation et de la dérivation de Lorentz.
 
 La section 11 du blueprint explicite les dépendances scientifiques et les distingue de l'ordre éditorial. Elle prévaut sur l'ordre ancien des sections historiques et rend les arbitrages traçables. Les articles publiés n'ont pas été modifiés.
