@@ -3,145 +3,132 @@ title: "Le test doit ressembler au futur"
 day: 15
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "12–18 min"
-canonicalConcept: "Validation expérimentale et fuites de données (`validation-experimentale-et-fuites-de-donnees`, CONCEPT-003) — même page canonique que J16"
+readingTimeTarget: "10–15 min"
+canonicalConcept: "experimental-validation-and-data-leakage"
 ---
 
 # Squelette éditorial — calendrier 2026
 
-Ce document est un **dossier de conception évolutif**, pas un article destiné à être publié tel quel. Il sera progressivement enrichi, puis converti en article autonome dans `calendar/days/jour-XX.qmd`. Le récit et les concepts doivent avancer ensemble : l'histoire ouvre une enquête, l'explication construit une connaissance réutilisable.
+Ce document est un dossier de conception, pas un article publiable. Il sera converti en article autonome dans `calendar/days/jour-15.qmd` après validation éditoriale. Le concept canonique et ses sources restent dans Wiki Knowledge ; ce squelette en définit la transposition pédagogique.
 
 ## Contrat de rédaction
 
-- Cible : 7 à 20 minutes de lecture réelle ; enrichir par un raisonnement ou fusionner si le noyau reste inférieur à 7 minutes, hiérarchiser ou scinder au-delà de 20 minutes sans perte d'information.
-- Le concept canonique est la source de vérité ; ne pas recopier sa page. Les liens internes ci-dessous sont des repères de travail, jamais une dépendance du futur article public.
-- Knowledge Stories reste généraliste. Les exemples principaux sont non-LLM ; tokenisation, embeddings, attention/QKV, Transformers et génération autorégressive restent dans LLM Lab.
-- Ne pas inventer de source, de chiffre, de statut de concept ou de résultat. Les références listées sont des pistes à vérifier avant rédaction.
-- La progression du calendrier est éditoriale : les connexions ne sont pas automatiquement des prérequis.
-- Chaque article doit rester autonome et expliquer les hypothèses, notations, unités, limites et implications pratiques.
+- Cible : 10–15 minutes ; plage acceptable : 7–20 minutes, sans remplissage.
+- L'article doit être autonome : définir les notions, expliciter les hypothèses et distinguer estimation, sélection et décision.
+- Knowledge Stories reste généraliste : les exemples principaux ne portent pas sur les LLM.
+- Ne pas inventer de résultats. Toute valeur numérique de démonstration devra être explicitement synthétique ou issue d'une expérience reproductible.
+- Les exercices et leur correction détaillée seront placés dans une page d'atelier dédiée, pas dans le récit du calendrier.
+- Les connexions avec d'autres journées sont des prolongements, pas des prérequis cachés.
 
-## État
+## État documentaire
 
-- [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
-- [ ] Sources primaires et références vérifiées.
-- [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
-- [ ] Angle distinctif et contribution pédagogique formulés.
-- [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
+- Concept canonique : `experimental-validation-and-data-leakage`.
+- Page Wiki : `wiki/concepts/validation-experimentale-et-fuites-de-donnees.md`.
+- Statut Wiki : `active` (registre : `reviewed`).
+- Source explicitement référencée par la fiche : Cawley & Talbot (2010), sur le biais de sélection lors de l'évaluation après sélection de modèle.
+- Attention : le concept canonique couvre aussi les fuites de données. J15 n'en traite que le protocole de validation ; J16 prend en charge les mécanismes de fuite.
 
 ---
 
 # Jour 15 — Le test doit ressembler au futur
 
-## 1. Promesse et question
+## 1. Promesse et question directrice
 
-**Question directrice :** Quel protocole d'évaluation simule correctement les données que le modèle rencontrera après son déploiement ?
+**Question :** quelle expérience permet d'estimer la performance d'un modèle dans les conditions où il sera réellement utilisé ?
 
-**Objectif observable :** Choisir un protocole en fonction de l'unité indépendante et du scénario réel de prédiction.
+**Objectif observable :** à partir d'un scénario de déploiement, identifier la population cible et l'unité indépendante, puis justifier le protocole de séparation des données et le rôle du test final.
 
-**Durée cible :** 12–18 minutes.
+**Thèse :** un score n'a de sens qu'au regard de la population et du processus de production des observations que le protocole prétend représenter. Le split aléatoire n'est ni une règle universelle ni une faute en soi.
 
-À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
+## 2. Situation d'entrée
 
-## 2. Situation d'entrée et fil narratif
+Un modèle médical est entraîné sur plusieurs mesures par patient. On répartit les lignes au hasard entre train et test. Le score est élevé. Mais si des mesures du même patient se retrouvent des deux côtés, le test répond-il à la question « prédire pour un nouveau patient » ou à une question plus facile : « prédire une nouvelle mesure d'un patient déjà connu » ?
 
-**Scène d'ouverture :** Un modèle doit prédire de nouveaux patients ou des événements futurs. Un split aléatoire peut-il mettre des observations presque jumelles des deux côtés ?
+Faire émerger le point décisif : avant de choisir une méthode de split, il faut définir ce que signifie « nouvelle observation » dans le contexte d'usage.
 
-**Tension à maintenir :** faire évoluer une question concrète vers une explication conceptuelle. Ne pas commencer par une définition encyclopédique. Le récit doit apporter une situation, une décision ou une surprise ; il ne remplace pas l'explication.
+## 3. Construire le protocole à partir de la cible
 
-**Déroulé narratif provisoire :** Formuler la généralisation visée ; identifier dépendances et groupes ; choisir le split ; estimer la performance ; expliquer ce que le score autorise à conclure.
+Progression explicative :
 
-**Question de relance :** quelle observation ou quel calcul pourrait faire changer l'intuition initiale du lecteur ?
+1. **Population cible et estimand.** Préciser à qui ou à quoi les prédictions doivent s'appliquer : nouveaux individus, nouvelles périodes, nouveaux sites, ou nouvelles observations d'entités déjà connues.
+2. **Unité indépendante.** Repérer les dépendances entre lignes : patient, client, station, document, site ou série.
+3. **Protocole de séparation.** Choisir le split qui reproduit la situation visée, plutôt qu'appliquer mécaniquement un split aléatoire.
+4. **Rôle des partitions.** Distinguer train (ajustement), validation (choix pendant le développement) et test indépendant (estimation finale après gel des décisions).
+5. **Incertitude et limites.** Un score reste une estimation dépendante de l'échantillon, de la métrique et du protocole ; il ne garantit pas les performances sous tout changement de distribution.
 
-## 3. Carte de couverture conceptuelle
+Présenter les principaux cas dans un tableau compact :
 
-**Concept pivot :** Validation expérimentale et fuites de données (`validation-experimentale-et-fuites-de-donnees`, CONCEPT-003) — même page canonique que J16.
+| Situation visée | Protocole à envisager | Question à vérifier |
+|---|---|---|
+| Nouvelles observations indépendantes et échangeables | Split aléatoire, stratifié si utile | L'échangeabilité est-elle plausible ? |
+| Nouveaux patients ou clients | Séparation par groupe | Une entité apparaît-elle dans plusieurs partitions ? |
+| Périodes futures | Séparation chronologique ou origine glissante | Les variables sont-elles disponibles à la date de prédiction ? |
+| Nouveaux sites | Site(s) tenu(s) à l'écart | Le test représente-t-il les sites de déploiement ? |
+| Nouvelles observations d'entités déjà connues | Split respectant le scénario longitudinal | Le protocole autorise-t-il légitimement l'historique de l'entité ? |
 
-**Notions à couvrir :** train/validation/test, split aléatoire, groupé, temporel, validation croisée, unité indépendante, distribution cible.
+La règle à retenir : le protocole découle de la cible de généralisation. Un split groupé n'est pas automatiquement meilleur ; il est pertinent lorsque le déploiement concerne de nouveaux groupes.
 
-À compléter lors de la revue canonique :
-- **Prérequis à rappeler :** identifier ceux qui sont réellement indispensables et les expliquer brièvement dans l'article.
-- **Distinctions à rendre explicites :** préciser les confusions voisines qui changeraient le raisonnement.
-- **Approfondissements à signaler seulement :** éviter de transformer l'article en chapitre encyclopédique.
-- **Statut de la connaissance :** vérifier le contenu et le statut du concept dans Wiki Knowledge ; un concept draft n'est pas une référence validée.
+## 4. Train, validation, test : des rôles distincts
 
-Le futur article devra définir chaque notion centrale, expliquer son mécanisme, préciser ses hypothèses et limites, puis la faire travailler dans un exemple. Il ne doit pas simplement énumérer les concepts.
+Expliquer sans les présenter comme trois phases strictement successives :
 
-## 4. Expérience, démonstration ou preuve
+- **Train :** ajuste les paramètres du modèle et les transformateurs appris (imputation, normalisation, sélection de variables, etc.).
+- **Validation :** guide les choix de modèle, d'hyperparamètres, de seuil ou de checkpoint. Comme elle influence les décisions, son score ne constitue pas une estimation finale indépendante.
+- **Test :** reste à l'écart de ces décisions et n'est consulté qu'après gel du protocole. Si son résultat conduit à modifier le modèle, le seuil ou la méthode, il a joué un rôle de validation ; une nouvelle évaluation indépendante est alors nécessaire.
 
-**Dispositif proposé :** Comparer split aléatoire et split groupé sur des observations répétées par individu ; visualiser l'écart de score.
+La validation croisée peut remplacer un split unique pour la sélection, mais elle ne garantit pas à elle seule l'absence de fuite ni une estimation non biaisée après sélection. Si l'on veut estimer la procédure complète de sélection, une validation croisée imbriquée peut être appropriée : boucle interne pour choisir, boucle externe pour évaluer. Les contraintes de groupes et de temps doivent être respectées dans les deux boucles.
 
-**Matériel à préparer :**
-- données ou paramètres explicitement documentés ;
-- calculs reproductibles et vérifiés indépendamment ;
-- représentation visuelle seulement si elle rend un mécanisme ou un contraste plus intelligible ;
-- légende, unités, texte alternatif et équivalent textuel pour toute figure.
+## 5. Démonstration pédagogique
 
-**Résultat attendu :** à préciser après exécution. Ne pas annoncer un résultat avant de l'avoir calculé ou observé.
+**Dispositif principal :** représenter un jeu de données longitudinal où chaque patient fournit plusieurs lignes. Comparer visuellement deux partitions :
 
-## 5. Angle distinctif — contribution de cette journée
+- split par ligne : certaines identités traversent la frontière train/test ;
+- split par patient : chaque patient appartient à une seule partition.
 
-**Piège central à désamorcer :** Le split aléatoire n'est pas universel ; le jeu de test ne doit pas servir au réglage répété.
+Ne pas fabriquer de gain de score. La démonstration doit d'abord établir ce que chaque protocole mesure et pourquoi les deux scores, s'ils sont calculés, ne répondent pas à la même question. Si une expérience chiffrée est ajoutée, publier le générateur des données, la graine, les tailles d'échantillon, la métrique et les incertitudes ; présenter les résultats comme illustratifs, pas comme une loi générale.
 
-**Question éditoriale à résoudre avant rédaction :**
-1. Comment les ressources de référence expliquent-elles généralement le sujet ?
-2. Quelle hypothèse implicite, confusion, limite ou conséquence reste peu visible ?
-3. Qu'apporte précisément cette enquête au lecteur ?
-4. Quel exemple ou dispositif lui permet de découvrir cet apport ?
-5. Quelle question de transfert permet de vérifier qu'il l'a compris ?
+**Point de contrôle :** si l'objectif de déploiement est de prédire de nouvelles mesures chez des patients déjà connus, un split par patient peut être trop strict et ne pas estimer la bonne cible. Faire verbaliser cette nuance pour éviter le slogan « toujours grouper ».
 
-L'apport peut être une reconstruction pédagogique, une démonstration, un contre-exemple ou une connexion rigoureuse. Ne pas fabriquer une originalité scientifique.
+## 6. Distinguer J15 de J16
 
-## 6. Transfert vers la pratique
+- **J15 — validité du protocole :** le jeu d'évaluation représente-t-il le futur visé ? L'unité de séparation, l'ordre temporel et le rôle des partitions sont-ils cohérents ?
+- **J16 — fuites de données :** une information indisponible au moment de la prédiction traverse-t-elle le pipeline, par prétraitement, variable postérieure, doublon ou autre mécanisme ?
 
-Données longitudinales, séries temporelles, événements répétés et déploiement.
+Les deux sujets se recoupent, mais ne sont pas interchangeables. Un split mal choisi peut créer une fuite entre groupes ; inversement, un split adapté ne protège pas contre un prétraitement ajusté sur toutes les données.
 
-Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
+## 7. Transfert : prédire les dépassements sur des stations de mesure
 
-## 7. Vérification des acquis
+Plusieurs années de mesures sont disponibles pour plusieurs stations. Le modèle doit-il prévoir demain sur les stations déjà suivies, ou transférer à des stations jamais observées ?
 
-**Activité proposée :** Choisir un split pour trois scénarios et justifier l'unité de séparation.
+Faire comparer trois cibles : nouvelles dates sur stations connues ; nouvelles stations ; nouvelles stations à des dates futures. Montrer que le protocole doit changer avec la question, et qu'un split par ligne ne répond pas automatiquement à ces trois scénarios. Vérifier également que les variables explicatives sont disponibles au moment où la prévision est émise.
 
-Prévoir 2 à 4 questions graduées :
-1. compréhension ou calcul direct ;
-2. prédiction de l'effet d'une modification ;
-3. transfert à un autre contexte ;
-4. éventuellement, identification d'une hypothèse insuffisante.
+## 8. Limites et précautions
 
-La correction doit détailler le raisonnement, les conventions et les endroits où une hypothèse intervient.
+- Un test représentatif aujourd'hui peut devenir moins pertinent si la population ou le processus de collecte change.
+- Un hold-out de site ou de groupe peut avoir une forte incertitude si le nombre de groupes est faible.
+- Une validation croisée ne corrige pas une mauvaise définition de la cible ni un pipeline qui fuit.
+- Le score dépend de la métrique choisie ; le protocole valide ne rend pas cette métrique pertinente par magie.
+- Le test final n'est pas une ressource à consulter jusqu'à obtenir un résultat satisfaisant.
 
-## 8. Connexions
+## 9. Vérification des acquis — atelier séparé
 
-J12 (généralisation), J16 (fuite), J19 (incertitude de comparaison), J23 (chronologie).
+Créer une page d'atelier associée, hors article du calendrier, avec trois scénarios à diagnostiquer : nouveaux patients, nouvelles périodes sur patients connus, nouveaux hôpitaux. Demander pour chacun la cible de généralisation, l'unité de séparation, le protocole et une limite. La correction doit justifier les choix et expliquer pourquoi « split aléatoire » ou « split groupé » ne sont pas des réponses universelles.
 
-Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
+## 10. Connexions et références
 
-## 9. Sources à vérifier
+**Connexions :** J12 (généralisation et variabilité), J16 (fuites de données), J19 (incertitude dans la comparaison), J23 (chronologie et séries temporelles).
 
-Documentation scikit-learn sur validation croisée et sources méthodologiques ; vérifier les cas d'usage.
+**Référence canonique :** Cawley, G. C. & Talbot, N. L. C. (2010), *On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation*, Journal of Machine Learning Research, 11, 2079–2107, https://www.jmlr.org/papers/v11/cawley10a.html. À mobiliser précisément pour expliquer pourquoi sélectionner la meilleure configuration sur des scores bruités rend l'évaluation optimiste.
 
-Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
-
-## 10. Plan d'article pressenti
-
-1. Question concrète et enjeu.
-2. Intuition construite à partir de la situation.
-3. Définitions et distinctions nécessaires.
-4. Mécanisme ou formalisation, avec notation explicitée.
-5. Exemple calculé, expérience ou démonstration.
-6. Limite ou contre-exemple.
-7. Application à une situation de Data Science.
-8. Questions et correction raisonnée.
-9. Synthèse et références.
-
-Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
+Avant rédaction, compléter les localisateurs de la documentation scikit-learn effectivement utilisée (version, section et affirmation soutenue). Ne pas laisser une mention générique de documentation en guise de référence.
 
 ## 11. Critères de passage à l'article
 
-- [ ] L'angle narratif est concret et ne masque pas la question scientifique.
-- [ ] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués.
-- [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
-- [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
-- [ ] Le transfert change effectivement une pratique ou une interprétation.
-- [ ] La correction des exercices teste l'objectif annoncé.
-- [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
-- [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
+- [ ] La cible de généralisation et l'unité indépendante sont définies avant le choix du split.
+- [ ] Le lecteur comprend quand un split aléatoire est raisonnable et quand il ne l'est pas.
+- [ ] Train, validation et test sont distingués par leur rôle dans la décision.
+- [ ] La démonstration ne confond pas différence de protocole et différence de performance.
+- [ ] La distinction avec J16 est nette, sans répéter son article.
+- [ ] Les affirmations méthodologiques ont des références localisées.
+- [ ] Les exercices sont dans une page d'atelier séparée.
+- [ ] Le texte final est autonome, accessible et tient en 10–15 minutes environ.
