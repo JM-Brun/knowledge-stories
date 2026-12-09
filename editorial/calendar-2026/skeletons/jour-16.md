@@ -51,11 +51,11 @@ Ne pas donner de score spectaculaire non calculé. La tension vient de l'incohé
 
 Introduire une chronologie simple :
 
-- (t_0) : instant où la prédiction doit être émise ;
-- (t_y) : période ou événement auquel se rapporte la cible ;
-- (t_x) : instant auquel une variable est observée, calculée ou mise à disposition.
+- \\(t_0\\) : instant où la prédiction doit être émise ;
+- \\(t_y\\) : période ou événement auquel se rapporte la cible ;
+- \\(t_x\\) : instant auquel une variable est observée, calculée ou mise à disposition.
 
-Une variable n'est utilisable que si sa valeur est disponible à (t_0), selon le processus réel de production. Une date de mesure antérieure ne suffit pas toujours : une variable peut être corrigée, agrégée ou publiée après coup.
+Une variable n'est utilisable que si sa valeur est disponible à \\(t_0\\), selon le processus réel de production. Une date de mesure antérieure ne suffit pas toujours : une variable peut être corrigée, agrégée ou publiée après coup.
 
 Distinguer soigneusement :
 - **temps de l'événement** : quand le fait s'est produit ;
@@ -82,11 +82,11 @@ Construire un exemple synthétique minimal et explicitement artificiel :
 - définir une cible binaire associée à un événement futur ;
 - définir une variable « statut final » qui n'est renseignée qu'après cet événement ;
 - montrer que cette variable révèle la cible dans le jeu historique ;
-- supprimer cette variable et reconstruire les caractéristiques disponibles à (t_0).
+- supprimer cette variable et reconstruire les caractéristiques disponibles à \\(t_0\\).
 
 Le point démontré n'est pas qu'un modèle réel obtiendra nécessairement un score parfait. C'est que l'évaluation avec une variable postérieure répond à une question impossible en production. Si un score est calculé, documenter le générateur, la graine, les effectifs, le modèle, la métrique et le protocole ; séparer le résultat construit de toute affirmation empirique.
 
-Ajouter un schéma de chronologie (variables disponibles avant (t_0), variables disponibles après (t_0), cible future). Le texte alternatif doit transmettre la même distinction.
+Ajouter un schéma de chronologie (variables disponibles avant \\(t_0\\), variables disponibles après \\(t_0\\), cible future). Le texte alternatif doit transmettre la même distinction.
 
 ## 6. Pourquoi le pipeline compte autant que le modèle
 
