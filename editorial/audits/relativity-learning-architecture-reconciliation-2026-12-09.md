@@ -476,7 +476,7 @@ Elle propose les dépendances suivantes :
 | Orbites de Schwarzschild | Temps propre |
 | Principe de Mach | Asymétrie + temps propre |
 
-L'ordre éditorial du noyau est désormais représenté dans la liste : **entrée → fondations → temps propre → simultanéité → asymétrie**. Les transitions essentielles suivent `foundations → proper-time → simultaneity → asymmetry`. La dépendance scientifique de l'asymétrie envers les deux modules est exprimée séparément dans `prerequisites`.
+L'ordre éditorial est désormais représenté dans la liste : **entrée → fondations → composition des vitesses (préparation facultative) → temps propre → simultanéité → asymétrie → Doppler → trois voyageurs**, puis les approfondissements Schwarzschild et Mach. Cela reprend l'ordre de la série publique, tout en insérant les fondations nécessaires avant les démonstrations. Les transitions essentielles suivent `foundations → proper-time → simultaneity → asymmetry`. La dépendance scientifique de l'asymétrie envers les deux modules est exprimée séparément dans `prerequisites`.
 
 La PR ajoute des assertions de régression couvrant l'ordre, les prérequis et les transitions. Elle reste en brouillon : la validation CLI du package et l'exécution ciblée des tests n'ont pas encore été réalisées. Les workflows de PR sont conditionnés à l'état « prêt pour revue » ; le brouillon évite donc de consommer les crédits CI avant la validation locale.
 
