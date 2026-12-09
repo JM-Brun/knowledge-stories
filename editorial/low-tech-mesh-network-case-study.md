@@ -34,7 +34,7 @@ Sources : [LoRa Alliance — LoRaWAN](https://lora-alliance.org/about-lorawan-ol
 |---|---|---|
 | Communication hors Internet | MeshFrance décrit des messages transmis par radio entre boîtiers et répéteurs ; le téléphone peut servir d'interface Bluetooth. | Tests indépendants en coupure réelle ; dépendances à l'installation, aux cartes et services en ligne. |
 | Architecture | MeshCore distingue notamment companions, repeaters et room servers ; les companions ne relaient pas les messages. | Version exacte des firmwares, rôle précis des room servers et changements récents. |
-| Routage | MeshCore utilise des relais et peut apprendre/utiliser des chemins ; sa FAQ mentionne une limite firmware de 64 sauts. | Comportement réel sous mobilité, pertes, collisions, congestion et changements de topologie. |
+| Routage | La FAQ officielle du dépôt MeshCore décrit un transfert sélectif vers la destination, et non la retransmission systématique de chaque paquet reçu. | Ne pas reprendre la limite de 64 sauts sans référence officielle versionnée ; mesurer le comportement sous mobilité, pertes, collisions, congestion et changements de topologie. |
 | Compatibilité | MeshCore et Meshtastic sont deux protocoles distincts et incompatibles entre eux. | Vérifier les versions et les possibilités de passer d'un firmware à l'autre sur chaque appareil. |
 | Portée | La hauteur, le relief, les antennes et la densité des relais comptent ; le nombre de sauts ne suffit pas à déduire une portée géographique. | Mesures reproductibles par environnement et taux de livraison, pas seulement distances record. |
 | Réglementation française | La bande 869,4–869,65 MHz autorise jusqu'à 500 mW PAR avec conditions d'accès au spectre ou limite de 10 % de temps d'occupation. | Vérifier le texte consolidé et la conformité de chaque configuration (puissance émetteur, pertes, gain d'antenne, duty cycle). |
@@ -137,3 +137,49 @@ Le simulateur doit signaler explicitement qu'il ne modélise pas la propagation 
 - [ ] Interroger les limites de l'autonomie : maintenance, gouvernance, sécurité, financement et dépendances.
 - [ ] Faire relire les parties radio/réglementation par une personne compétente.
 - [ ] Valider le StoryBlueprint avant rédaction.
+
+## Addendum d'audit documentaire — 9 décembre 2026
+
+Cet addendum remplace les indications évolutives plus anciennes lorsqu'elles divergent. Il photographie les sources publiques consultées le 9 décembre 2026 ; il ne constitue ni une expertise radio ni une mesure indépendante des performances.
+
+### Versions et rôles MeshCore
+
+- Le dépôt officiel [meshcore-dev/MeshCore — FAQ](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md) distingue les firmwares companion (BLE ou USB), repeater et room server. Le companion sert de client et ne relaie pas ; le repeater transfère les paquets MeshCore vers leur destination, sans retransmettre systématiquement chaque paquet entendu ; le room server conserve un historique et le restitue aux clients qui se reconnectent.
+- La FAQ précise qu'un room server peut aussi être configuré pour répéter (commande `set repeat on`), mais ne le recommande pas : les fonctions de répétition et d'administration sont plus complètes dans le firmware repeater. Il faut donc éviter de présenter les trois rôles comme des fonctions nécessairement exclusives au niveau de toutes les configurations.
+- Les releases officielles signalent les firmwares companion, repeater et room server **v1.19.0**, publiés le 3 décembre 2026 : [releases MeshCore](https://github.com/meshcore-dev/MeshCore/releases). La documentation secondaire consultée qui décrit la v1.18.0 est déjà dépassée. Toute affirmation de comportement doit être associée à une version et à un type de firmware.
+- La limite de 64 sauts mentionnée dans une version antérieure de ce dossier n'a pas été confirmée dans la documentation officielle actuelle consultée : elle est donc retirée des affirmations et reste à établir avant publication.
+
+### Comparaison du routage avec Meshtastic
+
+La documentation [Meshtastic — Mesh Broadcast Algorithm](https://meshtastic.org/docs/overview/mesh-algo/) décrit un mécanisme distinct : diffusion contrôlée (managed flooding) pour les broadcasts, avec décrément du hop limit et temporisation liée notamment au SNR ; depuis la version 2.6, les messages directs peuvent apprendre un next-hop et utiliser un routage plus ciblé, avec retour au flooding dans certains cas. La documentation décrit aussi CSMA/CA, les acquittements et des mécanismes de limitation du trafic lorsque le réseau grandit.
+
+Cela suffit à établir que les deux systèmes ne doivent pas être décrits comme utilisant « le même mesh LoRa ». En revanche, la comparaison détaillée doit rester bornée aux versions documentées : les paramètres, rôles et algorithmes évoluent. La compatibilité matérielle éventuelle ne signifie pas interopérabilité protocolaire.
+
+### Réglementation : confirmation et limite d'interprétation
+
+- La page ARCEP mise à jour le 9 juillet 2026 confirme que la bande 869,4–869,65 MHz relève d'un régime d'autorisation générale sous contraintes techniques, notamment une PAR inférieure ou égale à 0,5 W : [ARCEP — utilisation des fréquences sous autorisation générale](https://www.arcep.fr/la-regulation/grands-dossiers-reseaux-mobiles/les-reseaux-mobiles-professionnels-pmr/utilisation-des-frequences-sous-le-regime-dautorisation-generale.html).
+- Le tableau de la décision française n° 2021-1589 indique 500 mW PAR et la condition alternative : techniques d'accès au spectre et d'atténuation des interférences, ou coefficient d'utilisation limité à 10 % : [Légifrance — décision n° 2021-1589, annexe](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000044388422).
+- Le cadre européen consolidé par la décision d'exécution (UE) 2025/105 reprend 500 mW PAR et les exigences d'accès au spectre, avec possibilité d'un coefficient d'utilisation ≤ 10 % : [EUR-Lex — décision (UE) 2025/105](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32025D0105).
+
+**Conséquence éditoriale :** ne pas réduire la règle à « 500 mW et 10 % » comme si ces deux nombres constituaient toujours deux limites cumulatives universelles. La formulation doit exposer l'alternative réglementaire et renvoyer au texte applicable à la bande, à l'équipement et à la configuration. La PAR n'est pas la puissance conduite du module ; le bilan doit intégrer pertes et gain d'antenne. Une validation par une personne compétente en réglementation radio reste nécessaire.
+
+### Photographie communautaire MeshFrance
+
+La page [MeshFrance — carte des répéteurs](https://www.meshfrance.org/carte/) indique **1 237 répéteurs actifs dans 78 départements au 8 décembre 2026**, ainsi que 65 room servers et 22 companions visibles. Sa méthode est désormais explicitée : interrogation quotidienne de l'API publique de la carte officielle MeshCore ; un nœud est retenu si une annonce a été reçue par le serveur de la carte au cours des sept derniers jours ; l'historique de cette méthode commence le 7 décembre 2026.
+
+Pour les Pays de la Loire, la même photographie donne 137 répéteurs et 6 room servers ; pour la Loire-Atlantique, 82 répéteurs et 1 room server. Ces chiffres décrivent des annonces entendues par les stations d'écoute de la carte, pas un recensement exhaustif, une couverture radio continue, une capacité de livraison ou une disponibilité en crise. Les companions ne sont visibles que s'ils publient leur position. Les séries temporelles sont trop courtes pour déduire une tendance robuste.
+
+La différence avec d'autres cartes et relevés communautaires n'est pas une preuve de fraude ou d'erreur : les dates, observateurs, critères d'activité et méthodes diffèrent. Ne pas agréger ces chiffres ni comparer leurs évolutions sans harmoniser les définitions.
+
+### État des preuves et lacunes maintenues
+
+| Claim | État au 9 décembre 2026 | Conséquence |
+|---|---|---|
+| Rôles et fonctions de base MeshCore | Documentés par la FAQ officielle du dépôt ; firmware v1.19.0 publié. | Utilisable avec référence de version ; relecture du code et changelog encore utiles avant rédaction. |
+| Routage Meshtastic | Décrit dans la documentation officielle, notamment managed flooding et next-hop depuis v2.6. | Comparaison possible au niveau architectural ; ne pas extrapoler les performances. |
+| Chiffres MeshFrance | Méthode de comptage publiée et photographie datée. | Présenter comme activité observée par un réseau d'écoute, jamais comme couverture réelle. |
+| Réglementation 869,4–869,65 MHz | Source ARCEP récente, texte français et texte européen concordants sur le plafond PAR et les conditions d'accès. | Formulation exacte à faire relire ; vérifier la configuration radio concrète. |
+| Taux de livraison, latence, pertes et congestion en conditions réelles | Aucune campagne de mesure indépendante et reproductible n'a été établie dans les sources examinées. | Ne revendiquer aucune performance chiffrée ; définir un protocole de mesure ou laisser la question ouverte. |
+| Résilience lors d'une coupure réelle | Pas de preuve indépendante suffisante d'un service garanti. | Garder le réseau comme canal complémentaire expérimental/communautaire, pas comme infrastructure de secours certifiée. |
+
+**Décision de recherche :** le dossier peut maintenant décrire l'architecture logicielle, la différence de routage, la réglementation générale et la méthode de comptage communautaire avec des sources datées. Il ne peut pas encore conclure sur la couverture utile, la fiabilité, la résilience opérationnelle ou les performances terrain. Ces dernières exigent des mesures indépendantes ou doivent rester explicitement non établies.
