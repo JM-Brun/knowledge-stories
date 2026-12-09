@@ -3,30 +3,30 @@ title: "Quand 80 % veut-il vraiment dire 80 % ?"
 day: 18
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "11–17 min"
-canonicalConcept: "Même concept canonique que J17 : calibration probabiliste et métriques (CONCEPT-004)"
+readingTimeTarget: "10–15 min"
+canonicalConcept: "classification-metrics-and-probability-calibration"
 ---
 
 # Squelette éditorial — calendrier 2026
 
-Ce document est un **dossier de conception évolutif**, pas un article destiné à être publié tel quel. Il sera progressivement enrichi, puis converti en article autonome dans `calendar/days/jour-XX.qmd`. Le récit et les concepts doivent avancer ensemble : l'histoire ouvre une enquête, l'explication construit une connaissance réutilisable.
+Ce document est un dossier de conception, pas un article publiable. Il sera converti en article autonome dans `calendar/days/jour-18.qmd` après validation. La connaissance canonique, son statut et ses sources restent dans Wiki Knowledge.
 
-## Contrat de rédaction
+## Contrat éditorial
 
-- Cible : 7 à 20 minutes de lecture réelle ; enrichir par un raisonnement ou fusionner si le noyau reste inférieur à 7 minutes, hiérarchiser ou scinder au-delà de 20 minutes sans perte d'information.
-- Le concept canonique est la source de vérité ; ne pas recopier sa page. Les liens internes ci-dessous sont des repères de travail, jamais une dépendance du futur article public.
-- Knowledge Stories reste généraliste. Les exemples principaux sont non-LLM ; tokenisation, embeddings, attention/QKV, Transformers et génération autorégressive restent dans LLM Lab.
-- Ne pas inventer de source, de chiffre, de statut de concept ou de résultat. Les références listées sont des pistes à vérifier avant rédaction.
-- La progression du calendrier est éditoriale : les connexions ne sont pas automatiquement des prérequis.
-- Chaque article doit rester autonome et expliquer les hypothèses, notations, unités, limites et implications pratiques.
+- Cible : 10–15 minutes ; plage acceptable : 7–20 minutes sans remplissage.
+- J18 porte sur la **fiabilité des probabilités prédites** : calibration, diagramme de fiabilité, limites de l'estimation empirique et scores probabilistes.
+- J17 porte sur les métriques de classification à un seuil et le déséquilibre de classes. Ne pas répéter son développement sur la matrice de confusion.
+- Le récit principal reste sans exercices ; questions et corrections détaillées iront dans un atelier séparé.
+- Ne pas confondre calibration, discrimination, qualité globale des probabilités et utilité décisionnelle.
+- Tout résultat numérique doit être construit explicitement ou provenir d'une expérience reproductible.
 
-## État
+## État documentaire
 
-- [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
-- [ ] Sources primaires et références vérifiées.
-- [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
-- [ ] Angle distinctif et contribution pédagogique formulés.
-- [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
+- Concept canonique : `classification-metrics-and-probability-calibration`.
+- Page Wiki : `wiki/concepts/calibration-probabiliste-et-metriques.md`.
+- Statut de la fiche : `active`.
+- Source primaire déjà liée : Guo, Pleiss, Sun & Weinberger (2017), *On Calibration of Modern Neural Networks*, ICML.
+- La fiche canonique traite aussi du Brier score, de l'ECE, de la calibration par sous-groupes et des protocoles sans fuite. J18 doit sélectionner les notions nécessaires plutôt que reprendre toute la fiche.
 
 ---
 
@@ -34,114 +34,139 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 1. Promesse et question
 
-**Question directrice :** Parmi les prédictions annoncées à 80 %, environ 80 % des événements se produisent-ils ?
+**Question directrice :** parmi les cas auxquels un modèle attribue une probabilité de 80 %, observe-t-on effectivement l'événement dans environ 80 % des cas ?
 
-**Objectif observable :** Distinguer qualité du classement et qualité des probabilités ; interpréter un diagramme de fiabilité.
+**Objectif observable :** expliquer la calibration, construire et lire un diagramme de fiabilité, et distinguer ce qu'il permet d'établir de ce qu'il ne permet pas de conclure.
 
-**Durée cible :** 11–17 minutes.
+**Thèse :** une probabilité prédite n'est pas seulement un score de classement. Si elle doit être interprétée comme un risque ou une fréquence attendue, sa calibration compte ; mais une calibration correcte ne garantit ni un bon classement ni une bonne décision.
 
-À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
+## 2. Scène d'ouverture : deux échelles, un même classement
 
-## 2. Situation d'entrée et fil narratif
+Deux modèles classent les mêmes individus dans le même ordre. Le premier annonce des probabilités modérées ; le second des probabilités proches de 100 %. Le classement seul ne permet pas de savoir lequel décrit correctement la fréquence des événements.
 
-**Scène d'ouverture :** Deux modèles classent les mêmes cas dans le même ordre, mais l'un annonce 80 % là où l'autre annonce 99 %. Lequel exprime des probabilités fiables ?
+Construire l'intuition avec une transformation strictement croissante des scores : elle peut préserver l'ordre des observations tout en changeant leur échelle numérique. La discrimination par classement peut donc rester identique alors que la calibration change.
 
-**Tension à maintenir :** faire évoluer une question concrète vers une explication conceptuelle. Ne pas commencer par une définition encyclopédique. Le récit doit apporter une situation, une décision ou une surprise ; il ne remplace pas l'explication.
+Ne pas prétendre qu'une transformation donnée améliore ou dégrade toujours la calibration sans examiner les observations.
 
-**Déroulé narratif provisoire :** Regrouper les probabilités annoncées ; calculer fréquences observées ; tracer le diagramme ; interpréter les écarts ; examiner incertitude des bins.
+## 3. Définir la calibration
 
-**Question de relance :** quelle observation ou quel calcul pourrait faire changer l'intuition initiale du lecteur ?
+Pour un événement binaire (Y\in\{0,1\}) et une probabilité prédite (P\), la calibration parfaite signifie :
 
-## 3. Carte de couverture conceptuelle
+\[
+\Pr(Y=1\mid P=p)=p.
+\]
 
-**Concept pivot :** Même concept canonique que J17 : calibration probabiliste et métriques (CONCEPT-004).
+Interprétation : parmi les cas auxquels le modèle attribue une probabilité (p), la fréquence de l'événement devrait être (p), dans la population considérée.
 
-**Notions à couvrir :** calibration, discrimination, score de Brier, log-loss, diagramme de fiabilité, calibration conditionnelle.
+Distinguer :
+- **calibration marginale** : relation globale entre probabilités annoncées et fréquences observées ;
+- **calibration par sous-groupe** : même relation dans des groupes pertinents ;
+- **calibration conditionnelle** : relation conditionnée par des covariables ; notion plus exigeante, à signaler sans la développer complètement.
 
-À compléter lors de la revue canonique :
-- **Prérequis à rappeler :** identifier ceux qui sont réellement indispensables et les expliquer brièvement dans l'article.
-- **Distinctions à rendre explicites :** préciser les confusions voisines qui changeraient le raisonnement.
-- **Approfondissements à signaler seulement :** éviter de transformer l'article en chapitre encyclopédique.
-- **Statut de la connaissance :** vérifier le contenu et le statut du concept dans Wiki Knowledge ; un concept draft n'est pas une référence validée.
+En pratique, une probabilité exacte est rarement répétée un grand nombre de fois. On regroupe donc les prédictions en intervalles : le diagramme de fiabilité est une approximation empirique, dépendante des bins et de l'échantillon.
 
-Le futur article devra définir chaque notion centrale, expliquer son mécanisme, préciser ses hypothèses et limites, puis la faire travailler dans un exemple. Il ne doit pas simplement énumérer les concepts.
+## 4. Construire et lire un diagramme de fiabilité
 
-## 4. Expérience, démonstration ou preuve
+Pour chaque bin :
+1. calculer la probabilité moyenne prédite ;
+2. calculer la fréquence empirique des événements ;
+3. représenter la fréquence observée en fonction de la probabilité moyenne prédite ;
+4. comparer les points à la diagonale (y=x).
 
-**Dispositif proposé :** Construire un reliability diagram à partir de prédictions synthétiques et comparer deux modèles de discrimination proche.
+Interprétation :
+- point au-dessus de la diagonale : fréquence observée supérieure à la probabilité moyenne annoncée, donc sous-estimation du risque dans ce bin ;
+- point sous la diagonale : fréquence observée inférieure à la probabilité annoncée, donc surestimation du risque ;
+- proximité de la diagonale : accord empirique dans ce bin, sans preuve de calibration parfaite.
 
-**Matériel à préparer :**
-- données ou paramètres explicitement documentés ;
-- calculs reproductibles et vérifiés indépendamment ;
-- représentation visuelle seulement si elle rend un mécanisme ou un contraste plus intelligible ;
-- légende, unités, texte alternatif et équivalent textuel pour toute figure.
+**Exemple synthétique minimal :** sur 100 cas auxquels le modèle attribue chacun 0,80, 79 événements sont observés. La fréquence observée vaut 0,79 : l'écart empirique à la valeur annoncée est de 1 point de pourcentage. Ne pas conclure que le modèle est parfaitement calibré : l'échantillon est fini et l'incertitude sur la fréquence doit être prise en compte.
 
-**Résultat attendu :** à préciser après exécution. Ne pas annoncer un résultat avant de l'avoir calculé ou observé.
+Le futur visuel doit montrer les effectifs par bin ou une représentation de leur incertitude. Éviter les bins vides, trop petits ou très inégaux sans les signaler. Le choix du nombre de bins peut modifier l'apparence du diagramme.
 
-## 5. Angle distinctif — contribution de cette journée
+## 5. Calibration et discrimination répondent à deux questions différentes
 
-**Piège central à désamorcer :** Calibration globale ne garantit pas calibration par sous-groupe ; calibration parfaite ne garantit pas un bon classement.
+- **Discrimination / ranking :** les positifs reçoivent-ils en général des scores supérieurs aux négatifs ? ROC-AUC et AP répondent à des questions de classement, avec des propriétés différentes.
+- **Calibration :** les probabilités annoncées correspondent-elles aux fréquences observées ?
+- **Décision :** quelle action prendre à partir de ces prédictions, compte tenu des coûts et contraintes ? C'est le sujet de J24.
 
-**Question éditoriale à résoudre avant rédaction :**
-1. Comment les ressources de référence expliquent-elles généralement le sujet ?
-2. Quelle hypothèse implicite, confusion, limite ou conséquence reste peu visible ?
-3. Qu'apporte précisément cette enquête au lecteur ?
-4. Quel exemple ou dispositif lui permet de découvrir cet apport ?
-5. Quelle question de transfert permet de vérifier qu'il l'a compris ?
+Un modèle peut bien classer les observations tout en étant trop confiant. Inversement, un modèle qui prédit partout la prévalence peut être marginalement calibré tout en étant incapable de distinguer les individus. Cet exemple est essentiel pour montrer que calibration et discrimination ne se remplacent pas.
 
-L'apport peut être une reconstruction pédagogique, une démonstration, un contre-exemple ou une connexion rigoureuse. Ne pas fabriquer une originalité scientifique.
+Ne pas confondre une probabilité calibrée avec une probabilité individuellement « vraie » : la calibration est une propriété statistique de groupes de prédictions, pas une garantie sur chaque cas particulier.
 
-## 6. Transfert vers la pratique
+## 6. Les scores probabilistes : utiles, mais pas des mesures pures de calibration
 
-Seuils de décision, prévisions probabilistes et communication du risque.
+Présenter le Brier score pour le cas binaire :
 
-Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
+\[
+\mathrm{BS}=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)^2.
+\]
 
-## 7. Vérification des acquis
+Plus il est faible, meilleures sont les prédictions selon cette perte quadratique, sur la population et la cible évaluées. Mais le Brier score combine plusieurs aspects de la qualité probabiliste ; il ne mesure pas uniquement la calibration.
 
-**Activité proposée :** À partir d'un tableau de bins, diagnostiquer sur/sous-confiance et préciser ce que l'échantillon permet d'affirmer.
+Le log-loss pénalise fortement les probabilités qui attribuent une très faible probabilité à un événement observé. Il s'agit également d'un score probabiliste global, pas d'un diagnostic isolé de calibration.
 
-Prévoir 2 à 4 questions graduées :
-1. compréhension ou calcul direct ;
-2. prédiction de l'effet d'une modification ;
-3. transfert à un autre contexte ;
-4. éventuellement, identification d'une hypothèse insuffisante.
+L'ECE peut être présenté brièvement comme un résumé pondéré des écarts entre confiance moyenne et fréquence observée par bin. Sa valeur dépend du binning et de la convention ; elle peut masquer des écarts locaux et être instable avec peu d'observations. Ne pas en faire un seuil universel de qualité.
 
-La correction doit détailler le raisonnement, les conventions et les endroits où une hypothèse intervient.
+## 7. Calibration par sous-groupes et incertitude
 
-## 8. Connexions
+Une calibration globale correcte peut masquer des écarts importants entre groupes. Illustrer par deux sous-populations dont les erreurs de calibration se compensent dans l'ensemble.
 
-J05 (entropie), J17 (métriques), J19 (incertitude), J24 (décision).
+Préciser que :
+- les effectifs par groupe et par bin conditionnent la précision des fréquences estimées ;
+- multiplier les découpages augmente le risque de lire du bruit comme un signal ;
+- les groupes doivent être définis pour des raisons scientifiques ou opérationnelles explicites ;
+- une calibration mesurée sur un échantillon ne garantit pas sa stabilité après changement de population, de prévalence ou de processus de collecte.
 
-Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
+Le graphique doit donc présenter les effectifs et, si possible, des intervalles d'incertitude adaptés. Ne pas traiter les points d'un diagramme comme des mesures exactes.
 
-## 9. Sources à vérifier
+## 8. Peut-on corriger la calibration ?
 
-Références sur calibration probabiliste et scores propres ; vérifier la terminologie et les diagrammes.
+Présenter brièvement deux familles de méthodes :
+- **Platt scaling :** ajuster une transformation logistique des scores ;
+- **régression isotone :** apprendre une transformation monotone plus flexible.
 
-Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
+Le calibrateur est lui-même appris sur des données. Il doit être ajusté sur un jeu de calibration ou des prédictions out-of-fold construites sans entraîner le modèle de base sur les observations correspondantes. Le test final reste intact jusqu'à l'évaluation du système complet.
 
-## 10. Plan d'article pressenti
+La calibration peut se dégrader après un changement de distribution. Une correction post-hoc n'est ni permanente ni une garantie de validité en production. Le protocole sans fuite est à relier à J16, sans refaire son article.
 
-1. Question concrète et enjeu.
-2. Intuition construite à partir de la situation.
-3. Définitions et distinctions nécessaires.
-4. Mécanisme ou formalisation, avec notation explicitée.
-5. Exemple calculé, expérience ou démonstration.
-6. Limite ou contre-exemple.
-7. Application à une situation de Data Science.
-8. Questions et correction raisonnée.
-9. Synthèse et références.
+## 9. Transfert : communiquer un risque
 
-Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
+Prendre un cas principal de prévision d'un dépassement environnemental ou de risque médical. Une probabilité de 0,80 peut être comprise comme une fréquence attendue sur un ensemble de cas comparables ; expliquer pourquoi cette lecture exige une calibration dans la population d'usage.
 
-## 11. Critères de passage à l'article
+Distinguer la communication d'une probabilité et la décision d'agir. Une probabilité calibrée ne dit pas, à elle seule, quel seuil choisir ni si une intervention est justifiée.
 
-- [ ] L'angle narratif est concret et ne masque pas la question scientifique.
-- [ ] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués.
-- [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
-- [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
-- [ ] Le transfert change effectivement une pratique ou une interprétation.
-- [ ] La correction des exercices teste l'objectif annoncé.
-- [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
-- [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
+## 10. Distinguer J18 de J17, J19 et J24
+
+- **J17 :** mesurer les erreurs de classification et les compromis au seuil choisi.
+- **J18 :** vérifier si l'échelle probabiliste annoncée correspond aux fréquences observées.
+- **J19 :** quantifier l'incertitude d'une comparaison ou d'une différence de performance ; l'incertitude sur un diagramme de fiabilité en est une application locale.
+- **J24 :** transformer les prédictions en actions en tenant compte des coûts, bénéfices et contraintes.
+
+## 11. Vérification des acquis — atelier séparé
+
+Créer une page d'atelier hors article avec un petit tableau de bins : effectif, probabilité moyenne et fréquence observée. Demander d'identifier sur/sous-estimation, de calculer un Brier score simple et d'expliquer pourquoi un diagramme proche de la diagonale ne prouve pas une calibration parfaite. Ajouter un cas où la calibration globale masque un écart entre deux sous-groupes.
+
+## 12. Sources et traçabilité
+
+**Source primaire déjà liée dans Wiki Knowledge :** Guo, C., Pleiss, G., Sun, Y. & Weinberger, K. Q. (2017), *On Calibration of Modern Neural Networks*, ICML 2017, https://proceedings.mlr.press/v70/guo17a.html. À mobiliser pour les méthodes de calibration et l'analyse des réseaux neuronaux ; ne pas lui attribuer toutes les affirmations générales sur les scores probabilistes.
+
+**Références à vérifier et localiser avant rédaction :**
+- Brier (1950), *Verification of Forecasts Expressed in Terms of Probability*, pour le score de Brier ;
+- Gneiting & Raftery (2007), *Strictly Proper Scoring Rules, Prediction, and Estimation*, pour les propriétés des scores probabilistes ;
+- documentation scikit-learn, *Probability calibration*, pour les diagrammes de fiabilité, Platt scaling et régression isotone.
+
+Pour chaque source, relever l'édition/version, le passage précis et les affirmations soutenues. Les références à rechercher ne doivent pas être présentées comme déjà ingérées ou validées.
+
+## 13. Critères de passage à l'article
+
+- [ ] La définition mathématique de la calibration est exacte et interprétée sans promesse individuelle.
+- [ ] Le diagramme de fiabilité, ses axes et la diagonale sont explicités.
+- [ ] L'exemple numérique est vérifié et sa taille d'échantillon est visible.
+- [ ] Les limites dues au binning et à l'incertitude d'échantillonnage sont montrées.
+- [ ] Calibration, discrimination et décision sont distinguées.
+- [ ] Brier score, log-loss et ECE ne sont pas présentés comme des mesures pures et interchangeables de calibration.
+- [ ] La calibration par sous-groupes est expliquée sans multiplier les analyses opportunistes.
+- [ ] Les méthodes de recalibration respectent une séparation sans fuite.
+- [ ] Les frontières avec J17, J19 et J24 sont nettes.
+- [ ] Les sources sont vérifiées et localisées dans Wiki Knowledge.
+- [ ] Les exercices sont dans un atelier séparé.
+- [ ] L'article est autonome, accessible et tient en 10–15 minutes environ.
