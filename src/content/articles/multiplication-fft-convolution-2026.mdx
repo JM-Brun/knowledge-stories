@@ -46,6 +46,8 @@ relatedArticles: ["multiplication-rapide-et-preuves-2026", "frontiere-theorique-
 
 Cette étape suit [Karatsuba](/knowledge-stories/atelier/karatsuba-multiplication/), [l’analyse de sa complexité](/knowledge-stories/atelier/complexite-multiplication-karatsuba/) et [l’évaluation-interpolation de Toom–Cook](/knowledge-stories/atelier/multiplication-rapide-et-preuves-2026/). Elle explique comment la FFT intervient, pourquoi il faut éviter la convolution circulaire et comment obtenir une multiplication entière exacte.
 
+**Question directrice :** comment la transformée de Fourier convertit-elle une convolution en produits terme à terme, et sous quelles conditions cette accélération fournit-elle une multiplication entière exacte ? **Public visé :** lecteurs ayant suivi les étapes Karatsuba et Toom–Cook, ou maîtrisant déjà les polynômes, les sommes finies et les opérations modulo un entier. Les notions de DFT, de racines de l’unité et de convolution sont introduites dans l’article ; la démonstration de la FFT et la construction de Schönhage–Strassen demandent une attention plus soutenue.
+
 import FFTConvolutionExplorer from "../../components/FFTConvolutionExplorer.astro";
 import SchonhageStrassenExplorer from "../../components/SchonhageStrassenExplorer.astro";
 import FFTButterflyDiagram from "../../components/FFTButterflyDiagram.astro";
