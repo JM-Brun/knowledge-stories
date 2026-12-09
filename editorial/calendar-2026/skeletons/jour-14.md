@@ -3,8 +3,8 @@ title: "Corriger ses erreurs, arbre après arbre"
 day: 14
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "13–19 min"
-canonicalConcept: "Gradient Boosting (`gradient-boosting`, identifiant historique CONCEPT-027) — page canonique draft"
+readingTimeTarget: "10–15 min"
+canonicalConcept: "gradient-boosting — page canonique draft"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -38,7 +38,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Objectif observable :** Suivre une étape de boosting et expliquer ce que le nouvel apprenant ajoute au modèle courant.
 
-**Durée cible :** 13–19 minutes.
+**Durée cible :** 10–15 minutes.
 
 À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
 
@@ -54,9 +54,11 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** Gradient Boosting (`gradient-boosting`, identifiant historique CONCEPT-027) — page canonique draft.
+**Concept pivot :** Gradient Boosting (`gradient-boosting`) — page canonique draft. Le registre Wiki Knowledge confirme cet identifiant sémantique ; `CONCEPT-027` est un identifiant historique à ne plus utiliser. Les concepts enfants XGBoost, LightGBM et CatBoost sont des approfondissements, pas des prérequis.
 
-**Notions à couvrir :** ensemble additif, résidu, pseudo-résidu, fonction de perte, taux d'apprentissage, apprenant faible.
+**Notions centrales :** prédicteur additif, perte quadratique, résidu, arbre correcteur, taux d’apprentissage (shrinkage), dépendance séquentielle.
+
+**Notions à signaler sans les développer :** pseudo-résidus pour les pertes autres que quadratiques ; gradient fonctionnel ; variantes XGBoost/LightGBM/CatBoost.
 
 À compléter lors de la revue canonique :
 - **Prérequis à rappeler :** identifier ceux qui sont réellement indispensables et les expliquer brièvement dans l'article.
@@ -68,19 +70,77 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 4. Expérience, démonstration ou preuve
 
-**Dispositif proposé :** Calculer une prédiction initiale, les résidus puis l'effet d'un petit arbre correcteur sur quelques points.
+**Question expérimentale :** comment un arbre correcteur modifie-t-il le prédicteur courant, et pourquoi n'ajoute-t-on qu'une fraction de sa correction ?
 
-**Matériel à préparer :**
-- données ou paramètres explicitement documentés ;
-- calculs reproductibles et vérifiés indépendamment ;
-- représentation visuelle seulement si elle rend un mécanisme ou un contraste plus intelligible ;
-- légende, unités, texte alternatif et équivalent textuel pour toute figure.
+### Une étape numérique en régression quadratique
 
-**Résultat attendu :** à préciser après exécution. Ne pas annoncer un résultat avant de l'avoir calculé ou observé.
+Considérer quatre observations ordonnées selon une variable \(x\) :
+
+| \(x\) | \(y\) |
+|---:|---:|
+| 1 | 2 |
+| 2 | 4 |
+| 3 | 8 |
+| 4 | 10 |
+
+Avec la perte quadratique, le meilleur prédicteur constant initial est la moyenne :
+
+\[
+F_0(x)=\bar y=6.
+\]
+
+Les résidus initiaux \(r_i=y_i-F_0(x_i)\) valent \((-4,-2,2,4)\). Fixons un arbre de profondeur 1 qui sépare \(x\leq2.5\) et \(x>2.5\). Pour la perte quadratique, la correction optimale dans chaque feuille est la moyenne des résidus qui y arrivent :
+
+- feuille gauche : \((-4-2)/2=-3\) ;
+- feuille droite : \((2+4)/2=3\).
+
+L'arbre correcteur vaut donc \(h_1(x)=-3\) à gauche et \(+3\) à droite. Avec un taux d'apprentissage \(\eta=0.1\) et une amplitude \(\rho_1=1\) :
+
+\[
+F_1(x)=F_0(x)+\eta h_1(x)
+=
+\begin{cases}
+5.7 & x\leq2.5,\\
+6.3 & x>2.5.
+\end{cases}
+\]
+
+La somme des carrés des résidus passe, sur ces quatre observations, de \(40\) à \(29.16\). Ce calcul illustre une mise à jour sur l'échantillon d'entraînement ; il ne mesure pas la généralisation et ne constitue pas un réglage de modèle.
+
+### Formalisation minimale
+
+Après \(m\) étapes :
+
+\[
+F_m(x)=F_{m-1}(x)+\eta\,\rho_m h_m(x).
+\]
+
+Pour une perte différentiable \(\ell(y,F(x))\), la cible locale de l'apprenant à l'étape \(m\) est le pseudo-résidu :
+
+\[
+r_{im}=
+-\left.
+\frac{\partial \ell(y_i,F(x_i))}
+{\partial F(x_i)}
+\right|_{F=F_{m-1}}.
+\]
+
+Pour la perte \(\ell(y,F)=\tfrac12(y-F)^2\), cette quantité est le résidu \(y-F\). Pour la log-loss binaire exprimée en fonction du logit \(F\), elle vaut \(y-\sigma(F)\) : ce n'est pas l'erreur de classe après seuillage. Le récit principal doit développer le cas quadratique ; les autres pertes ne nécessitent qu'un contrepoint bref.
+
+### Ce que l'exemple établit — et ce qu'il n'établit pas
+
+- Chaque arbre dépend du prédicteur construit aux étapes précédentes : les apprenants ne sont pas indépendants.
+- Le taux \(\eta\) réduit l'amplitude de chaque mise à jour ; il interagit avec le nombre d'étapes et la complexité des arbres.
+- L'exemple montre une baisse de perte d'entraînement sur quatre points, pas une amélioration garantie sur de nouvelles données.
+- Le mécanisme général dépend de la fonction de perte ; « corriger les résidus » n'est qu'une intuition exacte dans le cas quadratique.
+
+### Visualisation utile
+
+Un schéma en trois temps : prédiction constante \(F_0\), résidus et arbre stump ajusté, prédiction mise à jour \(F_1\). Montrer les deux feuilles et le facteur \(\eta\). Ne pas ajouter de courbe de performance ou de comparaison de bibliothèques sans protocole expérimental distinct.
 
 ## 5. Angle distinctif — contribution de cette journée
 
-**Piège central à désamorcer :** Le boosting n'est pas une moyenne d'arbres indépendants ; l'interprétation par résidus dépend de la fonction de perte.
+**Piège central à désamorcer :** les résidus ordinaires ne sont les pseudo-résidus que pour la perte quadratique (à un facteur de convention près). Pour une autre perte, la correction est l’opposé du gradient par rapport au score courant. Le boosting n’est pas une moyenne d’arbres indépendants.
 
 **Question éditoriale à résoudre avant rédaction :**
 1. Comment les ressources de référence expliquent-elles généralement le sujet ?
@@ -117,7 +177,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources à vérifier
 
-Friedman (2001) sur greedy function approximation ; vérifier la référence primaire et les conventions.
+Friedman (2001), *Greedy Function Approximation: A Gradient Boosting Machine*, §§2–4 et Algorithmes 1–2 (direction du gradient négatif, apprenants contraints, résidus quadratiques) ; Friedman (2002), *Stochastic Gradient Boosting*, pour le sous-échantillonnage, seulement si cette extension est évoquée. Réutiliser les localisateurs déjà vérifiés dans la fiche Wiki Knowledge `gradient-boosting`. Pour les détails de l’API, consulter la documentation scikit-learn correspondant à la version retenue.
 
 Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
 
@@ -138,8 +198,8 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 ## 11. Critères de passage à l'article
 
 - [ ] L'angle narratif est concret et ne masque pas la question scientifique.
-- [ ] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués.
-- [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
+- [ ] L’identifiant canonique `gradient-boosting` et le statut `draft` sont vérifiés ; les variantes spécialisées ne sont pas présentées comme prérequis.
+- [ ] L’exemple à une étape est recalculé indépendamment ; la relation résidu / pseudo-résidu est qualifiée selon la perte.
 - [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
 - [ ] Le transfert change effectivement une pratique ou une interprétation.
 - [ ] La correction des exercices teste l'objectif annoncé.
