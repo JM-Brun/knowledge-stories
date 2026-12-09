@@ -165,22 +165,31 @@ Les quatre diffs ont été récupérés depuis GitHub et leurs fichiers/hunks in
 **Action restante :** comparer le texte ajouté par #97 avec les sections actuelles de simultanéité et d'asymétrie, puis décider explicitement quels éléments sont déjà couverts, lesquels sont spécifiques à Clara–Noé et lesquels méritent une archive de provenance. Ne pas recopier le scénario entier dans le récit principal.
 
 
-## 7. Comparaison ciblée de l'apport Clara–Noé de la PR #97 avec le contenu actuel
+## 7. Comparaison ciblée de l'apport Clara–Noé de la PR #97 et de sa reprise dans #100
 
-La comparaison du diff #97 avec l'article actuel d'entrée et l'article actuel d'asymétrie montre que la structure conceptuelle a été conservée, mais qu'un élément explicatif chiffré du legacy n'apparaît plus explicitement dans les passages actuels consultés.
+Les PR #97 et #100 sont toutes deux **fusionnées** (le 24 novembre 2026). La PR #100 reprend le scénario principal sous les noms Simon–Kara et conserve explicitement le raisonnement chiffré ajouté par #97.
 
-**Apports du diff #97 encore représentés dans le contenu actuel :**
+**Apports de #97 repris dans #100 :**
 - Clara/Simon conserve un seul référentiel inertiel pour toute l'histoire.
 - Noé/Kara utilise deux référentiels inertiels successifs, avec accélération propre au demi-tour.
 - Le passage de 1,8 à 8,2 ans est une réattribution de simultanéité, non un saut physique de l'horloge terrestre.
-- L'accélération de coordonnées et l'accélération propre sont distinguées ; le choix de coordonnées ne change pas la lecture d'un accéléromètre.
+- L'accélération de coordonnées et l'accélération propre sont distinguées.
+- La décomposition des dix années terrestres est explicitement conservée : **1,8 an pendant l'aller + 6,4 ans de changement de simultanéité + 1,8 an pendant le retour = 10 ans**.
 
-**Apport chiffré non retrouvé explicitement dans les passages actuels consultés :**
+**Trajectoire de cette démonstration dans l'historique :**
+- Au commit de fusion de #100 (`033e2a7`), la décomposition figure encore dans `paradoxe-des-jumeaux.mdx`.
+- Au commit de fusion de #127 (`dd6c9c2`), elle n'est plus dans l'article d'entrée. La PR #127 réorganise l'entrée autour du scénario, du demi-tour et des trois notions temporelles ; elle conserve 1,8 → 8,2 et 6,4 ans comme réattribution de simultanéité, mais ne reprend pas la somme des trois contributions.
+- La recherche exacte dans les quatre articles actuels (`paradoxe-des-jumeaux.mdx`, `asymetrie-paradoxe-jumeaux.mdx`, `simultaneite-relativite-restreinte.mdx`, `temps-propre-paradoxe-jumeaux.mdx`) ne retrouve plus cette décomposition. Elle n'a donc pas été re-localisée dans les chapitres spécialisés après la réorganisation.
 
-Le diff #97 décomposait la durée terrestre attribuée successivement par le voyageur :
-`1,8 + 6,4 + 1,8 = 10 ans`.
-Cette somme rend visible comment les deux phases inertielles et le changement de simultanéité réconcilient la durée totale de la station. Les articles actuels donnent 1,8 et 8,2 ans et expliquent le changement de référentiel, mais l'addition des trois contributions n'apparaît pas dans les sections relues.
+**Décision proposée :** réintroduire ce calcul dans l'article d'asymétrie ou dans une synthèse post-parcours, après la construction de la simultanéité. Il complète les deux dates 1,8/8,2 en montrant leur rôle dans la reconstitution de la durée terrestre. Ne pas le replacer dans l'entrée, qui doit rester sans résolution prématurée.
 
-**Décision proposée :** ne pas réintroduire automatiquement cette somme dans l'entrée, qui doit rester sans résolution prématurée. La réévaluer pour l'article d'asymétrie ou une synthèse post-parcours : elle peut faire un pont utile entre les dates attribuées par simultanéité et les 10 ans coordonnés de Simon. Vérifier les unités et le statut de ces contributions avant insertion.
+**Statut :** perte de présence explicite confirmée entre les versions fusionnées #100 et #127 ; destination éditoriale à arbitrer.
 
-**Statut :** apport identifié ; destination non arbitrée. Ce n'est pas une perte démontrée dans l'ensemble du dépôt, seulement une absence dans les passages actuels d'entrée et d'asymétrie consultés.
+### Lecture physique à préserver si le calcul est réintroduit
+
+La somme ne doit pas être présentée comme une addition de temps propres ni comme un vieillissement physique instantané de Simon. C'est une **décomposition de la date terrestre attribuée successivement par Kara** :
+- sur le référentiel inertiel aller, l'événement terrestre simultané au demi-tour est daté de 1,8 an ;
+- le changement de référentiel réattribue le même événement du vaisseau à l'événement terrestre daté de 8,2 ans, soit un écart de 6,4 ans entre les deux attributions ;
+- sur le référentiel inertiel retour, la date terrestre progresse de 8,2 à 10 ans, soit 1,8 an.
+
+L'addition reconstruit donc une progression de datations distantes dans deux conventions de simultanéité successives. Elle ne décrit pas une accélération de l'horloge de Simon, et les 6,4 ans ne sont pas un intervalle propre accumulé au demi-tour. Le passage doit être rapproché de la dérivation opérationnelle des dates 1,8/8,2 dans l'article de simultanéité.
