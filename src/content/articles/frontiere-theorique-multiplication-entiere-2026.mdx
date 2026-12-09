@@ -42,10 +42,18 @@ sources:
     url: "https://github.com/lockqueue/intmul/blob/4738aeff839dafd4bbcd176a0550f70242d966a6/IntMul_short_paper.pdf"
     kind: "primary"
     accessed: 2026-11-27
-  - title: "Dépôt des auteurs : papier complet, formalisation Lean et implémentations — lockqueue/intmul (commit 4738aeff)"
+  - title: "Dépôt des auteurs : papier complet et artefacts — lockqueue/intmul (commit 4738aeff)"
     url: "https://github.com/lockqueue/intmul/blob/4738aeff839dafd4bbcd176a0550f70242d966a6/README.md"
     kind: "primary"
     accessed: 2026-11-27
+  - title: "Cui, Liu & Woodruff — papier compagnon (snapshot du dépôt au 10 novembre 2026)"
+    url: "https://github.com/lockqueue/intmul/tree/4738aeff839dafd4bbcd176a0550f70242d966a6/companion"
+    kind: "primary"
+    accessed: 2026-12-09
+  - title: "The logarithmic exponent of finite Fourier transforms — OpenAI (24 novembre 2026)"
+    url: "https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf"
+    kind: "primary"
+    accessed: 2026-12-09
   - title: "Integer multiplication in Lean — formalisation Mathlib TM2, dépôt platypii"
     url: "https://github.com/platypii/integer-mult-bounds-lean/blob/94b7e77e6710fe394b1a603a8f940f2f08928f45/README.md"
     kind: "primary"
@@ -81,7 +89,7 @@ Les résultats ci-dessous portent sur des bornes asymptotiques de complexité en
 
 ### 2021 — la borne &#92;(O(n&#92;log n)&#92;) après <span class="method-ss">Schönhage–Strassen</span>
 
-Schönhage et Strassen avaient obtenu en 1971 une borne &#92;(O(n&#92;log n&#92;log&#92;log n)&#92;) dans le modèle multitape, en exploitant des transformations rapides. Harvey et van der Hoeven établissent ensuite une borne &#92;(O(n&#92;log n)&#92;) pour la multiplication de deux entiers de &#92;(n&#92;) bits dans le modèle multitape considéré par leur article. C’est le point de comparaison utilisé par les travaux ultérieurs.
+Schönhage et Strassen avaient obtenu en 1971 une borne &#92;(O(n&#92;log n&#92;log&#92;log n)&#92;) dans le modèle multitape, en exploitant des transformations rapides. Harvey et van der Hoeven établissent ensuite une borne &#92;(O(n&#92;log n)&#92;) pour la multiplication de deux entiers de &#92;(n&#92;) bits dans un modèle déterministe multitape de Turing à nombre fixe et fini de rubans. Le théorème 1.1 est publié p. 563 des *Annals of Mathematics* (193(2), 563–617). Il n'établit pas de borne inférieure correspondante pour la multiplication générale. C’est le point de comparaison utilisé par les travaux ultérieurs.
 
 ### 23 septembre 2026 — la prépublication OpenAI
 
@@ -137,7 +145,7 @@ Le même travail établit, **sous l'hypothèse variable-count Weak ETH pour 3-SA
 
 Il faut séparer les deux statuts : la borne supérieure &#92;(n(1+&#92;log n)^&#123;1/2+o(1)&#125;&#92;) est annoncée sans hypothèse, tandis que la borne inférieure et l'optimalité de l'infimum dépendent de Weak ETH. Cette nouvelle borne est beaucoup plus forte que les gains constants &#92;(&#92;kappa&#92;) des étapes précédentes ; ces dernières restent des jalons de construction et de formalisation, pas la meilleure borne supérieure actuelle.
 
-Le dépôt OpenAI publie une formalisation Lean associée au papier du 24 novembre. Les notes [109](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/docs/109.md) et [379](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/docs/379.md) ont été ajoutées dans le même commit du 25 novembre (`92b516e`), puis intégrées à `main` ; elles ne constituent donc pas deux formalisations indépendantes. La note 109 donne le périmètre propre à la multiplication : machine multitape déterministe fixe, produit complet de 2n bits, temps uniforme &#92;(n(\log n)^&#123;1/2+o(1)&#125;&#92;), espace visité &#92;(O(n)&#92;), borne inférieure sous Weak ETH et infimum des exposants. Elle précise aussi des variantes randomisées et non déterministes. La note 379 reprend le résultat dans le panorama de la famille 379 et rend explicite que les bornes du papier pour la division exacte et la racine carrée restent hors formalisation. Une formalisation vérifiée par Lean n'est ni une évaluation par les pairs ni une revue indépendante de toutes les hypothèses du modèle.
+Le dépôt OpenAI publie une formalisation Lean associée au papier du 24 novembre. La note [109](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/docs/109.md) pour la multiplication sur rubans et la note [130](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/docs/130.md) pour les circuits Fourier ont été ajoutées dans le même commit du 25 novembre (`92b516e`), puis intégrées à `main`. Ces deux notes portent sur des périmètres distincts : la première documente la machine multitape déterministe fixe, le produit complet de 2n bits, le temps uniforme &#92;(n(\log n)^&#123;1/2+o(1)&#125;&#92;), espace visité &#92;(O(n)&#92;), borne inférieure sous Weak ETH et infimum des exposants. Elle précise aussi que l'atteinte exacte de l'exposant 1/2 reste ouverte. La note 130 porte sur les circuits des transformées de Fourier sur groupes abéliens finis, sous des hypothèses explicites sur le corps ; elle ne donne pas directement une borne de temps multitape pour la multiplication entière. Le nombre de portes d'un circuit ne comptabilise pas à lui seul les permutations d'adresses, les déplacements des têtes et la représentation numérique des scalaires. Une formalisation vérifiée par Lean n'est ni une évaluation par les pairs ni une revue indépendante de toutes les hypothèses du modèle.
 
 ## 2. Comment lire ces résultats
 
