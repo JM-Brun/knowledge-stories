@@ -3,30 +3,29 @@ title: "Le score parfait qui cache une fuite"
 day: 16
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "11–17 min"
-canonicalConcept: "Même concept canonique que J15 : validation expérimentale et fuites de données (CONCEPT-003)"
+readingTimeTarget: "10–15 min"
+canonicalConcept: "experimental-validation-and-data-leakage"
 ---
 
 # Squelette éditorial — calendrier 2026
 
-Ce document est un **dossier de conception évolutif**, pas un article destiné à être publié tel quel. Il sera progressivement enrichi, puis converti en article autonome dans `calendar/days/jour-XX.qmd`. Le récit et les concepts doivent avancer ensemble : l'histoire ouvre une enquête, l'explication construit une connaissance réutilisable.
+Ce document est un dossier de conception, pas un article publiable. Il sera converti en article autonome dans `calendar/days/jour-16.qmd` après validation. La connaissance canonique, son statut et ses sources restent dans Wiki Knowledge.
 
-## Contrat de rédaction
+## Contrat éditorial
 
-- Cible : 7 à 20 minutes de lecture réelle ; enrichir par un raisonnement ou fusionner si le noyau reste inférieur à 7 minutes, hiérarchiser ou scinder au-delà de 20 minutes sans perte d'information.
-- Le concept canonique est la source de vérité ; ne pas recopier sa page. Les liens internes ci-dessous sont des repères de travail, jamais une dépendance du futur article public.
-- Knowledge Stories reste généraliste. Les exemples principaux sont non-LLM ; tokenisation, embeddings, attention/QKV, Transformers et génération autorégressive restent dans LLM Lab.
-- Ne pas inventer de source, de chiffre, de statut de concept ou de résultat. Les références listées sont des pistes à vérifier avant rédaction.
-- La progression du calendrier est éditoriale : les connexions ne sont pas automatiquement des prérequis.
-- Chaque article doit rester autonome et expliquer les hypothèses, notations, unités, limites et implications pratiques.
+- Cible : 10–15 minutes ; plage acceptable : 7–20 minutes sans remplissage.
+- L'article porte sur les mécanismes de fuite et leur diagnostic, pas sur le choix général du protocole de validation (J15).
+- Le récit principal reste sans exercices ; questions et corrections détaillées iront dans un atelier séparé.
+- Ne pas présenter un score synthétique comme un résultat empirique. Tout exemple artificiel doit être annoncé comme construit et ses règles de génération explicites.
+- Toute variable doit être décrite par son sens, son instant de disponibilité et son mode de calcul.
 
-## État
+## État documentaire
 
-- [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
-- [ ] Sources primaires et références vérifiées.
-- [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
-- [ ] Angle distinctif et contribution pédagogique formulés.
-- [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
+- Concept canonique : `experimental-validation-and-data-leakage`.
+- Page Wiki : `wiki/concepts/validation-experimentale-et-fuites-de-donnees.md`.
+- Statut de la fiche : `active` ; entrée du registre : `reviewed`.
+- La fiche canonique traite notamment les fuites par groupe, prétraitement, sélection supervisée, doublons, temps et cible.
+- **Lacune de traçabilité à résoudre avant rédaction :** la fiche ne référence actuellement que Cawley & Talbot (2010), source centrée sur le biais de sélection lors de l'évaluation après sélection de modèle. Elle ne suffit pas à étayer les mécanismes de fuite détaillés dans J16. Ajouter et ingérer des références méthodologiques adaptées, avec localisateurs précis, avant de considérer le dossier documentaire comme complet.
 
 ---
 
@@ -34,114 +33,119 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 1. Promesse et question
 
-**Question directrice :** Comment un modèle peut-il obtenir un score excellent en exploitant une information indisponible au moment réel de la prédiction ?
+**Question directrice :** comment un modèle peut-il sembler prédire une cible alors qu'une partie des informations utilisées n'existera pas au moment où la prédiction devra être produite ?
 
-**Objectif observable :** Auditer une chaîne de données et localiser l'information qui traverse illicitement la frontière d'évaluation.
+**Objectif observable :** auditer une variable et un pipeline en reconstruisant la chronologie de disponibilité de l'information, puis expliquer pourquoi le score obtenu ne mesure pas la performance attendue en production.
 
-**Durée cible :** 11–17 minutes.
+**Thèse :** une fuite n'est pas nécessairement une erreur visible dans le code ou une copie explicite de la cible. Elle apparaît dès que l'évaluation bénéficie d'une information qui ne serait pas légitimement disponible dans le scénario de prédiction.
 
-À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
+## 2. Scène d'ouverture : prédire après avoir déjà observé le résultat
 
-## 2. Situation d'entrée et fil narratif
+Une équipe veut prédire si un dossier nécessitera une intervention. Parmi les variables figure le « statut de clôture », renseigné après l'intervention. Cette variable sépare presque parfaitement les classes dans le jeu d'évaluation.
 
-**Scène d'ouverture :** Une variable calculée après l'événement prédit presque parfaitement la cible. Le modèle est-il performant ou simplement informé du futur ?
+La question n'est pas d'abord de savoir quel algorithme a produit ce score. Il faut demander : à quel instant la prédiction est-elle censée être faite, et à quel instant chaque variable devient-elle réellement disponible ?
 
-**Tension à maintenir :** faire évoluer une question concrète vers une explication conceptuelle. Ne pas commencer par une définition encyclopédique. Le récit doit apporter une situation, une décision ou une surprise ; il ne remplace pas l'explication.
+Ne pas donner de score spectaculaire non calculé. La tension vient de l'incohérence temporelle, pas d'un chiffre sensationnel.
 
-**Déroulé narratif provisoire :** Repérer le score suspect ; établir la chronologie ; vérifier les transformations ; reconstruire le split et le pipeline ; réévaluer.
+## 3. Le contrat temporel d'une prédiction
 
-**Question de relance :** quelle observation ou quel calcul pourrait faire changer l'intuition initiale du lecteur ?
+Introduire une chronologie simple :
 
-## 3. Carte de couverture conceptuelle
+- \\(t_0\\) : instant où la prédiction doit être émise ;
+- \\(t_y\\) : période ou événement auquel se rapporte la cible ;
+- \\(t_x\\) : instant auquel une variable est observée, calculée ou mise à disposition.
 
-**Concept pivot :** Même concept canonique que J15 : validation expérimentale et fuites de données (CONCEPT-003).
+Une variable n'est utilisable que si sa valeur est disponible à \\(t_0\\), selon le processus réel de production. Une date de mesure antérieure ne suffit pas toujours : une variable peut être corrigée, agrégée ou publiée après coup.
 
-**Notions à couvrir :** fuite de cible, fuite temporelle, fuite entre groupes, prétraitement, pipeline, disponibilité des variables.
+Distinguer soigneusement :
+- **temps de l'événement** : quand le fait s'est produit ;
+- **temps d'enregistrement** : quand il a été saisi ;
+- **temps de disponibilité** : quand le système prédictif pouvait effectivement l'utiliser.
 
-À compléter lors de la revue canonique :
-- **Prérequis à rappeler :** identifier ceux qui sont réellement indispensables et les expliquer brièvement dans l'article.
-- **Distinctions à rendre explicites :** préciser les confusions voisines qui changeraient le raisonnement.
-- **Approfondissements à signaler seulement :** éviter de transformer l'article en chapitre encyclopédique.
-- **Statut de la connaissance :** vérifier le contenu et le statut du concept dans Wiki Knowledge ; un concept draft n'est pas une référence validée.
+Cette distinction doit être expliquée par un exemple concret, pas seulement donnée sous forme de vocabulaire.
 
-Le futur article devra définir chaque notion centrale, expliquer son mécanisme, préciser ses hypothèses et limites, puis la faire travailler dans un exemple. Il ne doit pas simplement énumérer les concepts.
+## 4. Quatre mécanismes de fuite à distinguer
 
-## 4. Expérience, démonstration ou preuve
+Présenter une typologie courte, chaque mécanisme étant illustré par une chaîne causale :
 
-**Dispositif proposé :** Créer un jeu synthétique où une variable postérieure révèle la cible ; mesurer le score avec puis sans cette variable.
+1. **Fuite de cible ou variable postérieure.** Une variable est une conséquence de la cible, ou est renseignée après l'événement à prédire. Le modèle exploite une information qui arrive trop tard.
+2. **Fuite par prétraitement.** Une transformation apprise (imputation, normalisation, PCA, encodage, sélection) est ajustée avant la séparation ou en utilisant le fold de validation/test. Les statistiques de l'évaluation influencent alors la représentation utilisée à l'entraînement.
+3. **Fuite par groupe ou quasi-doublon.** Des observations d'une même entité, d'un même document ou d'une même acquisition traversent les partitions alors que la cible de généralisation porte sur de nouvelles entités ou sources. Ce mécanisme rejoint le choix du split de J15, mais ici l'accent porte sur l'information partagée qui rend le test artificiellement familier.
+4. **Fuite dans une chaîne de calcul ou une agrégation.** Une caractéristique calculée sur une fenêtre qui dépasse l'instant de prédiction, ou à partir de la table complète avant séparation, incorpore indirectement le futur ou la cible.
 
-**Matériel à préparer :**
-- données ou paramètres explicitement documentés ;
-- calculs reproductibles et vérifiés indépendamment ;
-- représentation visuelle seulement si elle rend un mécanisme ou un contraste plus intelligible ;
-- légende, unités, texte alternatif et équivalent textuel pour toute figure.
+Ne pas transformer cette liste en catalogue encyclopédique. L'article doit approfondir deux mécanismes, puis montrer comment les autres se détectent dans un audit.
 
-**Résultat attendu :** à préciser après exécution. Ne pas annoncer un résultat avant de l'avoir calculé ou observé.
+## 5. Démonstration centrale : la variable qui arrive après la décision
 
-## 5. Angle distinctif — contribution de cette journée
+Construire un exemple synthétique minimal et explicitement artificiel :
 
-**Piège central à désamorcer :** Une fuite peut être subtile et ne pas copier explicitement la cible ; ce n'est pas seulement une erreur de code, mais un défaut de protocole.
+- définir une cible binaire associée à un événement futur ;
+- définir une variable « statut final » qui n'est renseignée qu'après cet événement ;
+- montrer que cette variable révèle la cible dans le jeu historique ;
+- supprimer cette variable et reconstruire les caractéristiques disponibles à \\(t_0\\).
 
-**Question éditoriale à résoudre avant rédaction :**
-1. Comment les ressources de référence expliquent-elles généralement le sujet ?
-2. Quelle hypothèse implicite, confusion, limite ou conséquence reste peu visible ?
-3. Qu'apporte précisément cette enquête au lecteur ?
-4. Quel exemple ou dispositif lui permet de découvrir cet apport ?
-5. Quelle question de transfert permet de vérifier qu'il l'a compris ?
+Le point démontré n'est pas qu'un modèle réel obtiendra nécessairement un score parfait. C'est que l'évaluation avec une variable postérieure répond à une question impossible en production. Si un score est calculé, documenter le générateur, la graine, les effectifs, le modèle, la métrique et le protocole ; séparer le résultat construit de toute affirmation empirique.
 
-L'apport peut être une reconstruction pédagogique, une démonstration, un contre-exemple ou une connexion rigoureuse. Ne pas fabriquer une originalité scientifique.
+Ajouter un schéma de chronologie (variables disponibles avant \\(t_0\\), variables disponibles après \\(t_0\\), cible future). Le texte alternatif doit transmettre la même distinction.
 
-## 6. Transfert vers la pratique
+## 6. Pourquoi le pipeline compte autant que le modèle
 
-Feature engineering, données médicales, prévisions temporelles et pipelines de production.
+Expliquer le cas classique d'une normalisation ou d'une imputation ajustée sur tout le jeu avant le split. Même sans utiliser explicitement les étiquettes du test, les statistiques de l'évaluation ont influencé la transformation.
 
-Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
+Règle opérationnelle : séparer d'abord les données selon le protocole choisi ; ajuster chaque transformation apprise uniquement sur le train de chaque fold ; appliquer ensuite la transformation apprise à la validation ou au test. Les opérations de sélection supervisée et de réglage doivent également rester à l'intérieur de la boucle d'entraînement pertinente.
 
-## 7. Vérification des acquis
+Un pipeline logiciel aide à appliquer cette discipline, mais son existence ne prouve pas l'absence de fuite : il faut vérifier les étapes réellement exécutées et leur ordre.
 
-**Activité proposée :** Classer des variables selon leur disponibilité au moment de la prédiction et identifier les fuites possibles.
+## 7. Procédure d'audit réutilisable
 
-Prévoir 2 à 4 questions graduées :
-1. compréhension ou calcul direct ;
-2. prédiction de l'effet d'une modification ;
-3. transfert à un autre contexte ;
-4. éventuellement, identification d'une hypothèse insuffisante.
+Présenter une procédure en cinq questions, dans cet ordre :
 
-La correction doit détailler le raisonnement, les conventions et les endroits où une hypothèse intervient.
+1. **Quelle décision et quel horizon ?** À quel instant la prédiction est-elle émise, pour quel événement ou horizon ?
+2. **Quand chaque information existe-t-elle ?** Distinguer occurrence, enregistrement et disponibilité.
+3. **Comment chaque variable est-elle construite ?** Remonter les jointures, agrégations, fenêtres temporelles, corrections et dépendances à la cible.
+4. **Où les opérations apprises sont-elles ajustées ?** Vérifier split, folds, prétraitement, sélection et réglage.
+5. **Quelle expérience indépendante reste possible ?** Refaire l'évaluation avec des variables disponibles à temps et un protocole cohérent avec la cible de généralisation.
 
-## 8. Connexions
+Ne pas présenter cette checklist comme une preuve formelle : c'est un outil de diagnostic qui doit être adapté au système de données.
 
-J15 (protocole), J17 (interprétation du score), J20 (ablations), J23 (temps).
+## 8. Distinguer J16 de J15 et des problèmes voisins
 
-Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
+- **J15 :** choisir le protocole qui représente la population et le scénario de déploiement.
+- **J16 :** vérifier qu'aucune information interdite par ce scénario ne traverse les variables ou le pipeline.
+- **Surapprentissage :** le modèle s'adapte trop aux particularités des données d'entraînement ; ce n'est pas synonyme de fuite.
+- **Biais de sélection :** choisir le meilleur parmi de nombreuses configurations sur des scores bruités peut rendre l'estimation optimiste ; ce risque subsiste même avec des partitions correctement construites.
 
-## 9. Sources à vérifier
+Un split pertinent ne corrige pas un prétraitement fuyant ; un pipeline propre ne corrige pas un split qui ne représente pas la cible. Les contrôles sont complémentaires.
 
-Sources méthodologiques sur data leakage et pipelines ; vérifier les exemples et les conditions.
+## 9. Transfert : données médicales et prévision opérationnelle
 
-Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
+Prendre un cas principal, pas une succession d'applications. Le cas médical peut reprendre les horodatages d'une variable de suivi : mesure réalisée avant la décision mais saisie après, diagnostic final, traitement déclenché par l'événement. Demander à quel moment le modèle est utilisé et quelles données sont alors réellement accessibles.
 
-## 10. Plan d'article pressenti
+En contrepoint bref, mentionner les agrégats temporels : une moyenne calculée sur toute la série ne peut pas servir à prédire un point situé au milieu de cette série si elle incorpore les observations futures.
 
-1. Question concrète et enjeu.
-2. Intuition construite à partir de la situation.
-3. Définitions et distinctions nécessaires.
-4. Mécanisme ou formalisation, avec notation explicitée.
-5. Exemple calculé, expérience ou démonstration.
-6. Limite ou contre-exemple.
-7. Application à une situation de Data Science.
-8. Questions et correction raisonnée.
-9. Synthèse et références.
+## 10. Vérification des acquis — atelier séparé
 
-Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
+Créer une page d'atelier hors calendrier avec des variables horodatées et un pipeline simplifié. Pour chaque variable, demander si elle est disponible à l'instant de prédiction et justifier la réponse. Inclure au moins un cas ambigu où temps de l'événement et temps de disponibilité diffèrent. La correction doit reconstruire la chronologie, pas se contenter de classer les variables.
 
-## 11. Critères de passage à l'article
+## 11. Sources et traçabilité
 
-- [ ] L'angle narratif est concret et ne masque pas la question scientifique.
-- [ ] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués.
-- [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
-- [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
-- [ ] Le transfert change effectivement une pratique ou une interprétation.
-- [ ] La correction des exercices teste l'objectif annoncé.
-- [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
-- [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
+**Source canonique actuellement liée :** Cawley & Talbot (2010), *On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation*, JMLR 11, 2079–2107, https://www.jmlr.org/papers/v11/cawley10a.html. Elle soutient le passage sur le biais de sélection, pas à elle seule la typologie des fuites.
+
+**Références à rechercher, vérifier et ingérer dans Wiki Knowledge avant rédaction :**
+- documentation scikit-learn, *Common pitfalls and recommended practices*, en particulier les sections consacrées à la fuite de données et aux pipelines ;
+- une référence méthodologique de recherche consacrée à la définition, aux formes et à la prévention du data leakage ;
+- si le cas médical est conservé, une source méthodologique sur les biais temporels et la disponibilité des variables en prédiction clinique.
+
+Pour chaque source retenue, enregistrer l'identifiant sémantique, la version ou date de consultation, le passage précis et les affirmations qu'elle soutient. Ne pas faire passer une piste bibliographique pour une source déjà ingérée ou validée.
+
+## 12. Critères de passage à l'article
+
+- [ ] L'instant de prédiction et l'horizon de la cible sont définis.
+- [ ] Temps de l'événement, d'enregistrement et de disponibilité sont distingués.
+- [ ] Les mécanismes de fuite sont expliqués causalement, pas seulement énumérés.
+- [ ] La démonstration est explicitement synthétique ou reproductible ; aucun résultat n'est inventé.
+- [ ] Le pipeline est audité indépendamment du choix de l'algorithme.
+- [ ] La distinction avec J15, le surapprentissage et le biais de sélection est nette.
+- [ ] Les sources spécifiques aux mécanismes de fuite sont ingérées et localisées dans Wiki Knowledge.
+- [ ] Les exercices sont dans un atelier séparé.
+- [ ] L'article est autonome, accessible et tient en 10–15 minutes environ.
