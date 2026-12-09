@@ -3,8 +3,8 @@ title: "Un gain de 0,3 point est-il réel ?"
 day: 19
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "13–19 min"
-canonicalConcept: "Inférence statistique et incertitude (`inference-statistique-et-incertitude`, CONCEPT-007) — concept canonique actif"
+readingTimeTarget: "10–15 min"
+canonicalConcept: "Inférence statistique et incertitude (`statistical-inference-and-uncertainty`) — concept canonique actif"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -54,7 +54,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** Inférence statistique et incertitude (`inference-statistique-et-incertitude`, CONCEPT-007) — concept canonique actif.
+**Concept pivot :** Inférence statistique et incertitude (`statistical-inference-and-uncertainty`) — concept canonique actif. Vérifié dans le registre Wiki Knowledge le 9 décembre 2026.
 
 **Notions à couvrir :** différence appariée, variabilité d'échantillonnage, intervalle de confiance, test, taille d'effet.
 
@@ -80,7 +80,7 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 5. Angle distinctif — contribution de cette journée
 
-**Piège central à désamorcer :** Les prédictions sur les mêmes exemples ne sont pas indépendantes ; exclure zéro ne prouve pas un intérêt pratique.
+**Piège central à désamorcer :** les prédictions des deux modèles sur les mêmes unités sont appariées ; traiter les deux séries comme indépendantes gaspille cette information. Mais un intervalle qui exclut zéro ne prouve ni que le gain est important pour l’usage, ni qu’il se reproduira après réentraînement, ni que le modèle a été sélectionné sans biais.\n\nUn gain de 0,3 point de pourcentage correspond à Δ = 0,003 si la métrique est une proportion exprimée entre 0 et 1. Sa pertinence dépend de l’estimand, de l’incertitude, des coûts d’erreur et d’un seuil d’amélioration minimale défini avant l’analyse ; il ne faut pas inventer ce seuil après avoir vu les résultats.
 
 **Question éditoriale à résoudre avant rédaction :**
 1. Comment les ressources de référence expliquent-elles généralement le sujet ?
