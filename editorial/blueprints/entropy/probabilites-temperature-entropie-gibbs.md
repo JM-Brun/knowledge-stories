@@ -1,6 +1,6 @@
 # StoryBlueprint — De la probabilité à la température : l’entropie de Gibbs
 
-> Statut : dérivations physiques et cas numériques contrôlés ; ajout d'un rappel sur l'additivité de Gibbs pour les lois indépendantes, avec repères thermodynamiques localisés dans Tong, avec hypothèses explicitées ; validation éditoriale, visuelle et pédagogique restante.
+> Statut : dérivations physiques et cas numériques contrôlés ; ajout d'un rappel sur l'additivité de Gibbs pour les lois indépendantes, avec repères thermodynamiques vérifiés dans Tong et conditions de composition explicitées ; validation éditoriale, visuelle et pédagogique restante.
 
 ## Rôle
 - **Question :** comment passer du comptage des configurations à une description probabiliste d'un système physique ?
