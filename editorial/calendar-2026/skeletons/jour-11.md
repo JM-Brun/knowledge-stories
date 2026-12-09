@@ -38,7 +38,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Objectif observable :** Interpréter un terme de pénalité et expliquer le compromis entre ajustement aux données et complexité.
 
-**Durée cible :** 12–18 minutes.
+**Durée cible :** 10–15 minutes.
 
 À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
 
@@ -106,7 +106,44 @@ Avec le protocole ci-dessus et la grille de valeurs :
 10^{-3},10^{-2},10^{-1},1,10,100\},
 \]
 
-la validation sélectionne \(\lambda=10^{-4}\). Les erreurs quadratiques moyennes obtenues sont :
+la validation sélectionne \(\lambda=10^{-4}\). Le script de référence ci-dessous fixe l'ordre des tirages ; les résultats ont été recalculés avec NumPy 2.3.5 et scikit-learn 1.8.0. Les versions utilisées devront être indiquées dans l'article :
+
+```python
+import numpy as np
+from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.metrics import mean_squared_error
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+
+rng = np.random.default_rng(42)
+x_train = np.sort(rng.uniform(0, 1, 18))[:, None]
+y_train = np.sin(2 * np.pi * x_train[:, 0]) + rng.normal(0, 0.25, 18)
+x_val = rng.uniform(0, 1, 2000)[:, None]
+y_val = np.sin(2 * np.pi * x_val[:, 0]) + rng.normal(0, 0.25, 2000)
+x_test = rng.uniform(0, 1, 2000)[:, None]
+y_test = np.sin(2 * np.pi * x_test[:, 0]) + rng.normal(0, 0.25, 2000)
+
+alphas = [0, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 0.1, 1, 10, 100]
+models = {}
+for alpha in alphas:
+    estimator = LinearRegression() if alpha == 0 else Ridge(alpha=alpha)
+    model = make_pipeline(PolynomialFeatures(12, include_bias=False), StandardScaler(), estimator)
+    model.fit(x_train, y_train)
+    models[alpha] = model
+
+# Sélection de alpha uniquement sur la validation.
+selected_alpha = min(alphas, key=lambda a: mean_squared_error(y_val, models[a].predict(x_val)))
+
+# Le jeu de test n'est consulté qu'après cette sélection.
+for alpha in [0, selected_alpha, 1]:
+    model = models[alpha]
+    print(alpha,
+          mean_squared_error(y_train, model.predict(x_train)),
+          mean_squared_error(y_val, model.predict(x_val)),
+          mean_squared_error(y_test, model.predict(x_test)))
+```
+
+Les erreurs quadratiques moyennes obtenues sont :
 
 | Modèle | Erreur entraînement | Erreur validation | Erreur test |
 |---|---:|---:|---:|
@@ -174,9 +211,9 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources à vérifier
 
-Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning*, 2e éd. (2009), chapitre 5 « Basis Expansions and Regularization », pp. 139–189, et chapitre 7 « Model Assessment and Selection », pp. 219–259. Localiser précisément les passages qui soutiennent le shrinkage, la pénalisation et la sélection du paramètre.
+Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning*, 2e éd. (2009), chapitre 5 « Basis Expansions and Regularization », pp. 139–189, et chapitre 7 « Model Assessment and Selection », pp. 219–259. Localiser précisément les passages qui soutiennent le shrinkage, la pénalisation et la sélection du paramètre. [Référence bibliographique](https://doi.org/10.1007/978-0-387-84858-7).
 
-Documentation officielle scikit-learn, guide des modèles linéaires : objectif Ridge L2, effet de alpha, standardisation des variables et validation croisée ; documentation Lasso pour le contraste sur la parcimonie. Vérifier la version consultée et les conventions de normalisation de l'objectif.
+Documentation officielle scikit-learn, [guide des modèles linéaires](https://scikit-learn.org/stable/modules/linear_model.html) : objectif Ridge L2, effet de alpha, standardisation des variables et validation croisée ; documentation Lasso pour le contraste sur la parcimonie. Vérifier la version consultée et les conventions de normalisation de l'objectif.
 
 Pour chaque claim, associer une source et un localisateur exacts. Distinguer résultats théoriques, documentation logicielle et résultats de la simulation. Ne pas publier de lien vers un espace privé.
 
