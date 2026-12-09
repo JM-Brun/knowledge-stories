@@ -151,3 +151,23 @@ Les états ci-dessus sont ceux relevés le 9 décembre 2026. Les PR historiques 
 - Ne pas déclarer l'accessibilité ou le responsive validés sur la base de l'inspection du code.
 - Ne pas remplacer une source scientifique par le seul descriptif d'une PR.
 - Ne pas transformer les cas avancés en prérequis du paradoxe standard.
+
+
+## 11. Compléments avancés déjà présents dans l'article sur l'inertie
+
+La lecture de `src/content/articles/inertie-referentiels-principe-mach.mdx` confirme que les limites de généralisation ne sont pas seulement des pistes abstraites du blueprint. Deux cas avancés y sont déjà documentés et doivent être préservés :
+
+| ID | Cas | Source déjà citée | Ce qu'il illustre | Garde-fou |
+|---|---|---|---|---|
+| ADV-COMPACT-TOPOLOGY | Espace-temps localement plat avec une direction spatiale périodique ; deux horloges inertielles peuvent se retrouver après un tour avec des temps propres différents | Barrow & Levin (2001), *Twin paradox in compact spaces*, Phys. Rev. A 63, 044104 | Un effet global de topologie peut modifier la comparaison, sans accélération propre le long des trajectoires | Ce n'est pas le scénario usuel de Minkowski non compact ; ne pas le mélanger à la preuve standard de maximalité |
+| ADV-CURVED-GEODESICS | Deux horloges en chute libre suivent des géodésiques distinctes entre les mêmes événements et accumulent des temps propres différents | Henrique Gomes (2026), *Boomeranging through the Earth: When free fall doesn't maximize proper time* | Une accélération propre nulle ne garantit pas l'égalité des temps propres en espace-temps courbe | La maximalité locale/globale d'une géodésique dépend de la géométrie ; ne pas généraliser la preuve de Minkowski |
+
+Ces cas doivent rester dans l'article avancé sur l'inertie ou dans un approfondissement dédié, et non être importés dans le parcours essentiel. Ils sont distincts du cas des deux satellites sur orbites circulaires opposées en Schwarzschild, qui reste une piste mentionnée par le blueprint et dont le dossier détaillé doit encore être retrouvé/validé.
+
+Le même article distingue déjà :
+- le calcul conditionnel des temps propres dans Minkowski ;
+- la mesure locale de l'accélération propre ;
+- l'identification empirique d'un repère inertiel à partir d'axes astronomiques ;
+- la question physique de l'origine de l'inertie et les différentes formulations du principe de Mach.
+
+Cette séparation doit être conservée dans la migration. Les débats Bernard / Livres et Science, la proposition relationnelle et la transformation géométrique sont des arguments distincts ; ils ne doivent pas être réduits à une opposition simpliste sur le résultat du paradoxe.
