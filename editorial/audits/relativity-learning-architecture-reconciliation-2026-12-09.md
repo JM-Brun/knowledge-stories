@@ -497,3 +497,36 @@ Le blueprint `editorial/blueprints/twin-paradox.md` a été mis à jour sur cett
 La section 11 du blueprint explicite les dépendances scientifiques et les distingue de l'ordre éditorial. Elle prévaut sur l'ordre ancien des sections historiques et rend les arbitrages traçables. Les articles publiés n'ont pas été modifiés.
 
 Cette synchronisation documentaire ne constitue ni une validation scientifique finale ni une validation de rendu. La PR Wiki #566 reste ouverte en brouillon ; ses tests n'ont pas été exécutés localement à ce stade.
+
+
+## 13.12 Addendum — séparation des fondations et des applications, sans perte de contenu
+
+La revue de l'issue #367 et de R0 §11.6 impose de préciser le partage du contenu existant sur le temps propre. Le blueprint des jumeaux ne doit pas faire porter à l'article d'application la construction générale qui appartient au parcours de fondations.
+
+### Répartition cible
+
+| Contenu existant | Destination cible | Traitement |
+|---|---|---|
+| Définition du temps propre depuis l'intervalle de Minkowski | Fondations, article 4 | Généraliser et enseigner une fois |
+| Formule différentielle et intégrale sur une ligne d'univers | Fondations, article 4 | Construire la méthode générale |
+| Preuve de maximalité inertielle dans Minkowski | Fondations, article 4 | Établir le résultat avec événements fixés, hypothèses et limites |
+| Application numérique Simon/Kara, 10 ans contre 6 ans | Série des jumeaux, module temps propre | Réutiliser la formule et le théorème, sans répéter la preuve |
+| Distinction entre durée propre, date simultanée et signal reçu | Fondations puis applications | Définir les objets, puis montrer leur rôle dans le scénario |
+| Dates 1,8 ans / 8,2 ans et changement de référentiel | Série des jumeaux, module simultanéité | Application spécifique au demi-tour |
+| Réciprocité locale et synthèse de l'asymétrie | Série des jumeaux, module asymétrie | Réunir les deux résultats sans faire de l'accélération une pénalité additive |
+
+L'article existant `temps-propre-paradoxe-jumeaux.mdx` contient actuellement à la fois la construction générale, l'intégrale, la preuve de maximalité et l'application 10/6. La migration cible est donc un **découpage raisonné**, pas une réécriture à partir de zéro : préserver les calculs, les hypothèses, les références expérimentales et les limites, puis déplacer le socle général vers l'article 4 des fondations.
+
+### Entrée narrative
+
+R0 §11.5 demande une entrée autonome qui pose le scénario sans livrer les résultats ni la résolution avant les articles d'application. Le blueprint cible donc une entrée qui formule la question et identifie les événements communs, sans révéler 10/6 ni 1,8/8,2. L'article d'entrée et `src/data/twins-series.ts` les affichent encore actuellement : cette correction de contenu et de métadonnées reste à effectuer après validation R0.
+
+### Restauration et ordre du squelette
+
+Le squelette détaillé du blueprint des jumeaux est maintenant complet et ordonné : entrée, fondations, application du temps propre, simultanéité, asymétrie, puis branches facultatives Doppler, trois voyageurs, Mach et Schwarzschild. La composition relativiste des vitesses n'y figure plus : elle est récupérée dans le blueprint des fondations, article 2, comme application secondaire des transformations.
+
+Le blueprint fondations, article 4, inclut maintenant l'intervalle de Minkowski, la définition différentielle et intégrale du temps propre et la maximalité inertielle sous hypothèses explicites. Le blueprint jumeaux renvoie à ce socle et conserve l'application Simon/Kara.
+
+### État
+
+Ces changements restent des propositions documentaires en brouillon. Aucun article MDX, frontmatter, slug, registre de navigation ou donnée de série n'est modifié dans cette PR. Les migrations attendent la validation humaine de R0 et la revue scientifique des preuves et sources.
