@@ -4,7 +4,7 @@ day: 20
 calendar: "2026"
 status: "skeleton"
 readingTimeTarget: "10–15 min"
-canonicalConcept: "Conception expérimentale et ablation (`conception-experimentale-et-ablation`) — concept général à créer"
+canonicalConcept: "Conception expérimentale et attribution des gains — concept canonique à définir"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -108,8 +108,6 @@ Recherche appliquée, comparaison de traitements, optimisation de procédés et 
 
 Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
 
-## 7. Vérification des acquis
-
 ## 7. Vérification des acquis — atelier séparé
 
 L'article du calendrier ne contient pas d'exercices. Un atelier distinct pourra présenter un pipeline modifié en plusieurs endroits et demander au lecteur de construire un plan d'expériences qui distingue effets principaux, interactions et coût. La correction devra expliciter ce que le plan permet d'identifier et ce qu'il laisse indéterminé.
@@ -140,7 +138,7 @@ Le choix des sources devra permettre de distinguer le cadre général de l'expé
 6. Limite ou contre-exemple.
 7. Application à une situation de Data Science.
 8. Synthèse.
-9. Synthèse et références.
+9. Références.
 
 Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
 
