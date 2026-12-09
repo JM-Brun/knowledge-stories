@@ -35,9 +35,9 @@ Le blueprint `editorial/blueprints/vitesse-de-la-lumiere.md` prévoit déjà hui
 6. Déduire la structure causale des cônes de lumière.
 7. Examiner les dépassements apparents ou spécialisés de (c).
 
-Ce découpage détaillé doit être conservé. Une présentation courte en quatre grands blocs peut servir d'overview, mais ne doit pas remplacer les huit étapes, leurs objectifs, prérequis, démonstrations, idées fausses et transitions.
+Ce découpage détaillé doit être conservé comme **décomposition conceptuelle et matrice de couverture**. L'arbitrage R0 consolidé dans l'audit du 3 décembre propose toutefois un parcours public compact de quatre articles. La bonne réconciliation n'est donc ni de supprimer les huit étapes, ni d'imposer huit articles : les huit étapes servent de modules de contenu, regroupés dans quatre articles tant que la densité et les objectifs restent compatibles. Toute scission ultérieure doit respecter les critères de R0.
 
-Le blueprint est explicitement une proposition de recherche non validée. La matrice documentaire du dossier lumière présente des lacunes réelles : les sources Maxwell (1865), Michelson–Morley (1887), Einstein (1905) et Minkowski (1908/1909) constituent des points d'appui historiques identifiés ; les références BIPM/NIST, Feynman, Sommerfeld–Brillouin et les théories VSL demandent un traitement distinct. Les cellules non couvertes doivent rester signalées comme telles.
+Le blueprint est explicitement une proposition de recherche non validée. La section 11 de l'audit R0, ajoutée par la PR #372 fusionnée, fournit depuis une proposition éditoriale plus récente : quatre articles essentiels, une histoire des mesures proportionnée, et un prologue jumeaux autonome. La matrice documentaire du dossier lumière présente des lacunes réelles : les sources Maxwell (1865), Michelson–Morley (1887), Einstein (1905) et Minkowski (1908/1909) constituent des points d'appui historiques identifiés ; les références BIPM/NIST, Feynman, Sommerfeld–Brillouin et les théories VSL demandent un traitement distinct. Les cellules non couvertes doivent rester signalées comme telles.
 
 **Précaution historique et épistémique :** ne jamais raconter Michelson–Morley comme une expérience qui aurait, à elle seule, démontré la relativité. Distinguer résultat expérimental, interprétations historiques, construction théorique et reformulation géométrique.
 
@@ -98,7 +98,7 @@ Le fil argumentatif recommandé est :
 4. **Expliquer la datation à distance** : simultanéité et changement de référentiel au demi-tour.
 5. **Faire la synthèse de l'asymétrie** : réciprocité locale, différence des histoires globales, rôle de l'accélération comme indice de trajectoire et non comme pénalité temporelle.
 
-Cette séquence est une **recommandation d'arbitrage**, pas une modification déjà intégrée aux registres. Elle doit être confrontée au détail des articles existants et à la décision éditoriale R0 de la PR #372 avant de modifier le blueprint ou le graphe canonique.
+Cette séquence correspond bien à la recommandation R0 de la section 11.5 de l'audit, introduite par la [PR #372](https://github.com/JM-Brun/knowledge-stories/pull/372), fusionnée le 3 décembre 2026. Elle reste néanmoins une **proposition éditoriale non approuvée**, comme le précise explicitement R0. Elle doit être validée avant de modifier les blueprints ou le graphe canonique.
 
 ### Branches d'approfondissement
 
@@ -137,7 +137,7 @@ Le blueprint jumeaux et le `learning_path` du package Wiki Knowledge décrivent 
 
 **simultanéité → asymétrie → temps propre.**
 
-La décision éditoriale R0 associée à la PR #372 a été rapportée comme privilégiant plutôt :
+La section 11.5 de l'audit R0 (PR #372, fusionnée) recommande explicitement plutôt :
 
 **temps propre → simultanéité → synthèse de l'asymétrie.**
 
@@ -156,7 +156,7 @@ Cette proposition évite de faire de la simultanéité une cause du vieillisseme
 ### Conditions de validation
 
 Avant toute modification :
-- relire la décision R0 de la PR #372 et expliciter exactement ce qu'elle tranche ;
+- relire la section 11 de l'audit R0 et vérifier la cohérence entre son parcours compact de quatre articles, les huit étapes détaillées du blueprint fondations et les articles déjà publiés ;
 - vérifier les prérequis mathématiques et les contenus des pages publiées ;
 - contrôler que la simultanéité n'est pas présentée comme un saut physique d'horloge ;
 - contrôler que la page d'asymétrie ne réduit pas la solution à l'accélération ;
@@ -257,7 +257,7 @@ En conséquence :
 
 ### P0 — Réconcilier sans réécrire
 1. Relire la décision R0 de la PR #372.
-2. Comparer les huit étapes du blueprint fondations aux concepts et sources du dossier Wiki #197.
+2. Comparer les huit étapes conceptuelles du blueprint fondations au parcours public compact de quatre articles proposé par R0, puis aux concepts et sources du dossier Wiki #197.
 3. Comparer chaque nœud du package twin avec le blueprint twin et les articles réellement publiés.
 4. Établir la correspondance entre les 22 idées fausses et les passages qui les traitent.
 5. Décider explicitement l'ordre du parcours essentiel et enregistrer les dépendances narratives/scientifiques séparément.
