@@ -487,13 +487,148 @@ La PR ajoute des assertions de régression couvrant l'ordre, les prérequis et l
 
 Le blueprint `editorial/blueprints/twin-paradox.md` a été mis à jour sur cette branche. La correction ne se limite pas à une note finale : les sections de parcours, la carte de progression et l'ordre du squelette détaillé ont été alignés.
 
-- Le parcours essentiel est désormais **entrée → fondations → temps propre → simultanéité → asymétrie**.
+- Le parcours essentiel de la série des jumeaux est désormais **entrée autonome → application du temps propre → simultanéité → asymétrie**. Les fondations forment un parcours distinct qui fournit les prérequis des modules calculatoires, sans conditionner l'entrée.
 - La composition relativiste des vitesses est désormais attribuée au parcours de fondations, comme application secondaire de l'article 2 ; elle n'est pas un prérequis du temps propre ni une branche de la série des jumeaux. Le catalogue public actuel la conserve encore provisoirement dans la série des jumeaux ; le transfert de métadonnées et de navigation reste à effectuer après validation R0.
 - Les modules temps propre et simultanéité dépendent séparément des fondations ; l'asymétrie dépend des deux.
 - Le texte détaillé du temps propre précède maintenant celui de la simultanéité ; leurs transitions et critères de sortie ont été révisés.
 - Les branches Doppler, trois voyageurs, Schwarzschild et Mach restent facultatives ou connexes. Le contenu de composition des vitesses est destiné à être récupéré dans l'article 2 des fondations, sans duplication ; son déplacement effectif n'est pas effectué dans cette PR.
 - L'article de fondations demeure à produire : aucun article publié n'est présenté comme couvrant déjà l'ensemble des postulats, de la synchronisation et de la dérivation de Lorentz.
 
-La section 11 du blueprint explicite les dépendances scientifiques et les distingue de l'ordre éditorial. Elle prévaut sur l'ordre ancien des sections historiques et rend les arbitrages traçables. Les articles publiés n'ont pas été modifiés.
+La section 11 du blueprint explicite les dépendances scientifiques et les distingue de l'ordre éditorial. Elle sépare explicitement le parcours fondations de la série des jumeaux, maintient l'entrée autonome et prévaut sur l'ordre ancien des sections historiques. Les articles publiés n'ont pas été modifiés.
 
 Cette synchronisation documentaire ne constitue ni une validation scientifique finale ni une validation de rendu. La PR Wiki #566 reste ouverte en brouillon ; ses tests n'ont pas été exécutés localement à ce stade.
+
+
+## 13.12 Addendum — séparation des fondations et des applications, sans perte de contenu
+
+La revue de l'issue #367 et de R0 §11.6 impose de préciser le partage du contenu existant sur le temps propre. Le blueprint des jumeaux ne doit pas faire porter à l'article d'application la construction générale qui appartient au parcours de fondations.
+
+### Répartition cible
+
+| Contenu existant | Destination cible | Traitement |
+|---|---|---|
+| Définition du temps propre depuis l'intervalle de Minkowski | Fondations, article 4 | Généraliser et enseigner une fois |
+| Formule différentielle et intégrale sur une ligne d'univers | Fondations, article 4 | Construire la méthode générale |
+| Preuve de maximalité inertielle dans Minkowski | Fondations, article 4 | Établir le résultat avec événements fixés, hypothèses et limites |
+| Application numérique Simon/Kara, 10 ans contre 6 ans | Série des jumeaux, module temps propre | Réutiliser la formule et le théorème, sans répéter la preuve |
+| Distinction entre durée propre, date simultanée et signal reçu | Fondations puis applications | Définir les objets, puis montrer leur rôle dans le scénario |
+| Dates 1,8 ans / 8,2 ans et changement de référentiel | Série des jumeaux, module simultanéité | Application spécifique au demi-tour |
+| Réciprocité locale et synthèse de l'asymétrie | Série des jumeaux, module asymétrie | Réunir les deux résultats sans faire de l'accélération une pénalité additive |
+
+L'article existant `temps-propre-paradoxe-jumeaux.mdx` contient actuellement à la fois la construction générale, l'intégrale, la preuve de maximalité et l'application 10/6. La migration cible est donc un **découpage raisonné**, pas une réécriture à partir de zéro : préserver les calculs, les hypothèses, les références expérimentales et les limites, puis déplacer le socle général vers l'article 4 des fondations.
+
+### Entrée narrative
+
+R0 §11.5 demande une entrée autonome qui pose le scénario sans livrer les résultats ni la résolution avant les articles d'application. Le blueprint cible donc une entrée qui formule la question et identifie les événements communs, sans révéler 10/6 ni 1,8/8,2. L'article d'entrée et `src/data/twins-series.ts` les affichent encore actuellement : cette correction de contenu et de métadonnées reste à effectuer après validation R0.
+
+### Restauration et ordre du squelette
+
+Le squelette détaillé du blueprint des jumeaux est maintenant complet et ordonné : entrée autonome, renvoi explicite vers les prérequis transversaux des fondations (hors série jumeaux), application du temps propre, simultanéité, asymétrie, puis branches facultatives Doppler, trois voyageurs, Mach et Schwarzschild. La composition relativiste des vitesses n'y figure plus : elle est récupérée dans le blueprint des fondations, article 2, comme application secondaire des transformations.
+
+Le blueprint fondations, article 4, inclut maintenant l'intervalle de Minkowski, la définition différentielle et intégrale du temps propre et la maximalité inertielle sous hypothèses explicites. Le blueprint jumeaux renvoie à ce socle et conserve l'application Simon/Kara.
+
+### État
+
+Ces changements restent des propositions documentaires en brouillon. Aucun article MDX, frontmatter, slug, registre de navigation ou donnée de série n'est modifié dans cette PR. Les migrations attendent la validation humaine de R0 et la revue scientifique des preuves et sources.
+
+
+### Séquence de migration après validation humaine de R0
+
+1. Créer la projection de série des fondations conformément au contrat générique de métadonnées ; ne pas créer un second mécanisme de navigation.
+2. Réaffecter `composition-vitesses-relativite.mdx` à l'article 2 des fondations, compléter la dérivation de Lorentz depuis les postulats et conserver la composition comme application secondaire.
+3. Répartir `temps-propre-paradoxe-jumeaux.mdx` : socle général (intervalle, définition/intégrale, maximalité qualifiée) dans l'article 4 des fondations ; application Simon/Kara (10/6) dans le parcours jumeaux. Préserver les calculs, localisateurs, sources, figures utiles et limites ; éviter la duplication.
+4. Réviser `paradoxe-des-jumeaux.mdx` pour poser la question sans révéler prématurément 10/6 ni 1,8/8,2 ; maintenir les événements et les paramètres nécessaires au raisonnement.
+5. Mettre à jour `src/data/twins-series.ts`, les rôles, appartenances, liens et dépendances selon le contrat générique ; retirer la composition de la série des jumeaux et conserver le parcours essentiel temps propre → simultanéité → asymétrie.
+6. Réconcilier les issues transversales #121 et les issues individuelles #180–#186 uniquement pour les changements décidés ; conserver leurs validations propres.
+7. Valider séparément : sources/claims dans Wiki Knowledge, exactitude des démonstrations, cohérence pédagogique, non-régression des médias et interactions, rendu responsive/accessibilité, puis temps de lecture.
+
+**Condition de départ :** aucune de ces migrations de contenu ou de métadonnées ne doit être engagée avant l'approbation humaine de R0 et la validation documentaire des preuves qui seront déplacées.
+
+
+## 13.13 Matrice de conservation et de redistribution des articles existants
+
+L'inspection des cinq fichiers MDX existants permet maintenant de définir une migration section par section. Tous sont actuellement en statut frontmatter `review` ; il s'agit de contenus présents dans le catalogue, pas de textes dont la publication finale serait acquise. Aucun de ces fichiers n'est modifié dans les PR #433 ou #569.
+
+| Fichier et section actuelle | Destination cible | Décision de conservation |
+|---|---|---|
+| `composition-vitesses-relativite.mdx` — §1 addition classique | Fondations, article 2 | Conserver comme point de départ galiléen |
+| Même article — §2 lumière et échec galiléen | Fondations, article 2 | Conserver l'invariance de c comme motivation |
+| Même article — §3 origine de la formule | Fondations, article 2 | Réécrire l'amont : dériver Lorentz depuis les postulats avant de dériver la composition |
+| Même article — §4 conséquences | Fondations, article 2 | Conserver l'interprétation du mélange espace-temps ; retirer les renvois qui font des jumeaux la suite immédiate obligatoire |
+| `temps-propre-paradoxe-jumeaux.mdx` — §1 événements, référentiels, trajectoires | Fondations articles 3–4 et application jumeaux | Répartir les définitions générales dans le socle ; garder les événements Simon/Kara dans l'application |
+| Même article — §2 intervalle de Minkowski et temps propre | Fondations, article 4 | Déplacer la définition, la signature, la relation différentielle et l'intégrale |
+| Même article — §3 calcul des deux jumeaux | Jumeaux, module temps propre | Conserver l'application numérique 10/6 et les intégrales du scénario |
+| Même article — §4 maximalité inertielle | Fondations, article 4 | Conserver la preuve, mais borner explicitement Minkowski simplement connexe, événements fixés et trajectoires temporelles admissibles |
+| Même article — §5 accélération non additive | Jumeaux, module asymétrie | Consolider avec la section 4 de l'article asymétrie ; éviter la répétition |
+| Même article — §6 expérience de symétrie | Jumeaux, module asymétrie | Conserver comme contre-exemple à l'explication « l'accélération fait vieillir moins » ; fusionner avec l'expérience déjà présente en asymétrie |
+| Même article — §7 tests expérimentaux (muons, Hafele–Keating, horloges optiques) | Fondations, article 4 | Conserver les trois familles de tests et leurs sources ; prévoir un renvoi bref depuis l'application jumeaux |
+| `simultaneite-relativite-restreinte.mdx` — §1 synchronisation | Fondations, article 3 | Conserver la procédure opérationnelle et ses hypothèses |
+| Même article — §2 référentiels et découpages du maintenant | Fondations, article 3 | Conserver la transformation et la simultanéité relative |
+| Même article — §3 application au demi-tour | Jumeaux, module simultanéité | Conserver les calculs 1,8/8,2, la différence de 6,4 ans et le cas du demi-tour fini |
+| Même article — §4 trois notions | Fondations article 3 + rappel dans jumeaux | Définir lecture locale, date attribuée et signal reçu une fois ; réutiliser sans redéfinir longuement |
+| `asymetrie-paradoxe-jumeaux.mdx` — §§1–3 | Jumeaux, module asymétrie | Conserver réciprocité locale, accéléromètre, référentiels successifs et trajectoire globale |
+| Même article — §4 accélération et vieillissement | Jumeaux, module asymétrie | Conserver comme synthèse ; renvoyer à la preuve générale de maximalité des fondations |
+| Même article — §5 expérience de symétrie | Jumeaux, module asymétrie | Conserver ; fusionner avec le doublon de l'actuel article temps propre |
+
+### Entrée des jumeaux : contenu à dégonfler, médias à préserver
+
+Le fichier `paradoxe-des-jumeaux.mdx` révèle actuellement trop tôt une partie de la résolution :
+
+- `Le scénario de référence` donne déjà les durées 10 ans et 6 ans.
+- `Pourquoi la réciprocité ne conduit-elle pas à une contradiction ?` explique déjà le changement de référentiel et les dates 1,8/8,2.
+- `Explorer le demi-tour` place `<TwinsExplorer />` avant l'article qui construit la simultanéité.
+- `Le résultat en bref` livre la conclusion complète sur la différence d'âge et l'asymétrie.
+
+Cible après validation R0 : conserver le cadre et les paramètres du scénario, mais laisser les durées finales et les dates attribuées aux articles qui les démontrent ; transformer le paragraphe sur la réciprocité en question ouverte ; retirer du parcours jumeaux la rubrique « Préparation recommandée — Partir de la mécanique classique » et renvoyer plutôt vers l'article 2 des fondations comme application secondaire ; déplacer l'explorateur interactif dans l'article de simultanéité, après le calcul ; déplacer la synthèse finale après le noyau essentiel.
+
+Le composant `<TwinsExplorer />` doit être conservé, pas supprimé. `<TwinsConceptDiagrams />` doit également être conservé : ses diagrammes de composition, de temps propre et de lignes d'univers devront être distribués dans les articles qui enseignent effectivement ces notions ou dans une synthèse post-parcours. Les alternatives textuelles, interactions clavier, états initiaux et rendus mobiles devront être vérifiés après déplacement.
+
+### Règles de migration
+
+- Ne pas dupliquer une démonstration complète entre fondations et jumeaux ; préférer un résultat démontré une fois et une application qui le cite.
+- Ne pas supprimer les preuves expérimentales ni les références lors du déplacement ; conserver leur provenance et leurs localisateurs.
+- Ne pas confondre déplacement de contenu, changement de `series` / `seriesOrder` / `seriesRole` et ordre des prérequis.
+- Préserver les slugs ou fournir des redirections si une page change d'appartenance ou d'URL.
+- Réexécuter les contrôles de contenu, liens internes, médias, navigation, responsive et accessibilité après migration.
+
+
+## 13.14 Contrôle mathématique ciblé — maximalité inertielle
+
+La preuve déjà présente dans `temps-propre-paradoxe-jumeaux.mdx` est mathématiquement cohérente dans le cadre annoncé. Pour deux événements séparés par un intervalle de genre temps dans le Minkowski standard, il existe un référentiel inertiel où ils ont le même lieu spatial. Dans ce référentiel, toute trajectoire temporelle future reliant ces événements vérifie :
+
+`dτ/dt = √(1−v²/c²) ≤ 1`.
+
+En intégrant entre les deux coordonnées temporelles fixées, on obtient `τ ≤ Δt`. L'égalité exige `v=0` presque partout dans ce référentiel : la ligne d'univers inertielle qui relie les événements maximise donc le temps propre. Dans le scénario Simon/Kara, Simon suit cette ligne et Kara une autre trajectoire entre les mêmes événements.
+
+**Hypothèses à conserver dans la version fondations :**
+- les deux événements sont fixés et séparés par un intervalle de genre temps ;
+- les trajectoires comparées sont futures et temporelles ;
+- l'espace-temps est le Minkowski standard, sans identification topologique ;
+- la comparaison porte sur les mêmes événements, et non sur des durées coordonnées prises dans des référentiels différents.
+
+La formulation « Minkowski simplement connexe » sert ici à exclure les identifications topologiques ; elle ne doit pas être présentée comme une hypothèse technique supplémentaire de l'inégalité dans les coordonnées de Minkowski standard. En espace-temps courbe, une géodésique peut maximiser localement le temps propre avant des points conjugués, mais la maximalité globale dépend de la géométrie et de la topologie. Ne jamais généraliser en « toute géodésique maximise toujours le temps propre ».
+
+Ce contrôle confirme la faisabilité du transfert vers l'article 4 des fondations ; il ne remplace pas la revue scientifique de toutes les autres affirmations ou controverses.
+
+
+## 13.15 Projection cible de `src/data/twins-series.ts` et des métadonnées
+
+La migration devra rester alignée sur le contrat générique de série : `seriesOrder` est l'ordre canonique ; `seriesTrack` et `seriesRole` qualifient l'appartenance et la fonction. Ne pas créer une seconde liste d'ordre dans `twinsSeries`.
+
+| Élément actuel | Cible après validation R0 |
+|---|---|
+| `overview` : l'entrée « pose le scénario et ses résultats » | Dire qu'elle pose la question et les événements, sans annoncer les résultats |
+| `prerequisites` globaux : Lorentz est utilisé mais non construit | Distinguer les prérequis minimaux de l'entrée des prérequis locaux des articles calculatoires, couverts par la série fondations |
+| Étape `00` entrée | Garder `seriesOrder: 0`, supprimer les durées 10/6 de `idea`, `relations` et `example`, ne plus expliquer 1,8/8,2 ; renvoyer vers les épisodes qui établissent ces résultats |
+| Étape `01` composition | Retirer de `twinsSeries.steps` ; réaffecter l'article existant à l'article 2 des fondations, sans changer son slug si cela n'est pas nécessaire |
+| Étape `02` temps propre | Devient le premier module d'application des jumeaux (`seriesOrder: 1`) ; objectifs, notions et preuves décrivent le calcul 10/6, avec renvoi au socle général de l'article 4 des fondations |
+| Étape `03` simultanéité | Devient `seriesOrder: 2` ; conserver l'application 1,8/8,2 et déplacer la construction générale de synchronisation/Lorentz vers l'article 3 des fondations |
+| Étape `04` asymétrie | Devient `seriesOrder: 3` ; conserver la synthèse, sans répéter la preuve de maximalité |
+| Étape `05` Doppler | Devient `seriesOrder: 4`, reste complément observationnel facultatif |
+| Étape `06` trois voyageurs | Devient `seriesOrder: 5`, reste extension facultative |
+| Dépendance `01 → 03` « Préparation recommandée » | Supprimer ; la composition n'est plus un prérequis ni une étape interne des jumeaux |
+| Dépendances `02 → 03 → 04` | Renuméroter en `01 → 02 → 03`, sans changer le sens pédagogique |
+| Dépendances vers Doppler et trois voyageurs | Renuméroter selon les nouveaux indices, conserver leur caractère facultatif et leurs prérequis effectifs |
+| `dependencyNote` et liens de l'entrée | Expliquer l'autonomie de l'entrée, les prérequis locaux des calculs et le renvoi vers les fondations ; ne plus présenter la composition comme une préparation interne |
+
+Le slug de la série fondations et les valeurs exactes de `seriesTrack`/`seriesRole` devront être pris dans le contrat existant ou validés avant implémentation ; ils ne sont pas inventés dans ce plan.
