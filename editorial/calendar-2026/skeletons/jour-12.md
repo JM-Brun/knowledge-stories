@@ -111,7 +111,7 @@ La correction doit détailler le raisonnement, les conventions et les endroits o
 
 ## 8. Connexions
 
-J11 (régularisation : exemple d’un mécanisme qui modifie le compromis), J15 (protocole), J19 (incertitude). J12 doit isoler la variabilité entre échantillons et la décomposition biais–variance ; ne pas refaire le tutoriel Ridge/Lasso de J11.
+J11 (régularisation : exemple d’un mécanisme qui modifie le compromis), J15 (protocole), J19 (incertitude). L'article doit isoler la variabilité entre échantillons et la décomposition biais–variance ; ne pas refaire le tutoriel Ridge/Lasso de J11.
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
