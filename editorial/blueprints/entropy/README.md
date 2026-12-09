@@ -1,6 +1,6 @@
 # Série Entropie — carte pédagogique et couverture des blueprints
 
-> Statut au 2026-12-08 : cinq StoryBlueprints et revue scientifique claim par claim documentés ; PR #426, #427, #428 et #429 fusionnées. Les compléments transversaux des §§24–25 du dossier Wiki Knowledge sont intégrés dans la branche de révision des blueprints ; les localisateurs Cover–Thomas/Kraft et Tong sur la composition thermodynamique sont désormais intégrés dans les blueprints Shannon et Gibbs (PR #450) ; les identités algébriques de Gibbs et la caractérisation logarithmique sont démontrées dans les blueprints avec leurs hypothèses. Validation pédagogique globale et éditoriale toujours ouvertes. Le travail restant est synthétisé dans [le document de reprise](../../audits/entropy-series-remaining-work-2026-12-08.md). Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
+> Statut au 2026-12-09 : cinq StoryBlueprints et revue scientifique claim par claim documentés ; PR #426, #427, #428 et #429 fusionnées. Les compléments transversaux des §§24–25 du dossier Wiki Knowledge sont intégrés dans la branche de révision des blueprints ; les localisateurs Cover–Thomas/Kraft sont intégrés dans Shannon et les localisateurs Tong sur la composition thermodynamique dans Boltzmann et Gibbs (PR #450) ; les identités algébriques de Gibbs et la caractérisation logarithmique sont démontrées dans les blueprints avec leurs hypothèses. Validation pédagogique globale et éditoriale toujours ouvertes. Le travail restant est synthétisé dans [le document de reprise](../../audits/entropy-series-remaining-work-2026-12-08.md). Les liens sont pédagogiques et ne représentent pas des relations scientifiques canoniques.
 
 ## 1. Identifiants éditoriaux et carte de dépendances
 
@@ -131,7 +131,7 @@ Toutes les figures devront avoir un texte alternatif informatif, ne pas reposer 
 - La fiche Gibbs est la plus dense : maintenir le calcul variationnel de Jaynes comme un contrepoint d'un paragraphe au maximum, sans dérivation détaillée.
 - La fiche Agrégation ne doit pas ajouter un second exemple après la table jointe ; la projection \(W\mapsto Y\) réutilise la même loi.
 - La fiche finale ne refait aucun calcul de logits ou de softmax : elle réutilise l'exemple LLM Lab et se concentre sur les différences d'objet et d'interprétation.
-- La fiche Shannon ne développe pas les théorèmes de codage ; ce détour n'est pas nécessaire aux objectifs du parcours.
+- La fiche Shannon peut conserver une capsule de codage strictement courte et sourcée (condition de Kraft distincte de la borne de longueur moyenne), sans preuve ni développement de la théorie des codes. Si la contrainte de 8–12 minutes ne tient pas à la relecture, cette capsule est le premier élément à retirer ou à reléguer en encadré facultatif.
 - La durée effective, les transitions et la couverture réelle des objectifs ne pourront être validées qu'après rédaction des cinq fiches de révision et revue du rendu public.
 
 ## 10. Implémentation de la vue de révision — état du dépôt
@@ -182,4 +182,4 @@ Les §§24–25 du dossier Wiki Knowledge ajoutent des exigences de conception q
 - **Gibbs :** démontrer brièvement l'additivité pour les lois discrètes indépendantes et la correction par information mutuelle pour les lois dépendantes ; renvoyer l'interprétation à Agrégation. Cette identité algébrique ne prouve pas l'additivité thermodynamique.
 - **Prérequis transversal :** la mesure et les fondements probabilistes restent un article distinct en brouillon Wiki Knowledge, jamais une sixième fiche Entropie.
 
-Les claims physiques sur l'additivité/extensivité et les résultats de codage restent à contrôler par sources/localisateurs ; les identités algébriques démontrées dans les blueprints sont qualifiées comme telles, sans être confondues avec des résultats thermodynamiques. La validation globale des cinq fiches demeure séparée de la revue scientifique claim par claim.
+Les localisateurs source-scoped sur l'additivité/extensivité et le codage/Kraft sont maintenant intégrés dans la branche PR #450. Les identités algébriques démontrées dans les blueprints sont qualifiées comme telles, sans être confondues avec des résultats thermodynamiques. La validation globale des cinq fiches demeure séparée de la revue scientifique claim par claim. La validation globale des cinq fiches demeure séparée de la revue scientifique claim par claim.
