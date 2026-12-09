@@ -41,7 +41,7 @@ Cette étape précède l'arbitrage global. Elle ne crée pas de nouveau jalon : 
 - [x] Boltzmann : expliciter le passage cardinalité → mesure uniforme → probabilité ; ajouter la formule générale \(P(A)=\sum_{m_i\in A}p_i\) et les conditions sous lesquelles elle se réduit à \(\Omega(A)/N\).
 - [x] Boltzmann : intégrer la motivation par composition factorisable, l'équation \\(f(xy)=f(x)+f(y)\\), l'hypothèse de régularité et les limites (interactions, corrélations, contraintes globales, systèmes non additifs).
 - [x] Shannon : intégrer une capsule courte sur entropie et longueur moyenne de code ; conserver les preuves de codage détaillées hors périmètre tant que les localisateurs Cover–Thomas/Kraft ne sont pas disponibles.
-- [ ] Shannon : obtenir les localisateurs Cover–Thomas/Kraft avant d'ajouter une formule ou une preuve de codage.
+- [x] Shannon : localisateurs Cover–Thomas/Kraft obtenus et intégrés dans les blueprints par la PR #450 (Cover & Thomas, 2e éd., §§5.2–5.5, pp. 107–117).
 - [x] Shannon : réutiliser les localisateurs Shannon (1948), partie I, §7, théorèmes 3 et 4, pour les séquences typiques des sources étudiées ; ne pas généraliser silencieusement à toute source stationnaire ergodique.
 - [x] Gibbs : signaler l'additivité pour des distributions indépendantes et renvoyer la dépendance à la fiche Agrégation.
 - [x] Gibbs : démontrer l'identité d'additivité pour les lois discrètes indépendantes et sa correction par information mutuelle à partir de la définition ; ne pas la confondre avec l'additivité thermodynamique.
@@ -169,3 +169,28 @@ Aucun nouveau registre, workflow ou backlog parallèle n'est requis.
 - [PR #428 — clarification Gibbs](https://github.com/JM-Brun/knowledge-stories/pull/428)
 - [PR #429 — document de reprise initial, fusionnée](https://github.com/JM-Brun/knowledge-stories/pull/429)
 - [Wiki Knowledge — dossier de recherche, §§24–25](https://github.com/JM-Brun/wiki-knowledge/blob/main/docs/research/entropie-series-preparation.md#24-renforcement-pdagogique--quiprobabilit-logarithme-et-gnralisation-de-gibbs-2026-12-08)
+
+
+## Mise à jour de statut — 2026-12-09
+
+Cette note du 8 décembre est conservée comme photographie historique. Les points suivants ont évolué depuis sa rédaction :
+
+- **Localisateurs Shannon / codage :** résolus par la PR #450, fusionnée dans `main`. Cover & Thomas, 2e éd., §§5.2–5.5, pp. 107–117, distingue condition de Kraft, codes optimaux, borne de longueur moyenne et codes uniquement décodables. La capsule de codage reste courte et facultative ; aucune preuve complète n'est ajoutée à la fiche.
+- **Composition et extensivité thermodynamiques :** localisateurs Tong §1.2.1 et §1.4.3 intégrés pour distinguer systèmes non-interagissants à énergies fixées, échange d'énergie et extensivité. La revue scientifique ciblée des blueprints est donc achevée ; elle ne vaut pas validation pédagogique globale.
+- **Cohérence de la capsule Shannon :** la carte de série et le blueprint sont réconciliés dans #450. La formulation à retenir est une capsule brève, optionnelle et première candidate à la coupe si la durée réelle dépasse la cible.
+- **Synchronisation Atelier :** #419 avait synchronisé une version antérieure des blueprints. Les changements #426–#428 puis #450 ne sont pas encore transposés dans `src/data/entropy-series.ts` ni dans les pages de synthèse. Cette synchronisation reste bloquée par la décision éditoriale globale ; ne pas la lancer avant acceptation.
+- **PR #457 :** nettoyage documentaire de la phrase dupliquée dans le README et précision du statut de validation pédagogique du blueprint Agrégation. Elle ne modifie pas le fond scientifique.
+
+### État opérationnel corrigé
+
+| Étape | État au 9 décembre |
+|---|---|
+| A0 — exigences transversales et preuves localisées | Revue scientifique ciblée achevée ; localisateurs Shannon et Tong intégrés. Charge cognitive et durées réelles encore à mesurer. |
+| A — arbitrage éditorial global | Bloquant : décision humaine sur la question directrice, le public, la promesse, les cinq fiches, leurs transitions et leurs durées cibles. |
+| B — synchronisation de la vue de révision | En attente de A ; ne pas modifier `entropy-series.ts` ni les pages associées avant acceptation. |
+| C — figures | Cinq spécifications et textes alternatifs présents ; figures non produites ni validées. |
+| D — validation du rendu | En attente de B et C ; tests, accessibilité, responsive et durée réelle non établis sur une version synchronisée. |
+| E — publication | Non autorisée à ce stade ; vue Atelier reste noindex. |
+| F — articles | Bloqués jusqu'à validation globale et décision de publication de la vue de révision. |
+
+La PR #450, la revue scientifique claim par claim et la présence de cinq fiches provisoires ne constituent pas une approbation humaine du parcours. Les portes de validation restent inchangées.
