@@ -21,6 +21,8 @@ description: "Comment des prédictions peuvent rester identiques alors que les c
 
 Imaginons un modèle qui prédit la consommation énergétique d'un logement à partir de sa surface et d'une mesure de volume. Ces deux variables décrivent des dimensions différentes, mais dans le parc immobilier observé, elles sont presque proportionnelles.
 
+Le scénario immobilier sert ici d'intuition. Les vecteurs numériques présentés plus loin sont entièrement synthétiques, sans unité physique : ils ne représentent pas des logements observés.
+
 Le modèle s'écrit :
 
 $$
@@ -138,6 +140,8 @@ On ajuste le même modèle, avec constante, pour deux valeurs de $\delta$ :
 | $\delta=0{,}05$ | 0,9999884 | 9,344 | −4,348 | 0,13007 |
 | $\delta=0{,}005$ | 0,9999999 | 48,475 | −43,478 | 0,13007 |
 
+Dans cette expérience à deux prédicteurs, le VIF de chacun vaut environ 43 104 pour $\delta=0{,}05$, puis 4 306 183 pour $\delta=0{,}005$. Ces valeurs très élevées illustrent la quasi-redondance construite ici ; elles ne constituent pas des seuils universels de décision.
+
 La corrélation se rapproche encore de 1. Les coefficients deviennent beaucoup plus grands et opposés. Pourtant, la somme des carrés des résidus (RSS) et les prédictions ajustées sont identiques à la précision numérique près.
 
 Précision importante : ici, on ne perturbe pas les observations de $y$ ni on ne rééchantillonne les logements. On modifie la représentation du second prédicteur en faisant varier $\delta$. L'exemple isole ainsi un changement de coordonnées dans un même espace de prédiction. Il illustre la fragilité de l'attribution des coefficients, mais ne constitue pas à lui seul une expérience de sensibilité au bruit de mesure.
@@ -205,7 +209,7 @@ Cette expérience est volontairement construite pour isoler le mécanisme. Elle 
 
 ## Ce que les diagnostics peuvent dire {#diagnostic}
 
-Une corrélation proche de 1 entre deux variables est un signal utile, mais elle ne résume pas toute la dépendance entre plusieurs prédicteurs. Une variable peut être approximativement reconstruite par une combinaison de plusieurs autres, même si aucune corrélation paire à paire ne paraît extrême.
+Une corrélation proche de $+1$ ou de $-1$ entre deux prédicteurs est un signal utile, mais elle ne résume pas toute la dépendance entre plusieurs prédicteurs. Une variable peut être approximativement reconstruite par une combinaison de plusieurs autres, même si aucune corrélation paire à paire ne paraît extrême.
 
 Quelques outils répondent à des questions différentes :
 
