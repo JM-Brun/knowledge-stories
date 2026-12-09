@@ -3,7 +3,7 @@ title: "Qu'est-ce qui a vraiment amélioré le modèle ?"
 day: 20
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "13–20 min"
+readingTimeTarget: "10–15 min"
 canonicalConcept: "Conception expérimentale et ablation (`conception-experimentale-et-ablation`) — concept général à créer"
 ---
 
@@ -23,7 +23,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 ## État
 
 - [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
-- [ ] Sources primaires et références vérifiées.
+- [ ] Sources primaires et références vérifiées et ingérées dans Wiki Knowledge.
 - [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
 - [ ] Angle distinctif et contribution pédagogique formulés.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
@@ -38,9 +38,9 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Objectif observable :** Concevoir une comparaison qui isole l'effet d'une modification et identifier les limites d'une ablation.
 
-**Durée cible :** 13–20 minutes.
+**Durée cible :** 10–15 minutes.
 
-À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
+À la fin, le lecteur doit être capable de distinguer une comparaison descriptive d'une expérience contrôlée, de proposer un plan minimal pour isoler un effet et d'expliquer pourquoi une ablation isolée ne suffit pas toujours à attribuer un gain. La vérification opérationnelle de ces acquis relève d'un atelier séparé.
 
 ## 2. Situation d'entrée et fil narratif
 
@@ -48,13 +48,13 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Tension à maintenir :** faire évoluer une question concrète vers une explication conceptuelle. Ne pas commencer par une définition encyclopédique. Le récit doit apporter une situation, une décision ou une surprise ; il ne remplace pas l'explication.
 
-**Déroulé narratif provisoire :** Décrire le résultat ; lister hypothèses concurrentes ; établir baseline ; modifier un facteur ; répéter ; examiner interactions et coût.
+**Déroulé narratif provisoire :** constater un gain après plusieurs changements ; formuler les explications concurrentes ; définir une baseline et une métrique primaire ; isoler les modifications ; examiner les interactions ; comparer les coûts et la robustesse avant de conclure.
 
 **Question de relance :** quelle observation ou quel calcul pourrait faire changer l'intuition initiale du lecteur ?
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** Conception expérimentale et ablation (`conception-experimentale-et-ablation`) — concept général à créer.
+**Concept pivot :** conception expérimentale et attribution des gains — concept canonique à définir dans Wiki Knowledge avant rédaction. Ne pas traiter le slug provisoire comme un identifiant canonique.
 
 **Notions à couvrir :** baseline, ablation, variable contrôlée, protocole, réplication, comparaison appariée, budget expérimental, interaction.
 
@@ -68,7 +68,11 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 4. Expérience, démonstration ou preuve
 
-**Dispositif proposé :** Construire un tableau d'ablation pour un pipeline non-LLM simple (par exemple un système de prévision ou de classification tabulaire) ; comparer changements isolés et combinés.
+**Dispositif proposé :** prendre un pipeline tabulaire non-LLM avec une baseline figée et trois modifications candidates (par exemple une transformation, une famille de variables et une étape de régularisation). Définir avant les essais la métrique primaire, les contraintes, le protocole de validation et le budget de calcul. Comparer les modifications isolées, puis un plan factoriel réduit permettant d'observer au moins une interaction plausible.
+
+**Table minimale à produire :** configuration exacte ; différence par rapport à la baseline ; métrique et incertitude ; coût (temps ou ressources) ; protocole et graines ; conclusion autorisée.
+
+**Contrôles :** mêmes partitions et même unité d'évaluation ; mêmes règles de prétraitement ; budget et nombre d'essais documentés ; graines multiples si la stochasticité est une source de variation pertinente. Le test final reste intact jusqu'au gel des choix. Si la sélection utilise les résultats de validation, ne pas présenter cette validation comme une estimation indépendante finale.
 
 **Matériel à préparer :**
 - données ou paramètres explicitement documentés ;
@@ -80,7 +84,14 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 5. Angle distinctif — contribution de cette journée
 
-**Piège central à désamorcer :** Une ablation isolée ne mesure pas toujours un effet causal indépendant lorsque les composants interagissent ; les budgets doivent être comparables.
+**Piège central à désamorcer :** retirer un composant et observer une baisse ne mesure pas nécessairement sa contribution indépendante. Le résultat dépend de la baseline, des composants restants, de l'ordre des modifications, du budget d'optimisation et des interactions. Une ablation est une comparaison conditionnelle à une configuration ; elle ne prouve pas automatiquement un effet causal généralisable.
+
+**Distinctions structurantes :**
+- **Ablation** : retirer ou neutraliser un composant dans une configuration donnée.
+- **Comparaison contrôlée** : ne faire varier qu'un facteur tout en maintenant les autres conditions comparables.
+- **Plan factoriel** : faire varier plusieurs facteurs selon un plan qui permet d'estimer leurs effets et certaines interactions.
+- **Réplication** : répéter l'expérience pour caractériser la variabilité pertinente ; répéter les graines ne remplace pas plusieurs échantillons indépendants.
+- **Attribution** : conclure seulement sur l'effet identifié par le plan expérimental et sa population cible.
 
 **Question éditoriale à résoudre avant rédaction :**
 1. Comment les ressources de référence expliquent-elles généralement le sujet ?
@@ -99,15 +110,9 @@ Le texte final devra expliciter une situation de travail, l'erreur plausible, la
 
 ## 7. Vérification des acquis
 
-**Activité proposée :** Proposer un protocole minimal pour départager trois explications concurrentes d'un gain.
+## 7. Vérification des acquis — atelier séparé
 
-Prévoir 2 à 4 questions graduées :
-1. compréhension ou calcul direct ;
-2. prédiction de l'effet d'une modification ;
-3. transfert à un autre contexte ;
-4. éventuellement, identification d'une hypothèse insuffisante.
-
-La correction doit détailler le raisonnement, les conventions et les endroits où une hypothèse intervient.
+L'article du calendrier ne contient pas d'exercices. Un atelier distinct pourra présenter un pipeline modifié en plusieurs endroits et demander au lecteur de construire un plan d'expériences qui distingue effets principaux, interactions et coût. La correction devra expliciter ce que le plan permet d'identifier et ce qu'il laisse indéterminé.
 
 ## 8. Connexions
 
@@ -117,9 +122,13 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources à vérifier
 
-Références de conception expérimentale et ablation à choisir ; ne pas utiliser une page spécialisée LLM comme concept canonique.
+Références à identifier et ingérer dans Wiki Knowledge avant rédaction :
 
-Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
+- Un ouvrage de référence sur la conception et l'analyse des expériences (plans factoriels, randomisation, réplication, interactions), afin de ne pas réduire l'expérimentation à une succession d'ablation.
+- Une référence méthodologique sur les études d'ablation en apprentissage automatique, avec une analyse de leurs limites d'interprétation.
+- Une référence sur la sélection adaptative et la réutilisation des jeux de validation, pour relier J20 à J15–J19 sans répéter leur contenu.
+
+Le choix des sources devra permettre de distinguer le cadre général de l'expérimentation, les pratiques propres au ML et les précautions d'évaluation. Ne pas utiliser une page spécialisée LLM comme concept canonique.
 
 ## 10. Plan d'article pressenti
 
@@ -130,7 +139,7 @@ Pour chaque référence retenue, relever l'édition/version, le chapitre ou pass
 5. Exemple calculé, expérience ou démonstration.
 6. Limite ou contre-exemple.
 7. Application à une situation de Data Science.
-8. Questions et correction raisonnée.
+8. Synthèse.
 9. Synthèse et références.
 
 Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
@@ -142,6 +151,6 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
 - [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
 - [ ] Le transfert change effectivement une pratique ou une interprétation.
-- [ ] La correction des exercices teste l'objectif annoncé.
+- [ ] L'atelier séparé, s'il est créé, teste l'objectif annoncé.
 - [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
