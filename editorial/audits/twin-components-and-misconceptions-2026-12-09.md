@@ -163,3 +163,24 @@ Les quatre diffs ont été récupérés depuis GitHub et leurs fichiers/hunks in
 - La comparaison avec les fichiers `main` actuels montre que l'article principal est maintenant Simon–Kara et que trois voyageurs dispose de son propre article et composant. Cela ne prouve pas que chaque nuance historique de Clara–Noé est conservée ailleurs.
 
 **Action restante :** comparer le texte ajouté par #97 avec les sections actuelles de simultanéité et d'asymétrie, puis décider explicitement quels éléments sont déjà couverts, lesquels sont spécifiques à Clara–Noé et lesquels méritent une archive de provenance. Ne pas recopier le scénario entier dans le récit principal.
+
+
+## 7. Comparaison ciblée de l'apport Clara–Noé de la PR #97 avec le contenu actuel
+
+La comparaison du diff #97 avec l'article actuel d'entrée et l'article actuel d'asymétrie montre que la structure conceptuelle a été conservée, mais qu'un élément explicatif chiffré du legacy n'apparaît plus explicitement dans les passages actuels consultés.
+
+**Apports du diff #97 encore représentés dans le contenu actuel :**
+- Clara/Simon conserve un seul référentiel inertiel pour toute l'histoire.
+- Noé/Kara utilise deux référentiels inertiels successifs, avec accélération propre au demi-tour.
+- Le passage de 1,8 à 8,2 ans est une réattribution de simultanéité, non un saut physique de l'horloge terrestre.
+- L'accélération de coordonnées et l'accélération propre sont distinguées ; le choix de coordonnées ne change pas la lecture d'un accéléromètre.
+
+**Apport chiffré non retrouvé explicitement dans les passages actuels consultés :**
+
+Le diff #97 décomposait la durée terrestre attribuée successivement par le voyageur :
+`1,8 + 6,4 + 1,8 = 10 ans`.
+Cette somme rend visible comment les deux phases inertielles et le changement de simultanéité réconcilient la durée totale de la station. Les articles actuels donnent 1,8 et 8,2 ans et expliquent le changement de référentiel, mais l'addition des trois contributions n'apparaît pas dans les sections relues.
+
+**Décision proposée :** ne pas réintroduire automatiquement cette somme dans l'entrée, qui doit rester sans résolution prématurée. La réévaluer pour l'article d'asymétrie ou une synthèse post-parcours : elle peut faire un pont utile entre les dates attribuées par simultanéité et les 10 ans coordonnés de Simon. Vérifier les unités et le statut de ces contributions avant insertion.
+
+**Statut :** apport identifié ; destination non arbitrée. Ce n'est pas une perte démontrée dans l'ensemble du dépôt, seulement une absence dans les passages actuels d'entrée et d'asymétrie consultés.
