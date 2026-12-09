@@ -43,7 +43,7 @@ La série existante possède déjà une entrée, des chapitres sur la simultané
 
 ### Parcours essentiel
 
-Entrée narrative → fondations de relativité restreinte → préparation facultative (composition des vitesses) → temps propre → simultanéité → asymétrie.
+Entrée narrative → fondations de relativité restreinte → temps propre → simultanéité → asymétrie.
 
 ### Branches facultatives
 
