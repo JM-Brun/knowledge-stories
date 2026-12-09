@@ -141,3 +141,25 @@ Ce document est un complément de constat et de destination ; il ne crée pas de
 - Tester les quatre composants dans le rendu publié après migration.
 - Valider les 22 idées fausses avec une preuve ou activité et une localisation réelle dans le parcours.
 - Faire valider R0 avant toute modification des articles et métadonnées.
+
+
+## 6. Relevé des diffs historiques #97–#100
+
+Les quatre diffs ont été récupérés depuis GitHub et leurs fichiers/hunks inventoriés. Ce contrôle confirme les séquences de provenance ci-dessous, mais ne constitue pas encore une comparaison ligne à ligne de chaque formulation historique avec les articles actuels.
+
+| PR | Fichiers et volume du diff | Apport confirmé dans le diff | Conséquence pour la conservation |
+|---|---|---|---|
+| #97 | `paradoxe-des-jumeaux.mdx`, +76 lignes | Ajout du développement Clara–Noé : référentiel conservé par Clara, référentiels aller/retour de Noé, accélération propre, calcul 1,8/8,2 et 6,4 ans, continuité de la montre terrestre, question de compréhension | C'est une contribution substantielle, pas un simple changement de noms. Comparer les arguments et formulations au texte Simon–Kara actuel avant de décider si l'archive peut être seulement historique |
+| #98 | `paradoxe-des-jumeaux.mdx`, +109 / −1 lignes | Ajout de l'expérience Simon–Odile–Kara et de la comparaison aux trois rencontres, avec hypothèses, tableau des durées et interprétation | La variante trois voyageurs a été ajoutée en complément au scénario initial ; elle ne remplaçait pas Clara–Noé |
+| #99 | `ThreeTravellersExplorer.astro`, +202 lignes ; article, +39 / −45 lignes | Création de l'explorateur interactif et intégration dans l'article après les hypothèses, avant le tableau des rencontres | Conserver le composant et vérifier son emplacement actuel ; le passage à un article séparé doit préserver le texte et l'interaction |
+| #100 | `PersonName.astro`, `TwinsCover.astro`, `TwinsExplorer.astro`, article ; modifications importantes (+152 / −95 lignes pour l'article) | Renommage du scénario principal Clara–Noé en Simon–Kara, introduction classique/relativiste des vitesses, code couleur des personnages, réparation des équations du cas à trois voyageurs et conservation de l'explorateur | La migration de noms a concerné le scénario principal ; elle n'autorise pas à considérer l'expérience trois voyageurs comme un simple renommage. Vérifier les couleurs, équations et contenu séparé actuels |
+
+### Ce que ces diffs établissent — et ce qu'ils n'établissent pas
+
+- PR #97 a bien introduit une explication complète de l'asymétrie dans le scénario Clara–Noé.
+- PR #98 a ajouté une expérience distincte à trois voyageurs ; elle n'a pas remplacé le récit Clara–Noé.
+- PR #99 a ajouté une interaction spécifique au scénario à trois voyageurs.
+- PR #100 a renommé le scénario principal en Simon–Kara et a introduit des composants/repères sémantiques ; le scénario à trois voyageurs est resté présent.
+- La comparaison avec les fichiers `main` actuels montre que l'article principal est maintenant Simon–Kara et que trois voyageurs dispose de son propre article et composant. Cela ne prouve pas que chaque nuance historique de Clara–Noé est conservée ailleurs.
+
+**Action restante :** comparer le texte ajouté par #97 avec les sections actuelles de simultanéité et d'asymétrie, puis décider explicitement quels éléments sont déjà couverts, lesquels sont spécifiques à Clara–Noé et lesquels méritent une archive de provenance. Ne pas recopier le scénario entier dans le récit principal.
