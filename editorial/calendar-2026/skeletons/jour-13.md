@@ -3,8 +3,8 @@ title: "Apprendre en posant des questions"
 day: 13
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "11–16 min"
-canonicalConcept: "Arbres de décision (`arbres-de-decision`, identifiant historique CONCEPT-026) — page canonique draft"
+readingTimeTarget: "10–15 min"
+canonicalConcept: "decision-trees — page canonique draft"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -34,11 +34,11 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 1. Promesse et question
 
-**Question directrice :** Comment un arbre transforme-t-il une prédiction en une suite de questions sur les variables ?
+**Question directrice :** Comment choisir une question qui sépare utilement les observations — et pourquoi le meilleur choix local ne garantit-il pas le meilleur arbre ?
 
-**Objectif observable :** Calculer l'impureté avant et après un split et expliquer le critère local de sélection.
+**Objectif observable :** calculer le gain de Gini de deux séparations candidates, expliquer le choix glouton d’un arbre de classification et identifier ce que ce calcul ne garantit pas.
 
-**Durée cible :** 11–16 minutes.
+**Durée cible :** 10–15 minutes.
 
 À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
 
@@ -46,15 +46,15 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Scène d'ouverture :** Pour classer quelques observations, quelle première question sépare le mieux les groupes ?
 
-**Tension à maintenir :** faire évoluer une question concrète vers une explication conceptuelle. Ne pas commencer par une définition encyclopédique. Le récit doit apporter une situation, une décision ou une surprise ; il ne remplace pas l'explication.
+**Tension à maintenir :** le choix d’une séparation paraît évident quand on regarde un seul nœud ; le calcul pondéré révèle pourquoi une feuille parfaitement pure ne suffit pas à juger une partition. Le récit doit conduire à ce calcul, puis à la limite du choix local.
 
-**Déroulé narratif provisoire :** Présenter les observations ; comparer questions candidates ; calculer les impuretés ; choisir un split ; répéter ; introduire profondeur et élagage.
+**Déroulé narratif provisoire :** présenter un petit jeu binaire ; calculer l’impureté du nœud parent ; comparer deux splits en pondérant les enfants par leurs effectifs ; choisir le meilleur gain ; montrer que la procédure est gloutonne ; relier profondeur et surapprentissage sans développer tout le chapitre sur l’élagage.
 
-**Question de relance :** quelle observation ou quel calcul pourrait faire changer l'intuition initiale du lecteur ?
+**Question de relance :** pourquoi un split qui crée un enfant pur peut-il être moins bon qu’un split qui améliore les deux groupes ?
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** Arbres de décision (`arbres-de-decision`, identifiant historique CONCEPT-026) — page canonique draft.
+**Concept pivot :** arbres de décision (`decision-trees`) — page canonique draft. Le registre Wiki Knowledge confirme cet identifiant sémantique ; `arbres-de-decision` est le nom de fichier, pas l’identifiant canonique. Les concepts liés `gini-impurity-and-information-gain`, `cart-classification-and-regression-trees` et `binary-splits-and-binary-trees` sont également draft.
 
 **Notions à couvrir :** partition récursive, nœud, feuille, impureté de Gini, entropie, profondeur, élagage.
 
@@ -68,15 +68,63 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 4. Expérience, démonstration ou preuve
 
-**Dispositif proposé :** Calculer le gain d'impureté de deux questions sur un jeu de quelques observations, puis comparer les partitions.
+**Question expérimentale :** parmi deux séparations candidates, laquelle réduit le plus l'impureté du nœud parent ?
 
-**Matériel à préparer :**
-- données ou paramètres explicitement documentés ;
-- calculs reproductibles et vérifiés indépendamment ;
-- représentation visuelle seulement si elle rend un mécanisme ou un contraste plus intelligible ;
-- légende, unités, texte alternatif et équivalent textuel pour toute figure.
+### Exemple calculé, entièrement vérifiable
 
-**Résultat attendu :** à préciser après exécution. Ne pas annoncer un résultat avant de l'avoir calculé ou observé.
+Le nœud parent contient 10 observations : 6 de classe A et 4 de classe B. Son impureté de Gini est :
+
+\[
+G(P)=1-(0.6^2+0.4^2)=0.48.
+\]
+
+Comparer deux questions candidates.
+
+**Split A :**
+- enfant gauche : 4 A et 1 B, soit 5 observations ;
+- enfant droit : 2 A et 3 B, soit 5 observations.
+
+\[
+G(L)=1-(0.8^2+0.2^2)=0.32,\qquad
+G(R)=1-(0.4^2+0.6^2)=0.48.
+\]
+
+Impureté pondérée des enfants : \(0.5(0.32)+0.5(0.48)=0.40\). Gain : \(0.48-0.40=0.08\).
+
+**Split B :**
+- enfant gauche : 5 A et 0 B ;
+- enfant droit : 1 A et 4 B.
+
+\[
+G(L)=0,\qquad G(R)=1-(0.2^2+0.8^2)=0.32.
+\]
+
+Impureté pondérée : \(0.5(0)+0.5(0.32)=0.16\). Gain : \(0.48-0.16=0.32\).
+
+Sur cet échantillon et selon le critère Gini, le split B est préférable. Le poids des enfants est essentiel : on ne compare pas seulement la pureté maximale obtenue dans une branche.
+
+### Formalisation générale
+
+Pour un parent \(P\) et ses enfants \(C_j\), le gain d'impureté est :
+
+\[
+\Delta I=I(P)-\sum_j\frac{n_j}{n_P}I(C_j).
+\]
+
+En classification, Gini et entropie de Shannon sont deux critères possibles. Ils ne sont ni des métriques de performance sur test, ni des probabilités que le modèle soit faux. Le futur article peut privilégier Gini pour garder un calcul central ; l'entropie sera un contraste bref, sans refaire le cours de Shannon.
+
+### Ce que le calcul ne prouve pas
+
+- Il compare les candidats au nœud courant, sur les observations disponibles.
+- Un algorithme glouton choisit le meilleur split local puis poursuit dans les enfants ; il ne recherche pas l'arbre globalement optimal.
+- Un gain d'impureté élevé sur l'entraînement ne garantit pas une meilleure performance hors échantillon.
+- La profondeur, le nombre de feuilles et les contraintes de croissance contrôlent la complexité ; les détails du post-élagage restent un renvoi vers la fiche dédiée.
+
+**Reproductibilité :** les valeurs ci-dessus sont des calculs exacts à partir des effectifs indiqués. Pas de simulation ni de dépendance logicielle nécessaire. Une implémentation scikit-learn peut illustrer le vocabulaire, mais ne doit pas remplacer le calcul manuel ni servir de preuve de la propriété générale.
+
+### Visuel utile
+
+Un schéma unique montrant le parent et les deux partitions candidates, avec effectifs et impuretés pondérées. Il doit rendre visible pourquoi la pondération par effectif compte. Éviter un diagramme d'arbre décoratif qui n'ajoute rien au calcul.
 
 ## 5. Angle distinctif — contribution de cette journée
 
@@ -99,7 +147,7 @@ Le texte final devra expliciter une situation de travail, l'erreur plausible, la
 
 ## 7. Vérification des acquis
 
-**Activité proposée :** Calculer le gain de Gini de deux splits et expliquer quel choix l'algorithme fait à cette étape.
+**Activité proposée :** calculer le gain de Gini de deux partitions, justifier le choix local, puis expliquer pourquoi ce choix ne suffit pas à conclure que l’arbre obtenu est optimal ou généralisera.
 
 Prévoir 2 à 4 questions graduées :
 1. compréhension ou calcul direct ;
@@ -111,13 +159,17 @@ La correction doit détailler le raisonnement, les conventions et les endroits o
 
 ## 8. Connexions
 
-J11–J12 (complexité et généralisation), J14 (boosting), J06 (causalité).
+J11–J12 (régularisation, complexité et généralisation), J14 (boosting : réutilisation d’arbres comme apprenants de base), J06 (causalité : une règle prédictive n’est pas un effet causal). J05 et la série Entropie fournissent les notions informationnelles ; ne pas y recopier leurs développements.
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
 ## 9. Sources à vérifier
 
-Référence CART et documentation statistique à vérifier ; distinguer Gini, entropie et critères d'arrêt.
+- Breiman, Friedman, Olshen & Stone (1984), *Classification and Regression Trees*, pour la méthode CART, les critères de split et l’élagage. La monographie est une référence de fond ; vérifier les localisateurs exacts avant rédaction.
+- Documentation officielle [scikit-learn — Decision Trees](https://scikit-learn.org/stable/modules/tree.html), notamment « Classification criteria » et « Mathematical formulation », pour les conventions d’implémentation et les critères disponibles.
+- Réutiliser la fiche canonique `gini-impurity-and-information-gain` pour les définitions et propriétés, sans recopier sa démonstration complète.
+
+Distinguer arbre de décision (famille de modèles), CART (procédure particulière de partitionnement binaire), Gini/entropie (critères), et élagage (contrôle de complexité).
 
 Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
 
@@ -138,10 +190,10 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 ## 11. Critères de passage à l'article
 
 - [ ] L'angle narratif est concret et ne masque pas la question scientifique.
-- [ ] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués.
-- [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
+- [ ] L’identifiant canonique `decision-trees` et le statut `draft` sont vérifiés ; les concepts voisins draft sont signalés sans être présentés comme validés.
+- [ ] Les deux gains de Gini et leur pondération sont recalculés indépendamment ; les affirmations sur la recherche gloutonne et la généralisation sont sourcées.
 - [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
-- [ ] Le transfert change effectivement une pratique ou une interprétation.
+- [ ] Le transfert distingue lisibilité des règles, stabilité de l’arbre et validité prédictive ; aucune interprétation causale n’est inférée.
 - [ ] La correction des exercices teste l'objectif annoncé.
 - [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
