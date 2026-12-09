@@ -137,7 +137,7 @@ Le blueprint jumeaux et le `learning_path` du package Wiki Knowledge décrivent 
 
 **simultanéité → asymétrie → temps propre.**
 
-La section 11.5 de l'audit R0 (PR #372, fusionnée) recommande explicitement plutôt :
+La section 11.5 de l'audit R0 (PR #372, fusionnée) recommande explicitement l'ordre suivant, désormais repris par la page d'entrée et les données de série :
 
 **temps propre → simultanéité → synthèse de l'asymétrie.**
 
@@ -151,7 +151,7 @@ L'ordre **temps propre → simultanéité → synthèse de l'asymétrie** paraî
 2. La simultanéité explique ensuite pourquoi les descriptions coordonnées des référentiels d'aller et de retour attribuent des dates différentes aux événements terrestres distants.
 3. La synthèse de l'asymétrie réunit les deux niveaux : comparaison des temps propres et cohérence des descriptions coordonnées.
 
-Cette proposition évite de faire de la simultanéité une cause du vieillissement. Elle ne doit cependant pas conduire à introduire le calcul du temps propre avant d'avoir défini l'intervalle de Minkowski et les lignes d'univers.
+Cette progression évite de faire de la simultanéité une cause du vieillissement. Le chapitre actuel sur le temps propre construit déjà les événements, les lignes d'univers, l'intervalle de Minkowski, la formule différentielle et intégrale, ainsi qu'une preuve élémentaire de maximalité dans Minkowski. Le contrôle restant porte donc moins sur l'existence de ces explications que sur leur niveau d'accessibilité, leurs prérequis et leur raccord avec le parcours de fondations.
 
 ### Conditions de validation
 
@@ -256,11 +256,12 @@ En conséquence :
 ## 10. Plan d'exécution par étapes
 
 ### P0 — Réconcilier sans réécrire
-1. Relire la décision R0 de la PR #372.
+1. Utiliser la section 11 de l'audit R0 fusionnée par la PR #372 comme proposition de référence, en gardant visible son statut non approuvé.
 2. Comparer les huit étapes conceptuelles du blueprint fondations au parcours public compact de quatre articles proposé par R0, puis aux concepts et sources du dossier Wiki #197.
-3. Comparer chaque nœud du package twin avec le blueprint twin et les articles réellement publiés.
-4. Établir la correspondance entre les 22 idées fausses et les passages qui les traitent.
-5. Décider explicitement l'ordre du parcours essentiel et enregistrer les dépendances narratives/scientifiques séparément.
+3. Réconcilier le blueprint twin et le \`learning_path\` Wiki avec l'ordre déjà publié et rendu : temps propre → simultanéité → asymétrie.
+4. Comparer chaque nœud du package twin avec le blueprint twin et les articles réellement publiés.
+5. Établir la correspondance entre les 22 idées fausses et les passages qui les traitent.
+6. Séparer explicitement dépendances narratives, scientifiques, de navigation et d'approfondissement.
 
 ### P1 — Consolider les preuves
 1. Compléter les lacunes documentaires du dossier fondations sans gonfler artificiellement sa couverture.
@@ -308,3 +309,81 @@ La réconciliation est prête à être considérée comme stabilisée lorsque :
 ---
 
 **Statut final de ce document :** consolidation de l'état documentaire et proposition d'architecture. Les arbitrages explicitement marqués « proposés » restent à valider ; aucune modification des articles publiés ni du graphe canonique Wiki Knowledge n'est implicitement autorisée par ce document.
+
+
+## 13. Addendum — vérification des contenus publiés et état réel au 9 décembre 2026
+
+Cet addendum corrige les écarts entre les audits historiques (25 novembre et 2 décembre), les blueprints de recherche et les fichiers actuellement présents dans `main`. Les audits antérieurs restent utiles comme historique ; leurs constats ne doivent pas être recopiés sans vérifier s'ils ont été corrigés depuis.
+
+### 13.1 Ordre du parcours jumeaux : décision déjà appliquée dans Knowledge Stories
+
+La page d'entrée `src/content/articles/paradoxe-des-jumeaux.mdx` affiche déjà :
+**temps propre → simultanéité → asymétrie**.
+
+Le fichier `src/data/twins-series.ts` confirme les relations et rôles suivants :
+- `00` : entrée narrative ;
+- `01` : composition des vitesses, préparation recommandée et facultative si Lorentz est déjà maîtrisé ;
+- `02` : temps propre, première étape essentielle ;
+- `03` : simultanéité, deuxième étape essentielle ;
+- `04` : asymétrie, troisième étape essentielle ;
+- `05` : Doppler, complément observationnel ;
+- `06` : trois voyageurs, extension.
+
+L'audit article par article et son addendum du 2 décembre documentent déjà cet ordre, les rôles et les métadonnées. **Il ne faut pas rouvrir cet arbitrage comme s'il était à prendre.** Le travail restant est documentaire : aligner le blueprint `editorial/blueprints/twin-paradox.md` et le `learning_path` canonique Wiki Knowledge, après vérification de leur structure exacte et en conservant la provenance des décisions.
+
+### 13.2 Contenu réel des articles essentiels : plusieurs corrections sont déjà présentes
+
+La lecture actuelle des fichiers MDX confirme les éléments suivants.
+
+| Article | Contenu effectivement présent | Contrôle restant |
+|---|---|---|
+| Entrée `paradoxe-des-jumeaux.mdx` | Scénario, résultat 10 ans / 6 ans, distinction entre calcul et explication, explorateur, carte des rôles et parcours essentiel explicite | Vérifier le rendu interactif, l'accessibilité et l'autonomie réelle du lecteur novice |
+| `temps-propre-paradoxe-jumeaux.mdx` | Événements, lignes d'univers, intervalle de Minkowski, dérivation de \(d\tau\), intégrale, calcul 10/6 ans, preuve élémentaire de maximalité sous hypothèses explicites, demi-tour fini vs instantané, expérience de symétrie, tests expérimentaux (muons, Hafele–Keating, horloges optiques) | Vérifier le niveau mathématique, la précision des sources expérimentales et la progression depuis les fondations ; ne pas répéter une correction déjà faite |
+| `simultaneite-relativite-restreinte.mdx` | Synchronisation opérationnelle, transformation de Lorentz, calcul 1,8 / 8,2 ans, distinction lecture locale / date attribuée / signal reçu, demi-tour fini | Vérifier l'introduction préalable des transformations et les conventions de signe dans le parcours complet |
+| `asymetrie-paradoxe-jumeaux.mdx` | Réciprocité locale, accélération propre vs accélération de coordonnées, changement de référentiel, absence de pénalité additive, maximalité renvoyée à l'article du temps propre, expérience miroir | Vérifier que les figures rendent visible le changement de référentiel et que les renvois fonctionnent |
+
+Le constat du premier audit selon lequel la maximisation était seulement affirmée dans l'article du temps propre est **historique et désormais dépassé** : le fichier actuel contient une démonstration par comparaison de l'intégrale \(\int \sqrt{1-v(t)^2/c^2}\,dt\) à \(\Delta t\), dans le référentiel inertiel où les événements d'extrémité ont même position. Il précise les événements fixés, le cadre de Minkowski et la restriction topologique. Le contrôle utile est maintenant celui de la lisibilité et de la justesse du raccord avec les fondations, pas l'ajout d'une preuve déjà présente.
+
+### 13.3 Durées déclarées et parcours réel
+
+L'addendum du 2 décembre à l'audit article par article donne les valeurs courantes suivantes :
+- entrée : 9 min ;
+- composition des vitesses : 7 min ;
+- temps propre : 12 min ;
+- simultanéité : 9 min ;
+- asymétrie : 9 min ;
+- Doppler : 8 min ;
+- trois voyageurs : 9 min.
+
+Le total arithmétique du catalogue est **63 minutes**, mais il additionne des rôles pédagogiques distincts. Le parcours essentiel, entrée comprise, représente **39 minutes indicatives** (9 + 12 + 9 + 9). La préparation (7 min), le complément Doppler (8 min) et l'extension (9 min) ne sont pas des étapes obligatoires. Ces durées sont des estimations de frontmatter, pas des mesures chronométrées sur le site.
+
+### 13.4 Lacune structurelle principale : les transformations de Lorentz restent une boîte noire dans le parcours
+
+L'audit pédagogique identifie une vraie lacune, toujours pertinente à contrôler dans les fichiers actuels :
+- l'article de simultanéité utilise la transformation de Lorentz ;
+- l'article de composition des vitesses dérive une loi à partir de Lorentz, mais ne dérive pas Lorentz depuis les postulats ;
+- l'article d'entrée donne le résultat numérique avant d'avoir construit les fondements ;
+- le parcours jumeaux ne contient pas encore, sous une forme clairement identifiée et accessible, le socle complet reliant postulats, synchronisation, homogénéité/isotropie et transformations.
+
+La proposition de R0 pour les fondations de relativité (quatre articles essentiels) doit résoudre cette lacune. La composition des vitesses demeure une application facultative, pas un substitut à la dérivation des transformations. Il faut donc construire le lien entre les deux parcours sans transformer la préparation actuelle en faux chapitre de fondations.
+
+### 13.5 Travail restant, révisé après lecture des articles
+
+Priorité réelle :
+1. **Réconcilier les artefacts** : blueprint jumeaux et package Wiki avec le parcours déjà affiché et les dépendances documentées ; ne pas changer les articles pour les faire correspondre à un ordre ancien.
+2. **Construire le raccord fondations → jumeaux** : déterminer précisément quelles notions sont construites dans les quatre articles R0, puis ajouter des renvois contextuels et des prérequis explicites dans les articles d'application.
+3. **Vérifier le chapitre temps propre** : relire la démonstration de maximalité, la dérivation depuis l'intervalle, les unités et les sources expérimentales ; ne pas la réécrire avant cette revue.
+4. **Réviser les figures** : confirmer qu'elles distinguent événements, lignes d'univers, plans de simultanéité et signaux reçus ; effectuer une revue visuelle sur le site publié.
+5. **Terminer les contrôles empiriques** : clavier, lecteur d'écran, contrastes, mobile, zoom, alternatives textuelles, états sans JavaScript.
+6. **Compléter la matrice des idées fausses** : relier chaque entrée M01–M22 aux passages précis qui la corrigent, ou noter explicitement le manque.
+
+### 13.6 Règle de mise à jour des audits
+
+À chaque nouvelle passe, noter séparément :
+- le constat historique et son commit/date ;
+- l'état du fichier courant sur `main` ;
+- la correction déjà effectuée (PR/commit) ;
+- le contrôle restant ;
+- le statut de validation (documentaire, scientifique, éditorial ou rendu).
+
+Ne pas marquer un point comme « à corriger » si le correctif existe déjà dans `main`. Ne pas considérer une correction de texte comme preuve que les tests de rendu ou l'accessibilité sont achevés.
