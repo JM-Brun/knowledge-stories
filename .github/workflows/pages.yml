@@ -135,6 +135,9 @@ jobs:
           test -f dist/index.html
           test -f dist/calendar/index.html
           test -f dist/calendar/en/index.html
+          test -f dist/calendar/days/jour-07.html
+          grep -Fq "Deux variables presque redondantes : que valent leurs coefficients ?" dist/calendar/days/jour-07.html
+          grep -Fq "Variance Inflation Factor" dist/calendar/days/jour-07.html
           test -f dist/calendar/days/jour-01.html
           grep -Fq "Ce que les chiffres ne savent pas voir" dist/calendar/days/jour-01.html
           grep -Fq "The Limits of Data" dist/calendar/days/jour-01.html

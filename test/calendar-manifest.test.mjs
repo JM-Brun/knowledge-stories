@@ -105,6 +105,20 @@ test("every editorial outline destination resolves to an existing skeleton", asy
   }
 });
 
+test("J07 keeps its editorial outline while its Quarto article remains buildable", async () => {
+  const entry = manifest.days.find(({ day }) => day === 7);
+  assert.ok(entry, "J07 must exist in the manifest");
+  assert.equal(entry.status, "outline");
+  assert.equal(
+    entry.destination,
+    "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-07.md",
+  );
+
+  const article = await readFile(new URL("../calendar/days/jour-07.qmd", import.meta.url), "utf8");
+  const title = article.match(/^title: "([^"]+)"$/m)?.[1];
+  assert.equal(title, entry.title.fr, "J07 Quarto title must match the manifest");
+});
+
 test("published manifest titles match the Quarto article front matter", async () => {
   const published = manifest.days.filter(({ status }) => status === "published");
   assert.ok(published.length > 0);
