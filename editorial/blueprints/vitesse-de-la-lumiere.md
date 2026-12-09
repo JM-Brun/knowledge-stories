@@ -89,13 +89,14 @@ Une série est nécessaire : l'histoire des mesures, la construction de la relat
 - **Statut :** essentiel ; corpus historique à ingérer.
 
 ### 3. « Pourquoi tous les observateurs inertiels trouvent-ils la même valeur de c ? »
-- **Rôle :** démonstration / formalisation.
-- **Objectif observable :** expliquer les deux postulats de la relativité restreinte et vérifier que les transformations de Lorentz laissent invariant un rayon lumineux.
-- **Démonstration :** montrer pourquoi les transformations galiléennes ne conviennent pas ; établir ou motiver les transformations de Lorentz ; substituer x = ct pour vérifier x' = ct'.
-- **Idées fausses :** « la lumière s'adapte à la vitesse de l'observateur » ; « l'invariance est une illusion de mesure ».
-- **Média :** diagramme de deux référentiels et animation d'un même rayon lumineux.
+- **Rôle :** démonstration / formalisation, avec une application cinématique secondaire.
+- **Objectif observable :** expliquer les deux postulats de la relativité restreinte, construire les transformations de Lorentz sous hypothèses explicites et vérifier qu'elles laissent invariant un rayon lumineux.
+- **Démonstration :** montrer pourquoi les transformations galiléennes ne conviennent pas ; établir les transformations de Lorentz à partir des postulats et des hypothèses de symétrie/homogénéité/linéarité annoncées ; substituer x = ct pour vérifier x' = ct'. En application secondaire, dériver la composition relativiste colinéaire depuis les transformations et la comparer à l'addition galiléenne.
+- **Contenu existant à récupérer :** `src/content/articles/composition-vitesses-relativite.mdx` contient déjà l'addition galiléenne, la formule relativiste et un exemple numérique, mais utilise les transformations de Lorentz sans les dériver depuis les postulats. Le réutiliser et le compléter dans cet article de fondations ; ne pas le dupliquer dans la série des jumeaux.
+- **Statut éditorial :** article essentiel des fondations ; la composition des vitesses est une application secondaire, non une finalité autonome et non un prérequis au calcul du temps propre des jumeaux.
+- **Idées fausses :** « la lumière s'adapte à la vitesse de l'observateur » ; « l'invariance est une illusion de mesure » ; « la composition relativiste doit être apprise avant de calculer un temps propre ».
+- **Média :** diagramme de deux référentiels et animation d'un même rayon lumineux ; exemple numérique de composition en encadré.
 - **Transition :** si c est préservée par le changement de référentiel, elle caractérise la structure commune aux référentiels.
-- **Statut :** essentiel ; dérivation à valider.
 
 ### 4. « Qu'est-ce que c, si ce n'est pas seulement la vitesse des photons ? »
 - **Rôle :** définition / interprétation.
