@@ -433,7 +433,7 @@ Modèle conceptuel à proposer pour la révision du package :
 | Orbites de Schwarzschild | Temps propre en métrique courbe, géométrie de Schwarzschild | Approfondissement avancé | Extension avancée |
 | Principe de Mach | Inertie, référentiels, limites conceptuelles | Hors parcours essentiel | Approfondissement connexe |
 
-Cette matrice est une proposition de dépendances, pas un remplacement du graphe canonique. Les concepts et claims associés restent ceux du package Wiki.
+Cette matrice est une proposition de dépendances, pas un remplacement du graphe canonique. Les concepts et claims associés restent ceux du package Wiki. Elle est compatible avec le contrat existant : `prerequisites` encode les dépendances nécessaires, et `teaches_before` encode les transitions de progression.
 
 ### 13.9 Prochaine action documentaire
 
@@ -445,3 +445,6 @@ Avant toute modification du package Wiki :
 5. mettre à jour la provenance et ajouter une note de migration indiquant les anciennes arêtes et leur remplacement.
 
 La PR Knowledge Stories ne doit pas prétendre avoir synchronisé le graphe Wiki : ce travail est explicitement hors de son périmètre.
+
+
+**Résultat de l'inspection du contrat :** le modèle Pydantic `LearningPath` valide les clés, les références de prérequis et l'acyclicité de ces prérequis ; il ne valide pas la vérité pédagogique des arêtes ni l'ordre de navigation. Le rapport CLI précise explicitement que la validation sémantique n'est pas effectuée. La future modification du package devra donc être accompagnée d'une revue humaine des dépendances et des transitions, même si la commande retourne `valid`.
