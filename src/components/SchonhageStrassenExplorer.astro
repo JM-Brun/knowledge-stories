@@ -30,7 +30,7 @@
       <p>Une FFT ordinaire calcule une convolution cyclique. On effectue ici la transformée dans le <strong>module intérieur</strong> 2ⁿ + 1. Comme n est multiple de K, θ = 2ⁿ⁄ᴷ vérifie θᴷ = 2ⁿ ≡ −1 ; ω = θ² est une racine primitive K-ième :</p>
       <div class="ss-equation">θ = 2ⁿ⁄ᴷ ; θᴷ = −1 ; ω = θ²</div>
       <p>On multiplie d'abord le coefficient aⱼ par θʲ et cⱼ par θʲ. On applique ensuite la DFT cyclique de longueur K avec ω, on multiplie les valeurs transformées terme à terme dans 2ⁿ + 1, puis on applique la DFT inverse et on retire le twist en multipliant le coefficient d'indice r par θ⁻ʳ.</p>
-      <p>Les racines et leurs différences non triviales sont inversibles dans ce module ; K l'est aussi, car 2ⁿ + 1 est impair. Comme θ et ω sont des puissances de 2, les facteurs se réalisent par des décalages binaires et des réductions modulaires. Les produits ponctuels sont donc des multiplications dans le module intérieur, de taille n bits, et non dans le module extérieur de taille N bits.</p>
+      <p>Comme K est une puissance de deux et n un multiple de K, les différences ωᵗ − 1 sont inversibles pour 0 &lt; t &lt; K ; les sommes géométriques non triviales s'annulent. K est aussi inversible, car 2ⁿ + 1 est impair. Comme θ et ω sont des puissances de 2, les facteurs se réalisent par des décalages binaires et des réductions modulaires. Les produits ponctuels sont donc des multiplications dans le module intérieur, de taille n bits, et non dans le module extérieur de taille N bits.</p>
     </div>
     <div data-ss-panel="3" id="ss-panel-3">
       <h4>4 — Retrouver le produit entier et récursiver</h4>
