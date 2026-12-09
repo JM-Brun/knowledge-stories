@@ -117,8 +117,8 @@ test("J07 keeps its editorial outline while its Quarto article remains buildable
   const article = await readFile(new URL("../calendar/days/jour-07.qmd", import.meta.url), "utf8");
   const title = article.match(/^title: "([^"]+)"$/m)?.[1];
   assert.equal(title, entry.title.fr, "J07 Quarto title must match the manifest");
-  const displayMathBlocks = article.match(/^\$\$[\s\S]*?^\$\$/gm) ?? [];
-  assert.ok(displayMathBlocks.length >= 12, "J07 must use Pandoc-supported display-math delimiters for every display equation");
+  const displayMathDelimiters = article.match(/^[ \t]*\$\$[ \t]*$/gm) ?? [];
+  assert.equal(displayMathDelimiters.length, 24, "J07 must retain 12 complete Pandoc-supported display-math blocks");
 });
 
 test("published manifest titles match the Quarto article front matter", async () => {
