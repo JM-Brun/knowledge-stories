@@ -3,8 +3,8 @@ title: "Pourquoi prévoir une série temporelle n'est pas prédire des lignes au
 day: 23
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "14–20 min"
-canonicalConcept: "Séries temporelles, dépendance temporelle et validation chronologique — concepts à relier ou créer"
+readingTimeTarget: "10–15 min"
+canonicalConcept: "À définir après audit ; concepts candidats : dépendance temporelle, prévision et validation chronologique"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -13,7 +13,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## Contrat de rédaction
 
-- Cible : 7 à 20 minutes de lecture réelle ; enrichir par un raisonnement ou fusionner si le noyau reste inférieur à 7 minutes, hiérarchiser ou scinder au-delà de 20 minutes sans perte d'information.
+- Cible : 10 à 15 minutes de lecture réelle ; plage acceptable de 7 à 20 minutes. Enrichir par un raisonnement ou fusionner si le noyau reste inférieur à 7 minutes, hiérarchiser ou scinder au-delà de 20 minutes sans perte d'information.
 - Le concept canonique est la source de vérité ; ne pas recopier sa page. Les liens internes ci-dessous sont des repères de travail, jamais une dépendance du futur article public.
 - Knowledge Stories reste généraliste. Les exemples principaux sont non-LLM ; tokenisation, embeddings, attention/QKV, Transformers et génération autorégressive restent dans LLM Lab.
 - Ne pas inventer de source, de chiffre, de statut de concept ou de résultat. Les références listées sont des pistes à vérifier avant rédaction.
@@ -38,9 +38,9 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Objectif observable :** Distinguer tendance et saisonnalité, construire une baseline naïve et choisir une séparation chronologique sans fuite du futur.
 
-**Durée cible :** 14–20 minutes.
+**Durée cible :** 10–15 minutes.
 
-À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
+À la fin, le lecteur doit pouvoir établir une baseline naïve, construire une évaluation chronologique adaptée à un horizon donné et expliquer ce qui est — ou non — disponible à chaque origine de prévision.
 
 ## 2. Situation d'entrée et fil narratif
 
@@ -54,9 +54,11 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** Séries temporelles, dépendance temporelle et validation chronologique — concepts à relier ou créer.
+**Concept pivot :** non arrêté. Le registre ne contient pas encore de concept canonique général dédié aux séries temporelles ou à la validation chronologique. Les concepts existants `experimental-validation-and-data-leakage` et `statistical-inference-and-uncertainty` peuvent couvrir des mécanismes transversaux, mais ne remplacent pas une modélisation de la dépendance temporelle et des protocoles de prévision.
 
-**Notions à couvrir :** tendance, saisonnalité, autocorrélation, retard (lag), stationnarité, fenêtre glissante, horizon de prévision.
+**Notions à couvrir :** index temporel et fréquence, origine de prévision, horizon \(h\), tendance, saisonnalité, dépendance/autocorrélation, retards (lags), baseline naïve et saisonnière naïve, fenêtre d'entraînement croissante ou glissante, évaluation à origine glissante.
+
+**Distinctions structurantes :** prédire une valeur future à une origine donnée n'est pas interpoler une valeur manquante au milieu d'une série ; un split chronologique n'est pas un protocole complet sans horizon, politique de mise à jour et disponibilité des covariables ; stationnarité n'est pas synonyme d'absence de tendance visuellement évidente.
 
 À compléter lors de la revue canonique :
 - **Prérequis à rappeler :** identifier ceux qui sont réellement indispensables et les expliquer brièvement dans l'article.
@@ -68,7 +70,11 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 4. Expérience, démonstration ou preuve
 
-**Dispositif proposé :** Comparer un split aléatoire et une séparation chronologique sur une série synthétique avec tendance et dépendance temporelle. Pour chaque observation évaluée, identifier quelles dates sont présentes dans l'entraînement et ce que chaque protocole estime réellement. Ne parler de fuite que si une information indisponible à l'origine de prévision est effectivement utilisée.
+**Dispositif proposé :** partir d'une série synthétique courte, construire une baseline naïve à un pas, puis comparer une origine fixe et des origines glissantes. Pour chaque prévision, écrire explicitement l'information disponible à l'origine. Un split aléatoire peut mélanger passé et futur ; l'analyse doit expliquer ce que cette évaluation mesure et dans quelles hypothèses elle peut néanmoins être valide.
+
+**Exemple calculable proposé (données construites) :** série \(y=(10,12,11,13,14,16,15,17,18,20,19,21)\). Après les huit premières observations, produire des prévisions naïves à un pas : \(\hat y_{t+1|t}=y_t\). En avançant l'origine après chaque nouvelle observation, les prévisions des quatre dernières valeurs sont \((17,18,20,19)\), pour des observations \((18,20,19,21)\). Les erreurs absolues sont \((1,2,1,2)\), donc la MAE vaut \(1,5\). Ce résultat décrit cette baseline et cette séquence seulement ; il ne démontre pas qu'elle surpasse un autre modèle.
+
+**Distinction de protocole à illustrer :** en prévision à origine fixe, les observations du bloc test ne deviennent pas disponibles pour réviser les prévisions suivantes ; en évaluation rolling-origin à un pas, la dernière observation réelle peut être intégrée avant l'émission de la prévision suivante, si c'est bien le fonctionnement opérationnel visé.
 
 **Matériel à préparer :**
 - données ou paramètres explicitement documentés ;
@@ -97,17 +103,9 @@ Demande énergétique, météorologie, trafic, suivi industriel et indicateurs �
 
 Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
 
-## 7. Vérification des acquis
+## 7. Vérification des acquis — atelier séparé
 
-**Activité proposée :** Choisir une baseline et un protocole pour un horizon donné ; identifier les fuites temporelles.
-
-Prévoir 2 à 4 questions graduées :
-1. compréhension ou calcul direct ;
-2. prédiction de l'effet d'une modification ;
-3. transfert à un autre contexte ;
-4. éventuellement, identification d'une hypothèse insuffisante.
-
-La correction doit détailler le raisonnement, les conventions et les endroits où une hypothèse intervient.
+L'article du calendrier ne contient pas d'exercices. Un atelier distinct pourra faire calculer une baseline naïve ou saisonnière, construire une validation à origine glissante et diagnostiquer une fuite dans les variables retardées ou les covariables externes. La correction doit distinguer origine fixe, mise à jour à chaque pas et horizon multi-pas.
 
 ## 8. Connexions
 
@@ -115,11 +113,16 @@ J02 (échantillonnage), J03 (distribution), J15–J16 (validation/fuite), J19 (i
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
-## 9. Sources à vérifier
+## 9. Sources identifiées — ingestion en attente
 
-Hyndman & Athanasopoulos, *Forecasting: Principles and Practice* ; vérifier édition en ligne et chapitres.
+Quatre notes de sources ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [à créer — branche de recherche J23](https://github.com/JM-Brun/wiki-knowledge/tree/research/time-series-validation-sources-2026-12-09). Elles ne sont pas encore ingérées ni canoniques.
 
-Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
+- **Hyndman & Athanasopoulos (2021), *Forecasting: Principles and Practice*, 3e édition**, [édition en ligne](https://otexts.com/fpp3/), mise à jour en ligne le 28 septembre 2026. Référence pédagogique pour les motifs, les baselines naïves et l'évaluation à origine glissante.
+- **Tashman (2000), « Out-of-sample tests of forecasting accuracy: an analysis and review »**, *International Journal of Forecasting*, 16(4), 437–450, DOI [10.1016/S0169-2070(00)00065-0](https://doi.org/10.1016/S0169-2070(00)00065-0). Cadre les choix de fenêtre, d'origine, de recalibrage et de périodes de test.
+- **Bergmeir, Hyndman & Koo (2018), « A note on the validity of cross-validation for evaluating autoregressive time series prediction »**, *Computational Statistics & Data Analysis*, 120, 70–83, DOI [10.1016/j.csda.2017.11.003](https://doi.org/10.1016/j.csda.2017.11.003). Référence essentielle pour éviter l'affirmation fausse selon laquelle K-fold aléatoire serait toujours invalide en série temporelle ; le résultat est conditionnel à la classe de modèles et aux propriétés des erreurs.
+- **Documentation scikit-learn — TimeSeriesSplit**, [API stable](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html), version observée 1.9.1, consultée le 9 décembre 2026. Référence d'implémentation pour les fenêtres croissantes, la taille du test et le gap ; ce n'est pas un protocole de prévision complet.
+
+Le message central n'est pas « jamais de K-fold », mais « définir l'estimand et reproduire le scénario de disponibilité des données ». Les variables externes doivent être disponibles à l'origine de prévision ; les prétraitements appris doivent être ajustés sans utiliser le futur.
 
 ## 10. Plan d'article pressenti
 
@@ -130,8 +133,7 @@ Pour chaque référence retenue, relever l'édition/version, le chapitre ou pass
 5. Exemple calculé, expérience ou démonstration.
 6. Limite ou contre-exemple.
 7. Application à une situation de Data Science.
-8. Questions et correction raisonnée.
-9. Synthèse et références.
+8. Synthèse et références.
 
 Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
 
@@ -142,6 +144,6 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
 - [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
 - [ ] Le transfert change effectivement une pratique ou une interprétation.
-- [ ] La correction des exercices teste l'objectif annoncé.
+- [ ] L'atelier séparé, s'il est créé, teste l'objectif annoncé sans interrompre le récit.
 - [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
