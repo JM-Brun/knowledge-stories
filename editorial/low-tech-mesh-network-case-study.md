@@ -175,7 +175,7 @@ La différence avec d'autres cartes et relevés communautaires n'est pas une pre
 
 ### État des preuves et lacunes maintenues
 
-| Claim | État au 9 décembre 2026 | Conséquence |
+| Claim | État au 10 décembre 2026 | Conséquence |
 |---|---|---|
 | Rôles et fonctions de base MeshCore | Companion, repeater et room server documentés par la FAQ officielle ; firmware v1.19.0 publié le 3 décembre 2026. | Utilisable avec date/version ; relecture du changelog et du firmware exact encore utile avant rédaction. |
 | Routage MeshCore | Découverte par flooding, mémorisation d'un chemin direct, relais sélectif, flooding des messages de groupe et retour au flooding en cas de chemin rompu documentés dans la FAQ. | Mécanismes décrits par le projet ; aucune performance terrain démontrée. |
