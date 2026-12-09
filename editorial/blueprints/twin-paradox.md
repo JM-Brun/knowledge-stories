@@ -85,11 +85,11 @@ Les branches facultatives ne doivent pas interrompre le parcours essentiel ni ê
 - **Concepts réutilisés :** aucun prérequis relativiste.
 - **Étapes du raisonnement :**
   1. Poser les hypothèses du scénario et annoncer les événements de départ et de retrouvailles.
-  2. Présenter le résultat numérique comme une prédiction à expliquer, pas comme une démonstration.
+  2. Ne pas révéler les résultats 10 ans / 6 ans ni les dates 1,8 ans / 8,2 ans ; poser la question et laisser les articles d'application établir les résultats.
   3. Faire émerger la réciprocité apparente et annoncer les trois comparaisons à distinguer.
-- **Claims et preuves publiques :** le calcul détaillé sera établi dans les chapitres sur la simultanéité et le temps propre ; la page d'entrée ne doit pas anticiper leur démonstration.
+- **Claims et preuves publiques :** les calculs détaillés sont réservés aux chapitres sur le temps propre et la simultanéité ; la page d'entrée ne doit révéler ni les résultats ni leur explication.
 - **Démonstration ou calcul à développer :** aucune démonstration complète ; calcul de scénario uniquement si les grandeurs sont définies.
-- **Exemple vérifiable :** vitesse $0,8c$, distance aller 4 années-lumière, durée terrestre 10 ans, durée embarquée 6 ans.
+- **Exemple vérifiable :** poser une vitesse et une distance de voyage plausibles pour rendre la question calculable, sans afficher les durées finales avant les articles qui les démontrent.
 - **Contre-exemple / limite / idée fausse :** même départ et même arrivée n'impliquent pas la même durée vécue.
 - **Média envisagé et fonction pédagogique :** diagramme d'espace-temps sobre pour identifier événements et trajectoires ; pas de décoration qui remplace le raisonnement.
 - **Transition vers la suite :** « Pour comprendre les comparaisons, il faut d'abord savoir ce qu'est un événement et comment deux référentiels datent le même événement. »
@@ -414,6 +414,6 @@ Cette section prévaut sur tout ordre antérieur qui placerait la simultanéité
 
 ### État et portée
 
-La progression cible des jumeaux est : entrée autonome → temps propre → simultanéité → asymétrie. Le catalogue public actuel conserve encore provisoirement la composition des vitesses au rang 01 de la série des jumeaux ; son transfert vers l'article 2 des fondations est une migration de métadonnées et de navigation à effectuer après validation R0. Le raccord de fondations reste à construire et à publier. Cette réconciliation ne valide pas à elle seule les démonstrations, les controverses ou le rendu accessible ; ces contrôles restent séparés.
+La progression cible des jumeaux est : entrée autonome → temps propre → simultanéité → asymétrie. Le catalogue public actuel conserve encore provisoirement la composition des vitesses au rang 01 de la série des jumeaux et révèle les résultats numériques dans l'entrée ; le transfert de l'article de composition vers les fondations et la neutralisation des résultats prématurés dans l'entrée sont des migrations de métadonnées et de contenu à effectuer après validation R0. Le raccord de fondations reste à construire et à publier. Cette réconciliation ne valide pas à elle seule les démonstrations, les controverses ou le rendu accessible ; ces contrôles restent séparés.
 
 Le package Wiki Knowledge porte les dépendances canoniques dans `prerequisites` et les transitions pédagogiques dans `LearningEdge`. Sa liste de nœuds suit l'ordre éditorial par convention explicite, sans prétendre que cette liste constitue un champ générique de navigation dans le schéma.
