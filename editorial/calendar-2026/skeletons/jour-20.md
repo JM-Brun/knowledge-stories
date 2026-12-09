@@ -118,15 +118,19 @@ J15–J16 (validité), J19 (incertitude), J21–J24 (analyse et décision).
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
-## 9. Sources à vérifier
+## 9. Sources identifiées — ingestion en attente
 
-Références à identifier et ingérer dans Wiki Knowledge avant rédaction :
+Les cinq références suivantes sont maintenant identifiées et documentées sous forme de notes brutes dans la PR Wiki Knowledge [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593). Elles ne sont pas encore des sources canoniques ingérées.
 
-- Un ouvrage de référence sur la conception et l'analyse des expériences (plans factoriels, randomisation, réplication, interactions), afin de ne pas réduire l'expérimentation à une succession d'ablation.
-- Une référence méthodologique sur les études d'ablation en apprentissage automatique, avec une analyse de leurs limites d'interprétation.
-- Une référence sur la sélection adaptative et la réutilisation des jeux de validation, pour relier J20 à J15–J19 sans répéter leur contenu.
+- **Montgomery (2021), *Design and Analysis of Experiments*, 10e éd.** Socle général : randomisation, réplication, blocs, plans factoriels et interactions. Ne fournit pas à lui seul un protocole propre aux pipelines ML.
+- **Meyes et al. (2019), *Ablation Studies in Artificial Neural Networks*.** Exemple d'ablation comme sonde de représentations et de robustesse des réseaux. Prépublication ; ne constitue pas une règle universelle de comparaison équitable.
+- **Lipton & Steinhardt (2018), *Troubling Trends in Machine Learning Scholarship*.** Critique l'attribution erronée des gains à la nouveauté architecturale lorsque les différences proviennent notamment du réglage des hyperparamètres. Essai méthodologique, pas démonstration expérimentale causale.
+- **Bouthillier et al. (2021), *Accounting for Variance in Machine Learning Benchmarks*.** Analyse plusieurs sources de variance (échantillonnage, initialisation, augmentation, hyperparamètres) et les compromis de coût. Ses conclusions dépendent des protocoles et tâches étudiés.
+- **Fostiropoulos & Itti (2023), *ABLATOR*.** Étudie l'exécution et l'analyse reproductibles d'essais d'ablation à grande échelle. Le cas d'étude ne définit pas un budget minimal universel.
 
-Le choix des sources devra permettre de distinguer le cadre général de l'expérimentation, les pratiques propres au ML et les précautions d'évaluation. Ne pas utiliser une page spécialisée LLM comme concept canonique.
+**Articulation avec J15–J19 :** J15 fixe le protocole d'évaluation ; J16 contrôle les fuites ; J17–J18 caractérisent la performance et la qualité probabiliste ; J19 distingue les estimands de comparaison. J20 porte sur la construction du plan expérimental qui permet d'attribuer prudemment les différences observées aux modifications testées.
+
+**Réserve restante :** vérifier si une source supplémentaire sur la sélection adaptative et la réutilisation des jeux de validation est nécessaire, ou si les références déjà intégrées pour J15 et J19 couvrent suffisamment ce point. Ne pas répéter le traitement du biais de sélection ; expliciter seulement son incidence sur les expériences d'ablation.
 
 ## 10. Plan d'article pressenti
 
