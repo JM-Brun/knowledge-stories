@@ -590,3 +590,22 @@ Le composant `<TwinsExplorer />` doit être conservé, pas supprimé. `<TwinsCon
 - Ne pas confondre déplacement de contenu, changement de `series` / `seriesOrder` / `seriesRole` et ordre des prérequis.
 - Préserver les slugs ou fournir des redirections si une page change d'appartenance ou d'URL.
 - Réexécuter les contrôles de contenu, liens internes, médias, navigation, responsive et accessibilité après migration.
+
+
+## 13.14 Contrôle mathématique ciblé — maximalité inertielle
+
+La preuve déjà présente dans `temps-propre-paradoxe-jumeaux.mdx` est mathématiquement cohérente dans le cadre annoncé. Pour deux événements séparés par un intervalle de genre temps dans le Minkowski standard, il existe un référentiel inertiel où ils ont le même lieu spatial. Dans ce référentiel, toute trajectoire temporelle future reliant ces événements vérifie :
+
+`dτ/dt = √(1−v²/c²) ≤ 1`.
+
+En intégrant entre les deux coordonnées temporelles fixées, on obtient `τ ≤ Δt`. L'égalité exige `v=0` presque partout dans ce référentiel : la ligne d'univers inertielle qui relie les événements maximise donc le temps propre. Dans le scénario Simon/Kara, Simon suit cette ligne et Kara une autre trajectoire entre les mêmes événements.
+
+**Hypothèses à conserver dans la version fondations :**
+- les deux événements sont fixés et séparés par un intervalle de genre temps ;
+- les trajectoires comparées sont futures et temporelles ;
+- l'espace-temps est le Minkowski standard, sans identification topologique ;
+- la comparaison porte sur les mêmes événements, et non sur des durées coordonnées prises dans des référentiels différents.
+
+La formulation « Minkowski simplement connexe » sert ici à exclure les identifications topologiques ; elle ne doit pas être présentée comme une hypothèse technique supplémentaire de l'inégalité dans les coordonnées de Minkowski standard. En espace-temps courbe, une géodésique peut maximiser localement le temps propre avant des points conjugués, mais la maximalité globale dépend de la géométrie et de la topologie. Ne jamais généraliser en « toute géodésique maximise toujours le temps propre ».
+
+Ce contrôle confirme la faisabilité du transfert vers l'article 4 des fondations ; il ne remplace pas la revue scientifique de toutes les autres affirmations ou controverses.
