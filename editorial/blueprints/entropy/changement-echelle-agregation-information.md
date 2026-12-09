@@ -1,6 +1,6 @@
 # StoryBlueprint — Changer d'échelle : conditionnement, information et coarse-graining
 
-> Statut : identités probabilistes et exemples numériques vérifiés ; lien physique qualifié ; validation éditoriale et visuelle restante.
+> Statut : identités probabilistes et exemples numériques vérifiés ; lien physique qualifié ; validation éditoriale, pédagogique globale et visuelle restante.
 
 ## Rôle
 - **Question :** que perd-on ou conserve-t-on lorsqu'on passe d'une description détaillée à une description agrégée ?
