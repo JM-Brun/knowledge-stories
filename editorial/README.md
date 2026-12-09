@@ -4,6 +4,10 @@ Dernière revue de l'inventaire : 2026-12-02.
 
 Ce répertoire contient à la fois les règles éditoriales, les contrats techniques de publication, les dossiers de production et les traces d'audits. Ces objets n'ont pas le même cycle de vie. Cet index indique leur rôle et évite de traiter toute note ancienne comme une règle encore applicable.
 
+## Pilotage des chantiers
+
+La [feuille de route opérationnelle](operational-roadmap-2026-12-09.md) donne la vue consolidée des parcours, du calendrier, des articles indépendants, des dépendances et des critères de terminaison. Elle est une **vue de pilotage**, pas un registre canonique ni un backlog parallèle : les issues GitHub et les documents propriétaires restent les références détaillées. Vérifier les états des issues/PR avant toute reprise ; la feuille de route est datée et doit être actualisée lorsque les décisions ou dépendances changent.
+
 ## Référentiels actifs
 
 Ces documents font autorité pour leur périmètre. En cas de divergence, ne pas recopier les règles dans un autre document : corriger le document propriétaire et référencer sa décision.
