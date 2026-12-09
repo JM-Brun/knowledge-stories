@@ -18,7 +18,7 @@
 | Entropie | Modélisation avancée ; arbitrage global et synchronisation encore ouverts | Décision humaine sur les cinq blueprints, puis vue Atelier synchronisée et figures accessibles | [#365](https://github.com/JM-Brun/knowledge-stories/issues/365) |
 | Karatsuba / multiplication rapide | Cinq articles structurés ; audit transversal et validations individuelles à terminer | Revue transversale rendue + validations individuelles clôturées ou réserves acceptées | [#222](https://github.com/JM-Brun/knowledge-stories/issues/222), [#246](https://github.com/JM-Brun/knowledge-stories/issues/246) |
 | Paradoxe des jumeaux | Parcours existant riche ; validation scientifique/pédagogique et articulation avec les fondations en cours | Arbitrage R0, migration sans perte, puis validations scientifiques et de rendu | [#121](https://github.com/JM-Brun/knowledge-stories/issues/121), [#367](https://github.com/JM-Brun/knowledge-stories/issues/367) |
-| Fondations de la relativité | Blueprint existant ; proposition de parcours compact à réconcilier ; migration documentaire en préparation | Décision humaine sur l'architecture et le partage avec les jumeaux | [#367](https://github.com/JM-Brun/knowledge-stories/issues/367), [PR #433](https://github.com/JM-Brun/knowledge-stories/pull/433) |
+| Fondations de la relativité | Blueprint et réconciliation documentaire intégrés par PR #433 ; architecture cible encore soumise à arbitrage humain | Décision R0 dans #367, puis migration des articles et métadonnées selon le partage retenu | [#367](https://github.com/JM-Brun/knowledge-stories/issues/367), [PR #433 fusionnée](https://github.com/JM-Brun/knowledge-stories/pull/433) |
 | Énergie libre / inférence active | Un article socle ; pistes de suite non validées | Modèle de progression et exemple filé validés avant rédaction | [#382](https://github.com/JM-Brun/knowledge-stories/issues/382) |
 | Calendrier 2026 | 5/24 journées au statut `published`, J06–J24 `outline` | Terminer les revues J01–J05 ; décider puis produire les journées suivantes dans l'ordre priorisé | [#145](https://github.com/JM-Brun/knowledge-stories/issues/145) |
 | Articles indépendants | Plusieurs dossiers et issues existent ; priorisation transversale insuffisamment explicite | Inventaire des contenus réellement actifs et décision terminer / différer / abandonner | [#192](https://github.com/JM-Brun/knowledge-stories/issues/192), [#193](https://github.com/JM-Brun/knowledge-stories/issues/193), [#194](https://github.com/JM-Brun/knowledge-stories/issues/194) |
@@ -44,7 +44,7 @@
 
 ### 3.2 Karatsuba — terminer l'audit plutôt que restructurer
 
-**Références :** [#222](https://github.com/JM-Brun/knowledge-stories/issues/222), [#246](https://github.com/JM-Brun/knowledge-stories/issues/246), [#140](https://github.com/JM-Brun/knowledge-stories/issues/140), [#188–#191](https://github.com/JM-Brun/knowledge-stories/issues/188).
+**Références :** [#222](https://github.com/JM-Brun/knowledge-stories/issues/222), [#246](https://github.com/JM-Brun/knowledge-stories/issues/246), [#140](https://github.com/JM-Brun/knowledge-stories/issues/140), [#188](https://github.com/JM-Brun/knowledge-stories/issues/188), [#189](https://github.com/JM-Brun/knowledge-stories/issues/189), [#190](https://github.com/JM-Brun/knowledge-stories/issues/190), [#191](https://github.com/JM-Brun/knowledge-stories/issues/191).
 
 1. Achever les validations individuelles des cinq articles (#140 et #188–#191), ou documenter l'acceptation explicite de chaque réserve.
 2. Vérifier sur le site publié la page de série, les cinq URL, l'ordre, les rôles et les transitions.
@@ -58,7 +58,7 @@
 
 **Références :** [#121](https://github.com/JM-Brun/knowledge-stories/issues/121), [#367](https://github.com/JM-Brun/knowledge-stories/issues/367), [PR #433](https://github.com/JM-Brun/knowledge-stories/pull/433), audit `editorial/audits/relativity-learning-architecture-reconciliation-2026-12-09.md`.
 
-1. Examiner la PR #433 et vérifier la restauration des squelettes et la redistribution du contenu sans perte. La PR est ouverte au 9 décembre et doit être revue comme proposition, pas considérée intégrée.
+1. Prendre acte de la fusion de la PR #433 (9 décembre) : la réconciliation documentaire et les squelettes restaurés sont intégrés dans `main`. Cette fusion ne vaut pas approbation humaine de R0 ni autorisation de migrer les articles.
 2. Faire arbitrer R0 : fondations autonomes en série liée ; entrée des jumeaux autonome ; parcours essentiel jumeaux temps propre → simultanéité → asymétrie.
 3. Décider le partage exact du temps propre : construction générale dans les fondations, application numérique Simon/Kara dans les jumeaux, sans dupliquer définition ni preuve.
 4. Réconcilier les huit modules du blueprint lumière avec le format public compact proposé ; conserver les modules comme matrice de couverture, sans imposer huit articles.
@@ -124,7 +124,7 @@ Les issues #192–#194 identifient notamment des sujets autour des arbres de ré
 
 | Rang | Chantier | Pourquoi maintenant | Condition de passage |
 |---|---|---|---|
-| 1 | Revue de la PR #433 et arbitrage relativité | Une migration de contenu est en cours ; éviter la perte et le travail concurrent | Décision humaine sur R0 et partage des preuves |
+| 1 | Arbitrage R0 dans #367 | La réconciliation documentaire de la PR #433 est intégrée ; les choix éditoriaux restent à valider avant migration | Décision humaine sur le parcours fondations/jumeaux et le partage des preuves |
 | 2 | Terminer les validations Karatsuba | Parcours déjà structuré, risque de dispersion faible | Revues individuelles et transversales achevées |
 | 3 | Décision Entropie puis synchronisation | Modélisation avancée, rédaction bloquée par quelques validations explicites | Acceptation globale des cinq blueprints |
 | 4 | Clôturer J01–J05 et décider du calendrier | Contenus déjà publiés mais validations résiduelles ; dates dépassées | Manifeste fidèle et stratégie de rattrapage décidée |
