@@ -34,11 +34,11 @@
 
 1. Terminer les exigences transversales qui restent non sourcées (notamment localisateurs Cover–Thomas/Kraft) et distinguer claims prouvés algébriquement, claims sourcés et limites.
 2. Faire valider ensemble la question directrice, le public, la promesse, les prérequis, l'ordre et les cinq blueprints dans [#365](https://github.com/JM-Brun/knowledge-stories/issues/365).
-3. Après cette décision seulement, synchroniser `src/data/entropy-series.ts`, les vues Atelier et la synthèse ; ne pas créer un second registre.
-4. Produire les cinq figures spécifiées, avec hypothèses, légendes autonomes, unités et textes alternatifs.
-5. Contrôler tests, TypeScript/Astro, build, navigation, clavier, responsive, charge cognitive et durée sur le contenu rendu.
-6. Décider explicitement du statut de publication de la vue Atelier.
-7. Rédiger les articles publics uniquement après validation globale.
+3. **Synchronisation partielle déjà intégrée** : la PR #419 a aligné `src/data/entropy-series.ts`, la vue Atelier noindex et la synthèse sur l'état des cinq blueprints au 7 décembre. Les PR #426, #427 et #428 ont ensuite modifié les blueprints ; leurs dernières corrections ne sont pas encore répercutées dans les données Atelier. Après l'arbitrage global, synchroniser ces seules différences dans les fichiers existants, sans créer un second registre.
+4. Produire les cinq figures spécifiées, avec hypothèses, légendes autonomes, unités et textes alternatifs ; ne reprendre une figure dans la vue de révision que si elle aide réellement à réviser.
+5. Exécuter les contrôles techniques sur le `main` courant (`npm test`, `npm run check`, `npm run build`) puis vérifier les routes, ancres, liens, clavier, lecteur d'écran, responsive, charge cognitive et durées. La PR #419 a été fusionnée sans preuve de réussite CI disponible ; ne pas lui attribuer de validation technique.
+6. Faire la revue humaine globale des cinq fiches et de leur représentation ; décider explicitement du statut de publication de la vue Atelier.
+7. Rédiger les articles développés uniquement après validation globale.
 
 **Terminé quand :** les cinq blueprints et transitions sont acceptés, les exigences de preuve restantes sont résolues ou explicitement exclues, la vue et les figures correspondent au modèle accepté, et les contrôles humains/techniques sont consignés. La fusion d'une PR ou une CI verte ne suffit pas.
 
