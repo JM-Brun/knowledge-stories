@@ -40,7 +40,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Durée cible :** 10–15 minutes.
 
-À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
+À la fin, le lecteur doit être capable de reformuler le problème, d'expliquer le raisonnement de comparaison, d'en reconnaître les hypothèses et d'identifier au moins une limite. La vérification opérationnelle de ces acquis relève d'un atelier séparé, pas de l'article du calendrier.
 
 ## 2. Situation d'entrée et fil narratif
 
@@ -133,8 +133,8 @@ Avant rédaction, choisir la méthode à partir de l'estimand : différence cond
 5. Exemple calculé, expérience ou démonstration.
 6. Limite ou contre-exemple.
 7. Application à une situation de Data Science.
-8. Synthèse et références. Un atelier séparé porte les questions et corrections.
-9. Synthèse et références.
+8. Synthèse.
+9. Références.
 
 Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
 
