@@ -3,8 +3,8 @@ title: "Peut-on simplifier des données sans perdre leur structure ?"
 day: 21
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "13–19 min"
-canonicalConcept: "Réduction de dimension et analyse en composantes principales (ACP) — concept à relier ou créer après audit"
+readingTimeTarget: "10–15 min"
+canonicalConcept: "À définir après ingestion et audit de couverture ; candidat : analyse en composantes principales et approximation de rang faible"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -22,10 +22,10 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## État
 
-- [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
-- [ ] Sources primaires et références vérifiées.
-- [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
-- [ ] Angle distinctif et contribution pédagogique formulés.
+- [x] Références méthodologiques principales identifiées ; notes brutes en attente d'ingestion dans Wiki Knowledge.
+- [ ] Concept canonique et statut vérifiés après ingestion ; ne pas réutiliser le concept covariance existant, actuellement en draft, comme concept pivot.
+- [x] Exemple numérique de projection spécifié et calculs vérifiés algébriquement.
+- [ ] Angle distinctif et contribution pédagogique validés.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
 
 ---
@@ -38,7 +38,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Objectif observable :** Expliquer la projection sur des axes de variance maximale et interpréter ce qu'elle conserve ou perd.
 
-**Durée cible :** 13–19 minutes.
+**Durée cible :** 10–15 minutes.
 
 À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
 
@@ -54,9 +54,11 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** Réduction de dimension et analyse en composantes principales (ACP) — concept à relier ou créer après audit.
+**Concept pivot :** non arrêté. Le registre ne contient pas encore de concept PCA ; `expectation-variance-and-covariance` existe mais son statut est `draft` et son périmètre ne couvre pas l'ACP. Ne pas le promouvoir implicitement ni créer une fiche redondante avant l'ingestion des sources.
 
-**Notions à couvrir :** centrage-réduction, variance, covariance, combinaison linéaire, valeurs propres, axes principaux, projection.
+**Notions candidates à couvrir :** matrice de données centrée, covariance, combinaison linéaire, optimisation sous contrainte, valeurs/vecteurs propres, SVD, scores, loadings, projection et variance expliquée.
+
+**Distinction structurante :** l'ACP standard construit des combinaisons linéaires orthogonales qui maximisent successivement la variance ; elle ne sélectionne pas nécessairement les variables d'origine et ne cherche pas directement à maximiser la performance prédictive.
 
 À compléter lors de la revue canonique :
 - **Prérequis à rappeler :** identifier ceux qui sont réellement indispensables et les expliquer brièvement dans l'article.
@@ -68,7 +70,11 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 4. Expérience, démonstration ou preuve
 
-**Dispositif proposé :** Construire un nuage 2D corrélé, projeter sur le premier axe principal et comparer variance avant/après.
+**Dispositif proposé :** construire un nuage 2D centré, calculer sa matrice de covariance, déterminer ses deux axes propres, puis projeter les observations sur le premier axe. Comparer la variance totale initiale à la variance conservée et interpréter la reconstruction.
+
+**Exemple calculable proposé (à présenter comme exemple construit, non comme donnée empirique) :** quatre observations centrées : \((-2,-1),(-1,-2),(1,2),(2,1)\). Avec la covariance d'échantillon (diviseur \(n-1=3\)), la matrice vaut \(S=\begin{pmatrix}10/3&8/3\\8/3&10/3\end{pmatrix}\). Ses valeurs propres sont \(6\) et \(2/3\), associées aux directions \((1,1)/\sqrt2\) et \((1,-1)/\sqrt2\). Le premier axe explique \(6/(6+2/3)=90\%\) de la variance totale. La projection sur un axe réduit donc ici la dimension de 2 à 1 en conservant 90 % de la variance empirique selon ce critère.
+
+**Points à expliciter :** le signe d'un vecteur propre est arbitraire ; les scores sont les coordonnées projetées des observations, les loadings décrivent les directions/composantes ; covariance vs corrélation change l'analyse lorsque les échelles diffèrent.
 
 **Matériel à préparer :**
 - données ou paramètres explicitement documentés ;
@@ -80,7 +86,9 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 5. Angle distinctif — contribution de cette journée
 
-**Piège central à désamorcer :** Variance expliquée n'est pas pertinence métier ; une projection peut masquer une structure utile à une tâche particulière.
+**Piège central à désamorcer :** variance expliquée n'est pas pertinence métier ni pouvoir prédictif. Une direction de faible variance peut porter un signal déterminant pour une cible ; une direction de forte variance peut refléter une échelle, un facteur parasite ou des valeurs extrêmes.
+
+**Autres limites à rendre visibles :** l'ACP classique est linéaire et sensible aux valeurs aberrantes ; les composantes dépendent de l'échantillon ; standardiser n'est pas une opération neutre ; le choix du nombre d'axes n'obéit pas à un seuil universel. Dans un pipeline prédictif, centrage, standardisation et ACP doivent être ajustés sur les seules données d'entraînement, puis appliqués aux données de validation/test sans réajustement.
 
 **Question éditoriale à résoudre avant rédaction :**
 1. Comment les ressources de référence expliquent-elles généralement le sujet ?
@@ -97,17 +105,9 @@ Visualisation exploratoire, compression de variables, redondance et prétraiteme
 
 Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
 
-## 7. Vérification des acquis
+## 7. Vérification des acquis — atelier séparé
 
-**Activité proposée :** Interpréter deux composantes et discuter le nombre d'axes à retenir selon l'usage.
-
-Prévoir 2 à 4 questions graduées :
-1. compréhension ou calcul direct ;
-2. prédiction de l'effet d'une modification ;
-3. transfert à un autre contexte ;
-4. éventuellement, identification d'une hypothèse insuffisante.
-
-La correction doit détailler le raisonnement, les conventions et les endroits où une hypothèse intervient.
+L'article du calendrier ne contient pas d'exercices. Un atelier distinct pourra demander au lecteur de calculer ou lire une projection, d'interpréter scores et loadings, puis de choisir entre ACP sur covariance et ACP sur corrélation selon les unités des variables. La correction devra distinguer conservation de variance, reconstruction et utilité pour une tâche, et expliciter l'effet du prétraitement.
 
 ## 8. Connexions
 
@@ -115,11 +115,15 @@ J03–J04 (distribution/covariance), J11 (complexité), J12 (stabilité).
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
-## 9. Sources à vérifier
+## 9. Sources identifiées — ingestion en attente
 
-Jolliffe & Cadima, « Principal component analysis: a review and recent developments » ; vérifier référence bibliographique.
+Trois notes bibliographiques et méthodologiques ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593). Elles ne sont pas encore ingérées ni canoniques.
 
-Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
+- **Jolliffe & Cadima (2016), « Principal component analysis: a review and recent developments »**, *Philosophical Transactions of the Royal Society A*, 374(2065), 20150202, DOI [10.1098/rsta.2015.0202](https://doi.org/10.1098/rsta.2015.0202). Référence principale : optimisation de variance, formulation par valeurs propres et SVD, covariance vs corrélation, interprétation et limites.
+- **Abdi & Williams (2010), « Principal component analysis »**, *WIREs Computational Statistics*, 2(4), 433–459, DOI [10.1002/wics.101](https://doi.org/10.1002/wics.101). Complément pédagogique sur scores, loadings, décomposition et validation de la représentation.
+- **Documentation scikit-learn — `PCA`**, [API stable](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html), version observée 1.9.1, consultée le 9 décembre 2026. Référence d'implémentation : centrage sans standardisation automatique, solveurs et blanchiment.
+
+La revue de Jolliffe & Cadima rappelle que l'ACP est principalement descriptive et que le seuil de variance expliquée n'est pas une règle universelle. La documentation technique ne doit pas servir de preuve mathématique. Les sources primaires historiques ne sont pas nécessaires pour l'angle retenu, centré sur l'ACP moderne et son usage en science des données.
 
 ## 10. Plan d'article pressenti
 
