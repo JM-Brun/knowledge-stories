@@ -487,14 +487,14 @@ La PR ajoute des assertions de régression couvrant l'ordre, les prérequis et l
 
 Le blueprint `editorial/blueprints/twin-paradox.md` a été mis à jour sur cette branche. La correction ne se limite pas à une note finale : les sections de parcours, la carte de progression et l'ordre du squelette détaillé ont été alignés.
 
-- Le parcours essentiel est désormais **entrée → fondations → temps propre → simultanéité → asymétrie**.
+- Le parcours essentiel de la série des jumeaux est désormais **entrée autonome → application du temps propre → simultanéité → asymétrie**. Les fondations forment un parcours distinct qui fournit les prérequis des modules calculatoires, sans conditionner l'entrée.
 - La composition relativiste des vitesses est désormais attribuée au parcours de fondations, comme application secondaire de l'article 2 ; elle n'est pas un prérequis du temps propre ni une branche de la série des jumeaux. Le catalogue public actuel la conserve encore provisoirement dans la série des jumeaux ; le transfert de métadonnées et de navigation reste à effectuer après validation R0.
 - Les modules temps propre et simultanéité dépendent séparément des fondations ; l'asymétrie dépend des deux.
 - Le texte détaillé du temps propre précède maintenant celui de la simultanéité ; leurs transitions et critères de sortie ont été révisés.
 - Les branches Doppler, trois voyageurs, Schwarzschild et Mach restent facultatives ou connexes. Le contenu de composition des vitesses est destiné à être récupéré dans l'article 2 des fondations, sans duplication ; son déplacement effectif n'est pas effectué dans cette PR.
 - L'article de fondations demeure à produire : aucun article publié n'est présenté comme couvrant déjà l'ensemble des postulats, de la synchronisation et de la dérivation de Lorentz.
 
-La section 11 du blueprint explicite les dépendances scientifiques et les distingue de l'ordre éditorial. Elle prévaut sur l'ordre ancien des sections historiques et rend les arbitrages traçables. Les articles publiés n'ont pas été modifiés.
+La section 11 du blueprint explicite les dépendances scientifiques et les distingue de l'ordre éditorial. Elle sépare explicitement le parcours fondations de la série des jumeaux, maintient l'entrée autonome et prévaut sur l'ordre ancien des sections historiques. Les articles publiés n'ont pas été modifiés.
 
 Cette synchronisation documentaire ne constitue ni une validation scientifique finale ni une validation de rendu. La PR Wiki #566 reste ouverte en brouillon ; ses tests n'ont pas été exécutés localement à ce stade.
 
@@ -523,7 +523,7 @@ R0 §11.5 demande une entrée autonome qui pose le scénario sans livrer les ré
 
 ### Restauration et ordre du squelette
 
-Le squelette détaillé du blueprint des jumeaux est maintenant complet et ordonné : entrée, fondations, application du temps propre, simultanéité, asymétrie, puis branches facultatives Doppler, trois voyageurs, Mach et Schwarzschild. La composition relativiste des vitesses n'y figure plus : elle est récupérée dans le blueprint des fondations, article 2, comme application secondaire des transformations.
+Le squelette détaillé du blueprint des jumeaux est maintenant complet et ordonné : entrée autonome, renvoi explicite vers les prérequis transversaux des fondations (hors série jumeaux), application du temps propre, simultanéité, asymétrie, puis branches facultatives Doppler, trois voyageurs, Mach et Schwarzschild. La composition relativiste des vitesses n'y figure plus : elle est récupérée dans le blueprint des fondations, article 2, comme application secondaire des transformations.
 
 Le blueprint fondations, article 4, inclut maintenant l'intervalle de Minkowski, la définition différentielle et intégrale du temps propre et la maximalité inertielle sous hypothèses explicites. Le blueprint jumeaux renvoie à ce socle et conserve l'application Simon/Kara.
 
