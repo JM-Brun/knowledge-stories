@@ -209,7 +209,7 @@ Une corrélation proche de 1 entre deux variables est un signal utile, mais elle
 
 Quelques outils répondent à des questions différentes :
 
-- **Corrélations entre paires de variables.** Elles repèrent des redondances simples, mais ne détectent pas toutes les dépendances multivariées.
+- **Corrélations entre paires de variables.** Elles repèrent des redondances simples, mais ne détectent pas toutes les dépendances multivariées. Les corrélations partielles ne constituent pas non plus un diagnostic infaillible : Belsley, Kuh et Welsch montrent qu'une dépendance proche peut les faire tendre vers $+1$ ou $-1$, y compris pour des paires de variables qui ne participent pas elles-mêmes à cette dépendance (appendice 3C, pp. 185–186).
 - **Variance Inflation Factor (VIF).** Pour le prédicteur $j$, on ajuste une régression auxiliaire de $x_j$ sur les autres prédicteurs (avec constante) et on note $R_j^2$ son coefficient de détermination. On définit alors :
 
   \[
