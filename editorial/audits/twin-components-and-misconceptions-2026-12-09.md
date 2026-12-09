@@ -176,10 +176,11 @@ Les PR #97 et #100 sont toutes deux **fusionnées** (le 24 novembre 2026). La PR
 - L'accélération de coordonnées et l'accélération propre sont distinguées.
 - La décomposition des dix années terrestres est explicitement conservée : **1,8 an pendant l'aller + 6,4 ans de changement de simultanéité + 1,8 an pendant le retour = 10 ans**.
 
-**État sur `main` au 9 décembre :**
-
-La recherche exacte dans les quatre articles actuels (`paradoxe-des-jumeaux.mdx`, `asymetrie-paradoxe-jumeaux.mdx`, `simultaneite-relativite-restreinte.mdx`, `temps-propre-paradoxe-jumeaux.mdx`) ne retrouve plus cette décomposition. Le raisonnement a donc été présent dans une version fusionnée du récit, puis n'est plus explicite dans les quatre articles actuels consultés. L'étape précise qui l'a retiré reste à identifier dans l'historique intermédiaire ; ne pas attribuer cette suppression à une PR sans avoir comparé son diff.
+**Trajectoire de cette démonstration dans l'historique :**
+- Au commit de fusion de #100 (`033e2a7`), la décomposition figure encore dans `paradoxe-des-jumeaux.mdx`.
+- Au commit de fusion de #127 (`dd6c9c2`), elle n'est plus dans l'article d'entrée. La PR #127 réorganise l'entrée autour du scénario, du demi-tour et des trois notions temporelles ; elle conserve 1,8 → 8,2 et 6,4 ans comme réattribution de simultanéité, mais ne reprend pas la somme des trois contributions.
+- La recherche exacte dans les quatre articles actuels (`paradoxe-des-jumeaux.mdx`, `asymetrie-paradoxe-jumeaux.mdx`, `simultaneite-relativite-restreinte.mdx`, `temps-propre-paradoxe-jumeaux.mdx`) ne retrouve plus cette décomposition. Elle n'a donc pas été re-localisée dans les chapitres spécialisés après la réorganisation.
 
 **Décision proposée :** réintroduire ce calcul dans l'article d'asymétrie ou dans une synthèse post-parcours, après la construction de la simultanéité. Il complète les deux dates 1,8/8,2 en montrant leur rôle dans la reconstitution de la durée terrestre. Ne pas le replacer dans l'entrée, qui doit rester sans résolution prématurée.
 
-**Statut :** perte de présence explicite confirmée entre la version fusionnée #100 et les articles actuels ; emplacement de retrait et destination éditoriale à confirmer.
+**Statut :** perte de présence explicite confirmée entre les versions fusionnées #100 et #127 ; destination éditoriale à arbitrer.
