@@ -609,3 +609,26 @@ En intégrant entre les deux coordonnées temporelles fixées, on obtient `τ �
 La formulation « Minkowski simplement connexe » sert ici à exclure les identifications topologiques ; elle ne doit pas être présentée comme une hypothèse technique supplémentaire de l'inégalité dans les coordonnées de Minkowski standard. En espace-temps courbe, une géodésique peut maximiser localement le temps propre avant des points conjugués, mais la maximalité globale dépend de la géométrie et de la topologie. Ne jamais généraliser en « toute géodésique maximise toujours le temps propre ».
 
 Ce contrôle confirme la faisabilité du transfert vers l'article 4 des fondations ; il ne remplace pas la revue scientifique de toutes les autres affirmations ou controverses.
+
+
+## 13.15 Projection cible de `src/data/twins-series.ts` et des métadonnées
+
+La migration devra rester alignée sur le contrat générique de série : `seriesOrder` est l'ordre canonique ; `seriesTrack` et `seriesRole` qualifient l'appartenance et la fonction. Ne pas créer une seconde liste d'ordre dans `twinsSeries`.
+
+| Élément actuel | Cible après validation R0 |
+|---|---|
+| `overview` : l'entrée « pose le scénario et ses résultats » | Dire qu'elle pose la question et les événements, sans annoncer les résultats |
+| `prerequisites` globaux : Lorentz est utilisé mais non construit | Distinguer les prérequis minimaux de l'entrée des prérequis locaux des articles calculatoires, couverts par la série fondations |
+| Étape `00` entrée | Garder `seriesOrder: 0`, supprimer les durées 10/6 de `idea`, `relations` et `example`, ne plus expliquer 1,8/8,2 ; renvoyer vers les épisodes qui établissent ces résultats |
+| Étape `01` composition | Retirer de `twinsSeries.steps` ; réaffecter l'article existant à l'article 2 des fondations, sans changer son slug si cela n'est pas nécessaire |
+| Étape `02` temps propre | Devient le premier module d'application des jumeaux (`seriesOrder: 1`) ; objectifs, notions et preuves décrivent le calcul 10/6, avec renvoi au socle général de l'article 4 des fondations |
+| Étape `03` simultanéité | Devient `seriesOrder: 2` ; conserver l'application 1,8/8,2 et déplacer la construction générale de synchronisation/Lorentz vers l'article 3 des fondations |
+| Étape `04` asymétrie | Devient `seriesOrder: 3` ; conserver la synthèse, sans répéter la preuve de maximalité |
+| Étape `05` Doppler | Devient `seriesOrder: 4`, reste complément observationnel facultatif |
+| Étape `06` trois voyageurs | Devient `seriesOrder: 5`, reste extension facultative |
+| Dépendance `01 → 03` « Préparation recommandée » | Supprimer ; la composition n'est plus un prérequis ni une étape interne des jumeaux |
+| Dépendances `02 → 03 → 04` | Renuméroter en `01 → 02 → 03`, sans changer le sens pédagogique |
+| Dépendances vers Doppler et trois voyageurs | Renuméroter selon les nouveaux indices, conserver leur caractère facultatif et leurs prérequis effectifs |
+| `dependencyNote` et liens de l'entrée | Expliquer l'autonomie de l'entrée, les prérequis locaux des calculs et le renvoi vers les fondations ; ne plus présenter la composition comme une préparation interne |
+
+Le slug de la série fondations et les valeurs exactes de `seriesTrack`/`seriesRole` devront être pris dans le contrat existant ou validés avant implémentation ; ils ne sont pas inventés dans ce plan.
