@@ -48,7 +48,7 @@ Le blueprint `editorial/blueprints/twin-paradox.md` possède déjà :
 - une carte de progression et un squelette détaillé ;
 - une entrée narrative autonome ;
 - les chapitres de fondations, simultanéité, asymétrie et temps propre ;
-- des branches facultatives sur la composition des vitesses, les signaux/Doppler, trois voyageurs, Mach et les orbites opposées ;
+- des branches facultatives sur les signaux/Doppler, trois voyageurs, Mach et les orbites opposées ; l'article existant de composition des vitesses est destiné au parcours de fondations ;
 - des précautions sur les hypothèses, les conventions et les limites de généralisation.
 
 Le dossier Wiki Knowledge `docs/research/story-packages/twin-paradox.yml` contient un corpus comparatif structuré (9 sources, 63 cellules comparatives renseignées sur 63 dans l'état recensé, 10 nœuds pédagogiques). Cette couverture documentaire ne signifie pas que chaque démonstration a fait l'objet d'une réplication indépendante ni que toutes les interprétations sont validées. Les statuts de revue doivent être conservés.
@@ -104,7 +104,7 @@ Cette séquence correspond bien à la recommandation R0 de la section 11.5 de l'
 
 Les thèmes suivants sont rattachés au parcours B, avec leurs prérequis affichés :
 
-- composition relativiste des vitesses ;
+- composition relativiste des vitesses, comme application secondaire de l'article 2 des fondations ;
 - signaux reçus, Doppler et temps radar ;
 - accélération finie et référentiels comobiles successifs ;
 - trois voyageurs et comparaison de plusieurs trajectoires ;
@@ -365,7 +365,7 @@ L'audit pédagogique identifie une vraie lacune, toujours pertinente à contrôl
 - l'article d'entrée donne le résultat numérique avant d'avoir construit les fondements ;
 - le parcours jumeaux ne contient pas encore, sous une forme clairement identifiée et accessible, le socle complet reliant postulats, synchronisation, homogénéité/isotropie et transformations.
 
-La proposition R0 pour les fondations de relativité (quatre articles essentiels) doit résoudre cette lacune. Ces quatre articles ne sont pas encore présents dans le catalogue publié : ils restent à concevoir et rédiger à partir du blueprint fondations et du dossier documentaire Wiki #197. La composition des vitesses demeure une application facultative, pas un substitut à la dérivation des transformations. Il faut donc construire le lien entre les deux parcours sans transformer la préparation actuelle en faux chapitre de fondations.
+La proposition R0 pour les fondations de relativité (quatre articles essentiels) doit résoudre cette lacune. Ces quatre articles ne sont pas encore présents dans le catalogue publié : ils restent à concevoir et rédiger à partir du blueprint fondations et du dossier documentaire Wiki #197. La composition des vitesses est destinée à devenir une application secondaire de l'article 2, pas un substitut à la dérivation des transformations ni un prérequis du temps propre. Il faut donc construire le lien entre les deux parcours sans transformer la préparation actuellement affichée dans la série des jumeaux en faux chapitre de fondations.
 
 ### 13.5 Travail restant, révisé après lecture des articles
 
