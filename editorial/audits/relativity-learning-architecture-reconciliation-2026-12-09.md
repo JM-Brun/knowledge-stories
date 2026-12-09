@@ -448,3 +448,36 @@ La PR Knowledge Stories ne doit pas prétendre avoir synchronisé le graphe Wiki
 
 
 **Résultat de l'inspection du contrat :** le modèle Pydantic `LearningPath` valide les clés, les références de prérequis et l'acyclicité de ces prérequis ; il ne valide pas la vérité pédagogique des arêtes ni l'ordre de navigation. Le rapport CLI précise explicitement que la validation sémantique n'est pas effectuée. La future modification du package devra donc être accompagnée d'une revue humaine des dépendances et des transitions, même si la commande retourne `valid`.
+
+
+## 13.10 Addendum — réconciliation du package Wiki proposée dans une PR dédiée
+
+L'inspection du contrat et des consommateurs a permis de préparer une modification minimale dans Wiki Knowledge, sans étendre le schéma :
+
+- `LearningNode.prerequisites` encode les dépendances scientifiques et le modèle vérifie leurs références, leur unicité et leur acyclicité.
+- `LearningEdge` encode les transitions pédagogiques avec l'enum existant ; aucune relation nouvelle n'est nécessaire.
+- Le modèle ne possède pas de champ dédié à l'ordre de navigation. Aucun consommateur applicatif du package n'a été identifié : les usages trouvés sont le modèle Pydantic, la commande CLI de validation et le test de régression du package pilote.
+- La liste `learning_path.nodes` est donc ordonnée selon le parcours éditorial comme convention du package, et cette convention est maintenant verrouillée par le test. Elle ne doit pas être interprétée comme une relation de prérequis.
+
+Une PR dédiée a été ouverte en brouillon dans le dépôt privé Wiki Knowledge : [PR #566 — réconcilier le parcours pédagogique du paradoxe des jumeaux](https://github.com/JM-Brun/wiki-knowledge/pull/566).
+
+Elle propose les dépendances suivantes :
+
+| Nœud | Prérequis proposés |
+|---|---|
+| Entrée narrative | Aucun |
+| Fondations | Aucun ; l'entrée la motive sans la rendre scientifiquement obligatoire |
+| Temps propre | Fondations |
+| Simultanéité | Fondations |
+| Asymétrie | Temps propre + simultanéité |
+| Composition des vitesses | Fondations |
+| Doppler | Temps propre |
+| Trois voyageurs | Temps propre |
+| Orbites de Schwarzschild | Temps propre |
+| Principe de Mach | Asymétrie + temps propre |
+
+L'ordre éditorial du noyau est désormais représenté dans la liste : **entrée → fondations → temps propre → simultanéité → asymétrie**. Les transitions essentielles suivent `foundations → proper-time → simultaneity → asymmetry`. La dépendance scientifique de l'asymétrie envers les deux modules est exprimée séparément dans `prerequisites`.
+
+La PR ajoute des assertions de régression couvrant l'ordre, les prérequis et les transitions. Elle reste en brouillon : la validation CLI du package et l'exécution ciblée des tests n'ont pas encore été réalisées. Les workflows de PR sont conditionnés à l'état « prêt pour revue » ; le brouillon évite donc de consommer les crédits CI avant la validation locale.
+
+**Limite restante :** le schéma ne formalise pas encore un champ d'ordre de navigation distinct. La convention de liste est explicite et testée pour ce package, mais ne constitue pas un contrat générique pour un futur moteur de rendu. Si Wiki Knowledge doit ultérieurement piloter directement une navigation publique, il faudra alors concevoir une évolution de schéma versionnée plutôt que détourner les prérequis ou les arêtes.
