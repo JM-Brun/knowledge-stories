@@ -193,3 +193,18 @@ La somme ne doit pas être présentée comme une addition de temps propres ni co
 - sur le référentiel inertiel retour, la date terrestre progresse de 8,2 à 10 ans, soit 1,8 an.
 
 L'addition reconstruit donc une progression de datations distantes dans deux conventions de simultanéité successives. Elle ne décrit pas une accélération de l'horloge de Simon, et les 6,4 ans ne sont pas un intervalle propre accumulé au demi-tour. Le passage doit être rapproché de la dérivation opérationnelle des dates 1,8/8,2 dans l'article de simultanéité.
+
+
+## 8. État de validation du corpus Wiki Knowledge associé
+
+Contrôle effectué le 9 décembre dans `wiki/concepts/paradoxe-des-jumeaux.md` et les fiches sources référencées par son champ `sources` :
+
+- Le concept canonique référence **20 identifiants de source**.
+- Les 20 fiches correspondantes existent sous `wiki/sources/` ; leur champ `lifecycle` est actuellement `draft`.
+- Le package `docs/research/story-packages/twin-paradox.yml` contient **9 approches de sources** et une matrice comparative ; les évaluations visibles portent le statut `unreviewed`.
+- L'existence d'une fiche, d'une empreinte, d'un claim ou d'un localisateur ne vaut donc pas validation documentaire finale.
+- Wiki Knowledge #167 reste ouvert et demande encore l'audit du corpus, la vérification des localisateurs, la revue des sources prioritaires et la résolution appariée du dossier Vavryčuk–Křížek / Lambare.
+
+**Conséquence éditoriale :** les références présentes dans les frontmatters Knowledge Stories sont des pistes bibliographiques et une base de traçabilité, pas la preuve que les affirmations associées ont été validées. Avant de finaliser M01–M22 ou de déplacer des démonstrations, la chaîne doit être vérifiée pour chaque claim utilisé : fiche source → passage/localisateur → claim évalué → concept/synthèse → objectif et article.
+
+**Dépendance propriétaire :** ne pas recopier les 20 fiches ni leur matrice dans Knowledge Stories. Le suivi du corpus reste exclusivement dans [Wiki Knowledge #167](https://github.com/JM-Brun/wiki-knowledge/issues/167) ; ce constat indique seulement le gate documentaire bloquant pour la validation éditoriale.
