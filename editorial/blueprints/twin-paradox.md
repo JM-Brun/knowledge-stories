@@ -374,6 +374,27 @@ Les schémas et animations de la série doivent être originaux. Les référence
 - Présenter le diagramme interactif comme une coupe de simultanéité dans les coordonnées terrestres, pas comme une visualisation complète des axes de tous les référentiels.
 
 
+## 10. Validation du squelette
+
+- [ ] Question et promesse validées.
+- [ ] Public et prérequis validés.
+- [ ] Format série et ajout du chapitre de fondations validés.
+- [ ] Progression et transitions cohérentes.
+- [ ] Concepts et claims couverts sans duplication inutile.
+- [ ] Démonstrations, exemples et contre-exemples planifiés.
+- [ ] Limites et désaccords conservés sans consensus artificiel.
+- [ ] Références publiques, versions et droits vérifiés.
+- [ ] Autonomie éditoriale et confidentialité vérifiées.
+- [ ] Validation humaine du plan enregistrée dans cette PR et associée à un commit précis.
+
+**Décision proposée :** accepter avec modifications éventuelles, sous réserve de valider le nouveau chapitre de fondations et le périmètre des approfondissements.
+
+**Validateur et date :** en attente.
+
+**Commit du plan validé :** en attente.
+
+**Travail restant avant rédaction :** validation scientifique des points ouverts, approbation de la progression, contrôle des droits et revue du rendu de la série.
+
 ## 11. Réconciliation de la progression — 9 décembre 2026
 
 Cette section prévaut sur tout ordre antérieur qui placerait la simultanéité et l'asymétrie avant le temps propre. Elle met en cohérence le blueprint avec le parcours déjà publié dans `src/data/twins-series.ts` et la révision proposée du package canonique Wiki Knowledge.
@@ -418,24 +439,3 @@ Cette section prévaut sur tout ordre antérieur qui placerait la simultanéité
 La progression éditoriale est cohérente avec l'ordre déjà présent dans le catalogue public après l'entrée : composition des vitesses → temps propre → simultanéité → asymétrie. Le raccord de fondations reste à construire et à publier. Cette réconciliation ne valide pas à elle seule les démonstrations, les controverses ou le rendu accessible ; ces contrôles restent séparés.
 
 Le package Wiki Knowledge porte les dépendances canoniques dans `prerequisites` et les transitions pédagogiques dans `LearningEdge`. Sa liste de nœuds suit l'ordre éditorial par convention explicite, sans prétendre que cette liste constitue un champ générique de navigation dans le schéma.
-
-## 10. Validation du squelette
-
-- [ ] Question et promesse validées.
-- [ ] Public et prérequis validés.
-- [ ] Format série et ajout du chapitre de fondations validés.
-- [ ] Progression et transitions cohérentes.
-- [ ] Concepts et claims couverts sans duplication inutile.
-- [ ] Démonstrations, exemples et contre-exemples planifiés.
-- [ ] Limites et désaccords conservés sans consensus artificiel.
-- [ ] Références publiques, versions et droits vérifiés.
-- [ ] Autonomie éditoriale et confidentialité vérifiées.
-- [ ] Validation humaine du plan enregistrée dans cette PR et associée à un commit précis.
-
-**Décision proposée :** accepter avec modifications éventuelles, sous réserve de valider le nouveau chapitre de fondations et le périmètre des approfondissements.
-
-**Validateur et date :** en attente.
-
-**Commit du plan validé :** en attente.
-
-**Travail restant avant rédaction :** validation scientifique des points ouverts, approbation de la progression, contrôle des droits et revue du rendu de la série.
