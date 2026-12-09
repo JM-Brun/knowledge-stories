@@ -107,13 +107,16 @@ Une série est nécessaire : l'histoire des mesures, la construction de la relat
 - **Transition :** l'intervalle invariant donne une définition géométrique plus précise de cette structure.
 - **Statut :** essentiel ; cadrage conceptuel à approfondir.
 
-### 5. « Comment la vitesse c dessine-t-elle l'espace-temps ? »
-- **Rôle :** formalisation géométrique.
-- **Objectif observable :** lire ds² = -c²dt² + dx² + dy² + dz², reconnaître l'invariance de l'intervalle et classifier les séparations d'événements.
-- **Démonstration :** partir de l'invariance de l'intervalle ; montrer que ds² = 0 pour une trajectoire lumineuse ; interpréter le rôle de c dans la comparaison des dimensions temporelle et spatiale.
-- **Média :** diagramme de Minkowski interactif avec changement d'échelle et lignes de simultanéité.
-- **Transition :** les séparations permises par la géométrie définissent la structure causale.
-- **Statut :** essentiel ; concept existant à relier et compléter si nécessaire.
+### 5. « Comment la vitesse c dessine-t-elle l'espace-temps et le temps propre ? »
+- **Rôle :** formalisation géométrique et définition d'une grandeur mesurée.
+- **Objectif observable :** lire l'intervalle de Minkowski, classifier les séparations d'événements et relier l'intervalle d'une trajectoire temporelle à la durée mesurée par une horloge idéale.
+- **Concepts :** métrique de Minkowski, intervalle invariant, ligne d'univers, séparation temporelle/lumineuse/spatiale, temps propre.
+- **Démonstration :** partir de l'invariance de l'intervalle ; montrer que ds² = 0 pour une trajectoire lumineuse ; pour une trajectoire temporelle, poser ds² = c²dτ² et retrouver dτ = dt√(1−v²/c²) avec la signature annoncée ; expliquer l'intégration de dτ le long d'une ligne d'univers.
+- **Résultat géométrique à établir :** dans le Minkowski simplement connexe, la ligne inertielle entre deux événements temporellement séparés fixés maximise le temps propre parmi les trajectoires temporelles admissibles qui les relient. Énoncer les hypothèses, donner une preuve accessible ou une dérivation guidée et signaler que ce résultat ne se généralise pas automatiquement aux espaces-temps courbes ou aux topologies non triviales.
+- **Répartition éditoriale :** ce socle général (définition, intégrale et maximalité qualifiée) appartient à cet article de fondations. L'article d'application aux jumeaux réutilise le résultat pour calculer 10 ans contre 6 ans, sans répéter la preuve.
+- **Média :** diagramme de Minkowski avec ligne d'univers, intervalle et durée propre accumulée ; représentation de la maximalité accompagnée d'hypothèses lisibles.
+- **Transition :** la géométrie de l'espace-temps et le temps propre permettent ensuite de comparer des trajectoires ; les cônes de lumière précisent les relations causales.
+- **Statut :** essentiel ; articulation entre intervalle et temps propre à construire et à valider.
 
 ### 6. « Pourquoi le cône de lumière définit-il une limite causale ? »
 - **Rôle :** conséquence / démonstration.
