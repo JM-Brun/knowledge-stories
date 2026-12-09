@@ -57,6 +57,8 @@ import MultiplicationMethodMap from "../../components/MultiplicationMethodMap.as
 
 Cette étape prolonge [la présentation de Karatsuba](/knowledge-stories/atelier/karatsuba-multiplication/) et [l'analyse de sa complexité](/knowledge-stories/atelier/complexite-multiplication-karatsuba/). Elle étudie une généralisation de son idée : représenter les entiers comme des polynômes, les évaluer en quelques points, multiplier les valeurs obtenues, puis reconstruire le produit par interpolation. **L'objectif est de réduire encore le nombre de multiplications récursives**, au prix d'un travail d'évaluation et d'interpolation plus important.
 
+**Question directrice :** comment passer de \\(k^2\\) produits de blocs à \\(2k-1\\) produits récursifs, et quel travail supplémentaire d'évaluation et d'interpolation ce gain exige-t-il ? **Public visé :** lecteurs ayant suivi les deux étapes consacrées à Karatsuba, ou maîtrisant déjà la multiplication en blocs, les polynômes et les récurrences simples. L'article reprend ces outils au besoin, mais se concentre sur le compromis propre à Toom–Cook.
+
 <MultiplicationMethodMap active="toom" />
 
 ### Objectifs et parcours de lecture
