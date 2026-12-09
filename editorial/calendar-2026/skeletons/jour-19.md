@@ -114,7 +114,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources à vérifier
 
-Références identifiées ; leur ingestion et leur rattachement au concept canonique restent à effectuer dans Wiki Knowledge avant rédaction.
+Références identifiées ; leurs notes brutes ont été ajoutées à la PR Wiki Knowledge [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593). Elles ne sont pas encore ingérées ni rattachées au concept canonique ; cette étape reste nécessaire avant rédaction.
 
 - **Efron & Tibshirani (1993), *An Introduction to the Bootstrap*.** Fondement général du bootstrap ; ne suffit pas à lui seul à justifier l'unité de rééchantillonnage dans un plan dépendant.
 - **Dietterich (1998), “Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms”.** Compare des tests pour comparer des algorithmes de classification ; utile pour montrer que des tests naïfs sur répétitions de splits ou folds peuvent avoir un taux d'erreur de type I inadéquat. Ne pas généraliser ses conclusions à toutes les métriques et tous les plans. DOI : https://doi.org/10.1162/089976698300017197
