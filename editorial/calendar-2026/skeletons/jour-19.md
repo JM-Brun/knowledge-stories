@@ -114,15 +114,24 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources à vérifier
 
-Références identifiées ; leurs notes brutes ont été ajoutées à la PR Wiki Knowledge [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593). Elles ne sont pas encore ingérées ni rattachées au concept canonique ; cette étape reste nécessaire avant rédaction.
+### État documentaire vérifié — 10 décembre 2026
 
-- **Efron & Tibshirani (1993), *An Introduction to the Bootstrap*.** Fondement général du bootstrap ; ne suffit pas à lui seul à justifier l'unité de rééchantillonnage dans un plan dépendant.
-- **Dietterich (1998), “Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms”.** Compare des tests pour comparer des algorithmes de classification ; utile pour montrer que des tests naïfs sur répétitions de splits ou folds peuvent avoir un taux d'erreur de type I inadéquat. Ne pas généraliser ses conclusions à toutes les métriques et tous les plans. DOI : https://doi.org/10.1162/089976698300017197
-- **Nadeau & Bengio (2003), “Inference for the Generalization Error”.** Montre que l'incertitude de comparaison par validation croisée doit prendre en compte la variabilité liée aux échantillons d'entraînement, pas seulement celle des exemples de test. DOI : https://doi.org/10.1023/A:1024068626366
-- **Demšar (2006), “Statistical Comparisons of Classifiers over Multiple Data Sets”.** Concerne les comparaisons sur plusieurs jeux de données ; ne pas le présenter comme une recette pour deux modèles sur un seul jeu de test. https://www.jmlr.org/papers/v7/demsar06a.html
-- **Dror et al. (2018), “The Hitchhiker’s Guide to Testing Statistical Significance in Natural Language Processing”.** Guide utile sur le choix des tests selon tâche, mesure et protocole, mais son domaine est le NLP. https://aclanthology.org/P18-1128/
+La PR Wiki Knowledge [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593) est fusionnée dans `main`. Les fichiers qui en proviennent ne sont toutefois pas tous au même niveau de maturité :
 
-Avant rédaction, choisir la méthode à partir de l'estimand : différence conditionnelle entre deux modèles figés sur un test intact, variabilité liée au réentraînement, ou performance de la procédure de sélection. Ces questions n'appellent pas automatiquement le même intervalle ou le même test.
+- **Dietterich (1998)** : fiche source `src-dietterich-statistical-tests-classifier-comparison` déjà présente dans `wiki/sources/dietterich-1998-statistical-tests.md`, statut `draft`. Elle contient des localisateurs vérifiés (§§1–8, pp. 2–22) et des limites explicites : classification, taux d'erreur et hypothèses propres aux protocoles étudiés. Elle soutient la critique des tests naïfs sur folds qui se recouvrent, mais ne justifie pas à elle seule un bootstrap de différence d'AUC ou de log-loss.
+- **Dror et al. (2018)** : fiche `src-dror-statistical-significance-nlp`, statut `active`, déjà reliée au concept canonique. C'est un guide de choix des tests en NLP, pas une recette universelle.
+- **Efron & Tibshirani (1993)** : note bibliographique et méthodologique brute dans `raw/papers/efron-tibshirani-bootstrap-1993.md`. Elle donne le fondement général du bootstrap et rappelle que le schéma de rééchantillonnage doit respecter l'estimand et la dépendance. Pas de fiche source canonique ni de localisateurs de chapitre/pages vérifiés à ce stade.
+- **Nadeau & Bengio (2003)** : note brute dans `raw/papers/nadeau-bengio-2003-generalization-error.md`. Elle documente la distinction entre variabilité des échantillons de test et variabilité des échantillons d'entraînement sous rééchantillonnage/CV. Pas encore de fiche source canonique ni de localisateurs précis vérifiés.
+- **Demšar (2006)** : référence non retrouvée parmi les notes brutes de la PR #593. Son objet — comparer des classifieurs sur plusieurs jeux de données — est distinct de la comparaison appariée de deux modèles sur un unique test. Elle est donc retirée des références mobilisées pour cet article ; elle ne doit pas servir de caution méthodologique à l'exemple central.
+
+### Références et rôle dans l'article
+
+- **Efron & Tibshirani (1993), *An Introduction to the Bootstrap*.** Fondement général du rééchantillonnage. La règle « tirer les mêmes unités pour A et B à chaque réplication » découle de l'estimand de différence appariée ; elle ne dispense pas de choisir l'unité indépendante ni un bootstrap par groupes/blocs si les observations sont dépendantes.
+- **Dietterich (1998), “Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms”.** §§3.1–3.5, pp. 6–12, présentent McNemar, les tests t sur holdout répété ou folds et le test 5×2 CV ; §§5–8, pp. 16–22, discutent leurs performances et limites. À utiliser pour expliquer pourquoi les folds ne sont pas automatiquement des répétitions indépendantes. Ne pas transposer mécaniquement ses conclusions à l'AUC, au log-loss, à la régression ou aux données groupées/temporelles. DOI : https://doi.org/10.1162/089976698300017197
+- **Nadeau & Bengio (2003), “Inference for the Generalization Error”.** Référence pour la variabilité liée au réentraînement et aux plans de validation croisée. À distinguer de l'incertitude conditionnelle sur un test indépendant avec deux modèles figés. DOI : https://doi.org/10.1023/A:1024068626366
+- **Dror et al. (2018), “The Hitchhiker’s Guide to Testing Statistical Significance in Natural Language Processing”.** Guide de choix des tests selon la tâche et la métrique ; domaine NLP. https://aclanthology.org/P18-1128/
+
+Avant rédaction, fixer l'estimand : différence conditionnelle entre deux modèles figés sur un test intact, variabilité liée au réentraînement, ou performance de la procédure de sélection. Le bootstrap apparié sur prédictions figées répond à la première question sous ses hypothèses ; il ne capture pas à lui seul les deux autres.
 
 ## 10. Plan d'article pressenti
 
