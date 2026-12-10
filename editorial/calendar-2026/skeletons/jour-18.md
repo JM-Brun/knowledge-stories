@@ -147,7 +147,7 @@ Créer une page d'atelier hors article avec un petit tableau de bins : effectif,
 
 ## 12. Sources et traçabilité
 
-**État documentaire après fusion de Wiki Knowledge #593 :** les notes bibliographiques Brier (1950) et Gneiting & Raftery (2007) sont présentes dans `main` (`raw/papers/brier-1950-probabilistic-forecasts.md` et `raw/papers/gneiting-raftery-2007-proper-scoring-rules.md`). Elles restent des notes brutes : elles ne sont pas encore ingérées, auditées ni rattachées à la fiche canonique. Leur présence ne vaut donc pas validation documentaire. La documentation scikit-learn sur la calibration probabiliste n'est pas couverte par ces deux notes et doit encore être localisée/versionnée si elle est retenue.
+**État documentaire — 10 décembre 2026 :** les références ont été vérifiées directement. Brier (1950) est conservé comme attribution historique du score, avec la limite explicite que le texte intégral n'a pas été revu ; Gneiting & Raftery (2007) soutient la théorie des scores propres ; scikit-learn 1.8.0 documente les diagrammes de fiabilité, les méthodes de calibration et l'interprétation du Brier score/log-loss. Les fiches canoniques et leur rattachement à `classification-metrics-and-probability-calibration` sont proposés dans [Wiki Knowledge PR #611](https://github.com/JM-Brun/wiki-knowledge/pull/611), qui couvre aussi les sources de J17. Les jobs privés de cette PR échouent avant le démarrage du runner, sans étapes ni logs exploitables : la parité du registre et `wk-validate` ne sont donc pas confirmés. Ne pas présenter l'ingestion comme validée avant résolution de ce contrôle.
 
 **Source primaire déjà liée dans Wiki Knowledge :** Guo, C., Pleiss, G., Sun, Y. & Weinberger, K. Q. (2017), *On Calibration of Modern Neural Networks*, ICML 2017, https://proceedings.mlr.press/v70/guo17a.html. À mobiliser pour les méthodes de calibration et l'analyse des réseaux neuronaux ; ne pas lui attribuer toutes les affirmations générales sur les scores probabilistes.
 
@@ -160,15 +160,20 @@ Pour chaque source, relever l'édition/version, le passage précis et les affirm
 
 ## 13. Critères de passage à l'article
 
-- [ ] La définition mathématique de la calibration est exacte et interprétée sans promesse individuelle.
-- [ ] Le diagramme de fiabilité, ses axes et la diagonale sont explicités.
-- [ ] L'exemple numérique est vérifié et sa taille d'échantillon est visible.
-- [ ] Les limites dues au binning et à l'incertitude d'échantillonnage sont montrées.
-- [ ] Calibration, discrimination et décision sont distinguées.
-- [ ] Brier score, log-loss et ECE ne sont pas présentés comme des mesures pures et interchangeables de calibration.
-- [ ] La calibration par sous-groupes est expliquée sans multiplier les analyses opportunistes.
-- [ ] Les méthodes de recalibration respectent une séparation sans fuite.
-- [ ] Les frontières avec J17, J19 et J24 sont nettes.
-- [ ] Les sources sont vérifiées et localisées dans Wiki Knowledge.
-- [ ] Les exercices sont dans un atelier séparé.
-- [ ] L'article est autonome, accessible et tient en 10–15 minutes environ.
+- [x] La définition mathématique de la calibration est exacte et interprétée sans promesse individuelle.
+- [x] Le diagramme de fiabilité, ses axes et la diagonale sont explicités.
+- [x] L'exemple numérique est vérifié et sa taille d'échantillon est visible.
+- [x] Les limites dues au binning et à l'incertitude d'échantillonnage sont montrées.
+- [x] Calibration, discrimination et décision sont distinguées.
+- [x] Brier score, log-loss et ECE ne sont pas présentés comme des mesures pures et interchangeables de calibration.
+- [x] La calibration par sous-groupes est expliquée sans multiplier les analyses opportunistes.
+- [x] Les méthodes de recalibration respectent une séparation sans fuite.
+- [x] Les frontières avec J17, J19 et J24 sont nettes.
+- [x] Les références externes sont vérifiées et localisées ; l'ingestion canonique reste en attente de PR #611.
+- [x] Les exercices sont réservés à un atelier séparé.
+- [ ] L'article est autonome, accessible et tient en 10–15 minutes environ : durée réelle, rendu, accessibilité et relecture restent à vérifier.
+
+
+## 14. Première rédaction
+
+Un premier article autonome est proposé dans [PR #533](https://github.com/JM-Brun/knowledge-stories/pull/533). L'exemple des 100 prédictions à 80 % est accompagné d'un intervalle de Wilson à 95 % ; l'exemple de deux sous-groupes est construit et ne prétend pas démontrer un biais réel. Le texte distingue scores probabilistes, calibration et discrimination, et conserve le protocole de recalibration sans fuite. Le brouillon reste `draft: true` et le manifeste conserve `outline`.
