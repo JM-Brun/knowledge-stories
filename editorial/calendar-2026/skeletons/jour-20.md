@@ -132,7 +132,42 @@ Les cinq références suivantes ont été documentées sous forme de notes brute
 
 **Couverture du biais de sélection :** pas de nouvelle source dédiée à ajouter à ce stade. La fiche active `experimental-validation-and-data-leakage` traite déjà la sélection parmi plusieurs configurations et les garde-fous (validation imbriquée, test indépendant) ; `statistical-inference-and-uncertainty` distingue l'incertitude conditionnelle après sélection de l'évaluation de la procédure de sélection. Ces fiches devront être vérifiées à nouveau après l'ingestion des références de J19. J20 expliquera seulement comment la réutilisation adaptative de la validation affecte l'interprétation d'une série d'ablations, sans redévelopper ces mécanismes. 
 
-**Décision de modélisation en attente :** après ingestion, comparer le périmètre des sources de Montgomery, Meyes, Lipton & Steinhardt, Bouthillier et Fostiropoulos & Itti aux deux fiches générales existantes. Créer un concept dédié uniquement si la conception des expériences, les interactions et l'attribution des effets forment un ensemble cohérent non couvert ; sinon enrichir les relations et le squelette sans créer une fiche redondante.
+**Décision de modélisation après revue de couverture — 10 décembre 2026 :** créer une fiche générale distincte, proposée sous l'identifiant sémantique `experimental-design-and-model-improvement-attribution`, au statut initial `draft`. Le périmètre est la conception d'expériences comparatives sur des pipelines ML, l'identification des facteurs, la randomisation/blocage/réplication, les interactions, l'interprétation des ablations et l'attribution prudente des gains. Il ne s'agit pas de créer un concept général de causalité ni de dupliquer la validation ou l'inférence. La création effective de la fiche et des sources canoniques reste conditionnée à leur ingestion et à la validation du registre.
+
+### Matrice de couverture
+
+| Fiche existante | Ce qu'elle couvre déjà | Ce qu'elle ne couvre pas pour J20 |
+|---|---|---|
+| `experimental-validation-and-data-leakage` (active) | Rôles train/validation/test, choix du split selon l'unité et le déploiement, fuites, sélection d'hyperparamètres, validation imbriquée et test verrouillé. | Concevoir une intervention comparative, organiser les facteurs, contrôler les conditions, estimer des effets principaux et interactions, ou interpréter une ablation. |
+| `statistical-inference-and-uncertainty` (active) | Estimand, unité indépendante, incertitude d'échantillonnage, comparaison appariée, bootstrap, variabilité d'entraînement et biais de sélection. | Définir le plan qui rend les facteurs identifiables, organiser randomisation/blocage/réplication, et distinguer ablation simple et plan factoriel. |
+| `conception-experimentale-et-evaluation-llm` (active) | Baselines, ablations, métriques, reproductibilité et traçabilité dans l'évaluation des LLM. | Généralisation au ML tabulaire, aux pipelines de données et aux systèmes non-LLM ; le périmètre est explicitement LLM. |
+
+**Conclusion :** les deux fiches générales existantes sont des prérequis complémentaires (validité du protocole et inférence), pas une couverture du design expérimental. La fiche LLM ne doit pas être recyclée comme source de vérité généraliste. Le noyau propre à J20 — plan de facteurs, contrôles, interactions, ablations et attribution — justifie une fiche générale dédiée.
+
+### Revue des cinq sources et rôle retenu
+
+| Source | Apport exploitable | Limite à conserver |
+|---|---|---|
+| **Montgomery (2021), 10e éd.** | Fondement général de la stratégie expérimentale, des comparaisons contrôlées, randomisation, blocs, réplication, plans factoriels, interactions et confusion. La page éditeur confirme l'édition EMEA 10e, juillet 2021, ISBN 978-1-119-81695-9 ; le sommaire éditeur localise notamment les chapitres 2, 4–8 et 14. | Manuel général de plans d'expérience, pas protocole ML. La consultation du sommaire ne vaut pas lecture des chapitres : la fiche source restera draft jusqu'à vérification des localisateurs dans le livre. |
+| **Meyes et al. (2019)** | Études d'ablation d'unités simples et par paires dans deux réseaux ; les effets conjoints peuvent différer de la somme des effets isolés ; la récupération par réentraînement est étudiée. | Prépublication et étude ciblée sur les représentations/robustesse de réseaux ; ne définit pas un protocole universel de comparaison de pipelines. |
+| **Lipton & Steinhardt (2018)** | Alerte méthodologique sur l'attribution des gains : des améliorations attribuées à l'architecture peuvent provenir du réglage d'hyperparamètres ou d'autres changements concomitants. | Essai critique, pas étude contrôlée mesurant la fréquence de ces erreurs ni théorème d'identification causale. |
+| **Bouthillier et al. (2021)** | Modélise plusieurs sources de variation d'un benchmark ML : échantillonnage, augmentation, initialisation et choix d'hyperparamètres ; analyse les compromis entre qualité d'estimation et budget de calcul. | Résultats dépendants des protocoles et tâches étudiés. Le résultat de réduction de coût annoncé dans l'article ne constitue pas un facteur universel. |
+| **Fostiropoulos & Itti (2023), ABLATOR** | Étudie l'exécution horizontale de nombreuses expériences, la persistance des configurations et artefacts, les erreurs de pipeline et la production d'analyses reproductibles ; étude de cas sur plusieurs facteurs et jeux tabulaires. | Outil et étude de cas, pas norme méthodologique universelle ni budget minimal requis. |
+
+**Sources primaires consultées :** [Montgomery / Wiley](https://www.wiley.com/en-gb/Design%2Band%2BAnalysis%2Bof%2BExperiments%2C%2BEMEA%2BEdition%2C%2B10th%2BEdition-p-9781119816959), [Meyes et al.](https://arxiv.org/abs/1901.08644), [Lipton & Steinhardt](https://arxiv.org/abs/1807.03341), [Bouthillier et al. — MLSys](https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html), [Fostiropoulos & Itti — PMLR](https://proceedings.mlr.press/v224/fostiropoulos23a.html).
+
+### Conséquence pour la rédaction
+
+J20 doit faire découvrir qu'un gain après plusieurs changements ne permet pas d'identifier le facteur responsable. L'article expliquera comment passer d'une comparaison descriptive à un plan qui isole les facteurs, pourquoi les interactions rendent l'ablation un-facteur-à-la-fois insuffisante, et comment le budget expérimental contraint les conclusions. Il distinguera explicitement :
+
+- **Ablation après entraînement** (neutraliser/retirer une partie d'un système déjà ajusté) et **retrait avant réentraînement** (modifier la procédure d'apprentissage) : les questions ne sont pas les mêmes.
+- **Effet principal** et **interaction** : l'effet d'un composant peut dépendre des autres composants présents.
+- **Réplication d'entraînement** et **rééchantillonnage du test** : les sources de variation et les estimands diffèrent.
+- **Attribution descriptive** et **interprétation causale** : une différence n'identifie un effet que sous un plan et des hypothèses explicités.
+- **Budget de calcul** et **force de la conclusion** : une expérience plus petite peut être utile, mais elle ne doit pas masquer les facteurs non explorés.
+
+Aucun chiffre de performance ni résultat d'ablation ne sera inventé. L'expérience illustratrice devra être un plan construit et reproductible, ou un résultat extrait précisément d'une étude source ; elle ne devra pas simuler une étude empirique réelle.
+
 
 ## 10. Plan d'article pressenti
 
