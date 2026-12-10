@@ -66,7 +66,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 - seuil par défaut 0,5 vs seuil dérivé des coûts ;
 - règle optimale sous un modèle et des coûts donnés vs décision optimale dans un système réel avec contraintes.
 
-La source primaire retenue est Elkan (2001), dont la note de lecture et la fiche source sont proposées dans Wiki Knowledge PR #602. Cette PR n'est pas fusionnée : la source ne doit pas encore être décrite comme intégrée au registre.
+La source primaire retenue est Elkan (2001). Sa note de lecture et sa fiche `src-elkan-foundations-cost-sensitive-learning-2001` ont été intégrées dans `main` de Wiki Knowledge par la PR [#602](https://github.com/JM-Brun/wiki-knowledge/pull/602). **Intégration documentaire ne signifie pas validation canonique :** la fiche source conserve le lifecycle `draft` et ne doit pas être présentée comme une source pleinement validée.
 
 ## 4. Expérience, démonstration ou preuve
 
@@ -106,20 +106,15 @@ Aucun résultat empirique n'est annoncé : il s'agit d'une démonstration déter
 
 **Piège central à désamorcer :** Le seuil 0,5 n'est pas universel ; minimiser une erreur statistique ne minimise pas nécessairement le coût réel. Les coûts et probabilités doivent être suffisamment fiables.
 
-**Question éditoriale à résoudre avant rédaction :**
-1. Comment les ressources de référence expliquent-elles généralement le sujet ?
-2. Quelle hypothèse implicite, confusion, limite ou conséquence reste peu visible ?
-3. Qu'apporte précisément cette enquête au lecteur ?
-4. Quel exemple ou dispositif lui permet de découvrir cet apport ?
-5. Quelle question de transfert permet de vérifier qu'il l'a compris ?
+**Contribution pédagogique retenue :** rendre visible la séparation entre trois opérations souvent confondues dans un système prédictif : estimer un risque, traduire ce risque en coût attendu pour chaque action, puis choisir l'action qui minimise ce coût. Le seuil de 0,5 n'est pas une propriété de la probabilité : il correspond à un cas particulier de coûts symétriques. Le seuil dérivé n'est pas non plus une vérité universelle : il dépend du modèle probabiliste, de la population cible, de l'horizon et de la matrice de coûts.
 
-L'apport peut être une reconstruction pédagogique, une démonstration, un contre-exemple ou une connexion rigoureuse. Ne pas fabriquer une originalité scientifique.
+L'article doit faire découvrir cette séparation par le calcul, pas par une simple affirmation. Le cas stylisé de maintenance donne un seuil simple ; le second jeu de coûts montre qu'une même probabilité peut conduire à une décision différente. La discussion finale doit ensuite indiquer ce que le modèle simplifie : efficacité parfaite de l'intervention, coûts fixes, deux actions seulement et absence de contrainte de capacité. Cette contribution est une reconstruction pédagogique de résultats établis, pas une nouveauté scientifique.
 
 ## 6. Transfert vers la pratique
 
-Allocation de ressources, maintenance, dépistage, fraude et politiques publiques.
+Le transfert principal reste la maintenance préventive, mais la conclusion devra montrer pourquoi la règle individuelle ne suffit plus dès qu'une organisation dispose d'une capacité limitée. Si dix équipements dépassent leur seuil mais que deux interventions seulement sont possibles, il faut comparer les réductions de coût attendues (ou les bénéfices nets) et tenir compte des contraintes de ressources. Ce problème d'allocation est signalé comme une extension, sans prétendre le résoudre avec le seuil binaire de l'article.
 
-Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
+Le dépistage et la détection de fraude peuvent être cités en une phrase comme domaines où les coûts des faux positifs et faux négatifs diffèrent ; ils ne feront pas l'objet d'exemples supplémentaires, afin de préserver la cohérence du récit.
 
 ## 7. Atelier séparé — vérification des acquis
 
@@ -135,7 +130,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 **Source primaire retenue :** Charles Elkan (2001), [*The Foundations of Cost-Sensitive Learning*](https://ijcai.org/proceedings/2001/133), *Proceedings of IJCAI-01*, pp. 973–977. Le texte auteur consultable localise : §1, Eq. (1), coût conditionnel attendu ; §1.1–1.2, cohérence de la matrice et choix du référentiel des coûts ; §1.3, Eq. (2), seuil optimal ; §2, séparation entre apprentissage des probabilités et application de la décision sensible aux coûts. L'auteur souligne que les coûts ne sont pas nécessairement monétaires.
 
-La note de lecture et la fiche source `src-elkan-foundations-cost-sensitive-learning-2001` sont proposées dans Wiki Knowledge PR #602, statut `draft` ; elles ne sont pas encore dans `main`. Berger n'est pas conservé comme source centrale : le périmètre retenu est la décision binaire à coûts asymétriques, pas la théorie générale de la décision bayésienne.
+La note de lecture et la fiche source `src-elkan-foundations-cost-sensitive-learning-2001` sont intégrées dans `main` de Wiki Knowledge depuis la fusion de la PR [#602](https://github.com/JM-Brun/wiki-knowledge/pull/602). La fiche conserve le statut documentaire `draft` : la fusion établit sa présence dans le dépôt, pas sa validation sémantique ou sa promotion canonique. Berger n'est pas conservé comme source centrale : le périmètre retenu est la décision binaire à coûts asymétriques, pas la théorie générale de la décision bayésienne.
 
 Pour chaque claim, associer la source et le localisateur précis. Distinguer la dérivation générale de l'exemple numérique construit. Ne pas présenter les coûts choisis comme des données observées ni publier de lien vers un espace privé.
 
