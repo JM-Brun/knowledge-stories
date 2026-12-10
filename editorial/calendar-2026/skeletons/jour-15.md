@@ -124,11 +124,11 @@ Avant rédaction, compléter les localisateurs de la documentation scikit-learn 
 
 ## 11. Critères de passage à l'article
 
-- [ ] La cible de généralisation et l'unité indépendante sont définies avant le choix du split.
-- [ ] Le lecteur comprend quand un split aléatoire est raisonnable et quand il ne l'est pas.
-- [ ] Train, validation et test sont distingués par leur rôle dans la décision.
-- [ ] La démonstration ne confond pas différence de protocole et différence de performance.
-- [ ] La distinction avec J16 est nette, sans répéter son article.
-- [ ] Les affirmations méthodologiques ont des références localisées.
+- [x] La cible de généralisation et l'unité indépendante sont définies avant le choix du split.
+- [x] Le lecteur comprend quand un split aléatoire est raisonnable et quand il ne l'est pas.
+- [x] Train, validation et test sont distingués par leur rôle dans la décision.
+- [x] La démonstration ne confond pas différence de protocole et différence de performance.
+- [x] La distinction avec J16 est nette, sans répéter son article.
+- [x] Les affirmations méthodologiques ont des références localisées : Cawley & Talbot (2010), documentation scikit-learn 1.8 sur groupes, séries temporelles et validation croisée.
 - [ ] Les exercices sont dans une page d'atelier séparée.
 - [ ] Le texte final est autonome, accessible et tient en 10–15 minutes environ.
