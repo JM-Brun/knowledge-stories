@@ -191,12 +191,14 @@ La covariance étudiée en J04 décrit une forme de dépendance linéaire. L'inf
 
 Les questions de réflexion et les exercices corrigés sont regroupés dans un [atelier séparé](../exercices/jour-05.html).
 
-## Pour aller plus loin
+## Sources et approfondissements
 
-- C. E. Shannon (1948), *A Mathematical Theory of Communication*, Bell System Technical Journal.
-- T. M. Cover et J. A. Thomas, *Elements of Information Theory*, pour l'entropie, l'information mutuelle et les identités de décomposition.
-- E. Hüllermeier et W. Waegeman (2021), [*Aleatoric and epistemic uncertainty in machine learning: an introduction to concepts and methods*](https://doi.org/10.1007/s10994-021-05946-3), notamment §§ 2.2–2.3 et 4.5 pour les distinctions et leur dépendance au cadre de modélisation.
-- A. Kendall et Y. Gal (2017), [*What Uncertainties Do We Need in Bayesian Deep Learning for Computer Vision?*](https://proceedings.neurips.cc/paper_files/paper/2017/hash/2650d6089a6d640c5e85b2b88265dc2b-Abstract.html), pour les usages des notions aleatoric et epistemic en deep learning.
+- **Claude E. Shannon (1948)**, [*A Mathematical Theory of Communication*](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x), *The Bell System Technical Journal*, 27(3), partie I. §6, pp. 388–390 : construction de la mesure d'entropie discrète, entropie conditionnelle et règles de composition. La copie consultée est une réimpression corrigée ; les pages indiquées sont celles du journal.
+- **Thomas M. Cover et Joy A. Thomas (2006)**, *Elements of Information Theory*, 2e éd., Wiley. Chapitre 2, §§2.1–2.4, pp. 13–21 : entropie, entropie jointe et conditionnelle, information mutuelle et relation entre entropie et information mutuelle. Ces sections fondent les identités informationnelles utilisées ici ; elles ne suffisent pas à elles seules à justifier leur interprétation en incertitude de modèle.
+- **Eyke Hüllermeier et Willem Waegeman (2021)**, [*Aleatoric and epistemic uncertainty in machine learning: an introduction to concepts and methods*](https://doi.org/10.1007/s10994-021-05946-3), *Machine Learning*, 110, 457–506. §2.3 pour la dépendance au cadre de la distinction réductible/irréductible ; §4.5, équations (19)–(23), pour la décomposition de l'entropie prédictive et son lien avec l'information mutuelle.
+- **Alex Kendall et Yarin Gal (2017)**, [*What Uncertainties Do We Need in Bayesian Deep Learning for Computer Vision?*](https://proceedings.neurips.cc/paper_files/paper/2017/hash/2650d6089a6d640c5e85b2b88265dc2b-Abstract.html), *NeurIPS 2017*. Exemple applicatif en vision ; l'abstract distingue les incertitudes liées au bruit d'observation et celles liées au modèle. Ce travail n'est pas la source de l'identité générale d'information mutuelle.
+
+Les définitions discrètes et identités informationnelles sont ainsi distinguées de leur interprétation dans un cadre de modèles incertains. L'exemple à deux modèles reste une construction pédagogique, pas une validation empirique d'un ensemble.
 
 ## Connexions utiles
 
