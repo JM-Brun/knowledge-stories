@@ -414,7 +414,8 @@
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-20.md",
       "summary": {
-        "fr": "Squelette éditorial à développer."
+        "fr": "Revue de couverture terminée : les concepts validation et inférence sont complémentaires mais ne couvrent pas le design expérimental et l'attribution ; une fiche générale distincte est justifiée. Sources à canoniser avant rédaction.",
+        "en": "Coverage review complete: validation and inference concepts are complementary but do not cover experimental design and attribution; a distinct general concept is justified. Sources must be canonicalized before drafting."
       }
     },
     {
