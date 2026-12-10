@@ -139,7 +139,6 @@ Une bonne probabilité n'est pas une promesse individuelle. C'est une fréquence
 - Gneiting, T. & Raftery, A. E. (2007). [*Strictly Proper Scoring Rules, Prediction, and Estimation*](https://doi.org/10.1198/016214506000001437), *Journal of the American Statistical Association*, 102(477), 359–378. Fondement théorique des scores probabilistes propres.
 - Guo, C., Pleiss, G., Sun, Y. & Weinberger, K. Q. (2017). [*On Calibration of Modern Neural Networks*](https://proceedings.mlr.press/v70/guo17a.html), ICML 2017. Calibration post-hoc des réseaux neuronaux et temperature scaling.
 - [scikit-learn 1.8.0 — Probability calibration](https://scikit-learn.org/1.8/modules/calibration.html). Diagrammes de fiabilité, calibration sigmoid/isotone, calibration par validation croisée et interprétation du Brier score/log-loss.
-- La traçabilité canonique des sources Brier, Gneiting & Raftery et scikit-learn 1.8.0 est proposée dans [Wiki Knowledge PR #611](https://github.com/JM-Brun/wiki-knowledge/pull/611). Cette PR est encore en attente de validation technique ; les références externes ci-dessus sont celles effectivement consultées pour ce brouillon.
 
 <nav class="day-nav" aria-label="Navigation du calendrier">
 <a href="jour-17.html">← Jour 17 · 99 % d'accuracy : bon modèle ou mauvais problème ?</a>
