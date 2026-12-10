@@ -3,6 +3,7 @@ title: "24 investigations to see data differently"
 subtitle: "2026 edition · 24 scientific questions, 24 thought experiments"
 description: "Twenty-four independent investigations into data science, statistics and artificial intelligence."
 lang: en
+css: ../index.css
 ---
 
 <p class="language-switch"><a href="../">Version française ↗</a></p>
