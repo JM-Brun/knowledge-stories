@@ -157,3 +157,10 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] L'atelier séparé, s'il est créé, teste l'objectif annoncé sans interrompre l'article.
 - [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
+
+
+## 12. Première rédaction — 10 décembre 2026
+
+Un premier article autonome est proposé dans [PR #534](https://github.com/JM-Brun/knowledge-stories/pull/534). Il fixe l'estimand à la différence d'accuracy de deux modèles figés sur un même test indépendant. L'exemple construit comporte 1 000 unités, 30 cas favorables à A et 27 à B ; la différence observée est de 0,003. Un bootstrap apparié de 200 000 réplications Monte-Carlo (graine 20261210) donne un intervalle percentile approximatif de [-0,012 ; 0,018]. Le résultat est explicitement conditionnel aux modèles et aux unités du test ; il ne couvre ni le réentraînement ni la sélection du gagnant.
+
+Les fiches canoniques Efron–Tibshirani et Nadeau–Bengio sont proposées dans [Wiki Knowledge PR #612](https://github.com/JM-Brun/wiki-knowledge/pull/612), avec statut draft tant que les localisateurs exacts ne sont pas vérifiés. Le brouillon conserve `draft: true`, le manifeste conserve `outline`. La durée réelle, le rendu, l'accessibilité et la relecture restent à vérifier.
