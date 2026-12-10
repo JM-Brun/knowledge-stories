@@ -327,12 +327,14 @@ Les questions de réflexion et les exercices corrigés sont regroupés dans un [
 - La covariance nulle n'implique pas l'indépendance.
 - La diversification agit sur les dépendances ; elle ne supprime pas les biais communs.
 
-## Pour aller plus loin
+## Sources et approfondissements
 
-- OpenStax, *Introductory Statistics 2e* — covariance et variance des combinaisons linéaires.
-- NIST/SEMATECH, *e-Handbook of Statistical Methods* — propagation de l'incertitude et analyse de dépendance : https://www.itl.nist.gov/div898/handbook/
-- L. Kish (1965), *Survey Sampling*, John Wiley & Sons, pp. 162, 259 — effet de plan lié à la corrélation intraclasse et notion d'effectif d'échantillon équivalent : [notice Google Books](https://books.google.com/books?id=yoppAAAAMAAJ).
-- Statistics Canada (2020), *Considering interviewer and design effects when planning sample sizes*, *Survey Methodology* — rappelle la formule $1+(b-1)\rho$ et renvoie à Kish (1965, p. 162) : [article PDF](https://www150.statcan.gc.ca/n1/pub/12-001-x/2020001/article/00005-eng.pdf).
+- **OpenStax**, *Introductory Statistics 2e*, chap. 4, §4.2, « Mean or Expected Value and Standard Deviation » : socle introductif pour l'espérance et la variance. Cette référence ne suffit pas à elle seule pour les développements généraux de covariance.
+- **MIT OpenCourseWare**, 18.05, *Covariance and Correlation*, Spring 2022, lecture 7b, §2 et §2.1, pp. 1–2 : définition de la covariance, bilinéarité, formule de $\operatorname{Var}(X+Y)$, indépendance impliquant covariance nulle et contre-exemple à la réciproque. [Notes officielles](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class07-prep-b.pdf).
+- **Leslie Kish (1965)**, *Survey Sampling*, John Wiley & Sons, pp. 162 et 259 : effet de plan associé à la corrélation intraclasse et effectif d'échantillon équivalent. [Notice bibliographique](https://books.google.com/books?id=yoppAAAAMAAJ).
+- **Statistics Canada (2020)**, « Considering interviewer and design effects when planning sample sizes », *Survey Methodology* : présente la formule de design effect $1+(b-1)\rho$ et renvoie à Kish (1965, p. 162). [Article PDF](https://www150.statcan.gc.ca/n1/pub/12-001-x/2020001/article/00005-eng.pdf).
+
+La forme matricielle $\operatorname{Var}(w^\top X)=w^\top\Sigma w$ est obtenue en développant la variance de la somme pondérée et en regroupant les covariances par paires ; elle est démontrée dans le corps de l'article, pas attribuée à la note introductive du MIT.
 
 ## Connexions utiles
 
