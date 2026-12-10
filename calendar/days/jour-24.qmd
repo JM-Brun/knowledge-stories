@@ -1,0 +1,161 @@
+---
+title: "Une bonne prédiction conduit-elle à une bonne décision ?"
+subtitle: "Jour 24 · Quand le coût d'une erreur compte davantage que sa fréquence"
+description: "Pourquoi un seuil de probabilité de 50 % n'est pas universel : dériver une règle de décision à partir des coûts attendus, puis en comprendre les limites."
+---
+
+> **Environ 8 à 9 minutes** — Partir d'un risque de panne, comparer deux actions et comprendre pourquoi une probabilité ne décide pas à elle seule de ce qu'il faut faire.
+>
+> **Prérequis** — Savoir interpréter une probabilité et une moyenne pondérée. Les notations sont introduites au fil du raisonnement.
+>
+> **À la fin** — Vous saurez calculer le coût attendu de deux actions, dériver un seuil simple et identifier les hypothèses qui rendent ce seuil pertinent.
+
+## Une panne probable suffit-elle à justifier une intervention ?
+
+Un équipement industriel est surveillé par un modèle. À partir de mesures de température, de vibrations et d'historique, il estime à 10 % la probabilité d'une panne dans les prochains jours.
+
+Faut-il intervenir ?
+
+Une réponse intuitive consiste à attendre que le risque dépasse 50 %. En dessous, la panne paraît moins probable que son absence. Mais cette règle ignore une information essentielle : combien coûte l'intervention, et combien coûte la panne ?
+
+Supposons qu'une intervention préventive coûte une unité. Une panne, si elle survient sans intervention, en coûte vingt. Le modèle annonce pourtant seulement 10 % de risque. Ne rien faire expose à un coût moyen de deux unités : 10 % de chances de payer vingt, et 90 % de chances de ne rien payer. Intervenir coûte une unité certaine.
+
+Dans ce cas, intervenir est préférable, même si la panne est peu probable.
+
+Le modèle n'a pas changé. La probabilité n'a pas changé. C'est la règle qui transforme cette estimation en action qui doit être examinée.
+
+## Prédire et décider sont deux opérations différentes
+
+Un modèle prédictif estime une quantité relative à un événement : ici, la probabilité qu'une panne se produise sur un horizon défini, compte tenu des observations disponibles.
+
+Une décision répond à une autre question : quelle action choisir, compte tenu de ce que l'on sait et des conséquences possibles ?
+
+Ces deux opérations sont liées, mais elles ne se confondent pas.
+
+Une probabilité de 10 % ne signifie pas « ne rien faire ». Elle décrit l'incertitude sur un événement. Pour choisir une action, il faut aussi connaître les conséquences des différents scénarios. Une même probabilité peut justifier des décisions opposées selon que l'événement est bénin ou catastrophique, et selon que la prévention est peu coûteuse ou très chère.
+
+C'est le principe de la décision sensible aux coûts (*cost-sensitive decision making*) : les erreurs et les actions n'ont pas toutes les mêmes conséquences.
+
+## Comparer les actions plutôt que fixer arbitrairement un seuil
+
+Reprenons l'équipement. Notons :
+
+- \(p\) la probabilité conditionnelle d'une panne sur l'horizon considéré ;
+- \(c_I\) le coût de l'intervention préventive ;
+- \(c_F\) le coût de la panne si l'on n'intervient pas.
+
+Pour rendre le raisonnement lisible, adoptons un modèle volontairement simple. L'intervention coûte \(c_I\), qu'une panne aurait eu lieu ou non. Sans intervention, une panne coûte \(c_F\), tandis que l'absence de panne a un coût de référence nul. On suppose aussi que l'intervention empêche complètement la panne pendant l'horizon étudié.
+
+Il existe donc deux actions possibles.
+
+**Intervenir.** Le coût est certain : \(c_I\).
+
+**Ne pas intervenir.** Le coût dépend de l'événement : il vaut \(c_F\) si la panne survient, et zéro sinon. Son coût moyen conditionnel vaut donc :
+
+\[
+p\,c_F + (1-p)\,0 = p\,c_F.
+\]
+
+On compare les deux coûts attendus :
+
+\[
+C(\text{intervenir})=c_I,
+\qquad
+C(\text{ne pas intervenir})=p\,c_F.
+\]
+
+La règle consiste à choisir l'action dont le coût attendu est le plus faible. Il faut donc intervenir lorsque :
+
+\[
+c_I < p\,c_F.
+\]
+
+En isolant \(p\), on obtient un seuil :
+
+\[
+p > p^*=\frac{c_I}{c_F}.
+\]
+
+Ce seuil ne vient pas d'une propriété universelle de la probabilité. Il est dérivé des coûts retenus.
+
+Si \(c_I\geq c_F\), l'intervention coûte au moins autant que la panne qu'elle est supposée éviter : pour \(p\leq 1\), elle n'est jamais strictement préférable dans ce modèle. Le seuil \(c_I/c_F\) est donc surtout informatif lorsque \(0<c_I<c_F\).
+
+## Le seuil dépend des conséquences
+
+Dans notre premier scénario, l'intervention coûte une unité et la panne en coûte vingt :
+
+\[
+p^*=\frac{1}{20}=0{,}05.
+\]
+
+Le modèle estime \(p=0{,}10\). Comme 10 % est supérieur au seuil de 5 %, on intervient.
+
+Vérifions directement les deux coûts :
+
+| Action | Coût attendu |
+|---|---:|
+| Intervenir | \(1\) |
+| Ne pas intervenir | \(0{,}10 \times 20 = 2\) |
+
+L'intervention minimise le coût attendu.
+
+Changeons maintenant une seule hypothèse : l'intervention coûte trois unités au lieu d'une. Le coût de la panne reste vingt. Le seuil devient :
+
+\[
+p^*=\frac{3}{20}=0{,}15.
+\]
+
+Pour la même probabilité de panne, 10 %, les coûts attendus sont désormais :
+
+| Action | Coût attendu |
+|---|---:|
+| Intervenir | \(3\) |
+| Ne pas intervenir | \(0{,}10 \times 20 = 2\) |
+
+Cette fois, ne pas intervenir est préférable.
+
+La prédiction est identique dans les deux cas. C'est la structure des coûts qui change la décision. Au seuil exact, les deux actions ont le même coût attendu ; au-dessus ou au-dessous, l'une devient préférable à l'autre.
+
+## Pourquoi retrouve-t-on souvent 50 % ?
+
+Le seuil de 50 % correspond à un cas particulier, pas à une règle générale.
+
+Dans une classification binaire élémentaire, supposons que les deux types d'erreur aient le même coût, que les décisions correctes aient un coût nul et que la probabilité soit correctement estimée. Le choix qui minimise le coût attendu revient alors à retenir la classe la plus probable : le seuil est 0,5.
+
+Mais dès que les conséquences des erreurs diffèrent, ce seuil peut devenir inadapté. Un faux négatif qui laisse passer une panne grave n'a pas nécessairement le même coût qu'un faux positif qui déclenche une inspection inutile. De même, dans le dépistage ou la détection de fraude, les conséquences d'une alerte injustifiée et d'un événement manqué peuvent être très différentes.
+
+Le seuil de 0,5 n'est donc pas inscrit dans la probabilité elle-même. Il découle d'une convention de décision particulière, avec des coûts symétriques.
+
+Une autre précaution est indispensable : un score de modèle n'est pas automatiquement une probabilité. La formule précédente utilise \(p=P(E=1\mid X=x)\), une probabilité conditionnelle interprétable. Si le modèle produit un score non calibré, le comparer directement à un seuil probabiliste n'a pas la même justification.
+
+## Le calcul ne suffit pas à décrire une organisation réelle
+
+Le seuil obtenu est exact dans le petit modèle que nous avons posé. Il ne garantit pas que la décision soit optimale dans toutes les situations.
+
+D'abord, nous avons supposé que l'intervention empêchait parfaitement la panne. En pratique, elle peut seulement réduire le risque. Il faudrait alors comparer les coûts attendus en tenant compte du risque résiduel après intervention.
+
+Ensuite, les coûts peuvent varier selon les équipements, les périodes ou les conséquences de la panne. Le coût d'une immobilisation peut dépendre de la saison, de la disponibilité d'une pièce ou de l'existence d'un équipement de secours. Un seuil unique peut alors masquer des situations différentes.
+
+Enfin, nous avons supposé que chaque équipement pouvait être traité indépendamment. Or une équipe de maintenance ne peut peut-être intervenir que sur deux machines cette semaine. Si dix équipements dépassent individuellement leur seuil, la règle binaire ne dit pas lesquels traiter en premier. Il faut alors comparer les réductions de coût attendues et intégrer la contrainte de capacité : c'est un problème d'allocation, plus large que le calcul d'un seuil individuel.
+
+Ces limites ne rendent pas le raisonnement inutile. Elles indiquent précisément quelles hypothèses doivent être remplacées pour représenter une situation plus réaliste.
+
+## La qualité d'une décision ne se lit pas dans une seule métrique
+
+Un modèle peut être bien évalué statistiquement et conduire à de mauvaises décisions si les coûts sont mal spécifiés, si les probabilités sont mal calibrées ou si la règle d'action est inadaptée. Inversement, une décision rationnelle au regard d'une matrice de coûts ne prouve pas que le modèle prédictif soit bon : elle dépend de la qualité des probabilités qu'il fournit.
+
+Il faut donc distinguer trois étapes :
+
+1. **Estimer** le risque à partir des données.
+2. **Évaluer** les conséquences attendues de chaque action.
+3. **Choisir** l'action qui minimise le coût attendu, sous les hypothèses et contraintes retenues.
+
+La première étape relève de la modélisation prédictive. Les deux suivantes relèvent de la décision. Les confondre revient à demander à une métrique statistique de répondre à une question opérationnelle qu'elle ne décrit pas.
+
+Dans un projet de Data Science, le travail ne s'arrête donc pas à sélectionner un modèle ou à optimiser un score. Il faut aussi expliciter ce que l'organisation cherche à éviter, ce qu'elle accepte de payer, et les contraintes dans lesquelles elle agit.
+
+Une bonne prédiction ne conduit pas automatiquement à une bonne décision. Elle fournit une information qui peut aider à décider. Le passage de l'une à l'autre exige un modèle des conséquences, des coûts défendables et une règle cohérente avec la situation réelle.
+
+## Référence
+
+Charles Elkan (2001), [“The Foundations of Cost-Sensitive Learning”](https://ijcai.org/proceedings/2001/133), *Proceedings of IJCAI-01*, p. 973–977. Voir notamment §1 et équation (1) pour le coût conditionnel attendu, §1.1–1.3 et équation (2) pour les coûts et le seuil, puis §2 pour la distinction entre apprentissage des probabilités et décision sensible aux coûts.
