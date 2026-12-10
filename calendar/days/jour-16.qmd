@@ -1,0 +1,157 @@
+---
+draft: true
+title: "Le score parfait qui cache une fuite"
+subtitle: "Jour 16 · Quand le modèle connaît déjà une partie de la réponse"
+description: "Reconstruire l'instant de prédiction pour détecter les variables postérieures, les fuites de prétraitement et les informations qui traversent les partitions."
+---
+
+> **Environ 10 à 15 minutes** — Un modèle semble reconnaître presque parfaitement les dossiers qui nécessiteront une intervention. Mais l'une de ses variables est renseignée après cette intervention. Le modèle prédit-il réellement l'événement, ou lit-il une information qui n'existera qu'une fois l'événement passé ?
+>
+> **Prérequis** — Entraînement, prédiction, séparation train/test et protocole de validation (J15).
+>
+> **À la fin** — Vous saurez auditer une variable et un pipeline à partir de l'instant où la prédiction doit être produite, et expliquer pourquoi un score élevé peut ne mesurer aucune performance utilisable en production.
+
+## Le modèle a-t-il vu le futur ?
+
+Une équipe veut prédire si un dossier nécessitera une intervention. Dans les données historiques, une variable appelée « statut de clôture » sépare presque parfaitement les dossiers avec et sans intervention. Le modèle obtient un score impressionnant.
+
+Mais ce statut est renseigné après l'intervention. Il résume donc, au moins en partie, ce que le modèle est censé annoncer.
+
+Le problème ne vient pas d'abord de l'algorithme, de sa profondeur ou de son nombre de paramètres. Il vient de la question posée aux données : a-t-on évalué une prédiction qui aurait pu être faite à temps, ou une reconstitution a posteriori ?
+
+Une fuite de données (*data leakage*) apparaît lorsque le processus d'apprentissage ou d'évaluation utilise une information qui ne serait pas légitimement disponible dans le scénario de prédiction. Le modèle peut alors apprendre une relation réelle dans les archives, mais inutilisable au moment où la décision doit être prise. Kaufman et ses coauteurs insistent précisément sur la nécessité de définir l'objectif de modélisation et de séparer ce qui est appris de ce qui sera disponible au moment de prédire.
+
+## Écrire le contrat temporel avant de regarder les colonnes
+
+Une prédiction n'est pas seulement associée à une ligne de données. Elle répond à une question située dans le temps.
+
+Notons \(t_0\) l'instant où le système doit produire sa prédiction. La cible décrit un événement ou un état futur, sur un horizon défini. Une variable n'est admissible que si sa valeur était effectivement accessible au système à \(t_0\).
+
+Trois horodatages peuvent être distincts :
+
+- **Temps de l'événement** : quand le fait décrit par la variable s'est produit.
+- **Temps d'enregistrement** : quand ce fait a été saisi dans le système.
+- **Temps de disponibilité** : quand la valeur est devenue accessible au processus de prédiction.
+
+Une mesure peut avoir été réalisée avant \(t_0\), mais saisie dans le logiciel après \(t_0\). Une information peut aussi être corrigée rétrospectivement, ou publiée avec un délai. Le seul temps de l'événement ne suffit donc pas à établir que la variable était disponible.
+
+| Information | Temps de l'événement | Enregistrement / disponibilité | Utilisable à \(t_0\) ? |
+|---|---|---|---|
+| Mesure clinique déjà transmise | Avant \(t_0\) | Avant \(t_0\) | Oui, si elle est autorisée par le scénario |
+| Mesure réalisée avant \(t_0\), saisie le lendemain | Avant \(t_0\) | Après \(t_0\) | Non pour une prédiction émise à \(t_0\) |
+| Statut final du dossier | Après l'intervention | Après l'intervention | Non |
+| Historique connu du patient | Avant \(t_0\) | Déjà accessible | Oui, si le déploiement concerne des patients déjà suivis |
+
+Cette chronologie définit le *contrat d'information* du modèle : ce qu'il peut connaître, à quel instant, et pour quelle décision. Elle doit être reconstruite à partir du fonctionnement réel des systèmes sources, pas déduite des noms de colonnes.
+
+## Quatre chemins par lesquels l'information fuit
+
+Les mécanismes sont différents, mais ils partagent une même structure : une information qui ne devrait pas contribuer à la prédiction influence pourtant l'apprentissage ou l'évaluation.
+
+### 1. Une variable postérieure à la cible
+
+C'est le cas du statut final. La variable est renseignée après l'événement, ou constitue une conséquence de celui-ci. Elle peut être très fortement associée à la cible, sans être une cause ni un prédicteur disponible à temps.
+
+La corrélation n'est pas le critère décisif. Il faut demander si la valeur aurait existé et été accessible au moment de la décision. Une variable parfaitement informative mais connue trop tard ne rend pas le modèle meilleur : elle rend l'expérience invalide pour l'usage annoncé.
+
+Le même raisonnement vaut pour les codes de facturation finalisés après un séjour, le diagnostic confirmé après l'examen que l'on voulait anticiper, ou un indicateur opérationnel mis à jour à la suite de l'incident prédit.
+
+### 2. Un prétraitement ajusté sur les mauvaises données
+
+La fuite ne se trouve pas toujours dans une colonne. Elle peut être introduite par une transformation apprise avant la séparation des données.
+
+Supposons que l'on normalise une variable en soustrayant sa moyenne et en divisant par son écart-type. Si ces statistiques sont calculées sur l'ensemble du jeu avant le split, les observations réservées au test ont contribué à construire la représentation utilisée pour entraîner le modèle.
+
+Le modèle n'a pas vu directement les étiquettes du test, mais le processus d'apprentissage a utilisé des informations provenant de celui-ci. Le même problème peut concerner l'imputation des valeurs manquantes, une analyse en composantes principales ou une sélection de variables. Avec une sélection supervisée, la fuite est plus directe encore : choisir les variables à partir de toutes les étiquettes permet aux réponses du test d'influencer les caractéristiques retenues.
+
+La règle standard en évaluation inductive est donc : séparer d'abord, ajuster ensuite. Pour chaque fold, une transformation apprise est ajustée uniquement sur la partie entraînement de ce fold ; elle est ensuite appliquée, sans nouvel ajustement, à la validation.
+
+### 3. Des observations trop familières entre partitions
+
+Des lignes différentes ne sont pas nécessairement des observations indépendantes. Plusieurs mesures peuvent provenir du même patient, du même client, du même document ou de la même acquisition. Des fragments presque identiques peuvent aussi se retrouver de part et d'autre du split.
+
+Le modèle peut alors reconnaître une signature ou un contexte déjà rencontré plutôt qu'apprendre une relation qui se généralise à de nouvelles entités.
+
+Ce point rejoint le choix du protocole traité au J15 : le split doit représenter l'unité de généralisation visée. Il ne faut toutefois pas conclure que toute répétition d'une entité est automatiquement une fuite. Si le système doit prédire une nouvelle mesure pour un patient déjà suivi, son historique peut être légitimement disponible. Si l'objectif porte sur de nouveaux patients, répartir les mesures d'un même patient entre train et test rend au contraire l'évaluation trop familière.
+
+### 4. Une agrégation qui incorpore le futur
+
+Une variable peut sembler correctement nommée et ne contenir aucune référence explicite à la cible, tout en étant calculée à partir d'informations postérieures à \(t_0\).
+
+C'est le cas d'une moyenne calculée sur toute la période d'observation, puis recopiée sur chaque ligne de cette période. Pour prédire un événement au milieu de cette fenêtre, cette moyenne inclut des observations futures. Une jointure avec une table mise à jour après l'événement, une fenêtre glissante mal bornée ou une correction rétrospective peut produire le même effet.
+
+L'audit doit donc remonter la construction de la variable : tables sources, jointures, fenêtres temporelles, règles d'agrégation et date réelle de disponibilité. Examiner uniquement la table finale ne suffit pas.
+
+## Le pipeline doit respecter les frontières de l'expérience
+
+Les transformations apprises font partie du modèle évalué. Elles doivent donc être incluses dans le processus de validation, et non exécutées une fois sur toutes les données en amont.
+
+Avec scikit-learn, un \`Pipeline\` permet de chaîner les étapes et de les ajuster à l'intérieur de chaque fold :
+
+\`\`\`python
+from sklearn.feature_selection import SelectKBest, f_classif
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+pipeline = make_pipeline(
+    SimpleImputer(),
+    StandardScaler(),
+    SelectKBest(score_func=f_classif, k=20),
+    LogisticRegression(max_iter=2_000),
+)
+
+scores = cross_val_score(pipeline, X, y, cv=cv)
+\`\`\`
+
+Cet exemple suppose des variables numériques et un objet \`cv\` choisi en fonction de la cible de généralisation. À chaque fold, l'imputation, la normalisation, la sélection supervisée et le modèle sont ajustés sur les données d'entraînement du fold. Les données de validation servent à évaluer la chaîne ainsi ajustée.
+
+Un pipeline réduit le risque d'erreur d'ordonnancement ; il ne certifie pas l'absence de fuite. Une variable déjà construite à partir du futur reste fuyante même si elle entre dans un pipeline. Une transformation personnalisée peut aussi consulter une table externe, un identifiant ou une information postérieure. Il faut donc contrôler le contenu des variables autant que l'ordre des opérations.
+
+La règle « ne jamais ajuster sur le test » correspond au cadre inductif habituel. Un protocole transductif peut légitimement exploiter des covariables non étiquetées du jeu cible si elles sont réellement disponibles au moment de l'apprentissage et si cet accès fait partie de l'usage évalué. Mais il s'agit alors d'une autre hypothèse de déploiement, qui doit être explicitée : elle ne peut pas être présentée comme une évaluation inductive standard.
+
+## Une procédure d'audit en cinq questions
+
+Pour chaque variable importante et chaque étape du pipeline, reprendre les questions dans cet ordre :
+
+1. **Quelle décision doit être prise, et à quel horizon ?** Fixer l'instant \(t_0\), la cible et la période future concernée.
+2. **Quand l'information devient-elle accessible ?** Distinguer occurrence, enregistrement, correction et disponibilité effective.
+3. **Comment la variable est-elle construite ?** Remonter les jointures, agrégations, fenêtres, règles métier et dépendances à la cible.
+4. **Où les opérations apprises sont-elles ajustées ?** Vérifier les frontières train/validation/test, les folds, le prétraitement, la sélection et le réglage.
+5. **Quelle évaluation indépendante reste-t-il ?** Refaire l'expérience avec les seules informations disponibles à temps et un split cohérent avec le scénario de déploiement.
+
+Cette procédure est un outil de diagnostic, pas une preuve formelle. Elle doit être adaptée au domaine, aux systèmes de collecte et aux contraintes de production. Elle est particulièrement utile lorsqu'une variable semble « trop bonne pour être vraie » : il faut alors chercher son origine avant de chercher un algorithme plus sophistiqué.
+
+## Ne pas confondre fuite, surapprentissage et biais de sélection
+
+Ces phénomènes peuvent coexister, mais ils ne désignent pas la même défaillance.
+
+- **Fuite de données :** le processus utilise une information qui ne serait pas légitimement disponible dans le scénario de prédiction, ou laisse les données d'évaluation influencer l'apprentissage.
+- **Surapprentissage :** le modèle s'adapte trop aux particularités de ses données d'entraînement et généralise mal, même si les variables et les partitions sont correctement construites.
+- **Biais de sélection :** parmi de nombreuses configurations évaluées avec du bruit, retenir celle qui obtient le meilleur score rend ce score sélectionné optimiste. Cawley et Talbot (2010) analysent ce biais, qui peut subsister même lorsque les partitions sont correctement constituées.
+- **Décalage de distribution :** la population ou le processus générateur change entre développement et déploiement. Ce changement peut dégrader les performances sans qu'une fuite ait eu lieu.
+
+Un split pertinent ne corrige pas un prétraitement fuyant. Un pipeline correctement ajusté ne corrige pas un split qui ne représente pas la population visée. Une validation imbriquée ne rend pas admissible une variable postérieure à la décision. Ces contrôles répondent à des questions complémentaires.
+
+## À retenir
+
+Un score n'est interprétable qu'en regard de l'information à laquelle le modèle a eu accès. Avant d'interpréter une performance, reconstruire l'instant de prédiction, l'horizon de la cible et la disponibilité réelle de chaque variable.
+
+Une fuite peut venir d'une variable postérieure, d'un prétraitement ajusté sur le test, d'observations trop proches entre partitions ou d'une agrégation qui incorpore le futur. Le pipeline protège les frontières d'ajustement, mais seule une analyse du processus de production des données permet d'établir si les variables étaient admissibles.
+
+Le bon modèle n'est pas celui qui connaît déjà la réponse dans les archives. C'est celui dont l'évaluation reproduit honnêtement les informations et les contraintes de la décision future.
+
+## Références et traçabilité
+
+- Kaufman, S., Rosset, S., Perlich, C. & Stitelman, O. (2012). [*Leakage in data mining: Formulation, detection, and avoidance*](https://doi.org/10.1145/2382577.2382579), *ACM Transactions on Knowledge Discovery from Data*, 6(4), Article 15. La fiche Wiki Knowledge précise que le texte intégral n'a pas été archivé ; la référence soutient ici la définition générale et le rôle de la séparation apprendre/prédire.
+- [scikit-learn 1.8.0 — Common pitfalls and recommended practices, §§11.1–11.2.2](https://scikit-learn.org/1.8/common_pitfalls.html). Référence d'implémentation pour les prétraitements, la sélection supervisée et les pipelines.
+- Cawley, G. C. & Talbot, N. L. C. (2010). [*On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation*](https://www.jmlr.org/papers/v11/cawley10a.html), *Journal of Machine Learning Research*, 11, 2079–2107. Référence sur le biais de sélection, et non sur la typologie complète des fuites.
+- [Fiche canonique Wiki Knowledge — Validation expérimentale et fuites de données](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/concepts/validation-experimentale-et-fuites-de-donnees.md), avec les fiches sources [Kaufman et al. (2012)](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/kaufman-et-al-2012-data-leakage.md) et [scikit-learn 1.8.0](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/scikit-learn-common-pitfalls-data-leakage.md).
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="jour-15.html">← Jour 15 · Le test doit ressembler au futur</a>
+<a href="../index.html">Le calendrier complet</a>
+<a href="jour-17.html">Jour 17 · 99 % d'accuracy : bon modèle ou mauvais problème ? →</a>
+</nav>
