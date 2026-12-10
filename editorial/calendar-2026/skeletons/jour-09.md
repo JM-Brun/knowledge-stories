@@ -3,8 +3,7 @@ title: "Que demande-t-on à un modèle quand on choisit sa perte ?"
 day: 9
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "12–18 min"
-canonicalConcept: "Risque empirique et fonctions de perte (`empirical-risk-and-loss-functions`) — concept général à créer"
+readingTimeTarget: "10–12 min"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -22,7 +21,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## État
 
-- [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
+- [ ] Concept canonique existant identifié, ou absence explicitement maintenue dans le registre Wiki Knowledge.
 - [ ] Sources primaires et références vérifiées.
 - [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
 - [ ] Angle distinctif et contribution pédagogique formulés.
@@ -40,7 +39,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Durée cible :** 12–18 minutes.
 
-À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
+À la fin, le lecteur doit être capable de reformuler le problème, de suivre le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La vérification formelle de ces acquis relève d'un atelier séparé, pas de l'article du calendrier.
 
 ## 2. Situation d'entrée et fil narratif
 
@@ -54,7 +53,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** Risque empirique et fonctions de perte (`empirical-risk-and-loss-functions`) — concept général à créer.
+**État canonique :** aucun concept général `empirical-risk-and-loss-functions` n'est identifié dans le registre Wiki Knowledge. Ne pas présenter cet identifiant comme canonique. Le sujet peut être documenté par la mise en relation des concepts existants et des sources primaires ; toute création d'une fiche générale doit être décidée dans Wiki Knowledge.
 
 **Notions à couvrir :** perte individuelle, risque empirique, risque populationnel, agrégation, pondération, coût métier, L1 et L2.
 
@@ -199,23 +198,9 @@ Prévision de demande, de latence ou de délai : moyenne pour une cible quadrati
 
 Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
 
-## 7. Vérification des acquis
+## 7. Vérification des acquis — atelier séparé
 
-**Activité proposée — relier la perte à la décision :**
-
-1. Reprendre $(0,0,0,10,10)$ et retrouver les trois minimisateurs empiriques : moyenne 4, médiane 0 et quantile 80 % égal à 10.
-2. Dans un système d'alerte de panne, expliquer pourquoi une perte qui traite de la même façon faux négatifs et faux positifs peut être inadéquate si leurs coûts diffèrent fortement.
-3. Expliquer pourquoi la perte quantile d'ordre 0,8 cible le quantile 80 %, puis distinguer changer la perte d'entraînement, déplacer un seuil de décision et changer une métrique de compte rendu.
-
-La correction doit éviter la réponse simpliste « prendre toujours la perte qui pénalise le plus l'erreur coûteuse » : préciser la cible, la distribution, la calibration éventuelle et la règle de décision.
-
-Prévoir 2 à 4 questions graduées :
-1. compréhension ou calcul direct ;
-2. prédiction de l'effet d'une modification ;
-3. transfert à un autre contexte ;
-4. éventuellement, identification d'une hypothèse insuffisante.
-
-La correction doit détailler le raisonnement, les conventions et les endroits où une hypothèse intervient.
+L'article du calendrier reste narratif et explicatif ; il ne contient pas d'exercices ni de correction. Un atelier distinct pourra demander de retrouver les minimisateurs sur \\( (0,0,0,10,10) \\), de dériver la relation entre coûts asymétriques et quantile, puis de distinguer cible statistique, perte d'entraînement, métrique de suivi et décision. La correction devra expliciter la convention de quantile et les hypothèses sur les coûts.
 
 ## 8. Connexions
 
@@ -238,18 +223,18 @@ Pour chaque référence retenue, relever l'édition/version, le chapitre ou pass
 5. Exemple calculé, expérience ou démonstration.
 6. Limite ou contre-exemple.
 7. Application à une situation de Data Science.
-8. Questions et correction raisonnée.
-9. Synthèse et références.
+8. Synthèse.
+9. Références.
 
 Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
 
 ## 11. Critères de passage à l'article
 
 - [ ] L'angle narratif est concret et ne masque pas la question scientifique.
-- [ ] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués.
+- [ ] L'absence de concept canonique général est explicitement documentée ; les concepts existants et les sources sont correctement reliés.
 - [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
 - [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
 - [ ] Le transfert change effectivement une pratique ou une interprétation.
-- [ ] La correction des exercices teste l'objectif annoncé.
+- [ ] L'atelier séparé, s'il est créé, teste l'objectif annoncé sans interrompre le récit.
 - [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
