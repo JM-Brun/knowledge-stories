@@ -236,8 +236,9 @@ Les questions de réflexion et les exercices corrigés sont regroupés dans un [
 
 ## Pour aller plus loin
 
-- F. J. Anscombe (1973), *Graphs in Statistical Analysis*, The American Statistician, 27(1), 17–21. https://doi.org/10.1080/00031305.1973.10478966
-- Matejka & Fitzmaurice (2017), *Same Stats, Different Graphs: Generating Datasets with Varied Appearance and Identical Statistics*, CHI. https://doi.org/10.1145/3025453.3025912
+- **F. J. Anscombe (1973)**, [*Graphs in Statistical Analysis*](https://doi.org/10.1080/00031305.1973.10478966), *The American Statistician*, 27(1), 17–21. Le tableau des quatre jeux et les statistiques de régression sont p. 19 ; les interprétations des quatre configurations et le rôle critique du point à abscisse extrême sont pp. 19–20 ; les diagnostics résiduels sont discutés p. 18. La figure de cet article est reconstruite à partir des valeurs tabulées dans la publication, et non copiée.
+- **NIST/SEMATECH**, *Regression Diagnostics*, section « Regression Diagnostics » : distinction entre résidu, levier et influence ; un point à fort levier n'est pas nécessairement influent, et peut avoir un résidu faible. [Référence NIST](https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/regrdiag.htm).
+- **Matejka & Fitzmaurice (2017)**, *Same Stats, Different Graphs: Generating Datasets with Varied Appearance and Identical Statistics*, CHI. https://doi.org/10.1145/3025453.3025912 — prolongement sur la construction de jeux synthétiques, non source du quartette original.
 
 ## Connexions utiles
 
