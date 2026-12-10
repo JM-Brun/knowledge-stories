@@ -72,7 +72,7 @@ Pour sept piles sur dix :
 
 Le maximum de vraisemblance fournit donc une estimation ponctuelle de 70 %. Il ne dit pas, à lui seul, si cette valeur est précisément connue, si l'écart à 50 % est convaincant ou si une décision doit être prise.
 
-## Même proportion, quantité d'information différente {#meme-taux}
+## Même proportion, force d'évidence différente {#meme-taux}
 
 Comparons maintenant deux expériences :
 
@@ -148,7 +148,7 @@ p_{\mathrm{exact}}
 
 Les deux calculs racontent une histoire cohérente : sept piles sur dix ne constituent pas un résultat particulièrement rare sous l'hypothèse d'équilibre ; soixante-dix piles sur cent le sont beaucoup plus.
 
-La convention bilatérale doit toutefois être précisée. Pour le test binomial exact, plusieurs définitions sont possibles. Les méthodes dites *central* et *minlike* donnent ici les mêmes valeurs parce que \(p_0=0{,}5\) rend la loi symétrique et que les observations sont symétriques autour de l'espérance. Cette égalité ne vaut pas en général pour une hypothèse nulle \(p_0\neq0{,}5\). Dans R, la fonction \`stats::binom.test\` expose ces deux méthodes dans son implémentation ; la méthode par défaut actuelle est \`minlike\`.
+La convention bilatérale doit toutefois être précisée. Pour le test binomial exact, plusieurs définitions sont possibles. Les méthodes dites *central* et *minlike* donnent ici les mêmes valeurs parce que \(p_0=0{,}5\) rend la loi symétrique et que les observations sont symétriques autour de l'espérance. Cette égalité ne vaut pas en général pour une hypothèse nulle \(p_0\neq0{,}5\). Dans le code source de R consulté le 7 décembre 2026, la fonction `stats::binom.test` expose ces deux méthodes ; la valeur par défaut de cette version du code est `minlike`. Cette observation décrit le code consulté à cette date, pas une garantie sur toutes les versions installées.
 
 ## Ce que ces résultats autorisent à dire — et ce qu'ils n'autorisent pas {#limites}
 
@@ -182,7 +182,7 @@ La même fréquence peut correspondre à des niveaux d'information très différ
 
 - **George Casella et Roger L. Berger (2002)**, *Statistical Inference*, 2e éd., Duxbury. §7.2.2, pp. 315–323, pour le maximum de vraisemblance ; §8.2.1, pp. 374–379, pour les tests du rapport de vraisemblance ; §8.3.4, pp. 397–400, pour les p-values ; §8.5.2, pp. 414–415, pour l'interprétation du rapport de vraisemblance comme mesure d'évidence entre deux hypothèses simples. Cette dernière portée ne doit pas être généralisée sans précaution aux hypothèses composites.
 - **Larry Wasserman (2004)**, *All of Statistics: A Concise Course in Statistical Inference*, Springer. §9.3, pp. 122–123, pour le maximum de vraisemblance ; §10.2, pp. 156–158, pour les p-values ; §10.6, pp. 164–165, pour le test du rapport de vraisemblance ; exercice 15 du chapitre 10, p. 173, pour le cas binomial.
-- **R Project**, documentation de [\`stats::binom.test\`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/binom.test.html) et [code source officiel](https://svn.r-project.org/R/trunk/src/library/stats/R/binom.test.R). L'implémentation consultée expose \`two.sided.method = c("minlike", "central")\`, avec \`minlike\` par défaut. La version de R doit être indiquée si l'on reproduit ces résultats avec le logiciel.
+- **R Project**, documentation de [\`stats::binom.test\`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/binom.test.html) et [code source officiel](https://svn.r-project.org/R/trunk/src/library/stats/R/binom.test.R). Le code source consulté le 7 décembre 2026 expose `two.sided.method = c("minlike", "central")`, avec `minlike` par défaut dans cette version du code. Pour une reproduction logicielle, indiquer la version exacte de R et la méthode retenue.
 
 Les calculs numériques de l'article sont reproduits directement à partir du modèle binomial ; ils ne sont pas attribués aux ouvrages cités.
 
