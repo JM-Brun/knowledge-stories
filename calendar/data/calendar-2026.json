@@ -295,7 +295,8 @@
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-12.md",
       "summary": {
-        "fr": "Squelette éditorial à développer."
+        "fr": "Premier article rédigé ; décomposition biais–variance et expérience Monte-Carlo vérifiées, revue éditoriale et rendu à terminer.",
+        "en": "First article draft written; bias–variance decomposition and Monte Carlo experiment reproduced; editorial and rendering review pending."
       }
     },
     {
