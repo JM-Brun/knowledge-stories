@@ -1,7 +1,7 @@
 <div class="calendar-status" aria-label="Publication status of the 2026 edition">
-  <div class="calendar-status-copy">
-    <strong>5 articles published out of 24</strong>
-    <span>19 editorial outlines available · further articles are scheduled from December 6</span>
-  </div>
-  <progress value="5" max="24" aria-label="5 articles published out of 24">5 of 24</progress>
+<div class="calendar-status-copy">
+<div><strong>5 articles published out of 24</strong></div>
+<div><span>19 editorial outlines available · further articles are scheduled from December 6</span></div>
+</div>
+<progress value="5" max="24" aria-label="5 articles published out of 24">5 of 24</progress>
 </div>
