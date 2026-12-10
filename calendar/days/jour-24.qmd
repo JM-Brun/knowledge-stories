@@ -84,33 +84,33 @@ Si \(c_I\geq c_F\), l'intervention coûte au moins autant que la panne qu'elle e
 
 Dans notre premier scénario, l'intervention coûte une unité et la panne en coûte vingt :
 
-[
-p^*=rac{1}{20}=0{,}05.
-]
+\[
+p^*=\frac{1}{20}=0{,}05.
+\]
 
-Le modèle estime (p=0{,}10). Comme 10 % est supérieur au seuil de 5 %, on intervient.
+Le modèle estime \(p=0{,}10\). Comme 10 % est supérieur au seuil de 5 %, on intervient.
 
 Vérifions directement les deux coûts :
 
 | Action | Coût attendu |
 |---|---:|
-| Intervenir | (1) |
-| Ne pas intervenir | (0{,}10 	imes 20 = 2) |
+| Intervenir | \(1\) |
+| Ne pas intervenir | \(0{,}10 \times 20 = 2\) |
 
 L'intervention minimise le coût attendu.
 
 Changeons maintenant une seule hypothèse : l'intervention coûte trois unités au lieu d'une. Le coût de la panne reste vingt. Le seuil devient :
 
-[
-p^*=rac{3}{20}=0{,}15.
-]
+\[
+p^*=\frac{3}{20}=0{,}15.
+\]
 
 Pour la même probabilité de panne, 10 %, les coûts attendus sont désormais :
 
 | Action | Coût attendu |
 |---|---:|
-| Intervenir | (3) |
-| Ne pas intervenir | (0{,}10 	imes 20 = 2) |
+| Intervenir | \(3\) |
+| Ne pas intervenir | \(0{,}10 \times 20 = 2\) |
 
 Cette fois, ne pas intervenir est préférable.
 
