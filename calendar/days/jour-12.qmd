@@ -22,7 +22,7 @@ Il faut donc distinguer deux questions :
 - **Quelle erreur le modèle commet-il en moyenne ?**
 - **À quel point sa prédiction dépend-elle de l'échantillon particulier qui a servi à l'entraîner ?**
 
-La seconde question porte sur la stabilité de l'apprentissage. Elle ne se confond ni avec la précision d'un instrument de mesure, ni avec la robustesse à un changement de population, ni avec la stabilité temporelle d'un système en production.
+La seconde question porte sur la stabilité de l'apprentissage. Dans le titre, « précis » désigne au sens courant un ajustement fin aux observations disponibles, pas la précision statistique d'un estimateur. La stabilité ne se confond ni avec l'exactitude, ni avec la robustesse à un changement de population, ni avec la stabilité temporelle d'un système en production.
 
 ## Trois composantes d'une erreur de prédiction
 
@@ -76,7 +76,7 @@ Y=\sin(2\pi X)+\varepsilon,\qquad
 
 Chaque jeu d'entraînement contient 40 observations indépendantes. On génère 1 000 jeux différents, puis on ajuste deux arbres de régression sur chacun d'eux : un arbre de profondeur maximale 1 et un autre de profondeur maximale 8.
 
-Les deux modèles reçoivent exactement le même jeu à chaque répétition. Seule leur profondeur maximale diffère. On mesure leurs prédictions sur une grille régulière de 201 points entre 0 et 1. Pour chaque point de cette grille, on estime la prédiction moyenne et la variance entre les 1 000 réentraînements. On intègre ensuite les trois composantes sur la distribution uniforme de \(X\), par la règle des trapèzes.
+Les deux modèles reçoivent exactement le même jeu à chaque répétition. Seule leur profondeur maximale diffère. On mesure leurs prédictions sur une grille régulière de 201 points entre 0 et 1. Pour chaque point de cette grille, on estime la prédiction moyenne et la variance entre les 1 000 réentraînements (variance empirique avec la convention population, ddof=0). On intègre ensuite les trois composantes sur la distribution uniforme de \(X\), par la règle des trapèzes.
 
 Le protocole est reproductible : graine NumPy 20261210, DecisionTreeRegressor avec min_samples_leaf=1 et random_state=0, NumPy 2.3.5 et scikit-learn 1.8.0. Le [script de simulation](https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/experiments/jour-12-bias-variance.py) et le [CSV des résultats](https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/experiments/jour-12-bias-variance-summary.csv) permettent de reproduire et d'inspecter le calcul.
 
