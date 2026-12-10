@@ -4,7 +4,7 @@ subtitle: "Jour 24 · Quand le coût d'une erreur compte davantage que sa fréqu
 description: "Pourquoi un seuil de probabilité de 50 % n'est pas universel : dériver une règle de décision à partir des coûts attendus, puis en comprendre les limites."
 ---
 
-> **Environ 10 à 12 minutes** — Partir d'un risque de panne, comparer deux actions et comprendre pourquoi une probabilité ne décide pas à elle seule de ce qu'il faut faire.
+> **Environ 8 à 9 minutes** — Partir d'un risque de panne, comparer deux actions et comprendre pourquoi une probabilité ne décide pas à elle seule de ce qu'il faut faire.
 >
 > **Prérequis** — Savoir interpréter une probabilité et une moyenne pondérée. Les notations sont introduites au fil du raisonnement.
 >
