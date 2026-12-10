@@ -22,10 +22,10 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## État
 
-- [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
-- [ ] Sources primaires et références vérifiées.
-- [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
-- [ ] Angle distinctif et contribution pédagogique formulés.
+- [x] Concept canonique et statut vérifiés dans Wiki Knowledge : `gradient-boosting`, statut `draft`.
+- [x] Sources primaires et références vérifiées pour les affirmations retenues ; localisateurs Friedman (2001) contrôlés dans la fiche source.
+- [x] Exemple quadratique à une étape recalculé indépendamment : somme des carrés 40 → 33,16.
+- [x] Angle distinctif formulé : résidus exacts pour la perte quadratique, pseudo-résidus pour les pertes différentiables générales.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
 
 ---

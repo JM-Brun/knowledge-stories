@@ -1,0 +1,153 @@
+---
+draft: true
+title: "Corriger ses erreurs, arbre après arbre"
+subtitle: "Jour 14 · Gradient Boosting, résidus et corrections séquentielles"
+description: "Comment un ensemble de modèles se construit par étapes, chaque arbre apprenant à corriger le prédicteur courant."
+---
+
+> **Environ 10 à 15 minutes** — Une première prédiction laisse des erreurs structurées. Plutôt que de recommencer avec un modèle indépendant, le Gradient Boosting ajoute un nouvel arbre pour corriger une partie de ce qui reste à expliquer.
+>
+> **Prérequis** — Prédiction, moyenne, erreur quadratique et arbre de décision. Le raisonnement est construit dans l'article.
+>
+> **À la fin** — Vous saurez suivre une étape de boosting, distinguer résidus et pseudo-résidus et expliquer le rôle du taux d'apprentissage.
+
+## Une prédiction qui apprend de ses propres erreurs
+
+Un modèle simple peut déjà saisir une partie du signal. En régression, une première prédiction constante peut être la moyenne des valeurs observées. Elle est souvent insuffisante : elle ne distingue pas les observations situées dans des régions différentes.
+
+Un arbre de décision peut alors apprendre une correction. Mais le point décisif est l'ordre des opérations : le deuxième arbre n'est pas entraîné indépendamment du premier. Il est ajusté à partir de ce que le modèle courant n'explique pas encore.
+
+C'est la logique du **Gradient Boosting** : construire un prédicteur additif par étapes. À chaque étape, un nouvel apprenant approxime une direction qui devrait réduire la fonction de perte du modèle déjà construit. Lorsque les apprenants sont des arbres, leurs contributions sont additionnées.
+
+Cette construction se distingue du bagging. Dans le bagging, les modèles sont généralement entraînés séparément puis agrégés. Dans le boosting, chaque nouvel apprenant dépend du prédicteur courant : il intervient après les précédents et tente d'en corriger les insuffisances.
+
+## Une première correction, calculée pas à pas
+
+Considérons quatre observations ordonnées selon une variable \(x\) :
+
+| \(x\) | \(y\) |
+|---:|---:|
+| 1 | 2 |
+| 2 | 4 |
+| 3 | 8 |
+| 4 | 10 |
+
+Avec la perte quadratique, le meilleur prédicteur constant est la moyenne des valeurs :
+
+\[
+F_0(x)=\bar y=\frac{2+4+8+10}{4}=6.
+\]
+
+Le modèle initial prédit donc 6 pour chaque observation. Les résidus, définis ici par la différence entre la valeur observée et la prédiction, sont :
+
+\[
+r_i=y_i-F_0(x_i)=(-4,-2,2,4).
+\]
+
+Ils ne sont pas répartis au hasard : les deux premières observations sont surestimées, les deux dernières sous-estimées. Une correction qui distingue les deux régions de \(x\) pourrait donc améliorer le modèle.
+
+Ajustons un petit arbre de profondeur 1, avec une séparation à \(x=2.5\). Pour la perte quadratique, la correction constante optimale dans une feuille est la moyenne des résidus qui y arrivent :
+
+- feuille gauche : \((-4-2)/2=-3\) ;
+- feuille droite : \((2+4)/2=3\).
+
+L'arbre correcteur \(h_1\) renvoie donc \(-3\) à gauche et \(+3\) à droite. Il ne prédit pas directement la cible \(y\) : il apprend une correction à ajouter au prédicteur courant.
+
+On n'ajoute pas nécessairement toute cette correction. Avec un taux d'apprentissage \(\eta=0.1\) et une amplitude \(\rho_1=1\), la mise à jour est :
+
+\[
+F_1(x)=F_0(x)+\eta\rho_1h_1(x)
+=
+\begin{cases}
+5.7 & x\leq2.5,\\
+6.3 & x>2.5.
+\end{cases}
+\]
+
+| \(x\) | \(y\) | Résidu initial \(r_i\) | Correction \(h_1(x)\) | Nouvelle prédiction \(F_1(x)\) |
+|---:|---:|---:|---:|---:|
+| 1 | 2 | -4 | -3 | 5,7 |
+| 2 | 4 | -2 | -3 | 5,7 |
+| 3 | 8 | 2 | 3 | 6,3 |
+| 4 | 10 | 4 | 3 | 6,3 |
+
+La somme des carrés des résidus passe de \(40\) avant la mise à jour à \(33,16\) après. L'arbre a donc réduit l'erreur quadratique sur ces quatre observations. Il n'a pas rendu les prédictions exactes : il a déplacé le modèle dans une direction qui améliore son ajustement.
+
+Ce calcul illustre une étape d'apprentissage sur les données d'entraînement. Il ne mesure pas la performance sur de nouvelles observations et ne prouve pas que l'ajout d'arbres continuera d'améliorer la généralisation.
+
+## Pourquoi parle-t-on de gradient ?
+
+Dans le cas quadratique, les résidus ordinaires suffisent à construire la correction. Mais le Gradient Boosting est plus général que cette situation particulière.
+
+Notons \(F_{m-1}(x)\) le prédicteur après \(m-1\) étapes et \(\ell(y,F(x))\) la fonction de perte. Pour chaque observation, on calcule le gradient de la perte par rapport au score courant, puis on prend son opposé :
+
+\[
+r_{im}=
+-\left.
+\frac{\partial \ell(y_i,F(x_i))}
+{\partial F(x_i)}
+\right|_{F=F_{m-1}}.
+\]
+
+Ces quantités sont appelées **pseudo-résidus**. Le nouvel arbre apprend une approximation de cette direction de correction, dans la classe de fonctions que les arbres peuvent représenter.
+
+Pour la perte quadratique \(\ell(y,F)=\tfrac12(y-F)^2\), le gradient négatif est exactement \(y-F\) : on retrouve les résidus classiques de l'exemple.
+
+Pour une perte différente, la correction change. Avec la log-loss binaire et un score \(F\) interprété comme un logit, la probabilité prédite est \(p=\sigma(F)\), où \(\sigma\) est la fonction sigmoïde. Pour une étiquette \(y\in\{0,1\}\), le pseudo-résidu vaut :
+
+\[
+r=y-\sigma(F).
+\]
+
+Ce n'est pas l'erreur de classe après seuillage. C'est une direction de correction du score probabiliste. Les résidus ordinaires ne sont donc pas une recette universelle : ils sont le cas particulier associé à la perte quadratique, à un facteur de convention près.
+
+Une fois l'arbre ajusté, les valeurs de ses feuilles peuvent elles-mêmes être adaptées à la perte. Selon l'algorithme et la fonction de coût, elles ne sont pas toujours simplement la moyenne des pseudo-résidus.
+
+## Un modèle additif construit séquentiellement
+
+Après \(m\) étapes, le modèle s'écrit comme une somme de corrections :
+
+\[
+F_m(x)=F_0(x)+\sum_{k=1}^{m}\eta\,\rho_k h_k(x).
+\]
+
+De manière récursive :
+
+\[
+F_m(x)=F_{m-1}(x)+\eta\,\rho_m h_m(x).
+\]
+
+- \(F_0\) est le prédicteur initial, souvent une constante qui minimise la perte.
+- \(h_m\) est le nouvel apprenant, par exemple un arbre de régression.
+- \(\rho_m\) règle l'amplitude de sa contribution selon la procédure retenue.
+- \(\eta\) est le taux d'apprentissage, ou *learning rate*.
+
+Chaque arbre est donc conditionné par les prédictions de l'ensemble déjà construit. Les arbres ne votent pas indépendamment : leur somme forme un unique prédicteur additif, dont les étapes sont liées.
+
+Le taux d'apprentissage réduit la taille de chaque correction. Une valeur plus faible peut rendre l'apprentissage plus progressif, mais elle demande souvent davantage d'étapes pour atteindre un niveau d'ajustement comparable. Il faut donc considérer ensemble le taux d'apprentissage, le nombre d'arbres et leur complexité. Une petite valeur n'est pas automatiquement meilleure sur tous les problèmes.
+
+## Ce que le mécanisme ne garantit pas
+
+La baisse de l'erreur d'entraînement dans l'exemple est une propriété locale de cette mise à jour, pas une promesse de performance future. Un ensemble peut continuer à mieux ajuster les données d'entraînement tout en finissant par surapprendre.
+
+La validation sert à examiner l'évolution de la performance hors échantillon et à choisir le nombre d'étapes ou les paramètres de complexité. Le taux d'apprentissage, la profondeur des arbres, le nombre de feuilles, le sous-échantillonnage et la fonction de perte contrôlent des aspects différents du modèle.
+
+Il faut aussi éviter une confusion fréquente : « corriger les erreurs » est une bonne intuition pour le cas quadratique, mais le mécanisme général consiste à suivre le gradient négatif de la perte. Cette distinction devient essentielle dès que l'on passe à la classification, à la perte absolue, à la perte de Huber ou à d'autres objectifs.
+
+## À retenir
+
+Le Gradient Boosting construit un prédicteur additif par étapes. Chaque nouvel arbre dépend du modèle courant et apprend une approximation de la correction qui devrait réduire sa perte. Pour l'erreur quadratique, cette correction correspond aux résidus ordinaires ; pour d'autres pertes, elle prend la forme de pseudo-résidus, définis par le gradient négatif.
+
+Le taux d'apprentissage réduit l'amplitude des mises à jour et interagit avec le nombre d'étapes. Une amélioration sur l'entraînement ne suffit pas à conclure à une meilleure généralisation : il faut évaluer le modèle sur des données séparées.
+
+## Références
+
+- Jerome H. Friedman (2001), [“Greedy Function Approximation: A Gradient Boosting Machine”](https://doi.org/10.1214/aos/1013203451), *The Annals of Statistics*, 29(5), 1189–1232. Référence fondatrice pour la descente de gradient dans l'espace des fonctions, les expansions additives par étapes et les arbres de régression comme apprenants.
+- [Documentation officielle scikit-learn 1.8 — GradientBoostingRegressor](https://scikit-learn.org/1.8/modules/generated/sklearn.ensemble.GradientBoostingRegressor.html) et [guide des ensembles](https://scikit-learn.org/1.8/modules/ensemble.html). Sources techniques pour l'ajustement séquentiel sur le gradient négatif, le taux d'apprentissage et son interaction avec le nombre d'étapes.
+- Friedman (2002), [“Stochastic Gradient Boosting”](https://doi.org/10.1016/S0167-9473(01)00065-2). Prolongement sur le sous-échantillonnage aléatoire à chaque étape ; cette variante n'est pas développée dans l'article.
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="jour-13.html">← Jour 13 · Arbres de décision</a>
+<a href="../index.html">Le calendrier complet</a>
+<a href="jour-15.html">Jour 15 · Validation →</a>
+</nav>
