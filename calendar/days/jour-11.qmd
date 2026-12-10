@@ -1,0 +1,154 @@
+---
+draft: true
+title: "Payer pour un modèle plus simple"
+subtitle: "Jour 11 · Régularisation, pénalité L2 et généralisation"
+description: "Pourquoi accepter une erreur d'entraînement plus grande peut rendre un modèle plus fiable sur de nouvelles données."
+---
+
+> **Environ 10 à 15 minutes** — Une courbe passe presque par chaque observation, mais change brutalement lorsque quelques points bougent. Une autre laisse davantage d'erreurs visibles. Laquelle prédira le mieux la prochaine observation ?
+>
+> **Prérequis** — Régression, fonction de perte et notion d'entraînement. La pénalisation et le compromis entre biais et variance sont introduits progressivement.
+>
+> **À la fin** — Vous saurez interpréter une pénalité L2, expliquer le rétrécissement des coefficients et comprendre pourquoi son intensité doit être choisie sans consulter le jeu de test.
+
+## Un modèle peut-il trop bien apprendre ?
+
+Imaginons que l'on observe une petite série de mesures bruitées et que l'on cherche à prédire une réponse à partir d'une variable explicative. Plusieurs courbes peuvent passer par ces points.
+
+Une courbe très flexible peut épouser presque toutes les irrégularités de l'échantillon. Son erreur d'entraînement devient faible. Mais si l'on déplace légèrement quelques observations, sa forme peut changer fortement. Elle a appris non seulement la structure du phénomène, mais aussi une partie du bruit propre à cet échantillon.
+
+Une courbe plus contrainte laisse davantage d'écarts aux points observés. À première vue, elle semble moins bonne : son erreur d'entraînement est supérieure. Pourtant, elle peut être moins sensible aux fluctuations de l'échantillon et mieux prédire de nouvelles observations.
+
+Le paradoxe disparaît dès que l'on distingue deux objectifs : décrire au mieux les données déjà vues et prédire des données qui ne l'ont pas encore été.
+
+## Ajouter un coût à la complexité
+
+Une régression ajuste des coefficients pour réduire une erreur. Avec une perte quadratique, on cherche par exemple à minimiser la somme des carrés des résidus :
+
+\[
+\operatorname{RSS}(\beta)
+=\sum_{i=1}^{n}(y_i-\widehat y_i)^2.
+\]
+
+La régression Ridge ajoute un coût qui pénalise les coefficients de grande amplitude :
+
+\[
+\widehat\beta_\lambda
+=\arg\min_\beta
+\left[
+\sum_{i=1}^{n}(y_i-\widehat y_i)^2
++\lambda\sum_{j=1}^{p}\beta_j^2
+\right],
+\qquad \lambda\geq0.
+\]
+
+Le premier terme récompense l'ajustement aux observations. Le second fait payer les coefficients trop grands. Le paramètre \(\lambda\) règle l'arbitrage entre les deux.
+
+- Pour \(\lambda=0\), on retrouve les moindres carrés ordinaires.
+- Lorsque \(\lambda\) augmente, les coefficients sont davantage rapprochés de zéro.
+- Si la pénalité devient excessive, le modèle perd sa capacité à représenter les variations pertinentes.
+
+Dans la convention écrite ici, la pénalité s'applique aux coefficients associés aux variables, pas à l'intercept. La valeur numérique de \(\lambda\) dépend de la normalisation choisie pour le terme d'erreur : une somme de carrés et une moyenne de carrés ne donnent pas la même échelle au paramètre de pénalisation.
+
+Dans scikit-learn, le paramètre s'appelle `alpha`. Pour Ridge, l'objectif documenté est une somme de carrés résiduels à laquelle s'ajoute `alpha` multiplié par la norme L2 au carré. Il faut donc vérifier la convention avant de comparer des valeurs numériques de pénalisation entre bibliothèques ou publications.
+
+## Ce que la pénalité change dans le modèle
+
+La pénalité L2 ne supprime généralement pas les coefficients : elle les rétrécit. Deux variables peuvent donc rester dans le modèle, mais leur contribution individuelle est atténuée.
+
+Ce mécanisme dépend de l'échelle des variables. Si une variable est exprimée en mètres et une autre en millimètres, une même variation physique ne correspond pas à des coefficients de même amplitude. Une pénalité appliquée directement à ces coefficients ne traite donc pas nécessairement les variables de manière comparable.
+
+C'est pourquoi on standardise souvent les prédicteurs avant Ridge. La moyenne et l'écart-type utilisés pour cette transformation doivent être estimés uniquement sur les données d'entraînement. En pratique, le prétraitement et le modèle doivent être réunis dans un pipeline afin d'éviter que des informations issues de la validation ou du test ne fuient vers l'entraînement.
+
+Ridge doit également être distingué de Lasso. La pénalité L1 de Lasso peut annuler exactement certains coefficients ; Ridge produit plutôt un rétrécissement continu. Rétrécir les coefficients n'est donc pas la même chose que sélectionner automatiquement des variables.
+
+## Une expérience : laisser davantage d'erreurs pour mieux prédire
+
+Considérons une expérience entièrement construite. Le signal sous-jacent est :
+
+\[
+f(x)=\sin(2\pi x).
+\]
+
+On observe seulement 18 points d'entraînement, avec un bruit gaussien d'écart-type 0,25. On ajuste des polynômes de degré 12. Cette famille est suffisamment flexible pour suivre les fluctuations d'un petit échantillon.
+
+On compare les moindres carrés sans pénalité à Ridge pour plusieurs valeurs de \(\lambda\). Les colonnes de la base polynomiale sont standardisées dans un pipeline ajusté sur l'entraînement uniquement. Un jeu de validation indépendant sert à choisir la pénalité ; un jeu de test indépendant reste inutilisé jusqu'à l'évaluation finale.
+
+Le protocole fixe le générateur pseudo-aléatoire NumPy à la graine 42. Avec NumPy 2.3.5 et scikit-learn 1.8.0, la valeur retenue sur la grille testée est \(\lambda=10^{-4}\).
+
+| Modèle | Erreur entraînement | Erreur validation | Erreur test |
+|---|---:|---:|---:|
+| Polynôme degré 12, sans pénalité | 0,0109 | 15,6877 | 18,5262 |
+| Ridge, \(\lambda=10^{-4}\) | 0,0280 | 0,0761 | 0,0802 |
+| Ridge, \(\lambda=1\) | 0,0552 | 0,1525 | 0,1695 |
+
+Le résultat est net dans cette expérience : le modèle sans pénalité ajuste mieux l'entraînement, mais ses erreurs de validation et de test sont beaucoup plus grandes. La pénalité intermédiaire accepte une erreur d'entraînement supérieure et améliore fortement la prédiction hors échantillon.
+
+Une pénalité plus forte encore dégrade à nouveau les résultats. La régularisation n'est donc pas une recette où « davantage » serait toujours « mieux ».
+
+Ces nombres décrivent une simulation déterministe donnée, pas une loi générale. Ils dépendent du signal, du bruit, de la taille de l'échantillon, de la famille de modèles, de la grille de pénalités et du protocole de validation.
+
+## Le compromis : biais, variance et stabilité
+
+La pénalité contraint les modèles possibles. Cette contrainte peut empêcher le modèle d'épouser certaines fluctuations particulières de l'échantillon. Elle introduit alors un biais supplémentaire : même avec beaucoup de données, le modèle contraint peut ne pas représenter exactement le signal.
+
+En contrepartie, les estimations peuvent devenir moins sensibles au choix des observations d'entraînement. Cette réduction de variabilité peut améliorer l'erreur de prédiction sur de nouvelles données.
+
+C'est l'intuition du compromis biais–variance : réduire la flexibilité peut augmenter le biais tout en diminuant la variance. Le meilleur compromis dépend du problème et de la quantité de données disponible. Il n'existe pas de niveau de pénalisation universel.
+
+L'expérience précédente ne démontre pas à elle seule une décomposition générale du risque en biais et variance. Elle en donne une illustration concrète : un modèle moins ajusté à l'échantillon observé peut mieux se comporter sur des observations indépendantes.
+
+## Choisir la pénalité sans tricher
+
+La valeur de \(\lambda\) est un hyperparamètre. Elle doit être choisie sur un jeu de validation ou par validation croisée, et non en regardant les performances du jeu de test.
+
+Le protocole distingue donc trois rôles :
+
+1. **Entraînement** : ajuster les coefficients pour chaque valeur candidate de la pénalité.
+2. **Validation** : comparer les candidats et choisir l'intensité de régularisation.
+3. **Test** : évaluer une seule fois la procédure sélectionnée sur des données qui n'ont pas participé au réglage.
+
+Si l'on utilise le test pour choisir \(\lambda\), il cesse d'être une évaluation indépendante. Le score obtenu devient optimiste, car le réglage a indirectement appris à partir de ce jeu.
+
+La validation croisée répète le partage entraînement-validation sur plusieurs partitions pour rendre le choix moins dépendant d'un seul découpage. Elle ne dispense toutefois pas de réserver un jeu de test final lorsque l'on souhaite une estimation indépendante de la performance.
+
+## Ce que la régularisation ne garantit pas
+
+La pénalisation ne corrige pas un échantillon biaisé, une variable cible mal définie ou une fuite de données. Elle ne garantit pas non plus que le modèle soit causalement interprétable.
+
+Elle agit sur l'ajustement et la stabilité des paramètres dans une famille de modèles donnée. Elle ne transforme pas automatiquement une mauvaise question en bonne question.
+
+Le choix entre Ridge, Lasso, une autre pénalité ou aucune pénalité dépend de l'objectif. Si l'on cherche à stabiliser des prédictions avec des variables corrélées, Ridge peut être pertinent. Si l'on souhaite une représentation parcimonieuse, Lasso peut être envisagé, avec ses propres limites. Si l'on cherche à expliquer un mécanisme causal, la pénalisation des coefficients ne suffit pas à identifier les effets.
+
+## Le réflexe à conserver
+
+Lorsqu'un modèle obtient une erreur d'entraînement très faible, ne demandez pas seulement s'il ajuste bien les observations. Demandez aussi :
+
+- ses prédictions changeraient-elles beaucoup si l'échantillon d'entraînement variait ?
+- le niveau de complexité est-il justifié par la quantité et la qualité des données ?
+- la pénalité a-t-elle été choisie sans consulter le jeu de test ?
+- le prétraitement a-t-il été ajusté uniquement sur l'entraînement ?
+- l'objectif optimisé correspond-il réellement à la décision visée ?
+
+Un modèle plus simple peut être préférable non parce que la simplicité serait une vertu en soi, mais parce qu'une contrainte bien choisie peut réduire la sensibilité au bruit et améliorer la prédiction future.
+
+**Accepter une erreur d'entraînement plus grande peut être le prix d'une meilleure généralisation.**
+
+## Sources
+
+- **Trevor Hastie, Robert Tibshirani et Jerome Friedman (2009)**, *The Elements of Statistical Learning*, 2e éd., Springer. Chapitre 5, « Basis Expansions and Regularization », pour la pénalisation et le rétrécissement ; chapitre 7, « Model Assessment and Selection », pour l'évaluation et la sélection des modèles. [Édition électronique](https://doi.org/10.1007/978-0-387-84858-7).
+- **Documentation officielle scikit-learn**, [Ridge regression](https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression) et [guide de composition des estimateurs](https://scikit-learn.org/stable/modules/compose.html). Référence d'implémentation pour la convention de l'objectif, le paramètre `alpha` et le prétraitement en pipeline.
+
+Les résultats numériques sont ceux de la simulation décrite dans l'article ; ils ne sont pas attribués aux ouvrages cités.
+
+## Connexions utiles
+
+- [Jour 9 — Que demande-t-on à un modèle quand on choisit sa perte ?](jour-09.html) : la fonction de perte détermine ce que l'ajustement cherche à optimiser.
+- [Jour 10 — Pourquoi le même pas est-il trop grand dans une direction et trop petit dans l'autre ?](jour-10.html) : une optimisation stable ne garantit pas une bonne généralisation.
+- [Jour 12 — Un modèle stable vaut parfois mieux qu'un modèle précis](jour-12.html) : prolonger le compromis entre variabilité des estimations et performance prédictive.
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="jour-10.html">← Jour 10 · Descente de gradient et conditionnement</a>
+<a href="../index.html">Le calendrier complet</a>
+<a href="jour-12.html">Jour 12 · Un modèle stable vaut parfois mieux qu'un modèle précis →</a>
+</nav>
