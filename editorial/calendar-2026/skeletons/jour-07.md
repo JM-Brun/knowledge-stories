@@ -3,8 +3,7 @@ title: "Deux variables presque redondantes : que valent leurs coefficients ?"
 day: 7
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "12–18 min"
-canonicalConcept: "Régression linéaire multiple et multicolinéarité — à vérifier dans Wiki Knowledge"
+readingTimeTarget: "12–15 min"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -22,9 +21,10 @@ Ce document est un **dossier de conception**, pas un article destiné à être p
 
 ## État
 
-- [ ] Vérifier le concept canonique et son statut dans Wiki Knowledge.
-- [ ] Vérifier les références et localisateurs.
-- [ ] Reproduire indépendamment les calculs de l'exemple.
+- [x] Vérifier le registre : aucun concept canonique dédié n'est actuellement identifié ; la décision de périmètre est suivie dans Wiki Knowledge #293.
+- [x] Notices bibliographiques ISLR et Belsley–Kuh–Welsch enregistrées dans Wiki Knowledge via la PR #449 fusionnée ; les deux sources restent `draft` et l'ingestion sémantique/extraction des claims n'est pas achevée.
+- [ ] Vérifier les passages techniques des sources et associer chaque claim de l'article à un localisateur précis.
+- [x] Reproduire indépendamment les calculs de l'exemple et vérifier l'identité algébrique des espaces de prédiction.
 - [ ] Rédiger puis mesurer la durée réelle.
 - [ ] Contrôler le build, le rendu responsive et l'accessibilité.
 
@@ -215,13 +215,14 @@ Les exercices complets sont réservés à l'atelier. L'article peut se terminer 
 
 Les réponses doivent distinguer rang, conditionnement, coefficients et valeurs prédites.
 
-## 11. Sources à vérifier
+## 11. Sources et état documentaire
 
-- James, Witten, Hastie, Tibshirani et Taylor, *An Introduction to Statistical Learning*, édition disponible : sections sur régression multiple et colinéarité ; relever les localisateurs exacts.
-- Weisberg, *Applied Linear Regression*, pour la géométrie de la régression et les diagnostics de colinéarité ; vérifier l'édition et les sections.
-- Belsley, Kuh et Welsch, *Regression Diagnostics: Identifying Influential Data and Sources of Collinearity*, pour la colinéarité et le conditionnement ; vérifier les chapitres pertinents.
+- **James, Witten, Hastie & Tibshirani (2021)**, *An Introduction to Statistical Learning*, 2e éd., §3.3.3, sous-partie « Collinearity », pp. 101–103. Fiche source `src-james-witten-hastie-tibshirani-islr-2e`, enregistrée dans Wiki Knowledge ; statut `draft`.
+- **Belsley, Kuh & Welsch (1980)**, *Regression Diagnostics*, chap. 3, pp. 85–191, notamment appendice 3C, pp. 185–186 ; chap. 4, pp. 192–261. Fiche source `src-belsley-kuh-welsch-regression-diagnostics-1980`, enregistrée dans Wiki Knowledge ; statut `draft`.
 
-Associer chaque source à une affirmation précise. Ne pas citer un ouvrage simplement parce qu'il traite de régression.
+Les deux notices ont été intégrées par Wiki Knowledge PR #449, dont les contrôles d'audit des IDs, de qualité Wiki et de rendu Quarto ont réussi. Cette intégration reste une **inscription bibliographique** : aucun `ExtractionArtifact` sémantique ni concept canonique n'est revendiqué. La revue des passages techniques dans les ouvrages et l'association claim → preuve localisée restent à faire. La décision sur le concept est suivie dans Wiki Knowledge #293.
+
+Ne pas ajouter Weisberg sans référence bibliographique et localisateur vérifiés ; la source n'est pas nécessaire au périmètre actuel.
 
 ## 12. Plan de l'article
 

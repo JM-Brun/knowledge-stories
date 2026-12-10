@@ -267,5 +267,5 @@ Les deux ouvrages sont complémentaires : le premier donne une entrée pédagogi
 <nav class="day-nav" aria-label="Navigation du calendrier">
 <a href="jour-06.html">← Jour 06 · Paradoxe de Simpson</a>
 <a href="../index.html">Le calendrier complet</a>
-<span>Jour 08 · En préparation</span>
+<span>Jour 07 · En préparation</span>
 </nav>
