@@ -40,43 +40,45 @@ C'est le principe de la décision sensible aux coûts (*cost-sensitive decision 
 
 Reprenons l'équipement. Notons :
 
-- (p) la probabilité conditionnelle d'une panne sur l'horizon considéré ;
-- (c_I) le coût de l'intervention préventive ;
-- (c_F) le coût de la panne si l'on n'intervient pas.
+- \(p\) la probabilité conditionnelle d'une panne sur l'horizon considéré ;
+- \(c_I\) le coût de l'intervention préventive ;
+- \(c_F\) le coût de la panne si l'on n'intervient pas.
 
-Pour rendre le raisonnement lisible, adoptons un modèle volontairement simple. L'intervention coûte (c_I), qu'une panne aurait eu lieu ou non. Sans intervention, une panne coûte (c_F), tandis que l'absence de panne a un coût de référence nul. On suppose aussi que l'intervention empêche complètement la panne pendant l'horizon étudié.
+Pour rendre le raisonnement lisible, adoptons un modèle volontairement simple. L'intervention coûte \(c_I\), qu'une panne aurait eu lieu ou non. Sans intervention, une panne coûte \(c_F\), tandis que l'absence de panne a un coût de référence nul. On suppose aussi que l'intervention empêche complètement la panne pendant l'horizon étudié.
 
 Il existe donc deux actions possibles.
 
-**Intervenir.** Le coût est certain : (c_I).
+**Intervenir.** Le coût est certain : \(c_I\).
 
-**Ne pas intervenir.** Le coût dépend de l'événement : il vaut (c_F) si la panne survient, et zéro sinon. Son coût moyen conditionnel vaut donc :
+**Ne pas intervenir.** Le coût dépend de l'événement : il vaut \(c_F\) si la panne survient, et zéro sinon. Son coût moyen conditionnel vaut donc :
 
-[
-p,c_F + (1-p),0 = p,c_F.
-]
+\[
+p\,c_F + (1-p)\,0 = p\,c_F.
+\]
 
 On compare les deux coûts attendus :
 
-[
-C(	ext{intervenir})=c_I,
-qquad
-C(	ext{ne pas intervenir})=p,c_F.
-]
+\[
+C(\text{intervenir})=c_I,
+\qquad
+C(\text{ne pas intervenir})=p\,c_F.
+\]
 
 La règle consiste à choisir l'action dont le coût attendu est le plus faible. Il faut donc intervenir lorsque :
 
-[
-c_I < p,c_F.
-]
+\[
+c_I < p\,c_F.
+\]
 
-En isolant (p), on obtient un seuil :
+En isolant \(p\), on obtient un seuil :
 
-[
-p > p^*=rac{c_I}{c_F}.
-]
+\[
+p > p^*=\frac{c_I}{c_F}.
+\]
 
 Ce seuil ne vient pas d'une propriété universelle de la probabilité. Il est dérivé des coûts retenus.
+
+Si \(c_I\geq c_F\), l'intervention coûte au moins autant que la panne qu'elle est supposée éviter : pour \(p\leq 1\), elle n'est jamais strictement préférable dans ce modèle. Le seuil \(c_I/c_F\) est donc surtout informatif lorsque \(0<c_I<c_F\).
 
 ## Le seuil dépend des conséquences
 
