@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Pourquoi le même pas est-il trop grand dans une direction et trop petit dans l’autre ?"
 subtitle: "Jour 10 · Descente de gradient et conditionnement"
 description: "Une vallée quadratique montre comment la courbure la plus forte limite le taux d’apprentissage, tandis que les directions plates ralentissent la convergence."
