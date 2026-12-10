@@ -83,7 +83,7 @@ Sur la même population synthétique de 10 000 observations (100 positifs, 9 900
 | Précision | non définie (aucune alerte) | 60,0 % |
 | Rappel | 0 % | 60,0 % |
 | Spécificité | 100 % | 99,596 % |
-| F1 | convention dépendante | 60,0 % |
+| F1 | 0 % (formule directe) | 60,0 % |
 
 Vérification des calculs du détecteur : 60 + 9 860 = 9 920 prédictions correctes sur 10 000 ; précision 60/(60+40) = 0,60 ; rappel 60/(60+40) = 0,60 ; spécificité 9 860/(9 860+40) ≈ 0,99596 ; F1 = 0,60.
 
@@ -175,4 +175,4 @@ Pour chaque source retenue, noter la version/date de consultation, le passage pr
 
 ## 13. Première rédaction
 
-Un premier article autonome est proposé dans [PR #531](https://github.com/JM-Brun/knowledge-stories/pull/530). Les calculs de la matrice de confusion et des métriques ont été reproduits indépendamment. Le texte précise que l'accuracy n'est pas une métrique fausse : elle peut être mal alignée avec un objectif de détection de classe rare. La traçabilité locale des sources dépend encore de la validation de Wiki Knowledge PR #611. Le brouillon reste `draft: true` et le manifeste conserve `outline`.
+Un premier article autonome est proposé dans [PR #531](https://github.com/JM-Brun/knowledge-stories/pull/532). Les calculs de la matrice de confusion et des métriques ont été reproduits indépendamment. Le texte précise que l'accuracy n'est pas une métrique fausse : elle peut être mal alignée avec un objectif de détection de classe rare. La traçabilité locale des sources dépend encore de la validation de Wiki Knowledge PR #611. Le brouillon reste `draft: true` et le manifeste conserve `outline`.
