@@ -86,9 +86,9 @@ L'audit doit donc remonter la construction de la variable : tables sources, join
 
 Les transformations apprises font partie du modèle évalué. Elles doivent donc être incluses dans le processus de validation, et non exécutées une fois sur toutes les données en amont.
 
-Avec scikit-learn, un \`Pipeline\` permet de chaîner les étapes et de les ajuster à l'intérieur de chaque fold :
+Avec scikit-learn, un `Pipeline` permet de chaîner les étapes et de les ajuster à l'intérieur de chaque fold :
 
-\`\`\`python
+```python
 from sklearn.feature_selection import SelectKBest, f_classif
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
@@ -104,9 +104,9 @@ pipeline = make_pipeline(
 )
 
 scores = cross_val_score(pipeline, X, y, cv=cv)
-\`\`\`
+```
 
-Cet exemple suppose des variables numériques et un objet \`cv\` choisi en fonction de la cible de généralisation. À chaque fold, l'imputation, la normalisation, la sélection supervisée et le modèle sont ajustés sur les données d'entraînement du fold. Les données de validation servent à évaluer la chaîne ainsi ajustée.
+Cet exemple suppose des variables numériques et un objet `cv` choisi en fonction de la cible de généralisation. À chaque fold, l'imputation, la normalisation, la sélection supervisée et le modèle sont ajustés sur les données d'entraînement du fold. Les données de validation servent à évaluer la chaîne ainsi ajustée.
 
 Un pipeline réduit le risque d'erreur d'ordonnancement ; il ne certifie pas l'absence de fuite. Une variable déjà construite à partir du futur reste fuyante même si elle entre dans un pipeline. Une transformation personnalisée peut aussi consulter une table externe, un identifiant ou une information postérieure. Il faut donc contrôler le contenu des variables autant que l'ordre des opérations.
 
