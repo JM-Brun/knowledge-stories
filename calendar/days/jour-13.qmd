@@ -1,0 +1,163 @@
+---
+draft: true
+title: "Apprendre en posant des questions"
+subtitle: "Jour 13 · Arbres de décision, impureté de Gini et choix glouton"
+description: "Comment un arbre compare des questions candidates, pourquoi les effectifs des branches comptent et ce qu'un bon choix local ne garantit pas."
+---
+
+> **Environ 10 à 15 minutes** — Pour classer des observations, un arbre de décision enchaîne des questions simples. Mais comment déterminer quelle question poser en premier ? Et pourquoi une branche parfaitement pure ne suffit-elle pas à juger une séparation ?
+>
+> **Prérequis** — Proportions, classes et lecture d'une règle conditionnelle. Les notions de nœud, de feuille et d'impureté sont introduites dans l'article.
+>
+> **À la fin** — Vous saurez calculer un gain de Gini, comparer des séparations en tenant compte de la taille des branches et expliquer pourquoi le meilleur choix local ne garantit pas le meilleur arbre.
+
+## Une suite de questions, pas une formule magique
+
+Un arbre de décision transforme une tâche de prédiction en une succession de tests. Une observation arrive à la racine, répond à une première question sur ses variables, puis suit une branche. Le même mécanisme se répète jusqu'à une feuille, qui fournit la prédiction.
+
+En classification, une question peut par exemple comparer une mesure à un seuil. Chaque réponse partage les observations en deux groupes. L'enjeu est de choisir un test qui rende ces groupes aussi homogènes que possible.
+
+Ici, « poser une question » désigne un test appliqué aux variables d'une observation. Ce n'est pas de l'apprentissage actif : l'arbre ne choisit pas quelles observations faire annoter. Il choisit comment partitionner les observations déjà disponibles.
+
+## Mesurer le mélange des classes
+
+Un nœud contient des observations appartenant à plusieurs classes. Si elles sont toutes de la même classe, le nœud est pur. Si les classes sont mélangées, il est impur.
+
+Pour un problème à \(K\) classes, notons \(p_k\) la proportion empirique de la classe \(k\) dans le nœud. L'impureté de Gini est :
+
+\[
+G=1-\sum_{k=1}^{K}p_k^2.
+\]
+
+On peut la lire comme la probabilité que deux étiquettes tirées indépendamment selon les proportions observées soient différentes. Elle vaut zéro lorsqu'une seule classe est présente et augmente lorsque le mélange est plus équilibré.
+
+Cette quantité ne mesure ni le taux d'erreur du modèle sur un jeu de test, ni la probabilité que sa prédiction soit fausse. Elle décrit seulement la composition d'un nœud dans les données qui l'ont atteint.
+
+## Comparer des séparations candidates
+
+Considérons un nœud parent contenant dix observations : six de classe A et quatre de classe B. Son impureté vaut :
+
+\[
+G(P)=1-(0.6^2+0.4^2)=0.48.
+\]
+
+Un arbre compare plusieurs questions possibles. Pour comprendre le calcul, examinons trois partitions candidates.
+
+**La séparation A** crée deux groupes de cinq observations :
+
+- à gauche : quatre A et une B ;
+- à droite : deux A et trois B.
+
+Leurs impuretés sont :
+
+\[
+G(L)=1-(0.8^2+0.2^2)=0.32,
+\qquad
+G(R)=1-(0.4^2+0.6^2)=0.48.
+\]
+
+L'impureté moyenne pondérée des enfants est :
+
+\[
+\frac{5}{10}\times0.32+\frac{5}{10}\times0.48=0.40.
+\]
+
+La réduction d'impureté est donc \(0.48-0.40=0.08\).
+
+**La séparation B** crée elle aussi deux groupes de cinq :
+
+- à gauche : cinq A et aucune B ;
+- à droite : une A et quatre B.
+
+Le premier enfant est pur, donc son impureté est nulle. Celle du second vaut \(1-(0.2^2+0.8^2)=0.32\). L'impureté pondérée devient :
+
+\[
+\frac{5}{10}\times0+\frac{5}{10}\times0.32=0.16.
+\]
+
+Le gain est \(0.48-0.16=0.32\). Selon Gini, B est nettement préférable à A pour ce nœud.
+
+**La séparation C** montre pourquoi il ne faut pas s'arrêter à la présence d'une branche pure :
+
+- à gauche : une seule observation, de classe A ;
+- à droite : cinq A et quatre B.
+
+Le premier enfant est encore pur. Mais le second, qui contient neuf observations, reste presque aussi mélangé que le parent :
+
+\[
+G(R)=1-\left((5/9)^2+(4/9)^2\right)=40/81.
+\]
+
+L'impureté pondérée vaut :
+
+\[
+\frac{1}{10}\times0+\frac{9}{10}\times\frac{40}{81}
+=\frac{4}{9}\approx0.4444.
+\]
+
+Le gain n'est que \(0.48-0.4444\approx0.0356\), inférieur à celui de A. La branche pure de C ne compense pas le mélange persistant dans l'autre branche, beaucoup plus grande.
+
+| Partition | Impureté pondérée des enfants | Gain de Gini |
+|---|---:|---:|
+| A — deux groupes de cinq, tous deux mélangés | 0,4000 | 0,0800 |
+| B — une branche pure et une branche plus homogène | 0,1600 | 0,3200 |
+| C — une branche pure d'une observation, l'autre très mélangée | 0,4444 | 0,0356 |
+
+Le calcul ne récompense donc pas une feuille pure isolément. Il évalue l'ensemble de la partition, en pondérant chaque enfant par son effectif. Une petite branche pure peut avoir peu d'effet si presque toutes les observations restent dans une branche très mélangée.
+
+## La règle générale du gain d'impureté
+
+Pour un parent \(P\) de \(n_P\) observations, séparé en enfants \(C_j\) contenant chacun \(n_j\) observations, l'impureté après séparation est la moyenne pondérée des impuretés des enfants :
+
+\[
+I_{\mathrm{après}}=
+\sum_j\frac{n_j}{n_P}I(C_j).
+\]
+
+Le gain d'impureté est :
+
+\[
+\Delta I=I(P)-I_{\mathrm{après}}.
+\]
+
+L'algorithme cherche un test qui réduit cette quantité autant que possible au nœud courant. Pour une séparation binaire, il compare les seuils et variables candidates, calcule l'impureté pondérée des deux enfants et retient la meilleure amélioration locale.
+
+Gini n'est pas le seul critère possible. L'entropie de Shannon mesure elle aussi le mélange des classes, mais avec une autre fonction mathématique. Les deux critères peuvent conduire à des choix différents. Ils ne doivent pas être confondus : Gini n'est pas une entropie exprimée en bits, et le gain de Gini n'est pas une information mutuelle.
+
+## Pourquoi le meilleur split local ne donne pas nécessairement le meilleur arbre
+
+Après avoir choisi une séparation, l'arbre recommence le même raisonnement dans chaque enfant. Il construit ainsi une partition récursive : une question, puis d'autres questions conditionnées par les réponses précédentes.
+
+Cette procédure est gloutonne. À chaque étape, elle choisit le meilleur gain immédiat parmi les candidats considérés. Elle ne compare pas toutes les structures d'arbres possibles jusqu'à leurs feuilles finales pour trouver l'arbre globalement optimal.
+
+Une question qui paraît excellente au premier niveau peut conduire à des sous-groupes difficiles à séparer ensuite. Une autre question, moins avantageuse immédiatement, pourrait parfois ouvrir la voie à une meilleure structure plus profonde. Le choix glouton ne revient pas en arrière pour explorer systématiquement toutes ces possibilités.
+
+La profondeur et les règles d'arrêt contrôlent aussi la taille de l'arbre. Un arbre qui continue à créer des feuilles très petites peut mémoriser les particularités de l'échantillon d'entraînement. Il peut alors afficher une faible impureté sur ces données sans bien prédire de nouvelles observations. Limiter la profondeur, imposer un nombre minimal d'observations par feuille ou élaguer l'arbre sont des moyens de contrôler cette complexité.
+
+Le critère de split et l'évaluation finale répondent donc à deux questions différentes : le premier choisit une partition locale dans les données d'entraînement ; la seconde cherche à estimer la qualité prédictive hors échantillon.
+
+## Des règles lisibles ne sont pas des explications causales
+
+Un arbre rend ses décisions visibles sous forme de règles successives. Cette lisibilité est utile pour inspecter les chemins suivis par les observations. Elle ne transforme pourtant pas automatiquement ces règles en explications causales.
+
+Une variable peut être choisie parce qu'elle est associée à la cible dans l'échantillon, parce qu'elle sert de substitut à une autre variable ou parce qu'elle sépare efficacement les classes dans cette population. Le seuil appris ne démontre pas qu'intervenir sur cette variable modifierait le résultat.
+
+La structure dépend également des données, des variables disponibles, des paramètres de croissance et des choix de critère. Des échantillons légèrement différents peuvent parfois produire des arbres différents. Une règle facile à lire n'est donc pas nécessairement stable, causale ou généralisable.
+
+## À retenir
+
+Un arbre de décision construit une prédiction en partitionnant récursivement les observations. À chaque nœud, un critère d'impureté permet de comparer des questions candidates. Le gain de Gini est la différence entre l'impureté du parent et la moyenne pondérée des impuretés des enfants.
+
+La pondération par effectif empêche de juger une partition à partir de sa seule branche la plus pure. Le meilleur gain au nœud courant guide une procédure gloutonne ; il ne garantit ni l'optimalité globale de l'arbre, ni sa performance sur de nouvelles données, ni une interprétation causale des règles obtenues.
+
+## Références
+
+- [Documentation officielle scikit-learn — Decision Trees, version 1.8](https://scikit-learn.org/1.8/modules/tree.html), notamment les critères de classification (§1.10.7.1) et la formulation mathématique du split (§1.10.7). Source technique consultée directement pour la formule de Gini, l'entropie et la pondération par effectif.
+- Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning*, 2e édition, chap. 9.2, *Tree-Based Methods*. [Site officiel du livre](https://hastie.su.domains/ElemStatLearn/).
+- Breiman, Friedman, Olshen & Stone (1984), *Classification and Regression Trees*. [Notice de l'édition électronique](https://doi.org/10.1201/9781315139470). Référence fondatrice pour CART ; le texte intégral de la monographie n'a pas été consulté pour cet article.
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="jour-12.html">← Jour 12 · Biais et variance</a>
+<a href="../index.html">Le calendrier complet</a>
+<a href="jour-14.html">Jour 14 · Boosting →</a>
+</nav>
