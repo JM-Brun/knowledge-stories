@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Quand le résultat s'inverse en regardant les groupes"
 subtitle: "Jour 6 · Paradoxe de Simpson, composition et comparaison causale"
 description: "Comment deux traitements peuvent être classés dans un sens au sein de chaque groupe, puis dans le sens opposé une fois les groupes agrégés."
