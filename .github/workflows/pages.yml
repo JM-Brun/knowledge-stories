@@ -44,19 +44,46 @@ jobs:
           /usr/bin/time -f 'Quarto render: %e s elapsed, %M KiB peak RSS' \
             -o "$timing" quarto render calendar
           tee -a "$GITHUB_STEP_SUMMARY" < "$timing"
-      - name: Verify J07 display mathematics
+      - name: Verify J07 display mathematics in isolated draft preview
         run: |
-          page="dist/calendar/days/jour-07.html"
+          preview_dir="$RUNNER_TEMP/j07-math-preview"
+          mkdir -p "$preview_dir"
+          # The published calendar must retain draft protection. Remove only the
+          # draft flag from a temporary copy so the full article can be tested.
+          awk 'NR == 2 && $0 == "draft: true" { next } { print }' calendar/days/jour-07.qmd > "$preview_dir/jour-07-preview.qmd"
+          cp calendar/styles.css "$preview_dir/styles.css"
+          cat > "$preview_dir/_quarto.yml" <<'YAML'
+          project:
+            type: default
+            output-dir: site
+            render:
+              - jour-07-preview.qmd
+          format:
+            html:
+              theme: cosmo
+              page-layout: full
+              html-math-method:
+                method: mathjax
+                url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+              css: styles.css
+              toc: true
+              toc-depth: 2
+              number-sections: false
+              code-copy: true
+              lang: fr
+          YAML
+          (cd "$preview_dir" && quarto render)
+          page="$preview_dir/site/jour-07-preview.html"
           test -f "$page"
           math_count="$(grep -o 'class="math display"' "$page" | wc -l | tr -d ' ')"
-          echo "J07 display-math blocks rendered by Pandoc: $math_count" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "J07 display-math blocks in isolated draft preview: $math_count" | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "$math_count" -lt 12 ]; then
             echo "ERROR: expected at least 12 rendered display-math blocks; found $math_count." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
           for marker in 'widehat' 'operatorname{VIF}' 'span'; do
             if ! grep -Fq "$marker" "$page"; then
-              echo "ERROR: missing expected mathematical source marker '$marker' in rendered J07." | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "ERROR: missing expected mathematical source marker '$marker' in rendered J07 preview." | tee -a "$GITHUB_STEP_SUMMARY"
               exit 1
             fi
           done
