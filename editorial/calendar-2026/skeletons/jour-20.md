@@ -23,7 +23,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 ## État
 
 - [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
-- [ ] Sources primaires et références vérifiées et ingérées dans Wiki Knowledge.
+- [x] Références identifiées et notes brutes présentes dans Wiki Knowledge ; ingestion et audit encore en attente.
 - [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
 - [ ] Angle distinctif et contribution pédagogique formulés.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
@@ -120,7 +120,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources identifiées — ingestion en attente
 
-Les cinq références suivantes sont maintenant identifiées et documentées sous forme de notes brutes dans la PR Wiki Knowledge [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593). Elles ne sont pas encore des sources canoniques ingérées.
+Les cinq références suivantes ont été documentées sous forme de notes brutes dans la PR Wiki Knowledge [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593), fusionnée dans `main` le 9 décembre 2026. Elles sont présentes dans le dépôt, mais ne sont pas encore ingérées ni auditées ; elles ne constituent donc pas encore des sources canoniques validées.
 
 - **Montgomery (2021), *Design and Analysis of Experiments*, 10e éd.** Socle général : randomisation, réplication, blocs, plans factoriels et interactions. Ne fournit pas à lui seul un protocole propre aux pipelines ML.
 - **Meyes et al. (2019), *Ablation Studies in Artificial Neural Networks*.** Exemple d'ablation comme sonde de représentations et de robustesse des réseaux. Prépublication ; ne constitue pas une règle universelle de comparaison équitable.
