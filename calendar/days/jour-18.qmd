@@ -1,0 +1,147 @@
+---
+draft: true
+title: "Quand 80 % veut-il vraiment dire 80 % ?"
+subtitle: "Jour 18 · La fiabilité des probabilités prédites"
+description: "Comprendre la calibration, lire un diagramme de fiabilité et distinguer qualité probabiliste, discrimination et décision."
+---
+
+> **Environ 10 à 15 minutes** — Un modèle attribue une probabilité de 80 % à de nombreux cas. Parmi eux, l'événement se produit-il réellement dans environ 80 % des cas ? Et que peut-on conclure lorsque l'échantillon est petit ?
+>
+> **Prérequis** — Classification, métriques de J17 et validation sans fuite de J16.
+>
+> **À la fin** — Vous saurez définir la calibration, construire et interpréter un diagramme de fiabilité, comprendre les limites des scores probabilistes et expliquer pourquoi une bonne calibration ne garantit ni un bon classement ni une bonne décision.
+
+## Un score élevé ne dit pas si une probabilité est crédible
+
+Deux modèles peuvent classer les mêmes individus dans le même ordre. Le premier annonce des probabilités modérées ; le second des probabilités beaucoup plus proches de 0 ou de 1. Le classement seul ne permet pas de savoir lequel décrit le mieux les fréquences observées.
+
+Un score de classement répond à une question de discrimination : les cas positifs reçoivent-ils en général des scores supérieurs aux cas négatifs ? Une probabilité répond à une question supplémentaire : son échelle numérique correspond-elle à la fréquence de l'événement ?
+
+Si un système annonce 80 %, cette valeur est utile comme risque ou fréquence attendue seulement si elle est suffisamment fiable dans la population d'usage. C'est l'objet de la calibration.
+
+## Que signifie être calibré ?
+
+Pour un événement binaire \(Y\in\{0,1\}\) et une probabilité prédite \(P\), la calibration parfaite s'écrit :
+
+\[
+\Pr(Y=1\mid P=p)=p.
+\]
+
+Autrement dit, parmi les cas auxquels le modèle attribue une probabilité \(p\), la fréquence de l'événement devrait être proche de \(p\), à l'incertitude d'échantillonnage près.
+
+Cette propriété porte sur des ensembles de prédictions comparables, pas sur un individu pris isolément. Si un dossier reçoit 80 %, cela ne signifie pas que l'événement a « 80 % de chances » au sens d'une garantie individuelle vérifiable après coup ; cela signifie que, sur un ensemble de cas comparables auxquels le modèle attribue cette probabilité, la fréquence observée devrait être voisine de 80 %.
+
+On distingue plusieurs niveaux :
+
+- **Calibration marginale :** les probabilités annoncées correspondent globalement aux fréquences observées.
+- **Calibration par sous-groupe :** cette relation reste valable dans des groupes définis par des critères pertinents.
+- **Calibration conditionnelle :** la relation reste valable lorsqu'on conditionne sur des variables supplémentaires ; c'est une exigence plus forte.
+
+Un modèle peut être calibré globalement tout en présentant des écarts dans certains groupes. La calibration doit donc toujours être rapportée à une population, une période et une définition de cible.
+
+## Le diagramme de fiabilité : comparer annonces et fréquences
+
+En pratique, une probabilité exacte est rarement répétée assez souvent pour estimer directement \(\Pr(Y=1\mid P=p)\). On regroupe donc les prédictions en intervalles, appelés *bins*.
+
+Pour chaque intervalle, on calcule :
+
+1. la probabilité moyenne annoncée par le modèle ;
+2. la fréquence empirique des événements observés ;
+3. l'effectif de l'intervalle.
+
+On représente ensuite la fréquence observée en fonction de la probabilité moyenne prédite. La diagonale \(y=x\) correspond à l'accord parfait entre les deux.
+
+- Un point **au-dessus** de la diagonale indique que la fréquence observée dépasse la probabilité annoncée : le risque est sous-estimé dans ce bin.
+- Un point **au-dessous** indique que la fréquence observée est inférieure à la probabilité annoncée : le risque est surestimé.
+- Un point proche de la diagonale indique un accord empirique dans ce bin, sans prouver une calibration parfaite.
+
+### Un exemple construit et l'incertitude qui l'accompagne
+
+Supposons que 100 cas reçoivent chacun une probabilité de 0,80 et que 79 événements soient observés. La fréquence empirique vaut 0,79 : l'écart à la probabilité annoncée est d'un point de pourcentage.
+
+Ce rapprochement est compatible avec une bonne calibration dans cet échantillon, mais il ne prouve pas que la probabilité réelle soit exactement 0,80. Sous une hypothèse binomiale d'observations indépendantes et de probabilité commune, l'intervalle de Wilson à 95 % autour de la fréquence 79/100 est approximativement [0,70 ; 0,86]. L'incertitude reste donc large.
+
+Le graphique doit montrer les effectifs par bin et, si possible, une représentation de l'incertitude sur les fréquences. Le choix du nombre et de la largeur des bins peut changer l'apparence du diagramme. Des bins trop petits donnent des fréquences très instables ; des bins trop larges peuvent masquer des écarts locaux.
+
+Un diagramme de fiabilité est une estimation empirique, pas une preuve mathématique de calibration.
+
+## Calibration et discrimination : deux propriétés indépendantes
+
+La discrimination porte sur l'ordre des observations. La calibration porte sur l'échelle des probabilités.
+
+Une transformation strictement croissante des scores peut préserver exactement leur classement tout en modifiant les probabilités annoncées. Le modèle peut donc conserver la même ROC-AUC et pourtant devenir trop confiant ou trop prudent. Inversement, un modèle qui attribue à tout le monde la prévalence moyenne peut être calibré marginalement, tout en étant incapable de distinguer les individus.
+
+Il faut aussi distinguer la décision. Même une probabilité bien calibrée ne dit pas, à elle seule, quelle action prendre. Le seuil dépend des conséquences des faux positifs et des faux négatifs, de la capacité de traitement et des bénéfices attendus. C'est une question de décision, traitée plus tard dans le calendrier.
+
+La calibration n'est donc ni une autre façon de mesurer le classement, ni une recommandation d'action.
+
+## Brier score et log-loss : des scores probabilistes globaux
+
+Le Brier score binaire mesure l'erreur quadratique moyenne entre probabilités prédites et résultats observés :
+
+\[
+\mathrm{BS}=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)^2.
+\]
+
+Plus il est faible, meilleures sont les prévisions selon cette perte quadratique, pour la population et la cible évaluées. Le score de Brier est un score probabiliste strictement propre : en espérance, un prévisionniste minimise la perte en annonçant sa probabilité sincère.
+
+Mais son agrégat n'est pas une mesure pure de calibration. La décomposition classique distingue notamment la fiabilité (accord entre annonces et fréquences), la résolution (capacité à séparer des groupes de risques différents) et l'incertitude liée à la fréquence de base. Un Brier score plus faible peut donc résulter de plusieurs aspects de la qualité probabiliste.
+
+Le log-loss est un autre score probabiliste propre. Il pénalise fortement les prévisions qui attribuent une probabilité très faible à un événement observé. Il évalue lui aussi la qualité globale des probabilités et ne remplace pas un diagnostic spécifique de calibration.
+
+L'Expected Calibration Error (ECE) résume les écarts entre probabilité moyenne et fréquence observée par bin, généralement en pondérant chaque écart par l'effectif du bin. C'est un indicateur descriptif pratique, mais sa valeur dépend du binning et peut masquer des écarts locaux. Il faut préciser sa formule, le nombre de bins, leur construction et les effectifs ; il n'existe pas de seuil universel d'ECE qui garantirait la qualité d'un modèle.
+
+## La calibration globale peut masquer des écarts entre groupes
+
+Considérons deux groupes construits, chacun composé de 50 cas auxquels le modèle attribue 80 % :
+
+- dans le premier groupe, 45 événements sont observés, soit 90 % ;
+- dans le second, 35 événements sont observés, soit 70 %.
+
+Au total, 80 événements sur 100 sont observés : la fréquence globale est exactement de 80 %. Le modèle paraît donc calibré dans l'ensemble, alors que les fréquences des deux groupes s'écartent de part et d'autre de la probabilité annoncée.
+
+Cet exemple est volontairement construit. Avec 50 observations par groupe, les fréquences sont elles-mêmes incertaines : on ne peut pas conclure automatiquement à un défaut systématique. Il montre néanmoins pourquoi une moyenne globale peut masquer des écarts importants et pourquoi les effectifs doivent accompagner les diagrammes par sous-groupe.
+
+Les groupes doivent être définis pour des raisons scientifiques ou opérationnelles explicites. Multiplier les découpages jusqu'à trouver une différence augmente le risque de prendre du bruit pour un signal. Enfin, une calibration mesurée aujourd'hui ne garantit pas sa stabilité après un changement de population, de prévalence ou de collecte.
+
+## Peut-on recalibrer un modèle ?
+
+La calibration peut être corrigée après l'apprentissage, à partir de prédictions produites sur des données distinctes de celles qui ont servi à ajuster le modèle de base.
+
+Deux familles classiques :
+
+- **Sigmoid / Platt scaling :** ajuster une transformation logistique des scores pour les convertir en probabilités mieux calibrées.
+- **Régression isotone :** apprendre une transformation monotone plus flexible, qui peut corriger des distorsions plus complexes mais risque davantage de surapprendre lorsque l'échantillon de calibration est petit.
+
+La calibration par température est également utilisée pour les réseaux neuronaux, notamment dans les travaux de Guo et ses coauteurs. Ces méthodes ne sont pas interchangeables et leur efficacité dépend du modèle, des données et de la quantité d'observations disponibles.
+
+Le calibrateur est lui-même un modèle appris. Il doit être ajusté sur un jeu de calibration ou sur des prédictions out-of-fold produites sans entraîner le modèle de base sur les observations correspondantes. Le test final reste intact jusqu'à l'évaluation du système complet. Ce protocole prolonge la prévention des fuites abordée au J16.
+
+Une correction post-hoc n'est ni permanente ni une garantie de validité en production. Si la distribution change, la relation entre probabilités annoncées et fréquences peut changer elle aussi.
+
+## Communiquer un risque sans promettre une certitude
+
+Une probabilité de 80 % peut être communiquée comme une fréquence attendue sur un ensemble de cas comparables, à condition que le modèle soit calibré dans la population où il est utilisé. Elle ne signifie pas qu'un événement individuel est certain à 80 %, ni que le modèle connaît une vérité individuelle cachée.
+
+Il faut séparer trois questions : le modèle classe-t-il correctement les cas ? Ses probabilités correspondent-elles aux fréquences observées ? Quelle décision prendre compte tenu des conséquences ? La première relève de la discrimination, la deuxième de la calibration, la troisième de l'analyse décisionnelle.
+
+## À retenir
+
+Une probabilité de 80 % est crédible si, sur un ensemble suffisamment grand de cas comparables, l'événement survient environ 80 % du temps. Le diagramme de fiabilité rend cet accord visible, mais il dépend des bins et de l'incertitude d'échantillonnage.
+
+Calibration, discrimination et décision sont trois propriétés distinctes. Le Brier score et le log-loss évaluent des prévisions probabilistes dans leur ensemble ; ils ne sont pas des diagnostics purs de calibration. L'ECE résume des écarts par bin mais dépend de sa construction.
+
+Une bonne probabilité n'est pas une promesse individuelle. C'est une fréquence annoncée dont la fiabilité doit être mesurée dans la population et au moment où elle sera utilisée.
+
+## Références et traçabilité
+
+- Brier, G. W. (1950). [*Verification of Forecasts Expressed in Terms of Probability*](https://doi.org/10.1175/1520-0493%281950%29078%3C0001%3AVOFEIT%3E2.0.CO%3B2), *Monthly Weather Review*, 78(1), 1–3. Référence historique du score de Brier ; la fiche locale précise que le texte intégral n'a pas été archivé ni revu section par section.
+- Gneiting, T. & Raftery, A. E. (2007). [*Strictly Proper Scoring Rules, Prediction, and Estimation*](https://doi.org/10.1198/016214506000001437), *Journal of the American Statistical Association*, 102(477), 359–378. Fondement théorique des scores probabilistes propres.
+- Guo, C., Pleiss, G., Sun, Y. & Weinberger, K. Q. (2017). [*On Calibration of Modern Neural Networks*](https://proceedings.mlr.press/v70/guo17a.html), ICML 2017. Calibration post-hoc des réseaux neuronaux et temperature scaling.
+- [scikit-learn 1.8.0 — Probability calibration](https://scikit-learn.org/1.8/modules/calibration.html). Diagrammes de fiabilité, calibration sigmoid/isotone, calibration par validation croisée et interprétation du Brier score/log-loss.
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="jour-17.html">← Jour 17 · 99 % d'accuracy : bon modèle ou mauvais problème ?</a>
+<a href="../index.html">Le calendrier complet</a>
+<a href="jour-19.html">Jour 19 · La différence est-elle réelle ? →</a>
+</nav>
