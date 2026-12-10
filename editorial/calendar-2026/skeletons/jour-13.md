@@ -52,7 +52,7 @@ Ici, « poser une question » désigne un test sur les variables d'une observati
 
 **Déroulé narratif provisoire :** présenter un petit jeu binaire ; calculer l’impureté du nœud parent ; comparer deux splits en pondérant les enfants par leurs effectifs ; choisir le meilleur gain ; montrer que la procédure est gloutonne ; relier profondeur et surapprentissage sans développer tout le chapitre sur l’élagage.
 
-**Question de relance :** pourquoi un split qui crée un enfant pur peut-il être moins bon qu’un split qui améliore les deux groupes ?
+**Question de relance :** pourquoi la présence d'un enfant pur ne suffit-elle pas à juger une partition ? Faire comparer le gain pondéré d'une branche pure très petite avec celui d'une séparation dont les deux enfants conservent davantage d'observations.
 
 ## 3. Carte de couverture conceptuelle
 
@@ -104,6 +104,8 @@ G(L)=0,\qquad G(R)=1-(0.2^2+0.8^2)=0.32.
 Impureté pondérée : \(0.5(0)+0.5(0.32)=0.16\). Gain : \(0.48-0.16=0.32\).
 
 Sur cet échantillon et selon le critère Gini, le split B est préférable. Le poids des enfants est essentiel : on ne compare pas seulement la pureté maximale obtenue dans une branche.
+
+**Split C — enfant pur mais gain plus faible :** un enfant contient 1 A et 0 B ; l'autre 5 A et 4 B. Le premier est pur, mais le second contient neuf observations et son impureté vaut \(40/81\). L'impureté pondérée est \((1/10)\times0+(9/10)\times(40/81)=4/9\approx0.4444\), soit un gain de \(0.48-0.4444\approx0.0356\), inférieur au gain du split A (0.08). Le point pédagogique est donc la pondération de toute la partition, pas une prétendue supériorité générale des partitions qui amélioreraient chaque enfant.
 
 ### Formalisation générale
 
