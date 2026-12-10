@@ -2,13 +2,13 @@
 title: "Une bonne prédiction conduit-elle à une bonne décision ?"
 day: 24
 calendar: "2026"
-status: "skeleton"
-readingTimeTarget: "13–19 min"
+status: "draft"
+readingTimeTarget: "8–9 min (estimation)"
 ---
 
 # Squelette éditorial — calendrier 2026
 
-Ce document est un **dossier de conception évolutif**, pas un article destiné à être publié tel quel. Il sera progressivement enrichi, puis converti en article autonome dans `calendar/days/jour-XX.qmd`. Le récit et les concepts doivent avancer ensemble : l'histoire ouvre une enquête, l'explication construit une connaissance réutilisable.
+Ce document est un **dossier de conception et de suivi éditorial**. Un premier jet d'article autonome existe désormais dans [`calendar/days/jour-24.qmd`](../../calendar/days/jour-24.qmd) ; il ne doit pas être présenté comme validé ou publié avant la revue de fond, du rendu et de l'accessibilité. Le récit et les concepts doivent avancer ensemble : l'histoire ouvre une enquête, l'explication construit une connaissance réutilisable.
 
 ## Contrat de rédaction
 
@@ -22,10 +22,10 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 ## État
 
 - [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
-- [ ] Sources primaires et références vérifiées.
-- [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
-- [ ] Angle distinctif et contribution pédagogique formulés.
-- [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
+- [x] Source primaire Elkan (2001) et localisateurs vérifiés sur le texte auteur.
+- [x] Exemple de maintenance stylisée, hypothèses et calculs contrôlés indépendamment.
+- [x] Angle distinctif et contribution pédagogique formulés.
+- [x] Premier jet rédigé ; durée estimée à 8–9 minutes. Liens, rendu et accessibilité restent à vérifier.
 
 ---
 
@@ -37,7 +37,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Objectif observable :** Calculer un coût attendu pour plusieurs actions et dériver un seuil de décision à partir des coûts relatifs.
 
-**Durée cible :** 13–19 minutes.
+**Durée observée estimée du premier jet :** 8–9 minutes. Cette durée se situe dans la plage éditoriale générale (7–20 min), mais sous la cible habituelle de 10–15 minutes ; ne pas ajouter de contenu artificiel pour atteindre une durée.
 
 À la fin, le lecteur doit être capable de comparer deux actions par leur coût conditionnel attendu, de dériver un seuil simple et d'identifier les hypothèses qui rendent cette règle pertinente. La vérification formelle des acquis relève d'un atelier séparé.
 
@@ -126,13 +126,13 @@ J05 (incertitude), J06 (causalité), J17–J18 (métriques/calibration), J19 (in
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
-## 9. Sources à vérifier
+## 9. Source vérifiée et statut documentaire
 
 **Source primaire retenue :** Charles Elkan (2001), [*The Foundations of Cost-Sensitive Learning*](https://ijcai.org/proceedings/2001/133), *Proceedings of IJCAI-01*, pp. 973–977. Le texte auteur consultable localise : §1, Eq. (1), coût conditionnel attendu ; §1.1–1.2, cohérence de la matrice et choix du référentiel des coûts ; §1.3, Eq. (2), seuil optimal ; §2, séparation entre apprentissage des probabilités et application de la décision sensible aux coûts. L'auteur souligne que les coûts ne sont pas nécessairement monétaires.
 
 La note de lecture et la fiche source `src-elkan-foundations-cost-sensitive-learning-2001` sont intégrées dans `main` de Wiki Knowledge depuis la fusion de la PR [#602](https://github.com/JM-Brun/wiki-knowledge/pull/602). La fiche conserve le statut documentaire `draft` : la fusion établit sa présence dans le dépôt, pas sa validation sémantique ou sa promotion canonique. Berger n'est pas conservé comme source centrale : le périmètre retenu est la décision binaire à coûts asymétriques, pas la théorie générale de la décision bayésienne.
 
-Pour chaque claim, associer la source et le localisateur précis. Distinguer la dérivation générale de l'exemple numérique construit. Ne pas présenter les coûts choisis comme des données observées ni publier de lien vers un espace privé.
+Les localisateurs ont été contrôlés sur le texte auteur : §1 et Eq. (1) pour le coût conditionnel attendu ; §1.1–1.2 pour la cohérence de la matrice et le référentiel des coûts ; §1.3 pour le seuil optimal ; §2 pour la séparation entre apprentissage des probabilités et décision. La formule (p^*=c_I/c_F) est redérivée dans l'article sous les hypothèses spécifiques de la maintenance stylisée ; elle ne doit pas être attribuée mot pour mot à Elkan. La fiche Wiki Knowledge reste `draft` : l'intégration documentaire ne constitue pas une validation canonique.
 
 ## 10. Plan d'article pressenti
 
@@ -151,10 +151,10 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 ## 11. Critères de passage à l'article
 
 - [ ] L'angle narratif est concret et ne masque pas la question scientifique.
-- [ ] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués.
-- [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
+- [ ] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués (aucun concept canonique général n'a été identifié dans le registre Wiki ; ne pas inventer d'identifiant).
+- [x] Les calculs et exemples déterministes sont vérifiés ; les coûts sont des unités abstraites, non des observations.
 - [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
 - [ ] Le transfert change effectivement une pratique ou une interprétation.
 - [ ] La correction des exercices teste l'objectif annoncé.
-- [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
+- [x] La durée estimée est comprise entre 7 et 20 minutes (8–9 min), sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
