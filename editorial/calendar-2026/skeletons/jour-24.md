@@ -15,7 +15,7 @@ Ce document est un **dossier de conception et de suivi éditorial**. Un premier 
 - Cible : 7 à 20 minutes de lecture réelle ; enrichir par un raisonnement ou fusionner si le noyau reste inférieur à 7 minutes, hiérarchiser ou scinder au-delà de 20 minutes sans perte d'information.
 - Le concept canonique est la source de vérité ; ne pas recopier sa page. Les liens internes ci-dessous sont des repères de travail, jamais une dépendance du futur article public.
 - Knowledge Stories reste généraliste. Les exemples principaux sont non-LLM ; tokenisation, embeddings, attention/QKV, Transformers et génération autorégressive restent dans LLM Lab.
-- Ne pas inventer de source, de chiffre, de statut de concept ou de résultat. Les références listées sont des pistes à vérifier avant rédaction.
+- Ne pas inventer de source, de chiffre, de statut de concept ou de résultat. Vérifier les références et conserver explicitement leur statut documentaire.
 - La progression du calendrier est éditoriale : les connexions ne sont pas automatiquement des prérequis.
 - Chaque article doit rester autonome et expliquer les hypothèses, notations, unités, limites et implications pratiques.
 
@@ -132,7 +132,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 La note de lecture et la fiche source `src-elkan-foundations-cost-sensitive-learning-2001` sont intégrées dans `main` de Wiki Knowledge depuis la fusion de la PR [#602](https://github.com/JM-Brun/wiki-knowledge/pull/602). La fiche conserve le statut documentaire `draft` : la fusion établit sa présence dans le dépôt, pas sa validation sémantique ou sa promotion canonique. Berger n'est pas conservé comme source centrale : le périmètre retenu est la décision binaire à coûts asymétriques, pas la théorie générale de la décision bayésienne.
 
-Les localisateurs ont été contrôlés sur le texte auteur : §1 et Eq. (1) pour le coût conditionnel attendu ; §1.1–1.2 pour la cohérence de la matrice et le référentiel des coûts ; §1.3 pour le seuil optimal ; §2 pour la séparation entre apprentissage des probabilités et décision. La formule (p^*=c_I/c_F) est redérivée dans l'article sous les hypothèses spécifiques de la maintenance stylisée ; elle ne doit pas être attribuée mot pour mot à Elkan. La fiche Wiki Knowledge reste `draft` : l'intégration documentaire ne constitue pas une validation canonique.
+Les localisateurs ont été contrôlés sur le texte auteur : §1 et Eq. (1) pour le coût conditionnel attendu ; §1.1–1.2 pour la cohérence de la matrice et le référentiel des coûts ; §1.3 pour le seuil optimal ; §2 pour la séparation entre apprentissage des probabilités et décision. La formule \(p^*=c_I/c_F\) est redérivée dans l'article sous les hypothèses spécifiques de la maintenance stylisée ; elle ne doit pas être attribuée mot pour mot à Elkan. La fiche Wiki Knowledge reste \`draft\` : l'intégration documentaire ne constitue pas une validation canonique.
 
 ## 10. Plan d'article pressenti
 
@@ -148,13 +148,13 @@ Les localisateurs ont été contrôlés sur le texte auteur : §1 et Eq. (1) pou
 
 Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
 
-## 11. Critères de passage à l'article
+## 11. Critères de validation éditoriale
 
-- [ ] L'angle narratif est concret et ne masque pas la question scientifique.
+- [x] L'angle narratif est concret et ne masque pas la question scientifique.
 - [ ] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués (aucun concept canonique général n'a été identifié dans le registre Wiki ; ne pas inventer d'identifiant).
 - [x] Les calculs et exemples déterministes sont vérifiés ; les coûts sont des unités abstraites, non des observations.
-- [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
-- [ ] Le transfert change effectivement une pratique ou une interprétation.
+- [x] Le piège conceptuel est désamorcé avec un contre-exemple et une explication.
+- [x] Le transfert clarifie le passage d'une probabilité à une action, et expose la limite d'une décision individuelle sous contrainte de capacité.
 - [ ] La correction des exercices teste l'objectif annoncé.
 - [x] La durée estimée est comprise entre 7 et 20 minutes (8–9 min), sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
