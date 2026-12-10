@@ -22,7 +22,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## État
 
-- [x] Références méthodologiques principales identifiées ; notes brutes en attente d'ingestion dans Wiki Knowledge.
+- [x] Références méthodologiques principales identifiées et présentes dans Wiki Knowledge ; ingestion et audit encore en attente.
 - [ ] Concept canonique et statut vérifiés après ingestion ; ne pas réutiliser le concept covariance existant, actuellement en draft, comme concept pivot.
 - [x] Exemple numérique de projection spécifié et calculs vérifiés algébriquement.
 - [ ] Angle distinctif et contribution pédagogique validés.
@@ -117,7 +117,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources identifiées — ingestion en attente
 
-Trois notes bibliographiques et méthodologiques ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593). Elles ne sont pas encore ingérées ni canoniques.
+Trois notes bibliographiques et méthodologiques ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593), fusionnée dans `main` le 9 décembre 2026. Elles sont présentes dans le dépôt, mais restent des sources brutes : l'ingestion, l'audit de couverture et la validation des claims ne sont pas encore réalisés ; aucun concept canonique ACP n'est donc revendiqué.
 
 - **Jolliffe & Cadima (2016), « Principal component analysis: a review and recent developments »**, *Philosophical Transactions of the Royal Society A*, 374(2065), 20150202, DOI [10.1098/rsta.2015.0202](https://doi.org/10.1098/rsta.2015.0202). Référence principale : optimisation de variance, formulation par valeurs propres et SVD, covariance vs corrélation, interprétation et limites.
 - **Abdi & Williams (2010), « Principal component analysis »**, *WIREs Computational Statistics*, 2(4), 433–459, DOI [10.1002/wics.101](https://doi.org/10.1002/wics.101). Complément pédagogique sur scores, loadings, décomposition et validation de la représentation.
