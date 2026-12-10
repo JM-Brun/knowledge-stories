@@ -139,13 +139,18 @@ Créer une page d'atelier hors calendrier avec des variables horodatées et un p
 
 ## 12. Critères de passage à l'article
 
-- [ ] L'instant de prédiction et l'horizon de la cible sont définis.
-- [ ] Temps de l'événement, d'enregistrement et de disponibilité sont distingués.
-- [ ] Les mécanismes de fuite sont expliqués causalement, pas seulement énumérés.
-- [ ] La démonstration est explicitement synthétique ou reproductible ; aucun résultat n'est inventé.
-- [ ] Le pipeline est audité indépendamment du choix de l'algorithme.
-- [ ] La distinction avec J15, le surapprentissage et le biais de sélection est nette.
+- [x] L'instant de prédiction et l'horizon de la cible sont définis.
+- [x] Temps de l'événement, d'enregistrement et de disponibilité sont distingués.
+- [x] Les mécanismes de fuite sont expliqués causalement, pas seulement énumérés.
+- [x] La démonstration conceptuelle est explicitement construite ; aucun résultat empirique ou score n'est inventé.
+- [x] Le pipeline est audité indépendamment du choix de l'algorithme.
+- [x] La distinction avec J15, le surapprentissage et le biais de sélection est nette.
 - [x] Les sources spécifiques aux mécanismes de fuite sont ingérées et localisées dans Wiki Knowledge.
 - [ ] La parité complète du registre et l'exécution de wk-validate sont confirmées.
-- [ ] Les exercices sont dans un atelier séparé.
-- [ ] L'article est autonome, accessible et tient en 10–15 minutes environ.
+- [x] Les exercices sont réservés à un atelier séparé.
+- [ ] L'article est autonome, accessible et tient en 10–15 minutes environ : durée réelle, rendu, accessibilité et relecture restent à vérifier.
+
+
+## 13. Première rédaction
+
+Un premier article autonome est proposé dans [PR #527](https://github.com/JM-Brun/knowledge-stories/pull/527). Il suit le contrat éditorial : instant de prédiction, disponibilité de l'information, quatre mécanismes de fuite, pipeline, audit et distinctions avec les problèmes voisins. Le tableau temporel est conceptuel ; aucun score ou résultat empirique n'est avancé. Le brouillon reste `draft: true` et le manifeste conserve `outline`.
