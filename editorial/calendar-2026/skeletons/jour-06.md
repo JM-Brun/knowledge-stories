@@ -3,8 +3,7 @@ title: "Quand le résultat s'inverse en regardant les groupes"
 day: 6
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "12–18 min"
-canonicalConcept: "Corrélation et causalité (`correlation-and-causation`) — concept Wiki Knowledge existant, statut draft au 2026-12-01"
+readingTimeTarget: "9–11 min"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -25,8 +24,11 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 - [x] Concept canonique `correlation-and-causation` repéré dans Wiki Knowledge ; statut `draft`, donc référence de travail et non dépendance publiée.
 - [x] Références bibliographiques et localisateurs de base vérifiés ; rattachement précis des affirmations à chaque source à finaliser dans l’article.
 - [x] Exemple et calcul spécifiés ; cohérence arithmétique des taux bruts et standardisés contrôlée le 2026-12-04. Sources et interprétation causale à vérifier avant rédaction.
-- [ ] Angle distinctif et contribution pédagogique formulés.
-- [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
+- [x] Angle distinctif et contribution pédagogique formulés.
+- [x] Première rédaction autonome intégrée dans `calendar/days/jour-06.qmd` via PR #405, fusionnée le 7 décembre ; le manifeste reste `outline`.
+- [ ] Relecture scientifique indépendante du raisonnement causal et rattachement claim → source/localisateur.
+- [ ] Relecture novice, durée réelle, rendu visuel desktop/mobile et accessibilité.
+- [ ] Atelier séparé et validation humaine explicite.
 
 ---
 
@@ -60,7 +62,7 @@ L'article ne doit pas s'arrêter à la morale « corrélation n'est pas causalit
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** paradoxe de Simpson, agrégation et stratification. Le concept Wiki Knowledge « Corrélation et causalité » (`correlation-and-causation`, statut `draft` au 2026-12-01) fournit un cadre connexe pour association, résultats potentiels et hypothèses d’identification ; il ne définit pas le paradoxe de Simpson et ne doit pas être présenté comme une dépendance publiée.
+**Concept pivot :** paradoxe de Simpson, agrégation et stratification. Aucun concept canonique dédié au paradoxe de Simpson n'est revendiqué ici. Le concept Wiki Knowledge « Corrélation et causalité » (`correlation-and-causation`, statut `draft` au dernier contrôle) fournit un cadre connexe pour association, résultats potentiels et hypothèses d’identification ; il ne définit pas le paradoxe de Simpson et ne doit pas être présenté comme une dépendance publiée.
 
 **Notions indispensables :**
 - taux conditionnel et taux marginal ;
