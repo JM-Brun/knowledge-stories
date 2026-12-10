@@ -129,6 +129,8 @@ Créer une page d'atelier hors calendrier avec des variables horodatées et un p
 
 ## 11. Sources et traçabilité
 
+**État documentaire après fusion de Wiki Knowledge #593 :** deux notes complémentaires sont désormais présentes dans `main` : Kaufman et al. (2012), `raw/papers/kaufman-et-al-2012-data-leakage.md`, et la documentation scikit-learn sur les pièges courants et la fuite, `raw/references/scikit-learn-common-pitfalls-data-leakage.md`. Elles restent des notes brutes : leur ingestion, l'audit de couverture et le rattachement à la fiche canonique ne sont pas confirmés. Leur présence ne valide donc pas encore les mécanismes détaillés dans J16. En particulier, la couverture de la disponibilité temporelle, des variables postérieures et des dépendances par groupe doit être contrôlée dans les fiches générées et complétée si nécessaire.
+
 **Source canonique actuellement liée :** Cawley & Talbot (2010), *On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation*, JMLR 11, 2079–2107, https://www.jmlr.org/papers/v11/cawley10a.html. Elle soutient le passage sur le biais de sélection, pas à elle seule la typologie des fuites.
 
 **Références à rechercher, vérifier et ingérer dans Wiki Knowledge avant rédaction :**
