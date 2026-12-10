@@ -205,7 +205,11 @@ jobs:
           test -f dist/calendar/en/index.html
           test -f dist/calendar/days/jour-07.html
           grep -Fq "Deux variables presque redondantes : que valent leurs coefficients ?" dist/calendar/days/jour-07.html
-          grep -Fq "Variance Inflation Factor" dist/calendar/days/jour-07.html
+          if grep -Fq "Variance Inflation Factor" dist/calendar/days/jour-07.html; then
+            echo "ERROR: J07 draft body leaked into the public calendar output." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "PASS: J07 title placeholder is present while draft article body is excluded." >> "$GITHUB_STEP_SUMMARY"
           test -f dist/calendar/days/jour-01.html
           grep -Fq "Ce que les chiffres ne savent pas voir" dist/calendar/days/jour-01.html
           grep -Fq "The Limits of Data" dist/calendar/days/jour-01.html
