@@ -1,0 +1,115 @@
+---
+draft: true
+title: "Le test doit ressembler au futur"
+subtitle: "Jour 15 · Population cible, dépendances et protocole de validation"
+description: "Pourquoi le choix d'un jeu de test dépend du scénario de déploiement, de l'unité indépendante et des décisions prises pendant le développement."
+---
+
+> **Environ 10 à 15 minutes** — Un modèle obtient un excellent score sur des lignes tirées au hasard. Mais si plusieurs lignes décrivent le même patient, la même station ou la même période, le test représente-t-il vraiment les observations qui arriveront demain ?
+>
+> **Prérequis** — Entraînement, prédiction et mesure de performance. Les notions de population cible, d'unité indépendante et de sélection de modèle sont introduites dans l'article.
+>
+> **À la fin** — Vous saurez partir du scénario d'usage pour choisir un protocole de séparation, distinguer train, validation et test et expliquer quand une validation croisée imbriquée est utile.
+
+## Un score ne répond jamais à une question toute seule
+
+Imaginons un modèle entraîné sur plusieurs mesures par patient. On répartit les lignes au hasard entre entraînement et test. Le score est élevé. Pourtant, certaines mesures d'un même patient peuvent se trouver dans les deux ensembles.
+
+Le modèle est alors évalué sur des personnes dont il a déjà vu d'autres mesures. Est-ce bien l'usage visé ? Si l'objectif est de prédire pour un nouveau patient, le test répond à une question trop facile. S'il s'agit de prédire une nouvelle mesure chez un patient déjà suivi, le partage par patient pourrait au contraire être trop strict.
+
+Le problème n'est donc pas que le split aléatoire serait toujours mauvais. Le problème est de choisir un protocole avant d'avoir défini ce que signifie « nouvelle observation ».
+
+## Définir ce que l'on veut estimer
+
+Un score de test cherche à estimer une performance dans une situation d'utilisation. Cette quantité cible — l'*estimand* — doit être formulée avant de choisir la méthode de séparation.
+
+Trois questions structurent le protocole :
+
+1. **Quelle population ?** De nouveaux patients, de nouvelles périodes, de nouveaux sites, ou de nouvelles mesures d'entités déjà connues ?
+2. **Quelle unité est indépendante ?** Une ligne, un patient, un client, une station, un document, un site ou une période ?
+3. **Quelles informations seront disponibles au moment de la prédiction ?** Le modèle pourra-t-il légitimement utiliser l'historique de l'entité, ou doit-il généraliser sans l'avoir jamais rencontrée ?
+
+L'unité statistique n'est pas nécessairement la ligne du tableau. Plusieurs lignes peuvent partager une origine, un contexte ou une histoire. Les traiter comme indépendantes lorsque ce n'est pas plausible peut rendre le test artificiellement proche des données d'entraînement.
+
+## Faire correspondre le split au scénario d'usage
+
+Le choix du split découle de la cible de généralisation, pas d'une préférence abstraite pour une méthode.
+
+| Situation à représenter | Protocole à envisager | Question déterminante |
+|---|---|---|
+| Nouvelles observations indépendantes et échangeables | Split aléatoire, stratifié si utile | Les observations peuvent-elles raisonnablement être considérées comme issues du même processus ? |
+| Nouveaux patients ou clients | Séparation par groupe | Une même entité apparaît-elle dans plusieurs partitions ? |
+| Périodes futures | Séparation chronologique | Le modèle est-il entraîné uniquement sur des informations antérieures à la période testée ? |
+| Nouveaux sites ou appareils | Site(s) tenu(s) à l'écart | Le test représente-t-il les conditions des sites de déploiement ? |
+| Nouvelles mesures d'entités déjà connues | Séparation temporelle respectant l'historique disponible | Le modèle peut-il utiliser les observations antérieures de cette même entité ? |
+
+Un split aléatoire peut être pertinent lorsque les observations sont suffisamment indépendantes et échangeables au regard de l'usage visé. La stratification peut préserver les proportions de classes, mais elle ne supprime pas les dépendances entre patients, sites ou périodes.
+
+Si le déploiement concerne de nouveaux patients, un split groupé place toutes les mesures d'un patient dans une seule partition. Des outils comme GroupKFold garantissent qu'un groupe n'est pas simultanément présent dans les ensembles d'entraînement et de test.
+
+Si le déploiement concerne des dates futures, il faut préserver l'ordre temporel. Un split chronologique entraîne sur le passé et évalue sur des périodes ultérieures. TimeSeriesSplit met en œuvre ce principe pour des séries observées à intervalles réguliers ; cette condition compte notamment pour comparer des métriques calculées sur des fenêtres de même durée.
+
+Ces méthodes ne sont pas interchangeables. Si l'objectif est de prévoir demain pour des stations déjà suivies, exclure entièrement certaines stations répondrait à une autre question : la généralisation à des stations inconnues. Si l'objectif est de transférer vers des sites nouveaux, conserver chaque site dans les deux partitions serait au contraire trop optimiste.
+
+Lorsque plusieurs structures coexistent — patients suivis dans plusieurs hôpitaux au fil du temps — il peut falloir un protocole spécifique qui respecte simultanément les groupes et la chronologie. Aucun nom de classe scikit-learn ne remplace la définition du scénario.
+
+## Train, validation et test : trois rôles dans la décision
+
+La séparation des données ne sert pas uniquement à produire trois sous-ensembles. Elle protège des rôles différents dans le processus de développement.
+
+- **Train :** ajuste les paramètres du modèle. Les transformations apprises à partir des données — imputation, normalisation, sélection de variables — doivent être ajustées dans ce cadre.
+- **Validation :** guide les choix pendant le développement : hyperparamètres, architecture, seuil de décision, nombre d'itérations ou checkpoint. Son résultat influence donc le modèle retenu.
+- **Test :** sert à l'évaluation finale, une fois les choix gelés. Il doit rester à l'écart des décisions qui déterminent le modèle présenté.
+
+La frontière est fonctionnelle, pas seulement nominale. Si l'on consulte le score de test, modifie le modèle, change le seuil ou sélectionne une autre configuration en fonction de ce score, le test a participé à la sélection. Il ne fournit plus une évaluation indépendante de la procédure ainsi modifiée.
+
+Un test final n'est pas une ressource à consulter jusqu'à obtenir un résultat satisfaisant. Si une décision est prise à partir de son résultat, il faut une nouvelle évaluation indépendante pour mesurer la procédure finale.
+
+## Pourquoi sélectionner puis évaluer sur les mêmes données surestime le résultat
+
+La validation croisée est souvent utilisée pour comparer des configurations. Mais si l'on essaie de nombreuses configurations et que l'on retient celle qui obtient le meilleur score, ce score est lui-même devenu un critère de sélection.
+
+Même si chaque estimation est raisonnable prise isolément, choisir le maximum parmi plusieurs scores bruités favorise aussi les configurations qui ont bénéficié d'une fluctuation favorable. Le résultat sélectionné tend alors à paraître meilleur qu'il ne le sera sur de nouvelles données.
+
+Cawley et Talbot montrent que cette sur-optimisation du critère de sélection peut introduire un biais optimiste dans l'évaluation. La sélection du modèle doit donc être considérée comme une partie intégrante de la procédure que l'on veut évaluer.
+
+Une validation croisée imbriquée sépare ces deux tâches :
+
+- la boucle **interne** compare les configurations et choisit les hyperparamètres ;
+- la boucle **externe** évalue la procédure de sélection sur des données qui n'ont pas participé à ce choix.
+
+L'estimation externe porte alors sur l'ensemble du processus — ajustement et sélection — et pas seulement sur une configuration déjà choisie. Les deux boucles doivent respecter la structure des données : groupes dans un scénario de nouveaux patients, chronologie dans un scénario de prévision future, ou les deux si nécessaire.
+
+La validation croisée imbriquée n'est pas obligatoire pour chaque projet. Un jeu de test final réellement indépendant peut remplir le rôle d'évaluation. L'essentiel est que les données utilisées pour choisir ne soient pas ensuite présentées comme une évaluation indépendante de ces mêmes choix.
+
+## Le protocole est une hypothèse sur le futur
+
+Reprenons les mesures de stations. Trois questions de déploiement sont possibles :
+
+- prévoir une nouvelle date sur des stations déjà suivies ;
+- prédire sur une station jamais observée ;
+- prédire dans le futur sur des stations jamais observées.
+
+Ces objectifs ne définissent pas la même population cible. Le premier demande surtout de respecter le temps et l'historique disponible ; le deuxième demande de tenir des stations à l'écart ; le troisième combine les deux contraintes.
+
+Le score obtenu ne vaut donc pas indépendamment de son protocole. Il estime une performance conditionnelle à une population, une unité d'observation, une métrique et une règle de séparation. Un test soigneusement construit aujourd'hui ne garantit pas non plus les performances si la population ou le processus de collecte change ensuite.
+
+Il faut enfin distinguer ce problème de celui des fuites de données. Un protocole peut respecter les groupes et la chronologie tout en laissant un prétraitement apprendre sur l'ensemble des données. À l'inverse, un pipeline sans fuite peut être évalué avec un split qui ne représente pas le déploiement. La validité du protocole et l'absence de fuite sont deux conditions complémentaires.
+
+## À retenir
+
+Le test doit représenter le futur que l'on veut prédire. Avant de choisir un split, il faut définir la population cible, l'unité indépendante, les dépendances entre observations et les informations disponibles au moment de la prédiction.
+
+Le train ajuste, la validation guide les choix, le test évalue une procédure gelée. La validation croisée peut participer à la sélection ; elle ne devient pas automatiquement un test indépendant. Lorsque le même critère sert à choisir parmi de nombreuses configurations puis à annoncer leur performance, le biais de sélection peut rendre le score trop optimiste.
+
+## Références
+
+- Cawley & Talbot (2010), [“On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation”](https://www.jmlr.org/papers/v11/cawley10a.html), *Journal of Machine Learning Research*, 11, 2079–2107. Référence principale sur le surapprentissage du critère de sélection et le biais optimiste de l'évaluation.
+- [Documentation officielle scikit-learn 1.8 — Cross-validation](https://scikit-learn.org/1.8/modules/cross_validation.html), notamment les sections sur les données i.i.d., les groupes, les séries temporelles et la sélection de modèle.
+- [GroupKFold — scikit-learn 1.8](https://scikit-learn.org/1.8/modules/generated/sklearn.model_selection.GroupKFold.html) et [TimeSeriesSplit — scikit-learn 1.8](https://scikit-learn.org/1.8/modules/generated/sklearn.model_selection.TimeSeriesSplit.html). Références techniques pour les contraintes de séparation par groupe et par ordre temporel.
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="jour-14.html">← Jour 14 · Gradient Boosting</a>
+<a href="../index.html">Le calendrier complet</a>
+<a href="jour-16.html">Jour 16 · Fuites de données →</a>
+</nav>
