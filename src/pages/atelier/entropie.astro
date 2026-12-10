@@ -21,8 +21,8 @@ import { entropySeries } from "../../data/entropy-series";
           <thead><tr><th>Cadre</th><th>Objet probabilisé</th><th>Expression</th><th>Unité / interprétation</th><th>Rôle de la température</th></tr></thead>
           <tbody>
             <tr><th>Shannon</th><td>Variable aléatoire discrète</td><td>−Σ pᵢ log pᵢ</td><td>bit ou nat · incertitude moyenne</td><td>Pas de paramètre de température dans la définition de Shannon.</td></tr>
-            <tr><th>Boltzmann</th><td>Micro-états compatibles équiprobables</td><td>k<sub>B</sub> ln Ω</td><td>J/K · multiplicité dans le cadre considéré</td><td>Dans le cadre microcanonique, 1/T = (∂S/∂U)ᵥ,ₙ à l’équilibre ; T n’est pas le paramètre de comptage.</td></tr>
-            <tr><th>Gibbs</th><td>Distribution sur des états physiques</td><td>−k<sub>B</sub> Σ pᵢ ln pᵢ</td><td>J/K · entropie statistique physique</td><td>Dans l’ensemble canonique, T pondère les états par exp(−Eᵢ/(k<sub>B</sub>T)) / Z.</td></tr>
+            <tr><th>Boltzmann</th><td>Micro-états compatibles équiprobables</td><td>S<sub>B</sub> = k<sub>B</sub> ln Ω</td><td>J/K · multiplicité dans le cadre considéré</td><td>Dans le cadre microcanonique, 1/T = (∂S/∂U)ᵥ,ₙ à l’équilibre ; T n’est pas le paramètre de comptage.</td></tr>
+            <tr><th>Gibbs</th><td>Distribution sur des états physiques</td><td>S<sub>G</sub>[p] = −k<sub>B</sub> Σ pᵢ ln pᵢ</td><td>J/K · entropie statistique physique</td><td>Dans l’ensemble canonique, T pondère les états par exp(−Eᵢ/(k<sub>B</sub>T)) / Z.</td></tr>
             <tr><th>LLM</th><td>Distribution conditionnelle sur tokens</td><td>−Σ p(t|c) log p(t|c)</td><td>bit ou nat · incertitude prédictive</td><td>Le paramètre algorithmique positif τ règle softmax(zᵢ/τ) ; il n’est pas une température thermodynamique.</td></tr>
           </tbody>
         </table>
@@ -37,8 +37,9 @@ import { entropySeries } from "../../data/entropy-series";
         <li>Il ne confond pas entropie prédictive d’un LLM et entropie thermodynamique du matériel qui l’exécute.</li>
         <li>Il ne déduit pas la vérité ou la qualité d’une réponse de la seule entropie de sa distribution.</li>
         <li>Il ne prétend pas couvrir ici l’entropie quantique, les systèmes hors équilibre ou les systèmes vivants.</li>
+        <li>Il ne traite pas du lien entre information et thermodynamique (principe de Landauer, expérience de pensée de Szilard, coûts thermodynamiques du calcul) ; ces sujets demandent un cadre propre.</li>
       </ul>
-      <div class="validation-note"><strong>Validation globale requise avant toute rédaction.</strong><p>La revue scientifique claim par claim des cinq fiches est terminée. Restent la revue du contenu de cette vue, le contrôle du rendu responsive et accessible, la production des figures, les durées réelles et la validation pédagogique et éditoriale globale. Cette page reste noindex ; sa mise à jour ne vaut pas validation de la modélisation.</p></div>
+      <div class="validation-note"><strong>Validation globale requise avant toute rédaction.</strong><p>La revue scientifique ciblée des cinq StoryBlueprints est achevée et cette vue est synchronisée avec les corrections #426–#428 et #450. Restent l’arbitrage éditorial global (issue #365), le contrôle du rendu responsive et accessible, la production des figures et la mesure des durées réelles. Cette page reste noindex ; sa mise à jour ne vaut pas validation de la modélisation.</p></div>
       <p class="source-link">Document de conception : <a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/blueprints/entropy/publication-model.md">contrat de publication de la série</a> · <a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/blueprints/entropy/README.md">carte et matrice de couverture</a>.</p>
     </section>
   </SeriesRevision>
