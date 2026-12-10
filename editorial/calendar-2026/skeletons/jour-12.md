@@ -40,7 +40,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Durée cible :** 10–15 minutes.
 
-À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
+À la fin, le lecteur doit être capable de reformuler le problème, de suivre le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La vérification formelle de ces acquis relève d'un atelier séparé, pas de l'article du calendrier.
 
 ## 2. Situation d'entrée et fil narratif
 
@@ -68,15 +68,18 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 4. Expérience, démonstration ou preuve
 
-**Dispositif proposé :** Réentraîner un modèle simple sur plusieurs échantillons bootstrap et visualiser la dispersion des prédictions en un point donné.
+**Dispositif proposé :** une expérience de Monte-Carlo contrôlée, plutôt qu'un bootstrap du seul jeu observé. Générer des jeux d'entraînement indépendants à partir d'une même fonction cible connue, puis réentraîner le même type d'arbre avec deux contraintes de profondeur contrastées.
 
-**Matériel à préparer :**
-- données ou paramètres explicitement documentés ;
-- calculs reproductibles et vérifiés indépendamment ;
-- représentation visuelle seulement si elle rend un mécanisme ou un contraste plus intelligible ;
-- légende, unités, texte alternatif et équivalent textuel pour toute figure.
+**Protocole à implémenter et documenter :**
+- tirer \\(x\\) uniformément sur \\([0,1]\\) et générer \\(y=f(x)+\\varepsilon\\), avec \\(f(x)=\\sin(2\\pi x)\\) et \\(\\varepsilon\\sim\\mathcal N(0,\\sigma^2)\\) ; fixer et publier \\(n\\), \\(\\sigma\\), le nombre de répétitions et les graines ;
+- sur chaque jeu indépendant, ajuster des arbres de régression de profondeur faible et élevée, avec toutes les autres conventions identiques ;
+- sur une grille fixe de \\(x\\), conserver les prédictions de chaque modèle réentraîné ;
+- estimer la prédiction moyenne, le biais au carré par rapport à \\(f(x)\\), la variance entre entraînements et l'erreur quadratique moyenne ;
+- vérifier numériquement que la décomposition empirique est cohérente, en signalant l'erreur de Monte-Carlo et les effets de bord éventuels.
 
-**Résultat attendu :** à préciser après exécution. Ne pas annoncer un résultat avant de l'avoir calculé ou observé.
+Cette expérience isole la variabilité due à l'échantillon d'entraînement dans un monde synthétique connu. Elle ne constitue pas une preuve que les arbres profonds sont toujours plus variables, ni une estimation directe de la performance sur des données réelles. Un bootstrap du jeu observé pourra être évoqué comme approximation conditionnelle, mais ne doit pas être confondu avec la génération de nouveaux échantillons indépendants.
+
+**Matériel à préparer :** script reproductible, paramètres, graines, graphiques des fonctions cibles et prédictions, tableau de biais²/variance/bruit/MSE, légende et texte alternatif. Aucun résultat ne sera annoncé avant exécution.
 
 ## 5. Angle distinctif — contribution de cette journée
 
@@ -97,17 +100,9 @@ Robustesse, sensibilité aux données, reproductibilité et choix entre modèles
 
 Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
 
-## 7. Vérification des acquis
+## 7. Vérification des acquis — atelier séparé
 
-**Activité proposée :** Interpréter deux distributions de prédictions issues de réentraînements et distinguer biais systématique et variabilité.
-
-Prévoir 2 à 4 questions graduées :
-1. compréhension ou calcul direct ;
-2. prédiction de l'effet d'une modification ;
-3. transfert à un autre contexte ;
-4. éventuellement, identification d'une hypothèse insuffisante.
-
-La correction doit détailler le raisonnement, les conventions et les endroits où une hypothèse intervient.
+L'article du calendrier reste narratif et explicatif ; il ne contient pas d'exercices ni de correction. Un atelier distinct pourra faire interpréter deux distributions de prédictions issues de réentraînements, calculer une moyenne et une dispersion, puis distinguer biais systématique et variabilité. La correction devra rappeler que la décomposition exacte présentée dans l'article concerne la perte quadratique et les hypothèses du modèle génératif.
 
 ## 8. Connexions
 
@@ -117,7 +112,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources à vérifier
 
-Référence statistique sur biais-variance à choisir ; préciser les hypothèses de la décomposition.
+Réutiliser les références déjà présentes dans la fiche canonique `bias-variance-and-generalization` : Domingos (2000), *A Unified Bias-Variance Decomposition for Zero-One and Squared Loss*, pour les extensions et les limites de la décomposition selon la perte ; Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning*, chap. 2 et 7, pour le cadre statistique et les exemples ; Breiman (2001), *Random Forests*, comme étude complémentaire sur la variabilité des arbres et l'agrégation, sans lui attribuer la décomposition générale. Vérifier les localisateurs exacts dans les éditions utilisées avant rédaction.
 
 Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
 
@@ -130,8 +125,8 @@ Pour chaque référence retenue, relever l'édition/version, le chapitre ou pass
 5. Exemple calculé, expérience ou démonstration.
 6. Limite ou contre-exemple.
 7. Application à une situation de Data Science.
-8. Questions et correction raisonnée.
-9. Synthèse et références.
+8. Synthèse.
+9. Références.
 
 Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
 
