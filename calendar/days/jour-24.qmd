@@ -126,7 +126,7 @@ Mais dès que les conséquences des erreurs diffèrent, ce seuil peut devenir in
 
 Le seuil de 0,5 n'est donc pas inscrit dans la probabilité elle-même. Il découle d'une convention de décision particulière, avec des coûts symétriques.
 
-Une autre précaution est indispensable : un score de modèle n'est pas automatiquement une probabilité. La formule précédente utilise \(p=P(E=1\mid X=x)\), une probabilité conditionnelle interprétable. Si le modèle produit un score non calibré, le comparer directement à un seuil probabiliste n'a pas la même justification.
+Une autre précaution est indispensable : un score de modèle n'est pas automatiquement une probabilité. La formule précédente utilise \(p=P(E=1\mid X=x)\), une probabilité conditionnelle interprétable pour une population et un horizon définis. Un score non calibré ne peut pas être comparé directement à un seuil probabiliste. Même une calibration satisfaisante à l'échelle globale ne garantit pas que les probabilités soient bien estimées pour chaque profil : il faut vérifier l'adéquation au contexte où la décision sera prise.
 
 ## Le calcul ne suffit pas à décrire une organisation réelle
 
