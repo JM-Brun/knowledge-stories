@@ -1,5 +1,6 @@
 ---
 title: "Une bonne prédiction conduit-elle à une bonne décision ?"
+draft: true
 subtitle: "Jour 24 · Quand le coût d'une erreur compte davantage que sa fréquence"
 description: "Pourquoi un seuil de probabilité de 50 % n'est pas universel : dériver une règle de décision à partir des coûts attendus, puis en comprendre les limites."
 ---
@@ -126,7 +127,7 @@ Mais dès que les conséquences des erreurs diffèrent, ce seuil peut devenir in
 
 Le seuil de 0,5 n'est donc pas inscrit dans la probabilité elle-même. Il découle d'une convention de décision particulière, avec des coûts symétriques.
 
-Une autre précaution est indispensable : un score de modèle n'est pas automatiquement une probabilité. La formule précédente utilise \(p=P(E=1\mid X=x)\), une probabilité conditionnelle interprétable. Si le modèle produit un score non calibré, le comparer directement à un seuil probabiliste n'a pas la même justification.
+Une autre précaution est indispensable : un score de modèle n'est pas automatiquement une probabilité. La formule précédente utilise \(p=P(E=1\mid X=x)\), une probabilité conditionnelle interprétable pour une population et un horizon définis. Un score non calibré ne peut pas être comparé directement à un seuil probabiliste. Même une calibration satisfaisante à l'échelle globale ne garantit pas que les probabilités soient bien estimées pour chaque profil : il faut vérifier l'adéquation au contexte où la décision sera prise.
 
 ## Le calcul ne suffit pas à décrire une organisation réelle
 
@@ -158,4 +159,4 @@ Une bonne prédiction ne conduit pas automatiquement à une bonne décision. Ell
 
 ## Référence
 
-Charles Elkan (2001), [“The Foundations of Cost-Sensitive Learning”](https://ijcai.org/proceedings/2001/133), *Proceedings of IJCAI-01*, p. 973–977. Voir notamment §1 et équation (1) pour le coût conditionnel attendu, §1.1–1.3 et équation (2) pour les coûts et le seuil, puis §2 pour la distinction entre apprentissage des probabilités et décision sensible aux coûts.
+Charles Elkan (2001), [“The Foundations of Cost-Sensitive Learning”](https://ijcai.org/proceedings/2001/133), *Proceedings of IJCAI-01*, p. 973–977. La section §1 et l'équation (1) formalisent le choix qui minimise le coût conditionnel attendu ; §1.1–1.2 traite de la cohérence de la matrice de coûts ; §1.3 dérive le seuil optimal associé à cette matrice ; §2 distingue l'apprentissage des probabilités de leur utilisation pour décider. Le seuil de maintenance \(p^*=c_I/c_F\) présenté ici est une dérivation particulière à partir des hypothèses explicites du scénario, et non une formule recopiée de l'article.

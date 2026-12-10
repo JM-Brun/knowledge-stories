@@ -23,6 +23,6 @@
 <li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-21.md">Peut-on simplifier des données sans perdre leur structure ?</a> — Squelette éditorial à développer.</li>
 <li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-22.md">Peut-on découvrir des groupes sans connaître les réponses ?</a> — Squelette éditorial à développer.</li>
 <li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-23.md">Pourquoi prévoir une série temporelle n&#39;est pas prédire des lignes au hasard ?</a> — Squelette éditorial à développer.</li>
-<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-24.md">Une bonne prédiction conduit-elle à une bonne décision ?</a> — Squelette éditorial à développer.</li>
+<li><a href="https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-24.md">Une bonne prédiction conduit-elle à une bonne décision ?</a> — Premier jet de l’article rédigé ; revue éditoriale, rendu et accessibilité à valider.</li>
 </ol>
 </div>
