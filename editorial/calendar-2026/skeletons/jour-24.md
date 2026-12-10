@@ -106,20 +106,15 @@ Aucun résultat empirique n'est annoncé : il s'agit d'une démonstration déter
 
 **Piège central à désamorcer :** Le seuil 0,5 n'est pas universel ; minimiser une erreur statistique ne minimise pas nécessairement le coût réel. Les coûts et probabilités doivent être suffisamment fiables.
 
-**Question éditoriale à résoudre avant rédaction :**
-1. Comment les ressources de référence expliquent-elles généralement le sujet ?
-2. Quelle hypothèse implicite, confusion, limite ou conséquence reste peu visible ?
-3. Qu'apporte précisément cette enquête au lecteur ?
-4. Quel exemple ou dispositif lui permet de découvrir cet apport ?
-5. Quelle question de transfert permet de vérifier qu'il l'a compris ?
+**Contribution pédagogique retenue :** rendre visible la séparation entre trois opérations souvent confondues dans un système prédictif : estimer un risque, traduire ce risque en coût attendu pour chaque action, puis choisir l'action qui minimise ce coût. Le seuil de 0,5 n'est pas une propriété de la probabilité : il correspond à un cas particulier de coûts symétriques. Le seuil dérivé n'est pas non plus une vérité universelle : il dépend du modèle probabiliste, de la population cible, de l'horizon et de la matrice de coûts.
 
-L'apport peut être une reconstruction pédagogique, une démonstration, un contre-exemple ou une connexion rigoureuse. Ne pas fabriquer une originalité scientifique.
+L'article doit faire découvrir cette séparation par le calcul, pas par une simple affirmation. Le cas stylisé de maintenance donne un seuil simple ; le second jeu de coûts montre qu'une même probabilité peut conduire à une décision différente. La discussion finale doit ensuite indiquer ce que le modèle simplifie : efficacité parfaite de l'intervention, coûts fixes, deux actions seulement et absence de contrainte de capacité. Cette contribution est une reconstruction pédagogique de résultats établis, pas une nouveauté scientifique.
 
 ## 6. Transfert vers la pratique
 
-Allocation de ressources, maintenance, dépistage, fraude et politiques publiques.
+Le transfert principal reste la maintenance préventive, mais la conclusion devra montrer pourquoi la règle individuelle ne suffit plus dès qu'une organisation dispose d'une capacité limitée. Si dix équipements dépassent leur seuil mais que deux interventions seulement sont possibles, il faut comparer les réductions de coût attendues (ou les bénéfices nets) et tenir compte des contraintes de ressources. Ce problème d'allocation est signalé comme une extension, sans prétendre le résoudre avec le seuil binaire de l'article.
 
-Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
+Le dépistage et la détection de fraude peuvent être cités en une phrase comme domaines où les coûts des faux positifs et faux négatifs diffèrent ; ils ne feront pas l'objet d'exemples supplémentaires, afin de préserver la cohérence du récit.
 
 ## 7. Atelier séparé — vérification des acquis
 
