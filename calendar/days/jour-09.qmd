@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Que demande-t-on à un modèle quand on choisit sa perte ?"
 subtitle: "Jour 9 · Moyenne, médiane, quantile et décision"
 description: "Une même série de demandes conduit à trois prévisions optimales différentes. Le choix de la perte détermine ce que le modèle apprend à viser."
