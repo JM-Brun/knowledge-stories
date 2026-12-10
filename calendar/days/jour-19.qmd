@@ -1,0 +1,162 @@
+---
+draft: true
+title: "Un gain de 0,3 point est-il réel ?"
+subtitle: "Jour 19 · L'incertitude d'une comparaison appariée"
+description: "Estimer l'incertitude d'une différence entre deux modèles évalués sur les mêmes unités, sans confondre intervalle, importance pratique et variabilité d'entraînement."
+---
+
+> **Environ 10 à 15 minutes** — Deux modèles sont évalués sur les mêmes cas. Le premier obtient 85,0 % d'accuracy, le second 84,7 %. Le gain observé est de 0,3 point de pourcentage. Est-ce un progrès, une fluctuation de l'échantillon ou un écart trop faible pour changer une décision ?
+>
+> **Prérequis** — Évaluation sur un jeu de test indépendant (J15), prévention des fuites (J16) et lecture des métriques de classification (J17).
+>
+> **À la fin** — Vous saurez formuler une différence à estimer, préserver l'appariement dans un bootstrap, interpréter un intervalle d'incertitude et distinguer significativité statistique, variabilité d'entraînement et importance pratique.
+
+## Le chiffre observé n'est pas encore une conclusion
+
+Une équipe compare deux modèles sur les mêmes observations. Le modèle A atteint 85,0 % d'accuracy ; le modèle B, 84,7 %. La différence est de 0,3 point de pourcentage, soit \(0,003\) lorsque l'accuracy est exprimée entre 0 et 1.
+
+Le calcul est exact sur cet échantillon. Mais la question de l'équipe porte sur la population que ces observations représentent. Si l'échantillon avait été différent, la différence aurait-elle été semblable ? Aurait-elle pu être nulle ou inversée ?
+
+Une comparaison ne consiste donc pas seulement à soustraire deux scores. Il faut préciser la quantité visée, puis mesurer l'incertitude associée à son estimation.
+
+## Définir la différence que l'on cherche à estimer
+
+Notons \(M(A)\) la métrique du modèle A et \(M(B)\) celle du modèle B. La quantité comparée est :
+
+\[
+\Delta = M(A)-M(B).
+\]
+
+Un \(\Delta\) positif favorise A si une valeur plus élevée de la métrique est préférable ; pour une perte à minimiser, le sens doit être adapté. Cette convention doit être fixée avant d'interpréter le signe.
+
+Il faut aussi préciser l'estimand : parle-t-on de la différence entre deux modèles déjà entraînés sur une population de test, de la différence moyenne entre deux procédures d'apprentissage qui seraient réentraînées sur de nouveaux échantillons, ou de la performance d'une procédure de sélection ? Ces questions ne sont pas équivalentes.
+
+Dans la suite, on traite d'abord le cas le plus circonscrit : deux modèles figés, évalués sur un test indépendant, dont les observations représentent la population cible.
+
+## Pourquoi la comparaison est appariée
+
+Les deux modèles ont prédit les mêmes unités. Pour chaque observation, on peut comparer leurs résultats sur un cas identique. Les erreurs des modèles peuvent donc être corrélées : ils réussissent souvent les mêmes cas et échouent parfois ensemble.
+
+Cette information est utile. Pour une métrique additive comme l'accuracy, on peut définir, pour chaque observation \(i\) :
+
+\[
+d_i = I(A_i\ \text{correct})-I(B_i\ \text{correct}),
+\]
+
+où \(d_i\) vaut \(+1\) si A réussit seul, \(-1\) si B réussit seul, et \(0\) si les deux modèles ont le même résultat de classification sur cette observation.
+
+La différence d'accuracy est alors la moyenne des \(d_i\). Pour d'autres métriques, comme l'AUC, il n'existe pas nécessairement une contribution indépendante par observation : il faut recalculer la métrique complète sur chaque échantillon rééchantillonné. Le principe d'appariement reste le même : A et B sont évalués sur les mêmes unités tirées.
+
+Rééchantillonner séparément les prédictions de A et de B détruirait cette correspondance et traiterait à tort les deux séries comme indépendantes.
+
+## Construire un intervalle par bootstrap apparié
+
+Le bootstrap approche la variabilité d'une statistique en rééchantillonnant les unités observées avec remise. Pour une différence appariée :
+
+1. tirer avec remise un échantillon d'unités de même taille que le test ;
+2. utiliser exactement les mêmes indices pour les prédictions de A et de B ;
+3. recalculer \(M(A)\), \(M(B)\), puis \(\Delta\) sur cet échantillon ;
+4. répéter l'opération un grand nombre de fois ;
+5. examiner la distribution des différences obtenues.
+
+Un intervalle percentile à 95 % est construit à partir des quantiles 2,5 % et 97,5 % de cette distribution bootstrap. Il décrit l'incertitude de la différence estimée sous les hypothèses du rééchantillonnage.
+
+L'unité tirée doit être indépendante et correspondre à la population cible. Si plusieurs lignes appartiennent à un même patient, client ou site, il faut envisager un rééchantillonnage par groupe. Pour des observations temporelles dépendantes, des blocs peuvent être nécessaires. Tirer des lignes indépendamment ne rend pas indépendantes des mesures qui ne le sont pas.
+
+## Un exemple construit : +0,3 point, mais une incertitude plus large
+
+Construisons un test de 1 000 observations. Les deux modèles sont évalués sur exactement les mêmes cas :
+
+| Résultat sur un cas | Nombre |
+|---|---:|
+| A et B sont tous deux corrects | 810 |
+| A est correct, B est incorrect | 40 |
+| A est incorrect, B est correct | 37 |
+| A et B sont tous deux incorrects | 113 |
+| **Total** | **1 000** |
+
+Le modèle A réussit \(810+40=850\) cas, soit 85,0 %. Le modèle B en réussit \(810+37=847\), soit 84,7 %. La différence observée est donc :
+
+\[
+\widehat{\Delta} = \frac{40-37}{1000}=0,003=0,3\ \text{point de pourcentage}.
+\]
+
+Le bootstrap porte sur les différences appariées \(d_i\) : 40 valent \(+1\), 37 valent \(-1\), et 923 valent \(0\). Avec 20 000 réplications, un générateur pseudo-aléatoire NumPy initialisé avec la graine 20261210 et un intervalle percentile à 95 %, on obtient, pour cet exemple construit, un intervalle d'environ :
+
+\[
+[-0,014\,;\ 0,020],
+\]
+
+soit de −1,4 à +2,0 points de pourcentage.
+
+L'intervalle contient zéro. L'échantillon ne permet donc pas de conclure, avec cette procédure, que la différence dans la population est positive. Il ne prouve pas non plus que les modèles sont équivalents : des différences négatives ou positives restent compatibles avec les données et le protocole.
+
+Le code suivant reproduit le calcul à partir des différences par observation :
+
+```python
+import numpy as np
+
+d = np.array([1] * 40 + [-1] * 37 + [0] * 923)
+rng = np.random.default_rng(20261210)
+
+boot = []
+for _ in range(20_000):
+    idx = rng.integers(0, len(d), size=len(d))
+    boot.append(d[idx].mean())
+
+np.quantile(boot, [0.025, 0.975])
+```
+
+Les nombres sont volontairement construits pour isoler le raisonnement. Ils ne décrivent pas une expérience réelle ni une performance attendue. L'intervalle est conditionnel aux deux modèles figés et à la distribution empirique de ces 1 000 unités.
+
+## Pourquoi ne pas comparer deux intervalles séparés ?
+
+On pourrait calculer un intervalle pour A et un autre pour B, puis regarder s'ils se chevauchent. Ce n'est pas la question statistique pertinente.
+
+L'objet est l'incertitude sur \(\Delta\), pas deux incertitudes marginales examinées séparément. Comme les modèles ont été évalués sur les mêmes unités, la covariance entre leurs résultats intervient dans la variance de la différence. Le bootstrap apparié conserve cette covariance en tirant les mêmes unités pour les deux modèles.
+
+Un chevauchement visuel de deux intervalles ne constitue donc pas un test de la différence. Il faut estimer directement cette différence selon un protocole adapté.
+
+## Significativité statistique et importance pratique
+
+Un intervalle qui exclut zéro ne prouve pas que le gain est utile. Une amélioration statistiquement détectable peut être trop faible pour modifier une décision, compenser un coût de déploiement ou justifier une complexité supplémentaire.
+
+Inversement, un intervalle qui contient zéro ne démontre pas l'absence d'effet. Il indique que les données et la méthode ne permettent pas de distinguer suffisamment la différence de zéro. Pour conclure à l'équivalence, il faut définir à l'avance une marge d'équivalence et utiliser une procédure adaptée ; l'absence de significativité ne suffit pas.
+
+Le seuil d'amélioration minimale jugée utile doit être fixé avant de consulter les résultats. Il dépend des coûts d'erreur, des contraintes de ressources, de la latence, de la maintenance et des conséquences pour les utilisateurs. Un gain de 0,3 point peut être important dans un contexte et négligeable dans un autre.
+
+Une p-value n'est pas la probabilité que A soit meilleur que B. Elle quantifie, sous une hypothèse nulle et un modèle statistique, la compatibilité des données avec une statistique au moins aussi extrême. Elle ne remplace ni l'intervalle, ni la taille d'effet, ni le jugement pratique.
+
+## Ce que le bootstrap des prédictions ne mesure pas
+
+L'intervalle construit plus haut porte sur deux modèles déjà entraînés et leurs prédictions observées. Il mesure une incertitude liée aux unités du test, conditionnellement à ces modèles.
+
+Il ne mesure pas automatiquement :
+- la variabilité liée au choix des données d'entraînement ;
+- la sensibilité aux graines ou aux hyperparamètres ;
+- la variabilité de la procédure qui sélectionne un modèle parmi de nombreuses configurations ;
+- un changement de population ou de régime après le test.
+
+Pour estimer la performance d'une procédure d'apprentissage, il faut tenir compte de la variabilité des échantillons d'entraînement et réexécuter les étapes pertinentes dans un protocole externe. Nadeau et Bengio (2003) montrent pourquoi l'incertitude des comparaisons par validation croisée ne peut pas être estimée en traitant naïvement les scores de folds comme des observations indépendantes : les jeux d'entraînement se recouvrent et contribuent à la dépendance des estimations.
+
+De même, si le test a servi à choisir le modèle gagnant, un bootstrap appliqué ensuite aux prédictions de ce gagnant ne supprime pas le biais de sélection. Il faut une évaluation indépendante de la procédure de sélection, par exemple une validation croisée imbriquée conçue selon la population et les dépendances pertinentes.
+
+## À retenir
+
+Un écart observé entre deux modèles n'est pas encore une preuve de supériorité. Il faut définir la différence visée, respecter l'appariement des unités et construire l'incertitude sur cette différence elle-même.
+
+Le bootstrap apparié rééchantillonne les mêmes unités pour les deux modèles. Il doit respecter l'unité indépendante et le plan de collecte. Un intervalle conditionnel sur deux modèles figés ne décrit pas la variabilité de leur réentraînement ni le biais d'une sélection effectuée sur le même test.
+
+Enfin, significativité statistique et importance pratique répondent à des questions distinctes. Un gain de 0,3 point ne devient une amélioration utile que relativement à un objectif, une incertitude et des conséquences définis avant l'analyse.
+
+## Références et traçabilité
+
+- Efron, B. & Tibshirani, R. J. (1993). [*An Introduction to the Bootstrap*](https://doi.org/10.1007/978-1-4899-4541-9), Monographs on Statistics and Applied Probability 57, Chapman & Hall. L'extrait consulté couvre les chapitres 1–2 ; le livre complet n'est pas archivé.
+- Nadeau, C. & Bengio, Y. (2003). [*Inference for the Generalization Error*](https://doi.org/10.1023/A:1024068626366), *Machine Learning*, 52, 239–281. Référence sur la variance des estimations de validation croisée et la variabilité des jeux d'entraînement.
+- Dror, R. et al. (2018). [*The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing*](https://aclanthology.org/P18-1128/), ACL 2018. Guide de choix des tests selon les tâches et métriques ; son domaine NLP ne remplace pas la justification propre à chaque expérience.
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="jour-18.html">← Jour 18 · Quand 80 % veut-il vraiment dire 80 % ?</a>
+<a href="../index.html">Le calendrier complet</a>
+<a href="jour-20.html">Jour 20 · Expérimenter sans se tromper →</a>
+</nav>

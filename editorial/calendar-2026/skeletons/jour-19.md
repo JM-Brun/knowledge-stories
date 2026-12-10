@@ -114,15 +114,10 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources à vérifier
 
-### État documentaire vérifié — 10 décembre 2026
+### État documentaire — 10 décembre 2026
 
-La PR Wiki Knowledge [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593) est fusionnée dans `main`. Les fichiers qui en proviennent ne sont toutefois pas tous au même niveau de maturité :
+Les sources Efron & Tibshirani (1993) et Nadeau & Bengio (2003) ont été vérifiées à partir des références bibliographiques et des textes accessibles (extrait des chapitres 1–2 pour Efron & Tibshirani ; texte intégral et §§1–5 pour Nadeau & Bengio). Les fiches canoniques, l'ajout de métadonnées d'identité dans les notes brutes et le rattachement au concept `statistical-inference-and-uncertainty` sont proposés dans [Wiki Knowledge PR #612](https://github.com/JM-Brun/wiki-knowledge/pull/612). La PR #611 couvre les sources J17 et J18. Les jobs privés de #612 échouent avant le démarrage du runner, sans étapes ni logs exploitables : la parité du registre et `wk-validate` ne sont donc pas confirmés. Les deux fiches sources restent au statut draft ; ne pas présenter l'ingestion comme validée avant résolution de ce contrôle.
 
-- **Dietterich (1998)** : fiche source `src-dietterich-statistical-tests-classifier-comparison` déjà présente dans `wiki/sources/dietterich-1998-statistical-tests.md`, statut `draft`. Elle contient des localisateurs vérifiés (§§1–8, pp. 2–22) et des limites explicites : classification, taux d'erreur et hypothèses propres aux protocoles étudiés. Elle soutient la critique des tests naïfs sur folds qui se recouvrent, mais ne justifie pas à elle seule un bootstrap de différence d'AUC ou de log-loss.
-- **Dror et al. (2018)** : fiche `src-dror-statistical-significance-nlp`, statut `active`, déjà reliée au concept canonique. C'est un guide de choix des tests en NLP, pas une recette universelle.
-- **Efron & Tibshirani (1993)** : note bibliographique et méthodologique brute dans `raw/papers/efron-tibshirani-bootstrap-1993.md`. Elle donne le fondement général du bootstrap et rappelle que le schéma de rééchantillonnage doit respecter l'estimand et la dépendance. Pas de fiche source canonique ni de localisateurs de chapitre/pages vérifiés à ce stade.
-- **Nadeau & Bengio (2003)** : note brute dans `raw/papers/nadeau-bengio-2003-generalization-error.md`. Elle documente la distinction entre variabilité des échantillons de test et variabilité des échantillons d'entraînement sous rééchantillonnage/CV. Pas encore de fiche source canonique ni de localisateurs précis vérifiés.
-- **Demšar (2006)** : référence non retrouvée parmi les notes brutes de la PR #593. Son objet — comparer des classifieurs sur plusieurs jeux de données — est distinct de la comparaison appariée de deux modèles sur un unique test. Elle est donc retirée des références mobilisées pour cet article ; elle ne doit pas servir de caution méthodologique à l'exemple central.
 
 ### Références et rôle dans l'article
 
@@ -149,11 +144,16 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 
 ## 11. Critères de passage à l'article
 
-- [ ] L'angle narratif est concret et ne masque pas la question scientifique.
-- [ ] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués.
-- [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
-- [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
-- [ ] Le transfert change effectivement une pratique ou une interprétation.
-- [ ] L'atelier séparé, s'il est créé, teste l'objectif annoncé sans interrompre l'article.
-- [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
-- [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
+- [x] L'angle narratif est concret et ne masque pas la question scientifique.
+- [x] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués.
+- [x] Les calculs, exemples et affirmations quantitatives sont vérifiés par reproduction indépendante.
+- [x] Le piège conceptuel est désamorcé : appariement, intervalles séparés, significativité et utilité pratique sont distingués.
+- [x] Le transfert change effectivement la pratique d'une comparaison de modèles.
+- [x] Aucun exercice n'est ajouté à l'article ; l'atelier reste séparé.
+- [ ] La durée est comprise entre 7 et 20 minutes sur le rendu final, sans remplissage.
+- [ ] Le contenu rendu est autonome, accessible et sans dépendance à un dépôt privé.
+
+
+## 12. Première rédaction
+
+Le brouillon canonique est proposé dans [PR #536](https://github.com/JM-Brun/knowledge-stories/pull/536). L'exemple construit contient 1 000 unités, 40 cas gagnés par A seul et 37 par B seul, soit +0,3 point d'accuracy pour A. Un bootstrap apparié de 20 000 réplications (graine 20261210, NumPy 2.3.5) donne un intervalle percentile à 95 % d'environ [−1,4 ; +2,0] points. L'intervalle inclut zéro ; l'exemple reste conditionnel aux modèles figés et n'est pas une expérience réelle. Le brouillon conserve `draft: true` et le manifeste `outline`.
