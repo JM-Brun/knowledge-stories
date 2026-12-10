@@ -66,7 +66,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 - seuil par défaut 0,5 vs seuil dérivé des coûts ;
 - règle optimale sous un modèle et des coûts donnés vs décision optimale dans un système réel avec contraintes.
 
-La source primaire retenue est Elkan (2001), dont la note de lecture et la fiche source sont proposées dans Wiki Knowledge PR #602. Cette PR n'est pas fusionnée : la source ne doit pas encore être décrite comme intégrée au registre.
+La source primaire retenue est Elkan (2001). Sa note de lecture et sa fiche `src-elkan-foundations-cost-sensitive-learning-2001` ont été intégrées dans `main` de Wiki Knowledge par la PR [#602](https://github.com/JM-Brun/wiki-knowledge/pull/602). **Intégration documentaire ne signifie pas validation canonique :** la fiche source conserve le lifecycle `draft` et ne doit pas être présentée comme une source pleinement validée.
 
 ## 4. Expérience, démonstration ou preuve
 
@@ -135,7 +135,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 **Source primaire retenue :** Charles Elkan (2001), [*The Foundations of Cost-Sensitive Learning*](https://ijcai.org/proceedings/2001/133), *Proceedings of IJCAI-01*, pp. 973–977. Le texte auteur consultable localise : §1, Eq. (1), coût conditionnel attendu ; §1.1–1.2, cohérence de la matrice et choix du référentiel des coûts ; §1.3, Eq. (2), seuil optimal ; §2, séparation entre apprentissage des probabilités et application de la décision sensible aux coûts. L'auteur souligne que les coûts ne sont pas nécessairement monétaires.
 
-La note de lecture et la fiche source `src-elkan-foundations-cost-sensitive-learning-2001` sont proposées dans Wiki Knowledge PR #602, statut `draft` ; elles ne sont pas encore dans `main`. Berger n'est pas conservé comme source centrale : le périmètre retenu est la décision binaire à coûts asymétriques, pas la théorie générale de la décision bayésienne.
+La note de lecture et la fiche source `src-elkan-foundations-cost-sensitive-learning-2001` sont intégrées dans `main` de Wiki Knowledge depuis la fusion de la PR [#602](https://github.com/JM-Brun/wiki-knowledge/pull/602). La fiche conserve le statut documentaire `draft` : la fusion établit sa présence dans le dépôt, pas sa validation sémantique ou sa promotion canonique. Berger n'est pas conservé comme source centrale : le périmètre retenu est la décision binaire à coûts asymétriques, pas la théorie générale de la décision bayésienne.
 
 Pour chaque claim, associer la source et le localisateur précis. Distinguer la dérivation générale de l'exemple numérique construit. Ne pas présenter les coûts choisis comme des données observées ni publier de lien vers un espace privé.
 
