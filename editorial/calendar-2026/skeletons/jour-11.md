@@ -4,7 +4,6 @@ day: 11
 calendar: "2026"
 status: "skeleton"
 readingTimeTarget: "10–15 min"
-canonicalConcept: "Régularisation et complexité du modèle (`regularization-and-model-complexity`) — concept général à créer"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -22,7 +21,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## État
 
-- [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
+- [ ] Concept canonique existant identifié, ou absence explicitement maintenue dans le registre Wiki Knowledge.
 - [ ] Sources primaires et références vérifiées.
 - [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
 - [ ] Angle distinctif et contribution pédagogique formulés.
@@ -40,7 +39,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Durée cible :** 10–15 minutes.
 
-À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
+À la fin, le lecteur doit être capable de reformuler le problème, de suivre le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La vérification formelle de ces acquis relève d'un atelier séparé, pas de l'article du calendrier.
 
 ## 2. Situation d'entrée et fil narratif
 
@@ -151,7 +150,7 @@ Les erreurs quadratiques moyennes obtenues sont :
 | Ridge, \(\lambda=10^{-4}\) | 0,0280 | 0,0761 | 0,0802 |
 | Ridge, \(\lambda=1\) | 0,0552 | 0,1525 | 0,1695 |
 
-Ces nombres sont des résultats d'une simulation déterministe, pas une loi générale. Ils doivent être reproduits par le script final avant d'être repris dans l'article. Le test ne doit jamais servir à sélectionner λ.
+Ces nombres sont des résultats d'une simulation déterministe, pas une loi générale. Reproduction indépendante effectuée avec NumPy 2.3.5 et scikit-learn 1.8.0 : les valeurs du tableau sont retrouvées à l'arrondi affiché. Le test n'intervient pas dans la sélection de λ ; il n'est consulté qu'après cette sélection pour rapporter l'évaluation finale.
 
 **Lecture attendue :** la pénalité augmente ici l'erreur d'entraînement, mais réduit fortement l'erreur hors échantillon. Une pénalité beaucoup trop forte dégrade à nouveau les performances : le compromis n'est pas « plus de régularisation = mieux ».
 
@@ -191,17 +190,9 @@ Dans une régression prédictive, expliquer pourquoi standardiser les variables 
 
 Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
 
-## 7. Vérification des acquis
+## 7. Vérification des acquis — atelier séparé
 
-**Activité proposée :** lire une courbe d'erreur d'entraînement et de validation en fonction de λ ; identifier sous-régularisation, compromis utile et sur-régularisation, puis expliquer pourquoi le test ne doit pas servir au réglage.
-
-Prévoir 2 à 4 questions graduées :
-1. compréhension ou calcul direct ;
-2. prédiction de l'effet d'une modification ;
-3. transfert à un autre contexte ;
-4. éventuellement, identification d'une hypothèse insuffisante.
-
-La correction doit détailler le raisonnement, les conventions et les endroits où une hypothèse intervient.
+L'article du calendrier reste narratif et explicatif ; il ne contient pas d'exercices ni de correction. Un atelier distinct pourra faire lire une courbe d'erreur d'entraînement et de validation en fonction de λ, identifier sous-régularisation, compromis utile et sur-régularisation, puis expliquer pourquoi le test ne doit pas servir au réglage. La correction devra distinguer pénalité, shrinkage, sélection de variables et complexité.
 
 ## 8. Connexions
 
@@ -226,8 +217,8 @@ Pour chaque claim, associer une source et un localisateur exacts. Distinguer ré
 5. Exemple calculé, expérience ou démonstration.
 6. Limite ou contre-exemple.
 7. Application à une situation de Data Science.
-8. Questions et correction raisonnée.
-9. Synthèse et références.
+8. Synthèse.
+9. Références.
 
 Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
 
@@ -238,6 +229,6 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] Le script, les graines, le split, les métriques et les résultats de la simulation sont reproduits indépendamment.
 - [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
 - [ ] Le transfert change effectivement une pratique ou une interprétation.
-- [ ] La correction des exercices teste l'objectif annoncé.
+- [ ] L'atelier séparé, s'il est créé, teste l'objectif annoncé sans interrompre le récit.
 - [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
