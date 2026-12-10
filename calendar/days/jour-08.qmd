@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Sept piles sur dix : est-ce assez pour conclure ?"
 subtitle: "Jour 8 · Vraisemblance, estimation et évidence statistique"
 description: "Pourquoi 7 piles sur 10 et 70 sur 100 donnent la même estimation, mais pas les mêmes éléments contre l'hypothèse d'une pièce équilibrée."
