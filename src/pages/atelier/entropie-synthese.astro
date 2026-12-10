@@ -43,7 +43,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <span class="layer">01 · Dénombrement</span>
           <h3>Micro-états, macro-états et multiplicité</h3>
           <p>Un macro-état regroupe plusieurs micro-états compatibles. Leur nombre Ω mesure la multiplicité. Dans le cadre équiprobable approprié, l’entropie de Boltzmann est la mesure logarithmique de cette multiplicité.</p>
-          <div class="formula">S = k<sub>B</sub> ln Ω</div>
+          <div class="formula">S<sub>B</sub> = k<sub>B</sub> ln Ω</div>
           <p class="connection"><strong>Relation clé</strong> Le logarithme transforme le produit des multiplicités de systèmes indépendants en somme des entropies.</p>
           <a href="/knowledge-stories/atelier/entropie/#step-configurations-entropie-boltzmann">Fiche — Configurations et Boltzmann ↗</a>
         </article>
@@ -52,15 +52,15 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <h3>Surprise et entropie de Shannon</h3>
           <p>Pour une variable aléatoire discrète, la surprise d’une issue dépend de sa probabilité. L’entropie est l’espérance de cette surprise ; elle dépend donc de la distribution, pas seulement du nombre d’issues.</p>
           <div class="formula">H(X) = −Σ<sub>i</sub> p<sub>i</sub> log p<sub>i</sub></div>
-          <p class="connection"><strong>Relation clé</strong> Une distribution uniforme sur Ω issues donne H = log Ω. Avec le facteur k<sub>B</sub>, on retrouve la forme de Boltzmann dans le cas équiprobable.</p>
+          <p class="connection"><strong>Relation clé</strong> Une distribution uniforme sur Ω issues donne H = log₂ Ω en bits (ln Ω en nats). Multipliée par k<sub>B</sub> en nats, elle donne S<sub>B</sub> = k<sub>B</sub> ln Ω dans le cas équiprobable.</p>
           <a href="/knowledge-stories/atelier/entropie/#step-incertitude-entropie-shannon">Fiche — Shannon ↗</a>
         </article>
         <article class="map-card">
           <span class="layer">03 · Physique statistique</span>
           <h3>Distribution de Gibbs et température</h3>
           <p>Lorsque les états physiques ne sont pas équiprobables, l’entropie statistique s’écrit à partir de leurs probabilités. Dans l’ensemble canonique, la température fixe les poids relatifs des états d’énergie différente.</p>
-          <div class="formula">S = −k<sub>B</sub> Σ<sub>i</sub> p<sub>i</sub> ln p<sub>i</sub></div>
-          <p class="connection"><strong>Relation clé</strong> p<sub>i</sub> = exp(−E<sub>i</sub>/(k<sub>B</sub>T))/Z, avec Z la fonction de partition. À l’équilibre, 1/T = (∂S/∂U)<sub>V,N</sub>.</p>
+          <div class="formula">S<sub>G</sub>[p] = −k<sub>B</sub> Σ<sub>i</sub> p<sub>i</sub> ln p<sub>i</sub></div>
+          <p class="connection"><strong>Relation clé</strong> p<sub>i</sub> = exp(−E<sub>i</sub>/(k<sub>B</sub>T))/Z, avec Z la fonction de partition. À l’équilibre, 1/T = (∂S/∂U)<sub>V,N</sub>. La lecture thermodynamique de S<sub>G</sub>[p] est notée S<sub>th</sub> (J/K).</p>
           <a href="/knowledge-stories/atelier/entropie/#step-probabilites-temperature-entropie-gibbs">Fiche — Gibbs et température ↗</a>
         </article>
         <article class="map-card">
@@ -102,7 +102,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         </article>
         <article>
           <h3>Entropie ↔ changement d’échelle</h3>
-          <p>La description macroscopique regroupe des configurations microscopiques. Les identités d’entropie conditionnelle et d’information mutuelle précisent ce qui est conservé ou perdu lorsqu’on change de variables ou de niveau d’observation. Pour un état fin W = (X,Y) et la projection déterministe W → Y, l’identité H(W) = H(Y) + H(W|Y) sépare l’information conservée de l’incertitude résiduelle sur la description fine. Cette perte est descriptive ; elle n’est pas en elle-même une dissipation physique.</p>
+          <p>La description macroscopique regroupe des configurations microscopiques. Les identités d’entropie conditionnelle et d’information mutuelle précisent ce qui est conservé ou perdu lorsqu’on change de variables ou de niveau d’observation. Pour un état fin W = (X,Y) et la projection déterministe W → Y, l’identité H(W) = H(Y) + H(W|Y) décompose l’entropie de l’état fin en une part décrite par Y et une incertitude conditionnelle moyenne résiduelle. Cette perte est descriptive ; elle n’est pas en elle-même une dissipation physique.</p>
         </article>
         <article>
           <h3>Température physique ↔ température de sampling</h3>

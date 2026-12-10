@@ -115,9 +115,11 @@ export const entropySeries = {
       ],
       relations: [
         ["Multiplicité", "Pour quatre objets distinguables répartis entre deux compartiments, Ω(k) = C(4,k) = (1, 4, 6, 4, 1)."],
+        ["Du comptage à la probabilité", "La probabilité d’un événement A s’obtient en sommant les probabilités des micro-états compatibles : P(A) = Σ_{mᵢ∈A} pᵢ ; sous équiprobabilité de N micro-états, elle se réduit à P(A) = Ω(A)/N."],
         ["Probabilité du macro-état", "Si les 16 micro-états sont équiprobables, P(k) = Ω(k)/16 = (1/16, 1/4, 3/8, 1/4, 1/16)."],
         ["Entropie de Boltzmann", "S = k_B ln Ω, sous l’hypothèse d’équiprobabilité des micro-états accessibles."],
-        ["Composition", "Si Ω_AB = Ω_A Ω_B pour deux systèmes indépendants, alors S_AB = S_A + S_B sous les mêmes hypothèses."]
+        ["Composition", "Si Ω_AB = Ω_A Ω_B pour deux systèmes indépendants, alors S_AB = S_A + S_B sous les mêmes hypothèses."],
+        ["Pourquoi le logarithme", "Exiger que la mesure s’additionne pour des compositions indépendantes (f(xy) = f(x) + f(y)) conduit, sous une hypothèse de régularité, à la famille logarithmique ; sans cette hypothèse, l’unicité n’est pas garantie."]
       ],
       example:
         "Quatre objets distinguables peuvent chacun se trouver dans l’un de deux compartiments : il existe 2⁴ = 16 micro-états. Le macro-état « k objets dans A » a pour multiplicité Ω(k) = C(4,k), soit 1, 4, 6, 4 et 1. Sous équiprobabilité des 16 micro-états, les probabilités des cinq macro-états sont 1/16, 1/4, 3/8, 1/4 et 1/16.",
@@ -125,6 +127,7 @@ export const entropySeries = {
         "Un macro-état n’est pas un micro-état.",
         "La multiplicité n’est pas une probabilité ; l’équiprobabilité est l’hypothèse qui relie les deux.",
         "Le comptage dépend des objets distinguables, des contraintes et de la définition des états accessibles.",
+        "La multiplicité dépend du partitionnement retenu pour définir le macro-état : regrouper autrement les micro-états change Ω ; ce choix de description prépare la fiche sur l’agrégation.",
         "Une multiplicité élevée ne signifie pas simplement un désordre visuel plus grand."
       ],
       takeaways: [
@@ -146,18 +149,22 @@ export const entropySeries = {
       idea:
         "La surprise d’une issue dépend de sa probabilité ; l’entropie de Shannon est l’espérance de cette surprise sous la distribution considérée.",
       notions: [
-        ["Surprise", "Quantité d’information associée à une issue de probabilité p : elle augmente lorsque p diminue."],
+        ["Surprise", "Quantité d’information associée à une issue de probabilité p : I(x) = −log₂ p(x) augmente lorsque p diminue, car log p croît avec p."],
         ["Entropie de Shannon", "Espérance de la surprise pour une variable aléatoire discrète."],
         ["Bit et nat", "Unités dépendant de la base du logarithme : base 2 pour les bits, base e pour les nats."]
       ],
       relations: [
         ["Surprise", "I(x) = −log₂ p(x), en bits."],
         ["Entropie", "H(X) = −Σₓ p(x) log₂ p(x), en bits."],
-        ["Maximum uniforme", "D_KL(p || u) = log₂ n − H(X) ≥ 0 ; sur un support fini de taille n, l’égalité H(X) = log₂ n vaut pour la loi uniforme u."],
-        ["Variable déterministe", "Si une issue a probabilité 1, alors H(X) = 0."]
+        ["Pourquoi le logarithme", "Pour des événements indépendants, p(x,y) = p(x)·p(y) et I(x,y) = I(x) + I(y) ; cette additivité ne se généralise pas aux événements dépendants."],
+        ["Maximum uniforme (conséquence)", "Sur un support fini de taille n, H(X) ≤ log₂ n, avec égalité pour la loi uniforme."],
+        ["Conséquence — divergence KL", "D_KL(p || u) = log₂ n − H(X) ≥ 0 ; outil de preuve introduit après la définition, pas un préalable."],
+        ["Variable déterministe", "Si une issue a probabilité 1, alors H(X) = 0."],
+        ["Probabilités nulles", "Dans la somme d’entropie, la convention 0·log 0 = 0 correspond à la limite p·log p → 0 quand p → 0⁺ ; à distinguer de la surprise −log 0 = +∞ : une issue de probabilité nulle ne se réalise pas sous le modèle."],
+        ["Codage (capsule facultative)", "L’entropie borne la longueur moyenne de codes optimaux dans des cadres précis (Cover & Thomas, 2ᵉ éd., §§5.2–5.5, pp. 107–117) ; les preuves détaillées restent hors périmètre de la fiche."]
       ],
       example:
-        "Pour une pièce équilibrée, p = (0,5 ; 0,5) et H = 1 bit. Pour une pièce biaisée, p = (0,8 ; 0,2) et H ≈ 0,722 bit ; l’issue de probabilité 0,2 porte un surprisal de ≈ 2,322 bits. Dans le cas déterministe p = (1 ; 0), H = 0.",
+        "Pour une pièce équilibrée, p = (0,5 ; 0,5) et H = 1 bit. Pour une pièce biaisée, p = (0,8 ; 0,2) donne H ≈ 0,722 bit, somme des contributions : 0,8 × 0,322 ≈ 0,258 bit pour l’issue probable, 0,2 × 2,322 ≈ 0,464 bit pour l’issue rare, dont la surprise vaut ≈ 2,322 bits. Dans le cas déterministe p = (1 ; 0), H = 0.",
       distinctions: [
         "La surprise d’une issue n’est pas l’entropie moyenne de la variable.",
         "L’entropie dépend de la distribution et de la variable décrite, pas de l’utilité pratique de l’information.",
@@ -169,7 +176,7 @@ export const entropySeries = {
         "Pour un support fini fixé, la loi uniforme maximise l’entropie."
       ],
       evidenceStatus:
-        "Définitions, calculs, maximum uniforme par divergence KL et conversion bits/nats contrôlés. Références secondaires : MIT OCW, chap. 1, 5 et 6 ; Bain, §3. La figure et la durée réelle restent à valider.",
+        "Définitions, calculs, maximum uniforme par divergence KL et conversion bits/nats contrôlés. Références secondaires : MIT OCW, chap. 1, 5 et 6 ; Bain, §3 ; Cover & Thomas, 2ᵉ éd., §§5.2–5.5 pour la capsule de codage. La figure et la durée réelle restent à valider.",
       position:
         "Shannon fournit le langage probabiliste nécessaire pour étudier les distributions. Gibbs applique une forme statistique apparentée à des états physiques soumis à des contraintes thermodynamiques."
     },
@@ -183,16 +190,19 @@ export const entropySeries = {
         "Gibbs décrit une distribution sur des états physiques qui ne sont pas nécessairement équiprobables. Dans l’ensemble canonique à l’équilibre, la température fixe la pondération relative des états d’énergie différente. Le maximum d’entropie sous contrainte d’énergie moyenne fournit une justification inférentielle distincte de la dérivation par réservoir.",
       notions: [
         ["Ensemble statistique", "Description probabiliste d’un système à partir des états compatibles avec les contraintes retenues."],
-        ["Ensemble canonique", "Modèle d’un système en équilibre thermique avec un grand réservoir à température T fixée ; le système échange de l’énergie avec le réservoir."],
+        ["Ensemble microcanonique", "Énergie E, volume V et nombre de particules N fixés ; les micro-états compatibles sont équiprobables."],
+        ["Ensemble canonique", "Température T, volume V et nombre de particules N fixés ; l’énergie fluctue par échange avec un grand réservoir thermique."],
         ["Entropie de Gibbs", "Entropie statistique d’une distribution discrète normalisée sur des états physiques."],
         ["Température thermodynamique", "À l’équilibre, 1/T = (∂S/∂U) à volume et nombre de particules fixés ; dans l’ensemble canonique, β = 1/(k_B T)."],
         ["Maximum d’entropie", "Principe d’inférence qui maximise l’entropie sous contraintes, notamment une énergie moyenne fixée."]
       ],
       relations: [
-        ["Entropie de Gibbs", "S_G = −k_B Σᵢ pᵢ ln pᵢ, avec le logarithme naturel."],
+        ["Entropie de Gibbs", "S_G[p] = −k_B Σᵢ pᵢ ln pᵢ, avec le logarithme naturel ; lecture thermodynamique notée S_th, en J/K."],
+        ["Pont avec Shannon", "Pour la même distribution discrète normalisée, S_G[p] = k_B·H_nat(P) ; la parenté est formelle, l’interprétation dépend du cadre."],
         ["Distribution canonique", "pᵢ = exp(−Eᵢ/(k_B T))/Z, avec Z = Σᵢ exp(−Eᵢ/(k_B T))."],
         ["Température et entropie", "1/T = (∂S/∂U)_{V,N}, à l’équilibre."],
-        ["Cas équiprobable", "Si pᵢ = 1/Ω sur Ω états, alors S_G = k_B ln Ω : on retrouve Boltzmann."],
+        ["Cas équiprobable", "Si pᵢ = 1/Ω sur Ω états, alors S_G[p] = k_B ln Ω = S_B : on retrouve Boltzmann."],
+        ["Additivité probabiliste", "Pour deux variables indépendantes, H(X,Y) = H(X) + H(Y) ; sans indépendance, la correction est l’information mutuelle (fiche Agrégation). À ne pas confondre avec l’extensivité thermodynamique (Tong, §1.4.3)."],
         ["Maximum d’entropie", "Sous normalisation et contrainte d’énergie moyenne, maximiser −Σᵢ pᵢ ln pᵢ conduit à pᵢ ∝ exp(−λEᵢ). L’identification λ = 1/(k_B T) demande une interprétation thermodynamique de la contrainte."]
       ],
       example:
@@ -225,24 +235,26 @@ export const entropySeries = {
         ["Entropie conditionnelle", "Incertitude moyenne sur X lorsque Y est connu."],
         ["Information mutuelle", "Quantité d’information partagée par deux variables aléatoires ; elle mesure une dépendance statistique, pas une causalité."],
         ["Marginalisation", "Opération qui élimine une variable en sommant la loi jointe sur ses valeurs possibles."],
-        ["Coarse-graining", "Regroupement d’états fins en catégories plus grossières."]
+        ["Coarse-graining", "Regroupement d’états fins en catégories plus grossières."],
+        ["Projection déterministe", "Construction d’une variable à partir d’une autre, en fusionnant éventuellement des distinctions ; opération de description, pas un processus physique."]
       ],
       relations: [
         ["Règle de chaîne", "H(X,Y) = H(Y) + H(X|Y)."],
         ["Information mutuelle", "I(X;Y) = H(X) − H(X|Y) = D_KL(P_XY || P_X P_Y) ≥ 0, en bits si log₂ est utilisé."],
-        ["Projection déterministe", "Si W = (X,Y) et que seule Y est conservée, H(W) = H(Y) + H(W|Y) ; H(W|Y) quantifie les distinctions restantes sur X."]
+        ["Projection déterministe", "Si W = (X,Y) et que seule Y est conservée, H(W) = H(Y) + H(W|Y) ; H(W|Y) est l’incertitude conditionnelle moyenne résiduelle sur l’état fin W sachant Y."]
       ],
       example:
         "Prenons P(0,0)=P(1,1)=0,4 et P(0,1)=P(1,0)=0,1. Les marginales de X et Y sont uniformes : H(X)=H(Y)=1 bit. On obtient H(X|Y)≈0,722 bit, I(X;Y)≈0,278 bit et H(X,Y)≈1,722 bits. Si l’état fin W=(X,Y) est projeté sur Y, les distinctions portées par X ne sont plus récupérables à partir de la seule variable Y.",
       distinctions: [
         "L’information mutuelle mesure une dépendance statistique, pas une relation causale.",
         "Conditionnement et intervention ne sont pas synonymes.",
+        "Marginalisation, conditionnement, projection déterministe et coarse-graining sont des opérations distinctes, pas des variantes d’une même transformation.",
         "La perte descriptive et la dissipation physique ne sont pas synonymes.",
         "Le coarse-graining physique et la projection probabiliste sont rapprochés avec précaution, pas identifiés."
       ],
       takeaways: [
         "Toujours préciser quelles variables sont observées et lesquelles sont masquées.",
-        "La règle de chaîne sépare l’information conservée et l’incertitude conditionnelle.",
+        "La règle de chaîne décompose l’entropie jointe : H(X,Y) = H(Y) + H(X|Y).",
         "Une perte de résolution descriptive ne prouve pas une transformation physique."
       ],
       evidenceStatus:
@@ -260,13 +272,13 @@ export const entropySeries = {
         "Les distributions canoniques et les distributions de tokens peuvent partager une forme softmax après mise à l’échelle de scores. Les objets, les scores, les unités et les mécanismes restent différents : une ressemblance mathématique ne crée pas une identité physique.",
       notions: [
         ["Entropie informationnelle", "Mesure définie sur une variable aléatoire et sa distribution."],
-        ["Entropie thermodynamique/statistique", "Grandeur physique reliée à la description statistique d’un système et exprimée en J/K."],
+        ["Entropie thermodynamique (S_th)", "Grandeur physique reliée à la description statistique d’un système, exprimée en J/K ; distincte de l’entropie informationnelle par son objet et ses unités."],
         ["Température de sampling", "Paramètre algorithmique positif τ qui divise les logits avant softmax ; il règle la concentration de la distribution sans unité thermodynamique."],
         ["Entropie prédictive", "Entropie d’une distribution conditionnelle sur les tokens possibles, pour un contexte et une tokenisation donnés."]
       ],
       relations: [
         ["Shannon", "H(X) = −Σᵢ pᵢ log pᵢ."],
-        ["Gibbs physique", "S_G = −k_B Σᵢ pᵢ ln pᵢ."],
+        ["Gibbs physique", "S_G[p] = −k_B Σᵢ pᵢ ln pᵢ ; lecture thermodynamique notée S_th."],
         ["Boltzmann", "S_B = k_B ln Ω dans le cas équiprobable pertinent."],
         ["Physique", "pᵢ = softmax(−E/(k_B T))ᵢ dans l’ensemble canonique."],
         ["LLM", "pᵢ = softmax(z/τ)ᵢ ; l’entropie prédictive dépend du contexte, des logits, du tokenizer et de τ."],
