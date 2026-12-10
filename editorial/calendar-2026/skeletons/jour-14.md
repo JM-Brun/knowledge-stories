@@ -40,7 +40,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Durée cible :** 10–15 minutes.
 
-À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
+À la fin, le lecteur doit être capable de reformuler le problème, de suivre le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La vérification formelle de ces acquis relève d'un atelier séparé, pas de l'article du calendrier.
 
 ## 2. Situation d'entrée et fil narratif
 
@@ -105,7 +105,7 @@ F_1(x)=F_0(x)+\eta h_1(x)
 \end{cases}
 \]
 
-La somme des carrés des résidus passe, sur ces quatre observations, de \(40\) à \(29.16\). Ce calcul illustre une mise à jour sur l'échantillon d'entraînement ; il ne mesure pas la généralisation et ne constitue pas un réglage de modèle.
+La somme des carrés des résidus passe, sur ces quatre observations, de \(40\) à \(33.16\). Ce calcul illustre une mise à jour sur l'échantillon d'entraînement ; il ne mesure pas la généralisation et ne constitue pas un réglage de modèle.
 
 ### Formalisation minimale
 
@@ -157,17 +157,9 @@ XGBoost/LightGBM, optimisation fonctionnelle et ensembles séquentiels, sans ré
 
 Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
 
-## 7. Vérification des acquis
+## 7. Vérification des acquis — atelier séparé
 
-**Activité proposée :** Calculer la prédiction après une étape de boosting et expliquer le rôle du taux d'apprentissage.
-
-Prévoir 2 à 4 questions graduées :
-1. compréhension ou calcul direct ;
-2. prédiction de l'effet d'une modification ;
-3. transfert à un autre contexte ;
-4. éventuellement, identification d'une hypothèse insuffisante.
-
-La correction doit détailler le raisonnement, les conventions et les endroits où une hypothèse intervient.
+L'article du calendrier reste narratif et explicatif ; il ne contient pas de questions d'exercice ni de correction. Un atelier distinct pourra demander de calculer une mise à jour après une étape de boosting, de comparer plusieurs taux d'apprentissage et d'identifier ce qui change lorsque la fonction de perte n'est plus quadratique. La correction devra détailler les conventions et les hypothèses.
 
 ## 8. Connexions
 
@@ -190,8 +182,8 @@ Pour chaque référence retenue, relever l'édition/version, le chapitre ou pass
 5. Exemple calculé, expérience ou démonstration.
 6. Limite ou contre-exemple.
 7. Application à une situation de Data Science.
-8. Questions et correction raisonnée.
-9. Synthèse et références.
+8. Synthèse.
+9. Références.
 
 Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
 
