@@ -72,7 +72,7 @@ Pour sept piles sur dix :
 
 Le maximum de vraisemblance fournit donc une estimation ponctuelle de 70 %. Il ne dit pas, à lui seul, si cette valeur est précisément connue, si l'écart à 50 % est convaincant ou si une décision doit être prise.
 
-## Même proportion, quantité d'information différente {#meme-taux}
+## Même proportion, force d'évidence différente {#meme-taux}
 
 Comparons maintenant deux expériences :
 
