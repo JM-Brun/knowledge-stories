@@ -175,4 +175,4 @@ Pour chaque source retenue, noter la version/date de consultation, le passage pr
 
 ## 13. Première rédaction
 
-Un premier article autonome est proposé dans [PR #530](https://github.com/JM-Brun/knowledge-stories/pull/530). Les calculs de la matrice de confusion et des métriques ont été reproduits indépendamment. Le texte précise que l'accuracy n'est pas une métrique fausse : elle peut être mal alignée avec un objectif de détection de classe rare. La traçabilité locale des sources dépend encore de la validation de Wiki Knowledge PR #611. Le brouillon reste `draft: true` et le manifeste conserve `outline`.
+Un premier article autonome est proposé dans [PR #531](https://github.com/JM-Brun/knowledge-stories/pull/530). Les calculs de la matrice de confusion et des métriques ont été reproduits indépendamment. Le texte précise que l'accuracy n'est pas une métrique fausse : elle peut être mal alignée avec un objectif de détection de classe rare. La traçabilité locale des sources dépend encore de la validation de Wiki Knowledge PR #611. Le brouillon reste `draft: true` et le manifeste conserve `outline`.
