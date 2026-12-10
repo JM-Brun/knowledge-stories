@@ -217,10 +217,9 @@ Un taux d'apprentissage n'est donc pas une simple commande de vitesse. Il agit s
 ## Sources
 
 - **Stephen Boyd et Lieven Vandenberghe (2004)**, *Convex Optimization*, Cambridge University Press, §9.3, p. 466 et suivantes. Le chapitre étudie la direction de gradient négatif et le choix du pas par recherche linéaire exacte ou retour arrière. [Manuel et §9.3](https://www.seas.ucla.edu/~vandenbe/cvxbook/bv_cvxbook.pdf#page=479). La référence est également recensée dans [Wiki Knowledge](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/boyd-vandenberghe-convex-optimization.md).
-- **Cornell University, CS 4220 (2026)**, *Numerical Analysis*, cours du 8 avril 2026, notes sur la descente de gradient pour une quadratique définie positive. La page dérive la dynamique de l'erreur, la condition spectrale et le rôle des valeurs propres. [Notes de cours](https://www.cs.cornell.edu/courses/cs4220/2026sp/lec/2026-04-08.html).
-- **Stephen Brunton**, *Optimization Bootcamp*, chapitre 2, section sur la stabilité et le pas optimal pour une quadratique. La diagonalisation de la matrice d'itération conduit à la condition \(|1-\gamma\lambda_i|<1\). [Support de cours](https://faculty.washington.edu/sbrunton/OptimizationBootcamp.pdf#page=68).
+- **Steven L. Brunton**, *Optimization: A Bootcamp for Machine Learning, Inverse Problems, and Control*, chapitre 2, §2.1, pp. 55–56 (version de travail du livre). La section établit la stabilité par \\(|1-\\gamma\\lambda_j|<1\\), en déduit \\(0<\\gamma<2/\\lambda_{\\max}\\), puis donne le pas constant optimal \\(2/(\\lambda_{\\min}+\\lambda_{\\max})\\) et le facteur de contraction spectral. [Support de cours](https://faculty.washington.edu/sbrunton/OptimizationBootcamp.pdf#page=68).
 
-Les calculs numériques de l'exemple sont reproduits directement à partir de la fonction quadratique définie dans l'article. Ils ne sont pas présentés comme des résultats empiriques.
+Les calculs numériques de l'exemple sont reproduits directement à partir de la fonction quadratique définie dans l'article. Ils ne sont pas présentés comme des résultats empiriques. La borne à pas fixe est démontrée dans le texte ; Brunton, §2.1, en fournit un contrôle bibliographique indépendant. Boyd & Vandenberghe, §9.3.2, documentent le ralentissement lié au conditionnement dans l'exemple quadratique avec recherche linéaire.
 
 ## Connexions utiles
 
