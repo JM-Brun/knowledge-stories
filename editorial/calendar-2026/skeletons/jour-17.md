@@ -83,7 +83,7 @@ Sur la même population synthétique de 10 000 observations (100 positifs, 9 900
 | Précision | non définie (aucune alerte) | 60,0 % |
 | Rappel | 0 % | 60,0 % |
 | Spécificité | 100 % | 99,596 % |
-| F1 | convention dépendante | 60,0 % |
+| F1 | 0 % (formule directe) | 60,0 % |
 
 Vérification des calculs du détecteur : 60 + 9 860 = 9 920 prédictions correctes sur 10 000 ; précision 60/(60+40) = 0,60 ; rappel 60/(60+40) = 0,60 ; spécificité 9 860/(9 860+40) ≈ 0,99596 ; F1 = 0,60.
 
@@ -147,7 +147,7 @@ Créer une page d'atelier hors article avec une matrice de confusion à complét
 
 ## 11. Sources et traçabilité
 
-**État documentaire après fusion de Wiki Knowledge #593 :** une note sur la documentation officielle scikit-learn des métriques de classification est présente dans `main` (`raw/references/scikit-learn-classification-metrics.md`). Elle documente notamment les dénominateurs, les conventions en cas de zéro et la convention de calcul de l'Average Precision. Elle reste une note brute : ingestion, audit des affirmations et rattachement à une fiche canonique ne sont pas confirmés. Sa présence ne vaut pas validation. La référence Guo et al. (2017), liée à la fiche canonique, concerne principalement la calibration et ne suffit pas à justifier les définitions de J17.
+**État documentaire — 10 décembre 2026 :** les références ont été vérifiées directement. La documentation scikit-learn 1.8.0, §3.4.4 et les API associées, établit les définitions et conventions logicielles ; Saito & Rehmsmeier (2015), texte intégral en accès ouvert, fournit des localisateurs précis pour la matrice de confusion (Table 1), la comparaison précision/accuracy sous déséquilibre (Table 2) et la ligne de base PR dépendante de la prévalence. Les deux fiches sources canoniques et leur rattachement à `classification-metrics-and-probability-calibration` sont proposés dans [Wiki Knowledge PR #611](https://github.com/JM-Brun/wiki-knowledge/pull/611). Les jobs privés échouent actuellement avant le démarrage du runner, sans étapes ni logs exploitables : la parité du registre et `wk-validate` ne sont donc pas confirmés. Ne pas présenter l'ingestion comme validée avant résolution de ce contrôle.
 
 **Source canonique :** Guo, C., Pleiss, G., Sun, Y. & Weinberger, K. Q. (2017), *On Calibration of Modern Neural Networks*, ICML 2017, https://proceedings.mlr.press/v70/guo17a.html. À réserver principalement à J18 ; ne pas lui attribuer les définitions de toutes les métriques de J17.
 
@@ -160,14 +160,19 @@ Pour chaque source retenue, noter la version/date de consultation, le passage pr
 
 ## 12. Critères de passage à l'article
 
-- [ ] La classe positive, la prévalence et l'unité d'observation sont définies.
-- [ ] La matrice de confusion est cohérente et sa convention d'axes est indiquée.
-- [ ] Les métriques sont calculées et leurs dénominateurs explicités.
-- [ ] La baseline à 99 % montre clairement son rappel nul.
-- [ ] L'exemple comparatif est vérifié indépendamment et annoncé comme construit.
-- [ ] Le rôle du seuil et les compromis sont expliqués sans prétendre qu'ils sont universels.
-- [ ] F1 et AP ne sont pas présentés comme des coûts métier ou des mesures de calibration.
-- [ ] Les frontières avec J16, J18 et J24 sont nettes.
-- [ ] Les références sont vérifiées et localisées.
-- [ ] Les exercices sont dans un atelier séparé.
-- [ ] L'article est autonome, accessible et tient en 10–15 minutes environ.
+- [x] La classe positive, la prévalence et l'unité d'observation sont définies.
+- [x] La matrice de confusion est cohérente et sa convention d'axes est indiquée.
+- [x] Les métriques sont calculées et leurs dénominateurs explicités.
+- [x] La baseline à 99 % montre clairement son rappel nul.
+- [x] L'exemple comparatif est vérifié indépendamment et annoncé comme construit.
+- [x] Le rôle du seuil et les compromis sont expliqués sans prétendre qu'ils sont universels.
+- [x] F1 et AP ne sont pas présentés comme des coûts métier ou des mesures de calibration.
+- [x] Les frontières avec J16, J18 et J24 sont nettes.
+- [x] Les références externes sont vérifiées et localisées ; leur ingestion canonique reste en attente de PR #611.
+- [x] Les exercices sont réservés à un atelier séparé.
+- [ ] L'article est autonome, accessible et tient en 10–15 minutes environ : durée réelle, rendu, accessibilité et relecture restent à vérifier.
+
+
+## 13. Première rédaction
+
+Un premier article autonome est proposé dans [PR #531](https://github.com/JM-Brun/knowledge-stories/pull/532). Les calculs de la matrice de confusion et des métriques ont été reproduits indépendamment. Le texte précise que l'accuracy n'est pas une métrique fausse : elle peut être mal alignée avec un objectif de détection de classe rare. La traçabilité locale des sources dépend encore de la validation de Wiki Knowledge PR #611. Le brouillon reste `draft: true` et le manifeste conserve `outline`.

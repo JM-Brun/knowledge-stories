@@ -1,0 +1,175 @@
+---
+draft: true
+title: "99 % d'accuracy : bon modèle ou mauvais problème ?"
+subtitle: "Jour 17 · Quand la classe rare disparaît derrière le score global"
+description: "Lire une matrice de confusion, interpréter les métriques selon la classe positive et comprendre ce que le seuil change dans un problème déséquilibré."
+---
+
+> **Environ 10 à 15 minutes** — Un classifieur annonce 99 % de bonnes réponses. Pourtant, il ne détecte aucun des événements que l'équipe cherche à repérer. Le calcul est-il faux, ou la métrique répond-elle à une autre question ?
+>
+> **Prérequis** — Classification binaire, prédictions et protocole de validation sans fuite (J16).
+>
+> **À la fin** — Vous saurez construire une matrice de confusion, calculer accuracy, précision, rappel et spécificité, puis expliquer pourquoi le choix d'une métrique dépend de la classe recherchée et de l'usage de la prédiction.
+
+## Un score de 99 % qui ne détecte rien
+
+Imaginons un système chargé de repérer des événements rares. Dans un jeu de test de 10 000 observations, 100 sont positives et 9 900 négatives. La prévalence positive est donc de 1 %.
+
+Considérons un classifieur très simple : il prédit toujours « négatif ». Il se trompe sur les 100 positifs, mais classe correctement les 9 900 négatifs. Son accuracy vaut 99 %.
+
+Ce résultat n'est pas une erreur de calcul. L'accuracy mesure bien la proportion totale de prédictions correctes. Mais si l'objectif du système est de détecter les positifs, cette mesure ne suffit pas : le rappel est nul. Le problème n'est pas que l'accuracy serait mathématiquement trompeuse ; c'est qu'elle répond à une question globale alors que l'usage porte sur une classe particulière.
+
+La classe dite positive doit être définie selon le problème. Elle ne signifie ni « bonne », ni « souhaitable » : c'est simplement l'événement que l'on cherche à détecter.
+
+## La matrice de confusion : quatre issues, quatre questions
+
+Pour une classification binaire, chaque observation appartient à une classe réelle et reçoit une classe prédite. Leur comparaison produit quatre cas :
+
+- **Vrai positif (TP)** : l'événement recherché est présent et le modèle le détecte.
+- **Faux positif (FP)** : le modèle signale l'événement alors qu'il est absent.
+- **Faux négatif (FN)** : l'événement est présent, mais le modèle le manque.
+- **Vrai négatif (TN)** : l'événement est absent et le modèle le rejette correctement.
+
+Avec les lignes pour la réalité et les colonnes pour la prédiction, le classifieur « toujours négatif » donne :
+
+| Réalité / prédiction | Prédit positif | Prédit négatif |
+|---|---:|---:|
+| Positif | TP = 0 | FN = 100 |
+| Négatif | FP = 0 | TN = 9 900 |
+
+La matrice rend visible ce que le score global agrège : aucune détection, aucun faux signal, et beaucoup de vrais négatifs. Elle permet de calculer plusieurs métriques, chacune répondant à une question distincte.
+
+## Les métriques ne résument pas la même propriété
+
+Pour \(N = TP + FP + FN + TN\) observations :
+
+\[
+\text{Accuracy} = \frac{TP + TN}{N}
+\]
+
+L'accuracy mesure la proportion totale de classifications exactes. Elle est utile lorsque cette proportion correspond bien à l'objectif évalué, mais elle peut être dominée par la classe majoritaire.
+
+\[
+\text{Précision} = \frac{TP}{TP + FP}
+\]
+
+La précision répond à la question : parmi les observations signalées comme positives, quelle fraction l'est réellement ? Elle renseigne sur la fiabilité des alertes.
+
+\[
+\text{Rappel} = \text{Sensibilité} = \frac{TP}{TP + FN}
+\]
+
+Le rappel répond à une autre question : parmi les positifs réels, quelle fraction est détectée ? Il mesure la couverture de la classe recherchée.
+
+\[
+\text{Spécificité} = \frac{TN}{TN + FP}
+\]
+
+La spécificité mesure la fraction des négatifs correctement rejetés. Elle est le complément du taux de faux positifs.
+
+Enfin, le score \(F_1\) combine précision et rappel par moyenne harmonique :
+
+\[
+F_1 = 2 \frac{\text{Précision}\times\text{Rappel}}{\text{Précision}+\text{Rappel}}
+= \frac{2TP}{2TP+FP+FN}
+\]
+
+Il résume un compromis entre ces deux dimensions, mais ignore les vrais négatifs et n'intègre pas directement les coûts métier.
+
+### Quand un dénominateur est nul
+
+Pour le classifieur « toujours négatif », \(TP + FP = 0\) : aucune observation n'est prédite positive. La précision est donc mathématiquement indéfinie. Ce n'est pas une précision observée égale à zéro.
+
+Les bibliothèques doivent parfois choisir une convention logicielle. Dans scikit-learn 1.8.0, la convention par défaut renvoie zéro et émet un avertissement ; le paramètre de division par zéro permet de modifier ce comportement. Il faut distinguer la définition mathématique et la valeur renvoyée par un logiciel.
+
+Le rappel de cette baseline vaut bien zéro, puisque les 100 positifs sont tous manqués. Son \(F_1\), calculé directement à partir de TP, FP et FN, vaut également zéro.
+
+## Comparer deux classifieurs sur les mêmes observations
+
+Conservons exactement la même population : 100 positifs et 9 900 négatifs. Imaginons maintenant un détecteur qui trouve 60 positifs, manque les 40 autres et déclenche 40 fausses alertes. Il classe correctement les 9 860 négatifs restants.
+
+| Issue | Toujours négatif | Détecteur |
+|---|---:|---:|
+| TP | 0 | 60 |
+| FP | 0 | 40 |
+| FN | 100 | 40 |
+| TN | 9 900 | 9 860 |
+
+Les métriques deviennent :
+
+| Mesure | Toujours négatif | Détecteur |
+|---|---:|---:|
+| Accuracy | 99,0 % | 99,2 % |
+| Précision | Indéfinie¹ | 60,0 % |
+| Rappel | 0 % | 60,0 % |
+| Spécificité | 100 % | 99,596 % |
+| F1 | 0 % | 60,0 % |
+
+¹ Aucune prédiction positive : le dénominateur de la précision est nul. La valeur logicielle par défaut de scikit-learn est une convention, pas une mesure définie par les données.
+
+Les calculs du détecteur sont directs :
+
+- Accuracy : \((60 + 9\,860) / 10\,000 = 99,2\ \%\).
+- Précision : \(60 / (60 + 40) = 60\ \%\).
+- Rappel : \(60 / (60 + 40) = 60\ \%\).
+- Spécificité : \(9\,860 / (9\,860 + 40) \approx 99,596\ \%\).
+- F1 : \(120 / (120 + 40 + 40) = 60\ \%\).
+
+L'accuracy ne gagne que 0,2 point, mais le détecteur retrouve 60 % des positifs. Il produit aussi 40 fausses alertes pour 60 alertes correctes. La valeur de ce compromis dépend de ce qui se passe après l'alerte : une vérification automatique, une inspection coûteuse ou une intervention humaine n'ont pas les mêmes conséquences.
+
+Cet exemple est construit pour isoler les calculs ; ce n'est ni une observation empirique ni une performance typique. Il montre pourquoi comparer les modèles sur la même population et afficher la matrice de confusion est plus informatif que rapporter un score isolé.
+
+## Le seuil transforme un score en décision
+
+Un classifieur peut produire un score continu ou une probabilité estimée. Pour obtenir une décision binaire, on choisit un seuil : au-dessus, l'observation est déclarée positive ; en dessous, elle est déclarée négative.
+
+Modifier ce seuil change les quatre cases de la matrice. Sur un jeu fixe, abaisser le seuil élargit l'ensemble des prédictions positives : le nombre de vrais positifs ne peut pas diminuer, donc le rappel ne peut pas diminuer non plus. Le nombre de faux positifs peut également augmenter. En revanche, la précision n'évolue pas nécessairement de façon monotone : elle dépend de l'ordre dans lequel les vrais et faux positifs entrent dans les alertes.
+
+Un seuil plus élevé réduit ou maintient le nombre de prédictions positives et peut limiter les fausses alertes, mais il peut aussi laisser davantage de positifs sans détection. Aucun seuil n'est universellement optimal.
+
+Le seuil doit être choisi sur les données de développement, en fonction de l'objectif et des contraintes, puis gelé avant l'évaluation finale. Le choisir sur le test reviendrait à utiliser ce test pour prendre une décision, ce qui compromettrait son rôle d'évaluation indépendante (J16).
+
+## Pourquoi regarder aussi la courbe précision-rappel ?
+
+Une métrique calculée à un seuil donné décrit un point de fonctionnement. Si le modèle produit un score, on peut faire varier le seuil et observer les couples précision-rappel. La courbe précision-rappel (PR) rend visible le compromis entre la part de positifs détectés et la fiabilité des alertes.
+
+La prévalence compte. La précision est calculée parmi les prédictions positives ; elle dépend donc de la proportion de positifs dans la population évaluée. La ligne de référence d'un classement aléatoire sur une courbe PR est liée à cette prévalence. Une même capacité de classement ne se traduit pas nécessairement par la même précision lorsque la fréquence des positifs change.
+
+Saito et Rehmsmeier (2015) montrent, dans leur étude sur les classifieurs binaires déséquilibrés, pourquoi la précision et la courbe PR peuvent rendre visibles des compromis que l'accuracy ou une lecture isolée de la ROC ne font pas apparaître. Cela ne signifie pas que la courbe PR remplace systématiquement la ROC : le choix dépend de la question posée. La ROC décrit le compromis entre sensibilité et taux de faux positifs ; la PR se concentre sur la qualité des prédictions positives et le rappel.
+
+L'Average Precision (AP) résume une courbe PR en pondérant les précisions par les incréments de rappel. La définition utilisée par scikit-learn est une somme par paliers, sans interpolation linéaire entre les points. Elle ne doit donc pas être confondue sans précaution avec une aire trapézoïdale sous la courbe PR. Une AP doit être accompagnée de la prévalence et de la convention de calcul.
+
+## Une métrique doit servir l'objectif, pas le remplacer
+
+Dans un système de détection, les faux négatifs et les faux positifs n'ont pas les mêmes conséquences. Manquer un événement peut être coûteux ; déclencher trop d'alertes peut saturer une équipe et réduire la confiance dans le système.
+
+F1 ne résout pas ce problème : il combine précision et rappel, mais ne connaît ni le coût d'une erreur, ni la capacité de traitement, ni le bénéfice d'une intervention. Une métrique est un instrument de mesure, pas une fonction de décision complète.
+
+Pour choisir un protocole d'évaluation, il faut donc expliciter :
+
+- la classe positive et la prévalence dans la population cible ;
+- l'unité d'observation et le scénario de généralisation ;
+- la nature des faux positifs et des faux négatifs ;
+- le seuil opérationnel et la capacité de traitement ;
+- les métriques qui répondent réellement à ces objectifs.
+
+La question n'est pas « quelle métrique est la meilleure ? », mais « quelle propriété doit être mesurée pour cette décision ? ».
+
+## À retenir
+
+Un classifieur qui prédit toujours la classe majoritaire peut atteindre une accuracy élevée tout en ayant un rappel nul sur la classe recherchée. Le calcul de l'accuracy reste correct ; c'est son usage isolé qui ne répond pas à l'objectif de détection.
+
+La matrice de confusion révèle les quatre types d'issue. Précision, rappel et spécificité décrivent des dimensions différentes ; F1 en combine deux sans intégrer les coûts métier. Le seuil transforme un score en décision, et la prévalence change la lecture de la précision et des courbes PR.
+
+Une bonne évaluation ne cherche pas le chiffre le plus flatteur. Elle choisit les mesures qui rendent visibles les erreurs importantes pour l'usage visé.
+
+## Références et traçabilité
+
+- scikit-learn developers. [*Model evaluation: quantifying the quality of predictions*, version 1.8.0, §3.4.4](https://scikit-learn.org/1.8/modules/model_evaluation.html). Définitions, dénominateurs et conventions des métriques de classification ; référence versionnée.
+- Saito, T. & Rehmsmeier, M. (2015). [*The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets*](https://doi.org/10.1371/journal.pone.0118432), *PLOS ONE*, 10(3), e0118432. Texte intégral en accès ouvert : [PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC4349800/), notamment Table 1, Table 2 et la section sur la ligne de référence PR dépendante de la prévalence.
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="jour-16.html">← Jour 16 · Le score parfait qui cache une fuite</a>
+<a href="../index.html">Le calendrier complet</a>
+<a href="jour-18.html">Jour 18 · Quand 80 % veut-il vraiment dire 80 % ? →</a>
+</nav>
