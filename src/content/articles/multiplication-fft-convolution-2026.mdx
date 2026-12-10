@@ -99,8 +99,14 @@ La transformée de Fourier discrète (DFT) associe aux coefficients &#92;(a_0,&#
 Elle évalue en quelque sorte le polynôme &#92;(P&#92;) aux points &#92;(1,&#92;omega,&#92;omega^2,&#92;ldots,&#92;omega^&#123;N-1&#125;&#92;). La propriété fondamentale est :
 
 &#92;[
-&#92;widehat&#123;(a*b)&#125;_k=&#92;widehat a_k&#92;,&#92;widehat b_k.
+&#92;widehat&#123;(a*b)&#125;_k=&#92;widehat a_k&#92;cdot&#92;widehat b_k.
 &#92;]
+
+Ici, &#92;((a*b)&#92;) désigne la **convolution circulaire de longueur &#92;(N&#92;)** :
+&#92;[
+(a*b)_r=&#92;sum_&#123;j=0&#125;^&#123;N-1&#125;a_jb_&#123;(r-j)&#92;bmod N&#125;.
+&#92;]
+Ce n'est pas encore le produit de polynômes sans repliement : les indices supérieurs ou égaux à &#92;(N&#92;) sont ramenés modulo &#92;(N&#92;). La section suivante explique comment le zéro-padding permet de retrouver la convolution linéaire recherchée.
 
 Pour revenir aux coefficients, on utilise la transformée inverse :
 &#92;[
