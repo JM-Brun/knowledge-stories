@@ -369,7 +369,8 @@
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-17.md",
       "summary": {
-        "fr": "Squelette éditorial à développer."
+        "fr": "Premier article rédigé ; matrice de confusion, calculs vérifiés, seuil, prévalence et courbe précision-rappel. Revue éditoriale et durée sur rendu à terminer.",
+        "en": "First article draft written; confusion matrix, independently checked metrics, thresholds, prevalence and precision-recall. Editorial and rendered reading-time review pending."
       }
     },
     {
