@@ -32,8 +32,8 @@ function renderStatus(manifest, language) {
   const label = language === "fr" ? "État de publication de l'édition 2026" : "Publication status of the 2026 edition";
   return `<div class="calendar-status" aria-label="${escapeHtml(label)}">
 <div class="calendar-status-copy">
-<strong>${escapeHtml(strong)}</strong>
-<span>${escapeHtml(detail)}</span>
+<div><strong>${escapeHtml(strong)}</strong></div>
+<div><span>${escapeHtml(detail)}</span></div>
 </div>
 <progress value="${published}" max="${manifest.days.length}" aria-label="${escapeHtml(aria)}">${escapeHtml(progress)}</progress>
 </div>
