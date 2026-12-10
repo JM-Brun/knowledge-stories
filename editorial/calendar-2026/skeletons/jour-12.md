@@ -68,18 +68,25 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 4. Expérience, démonstration ou preuve
 
-**Dispositif proposé :** une expérience de Monte-Carlo contrôlée, plutôt qu'un bootstrap du seul jeu observé. Générer des jeux d'entraînement indépendants à partir d'une même fonction cible connue, puis réentraîner le même type d'arbre avec deux contraintes de profondeur contrastées.
+**Dispositif exécuté :** expérience de Monte-Carlo contrôlée, plutôt qu'un bootstrap du seul jeu observé. Des jeux d'entraînement indépendants sont générés à partir d'une fonction cible connue ; deux arbres de régression de profondeurs différentes sont ajustés sur les mêmes jeux à chaque répétition.
 
-**Protocole à implémenter et documenter :**
-- tirer \\(x\\) uniformément sur \\([0,1]\\) et générer \\(y=f(x)+\\varepsilon\\), avec \\(f(x)=\\sin(2\\pi x)\\) et \\(\\varepsilon\\sim\\mathcal N(0,\\sigma^2)\\) ; fixer et publier \\(n\\), \\(\\sigma\\), le nombre de répétitions et les graines ;
-- sur chaque jeu indépendant, ajuster des arbres de régression de profondeur faible et élevée, avec toutes les autres conventions identiques ;
-- sur une grille fixe de \\(x\\), conserver les prédictions de chaque modèle réentraîné ;
-- estimer la prédiction moyenne, le biais au carré par rapport à \\(f(x)\\), la variance entre entraînements et l'erreur quadratique moyenne ;
-- vérifier numériquement que la décomposition empirique est cohérente, en signalant l'erreur de Monte-Carlo et les effets de bord éventuels.
+**Protocole reproductible :**
+- (x\sim\mathcal U(0,1)), (f(x)=\sin(2\pi x)), (y=f(x)+\varepsilon), avec (\varepsilon\sim\mathcal N(0,0.8^2)) ;
+- (n=40) observations par jeu, 1 000 jeux indépendants, graine NumPy `20261210` ;
+- arbres `DecisionTreeRegressor`, profondeurs maximales 1 et 8, `min_samples_leaf=1`, `random_state=0` ;
+- grille régulière de 201 points sur ([0,1]) ; les deux profondeurs sont ajustées sur le même échantillon à chaque répétition ;
+- biais² et variance des prédictions estimés à chaque point à partir des 1 000 réentraînements ; intégration sur ([0,1]) par la règle des trapèzes ; bruit irréductible intégré égal à (\sigma^2=0,64).
 
-Cette expérience isole la variabilité due à l'échantillon d'entraînement dans un monde synthétique connu. Elle ne constitue pas une preuve que les arbres profonds sont toujours plus variables, ni une estimation directe de la performance sur des données réelles. Un bootstrap du jeu observé pourra être évoqué comme approximation conditionnelle, mais ne doit pas être confondu avec la génération de nouveaux échantillons indépendants.
+**Résultats sur cette expérience synthétique** (erreur quadratique attendue intégrée sur la distribution uniforme de (x)) :
 
-**Matériel à préparer :** script reproductible, paramètres, graines, graphiques des fonctions cibles et prédictions, tableau de biais²/variance/bruit/MSE, légende et texte alternatif. Aucun résultat ne sera annoncé avant exécution.
+| Profondeur maximale | Biais² | Variance | Bruit | MSE |
+|---:|---:|---:|---:|---:|
+| 1 | 0,0637 | 0,1070 | 0,6400 | 0,8107 |
+| 8 | 0,0011 | 0,6334 | 0,6400 | 1,2745 |
+
+Le modèle profond réduit fortement le biais d'approximation, mais sa variance entre réentraînements est environ six fois plus élevée ; dans ce dispositif bruité et de petite taille, son MSE intégré est donc supérieur. La décomposition (\mathrm{MSE}=\mathrm{biais}^2+\mathrm{variance}+\mathrm{bruit}) est vérifiée numériquement à partir des prédictions simulées. Les résultats sont propres à ces paramètres : ils ne démontrent pas une supériorité générale des arbres peu profonds.
+
+Le script et le tableau récapitulatif sont conservés dans `editorial/calendar-2026/experiments/`. Le script précise les versions des bibliothèques et régénère le CSV. Cette expérience isole la variabilité due à l'échantillon d'entraînement dans un monde synthétique connu ; elle ne constitue pas une estimation directe de la performance sur des données réelles. Un bootstrap du jeu observé répondrait à une autre question, conditionnelle aux données observées.
 
 ## 5. Angle distinctif — contribution de cette journée
 
