@@ -1,5 +1,6 @@
 ---
 title: "Une bonne prédiction conduit-elle à une bonne décision ?"
+draft: true
 subtitle: "Jour 24 · Quand le coût d'une erreur compte davantage que sa fréquence"
 description: "Pourquoi un seuil de probabilité de 50 % n'est pas universel : dériver une règle de décision à partir des coûts attendus, puis en comprendre les limites."
 ---
