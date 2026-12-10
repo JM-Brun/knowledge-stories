@@ -199,3 +199,37 @@ Le socle de relativité restreinte n'est pas entièrement construit depuis les p
 ### Vérifications toujours non acquises
 
 Cet addendum est une réconciliation textuelle des fichiers sources. Il ne vaut pas revue du rendu publié, test desktop/mobile, clavier, lecteur d'écran, zoom, contraste, ni chronométrage. Ces contrôles restent à documenter avant toute déclaration de conformité ou clôture des issues.
+
+
+## Addendum — réconciliation du parcours essentiel (10 décembre 2026)
+
+### Réexamen de l'ordre recommandé
+
+La recommandation de la section 4 ci-dessus (simultanéité → asymétrie → temps propre) ne correspond pas au contenu réel du chapitre `temps-propre-paradoxe-jumeaux.mdx`, ni à la progression actuellement portée par `src/data/twins-series.ts` et les métadonnées des articles.
+
+La lecture intégrale du chapitre du temps propre montre qu'il remplit déjà deux fonctions pédagogiques articulées :
+1. **Fondement géométrique** : événements, référentiels inertiels, ligne d'univers, intervalle de Minkowski, définition du temps propre et intégrale sur une trajectoire quelconque.
+2. **Première démonstration quantitative** : calcul des 10 ans / 6 ans, puis démonstration de la maximalité de la trajectoire inertielle entre deux événements temporellement séparés dans l'espace-temps de Minkowski.
+
+La preuve de maximalité est explicite : dans le référentiel inertiel où les deux événements ont le même lieu spatial, toute trajectoire temporelle admissible vérifie $\sqrt{1-v(t)^2/c^2}\leq 1$ ; l'intégration donne $\Delta\tau\leq\Delta t$, avec égalité pour la ligne d'univers inertielle. Les hypothèses et limites du résultat sont annoncées dans le chapitre.
+
+Le chapitre de simultanéité construit ensuite la réattribution des événements terrestres au demi-tour (1,8 puis 8,2 ans), et celui sur l'asymétrie réconcilie la réciprocité des phases inertielles avec les trajectoires globales. La progression actuelle est donc défendable :
+- entrée et scénario ;
+- temps propre : grandeur invariante et résultat quantitatif ;
+- simultanéité : datation des événements distants au demi-tour ;
+- asymétrie : résolution conceptuelle de la réciprocité ;
+- Doppler : complément sur les signaux reçus ;
+- trois voyageurs : extension.
+
+### Décision éditoriale
+
+**Conserver l'ordre actuel** (entrée → temps propre → simultanéité → asymétrie). Ne pas scinder le chapitre du temps propre et ne pas modifier les `seriesOrder` sur la seule base de la recommandation antérieure.
+
+La recommandation de la section 4 doit être lue comme une autre architecture possible, mais elle n'est pas nécessaire pour corriger les lacunes identifiées : le socle géométrique et la démonstration quantitative sont déjà présents. La priorité restante est de rendre explicite dans la synthèse de série le rôle double du chapitre du temps propre et de conserver les transitions entre les trois articles essentiels.
+
+### Vérifications et limites
+
+- La transformation utilisée dans l'article de simultanéité, $t'=\gamma(t-vx/c^2)$, donne bien 1,8 an pour $v=+0,8c$ et 8,2 ans pour $v=-0,8c$, avec $c=1$ année-lumière/an et l'événement de demi-tour $(t,x)=(5,4)$.
+- L'écart de 6,4 ans porte sur deux événements terrestres distincts attribués simultanés avec le même événement du vaisseau ; aucune horloge terrestre ne saute.
+- Cette réconciliation porte sur la cohérence de la progression et des démonstrations. Elle ne vaut pas validation du socle complet des postulats d'Einstein et de la dérivation des transformations de Lorentz, qui reste une limite pédagogique identifiée dans cet audit.
+- Les tests de rendu, clavier et lecteur d'écran restent à réaliser.
