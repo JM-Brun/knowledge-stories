@@ -129,7 +129,7 @@ Créer une page d'atelier hors calendrier avec des variables horodatées et un p
 
 ## 11. Sources et traçabilité
 
-**État documentaire après fusion de Wiki Knowledge #593 :** deux notes complémentaires sont désormais présentes dans `main` : Kaufman et al. (2012), `raw/papers/kaufman-et-al-2012-data-leakage.md`, et la documentation scikit-learn sur les pièges courants et la fuite, `raw/references/scikit-learn-common-pitfalls-data-leakage.md`. Elles restent des notes brutes : leur ingestion, l'audit de couverture et le rattachement à la fiche canonique ne sont pas confirmés. Leur présence ne valide donc pas encore les mécanismes détaillés dans J16. En particulier, la couverture de la disponibilité temporelle, des variables postérieures et des dépendances par groupe doit être contrôlée dans les fiches générées et complétée si nécessaire.
+**État documentaire vérifié après fusion de Wiki Knowledge #607 :** les deux sources sont désormais ingérées et rattachées à la fiche canonique `experimental-validation-and-data-leakage` : Kaufman et al. (2012), `src-kaufman-et-al-2012-data-leakage`, et la documentation scikit-learn 1.8.0, `src-scikit-learn-common-pitfalls-data-leakage`. La fiche canonique distingue maintenant temps de l'événement, temps d'enregistrement et disponibilité au moment de la prédiction. Limites de preuve conservées : le texte intégral de Kaufman et al. n'est pas archivé ; sa fiche ne lui attribue que les éléments étayés par les métadonnées et le résumé. La documentation scikit-learn soutient les mécanismes de prétraitement et de sélection de variables, pas une taxonomie exhaustive.
 
 **Source canonique actuellement liée :** Cawley & Talbot (2010), *On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation*, JMLR 11, 2079–2107, https://www.jmlr.org/papers/v11/cawley10a.html. Elle soutient le passage sur le biais de sélection, pas à elle seule la typologie des fuites.
 
@@ -142,12 +142,17 @@ Pour chaque source retenue, enregistrer l'identifiant sémantique, la version ou
 
 ## 12. Critères de passage à l'article
 
-- [ ] L'instant de prédiction et l'horizon de la cible sont définis.
-- [ ] Temps de l'événement, d'enregistrement et de disponibilité sont distingués.
-- [ ] Les mécanismes de fuite sont expliqués causalement, pas seulement énumérés.
-- [ ] La démonstration est explicitement synthétique ou reproductible ; aucun résultat n'est inventé.
-- [ ] Le pipeline est audité indépendamment du choix de l'algorithme.
-- [ ] La distinction avec J15, le surapprentissage et le biais de sélection est nette.
-- [ ] Les sources spécifiques aux mécanismes de fuite sont ingérées et localisées dans Wiki Knowledge.
-- [ ] Les exercices sont dans un atelier séparé.
-- [ ] L'article est autonome, accessible et tient en 10–15 minutes environ.
+- [x] L'instant de prédiction et l'horizon de la cible sont définis.
+- [x] Temps de l'événement, d'enregistrement et de disponibilité sont distingués.
+- [x] Les mécanismes de fuite sont expliqués causalement, pas seulement énumérés.
+- [x] La démonstration est explicitement synthétique et aucun résultat chiffré n'est inventé.
+- [x] Le pipeline est audité indépendamment du choix de l'algorithme.
+- [x] La distinction avec J15, le surapprentissage et le biais de sélection est nette.
+- [x] Les sources spécifiques aux mécanismes de fuite sont ingérées et localisées dans Wiki Knowledge.
+- [x] Les exercices sont réservés à un atelier séparé.
+- [ ] L'article est autonome, accessible et tient en 10–15 minutes environ : durée réelle, rendu, accessibilité et relecture restent à vérifier.
+
+
+## 13. Première rédaction
+
+Le premier article autonome est proposé dans [PR #525](https://github.com/JM-Brun/knowledge-stories/pull/525). Il suit la structure du dossier : contrat temporel, variable postérieure, prétraitement, dépendances entre partitions, agrégations futures, pipeline, audit et distinctions avec les problèmes voisins. Aucun score spectaculaire n'est inventé ; le tableau sert uniquement à expliciter les temps de disponibilité. Le brouillon reste `draft: true` et le manifeste conserve `outline`.
