@@ -127,7 +127,11 @@
 #quarto-content .theme-days a:hover { border-color: var(--cal-green); background: #dce9df; }
 #quarto-content .advent-calendar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Intrinsic sizing keeps the desktop grid multi-column while allowing
+     cards to wrap naturally as the available content width decreases. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: stretch;
+  width: 100%;
   gap: .8rem;
   margin: 1.25rem 0 .9rem;
 }
@@ -225,19 +229,13 @@
 #quarto-content .editorial-access summary { color: var(--cal-green); font-weight: 700; cursor: pointer; }
 #quarto-content .direct-access-details[open] summary,
 #quarto-content .editorial-access[open] summary { margin-bottom: .7rem; }
-@media (max-width: 900px) {
-  #quarto-content .advent-calendar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (max-width: 650px) {
   #quarto-content .calendar-status { grid-template-columns: 1fr; gap: .7rem; }
   #quarto-content .theme-index { grid-template-columns: 1fr; }
-  #quarto-content .advent-calendar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+  #quarto-content .advent-calendar { gap: .55rem; }
   #quarto-content .advent-door { min-height: 11.5rem; padding: .8rem; }
   #quarto-content .door-title { font-size: .85rem; }
   #quarto-content .door-action { font-size: .7rem; }
-}
-@media (max-width: 360px) {
-  #quarto-content .advent-calendar { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   #quarto-content .advent-door,
