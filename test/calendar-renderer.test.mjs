@@ -19,7 +19,7 @@ test("committed Quarto fragments are generated from the canonical calendar manif
 test("status fragments keep nested HTML out of Markdown indented code blocks", () => {
   for (const filename of ["fr-status.qmd", "en-status.qmd"]) {
     const status = renderCalendarFragments(manifest)[filename];
-    assert.match(status, /<div class="calendar-status-copy">[\r\n]+<strong>/);
-    assert.doesNotMatch(status, /^ {4,}</m, `${filename} must not indent raw HTML into a code block`);
+    assert.match(status, /<div class="calendar-status-copy">[\r\n]+<div><strong>/);
+    assert.match(status, /<\/strong><\/div>[\r\n]+<div><span>/);\n    assert.doesNotMatch(status, /^ {4,}</m, `${filename} must not indent raw HTML into a code block`);
   }
 });
