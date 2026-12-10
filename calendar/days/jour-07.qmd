@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Deux variables presque redondantes : que valent leurs coefficients ?"
 subtitle: "Jour 7 · Multicolinéarité, identifiabilité et stabilité prédictive"
 description: "Comment des prédictions peuvent rester identiques alors que les coefficients d'un modèle deviennent grands, opposés et difficiles à interpréter."
