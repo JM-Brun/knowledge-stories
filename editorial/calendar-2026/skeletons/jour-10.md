@@ -212,7 +212,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources à vérifier
 
-Référence d'optimisation à sélectionner ; vérifier les conditions exactes de convergence de l'exemple.
+Références identifiées et localisées dans l'article : Boyd & Vandenberghe (2004), *Convex Optimization*, §9.3–9.3.2, pp. 466–470, pour la descente de gradient, la recherche linéaire et le ralentissement lié au conditionnement ; Brunton, *Optimization: A Bootcamp for Machine Learning, Inverse Problems, and Control*, chap. 2, §2.1, pp. 55–56 (version de travail), pour la condition exacte de stabilité à pas fixe et le pas optimal quadratique. La note Cornell CS 4220 du 8 avril 2026 n'est pas retenue comme preuve de la borne exacte : elle énonce une condition plus restrictive \\(\\alpha<1/\\lambda_{\\max}\\) et comporte une incohérence apparente dans l'expression du rayon spectral. Les démonstrations du squelette restent à confronter à ces localisateurs.
 
 Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
 
