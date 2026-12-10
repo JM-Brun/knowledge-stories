@@ -1,0 +1,149 @@
+---
+draft: true
+title: "Un gain de 0,3 point est-il réel ?"
+subtitle: "Jour 19 · Comparer deux modèles sans confondre écart et progrès"
+description: "Pourquoi une comparaison appariée, l'incertitude d'échantillonnage et l'importance pratique sont nécessaires pour interpréter un petit gain."
+---
+
+> **Environ 10 à 15 minutes** — Deux modèles sont évalués sur les mêmes cas. Le premier obtient 87,0 % d'accuracy, le second 86,7 %. Le gain de 0,3 point est-il convaincant, reproductible ou utile ?
+>
+> **Prérequis** — Savoir lire une métrique de classification (J17), distinguer un test indépendant du jeu de développement (J15–J16).
+>
+> **À la fin** — Vous saurez définir la différence que vous cherchez à estimer, préserver l'appariement des observations, interpréter un intervalle d'incertitude et distinguer un gain statistique d'un progrès utile.
+
+## Un classement ne suffit pas à départager deux modèles
+
+Un tableau de benchmark affiche souvent une métrique par modèle, parfois avec plusieurs décimales. Une différence de 0,3 point peut sembler précise parce qu'elle est écrite avec un chiffre après la virgule. Pourtant, la précision d'affichage n'est pas la précision de l'estimation.
+
+Il faut d'abord savoir ce que mesure ce chiffre. Ici, nous prenons l'accuracy : la proportion de prédictions correctes sur un jeu de test. Nous comparons deux modèles déjà entraînés, évalués sur exactement les mêmes observations. La question est limitée : quelle différence d'accuracy ces deux modèles figés présentent-ils sur la population représentée par ce test ?
+
+Ce n'est pas encore la question de savoir lequel sera le meilleur après un nouvel entraînement, ni si l'écart changera dans un autre hôpital, une autre période ou une autre population.
+
+## Définir la différence avant de calculer
+
+Notons \(M_A\) et \(M_B\) les accuracies des modèles A et B. Fixons la convention :
+
+\[
+\Delta = M_A-M_B.
+\]
+
+Une valeur positive favorise A ; une valeur négative favorise B. Si l'accuracy est exprimée entre 0 et 1, un écart de 0,003 correspond à 0,3 point de pourcentage — et non à une hausse relative de 0,3 %.
+
+L'estimand doit préciser la population cible, la métrique, la période et les modèles comparés. Sans cela, « A gagne 0,3 point » n'est pas une conclusion suffisamment définie.
+
+## Les deux modèles ont été testés sur les mêmes cas
+
+Le détail déterminant est souvent invisible dans le tableau : A et B ont prédit les mêmes observations. Les deux séries de résultats sont donc appariées.
+
+Pour chaque cas \(i\), on peut définir :
+
+\[
+D_i =
+\mathbf{1}(\text{A correct sur }i)
+-
+\mathbf{1}(\text{B correct sur }i).
+\]
+
+La différence d'accuracy observée est la moyenne des \(D_i\). Chaque cas contribue par \(+1\) si A est correct et B incorrect, par \(-1\) dans le cas inverse, et par 0 si les deux modèles ont le même résultat.
+
+Cette structure importe. Les difficultés propres à un cas affectent souvent les deux modèles : les erreurs ne sont pas indépendantes. Comparer deux intervalles calculés séparément ignore cette covariance. Le chevauchement de deux intervalles marginaux ne constitue d'ailleurs pas un test de la différence.
+
+Pour estimer l'incertitude de \(\Delta\), il faut rééchantillonner les unités d'évaluation et recalculer la différence à chaque réplication, en conservant ensemble les deux résultats de chaque unité.
+
+## Une démonstration reproductible : 0,3 point sur 1 000 cas
+
+Construisons un jeu de 1 000 observations. Les deux modèles obtiennent :
+
+| Résultat sur un même cas | Nombre |
+|---|---:|
+| A et B sont corrects | 840 |
+| A est correct, B incorrect | 30 |
+| A est incorrect, B correct | 27 |
+| A et B sont incorrects | 103 |
+| **Total** | **1 000** |
+
+A est correct sur \(840+30=870\) cas, soit 87,0 %. B est correct sur \(840+27=867\) cas, soit 86,7 %. La différence observée est donc :
+
+\[
+\widehat{\Delta}=\frac{30-27}{1000}=0{,}003,
+\]
+
+soit 0,3 point de pourcentage.
+
+Les deux modèles ne diffèrent pourtant que sur 57 cas. Sur les 943 autres, ils ont le même statut de correction. C'est précisément cette information appariée que le calcul doit conserver.
+
+### Bootstrap apparié
+
+Une procédure simple pour cette démonstration :
+
+1. Tirer 1 000 cas avec remise parmi les 1 000 cas du test.
+2. Pour chaque cas tiré, conserver ensemble le résultat de A et celui de B.
+3. Recalculer les deux accuracies et leur différence.
+4. Répéter l'opération un grand nombre de fois.
+5. Utiliser les quantiles 2,5 % et 97,5 % des différences rééchantillonnées comme intervalle percentile à 95 %.
+
+Avec 200 000 réplications Monte-Carlo et une graine fixée à 20261210, l'intervalle percentile de cet exemple construit est approximativement :
+
+\[
+[-0{,}012\,;\,0{,}018],
+\]
+
+soit de −1,2 à +1,8 point de pourcentage. Il contient zéro et reste compatible avec un avantage de l'un ou l'autre modèle dans la population représentée. Le gain ponctuel de 0,3 point est donc très incertain à cette taille d'échantillon et avec seulement 57 cas discordants.
+
+Ce résultat n'est pas une preuve d'égalité. Il signifie que les données ne permettent pas ici de distinguer nettement les deux modèles avec cette procédure et ces hypothèses. L'intervalle est lui-même une estimation, dépend du plan de rééchantillonnage et ne résume pas toutes les sources d'incertitude.
+
+## Le bootstrap répond à une question précise
+
+Dans cet exemple, les modèles et leurs prédictions sont figés. Le rééchantillonnage décrit la variabilité liée aux unités du test, conditionnellement à ces deux modèles. Il ne simule pas de nouveaux entraînements.
+
+Cette limite change l'interprétation :
+
+- **Test indépendant et modèles figés :** le bootstrap apparié décrit l'incertitude d'échantillonnage de la différence sur la population représentée, sous les hypothèses du plan.
+- **Réentraînement des modèles :** les résultats peuvent varier avec les données d'entraînement, les graines et l'optimisation. Un bootstrap des seules prédictions ne mesure pas cette variabilité.
+- **Sélection parmi de nombreux modèles :** si le test a servi à choisir le gagnant, recalculer un intervalle autour du gagnant ne corrige pas l'optimisme induit par cette sélection.
+- **Observations dépendantes :** si plusieurs lignes appartiennent au même patient, client ou site, l'unité de rééchantillonnage doit respecter cette structure. Pour une dépendance temporelle, un bootstrap par blocs peut être nécessaire.
+
+Le bootstrap n'est donc pas une formule universelle. Le schéma doit correspondre à l'estimand et à l'unité indépendante. Pour étudier la performance d'une procédure de sélection, il faut réexécuter la sélection dans un protocole externe approprié, et non simplement rééchantillonner les prédictions du modèle déjà choisi.
+
+## Significatif ne veut pas dire important
+
+Un intervalle qui exclut zéro peut soutenir l'existence d'une différence dans le cadre statistique retenu. Il ne dit pas si cette différence change quelque chose à l'usage.
+
+Un gain de 0,3 point peut être négligeable dans une application, mais important dans une autre si les erreurs évitées concernent des événements graves ou un très grand volume. L'accuracy peut aussi masquer des effets opposés entre sous-groupes ou une dégradation sur la classe rare.
+
+Il faut donc définir avant l'évaluation une amélioration minimale qui changerait effectivement la décision, en tenant compte des coûts des faux positifs et faux négatifs, des ressources, des contraintes et des risques. Ce seuil ne doit pas être choisi après avoir vu le résultat.
+
+Une p-value ne répond pas à cette question. Elle ne donne ni la probabilité que A soit meilleur, ni l'importance du gain. L'estimation de la différence, son intervalle, les hypothèses et les conséquences pratiques doivent être présentés ensemble.
+
+## Une comparaison utile commence avant le test
+
+Pour que l'analyse soit interprétable, le protocole doit être fixé avant de consulter les résultats finaux :
+
+- choisir une métrique primaire cohérente avec l'objectif ;
+- définir les modèles et la population cible ;
+- conserver le même jeu de test et l'appariement des unités ;
+- préciser l'unité indépendante ou les groupes à rééchantillonner ;
+- choisir la méthode d'incertitude en fonction de la métrique et du plan ;
+- fixer une amélioration minimale pertinente et les analyses de sous-groupes justifiées ;
+- réserver le test final à l'évaluation, sans l'utiliser pour choisir le modèle.
+
+Cette discipline ne garantit pas que le gain sera grand. Elle garantit que la conclusion porte bien sur la question annoncée.
+
+## À retenir
+
+Un écart de 0,3 point est une estimation, pas une preuve de progrès. Lorsque deux modèles sont évalués sur les mêmes cas, la comparaison est appariée : il faut rééchantillonner les mêmes unités pour les deux modèles et calculer directement la différence à chaque réplication.
+
+L'intervalle obtenu décrit une incertitude conditionnelle aux modèles figés et au plan de test. Il ne capture pas automatiquement le réentraînement, la sélection du gagnant ou la dépendance ignorée entre observations. Enfin, une différence statistiquement discernable n'est pas nécessairement utile : l'importance pratique doit être définie avant l'analyse.
+
+## Références et traçabilité
+
+- Efron, B. & Tibshirani, R. J. (1993). *An Introduction to the Bootstrap*. Chapman & Hall. La fiche canonique est proposée dans [Wiki Knowledge PR #612](https://github.com/JM-Brun/wiki-knowledge/pull/612) et reste en statut draft, sans localisateurs de chapitre/page vérifiés.
+- Nadeau, C. & Bengio, Y. (2003). [*Inference for the Generalization Error*](https://doi.org/10.1023/A:1024068626366), *Machine Learning*, 52, 239–281. La fiche canonique est proposée dans [Wiki Knowledge PR #612](https://github.com/JM-Brun/wiki-knowledge/pull/612) et reste en statut draft, sans localisateurs précis vérifiés.
+- Dietterich, T. G. (1998). [*Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms*](https://doi.org/10.1162/089976698300017197), *Neural Computation*, 10(7), 1895–1923. Fiche Wiki Knowledge encore en statut draft ; résultats limités aux configurations étudiées dans l'article, notamment la classification et l'erreur de classification.
+- Dror, R. et al. (2018). [*The Hitchhiker’s Guide to Testing Statistical Significance in Natural Language Processing*](https://aclanthology.org/P18-1128/). Guide de choix des tests en NLP, pas une recette universelle pour toutes les métriques et tous les plans d'étude.
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="jour-18.html">← Jour 18 · Quand 80 % veut-il vraiment dire 80 % ?</a>
+<a href="../index.html">Le calendrier complet</a>
+<a href="jour-20.html">Jour 20 · Qu'est-ce qui a vraiment amélioré le modèle ? →</a>
+</nav>
