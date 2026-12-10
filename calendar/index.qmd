@@ -2,6 +2,7 @@
 title: "24 enquêtes pour voir les données autrement"
 subtitle: "Édition 2026 · 24 questions scientifiques, 24 expériences de pensée"
 description: "Une collection de 24 enquêtes autonomes en data science, statistiques et intelligence artificielle."
+css: index.css
 ---
 
 
