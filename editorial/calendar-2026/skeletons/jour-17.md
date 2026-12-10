@@ -147,6 +147,8 @@ Créer une page d'atelier hors article avec une matrice de confusion à complét
 
 ## 11. Sources et traçabilité
 
+**État documentaire après fusion de Wiki Knowledge #593 :** une note sur la documentation officielle scikit-learn des métriques de classification est présente dans `main` (`raw/references/scikit-learn-classification-metrics.md`). Elle documente notamment les dénominateurs, les conventions en cas de zéro et la convention de calcul de l'Average Precision. Elle reste une note brute : ingestion, audit des affirmations et rattachement à une fiche canonique ne sont pas confirmés. Sa présence ne vaut pas validation. La référence Guo et al. (2017), liée à la fiche canonique, concerne principalement la calibration et ne suffit pas à justifier les définitions de J17.
+
 **Source canonique :** Guo, C., Pleiss, G., Sun, Y. & Weinberger, K. Q. (2017), *On Calibration of Modern Neural Networks*, ICML 2017, https://proceedings.mlr.press/v70/guo17a.html. À réserver principalement à J18 ; ne pas lui attribuer les définitions de toutes les métriques de J17.
 
 **Références à vérifier et localiser avant rédaction :**
