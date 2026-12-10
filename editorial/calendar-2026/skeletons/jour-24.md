@@ -4,7 +4,6 @@ day: 24
 calendar: "2026"
 status: "skeleton"
 readingTimeTarget: "13–19 min"
-canonicalConcept: "Théorie de la décision, utilité et décision sous incertitude — concepts à relier ou créer après audit"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -40,7 +39,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Durée cible :** 13–19 minutes.
 
-À la fin, le lecteur doit être capable de reformuler le problème, d'effectuer le raisonnement annoncé, d'en reconnaître les hypothèses et d'identifier au moins une limite. La promesse ne sera considérée comme tenue que si l'activité finale vérifie effectivement cette capacité.
+À la fin, le lecteur doit être capable de comparer deux actions par leur coût conditionnel attendu, de dériver un seuil simple et d'identifier les hypothèses qui rendent cette règle pertinente. La vérification formelle des acquis relève d'un atelier séparé.
 
 ## 2. Situation d'entrée et fil narratif
 
@@ -54,29 +53,54 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** Théorie de la décision, utilité et décision sous incertitude — concepts à relier ou créer après audit.
+**État canonique vérifié :** aucun concept général de théorie de la décision, d'utilité espérée ou de décision sensible aux coûts n'a été retrouvé dans le registre Wiki Knowledge. Ne pas inventer d'identifiant ni promouvoir un concept voisin. La création éventuelle d'un concept appartient au dépôt Wiki et doit suivre un audit de périmètre.
 
-**Notions à couvrir :** probabilité conditionnelle, fonction de coût, utilité, seuil de décision, coût attendu, matrice de confusion, analyse de sensibilité.
+**Périmètre retenu pour J24 :** décision binaire sous incertitude par minimisation du coût conditionnel attendu. Il ne s'agit pas d'un cours général sur l'utilité, les préférences, la décision séquentielle ou l'optimisation sous contraintes.
 
-À compléter lors de la revue canonique :
-- **Prérequis à rappeler :** identifier ceux qui sont réellement indispensables et les expliquer brièvement dans l'article.
-- **Distinctions à rendre explicites :** préciser les confusions voisines qui changeraient le raisonnement.
-- **Approfondissements à signaler seulement :** éviter de transformer l'article en chapitre encyclopédique.
-- **Statut de la connaissance :** vérifier le contenu et le statut du concept dans Wiki Knowledge ; un concept draft n'est pas une référence validée.
+**Notions centrales :** probabilité conditionnelle de l'événement, actions possibles, matrice de coûts cohérente, coût conditionnel attendu, règle de décision et seuil.
 
-Le futur article devra définir chaque notion centrale, expliquer son mécanisme, préciser ses hypothèses et limites, puis la faire travailler dans un exemple. Il ne doit pas simplement énumérer les concepts.
+**Distinctions obligatoires :**
+- probabilité estimée vs décision prise ;
+- score brut vs probabilité conditionnelle utilisable ;
+- coût statistique d'une erreur vs coût opérationnel complet ;
+- seuil par défaut 0,5 vs seuil dérivé des coûts ;
+- règle optimale sous un modèle et des coûts donnés vs décision optimale dans un système réel avec contraintes.
+
+La source primaire retenue est Elkan (2001), dont la note de lecture et la fiche source sont proposées dans Wiki Knowledge PR #602. Cette PR n'est pas fusionnée : la source ne doit pas encore être décrite comme intégrée au registre.
 
 ## 4. Expérience, démonstration ou preuve
 
-**Dispositif proposé :** Comparer deux seuils sur un cas de maintenance préventive ou de dépistage avec coûts explicités ; calculer le coût total attendu.
+**Dispositif retenu :** maintenance préventive stylisée. Un modèle estime \(p=P(E=1\mid X=x)\), la probabilité conditionnelle d'une panne sur l'horizon considéré. L'organisation choisit entre intervenir et ne pas intervenir.
 
-**Matériel à préparer :**
-- données ou paramètres explicitement documentés ;
-- calculs reproductibles et vérifiés indépendamment ;
-- représentation visuelle seulement si elle rend un mécanisme ou un contraste plus intelligible ;
-- légende, unités, texte alternatif et équivalent textuel pour toute figure.
+Pour isoler la règle de décision, on suppose que :
+- l'intervention coûte \(c_I\), qu'une panne soit présente ou non ;
+- si l'on n'intervient pas et qu'une panne survient, le coût de défaillance est \(c_F\) ;
+- l'absence de panne sans intervention a un coût de référence nul ;
+- l'intervention empêche la panne sur l'horizon considéré. Cette hypothèse simplificatrice devra être explicitée, et non présentée comme une propriété générale de la maintenance.
 
-**Résultat attendu :** à préciser après exécution. Ne pas annoncer un résultat avant de l'avoir calculé ou observé.
+Les coûts conditionnels attendus sont alors :
+\[
+C(\text{intervenir}\mid x)=c_I,
+\qquad
+C(\text{ne pas intervenir}\mid x)=p\,c_F.
+\]
+On intervient lorsque \(c_I<p c_F\), soit :
+\[
+p>p^*=\frac{c_I}{c_F}.
+\]
+
+**Exemple chiffré**, en unités de coût abstraites : \(c_I=1\), \(c_F=20\), \(p=0{,}10\). Le seuil est \(p^*=0{,}05\). Le coût attendu de l'intervention est 1 ; celui de l'absence d'intervention est 2. La règle à 0,5 choisirait de ne pas intervenir et ferait ici un choix plus coûteux sous les hypothèses du modèle.
+
+**Sensibilité :** si \(c_I=3\) et \(c_F=20\), le seuil devient 0,15 ; pour la même probabilité \(p=0{,}10\), ne pas intervenir minimise le coût attendu. La probabilité n'a pas changé : seule la structure des coûts a changé.
+
+Cette formule est un cas particulier de la règle binaire générale dérivée à partir d'une matrice de coûts. Elle ne s'applique pas telle quelle si l'intervention n'empêche pas complètement l'événement, si les coûts dépendent du profil, si la capacité est limitée ou si plusieurs actions sont possibles.
+
+**Vérifications numériques :**
+- \(p=0{,}10\), \(c_I=1\), \(c_F=20\) : coûts attendus 1 et 2 ; intervention optimale.
+- \(p=0{,}10\), \(c_I=3\), \(c_F=20\) : coûts attendus 3 et 2 ; absence d'intervention optimale.
+- \(p=0{,}05\), \(c_I=1\), \(c_F=20\) : indifférence, les deux actions ont un coût attendu égal à 1.
+
+Aucun résultat empirique n'est annoncé : il s'agit d'une démonstration déterministe à partir d'hypothèses explicitement choisies.
 
 ## 5. Angle distinctif — contribution de cette journée
 
@@ -97,17 +121,9 @@ Allocation de ressources, maintenance, dépistage, fraude et politiques publique
 
 Le texte final devra expliciter une situation de travail, l'erreur plausible, la méthode ou le diagnostic pertinent, la conséquence sur l'analyse ou la décision, puis une limite de validité. Le transfert ne doit pas être une simple liste d'applications.
 
-## 7. Vérification des acquis
+## 7. Atelier séparé — vérification des acquis
 
-**Activité proposée :** Dériver le seuil pour deux coûts d'erreur puis expliquer comment une capacité limitée modifie la règle de décision.
-
-Prévoir 2 à 4 questions graduées :
-1. compréhension ou calcul direct ;
-2. prédiction de l'effet d'une modification ;
-3. transfert à un autre contexte ;
-4. éventuellement, identification d'une hypothèse insuffisante.
-
-La correction doit détailler le raisonnement, les conventions et les endroits où une hypothèse intervient.
+L'article du calendrier reste narratif et explicatif ; il ne contient pas d'exercices ni de correction. Un atelier distinct pourra faire varier les quatre coûts d'une matrice binaire, retrouver le seuil optimal, puis ajouter une contrainte de capacité pour montrer pourquoi un seuil individuel ne suffit plus lorsque les ressources sont limitées. La correction devra expliciter la convention de matrice (lignes = actions, colonnes = états réels), les hypothèses de probabilité et les limites de la règle.
 
 ## 8. Connexions
 
@@ -117,9 +133,11 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources à vérifier
 
-Berger, *Statistical Decision Theory and Bayesian Analysis* ; vérifier édition et formalisme adapté au niveau visé.
+**Source primaire retenue :** Charles Elkan (2001), [*The Foundations of Cost-Sensitive Learning*](https://ijcai.org/proceedings/2001/133), *Proceedings of IJCAI-01*, pp. 973–977. Le texte auteur consultable localise : §1, Eq. (1), coût conditionnel attendu ; §1.1–1.2, cohérence de la matrice et choix du référentiel des coûts ; §1.3, Eq. (2), seuil optimal ; §2, séparation entre apprentissage des probabilités et application de la décision sensible aux coûts. L'auteur souligne que les coûts ne sont pas nécessairement monétaires.
 
-Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
+La note de lecture et la fiche source `src-elkan-foundations-cost-sensitive-learning-2001` sont proposées dans Wiki Knowledge PR #602, statut `draft` ; elles ne sont pas encore dans `main`. Berger n'est pas conservé comme source centrale : le périmètre retenu est la décision binaire à coûts asymétriques, pas la théorie générale de la décision bayésienne.
+
+Pour chaque claim, associer la source et le localisateur précis. Distinguer la dérivation générale de l'exemple numérique construit. Ne pas présenter les coûts choisis comme des données observées ni publier de lien vers un espace privé.
 
 ## 10. Plan d'article pressenti
 
@@ -130,8 +148,8 @@ Pour chaque référence retenue, relever l'édition/version, le chapitre ou pass
 5. Exemple calculé, expérience ou démonstration.
 6. Limite ou contre-exemple.
 7. Application à une situation de Data Science.
-8. Questions et correction raisonnée.
-9. Synthèse et références.
+8. Synthèse.
+9. Références.
 
 Les titres définitifs pourront varier pour servir la narration. Ne pas forcer du code si un calcul, un schéma ou un raisonnement est plus pertinent.
 
