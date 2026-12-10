@@ -121,6 +121,21 @@ test("J07 keeps its editorial outline while its Quarto article remains buildable
   assert.equal(displayMathDelimiters.length, 24, "J07 must retain 12 complete Pandoc-supported display-math blocks");
 });
 
+test("J24 remains an unpublished Quarto draft while its editorial review is open", async () => {
+  const entry = manifest.days.find(({ day }) => day === 24);
+  assert.ok(entry, "J24 must exist in the manifest");
+  assert.equal(entry.status, "outline");
+  assert.equal(
+    entry.destination,
+    "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-24.md",
+  );
+
+  const article = await readFile(new URL("../calendar/days/jour-24.qmd", import.meta.url), "utf8");
+  const title = article.match(/^title: "([^"]+)"$/m)?.[1];
+  assert.equal(title, entry.title.fr, "J24 Quarto title must match the manifest");
+  assert.match(article, /^draft: true$/m, "J24 must remain a Quarto draft until editorial validation");
+});
+
 test("published manifest titles match the Quarto article front matter", async () => {
   const published = manifest.days.filter(({ status }) => status === "published");
   assert.ok(published.length > 0);
