@@ -154,7 +154,6 @@ Enfin, significativité statistique et importance pratique répondent à des que
 - Efron, B. & Tibshirani, R. J. (1993). [*An Introduction to the Bootstrap*](https://doi.org/10.1007/978-1-4899-4541-9), Monographs on Statistics and Applied Probability 57, Chapman & Hall. L'extrait consulté couvre les chapitres 1–2 ; le livre complet n'est pas archivé.
 - Nadeau, C. & Bengio, Y. (2003). [*Inference for the Generalization Error*](https://doi.org/10.1023/A:1024068626366), *Machine Learning*, 52, 239–281. Référence sur la variance des estimations de validation croisée et la variabilité des jeux d'entraînement.
 - Dror, R. et al. (2018). [*The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing*](https://aclanthology.org/P18-1128/), ACL 2018. Guide de choix des tests selon les tâches et métriques ; son domaine NLP ne remplace pas la justification propre à chaque expérience.
-- Les fiches canoniques Efron & Tibshirani et Nadeau & Bengio sont proposées dans [Wiki Knowledge PR #611](https://github.com/JM-Brun/wiki-knowledge/pull/611). La PR est en attente de validation technique ; les références externes ci-dessus sont celles effectivement consultées pour ce brouillon.
 
 <nav class="day-nav" aria-label="Navigation du calendrier">
 <a href="jour-18.html">← Jour 18 · Quand 80 % veut-il vraiment dire 80 % ?</a>
