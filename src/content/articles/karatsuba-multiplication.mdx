@@ -2,6 +2,7 @@
 title: "Karatsuba, trois produits au lieu de quatre"
 description: "Suivez le calcul de 1 234 × 5 678, puis voyez comment l’économie d’un produit à chaque découpage change le coût de la multiplication."
 date: 2026-11-20
+updated: 2026-12-09
 category: "Mathématiques"
 discipline: "Mathématiques"
 domain: "mathematics"
@@ -61,7 +62,7 @@ import MultiplicationMethodMap from "../../components/MultiplicationMethodMap.as
 
 Quand on multiplie deux grands nombres, on peut les couper en deux blocs : un bloc de poids fort et un bloc de poids faible. Le développement habituel fait apparaître quatre produits entre ces blocs.
 
-Karatsuba a remarqué que les deux produits croisés peuvent être obtenus indirectement. Cette méthode est publiée par A. Karatsuba et Yu. Ofman en 1962 ([notice bibliographique de l'article original](https://www.mathnet.ru/php/archive.phtml?jrnid=dan&option_lang=eng&paperid=26729&wshow=paper)). Au lieu de calculer les produits croisés séparément, on multiplie une seule fois les sommes des blocs, puis on soustrait les deux produits déjà calculés.
+L’idée de réduire récursivement le nombre de multiplications est publiée par A. Karatsuba et Yu. Ofman en 1962 ([notice bibliographique de l’article original](https://www.mathnet.ru/php/archive.phtml?jrnid=dan&option_lang=eng&paperid=26729&wshow=paper) ; [fiche de provenance et localisateurs dans Wiki Knowledge](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/karatsuba-ofman-1962.md)). L’article original ramène la multiplication à deux élévations au carré par une identité de différence de carrés, puis construit récursivement le carré à partir de trois carrés de blocs. La présentation par blocs et produit des sommes utilisée ici est une reformulation pédagogique moderne de cette économie de sous-multiplications ; elle ne reproduit pas pas à pas la preuve historique. Dans cette formulation, au lieu de calculer les deux produits croisés séparément, on multiplie une seule fois les sommes des blocs, puis on soustrait les deux produits diagonaux déjà calculés.
 
 On passe ainsi de **quatre multiplications de taille réduite à trois**. Dans le modèle équilibré, pour deux opérandes de taille comparable n, cette économie répétée récursivement conduit à un coût en <span class="term-aux">&#92;(\Theta(n^&#123;\log_2 3&#125;)&#92;)</span>, soit environ <span class="term-aux">&#92;(\Theta(n^&#123;1,585&#125;)&#92;)</span>, au lieu de <span class="term-common">&#92;(\Theta(n^2)&#92;)</span> pour la <span class="term-common">méthode classique</span>. Il s’agit du modèle asymptotique équilibré, et non du coût de toute paire d’opérandes dont le plus grand aurait n chiffres : si l’un des nombres est beaucoup plus court, la récursion peut s’arrêter plus tôt. La démonstration repose sur le nombre de sous-problèmes à chaque niveau de l’arbre de récursion ; elle est détaillée plus bas.
 
