@@ -1,7 +1,7 @@
 ---
 title: "De Toom–Cook à la FFT : accélérer la multiplication par convolution"
 description: "Passer du produit de polynômes à la convolution, puis aux transformations de Fourier et à la multiplication entière exacte."
-date: 2026-11-24
+date: 2026-12-10
 category: "Mathématiques"
 discipline: "Mathématiques"
 domain: "mathematics"
@@ -36,7 +36,7 @@ sources:
   - title: "A GMP-based implementation of Schönhage-Strassen’s large integer multiplication algorithm — Gaudry, Kruppa & Zimmermann (ISSAC 2007)"
     url: "https://members.loria.fr/PZimmermann/papers/fft.pdf"
     kind: "primary"
-    accessed: 2026-11-27
+    accessed: 2026-12-10
 series: "multiplication-karatsuba"
 seriesOrder: 4
 relatedArticles: ["multiplication-rapide-et-preuves-2026", "frontiere-theorique-multiplication-entiere-2026", "karatsuba-multiplication"]
@@ -99,8 +99,14 @@ La transformée de Fourier discrète (DFT) associe aux coefficients &#92;(a_0,&#
 Elle évalue en quelque sorte le polynôme &#92;(P&#92;) aux points &#92;(1,&#92;omega,&#92;omega^2,&#92;ldots,&#92;omega^&#123;N-1&#125;&#92;). La propriété fondamentale est :
 
 &#92;[
-&#92;widehat&#123;(a*b)&#125;_k=&#92;widehat a_k&#92;,&#92;widehat b_k.
+&#92;widehat&#123;(a*b)&#125;_k=&#92;widehat a_k&#92;cdot&#92;widehat b_k.
 &#92;]
+
+Ici, &#92;((a*b)&#92;) désigne la **convolution circulaire de longueur &#92;(N&#92;)** :
+&#92;[
+(a*b)_r=&#92;sum_&#123;j=0&#125;^&#123;N-1&#125;a_jb_&#123;(r-j)&#92;bmod N&#125;.
+&#92;]
+Ce n'est pas encore le produit de polynômes sans repliement : les indices supérieurs ou égaux à &#92;(N&#92;) sont ramenés modulo &#92;(N&#92;). La section suivante explique comment le zéro-padding permet de retrouver la convolution linéaire recherchée.
 
 Pour revenir aux coefficients, on utilise la transformée inverse :
 &#92;[
@@ -219,7 +225,7 @@ Pour retrouver le produit entier, on complète d'abord les blocs par des zéros 
 
 Il faut donc éviter une simplification trompeuse : **la borne de Schönhage–Strassen ne découle pas de la seule FFT en &#92;(O(K&#92;log K)&#92;)**. Elle dépend aussi du coût des opérations sur les coefficients et de la récursion des produits ponctuels.
 
-Pour situer les sources : la notice de [Schönhage et Strassen (1971)](https://doi.org/10.1007/BF02242355) confirme le résultat annoncé — &#92;(O(n&#92;log n&#92;log&#92;log n)&#92;) — mais le texte intégral n'a pas été vérifié ici ; cette référence primaire étaye donc la borne bibliographique, pas les détails de la dérivation exposée ci-dessus. Pour les mécanismes d'implémentation GMP, la source technique consultée est Gaudry, Kruppa et Zimmermann, *A GMP-based implementation of Schönhage-Strassen’s large integer multiplication algorithm*, ISSAC 2007, pp. 167–174 : §1, p. 2–3, décrit la réduction vers les convolutions et les transformées pondérées ; §2.1–2.2, p. 4–7, détaille l'arithmétique modulo &#92;(2^n+1&#92;), les papillons et l'organisation mémoire ([PDF auteur](https://members.loria.fr/PZimmermann/papers/fft.pdf)). Cette étude d'implémentation ne remplace pas l'article théorique de 1971.
+Pour situer les sources : la notice de [Schönhage et Strassen (1971)](https://doi.org/10.1007/BF02242355) confirme le résultat annoncé — &#92;(O(n&#92;log n&#92;log&#92;log n)&#92;) — mais le texte intégral n'a pas été vérifié ici ; cette référence primaire étaye donc la borne bibliographique, pas les détails de la dérivation exposée ci-dessus. Pour les mécanismes d'implémentation GMP, la source technique consultée est Gaudry, Kruppa et Zimmermann, *A GMP-based implementation of Schönhage-Strassen’s large integer multiplication algorithm*, ISSAC 2007, pp. 167–174 : §1, p. 2–3, décrit la réduction vers les convolutions et les transformées pondérées ; §2.1–2.2, p. 5–7, détaille l'arithmétique modulo &#92;(2^n+1&#92;), les papillons et l'organisation mémoire ([PDF auteur](https://members.loria.fr/PZimmermann/papers/fft.pdf)). Cette étude d'implémentation ne remplace pas l'article théorique de 1971.
 
 ## Pour approfondir : la frontière théorique
 
