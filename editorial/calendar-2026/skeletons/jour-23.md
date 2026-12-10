@@ -115,7 +115,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources identifiées — ingestion en attente
 
-Quatre notes de sources ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [PR Wiki Knowledge #595](https://github.com/JM-Brun/wiki-knowledge/pull/595). Elles ne sont pas encore ingérées ni canoniques.
+Quatre notes de sources ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [PR Wiki Knowledge #595](https://github.com/JM-Brun/wiki-knowledge/pull/595), fusionnée dans `main` le 10 décembre 2026. Elles sont désormais présentes dans le dépôt, mais restent des sources brutes : l'ingestion, l'audit de couverture et la validation des claims ne sont pas encore réalisés ; aucun concept canonique n'est donc revendiqué.
 
 - **Hyndman & Athanasopoulos (2021), *Forecasting: Principles and Practice*, 3e édition**, [édition en ligne](https://otexts.com/fpp3/), mise à jour en ligne le 28 septembre 2026. Référence pédagogique pour les motifs, les baselines naïves et l'évaluation à origine glissante.
 - **Tashman (2000), « Out-of-sample tests of forecasting accuracy: an analysis and review »**, *International Journal of Forecasting*, 16(4), 437–450, DOI [10.1016/S0169-2070(00)00065-0](https://doi.org/10.1016/S0169-2070(00)00065-0). Cadre les choix de fenêtre, d'origine, de recalibrage et de périodes de test.
