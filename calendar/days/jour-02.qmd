@@ -232,9 +232,9 @@ Les questions de réflexion et les exercices corrigés sont regroupés dans un [
 
 ## Pour aller plus loin
 
-- **OpenStax, Introductory Statistics 2e** — échantillonnage, plans de sondage et inférence : https://openstax.org/details/books/introductory-statistics-2e
-- **Groves et al., Survey Methodology** — couverture, non-réponse et qualité des enquêtes : https://www.wiley.com/en-us/Survey+Methodology%2C+2nd+Edition-p-9780470465462
-- **Sugiyama, Krauledat & Müller (2007), Covariate Shift Adaptation by Importance Weighted Cross Validation** — fondements de la validation pondérée : https://www.jmlr.org/papers/v8/sugiyama07a.html
+- **OpenStax**, *Introductory Statistics 2e*, chap. 1, §1.2, « Data, Sampling, and Variation in Data and Sampling » : vocabulaire introductif sur population, échantillon et variation. [Manuel](https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling).
+- **Groves et al.**, *Survey Methodology*, 2e éd., Wiley : ouvrage de référence pour les erreurs de couverture, les mécanismes de réponse et la qualité des enquêtes. Cette référence est indiquée comme approfondissement général ; aucun claim précis de l'article ne lui est attribué sans localisateur vérifié. [Notice éditeur](https://www.wiley.com/en-us/Survey+Methodology%2C+2nd+Edition-p-9780470465462).
+- **Masashi Sugiyama, Matthias Krauledat & Klaus-Robert Müller (2007)**, [*Covariate Shift Adaptation by Importance Weighted Cross Validation*](https://www.jmlr.org/papers/v8/sugiyama07a.html), *Journal of Machine Learning Research*, 8, 985–1005. §2.1, pp. 986–987, définit le covariate shift : $P(X)$ change tandis que $P(Y\mid X)$ reste stable, et introduit le ratio de densités (Eq. 3). §2.2, Eq. (4), p. 987, présente le risque empirique pondéré et signale ses limites de stabilité en échantillon fini. Le recours à ce cadre suppose notamment un ratio défini sur le support source ; il ne corrige pas un groupe totalement absent.
 
 ## Connexions utiles
 
