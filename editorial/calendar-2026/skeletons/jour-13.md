@@ -159,13 +159,21 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources à vérifier
 
-- Breiman, Friedman, Olshen & Stone (1984), *Classification and Regression Trees*, pour la méthode CART, les critères de split et l’élagage. La monographie est une référence de fond ; vérifier les localisateurs exacts avant rédaction.
-- Documentation officielle [scikit-learn — Decision Trees](https://scikit-learn.org/stable/modules/tree.html), notamment « Classification criteria » et « Mathematical formulation », pour les conventions d’implémentation et les critères disponibles.
-- Réutiliser la fiche canonique `gini-impurity-and-information-gain` pour les définitions et propriétés, sans recopier sa démonstration complète.
+### État documentaire vérifié — 10 décembre 2026
 
-Distinguer arbre de décision (famille de modèles), CART (procédure particulière de partitionnement binaire), Gini/entropie (critères), et élagage (contrôle de complexité).
+Le concept canonique `decision-trees` et les concepts liés Gini et CART sont toujours au statut `draft`. La fiche source `src-breiman-classification-regression-trees` est également `draft` et précise que la monographie de 1984 n'a pas été consultée en texte intégral : ses pages et sections sont des localisateurs bibliographiques tirés de la table des matières, non une vérification directe des arguments du livre.
 
-Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
+La page canonique `gini-impurity-and-information-gain` contient déjà une vérification de la formule et du gain pondéré contre la documentation officielle scikit-learn, §1.10.7.1 (« Classification criteria ») et §1.10.7 (« Mathematical formulation »). Cette documentation a été directement consultée et constitue la source technique directement vérifiée pour les formules mobilisées ici.
+
+### Références et portée
+
+- **Breiman, Friedman, Olshen & Stone (1984), *Classification and Regression Trees*.** Référence fondatrice pour CART. La fiche source indique les localisateurs bibliographiques : construction du classifieur, §2.3 p. 23 et §2.4 p. 27 ; règles de split, chapitre 4 p. 93. Ces localisateurs viennent de la table des matières : ne pas les présenter comme une lecture directe du texte intégral. DOI de l'édition électronique : https://doi.org/10.1201/9781315139470.
+- **Documentation officielle [scikit-learn — Decision Trees](https://scikit-learn.org/stable/modules/tree.html).** Source technique directement consultée pour les critères de classification (§1.10.7.1), la formulation mathématique du split (§1.10.7), la pondération par effectif et les limites de l'implémentation. Elle décrit scikit-learn ; elle ne doit pas être présentée comme une définition universelle de toutes les variantes d'arbres.
+- **Wiki Knowledge — [Impureté de Gini et gain d'information](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/concepts/impurete-gini-et-gain-d-information.md).** Fiche canonique `draft`, utilisée pour vérifier les calculs de l'exemple (parent 6/4 ; gains 0,08 et 0,32) et distinguer impureté, erreur de classification et accuracy. Elle n'est pas une source indépendante : ses preuves doivent rester reliées à la documentation et aux références qu'elle cite.
+
+Distinguer arbre de décision (famille de modèles), CART (procédure particulière de partitionnement binaire), Gini/entropie (critères), et élagage (contrôle de complexité). Le gain local calculé dans l'exemple ne démontre ni l'optimalité globale de l'arbre ni sa généralisation.
+
+Ne pas prétendre avoir vérifié directement le texte intégral de Breiman et al. (1984). Ne pas publier de lien vers un espace privé.
 
 ## 10. Plan d'article pressenti
 
