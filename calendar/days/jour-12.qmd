@@ -1,0 +1,132 @@
+---
+draft: true
+title: "Un modèle stable vaut parfois mieux qu'un modèle précis"
+subtitle: "Jour 12 · Biais, variance et sensibilité aux données"
+description: "Pourquoi deux modèles réentraînés sur des échantillons différents peuvent avoir des comportements différents, même lorsque leur qualité moyenne semble comparable."
+---
+
+> **Environ 10 à 15 minutes** — Deux modèles donnent des prédictions proches sur les données disponibles. Mais que se passe-t-il si l'on recommence l'expérience avec un autre échantillon ? L'un reste presque identique ; l'autre change fortement.
+>
+> **Prérequis** — Régression, prédiction et erreur quadratique. Les notions de biais, de variance et de bruit sont introduites dans l'article.
+>
+> **À la fin** — Vous saurez distinguer erreur systématique et sensibilité à l'échantillon, lire la décomposition biais–variance dans son cadre de validité et interpréter une expérience de réentraînement.
+
+## Un résultat dépend aussi des données que l'on aurait pu observer
+
+Un algorithme apprend à partir d'un échantillon. Si l'on recommence la collecte, les observations ne seront pas exactement les mêmes. Même lorsque la population et le protocole restent identiques, le nouvel échantillon varie.
+
+Cette variation peut modifier le modèle appris. Un arbre de décision, par exemple, choisit ses séparations à partir des observations présentes. Quelques points supplémentaires ou absents peuvent déplacer un seuil, changer une branche ou modifier les prédictions dans une région de l'espace.
+
+Il faut donc distinguer deux questions :
+
+- **Quelle erreur le modèle commet-il en moyenne ?**
+- **À quel point sa prédiction dépend-elle de l'échantillon particulier qui a servi à l'entraîner ?**
+
+La seconde question porte sur la stabilité de l'apprentissage. Elle ne se confond ni avec la précision d'un instrument de mesure, ni avec la robustesse à un changement de population, ni avec la stabilité temporelle d'un système en production.
+
+## Trois composantes d'une erreur de prédiction
+
+Considérons une entrée fixée \(x\). La réponse observée est modélisée par :
+
+\[
+Y=f(x)+\varepsilon,
+\]
+
+où \(f(x)\) est la réponse moyenne recherchée et où le bruit \(\varepsilon\) est centré, de variance \(\sigma^2(x)\), et indépendant de l'échantillon d'entraînement.
+
+Notons \(D\) un échantillon d'entraînement possible et \(\widehat f_D(x)\) la prédiction du modèle appris sur cet échantillon. Si l'on considère de nombreux échantillons possibles, la prédiction moyenne est :
+
+\[
+\overline f(x)=\mathbb E_D[\widehat f_D(x)].
+\]
+
+Sous ces hypothèses et avec une erreur quadratique, l'erreur de prédiction attendue se décompose exactement :
+
+\[
+\begin{aligned}
+\mathbb E_{D,\varepsilon}
+\left[(Y-\widehat f_D(x))^2\right]
+={}&
+\underbrace{\left(\overline f(x)-f(x)\right)^2}_{\text{biais au carré}}\\
+&+\underbrace{\mathbb E_D
+\left[(\widehat f_D(x)-\overline f(x))^2\right]}_{\text{variance}}\\
+&+\underbrace{\sigma^2(x)}_{\text{bruit conditionnel}}.
+\end{aligned}
+\]
+
+**Le biais au carré** mesure l'écart entre la fonction cible et la prédiction moyenne de l'algorithme. Si tous les échantillons conduisent à peu près à la même prédiction, mais que cette prédiction manque systématiquement la cible, le modèle est stable mais biaisé.
+
+**La variance** mesure la dispersion des prédictions lorsque l'on change l'échantillon d'entraînement. Un modèle peut viser juste en moyenne tout en produisant des prédictions très différentes d'un réentraînement à l'autre.
+
+**Le bruit conditionnel** représente la variabilité de la réponse qui subsiste à entrée fixée. Il est irréductible relativement aux variables observées et au modèle génératif retenu. Ajouter une variable informative ou changer le processus de mesure peut modifier ce terme : « irréductible » ne signifie pas que toute incertitude est immuable.
+
+La décomposition est une identité sur des expériences d'apprentissage possibles. Elle n'est pas directement calculable à partir d'un seul jeu de données : un échantillon unique ne révèle ni la prédiction moyenne sur tous les échantillons possibles, ni leur dispersion.
+
+## Comparer des modèles en répétant l'apprentissage
+
+Pour rendre cette distinction observable, on peut construire une expérience contrôlée dans laquelle la fonction cible et le mécanisme de bruit sont connus.
+
+On génère des observations selon :
+
+\[
+X\sim\mathcal U(0,1),\qquad
+Y=\sin(2\pi X)+\varepsilon,\qquad
+\varepsilon\sim\mathcal N(0,0.8^2).
+\]
+
+Chaque jeu d'entraînement contient 40 observations indépendantes. On génère 1 000 jeux différents, puis on ajuste deux arbres de régression sur chacun d'eux : un arbre de profondeur maximale 1 et un autre de profondeur maximale 8.
+
+Les deux modèles reçoivent exactement le même jeu à chaque répétition. Seule leur profondeur maximale diffère. On mesure leurs prédictions sur une grille régulière de 201 points entre 0 et 1. Pour chaque point de cette grille, on estime la prédiction moyenne et la variance entre les 1 000 réentraînements. On intègre ensuite les trois composantes sur la distribution uniforme de \(X\), par la règle des trapèzes.
+
+Le protocole est reproductible : graine NumPy 20261210, DecisionTreeRegressor avec min_samples_leaf=1 et random_state=0, NumPy 2.3.5 et scikit-learn 1.8.0. Le script et le CSV récapitulatif sont conservés dans le dossier expérimental du calendrier.
+
+| Profondeur maximale | Biais² intégré | Variance intégrée | Bruit | MSE intégrée |
+|---:|---:|---:|---:|---:|
+| 1 | 0,0637 | 0,1070 | 0,6400 | 0,8107 |
+| 8 | 0,0011 | 0,6334 | 0,6400 | 1,2745 |
+
+Dans cette expérience, l'arbre profond réduit nettement le biais : sa prédiction moyenne épouse mieux la fonction cible. Mais ses prédictions varient beaucoup plus d'un échantillon à l'autre. Sa variance intégrée est près de six fois celle de l'arbre peu profond.
+
+Le résultat final est contre-intuitif si l'on ne regarde que la capacité d'ajustement : l'arbre profond est plus flexible et son biais est plus faible, mais son erreur quadratique attendue intégrée est plus élevée. L'arbre peu profond, moins flexible, obtient ici une meilleure performance moyenne parce que sa variance plus faible compense largement son biais supérieur.
+
+## Ce que l'expérience montre — et ce qu'elle ne montre pas
+
+Le résultat dépend du monde construit pour l'expérience : fonction sinusoïdale, bruit gaussien d'écart-type 0,8, taille d'échantillon de 40, profondeurs choisies et procédure d'intégration. Il ne démontre pas que les arbres peu profonds sont généralement meilleurs, ni que la profondeur 8 est toujours excessive.
+
+Il montre plutôt pourquoi un score observé sur un échantillon ne suffit pas à caractériser un algorithme. La répétition de l'apprentissage révèle une dimension que le score unique masque : la sensibilité de la solution aux données disponibles.
+
+La stabilité n'est pas non plus une garantie de justesse. Un modèle qui produit presque toujours la même mauvaise prédiction a une faible variance, mais un biais important. Inversement, une prédiction moyenne proche de la cible peut cacher des modèles individuels très dispersés.
+
+Enfin, la décomposition classique présentée ici porte sur l'erreur quadratique et un modèle additif de bruit centré indépendant de l'entraînement. Pour une perte de classification comme zéro-un, les notions de biais et de variance doivent être définies autrement : on ne peut pas simplement recopier les trois termes de cette formule.
+
+## De la décomposition au diagnostic
+
+Dans une analyse réelle, on ne dispose généralement pas de la fonction cible. On ne peut donc pas séparer directement biais, variance et bruit comme dans l'expérience synthétique. On peut néanmoins rechercher des indices :
+
+- répéter l'entraînement sur des partitions ou rééchantillonnages adaptés à l'unité statistiquement indépendante ;
+- comparer la dispersion des prédictions, pas seulement celle des scores ;
+- examiner si les conclusions changent selon les sous-groupes ou les périodes ;
+- confronter les résultats à une baseline simple ;
+- conserver un jeu de test intact, distinct des données utilisées pour choisir le modèle.
+
+Ces diagnostics ont leurs limites. Une validation mal construite, une fuite de données, des observations dépendantes ou un changement de distribution peuvent donner une impression trompeuse de stabilité ou d'instabilité. Répéter des partitions ne corrige pas un protocole expérimental mal défini.
+
+La question utile n'est donc pas « quel modèle est le plus complexe ? », mais « quelle part de son erreur vient d'une approximation trop rigide, quelle part vient de sa sensibilité à l'échantillon, et dans quel cadre ces termes ont-ils un sens ? ».
+
+## À retenir
+
+Le biais décrit une erreur systématique de la prédiction moyenne ; la variance décrit la sensibilité aux échantillons d'entraînement ; le bruit conditionnel décrit l'incertitude restante à entrée fixée. Sous les hypothèses du modèle additif et avec la perte quadratique, ces composantes s'additionnent exactement.
+
+Un modèle plus flexible peut réduire le biais tout en augmentant la variance. Le meilleur compromis dépend du problème, des données et de la procédure d'apprentissage. Une solution stable n'est pas nécessairement juste ; une solution très ajustée n'est pas nécessairement généralisable.
+
+## Références
+
+- Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning*, 2e édition, chap. 7, §§7.2–7.3, notamment la décomposition de l'erreur quadratique et l'exemple du compromis biais–variance. [Site officiel du livre](https://hastie.su.domains/ElemStatLearn/).
+- Pedro Domingos (2000), [“A Unified Bias-Variance Decomposition for Zero-One and Squared Loss”](https://homes.cs.washington.edu/~pedrod/papers/aaai00.pdf), AAAI, p. 564–569. Cette extension montre pourquoi la définition des composantes dépend de la fonction de perte.
+- Leo Breiman (2001), [“Random Forests”](https://doi.org/10.1023/A:1010933404324), *Machine Learning*, 45, p. 5–32. Référence complémentaire sur la généralisation des forêts et le rôle de la force des arbres et de leur corrélation ; elle n'est pas la source de la décomposition quadratique présentée ici.
+
+<nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="jour-11.html">← Jour 11 · Régularisation</a>
+<a href="../index.html">Le calendrier complet</a>
+<a href="jour-13.html">Jour 13 · Arbres de décision →</a>
+</nav>
