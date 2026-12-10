@@ -25,7 +25,7 @@ Ce document est un dossier de conception, pas un article publiable. Il sera conv
 - Page Wiki : `wiki/concepts/validation-experimentale-et-fuites-de-donnees.md`.
 - Statut de la fiche : `active` ; entrée du registre : `reviewed`.
 - La fiche canonique traite notamment les fuites par groupe, prétraitement, sélection supervisée, doublons, temps et cible.
-- **Lacune de traçabilité à résoudre avant rédaction :** la fiche ne référence actuellement que Cawley & Talbot (2010), source centrée sur le biais de sélection lors de l'évaluation après sélection de modèle. Elle ne suffit pas à étayer les mécanismes de fuite détaillés dans J16. Ajouter et ingérer des références méthodologiques adaptées, avec localisateurs précis, avant de considérer le dossier documentaire comme complet.
+- **État de traçabilité au 10 décembre 2026 :** les sources méthodologiques manquantes ont été ajoutées à Wiki Knowledge et reliées à la fiche canonique : Kaufman et al. (2012), utilisé au niveau des métadonnées et du résumé uniquement (le texte intégral n'est pas archivé), et la documentation scikit-learn 1.8.0, §§11.1–11.2.2. La fiche distingue désormais temps de l'événement, temps d'enregistrement et temps de disponibilité. Les workflows du dépôt privé n'ont toutefois pas démarré de runner ; la parité complète du registre et wk-validate restent donc à confirmer avant de considérer le dossier documentaire comme validé.
 
 ---
 
@@ -129,16 +129,13 @@ Créer une page d'atelier hors calendrier avec des variables horodatées et un p
 
 ## 11. Sources et traçabilité
 
-**État documentaire après fusion de Wiki Knowledge #593 :** deux notes complémentaires sont désormais présentes dans `main` : Kaufman et al. (2012), `raw/papers/kaufman-et-al-2012-data-leakage.md`, et la documentation scikit-learn sur les pièges courants et la fuite, `raw/references/scikit-learn-common-pitfalls-data-leakage.md`. Elles restent des notes brutes : leur ingestion, l'audit de couverture et le rattachement à la fiche canonique ne sont pas confirmés. Leur présence ne valide donc pas encore les mécanismes détaillés dans J16. En particulier, la couverture de la disponibilité temporelle, des variables postérieures et des dépendances par groupe doit être contrôlée dans les fiches générées et complétée si nécessaire.
+**État documentaire après ingestion Wiki Knowledge #607 :** les notes brutes sont maintenant reliées à deux fiches sources canoniques. Kaufman et al. (2012), `src-kaufman-et-al-2012-data-leakage`, fournit l'ancrage général sur l'information cible non légitimement disponible ; la fiche précise que seule la notice et le résumé ont été vérifiés, pas le texte intégral. La documentation scikit-learn 1.8.0, `src-scikit-learn-common-pitfalls-data-leakage`, couvre les pièges de prétraitement et de sélection de variables ainsi que les pipelines (§§11.1–11.2.2). Les deux sources sont désormais liées à `experimental-validation-and-data-leakage`.
 
-**Source canonique actuellement liée :** Cawley & Talbot (2010), *On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation*, JMLR 11, 2079–2107, https://www.jmlr.org/papers/v11/cawley10a.html. Elle soutient le passage sur le biais de sélection, pas à elle seule la typologie des fuites.
+**Sources déjà liées au concept :** Cawley & Talbot (2010), pour le biais de sélection ; Kaufman et al. (2012), pour la formulation générale de la fuite ; scikit-learn 1.8.0, pour les protections opérationnelles liées au prétraitement et aux pipelines. Le concept formalise également le triplet temps de l'événement / temps d'enregistrement / temps de disponibilité.
 
-**Références à rechercher, vérifier et ingérer dans Wiki Knowledge avant rédaction :**
-- documentation scikit-learn, *Common pitfalls and recommended practices*, en particulier les sections consacrées à la fuite de données et aux pipelines ;
-- une référence méthodologique de recherche consacrée à la définition, aux formes et à la prévention du data leakage ;
-- si le cas médical est conservé, une source méthodologique sur les biais temporels et la disponibilité des variables en prédiction clinique.
+**Limites à conserver :** le texte intégral de Kaufman et al. n'est pas archivé ; ne pas lui attribuer une taxonomie détaillée au-delà des éléments visibles dans le résumé. La documentation scikit-learn ne couvre pas à elle seule les fuites par groupe, doublon ou toutes les formes de fuite temporelle. Le cas retenu dans J16 est un dossier opérationnel, pas un cas clinique : aucune source médicale spécialisée n'est donc requise à ce stade.
 
-Pour chaque source retenue, enregistrer l'identifiant sémantique, la version ou date de consultation, le passage précis et les affirmations qu'elle soutient. Ne pas faire passer une piste bibliographique pour une source déjà ingérée ou validée.
+**Validation encore attendue :** les jobs GitHub Actions du dépôt privé échouent avant le démarrage du runner, sans étapes ni logs. La parité du registre et l'exécution de `wk-validate` ne sont pas confirmées. Ne pas considérer le dossier documentaire comme clos avant cette vérification.
 
 ## 12. Critères de passage à l'article
 
@@ -148,6 +145,7 @@ Pour chaque source retenue, enregistrer l'identifiant sémantique, la version ou
 - [ ] La démonstration est explicitement synthétique ou reproductible ; aucun résultat n'est inventé.
 - [ ] Le pipeline est audité indépendamment du choix de l'algorithme.
 - [ ] La distinction avec J15, le surapprentissage et le biais de sélection est nette.
-- [ ] Les sources spécifiques aux mécanismes de fuite sont ingérées et localisées dans Wiki Knowledge.
+- [x] Les sources spécifiques aux mécanismes de fuite sont ingérées et localisées dans Wiki Knowledge.
+- [ ] La parité complète du registre et l'exécution de wk-validate sont confirmées.
 - [ ] Les exercices sont dans un atelier séparé.
 - [ ] L'article est autonome, accessible et tient en 10–15 minutes environ.
