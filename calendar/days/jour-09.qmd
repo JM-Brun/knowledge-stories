@@ -187,8 +187,8 @@ La bonne perte n'est pas celle qui produit le score le plus flatteur sur un jeu 
 
 ## Sources
 
-- **Tilmann Gneiting (2011)**, [“Making and Evaluating Point Forecasts”](https://doi.org/10.1198/jasa.2011.r10138), *Journal of the American Statistical Association*, 106(494), 746–762, §§1.3 et 3.3. Établit le lien entre score quadratique et moyenne, score absolu et médiane, puis score linéaire asymétrique et quantile ; insiste sur l'accord nécessaire entre score et fonction statistique visée.
-- **Roger Koenker et Gilbert Bassett Jr. (1978)**, [“Regression Quantiles”](https://doi.org/10.2307/1913643), *Econometrica*, 46(1), 33–50, introduction (§1) et §3, « Regression Quantiles ». L'introduction situe le problème des quantiles d'échantillon dans le modèle de localisation ; §3 écrit explicitement leur minimisation par perte linéaire asymétrique et sa généralisation à la régression.
+- **Tilmann Gneiting (2011)**, [“Making and Evaluating Point Forecasts”](https://doi.org/10.1198/jasa.2011.r10138), *Journal of the American Statistical Association*, 106(494), 746–762. §3.1, équation (18), caractérise les scores cohérents pour la moyenne et rappelle que l'erreur quadratique cible l'espérance ; §3.3, équations (24)–(25), établit le score linéaire asymétrique pour un quantile, avec la médiane comme cas \(\alpha=1/2\). L'introduction et §1.3 motivent l'accord nécessaire entre score et fonction statistique visée.
+- **Roger Koenker et Gilbert Bassett Jr. (1978)**, [“Regression Quantiles”](https://doi.org/10.2307/1913643), *Econometrica*, 46(1), 33–50. §3, p. 38, définit le quantile d'échantillon comme minimiseur d'une somme d'écarts absolus asymétriquement pondérés ; le même passage généralise ce problème au modèle linéaire. Les auteurs précisent que la perte absolue (\(\theta=1/2\)) donne la médiane.
 
 Le rapport de coûts 4:1 est une hypothèse pédagogique. Dans une application, il devrait être estimé avec les responsables métier à partir des conséquences réelles d'une demande non satisfaite et d'une capacité inutilisée.
 

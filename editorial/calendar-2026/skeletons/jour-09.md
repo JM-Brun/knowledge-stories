@@ -210,9 +210,14 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources à vérifier
 
-Shalev-Shwartz & Ben-David ; vérifier le passage exact sur risque empirique et distinguer les formulations.
+### Références effectivement mobilisées dans l'article
 
-Pour chaque référence retenue, relever l'édition/version, le chapitre ou passage utile, le type de source et les affirmations qu'elle soutient. Vérifier les sources primaires quand elles existent. Ne pas publier de lien vers un espace privé.
+- **Gneiting (2011), “Making and Evaluating Point Forecasts”** : §3.1, équation (18), pour la moyenne sous score quadratique ; §3.3, équations (24)–(25), pour les quantiles sous score linéaire asymétrique et le cas médian \(\alpha=1/2\). L'introduction et §1.3 soutiennent la nécessité d'accorder le score à la fonction statistique visée. DOI : https://doi.org/10.1198/jasa.2011.r10138.
+- **Koenker & Bassett (1978), “Regression Quantiles”** : §3, p. 38, définit le quantile empirique par minimisation d'écarts absolus pondérés asymétriquement et étend la construction à la régression. Le cas \(\theta=1/2\) correspond à la médiane. DOI : https://doi.org/10.2307/1913643.
+
+Ces deux références sont citées dans l'article public, mais aucune fiche source dédiée n'a été retrouvée dans le registre `wiki/sources` de Wiki Knowledge. Les localisateurs ci-dessus ont été contrôlés dans les versions consultables des textes ; l'ingestion et la création éventuelle de fiches sources canoniques restent une action distincte dans Wiki Knowledge. Le concept général `empirical-risk-and-loss-functions` reste absent du registre et ne doit pas être revendiqué.
+
+Pour chaque claim, associer une source et un localisateur exacts. Distinguer résultats théoriques, documentation logicielle et résultats de la simulation. Ne pas publier de lien vers un espace privé.
 
 ## 10. Plan d'article pressenti
 
