@@ -3,7 +3,7 @@ title: "Sept piles sur dix : est-ce assez pour conclure ?"
 day: 8
 calendar: "2026"
 status: "skeleton"
-readingTimeTarget: "12–18 min"
+readingTimeTarget: "12–15 min"
 canonicalConcept: "Maximum de vraisemblance (maximum-de-vraisemblance)"
 ---
 
@@ -91,7 +91,7 @@ La dérivée seconde est négative sur l'intervalle intérieur, ce qui établit 
 
 Préciser la distinction entre la vraisemblance d'une séquence ordonnée et la probabilité binomiale du nombre de piles : le facteur combinatoire $\binom nk$ ne dépend pas de $p$, donc il ne change pas l'estimateur.
 
-## 5. Deux échantillons, même estimation, évidence différente
+## 5. Deux échantillons, même estimation, force d'évidence différente
 
 Comparer deux expériences :
 
