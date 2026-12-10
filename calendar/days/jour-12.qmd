@@ -78,7 +78,7 @@ Chaque jeu d'entraînement contient 40 observations indépendantes. On génère 
 
 Les deux modèles reçoivent exactement le même jeu à chaque répétition. Seule leur profondeur maximale diffère. On mesure leurs prédictions sur une grille régulière de 201 points entre 0 et 1. Pour chaque point de cette grille, on estime la prédiction moyenne et la variance entre les 1 000 réentraînements. On intègre ensuite les trois composantes sur la distribution uniforme de \(X\), par la règle des trapèzes.
 
-Le protocole est reproductible : graine NumPy 20261210, DecisionTreeRegressor avec min_samples_leaf=1 et random_state=0, NumPy 2.3.5 et scikit-learn 1.8.0. Le script et le CSV récapitulatif sont conservés dans le dossier expérimental du calendrier.
+Le protocole est reproductible : graine NumPy 20261210, DecisionTreeRegressor avec min_samples_leaf=1 et random_state=0, NumPy 2.3.5 et scikit-learn 1.8.0. Le [script de simulation](https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/experiments/jour-12-bias-variance.py) et le [CSV des résultats](https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/experiments/jour-12-bias-variance-summary.csv) permettent de reproduire et d'inspecter le calcul.
 
 | Profondeur maximale | Biais² intégré | Variance intégrée | Bruit | MSE intégrée |
 |---:|---:|---:|---:|---:|
