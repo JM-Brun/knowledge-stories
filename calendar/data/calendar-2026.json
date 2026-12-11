@@ -415,8 +415,8 @@
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-20.md",
       "summary": {
-        "fr": "Revue de couverture terminée ; concept général et cinq fiches sources proposés dans Wiki Knowledge PR #614, en statut draft. Validation du registre en attente avant rédaction.",
-        "en": "Coverage review complete; general concept and five source records proposed in Wiki Knowledge PR #614, all draft. Registry validation pending before drafting."
+        "fr": "Concept de conception expérimentale et cinq fiches sources proposés dans Wiki Knowledge PR #614, fusionnée uniquement dans une branche intermédiaire et non intégrée à main ; le dossier documentaire et la validation du registre restent ouverts.",
+        "en": "Experimental-design concept and five source records proposed in Wiki Knowledge PR #614, merged only into an intermediate branch and not integrated into main; documentary review and registry validation remain open."
       }
     },
     {
@@ -430,8 +430,8 @@
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-21.md",
       "summary": {
-        "fr": "Concept ACP et trois fiches sources proposés dans Wiki Knowledge PR #615 ; tous restent draft, en attente de validation documentaire avant rédaction.",
-        "en": "PCA concept and three source records proposed in Wiki Knowledge PR #615; all remain draft pending documentary validation before drafting."
+        "fr": "Concept ACP et trois fiches sources proposés avec le clustering dans Wiki Knowledge PR #624, reconstruite depuis main ; tous restent draft, en attente des contrôles documentaires et du registre.",
+        "en": "PCA concept and three source records proposed alongside clustering in Wiki Knowledge PR #624, rebuilt from main; all remain draft pending documentary and registry checks."
       }
     },
     {
@@ -445,8 +445,8 @@
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-22.md",
       "summary": {
-        "fr": "Concept clustering/k-means et quatre fiches sources proposés dans Wiki Knowledge PR #616 ; tous restent draft, en attente de validation documentaire avant rédaction.",
-        "en": "Clustering/K-means concept and four source records proposed in Wiki Knowledge PR #616; all remain draft pending documentary validation before drafting."
+        "fr": "Concept clustering/k-means et quatre fiches sources proposés avec l'ACP dans Wiki Knowledge PR #624, reconstruite depuis main ; tous restent draft, en attente des contrôles documentaires et du registre.",
+        "en": "Clustering/K-means concept and four source records proposed alongside PCA in Wiki Knowledge PR #624, rebuilt from main; all remain draft pending documentary and registry checks."
       }
     },
     {
@@ -460,7 +460,8 @@
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-23.md",
       "summary": {
-        "fr": "Squelette éditorial à développer."
+        "fr": "Dossier réconcilié avec l'audit des affirmations et localisateurs ; PR Knowledge Stories #569 et #572 fusionnées. Le concept et les quatre sources sont dans Wiki Knowledge main via #617, mais restent draft ; les audits complémentaires #625–#627 sont ouverts. Aucun article rédigé.",
+        "en": "Editorial dossier aligned with the claim-and-locator audit; Knowledge Stories PRs #569 and #572 merged. The concept and four sources are in Wiki Knowledge main via #617 but remain draft; follow-up audits #625–#627 are open. No article has been drafted."
       }
     },
     {
