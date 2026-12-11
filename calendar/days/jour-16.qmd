@@ -149,6 +149,7 @@ Le bon modèle n'est pas celui qui connaît déjà la réponse dans les archives
 
 - Kaufman, S., Rosset, S., Perlich, C. & Stitelman, O. (2012). [*Leakage in data mining: Formulation, detection, and avoidance*](https://doi.org/10.1145/2382577.2382579), *ACM Transactions on Knowledge Discovery from Data*, 6(4), Article 15. Le texte intégral n'est pas archivé dans le corpus documentaire utilisé ici ; la référence soutient uniquement la définition générale et le rôle de la séparation apprendre/prédire.
 - [scikit-learn 1.8.0 — Common pitfalls and recommended practices, §§11.1–11.2.2](https://scikit-learn.org/1.8/common_pitfalls.html). Référence d'implémentation pour les prétraitements, la sélection supervisée et les pipelines.
+- [GroupKFold — scikit-learn 1.8](https://scikit-learn.org/1.8/modules/generated/sklearn.model_selection.GroupKFold.html) et [cross_val_score — scikit-learn 1.8](https://scikit-learn.org/1.8/modules/generated/sklearn.model_selection.cross_val_score.html). Références techniques pour la séparation par groupe et la transmission de l'argument `groups` au validateur.
 - Cawley, G. C. & Talbot, N. L. C. (2010). [*On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation*](https://www.jmlr.org/papers/v11/cawley10a.html), *Journal of Machine Learning Research*, 11, 2079–2107. Référence sur le biais de sélection, et non sur la typologie complète des fuites.
 
 
