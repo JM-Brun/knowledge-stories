@@ -193,3 +193,10 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] L'atelier séparé, s'il est créé, teste l'objectif annoncé.
 - [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
+
+
+## 12. Canonisation documentaire proposée — 11 décembre 2026
+
+La création du concept général `experimental-design-and-model-improvement-attribution` et les cinq fiches canoniques associées sont proposées dans [Wiki Knowledge PR #614](https://github.com/JM-Brun/wiki-knowledge/pull/614), empilée sur [PR #612](https://github.com/JM-Brun/wiki-knowledge/pull/612) pour les sources J19. Les cinq notes brutes reçoivent des identités sémantiques `src-*` afin que la synchronisation ne crée pas de doublons. Le registre projeté passe à 291 documents, 72 concepts et 164 sources sur la branche empilée.
+
+Les fiches et le concept restent au statut `draft`. Les métadonnées et les périmètres ont été confrontés aux pages Wiley, arXiv, MLSys et PMLR ; les localisateurs précis, l'audit des claims et la validation de la parité du registre restent à faire. PR #614 ne doit pas être fusionnée avant #612, puis validation combinée par `wk-sync --registry-only` et `wk-validate`. Aucun article J20 n'est encore rédigé.
