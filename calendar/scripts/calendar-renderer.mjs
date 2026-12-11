@@ -20,10 +20,10 @@ function renderStatus(manifest, language) {
     : `${published} articles published out of ${manifest.days.length}`;
   const detail = language === "fr"
     ? (next
-      ? `${remaining} dossiers de préparation consultables · prochaines publications à partir du ${next.day} décembre`
+      ? `${remaining} dossiers de préparation consultables · autres articles en cours de validation`
       : "Toutes les journées sont publiées.")
     : (next
-      ? `${remaining} editorial outlines available · further articles are scheduled from December ${next.day}`
+      ? `${remaining} editorial outlines available · further articles are under editorial review`
       : "All calendar days are published.");
   const aria = language === "fr"
     ? `${published} articles publiés sur ${manifest.days.length}`
