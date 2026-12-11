@@ -22,8 +22,8 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## État
 
-- [x] Références méthodologiques principales identifiées et présentes dans Wiki Knowledge ; ingestion et audit encore en attente.
-- [ ] Concept canonique et statut vérifiés après ingestion ; ne pas réutiliser le concept covariance existant, actuellement en draft, comme concept pivot.
+- [x] Références méthodologiques principales identifiées ; les fiches et le concept PCA sont proposés dans Wiki Knowledge PR #624, non fusionnée à cette date.
+- [ ] Concept canonique et statut vérifiés sur `main` après intégration et validation documentaire ; ne pas réutiliser le concept covariance existant, actuellement en draft, comme concept pivot.
 - [x] Exemple numérique de projection spécifié et calculs vérifiés algébriquement.
 - [ ] Angle distinctif et contribution pédagogique validés.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
@@ -153,3 +153,8 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 ## 12. État de la tentative de canonisation — 11 décembre 2026
 
 Le concept `principal-component-analysis` et les trois fiches sources ont été fusionnés dans la PR #615, mais uniquement vers la branche temporaire `ingest/j19-bootstrap-inference-sources`, pas vers `main`. La PR #612 qui portait cette branche a été fermée sans fusion ; la pile ne constitue donc pas une intégration canonique. [Wiki Knowledge PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624) reprend proprement les seuls changements J21 contre `main`. Elle reste ouverte et non validée. Les trois sources et le concept restent `draft` ; aucun article J21 n'est rédigé et le manifeste reste `outline`.
+
+
+## Mise à jour de suivi — 11 décembre 2026
+
+Le statut du dossier a été réconcilié avec Wiki Knowledge : le concept PCA et ses fiches sources sont proposés dans la PR #624, mais ne sont pas encore présents dans `main`. Les workflows privés associés à cette PR ont échoué avant toute étape (`runner_id=0`, sans logs exploitables) ; ce symptôme ne valide ni n'invalide le contenu scientifique. Le dossier reste un squelette : aucune rédaction d'article ni promotion de statut documentaire n'est engagée. L'exemple construit (covariance d'échantillon, valeurs propres 6 et 2/3, variance expliquée 90 %) a été revérifié algébriquement.
