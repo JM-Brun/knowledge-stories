@@ -4,7 +4,7 @@ day: 20
 calendar: "2026"
 status: "skeleton"
 readingTimeTarget: "10–15 min"
-canonicalConcept: "experimental-design-and-effect-attribution — page canonique active"
+canonicalConcept: "experimental-design-and-effect-attribution — page canonique reviewed"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -22,8 +22,8 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## État
 
-- [x] Concept canonique `experimental-design-and-effect-attribution` et statut `active` vérifiés dans Wiki Knowledge.
-- [x] Les cinq sources canoniques sont présentes dans Wiki Knowledge et reliées au concept actif ; leurs limites de preuve sont consignées.
+- [x] Concept canonique `experimental-design-and-effect-attribution` et statut `reviewed` vérifiés dans Wiki Knowledge.
+- [x] Les cinq sources canoniques sont présentes dans Wiki Knowledge, au statut `reviewed`, et reliées au concept ; leurs limites de preuve sont consignées.
 - [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
 - [ ] Angle distinctif et contribution pédagogique formulés.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
@@ -54,7 +54,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** `experimental-design-and-effect-attribution` — page canonique active dans Wiki Knowledge, `wiki/concepts/conception-experimentale-et-attribution-des-effets.md`. La fiche générale couvre les facteurs, unités expérimentales, randomisation, réplication, blocage, effets principaux, interactions, ablations conditionnelles, budget, sélection et reproductibilité. Elle complète `experimental-validation-and-data-leakage` et `statistical-inference-and-uncertainty` sans les remplacer. `experimental-design-and-llm-evaluation` reste la spécialisation LLM ; J20 conserve le cadre généraliste.
+**Concept pivot :** `experimental-design-and-effect-attribution` — page canonique `reviewed` dans Wiki Knowledge, `wiki/concepts/conception-experimentale-et-attribution-des-effets.md`. La fiche générale couvre les facteurs, unités expérimentales, randomisation, réplication, blocage, effets principaux, interactions, ablations conditionnelles, budget, sélection et reproductibilité. Elle complète `experimental-validation-and-data-leakage` et `statistical-inference-and-uncertainty` sans les remplacer. `experimental-design-and-llm-evaluation` reste la spécialisation LLM ; J20 conserve le cadre généraliste.
 
 **Notions à couvrir :** baseline, ablation, variable contrôlée, protocole, réplication, comparaison appariée, budget expérimental, interaction.
 
@@ -135,7 +135,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources canoniques intégrées
 
-Les cinq sources sont désormais des fiches canoniques au statut `active`, reliées à `experimental-design-and-effect-attribution` dans Wiki Knowledge. Elles ont été intégrées par [PR #611](https://github.com/JM-Brun/wiki-knowledge/pull/611), fusionnée dans `main` (commit `2f0d88c`). Les identifiants canoniques à utiliser sont ceux du registre, pas les identifiants alternatifs proposés ensuite dans les PR fermées #614 et #615.
+Les cinq sources sont des fiches canoniques au statut `reviewed`, reliées à `experimental-design-and-effect-attribution` dans Wiki Knowledge. Elles ont été intégrées par [PR #611](https://github.com/JM-Brun/wiki-knowledge/pull/611), fusionnée dans `main` (commit `2f0d88c`). Utiliser les identifiants du registre. La PR #614 a ensuite proposé un doublon de concept sous un autre identifiant, fusionné uniquement dans une branche temporaire ; il est explicitement exclu du modèle J20. La PR #615 concerne l'ACP et n'est pas une source alternative de J20.
 
 - **Montgomery (2021), *Design and Analysis of Experiments*, 10e éd.** Socle général : randomisation, réplication, blocs, plans factoriels et interactions. Ne fournit pas à lui seul un protocole propre aux pipelines ML.
 - **Meyes et al. (2019), *Ablation Studies in Artificial Neural Networks*.** Exemple d'ablation comme sonde de représentations et de robustesse des réseaux. Prépublication ; ne constitue pas une règle universelle de comparaison équitable.
@@ -147,7 +147,7 @@ Les cinq sources sont désormais des fiches canoniques au statut `active`, reli�
 
 **Couverture du biais de sélection :** la fiche active `experimental-validation-and-data-leakage` traite déjà la sélection parmi plusieurs configurations et ses garde-fous ; `statistical-inference-and-uncertainty` distingue l'incertitude conditionnelle après sélection de l'évaluation de la procédure de sélection. Les références J19 sont maintenant intégrées à Wiki Knowledge. J20 expliquera seulement comment la réutilisation adaptative de la validation affecte l'interprétation d'une série d'ablations, sans redévelopper ces mécanismes.
 
-**Décision de modélisation — intégration confirmée par Wiki Knowledge #611 :** la fiche générale a été créée sous l'identifiant canonique `experimental-design-and-effect-attribution` et son statut dans le registre est `active`. Ne pas créer de second concept sous `experimental-design-and-model-improvement-attribution`. Le périmètre est la conception d'expériences comparatives sur des pipelines ML, l'identification des facteurs, la randomisation/blocage/réplication, les interactions, l'interprétation des ablations et l'attribution prudente des gains. Il ne s'agit pas d'un concept général de causalité ni d'un doublon de validation ou d'inférence.
+**Décision de modélisation — intégration confirmée par Wiki Knowledge #611 :** la fiche générale a été créée sous l'identifiant canonique `experimental-design-and-effect-attribution` et son statut dans le registre est `reviewed`. Ne pas créer de second concept sous `experimental-design-and-model-improvement-attribution`. Le périmètre est la conception d'expériences comparatives sur des pipelines ML, l'identification des facteurs, la randomisation/blocage/réplication, les interactions, l'interprétation des ablations et l'attribution prudente des gains. Il ne s'agit pas d'un concept général de causalité ni d'un doublon de validation ou d'inférence.
 
 ### Matrice de couverture
 
