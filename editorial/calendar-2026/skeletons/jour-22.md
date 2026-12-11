@@ -22,10 +22,10 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## État
 
-- [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
-- [ ] Sources primaires et références vérifiées.
-- [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
-- [ ] Angle distinctif et contribution pédagogique formulés.
+- [ ] Concept canonique et statut vérifiés sur `main` dans Wiki Knowledge ; concept et fiches proposés dans la PR #624, non fusionnée à cette date.
+- [ ] Sources primaires et références vérifiées intégralement ; les références candidates et leur portée restent à auditer.
+- [x] Exemple 1D, affectations, centroïdes et inertie spécifiés et vérifiés algébriquement.
+- [x] Angle distinctif et contribution pédagogique formulés ; la distinction partition calculée / groupes naturels est explicite.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
 
 ---
@@ -154,3 +154,8 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 ## 12. État de la branche documentaire — 11 décembre 2026
 
 Le concept `cluster-analysis-and-k-means` et les quatre fiches sources ont été fusionnés dans la PR #616, mais uniquement vers la branche temporaire `ingest/j19-bootstrap-inference-sources`, pas vers `main`. La PR #612 qui portait cette branche a été fermée sans fusion ; la pile ne constitue donc pas une intégration canonique. [Wiki Knowledge PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624) reprend proprement les seuls changements J21/J22 contre `main`. Elle reste ouverte et non validée. Le corpus comprend Jain (2010), Lloyd (1982), Arthur & Vassilvitskii (2007) et la documentation scikit-learn clustering (version observée 1.9.1). Le DOI retenu pour Arthur & Vassilvitskii est `10.1145/1283383.1283494`, distinct de l'identifiant de catalogue `10.5555`. Les quatre sources et le concept restent `draft` ; aucun article J22 n'est rédigé et le manifeste reste `outline`.
+
+
+## Mise à jour de suivi — 11 décembre 2026
+
+Le concept `cluster-analysis-and-k-means` et ses fiches sources sont proposés dans Wiki Knowledge PR #624, non fusionnée dans `main`. Les workflows privés associés à cette PR ont échoué avant toute étape (`runner_id=0`, sans logs exploitables) ; la cause reste indéterminée et aucune validation automatisée n'est revendiquée. Le calcul construit sur `x=(0,1,2,8,9,10)` a été vérifié : affectations `{0,1,2}` et `{8,9,10}`, centroïdes 1 et 9, inertie intra-cluster 4. Cette vérification algébrique ne remplace pas l'audit des sources ni la validation du concept. Le dossier reste un squelette ; aucun article n'est rédigé.
