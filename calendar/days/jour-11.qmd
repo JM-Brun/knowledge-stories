@@ -45,7 +45,7 @@ La régression Ridge ajoute un coût qui pénalise les coefficients de grande am
 Le premier terme récompense l'ajustement aux observations. Le second fait payer les coefficients trop grands. Le paramètre \(\lambda\) règle l'arbitrage entre les deux.
 
 - Pour \(\lambda=0\), on retrouve les moindres carrés ordinaires.
-- Lorsque \(\lambda\) augmente, les coefficients sont davantage rapprochés de zéro.
+- Lorsque \(\lambda\) augmente, la norme L2 du vecteur de coefficients diminue ; les coefficients individuels ne suivent toutefois pas nécessairement une décroissance monotone, notamment lorsque les prédicteurs sont corrélés.
 - Si la pénalité devient excessive, le modèle perd sa capacité à représenter les variations pertinentes.
 
 Dans la convention écrite ici, la pénalité s'applique aux coefficients associés aux variables, pas à l'intercept. La valeur numérique de \(\lambda\) dépend de la normalisation choisie pour le terme d'erreur : une somme de carrés et une moyenne de carrés ne donnent pas la même échelle au paramètre de pénalisation.
@@ -54,13 +54,13 @@ Dans scikit-learn, le paramètre s'appelle `alpha`. Pour Ridge, l'objectif docum
 
 ## Ce que la pénalité change dans le modèle
 
-La pénalité L2 ne supprime généralement pas les coefficients : elle les rétrécit. Deux variables peuvent donc rester dans le modèle, mais leur contribution individuelle est atténuée.
+La pénalité L2 réduit la norme globale du vecteur de coefficients, mais ne force généralement aucun coefficient individuel à zéro. Avec des prédicteurs corrélés, un coefficient particulier peut même augmenter en valeur absolue sur une partie du chemin de régularisation. Ridge ne réalise donc pas une sélection automatique de variables.
 
 Ce mécanisme dépend de l'échelle des variables. Si une variable est exprimée en mètres et une autre en millimètres, une même variation physique ne correspond pas à des coefficients de même amplitude. Une pénalité appliquée directement à ces coefficients ne traite donc pas nécessairement les variables de manière comparable.
 
 C'est pourquoi on standardise souvent les prédicteurs avant Ridge. La moyenne et l'écart-type utilisés pour cette transformation doivent être estimés uniquement sur les données d'entraînement. En pratique, le prétraitement et le modèle doivent être réunis dans un pipeline afin d'éviter que des informations issues de la validation ou du test ne fuient vers l'entraînement.
 
-Ridge doit également être distingué de Lasso. La pénalité L1 de Lasso peut annuler exactement certains coefficients ; Ridge produit plutôt un rétrécissement continu. Rétrécir les coefficients n'est donc pas la même chose que sélectionner automatiquement des variables.
+Ridge doit également être distingué de Lasso. La pénalité L1 de Lasso peut annuler exactement certains coefficients ; Ridge pénalise la norme L2 du vecteur de coefficients, sans produire généralement de coefficients exactement nuls. Rétrécir les coefficients n'est donc pas la même chose que sélectionner automatiquement des variables.
 
 ## Une expérience : laisser davantage d'erreurs pour mieux prédire
 
