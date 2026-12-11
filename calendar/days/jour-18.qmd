@@ -31,11 +31,12 @@ Autrement dit, parmi les cas auxquels le modèle attribue une probabilité \(p\)
 
 Cette propriété porte sur des ensembles de prédictions comparables, pas sur un individu pris isolément. Si un dossier reçoit 80 %, cela ne signifie pas que l'événement a « 80 % de chances » au sens d'une garantie individuelle vérifiable après coup ; cela signifie que, sur un ensemble de cas comparables auxquels le modèle attribue cette probabilité, la fréquence observée devrait être voisine de 80 %.
 
-On distingue plusieurs niveaux :
+On peut distinguer plusieurs exigences, dont les termes varient selon les sources :
 
-- **Calibration marginale :** les probabilités annoncées correspondent globalement aux fréquences observées.
-- **Calibration par sous-groupe :** cette relation reste valable dans des groupes définis par des critères pertinents.
-- **Calibration conditionnelle :** la relation reste valable lorsqu'on conditionne sur des variables supplémentaires ; c'est une exigence plus forte.
+- **Calibration globale en moyenne (*calibration-in-the-large*) :** la moyenne des probabilités prédites correspond à la fréquence observée, soit \(\mathbb E[P]=\mathbb E[Y]\). C'est une condition nécessaire dans le cas usuel, mais elle ne suffit pas à établir la calibration sur toute l'échelle des scores.
+- **Calibration conditionnelle au score :** la relation définie plus haut, \(\Pr(Y=1\mid P=p)=p\), est vérifiée pour les valeurs de score considérées.
+- **Calibration par sous-groupe :** la relation conditionnelle au score reste valable dans des groupes définis par des critères pertinents.
+- **Calibration conditionnelle aux covariables :** la relation reste valable après conditionnement sur des variables supplémentaires ; c'est une exigence plus forte.
 
 Un modèle peut être calibré globalement tout en présentant des écarts dans certains groupes. La calibration doit donc toujours être rapportée à une population, une période et une définition de cible.
 
