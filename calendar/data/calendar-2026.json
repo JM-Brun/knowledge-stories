@@ -444,7 +444,8 @@
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-22.md",
       "summary": {
-        "fr": "Squelette éditorial à développer."
+        "fr": "Concept clustering/k-means et quatre fiches sources proposés dans Wiki Knowledge PR #616 ; tous restent draft, en attente de validation documentaire avant rédaction.",
+        "en": "Clustering/K-means concept and four source records proposed in Wiki Knowledge PR #616; all remain draft pending documentary validation before drafting."
       }
     },
     {
