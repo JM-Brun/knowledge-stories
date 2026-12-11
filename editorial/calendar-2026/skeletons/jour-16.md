@@ -77,16 +77,11 @@ Ne pas transformer cette liste en catalogue encyclopédique. L'article doit appr
 
 ## 5. Démonstration centrale : la variable qui arrive après la décision
 
-Construire un exemple synthétique minimal et explicitement artificiel :
+La première rédaction retient une scène opérationnelle illustrative (statut de clôture renseigné après l'intervention) et un tableau chronologique conceptuel distinguant les informations disponibles avant et après \\(t_0\\). Elle n'ajoute pas de jeu de données ni de score artificiel : la démonstration porte sur l'incompatibilité entre l'instant de disponibilité d'une variable et l'instant de prédiction.
 
-- définir une cible binaire associée à un événement futur ;
-- définir une variable « statut final » qui n'est renseignée qu'après cet événement ;
-- montrer que cette variable révèle la cible dans le jeu historique ;
-- supprimer cette variable et reconstruire les caractéristiques disponibles à \\(t_0\\).
+Le point démontré n'est pas qu'un modèle réel obtiendrait nécessairement un score parfait. C'est que l'évaluation avec une variable postérieure répond à une question impossible en production. Si une simulation chiffrée est ajoutée dans une version ultérieure, documenter le générateur, la graine, les effectifs, le modèle, la métrique et le protocole ; séparer le résultat construit de toute affirmation empirique.
 
-Le point démontré n'est pas qu'un modèle réel obtiendra nécessairement un score parfait. C'est que l'évaluation avec une variable postérieure répond à une question impossible en production. Si un score est calculé, documenter le générateur, la graine, les effectifs, le modèle, la métrique et le protocole ; séparer le résultat construit de toute affirmation empirique.
-
-Ajouter un schéma de chronologie (variables disponibles avant \\(t_0\\), variables disponibles après \\(t_0\\), cible future). Le texte alternatif doit transmettre la même distinction.
+Le tableau chronologique doit distinguer les variables disponibles avant \\(t_0\\), celles disponibles après \\(t_0\\) et la cible future. Le texte alternatif doit transmettre la même distinction.
 
 ## 6. Pourquoi le pipeline compte autant que le modèle
 
@@ -117,11 +112,11 @@ Ne pas présenter cette checklist comme une preuve formelle : c'est un outil de 
 
 Un split pertinent ne corrige pas un prétraitement fuyant ; un pipeline propre ne corrige pas un split qui ne représente pas la cible. Les contrôles sont complémentaires.
 
-## 9. Transfert : données médicales et prévision opérationnelle
+## 9. Transfert : données opérationnelles et agrégations temporelles
 
-Prendre un cas principal, pas une succession d'applications. Le cas médical peut reprendre les horodatages d'une variable de suivi : mesure réalisée avant la décision mais saisie après, diagnostic final, traitement déclenché par l'événement. Demander à quel moment le modèle est utilisé et quelles données sont alors réellement accessibles.
+Prendre un cas principal, pas une succession d'applications. La première rédaction retient un dossier opérationnel : statut de clôture renseigné après l'intervention, puis distingue les variables disponibles à l'instant de décision de celles qui ne le deviennent qu'ensuite.
 
-En contrepoint bref, mentionner les agrégats temporels : une moyenne calculée sur toute la série ne peut pas servir à prédire un point situé au milieu de cette série si elle incorpore les observations futures.
+En contrepoint bref, mentionner les agrégats temporels : une moyenne calculée sur toute la série ne peut pas servir à prédire un point situé au milieu de cette série si elle incorpore les observations futures. Ne pas introduire un cas médical sans source spécialisée supplémentaire.
 
 ## 10. Vérification des acquis — atelier séparé
 
@@ -139,13 +134,18 @@ Créer une page d'atelier hors calendrier avec des variables horodatées et un p
 
 ## 12. Critères de passage à l'article
 
-- [ ] L'instant de prédiction et l'horizon de la cible sont définis.
-- [ ] Temps de l'événement, d'enregistrement et de disponibilité sont distingués.
-- [ ] Les mécanismes de fuite sont expliqués causalement, pas seulement énumérés.
-- [ ] La démonstration est explicitement synthétique ou reproductible ; aucun résultat n'est inventé.
-- [ ] Le pipeline est audité indépendamment du choix de l'algorithme.
-- [ ] La distinction avec J15, le surapprentissage et le biais de sélection est nette.
+- [x] L'instant de prédiction et l'horizon de la cible sont définis.
+- [x] Temps de l'événement, d'enregistrement et de disponibilité sont distingués.
+- [x] Les mécanismes de fuite sont expliqués causalement, pas seulement énumérés.
+- [x] La démonstration conceptuelle est explicitement construite ; aucun résultat empirique ou score n'est inventé.
+- [x] Le pipeline est audité indépendamment du choix de l'algorithme.
+- [x] La distinction avec J15, le surapprentissage et le biais de sélection est nette.
 - [x] Les sources spécifiques aux mécanismes de fuite sont ingérées et localisées dans Wiki Knowledge.
 - [ ] La parité complète du registre et l'exécution de wk-validate sont confirmées.
-- [ ] Les exercices sont dans un atelier séparé.
-- [ ] L'article est autonome, accessible et tient en 10–15 minutes environ.
+- [x] Les exercices sont réservés à un atelier séparé.
+- [ ] L'article est autonome, accessible et tient en 10–15 minutes environ : durée réelle, rendu, accessibilité et relecture restent à vérifier.
+
+
+## 13. Première rédaction
+
+Un premier article autonome est proposé dans [PR #529](https://github.com/JM-Brun/knowledge-stories/pull/529). Il suit le contrat éditorial : instant de prédiction, disponibilité de l'information, quatre mécanismes de fuite, pipeline, audit et distinctions avec les problèmes voisins. Le tableau temporel est conceptuel ; aucun score ou résultat empirique n'est avancé. Le brouillon reste `draft: true` et le manifeste conserve `outline`.
