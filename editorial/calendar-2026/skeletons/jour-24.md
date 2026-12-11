@@ -53,7 +53,7 @@ Ce document est un **dossier de conception et de suivi éditorial**. Un premier 
 
 ## 3. Carte de couverture conceptuelle
 
-**Décision de couverture — 11 décembre 2026 :** ne pas créer un concept général de théorie de la décision pour le périmètre limité de J24. Le concept actif `classification-metrics-and-probability-calibration` couvre déjà le classement, la calibration et le choix d'un seuil opérationnel. Son extension avec la minimisation du coût conditionnel attendu et la dérivation du seuil binaire est proposée dans [Wiki Knowledge PR #618](https://github.com/JM-Brun/wiki-knowledge/pull/618). La source Elkan (2001), déjà présente sous forme de fiche draft, est enregistrée dans le registre et reliée au concept. La fiche et l'extension restent draft/non validées tant que les contrôles du registre et de la source ne passent pas.
+**Décision de couverture — 11 décembre 2026 :** ne pas créer un concept général de théorie de la décision pour le périmètre limité de J24. Le concept actif `classification-metrics-and-probability-calibration` couvre déjà le classement, la calibration et le choix d'un seuil opérationnel. Son extension par le coût conditionnel attendu et le seuil binaire a été intégrée dans `main` par [Wiki Knowledge PR #618](https://github.com/JM-Brun/wiki-knowledge/pull/618). La source Elkan (2001) est enregistrée au statut `draft` et son champ `related` pointe vers le concept ; la liste inverse `sources` du concept est en cours de synchronisation dans [PR #623](https://github.com/JM-Brun/wiki-knowledge/pull/623). La fusion de #618 n'a pas validé la source ni les contrôles privés, signalés sans steps/logs exploitables.
 
 **Périmètre retenu pour J24 :** décision binaire sous incertitude par minimisation du coût conditionnel attendu. Il ne s'agit pas d'un cours général sur l'utilité, les préférences, la décision séquentielle ou l'optimisation sous contraintes.
 
@@ -66,7 +66,7 @@ Ce document est un **dossier de conception et de suivi éditorial**. Un premier 
 - seuil par défaut 0,5 vs seuil dérivé des coûts ;
 - règle optimale sous un modèle et des coûts donnés vs décision optimale dans un système réel avec contraintes.
 
-La source primaire retenue est Elkan (2001). Sa note de lecture et sa fiche `src-elkan-foundations-cost-sensitive-learning-2001` ont été intégrées dans `main` de Wiki Knowledge par la PR [#602](https://github.com/JM-Brun/wiki-knowledge/pull/602). **Intégration documentaire ne signifie pas validation canonique :** la fiche source conserve le lifecycle `draft` et ne doit pas être présentée comme une source pleinement validée.
+La source primaire retenue est Elkan (2001). Sa note de lecture et sa fiche `src-elkan-foundations-cost-sensitive-learning-2001` sont présentes dans `main` de Wiki Knowledge. La source a été enregistrée au registre par la PR [#618](https://github.com/JM-Brun/wiki-knowledge/pull/618), fusionnée ; elle conserve le statut documentaire `draft`. La relation source → concept est présente, mais la relation inverse dans la liste `sources` du concept est proposée dans [PR #623](https://github.com/JM-Brun/wiki-knowledge/pull/623). La présence dans le dépôt ne vaut pas validation sémantique ni promotion de la source.
 
 ## 4. Expérience, démonstration ou preuve
 
@@ -151,7 +151,7 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 ## 11. Critères de validation éditoriale
 
 - [x] L'angle narratif est concret et ne masque pas la question scientifique.
-- [ ] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués (aucun concept canonique général n'a été identifié dans le registre Wiki ; ne pas inventer d'identifiant).
+- [x] Le concept pivot existant `classification-metrics-and-probability-calibration` est actif et son extension sur le coût conditionnel attendu est intégrée ; la source Elkan reste `draft` et sa relation inverse est en attente de #623.
 - [x] Les calculs et exemples déterministes sont vérifiés ; les coûts sont des unités abstraites, non des observations.
 - [x] Le piège conceptuel est désamorcé avec un contre-exemple et une explication.
 - [x] Le transfert clarifie le passage d'une probabilité à une action, et expose la limite d'une décision individuelle sous contrainte de capacité.
@@ -162,6 +162,6 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 
 ## Mise à jour documentaire — 11 décembre 2026
 
-L'audit de périmètre conclut à une extension du concept existant plutôt qu'à la création d'un concept général de théorie de la décision. La PR [Wiki Knowledge #618](https://github.com/JM-Brun/wiki-knowledge/pull/618) enregistre la fiche source Elkan (2001), relie celle-ci au concept actif de métriques/calibration et ajoute la formule de décision par minimisation du coût conditionnel attendu. Elle distingue explicitement le seuil binaire de classification de la dérivation de maintenance (p^*=c_I/c_F) propre aux hypothèses simplificatrices de l'article.
+L'audit de périmètre conclut à une extension du concept existant plutôt qu'à la création d'un concept général de théorie de la décision. Wiki Knowledge PR #618 est fusionnée dans `main` : elle enregistre la fiche source Elkan (2001) et ajoute au concept actif la minimisation du coût conditionnel attendu et le seuil binaire `C_FP/(C_FP+C_FN)` sous les hypothèses indiquées. La dérivation de maintenance `p*=c_I/c_F` reste distincte et dépend de l'hypothèse de prévention parfaite.
 
-La source Elkan reste draft. Les contrôles techniques de #618 sont requis avant de considérer l'ingestion comme validée. L'article conserve `draft: true`, le manifeste `outline` ; aucune publication ni validation éditoriale n'est demandée par cette mise à jour.
+La source Elkan reste `draft`. Les workflows de #618 ont été signalés sans étapes ni logs exploitables ; la fusion ne prouve donc pas que les contrôles privés ont été exécutés. La relation inverse du concept vers Elkan est en cours de correction dans Wiki Knowledge PR #623. L'article conserve `draft: true`, le manifeste `outline` ; aucune publication ni validation éditoriale n'est demandée par cette mise à jour.
