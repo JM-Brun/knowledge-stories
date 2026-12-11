@@ -148,3 +148,10 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] L'atelier séparé, s'il est créé, teste l'objectif annoncé sans interrompre le récit.
 - [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
+
+
+## 12. Canonisation documentaire proposée — 11 décembre 2026
+
+Le concept `principal-component-analysis` et trois fiches sources (Jolliffe & Cadima 2016, Abdi & Williams 2010, documentation scikit-learn PCA version observée 1.9.1) sont proposés dans [Wiki Knowledge PR #615](https://github.com/JM-Brun/wiki-knowledge/pull/615), empilée sur PR #614 et #612. La fiche de concept formalise la définition variationnelle, les formulations covariance/SVD, les scores et loadings, l'approximation de rang faible, ainsi que les limites de l'ACP.
+
+Les quatre fiches restent au statut `draft`. Les métadonnées ont été vérifiées sur les pages Royal Society/PubMed, Wiley et la documentation scikit-learn ; les localisateurs de claims, l'audit détaillé et la validation du registre restent à faire. La documentation d'implémentation ne sera pas utilisée comme preuve mathématique. Aucun article J21 n'est encore rédigé ; le manifeste reste `outline`.
