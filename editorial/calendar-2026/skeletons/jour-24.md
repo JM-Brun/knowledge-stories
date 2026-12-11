@@ -165,3 +165,8 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 L'audit de périmètre conclut à une extension du concept existant plutôt qu'à la création d'un concept général de théorie de la décision. Wiki Knowledge PR #618 est fusionnée dans `main` : elle enregistre la fiche source Elkan (2001) et ajoute au concept actif la minimisation du coût conditionnel attendu et le seuil binaire `C_FP/(C_FP+C_FN)` sous les hypothèses indiquées. La dérivation de maintenance `p*=c_I/c_F` reste distincte et dépend de l'hypothèse de prévention parfaite.
 
 La source Elkan reste `draft`. Les workflows de #618 ont été signalés sans étapes ni logs exploitables ; la fusion ne prouve donc pas que les contrôles privés ont été exécutés. La relation inverse du concept vers Elkan est en cours de correction dans Wiki Knowledge PR #623. L'article conserve `draft: true`, le manifeste `outline` ; aucune publication ni validation éditoriale n'est demandée par cette mise à jour.
+
+
+## Mise à jour de suivi — 11 décembre 2026
+
+Wiki Knowledge PR #623, qui ajoute la relation inverse entre la fiche Elkan et le concept classification-metrics-and-probability-calibration, reste ouverte et non validée. Les workflows échouent avant attribution d'un runner (runner_id=0, sans étapes ni logs exploitables) ; aucune conclusion ne peut être tirée sur le contenu de cette modification. La fiche Elkan reste draft et le concept conserve son statut actuel. Le premier jet J24 reste en draft ; les vérifications éditoriales et de rendu restent à effectuer.

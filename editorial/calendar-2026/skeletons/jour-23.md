@@ -24,8 +24,8 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 - [x] Concept canonique `time-series-forecasting-and-chronological-validation` présent dans Wiki Knowledge `main` ; statut `draft`.
 - [x] Quatre fiches sources canoniques présentes dans Wiki Knowledge `main` ; statuts `draft`, audit détaillé encore requis.
-- [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
-- [ ] Angle distinctif et contribution pédagogique formulés.
+- [x] Exemple naïf à un pas et calcul de MAE spécifiés puis vérifiés indépendamment.
+- [x] Angle distinctif formulé et comparé aux rôles et limites des quatre références retenues.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
 
 ---
@@ -88,14 +88,15 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 **Piège central à désamorcer :** Un split aléatoire ne reproduit généralement pas le scénario de prévision à origine temporelle croissante. En présence de dépendance, de tendance, de dérive ou de variables construites avec le futur, il peut conduire à une estimation optimiste. Il n'est toutefois pas universellement invalide : sa pertinence dépend de la cible d'évaluation et des hypothèses sur le processus générateur. Stationnaire ne signifie pas simplement « sans tendance visible ».
 
-**Question éditoriale à résoudre avant rédaction :**
-1. Comment les ressources de référence expliquent-elles généralement le sujet ?
-2. Quelle hypothèse implicite, confusion, limite ou conséquence reste peu visible ?
-3. Qu'apporte précisément cette enquête au lecteur ?
-4. Quel exemple ou dispositif lui permet de découvrir cet apport ?
-5. Quelle question de transfert permet de vérifier qu'il l'a compris ?
+**Angle retenu : partir du scénario de prévision, pas d'une règle dogmatique sur le découpage.** La question n'est pas « faut-il toujours interdire K-fold ? », mais « quelle performance cherche-t-on à estimer, et quelles informations seront réellement disponibles au moment de prévoir ? ». L'article doit faire définir l'origine, l'horizon, la disponibilité des covariables et la politique de mise à jour avant de choisir le protocole d'évaluation.
 
-L'apport peut être une reconstruction pédagogique, une démonstration, un contre-exemple ou une connexion rigoureuse. Ne pas fabriquer une originalité scientifique.
+La comparaison des références donne une progression précise :
+- Hyndman & Athanasopoulos exposent les baselines et l'évaluation à origine glissante comme cadre pédagogique de prévision ;
+- Tashman montre que le protocole dépend de plusieurs choix distincts : origine fixe ou glissante, fenêtre fixe ou mobile, mise à jour ou recalibrage, une ou plusieurs périodes de test ;
+- Bergmeir, Hyndman & Koo établissent une exception conditionnelle à l'interdiction simpliste du K-fold : sa validité peut être défendue pour certaines prévisions autorégressives lorsque les erreurs des modèles candidats sont non corrélées ;
+- `TimeSeriesSplit` fournit une implémentation de fenêtres chronologiques croissantes, mais ne définit ni l'horizon, ni les covariables disponibles, ni la politique de réentraînement du système.
+
+**Contribution pédagogique :** faire découvrir que le découpage n'est pas une recette indépendante du problème. Le protocole doit reproduire l'estimand et le scénario de déploiement ; le split chronologique est généralement le choix prudent lorsque l'on prédit le futur à partir du passé, mais il ne dispense pas de spécifier le reste du protocole. Ne pas fabriquer une originalité scientifique : l'apport est la mise en cohérence de résultats méthodologiques souvent présentés séparément.
 
 ## 6. Transfert vers la pratique
 
@@ -152,3 +153,8 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 ## Mise à jour documentaire — 11 décembre 2026
 
 Wiki Knowledge PR #617 a été fusionnée dans `main` ; le concept et les quatre fiches sources sont donc présents au registre, tous au statut `draft`. Les workflows associés ont été signalés sans étapes ni logs exploitables : la fusion ne vaut pas validation automatisée ni audit complet des sources. Les identifiants canoniques à utiliser sont `src-hyndman-athanasopoulos-forecasting-principles-practice-2021`, `src-tashman-out-of-sample-forecasting-accuracy-2000`, `src-bergmeir-hyndman-koo-time-series-cross-validation-2018` et `src-scikit-learn-timeseriessplit-api-1-9`. Le contenu conceptuel distingue l'origine, l'horizon, la disponibilité, la fenêtre et la politique de mise à jour ; il reprend la nuance de Bergmeir, Hyndman & Koo (2018) : K-fold n'est pas universellement invalide pour toute série temporelle. Aucun article J23 n'est rédigé.
+
+
+## Mise à jour de suivi — 11 décembre 2026
+
+Le calcul construit du dossier a été revérifié : après les huit premières observations, les quatre prévisions naïves à un pas sont (17, 18, 20, 19), pour des observations (18, 20, 19, 21), soit des erreurs absolues (1, 2, 1, 2) et une MAE de 1,5. Cette vérification valide uniquement l'arithmétique de l'exemple, pas la performance prédictive de la baseline. La distinction entre origine fixe et origine glissante est formulée. L'angle retenu part de l'estimand et du scénario de déploiement : les références sont complémentaires, et aucune ne justifie une règle universelle interdisant K-fold. Wiki Knowledge PR #625 propose des paragraphes de pertinence propres aux quatre sources J23 et des localisateurs plus précis, mais reste non fusionnée ; les fiches et le concept demeurent draft. Aucun article J23 n'est rédigé.
