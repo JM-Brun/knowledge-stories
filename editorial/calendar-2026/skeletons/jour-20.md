@@ -212,6 +212,6 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 
 ## 12. Réconciliation documentaire — 11 décembre 2026
 
-Wiki Knowledge PR #611 a intégré le concept actif `experimental-design-and-effect-attribution` et les cinq sources canoniques actives listées ci-dessus. Les PR #614 et #615 ont été fermées sans fusion : elles proposaient des identifiants alternatifs et des fiches/concepts redondants, et ne doivent pas être réouvertes ou fusionnées telles quelles. La validation automatisée du dépôt privé (parité du registre et `wk-validate`) reste non confirmée, les jobs ayant échoué avant démarrage du runner et sans logs exploitables.
+Wiki Knowledge PR #611 a intégré dans `main` le concept `experimental-design-and-effect-attribution` et les cinq sources canoniques, tous au statut `reviewed`. La PR #614 a ensuite fusionné un concept J20 doublon et des fiches alternatives uniquement dans la branche temporaire `ingest/j19-bootstrap-inference-sources`, jamais dans `main` ; cette modélisation est exclue de J20. La PR #615 concerne l'ACP (J21), pas les sources canoniques J20. La validation automatisée privée de la branche actuelle reste non confirmée : les jobs échouent avant attribution du runner, sans étapes ni logs exploitables.
 
 La canonisation est donc effective dans les fichiers et le registre `main` ; le travail J20 restant porte sur la vérification des claims mobilisés, la conception d'un exemple pédagogique reproductible et la rédaction de l'article. Aucun article J20 n'est encore rédigé.
