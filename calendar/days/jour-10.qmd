@@ -230,4 +230,5 @@ Les calculs numériques de l'exemple sont reproduits directement à partir de la
 <nav class="day-nav" aria-label="Navigation du calendrier">
 <a href="jour-09.html">← Jour 09 · Que demande-t-on à un modèle quand on choisit sa perte ?</a>
 <a href="../index.html">Le calendrier complet</a>
+<a href="jour-11.html">Jour 11 · Payer pour un modèle plus simple →</a>
 </nav>
