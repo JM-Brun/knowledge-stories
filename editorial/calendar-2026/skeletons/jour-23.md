@@ -58,7 +58,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Notions à couvrir :** index temporel et fréquence, origine de prévision, horizon \(h\), tendance, saisonnalité, dépendance/autocorrélation, retards (lags), baseline naïve et saisonnière naïve, fenêtre d'entraînement croissante ou glissante, évaluation à origine glissante.
 
-**Distinctions structurantes :** prédire une valeur future à une origine donnée n'est pas interpoler une valeur manquante au milieu d'une série ; un split chronologique n'est pas un protocole complet sans horizon, politique de mise à jour et disponibilité des covariables ; La stationnarité et ses tests sont hors du périmètre de cet article : ils nécessitent une fiche dédiée et ne doivent pas être réduits à une lecture visuelle de la tendance.
+**Distinctions structurantes :** prédire une valeur future à une origine donnée n'est pas interpoler une valeur manquante au milieu d'une série ; un split chronologique n'est pas un protocole complet sans horizon, politique de mise à jour et disponibilité des covariables ; la stationnarité et ses tests sont hors du périmètre de cet article : ils nécessitent une fiche dédiée et ne doivent pas être réduits à une lecture visuelle de la tendance.
 
 À compléter lors de la revue canonique :
 - **Prérequis à rappeler :** identifier ceux qui sont réellement indispensables et les expliquer brièvement dans l'article.
