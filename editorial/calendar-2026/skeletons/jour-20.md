@@ -4,7 +4,7 @@ day: 20
 calendar: "2026"
 status: "skeleton"
 readingTimeTarget: "10–15 min"
-canonicalConcept: "À déterminer après revue de couverture documentaire ; ne pas créer de doublon avec les concepts de validation et d’inférence existants"
+canonicalConcept: "experimental-design-and-effect-attribution — page canonique active"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -22,8 +22,8 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## État
 
-- [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
-- [x] Références identifiées et notes brutes présentes dans Wiki Knowledge ; ingestion et audit encore en attente.
+- [x] Concept canonique `experimental-design-and-effect-attribution` et statut `active` vérifiés dans Wiki Knowledge.
+- [x] Les cinq sources canoniques sont présentes dans Wiki Knowledge et reliées au concept actif ; leurs limites de preuve sont consignées.
 - [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
 - [ ] Angle distinctif et contribution pédagogique formulés.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
@@ -54,7 +54,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** à déterminer après revue de couverture dans Wiki Knowledge. Les concepts actifs `experimental-validation-and-data-leakage` et `statistical-inference-and-uncertainty` couvrent déjà le protocole de validation, le biais de sélection et l'incertitude après sélection. Le concept `experimental-design-and-llm-evaluation` est spécifique aux LLM : il ne doit pas être recyclé comme concept canonique d'un article généraliste. J20 ne justifiera une nouvelle fiche que si la conception expérimentale générale et l'attribution des effets constituent un noyau de connaissance distinct, insuffisamment couvert par les fiches existantes.
+**Concept pivot :** `experimental-design-and-effect-attribution` — page canonique active dans Wiki Knowledge, `wiki/concepts/conception-experimentale-et-attribution-des-effets.md`. La fiche générale couvre les facteurs, unités expérimentales, randomisation, réplication, blocage, effets principaux, interactions, ablations conditionnelles, budget, sélection et reproductibilité. Elle complète `experimental-validation-and-data-leakage` et `statistical-inference-and-uncertainty` sans les remplacer. `experimental-design-and-llm-evaluation` reste la spécialisation LLM ; J20 conserve le cadre généraliste.
 
 **Notions à couvrir :** baseline, ablation, variable contrôlée, protocole, réplication, comparaison appariée, budget expérimental, interaction.
 
@@ -118,9 +118,9 @@ J15–J16 (validité), J19 (incertitude), J21–J24 (analyse et décision).
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
-## 9. Sources identifiées — ingestion en attente
+## 9. Sources canoniques intégrées
 
-Les cinq références suivantes ont été documentées sous forme de notes brutes dans la PR Wiki Knowledge [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593), fusionnée dans `main` le 9 décembre 2026. Elles sont présentes dans le dépôt, mais ne sont pas encore ingérées ni auditées ; elles ne constituent donc pas encore des sources canoniques validées.
+Les cinq sources sont désormais des fiches canoniques au statut `active`, reliées à `experimental-design-and-effect-attribution` dans Wiki Knowledge. Elles ont été intégrées par [PR #611](https://github.com/JM-Brun/wiki-knowledge/pull/611), fusionnée dans `main` (commit `2f0d88c`). Les identifiants canoniques à utiliser sont ceux du registre, pas les identifiants alternatifs proposés ensuite dans les PR fermées #614 et #615.
 
 - **Montgomery (2021), *Design and Analysis of Experiments*, 10e éd.** Socle général : randomisation, réplication, blocs, plans factoriels et interactions. Ne fournit pas à lui seul un protocole propre aux pipelines ML.
 - **Meyes et al. (2019), *Ablation Studies in Artificial Neural Networks*.** Exemple d'ablation comme sonde de représentations et de robustesse des réseaux. Prépublication ; ne constitue pas une règle universelle de comparaison équitable.
@@ -130,9 +130,9 @@ Les cinq références suivantes ont été documentées sous forme de notes brute
 
 **Articulation avec J15–J19 :** J15 fixe le protocole d'évaluation ; J16 contrôle les fuites ; J17–J18 caractérisent la performance et la qualité probabiliste ; J19 distingue les estimands de comparaison. J20 porte sur la construction du plan expérimental qui permet d'attribuer prudemment les différences observées aux modifications testées.
 
-**Couverture du biais de sélection :** pas de nouvelle source dédiée à ajouter à ce stade. La fiche active `experimental-validation-and-data-leakage` traite déjà la sélection parmi plusieurs configurations et les garde-fous (validation imbriquée, test indépendant) ; `statistical-inference-and-uncertainty` distingue l'incertitude conditionnelle après sélection de l'évaluation de la procédure de sélection. Ces fiches devront être vérifiées à nouveau après l'ingestion des références de J19. J20 expliquera seulement comment la réutilisation adaptative de la validation affecte l'interprétation d'une série d'ablations, sans redévelopper ces mécanismes. 
+**Couverture du biais de sélection :** la fiche active `experimental-validation-and-data-leakage` traite déjà la sélection parmi plusieurs configurations et ses garde-fous ; `statistical-inference-and-uncertainty` distingue l'incertitude conditionnelle après sélection de l'évaluation de la procédure de sélection. Les références J19 sont maintenant intégrées à Wiki Knowledge. J20 expliquera seulement comment la réutilisation adaptative de la validation affecte l'interprétation d'une série d'ablations, sans redévelopper ces mécanismes.
 
-**Décision de modélisation après revue de couverture — 10 décembre 2026 :** créer une fiche générale distincte, proposée sous l'identifiant sémantique `experimental-design-and-model-improvement-attribution`, au statut initial `draft`. Le périmètre est la conception d'expériences comparatives sur des pipelines ML, l'identification des facteurs, la randomisation/blocage/réplication, les interactions, l'interprétation des ablations et l'attribution prudente des gains. Il ne s'agit pas de créer un concept général de causalité ni de dupliquer la validation ou l'inférence. La création effective de la fiche et des sources canoniques reste conditionnée à leur ingestion et à la validation du registre.
+**Décision de modélisation — intégration confirmée par Wiki Knowledge #611 :** la fiche générale a été créée sous l'identifiant canonique `experimental-design-and-effect-attribution` et son statut dans le registre est `active`. Ne pas créer de second concept sous `experimental-design-and-model-improvement-attribution`. Le périmètre est la conception d'expériences comparatives sur des pipelines ML, l'identification des facteurs, la randomisation/blocage/réplication, les interactions, l'interprétation des ablations et l'attribution prudente des gains. Il ne s'agit pas d'un concept général de causalité ni d'un doublon de validation ou d'inférence.
 
 ### Matrice de couverture
 
@@ -148,7 +148,7 @@ Les cinq références suivantes ont été documentées sous forme de notes brute
 
 | Source | Apport exploitable | Limite à conserver |
 |---|---|---|
-| **Montgomery (2021), 10e éd.** | Fondement général de la stratégie expérimentale, des comparaisons contrôlées, randomisation, blocs, réplication, plans factoriels, interactions et confusion. La page éditeur confirme l'édition EMEA 10e, juillet 2021, ISBN 978-1-119-81695-9 ; le sommaire éditeur localise notamment les chapitres 2, 4–8 et 14. | Manuel général de plans d'expérience, pas protocole ML. La consultation du sommaire ne vaut pas lecture des chapitres : la fiche source restera draft jusqu'à vérification des localisateurs dans le livre. |
+| **Montgomery (2021), 10e éd.** | Fondement général de la stratégie expérimentale, des comparaisons contrôlées, randomisation, blocs, réplication, plans factoriels, interactions et confusion. La page éditeur confirme l'édition EMEA 10e, juillet 2021, ISBN 978-1-119-81695-9 ; le sommaire éditeur localise notamment les chapitres 2, 4–8 et 14. | Manuel général de plans d'expérience, pas protocole ML. La consultation du sommaire ne vaut pas lecture des chapitres : la fiche source est `active`, mais son périmètre probant reste limité aux métadonnées éditeur et à la couverture générale identifiée ; ne pas lui attribuer des affirmations page par page sans consulter l'édition. |
 | **Meyes et al. (2019)** | Études d'ablation d'unités simples et par paires dans deux réseaux ; les effets conjoints peuvent différer de la somme des effets isolés ; la récupération par réentraînement est étudiée. | Prépublication et étude ciblée sur les représentations/robustesse de réseaux ; ne définit pas un protocole universel de comparaison de pipelines. |
 | **Lipton & Steinhardt (2018)** | Alerte méthodologique sur l'attribution des gains : des améliorations attribuées à l'architecture peuvent provenir du réglage d'hyperparamètres ou d'autres changements concomitants. | Essai critique, pas étude contrôlée mesurant la fréquence de ces erreurs ni théorème d'identification causale. |
 | **Bouthillier et al. (2021)** | Modélise plusieurs sources de variation d'un benchmark ML : échantillonnage, augmentation, initialisation et choix d'hyperparamètres ; analyse les compromis entre qualité d'estimation et budget de calcul. | Résultats dépendants des protocoles et tâches étudiés. Le résultat de réduction de coût annoncé dans l'article ne constitue pas un facteur universel. |
@@ -195,8 +195,8 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
 
 
-## 12. Canonisation documentaire proposée — 11 décembre 2026
+## 12. Réconciliation documentaire — 11 décembre 2026
 
-La création du concept général `experimental-design-and-model-improvement-attribution` et les cinq fiches canoniques associées sont proposées dans [Wiki Knowledge PR #614](https://github.com/JM-Brun/wiki-knowledge/pull/614), empilée sur [PR #612](https://github.com/JM-Brun/wiki-knowledge/pull/612) pour les sources J19. Les cinq notes brutes reçoivent des identités sémantiques `src-*` afin que la synchronisation ne crée pas de doublons. Le registre projeté passe à 291 documents, 72 concepts et 164 sources sur la branche empilée.
+Wiki Knowledge PR #611 a intégré le concept actif `experimental-design-and-effect-attribution` et les cinq sources canoniques actives listées ci-dessus. Les PR #614 et #615 ont été fermées sans fusion : elles proposaient des identifiants alternatifs et des fiches/concepts redondants, et ne doivent pas être réouvertes ou fusionnées telles quelles. La validation automatisée du dépôt privé (parité du registre et `wk-validate`) reste non confirmée, les jobs ayant échoué avant démarrage du runner et sans logs exploitables.
 
-Les fiches et le concept restent au statut `draft`. Les métadonnées et les périmètres ont été confrontés aux pages Wiley, arXiv, MLSys et PMLR ; les localisateurs précis, l'audit des claims et la validation de la parité du registre restent à faire. PR #614 ne doit pas être fusionnée avant #612, puis validation combinée par `wk-sync --registry-only` et `wk-validate`. Aucun article J20 n'est encore rédigé.
+La canonisation est donc effective dans les fichiers et le registre `main` ; le travail J20 restant porte sur la vérification des claims mobilisés, la conception d'un exemple pédagogique reproductible et la rédaction de l'article. Aucun article J20 n'est encore rédigé.
