@@ -149,3 +149,10 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] L'atelier séparé, s'il est créé, teste l'objectif annoncé sans interrompre le récit.
 - [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
+
+
+## 12. Canonisation documentaire proposée — 11 décembre 2026
+
+Le concept `cluster-analysis-and-k-means` et quatre fiches sources sont proposés dans [Wiki Knowledge PR #616](https://github.com/JM-Brun/wiki-knowledge/pull/616), empilée sur les PR #615, #614 et #612. Le corpus comprend Jain (2010), Lloyd (1982), Arthur & Vassilvitskii (2007) et la documentation scikit-learn clustering (version observée 1.9.1). La note Arthur & Vassilvitskii a été corrigée : le DOI est `10.1145/1283383.1283494`, à distinguer de l'identifiant de catalogue `10.5555`.
+
+Le concept et les quatre fiches restent au statut `draft`. Les métadonnées ont été confrontées aux pages Elsevier, IEEE, Google Research/ACM et scikit-learn ; les localisateurs de claims, l'audit détaillé et la validation du registre restent à faire. Aucun article J22 n'est rédigé ; le manifeste reste `outline`.
