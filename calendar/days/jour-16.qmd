@@ -92,7 +92,7 @@ Avec scikit-learn, un `Pipeline` permet de chaîner les étapes et de les ajuste
 from sklearn.feature_selection import SelectKBest, f_classif
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import cross_val_score
+from sklearn.model_selection import GroupKFold, cross_val_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -103,10 +103,12 @@ pipeline = make_pipeline(
     LogisticRegression(max_iter=2_000),
 )
 
-scores = cross_val_score(pipeline, X, y, cv=cv)
+# groups contient l'identifiant de l'entité pour chaque ligne.
+cv = GroupKFold(n_splits=5)
+scores = cross_val_score(pipeline, X, y, cv=cv, groups=groups)
 ```
 
-Cet exemple suppose des variables numériques et un objet `cv` choisi en fonction de la cible de généralisation. À chaque fold, l'imputation, la normalisation, la sélection supervisée et le modèle sont ajustés sur les données d'entraînement du fold. Les données de validation servent à évaluer la chaîne ainsi ajustée.
+Cet exemple illustre le cas où la cible de généralisation concerne de nouvelles entités : `groups` contient, pour chaque ligne, l'identifiant du patient, du client ou de l'unité indépendante ; `GroupKFold` veille à ce qu'un groupe ne traverse pas les partitions. Cet argument doit être transmis à `cross_val_score` : déclarer seulement `cv=GroupKFold(...)` ne suffit pas. Pour une cible temporelle, il faut remplacer ce découpage par un séparateur chronologique adapté et conserver l'ordre des observations. À chaque fold, l'imputation, la normalisation, la sélection supervisée et le modèle sont ajustés sur les données d'entraînement du fold. Les données de validation servent à évaluer la chaîne ainsi ajustée.
 
 Un pipeline réduit le risque d'erreur d'ordonnancement ; il ne certifie pas l'absence de fuite. Une variable déjà construite à partir du futur reste fuyante même si elle entre dans un pipeline. Une transformation personnalisée peut aussi consulter une table externe, un identifiant ou une information postérieure. Il faut donc contrôler le contenu des variables autant que l'ordre des opérations.
 
