@@ -4,7 +4,7 @@ day: 23
 calendar: "2026"
 status: "skeleton"
 readingTimeTarget: "10–15 min"
-canonicalConcept: "À définir après audit ; concepts candidats : dépendance temporelle, prévision et validation chronologique"
+canonicalConcept: "time-series-forecasting-and-chronological-validation — page canonique draft"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -22,8 +22,8 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## État
 
-- [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
-- [ ] Sources primaires et références vérifiées.
+- [x] Concept canonique `time-series-forecasting-and-chronological-validation` présent dans Wiki Knowledge `main` ; statut `draft`.
+- [x] Quatre fiches sources canoniques présentes dans Wiki Knowledge `main` ; statuts `draft`, audit détaillé encore requis.
 - [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
 - [ ] Angle distinctif et contribution pédagogique formulés.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
@@ -54,7 +54,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** non arrêté. Le registre ne contient pas encore de concept canonique général dédié aux séries temporelles ou à la validation chronologique. Les concepts existants `experimental-validation-and-data-leakage` et `statistical-inference-and-uncertainty` peuvent couvrir des mécanismes transversaux, mais ne remplacent pas une modélisation de la dépendance temporelle et des protocoles de prévision.
+**Concept pivot :** `time-series-forecasting-and-chronological-validation`, présent dans Wiki Knowledge `main` au statut `draft`. Il formalise l'origine, l'horizon, la disponibilité des covariables, les fenêtres d'entraînement et la politique de mise à jour. Il complète `experimental-validation-and-data-leakage` et `statistical-inference-and-uncertainty` sans les remplacer.
 
 **Notions à couvrir :** index temporel et fréquence, origine de prévision, horizon \(h\), tendance, saisonnalité, dépendance/autocorrélation, retards (lags), baseline naïve et saisonnière naïve, fenêtre d'entraînement croissante ou glissante, évaluation à origine glissante.
 
@@ -113,9 +113,9 @@ J02 (échantillonnage), J03 (distribution), J15–J16 (validation/fuite), J19 (i
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
-## 9. Sources identifiées — ingestion en attente
+## 9. Sources canoniques présentes dans main — statut draft
 
-Quatre notes de sources ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [PR Wiki Knowledge #595](https://github.com/JM-Brun/wiki-knowledge/pull/595), fusionnée dans `main` le 10 décembre 2026. Les fiches canoniques et le concept `time-series-forecasting-and-chronological-validation` sont maintenant proposés dans [PR Wiki Knowledge #617](https://github.com/JM-Brun/wiki-knowledge/pull/617), sur une branche indépendante de la pile J19–J22. Les quatre sources et le concept restent au statut draft ; l'audit détaillé des claims, des localisateurs et la validation du registre restent à faire.
+Les quatre notes brutes ont été reliées à des fiches sources canoniques et au concept `time-series-forecasting-and-chronological-validation` par [Wiki Knowledge PR #617](https://github.com/JM-Brun/wiki-knowledge/pull/617), fusionnée dans `main` (merge commit `22b168fe3fefff0c6149030c60ce37380b5ccefd`). Les quatre fiches et le concept sont présents dans le registre principal, mais restent au statut `draft` ; l'audit détaillé des claims et des localisateurs doit être achevé avant toute promotion.
 
 - **Hyndman & Athanasopoulos (2021), *Forecasting: Principles and Practice*, 3e édition**, [édition en ligne](https://otexts.com/fpp3/), mise à jour en ligne le 28 septembre 2026. Référence pédagogique pour les motifs, les baselines naïves et l'évaluation à origine glissante.
 - **Tashman (2000), « Out-of-sample tests of forecasting accuracy: an analysis and review »**, *International Journal of Forecasting*, 16(4), 437–450, DOI [10.1016/S0169-2070(00)00065-0](https://doi.org/10.1016/S0169-2070(00)00065-0). Cadre les choix de fenêtre, d'origine, de recalibrage et de périodes de test.
@@ -151,6 +151,4 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 
 ## Mise à jour documentaire — 11 décembre 2026
 
-Les quatre notes brutes sont maintenant reliées à des fiches canoniques sémantiques et à un concept général dédié dans [Wiki Knowledge PR #617](https://github.com/JM-Brun/wiki-knowledge/pull/617). La fiche distingue explicitement le protocole de prévision (origine, horizon, disponibilité, fenêtre et politique de mise à jour) de la validation croisée générale. Elle reprend la nuance essentielle de Bergmeir, Hyndman & Koo (2018) : le K-fold n'est pas universellement invalide pour toute série temporelle ; le résultat est conditionnel à certaines configurations autorégressives et hypothèses.
-
-Les quatre sources et le concept restent draft. Les trois workflows de #617 échouent sans étapes ni logs de job exploitables (`steps: null`, `logs_url: null`), comme ceux des PR #612–#616. L'ingestion canonique est donc proposée, mais non validée. Aucun article J23 n'est rédigé.
+Wiki Knowledge PR #617 a été fusionnée dans `main` ; le concept et les quatre fiches sources sont donc présents au registre, tous au statut `draft`. Les workflows associés ont été signalés sans étapes ni logs exploitables : la fusion ne vaut pas validation automatisée ni audit complet des sources. Les identifiants canoniques à utiliser sont `src-hyndman-athanasopoulos-forecasting-principles-practice-2021`, `src-tashman-out-of-sample-forecasting-accuracy-2000`, `src-bergmeir-hyndman-koo-time-series-cross-validation-2018` et `src-scikit-learn-timeseriessplit-api-1-9`. Le contenu conceptuel distingue l'origine, l'horizon, la disponibilité, la fenêtre et la politique de mise à jour ; il reprend la nuance de Bergmeir, Hyndman & Koo (2018) : K-fold n'est pas universellement invalide pour toute série temporelle. Aucun article J23 n'est rédigé.
