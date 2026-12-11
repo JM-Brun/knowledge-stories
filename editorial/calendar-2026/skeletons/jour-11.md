@@ -60,7 +60,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 **Notions secondaires :** L1/Lasso et parcimonie, uniquement comme contraste bref ; validation croisée et sélection d'hyperparamètre, sans en faire un cours général.
 
 **Distinctions obligatoires :**
-- Ridge réduit généralement l'amplitude des coefficients, mais ne les annule pas exactement ; ne pas assimiler shrinkage et sélection de variables.
+- Ridge pénalise la norme L2 du vecteur de coefficients ; les coefficients individuels ne suivent pas nécessairement une décroissance monotone, surtout en présence de prédicteurs corrélés. Ne pas assimiler shrinkage et sélection de variables.
 - Une pénalité n'est pas une garantie d'amélioration : trop faible, elle ne corrige pas le surajustement ; trop forte, elle augmente le biais et peut sous-ajuster.
 - La complexité du modèle, la norme des coefficients et le degré polynomial sont liés dans l'expérience, mais ne sont pas des synonymes.
 - Le jeu de validation sert au choix de λ ; le jeu de test reste à l'écart jusqu'à l'évaluation finale.
