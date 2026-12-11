@@ -127,7 +127,7 @@ Mais dès que les conséquences des erreurs diffèrent, ce seuil peut devenir in
 
 Le seuil de 0,5 n'est donc pas inscrit dans la probabilité elle-même. Il découle d'une convention de décision particulière, avec des coûts symétriques.
 
-Une autre précaution est indispensable : un score de modèle n'est pas automatiquement une probabilité. La formule précédente utilise \(p=P(E=1\mid X=x)\), une probabilité conditionnelle interprétable pour une population et un horizon définis. Un score non calibré ne peut pas être comparé directement à un seuil probabiliste. Même une calibration satisfaisante à l'échelle globale ne garantit pas que les probabilités soient bien estimées pour chaque profil : il faut vérifier l'adéquation au contexte où la décision sera prise.
+Une autre précaution est indispensable : un score de modèle n'est pas automatiquement une probabilité. La formule précédente utilise \(p=P(E=1\mid X=x)\), une probabilité conditionnelle interprétable pour une population et un horizon définis. Un score non calibré ne peut pas être comparé directement à un seuil probabiliste. Même une calibration satisfaisante à l'échelle globale ne garantit pas que les probabilités soient bien estimées pour chaque profil : il faut vérifier l'adéquation au contexte où la décision sera prise. Cette distinction entre classement, exactitude prédictive et calibration est documentée notamment par Guo et al. (2017) ; la documentation scikit-learn décrit les diagrammes de fiabilité et leurs limites d'estimation par groupes.
 
 ## Le calcul ne suffit pas à décrire une organisation réelle
 
@@ -156,6 +156,8 @@ La première étape relève de la modélisation prédictive. Les deux suivantes 
 Dans un projet de Data Science, le travail ne s'arrête donc pas à sélectionner un modèle ou à optimiser un score. Il faut aussi expliciter ce que l'organisation cherche à éviter, ce qu'elle accepte de payer, et les contraintes dans lesquelles elle agit.
 
 Une bonne prédiction ne conduit pas automatiquement à une bonne décision. Elle fournit une information qui peut aider à décider. Le passage de l'une à l'autre exige un modèle des conséquences, des coûts défendables et une règle cohérente avec la situation réelle.
+
+Pour la distinction entre performance de classement et calibration des probabilités : Guo, C., Pleiss, G., Sun, Y. & Weinberger, K. Q. (2017), [“On Calibration of Modern Neural Networks”](https://proceedings.mlr.press/v70/guo17a.html), *Proceedings of ICML 2017*. Pour les diagrammes de fiabilité, les méthodes de calibration et les limites des estimations par intervalles : [documentation scikit-learn 1.8.0 — Probability calibration](https://scikit-learn.org/1.8/modules/calibration.html).
 
 ## Référence
 
