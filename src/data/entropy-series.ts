@@ -118,7 +118,7 @@ export const entropySeries = {
         ["Du comptage à la probabilité", "La probabilité d’un événement A s’obtient en sommant les probabilités des micro-états compatibles : P(A) = Σ_{mᵢ∈A} pᵢ ; sous équiprobabilité de N micro-états, elle se réduit à P(A) = Ω(A)/N."],
         ["Probabilité du macro-état", "Si les 16 micro-états sont équiprobables, P(k) = Ω(k)/16 = (1/16, 1/4, 3/8, 1/4, 1/16)."],
         ["Entropie de Boltzmann", "S = k_B ln Ω, sous l’hypothèse d’équiprobabilité des micro-états accessibles."],
-        ["Composition", "Si Ω_AB = Ω_A Ω_B pour deux systèmes indépendants, alors S_AB = S_A + S_B sous les mêmes hypothèses."],
+        ["Composition", "La factorisation exacte Ω_AB = Ω_A Ω_B vaut pour deux systèmes non-interagissants dont les énergies individuelles sont fixées ; si le couplage est négligeable dans le modèle retenu, elle peut être approchée. Sous les hypothèses équiprobables correspondantes, le logarithme transforme ce produit en somme. Avec échange d’énergie, le comptage porte sur les partages d’énergie et relève d’un autre calcul."],
         ["Pourquoi le logarithme", "Exiger que la mesure s’additionne pour des compositions indépendantes (f(xy) = f(x) + f(y)) conduit, sous une hypothèse de régularité, à la famille logarithmique ; sans cette hypothèse, l’unicité n’est pas garantie."]
       ],
       example:
@@ -197,7 +197,7 @@ export const entropySeries = {
         ["Maximum d’entropie", "Principe d’inférence qui maximise l’entropie sous contraintes, notamment une énergie moyenne fixée."]
       ],
       relations: [
-        ["Entropie de Gibbs", "S_G[p] = −k_B Σᵢ pᵢ ln pᵢ, avec le logarithme naturel ; lecture thermodynamique notée S_th, en J/K."],
+        ["Entropie de Gibbs", "S_G[p] = −k_B Σᵢ pᵢ ln pᵢ, avec le logarithme naturel. C’est l’entropie statistique de la distribution ; dans le cadre canonique à l’équilibre considéré ici, elle correspond à l’entropie thermodynamique S_th, en J/K. Ne pas étendre cette identification à une distribution arbitraire."],
         ["Pont avec Shannon", "Pour la même distribution discrète normalisée, S_G[p] = k_B·H_nat(P) ; la parenté est formelle, l’interprétation dépend du cadre."],
         ["Distribution canonique", "pᵢ = exp(−Eᵢ/(k_B T))/Z, avec Z = Σᵢ exp(−Eᵢ/(k_B T))."],
         ["Température et entropie", "1/T = (∂S/∂U)_{V,N}, à l’équilibre."],
@@ -278,7 +278,7 @@ export const entropySeries = {
       ],
       relations: [
         ["Shannon", "H(X) = −Σᵢ pᵢ log pᵢ."],
-        ["Gibbs physique", "S_G[p] = −k_B Σᵢ pᵢ ln pᵢ ; lecture thermodynamique notée S_th."],
+        ["Gibbs physique", "S_G[p] = −k_B Σᵢ pᵢ ln pᵢ ; dans le cadre canonique à l’équilibre considéré ici, elle correspond à S_th. Cette correspondance ne vaut pas pour une distribution arbitraire."],
         ["Boltzmann", "S_B = k_B ln Ω dans le cas équiprobable pertinent."],
         ["Physique", "pᵢ = softmax(−E/(k_B T))ᵢ dans l’ensemble canonique."],
         ["LLM", "pᵢ = softmax(z/τ)ᵢ ; l’entropie prédictive dépend du contexte, des logits, du tokenizer et de τ."],
