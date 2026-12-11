@@ -4,7 +4,7 @@ day: 22
 calendar: "2026"
 status: "skeleton"
 readingTimeTarget: "10–15 min"
-canonicalConcept: "À définir après ingestion et audit ; candidat : clustering, partitionnement et validation non supervisés"
+canonicalConcept: "cluster-analysis-and-k-means — proposé dans Wiki Knowledge PR #624 ; statut draft"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -54,7 +54,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** non arrêté. L'audit du registre Wiki Knowledge (9 décembre 2026) ne trouve pas de concept dédié au clustering, à k-means ou à la validation non supervisée. Les concepts `cart` et `decision-trees` concernent le partitionnement supervisé et ne doivent pas être réutilisés comme équivalents.
+**Concept pivot candidat :** `cluster-analysis-and-k-means`. Le concept et les quatre fiches sources sont reconstruits contre le `main` courant dans [Wiki Knowledge PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624), mais cette PR n'est pas fusionnée : aucun concept de clustering dédié n'est encore présent dans le registre `main`. Les cinq documents proposés restent au statut `draft`. Les concepts `cart` et `decision-trees` restent des concepts de partitionnement supervisé et ne sont pas des équivalents.
 
 **Notions à couvrir :** apprentissage non supervisé, partition, représentation des observations, distance euclidienne, mise à l'échelle, centroïde, fonction objectif (somme des carrés intra-cluster), affectation, mise à jour, initialisation, convergence vers un optimum local, choix de k et validation.
 
@@ -117,7 +117,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources identifiées — ingestion en attente
 
-Quatre notes de sources ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593), fusionnée dans `main` le 9 décembre 2026. Elles sont présentes dans le dépôt, mais restent des sources brutes : l'ingestion, l'audit de couverture et la validation des claims ne sont pas encore réalisés ; aucun concept canonique n'est donc revendiqué.
+Quatre notes de sources ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593), fusionnée dans `main` le 9 décembre 2026. Elles restent des sources brutes dans `main`. Leur canonisation (concept, quatre fiches sources, métadonnées sémantiques et registre) est proposée dans [PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624), ouverte contre le `main` courant et non fusionnée. Le concept et les fiches proposées restent `draft` ; l'audit détaillé des claims et localisateurs et la validation du registre restent à faire.
 
 - **Jain (2010), « Data clustering: 50 years beyond K-means »**, *Pattern Recognition Letters*, 31(8), 651–666, DOI [10.1016/j.patrec.2009.09.011](https://doi.org/10.1016/j.patrec.2009.09.011). Revue de cadrage sur les hypothèses des méthodes, la représentation, la similarité et la validation.
 - **Lloyd (1982), « Least squares quantization in PCM »**, *IEEE Transactions on Information Theory*, 28(2), 129–137, DOI [10.1109/TIT.1982.1056489](https://doi.org/10.1109/TIT.1982.1056489). Référence algorithmique pour l'alternance affectation/mise à jour et l'objectif quadratique.
@@ -153,6 +153,4 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 
 ## 12. État de la branche documentaire — 11 décembre 2026
 
-Le concept `cluster-analysis-and-k-means` et quatre fiches sources ont été proposés dans [Wiki Knowledge PR #616](https://github.com/JM-Brun/wiki-knowledge/pull/616), dont la base était la branche `ingest/j19-bootstrap-inference-sources`, et non `main`. La PR #616 a été fusionnée dans cette branche de travail empilée ; elle n'a donc pas intégré les fichiers au registre principal. Les PR #612, #614 et #615 de la chaîne sont fermées. Le concept et les quatre sources ne figurent pas dans `wiki/REGISTRY.yml` de `main` et leurs identifiants proposés ne sont pas canoniques à ce stade.
-
-Le corpus de travail comprend Jain (2010), Lloyd (1982), Arthur & Vassilvitskii (2007) et la documentation scikit-learn clustering (version observée 1.9.1). La note Arthur & Vassilvitskii a été corrigée dans cette branche : le DOI est `10.1145/1283383.1283494`, à distinguer de l'identifiant de catalogue `10.5555`. Une reprise éventuelle devra être une PR propre depuis `main`, après vérification des notes brutes et des identifiants, puis validation du registre et de `wk-validate` avec des logs exploitables. Aucun article J22 n'est rédigé ; le manifeste reste `outline`.
+Le concept `cluster-analysis-and-k-means` et les quatre fiches sources ont été fusionnés dans la PR #616, mais uniquement vers la branche temporaire `ingest/j19-bootstrap-inference-sources`, pas vers `main`. La PR #612 qui portait cette branche a été fermée sans fusion ; la pile ne constitue donc pas une intégration canonique. [Wiki Knowledge PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624) reprend proprement les seuls changements J21/J22 contre `main`. Elle reste ouverte et non validée. Le corpus comprend Jain (2010), Lloyd (1982), Arthur & Vassilvitskii (2007) et la documentation scikit-learn clustering (version observée 1.9.1). Le DOI retenu pour Arthur & Vassilvitskii est `10.1145/1283383.1283494`, distinct de l'identifiant de catalogue `10.5555`. Les quatre sources et le concept restent `draft` ; aucun article J22 n'est rédigé et le manifeste reste `outline`.
