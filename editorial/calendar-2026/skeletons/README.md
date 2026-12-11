@@ -25,7 +25,7 @@ Ce répertoire rassemble les **squelettes de conception des journées 6 à 24**.
 | 21 | Squelette prêt à développer | [Jour 21](jour-21.md) |
 | 22 | Squelette prêt à développer | [Jour 22](jour-22.md) |
 | 23 | Squelette prêt à développer | [Jour 23](jour-23.md) |
-| 24 | Squelette prêt à développer | [Jour 24](jour-24.md) |
+| 24 | Premier jet autonome rédigé dans `calendar/days/jour-24.qmd` ; revue de fond, rendu et accessibilité encore ouverts. | [Jour 24](jour-24.md) |
 
 ## Audit éditorial et réserve
 
@@ -51,4 +51,4 @@ Knowledge Stories traite les fondations générales de statistiques, mathématiq
 
 ## Référence de conception
 
-Les 24 squelettes ont été établis dans le dossier de conception du calendrier de Wiki Knowledge. Ce dépôt conserve ici une version de travail autonome, afin que la production des articles ne dépende pas de l'accès à un dépôt privé. Vérifier à nouveau les concepts et sources avant chaque publication.
+Les 24 dossiers de conception ont été établis dans Wiki Knowledge ; ce dépôt conserve les squelettes des jours 6 à 24 et les articles de départ des jours 1 à 5. Ce dépôt conserve ici une version de travail autonome, afin que la production des articles ne dépende pas de l'accès à un dépôt privé. Vérifier à nouveau les concepts et sources avant chaque publication.

@@ -21,7 +21,7 @@ Ce document est un **dossier de conception et de suivi éditorial**. Un premier 
 
 ## État
 
-- [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
+- [x] Concept canonique `classification-metrics-and-probability-calibration` et statut vérifiés dans Wiki Knowledge ; l'extension sur le coût conditionnel attendu est intégrée dans `main`, tandis que la source Elkan reste `draft` et la relation inverse proposée dans #623 reste à valider.
 - [x] Source primaire Elkan (2001) et localisateurs vérifiés sur le texte auteur.
 - [x] Exemple de maintenance stylisée, hypothèses et calculs contrôlés indépendamment.
 - [x] Angle distinctif et contribution pédagogique formulés.
@@ -128,7 +128,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Source vérifiée et statut documentaire
 
-**Source primaire retenue :** Charles Elkan (2001), [*The Foundations of Cost-Sensitive Learning*](https://ijcai.org/proceedings/2001/133), *Proceedings of IJCAI-01*, pp. 973–977. Le texte auteur consultable localise : §1, Eq. (1), coût conditionnel attendu ; §1.1–1.2, cohérence de la matrice et choix du référentiel des coûts ; §1.3, Eq. (2), seuil optimal ; §2, séparation entre apprentissage des probabilités et application de la décision sensible aux coûts. L'auteur souligne que les coûts ne sont pas nécessairement monétaires.
+**Source primaire retenue :** Charles Elkan (2001), [*The Foundations of Cost-Sensitive Learning*](https://ijcai.org/proceedings/2001/133), *Proceedings of IJCAI-01*, pp. 973–977. Les affirmations sur la distinction entre classement et calibration sont appuyées par Guo et al. (2017), *On Calibration of Modern Neural Networks*, et par la documentation scikit-learn 1.8.0 sur les diagrammes de fiabilité et leurs limites. Ces deux fiches sources sont actives dans Wiki Knowledge ; Elkan reste `draft`. Le texte auteur consultable localise : §1, Eq. (1), coût conditionnel attendu ; §1.1–1.2, cohérence de la matrice et choix du référentiel des coûts ; §1.3, Eq. (2), seuil optimal ; §2, séparation entre apprentissage des probabilités et application de la décision sensible aux coûts. L'auteur souligne que les coûts ne sont pas nécessairement monétaires.
 
 La note de lecture brute Elkan a été intégrée dans `main` de Wiki Knowledge par la PR [#602](https://github.com/JM-Brun/wiki-knowledge/pull/602). La fiche canonique `src-elkan-foundations-cost-sensitive-learning-2001` et son entrée de registre ont été ajoutées par la PR [#618](https://github.com/JM-Brun/wiki-knowledge/pull/618), fusionnée dans `main`. La fiche conserve le statut documentaire `draft` : sa présence dans le dépôt ne vaut pas validation sémantique ni promotion canonique. La relation source → concept est présente ; la relation inverse dans la liste `sources` du concept reste proposée dans [PR #623](https://github.com/JM-Brun/wiki-knowledge/pull/623). Berger n'est pas conservé comme source centrale : le périmètre retenu est la décision binaire à coûts asymétriques, pas la théorie générale de la décision bayésienne.
 
