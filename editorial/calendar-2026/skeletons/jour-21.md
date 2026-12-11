@@ -150,8 +150,8 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
 
 
-## 12. Canonisation documentaire proposée — 11 décembre 2026
+## 12. État de la tentative de canonisation — 11 décembre 2026
 
-Le concept `principal-component-analysis` et trois fiches sources (Jolliffe & Cadima 2016, Abdi & Williams 2010, documentation scikit-learn PCA version observée 1.9.1) sont proposés dans [Wiki Knowledge PR #615](https://github.com/JM-Brun/wiki-knowledge/pull/615), empilée sur PR #614 et #612. La fiche de concept formalise la définition variationnelle, les formulations covariance/SVD, les scores et loadings, l'approximation de rang faible, ainsi que les limites de l'ACP.
+Le concept `principal-component-analysis` et trois fiches sources (Jolliffe & Cadima 2016, Abdi & Williams 2010, documentation scikit-learn PCA version observée 1.9.1) ont été proposés dans [Wiki Knowledge PR #615](https://github.com/JM-Brun/wiki-knowledge/pull/615). Cette PR est désormais **fermée sans fusion** et reposait sur les PR #614 et #612, elles-mêmes fermées. Le concept et les trois fiches ne sont donc pas présents dans le registre `main` de Wiki Knowledge. Seules les notes brutes ajoutées antérieurement sont disponibles ; les identifiants proposés dans #615 ne doivent pas être considérés comme canoniques.
 
-Les quatre fiches restent au statut `draft`. Les métadonnées ont été vérifiées sur les pages Royal Society/PubMed, Wiley et la documentation scikit-learn ; les localisateurs de claims, l'audit détaillé et la validation du registre restent à faire. La documentation d'implémentation ne sera pas utilisée comme preuve mathématique. Aucun article J21 n'est encore rédigé ; le manifeste reste `outline`.
+Une reprise devra créer une PR propre depuis `main`, limitée au concept PCA, aux trois sources canoniques, aux métadonnées d'identité des notes brutes et aux entrées correspondantes du registre. Les contrôles de parité et `wk-validate` devront être exécutés avec des logs exploitables avant toute fusion. Les workflows privés ayant récemment échoué avant démarrage du runner, cette validation reste un blocage explicite. Aucun article J21 n'est rédigé ; le manifeste reste `outline`.
