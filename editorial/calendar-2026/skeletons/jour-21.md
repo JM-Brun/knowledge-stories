@@ -4,7 +4,7 @@ day: 21
 calendar: "2026"
 status: "skeleton"
 readingTimeTarget: "10–15 min"
-canonicalConcept: "À définir après ingestion et audit de couverture ; candidat : analyse en composantes principales et approximation de rang faible"
+canonicalConcept: "principal-component-analysis — proposé dans Wiki Knowledge PR #624 ; statut draft"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -54,7 +54,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot :** non arrêté. Le registre ne contient pas encore de concept PCA ; `expectation-variance-and-covariance` existe mais son statut est `draft` et son périmètre ne couvre pas l'ACP. Ne pas le promouvoir implicitement ni créer une fiche redondante avant l'ingestion des sources.
+**Concept pivot candidat :** `principal-component-analysis`. Le concept et les trois fiches sources sont reconstruits contre le `main` courant dans [Wiki Knowledge PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624), mais cette PR n'est pas fusionnée : aucun concept PCA n'est encore présent dans le registre `main`. Les quatre documents proposés restent au statut `draft`. `expectation-variance-and-covariance` demeure distinct et n'est pas promu.
 
 **Notions candidates à couvrir :** matrice de données centrée, covariance, combinaison linéaire, optimisation sous contrainte, valeurs/vecteurs propres, SVD, scores, loadings, projection et variance expliquée.
 
@@ -117,7 +117,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources identifiées — ingestion en attente
 
-Trois notes bibliographiques et méthodologiques ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593), fusionnée dans `main` le 9 décembre 2026. Elles sont présentes dans le dépôt, mais restent des sources brutes : l'ingestion, l'audit de couverture et la validation des claims ne sont pas encore réalisés ; aucun concept canonique ACP n'est donc revendiqué.
+Trois notes bibliographiques et méthodologiques ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593), fusionnée dans `main` le 9 décembre 2026. Elles restent des sources brutes dans `main`. Leur canonisation (concept, trois fiches sources, métadonnées sémantiques et registre) est proposée dans [PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624), ouverte contre le `main` courant et non fusionnée. Le concept et les fiches proposées restent `draft` ; l'audit détaillé des claims et localisateurs et la validation du registre restent à faire.
 
 - **Jolliffe & Cadima (2016), « Principal component analysis: a review and recent developments »**, *Philosophical Transactions of the Royal Society A*, 374(2065), 20150202, DOI [10.1098/rsta.2015.0202](https://doi.org/10.1098/rsta.2015.0202). Référence principale : optimisation de variance, formulation par valeurs propres et SVD, covariance vs corrélation, interprétation et limites.
 - **Abdi & Williams (2010), « Principal component analysis »**, *WIREs Computational Statistics*, 2(4), 433–459, DOI [10.1002/wics.101](https://doi.org/10.1002/wics.101). Complément pédagogique sur scores, loadings, décomposition et validation de la représentation.
@@ -152,6 +152,4 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 
 ## 12. État de la tentative de canonisation — 11 décembre 2026
 
-Le concept `principal-component-analysis` et trois fiches sources (Jolliffe & Cadima 2016, Abdi & Williams 2010, documentation scikit-learn PCA version observée 1.9.1) ont été proposés dans [Wiki Knowledge PR #615](https://github.com/JM-Brun/wiki-knowledge/pull/615). Cette PR est désormais **fermée sans fusion** et reposait sur les PR #614 et #612, elles-mêmes fermées. Le concept et les trois fiches ne sont donc pas présents dans le registre `main` de Wiki Knowledge. Seules les notes brutes ajoutées antérieurement sont disponibles ; les identifiants proposés dans #615 ne doivent pas être considérés comme canoniques.
-
-Une reprise devra créer une PR propre depuis `main`, limitée au concept PCA, aux trois sources canoniques, aux métadonnées d'identité des notes brutes et aux entrées correspondantes du registre. Les contrôles de parité et `wk-validate` devront être exécutés avec des logs exploitables avant toute fusion. Les workflows privés ayant récemment échoué avant démarrage du runner, cette validation reste un blocage explicite. Aucun article J21 n'est rédigé ; le manifeste reste `outline`.
+Le concept `principal-component-analysis` et les trois fiches sources ont été fusionnés dans la PR #615, mais uniquement vers la branche temporaire `ingest/j19-bootstrap-inference-sources`, pas vers `main`. La PR #612 qui portait cette branche a été fermée sans fusion ; la pile ne constitue donc pas une intégration canonique. [Wiki Knowledge PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624) reprend proprement les seuls changements J21 contre `main`. Elle reste ouverte et non validée. Les trois sources et le concept restent `draft` ; aucun article J21 n'est rédigé et le manifeste reste `outline`.
