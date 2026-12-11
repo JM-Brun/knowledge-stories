@@ -68,7 +68,7 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 ## 4. Expérience, démonstration ou preuve
 
-**Dispositif pédagogique retenu :** un plan factoriel (2\times2) sur un pipeline tabulaire non-LLM. Le facteur A indique si un bloc de variables est retiré ou conservé ; le facteur B indique une régularisation faible ou forte. La métrique primaire est la log-loss de validation (plus faible = meilleure). Ce choix permet de montrer qu'un effet d'ablation dépend de la configuration dans laquelle il est mesuré.
+**Dispositif pédagogique retenu :** un plan factoriel \(2\times2\) sur un pipeline tabulaire non-LLM. Le facteur A indique si un bloc de variables est retiré ou conservé ; le facteur B indique une régularisation faible ou forte. La métrique primaire est la log-loss de validation (plus faible = meilleure). Ce choix permet de montrer qu'un effet d'ablation dépend de la configuration dans laquelle il est mesuré.
 
 **Tableau numérique construit pour expliquer l'interaction — ce ne sont pas des résultats empiriques :**
 
@@ -77,13 +77,13 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 | Retiré | 0,42 | 0,40 |
 | Conservé | 0,38 | 0,30 |
 
-En log-loss, l'effet du bloc lorsqu'on utilise une régularisation faible vaut (0,38-0,42=-0,04). Avec une régularisation forte, il vaut (0,30-0,40=-0,10). L'interaction vaut donc (-0,10-(-0,04)=-0,06) : le gain associé au bloc n'est pas constant, il dépend du niveau de régularisation. Une ablation à facteur B fixé ne mesure que l'effet conditionnel à ce niveau ; elle ne permet pas de conclure à une contribution indépendante et universelle du bloc.
+En log-loss, l'effet du bloc lorsqu'on utilise une régularisation faible vaut \(0,38-0,42=-0,04\). Avec une régularisation forte, il vaut \(0,30-0,40=-0,10\). L'interaction vaut donc \(-0,10-(-0,04)=-0,06\) : le gain associé au bloc n'est pas constant, il dépend du niveau de régularisation. Une ablation à facteur B fixé ne mesure que l'effet conditionnel à ce niveau ; elle ne permet pas de conclure à une contribution indépendante et universelle du bloc.
 
-**Formule à introduire :** pour une réponse (L_{ab}) où (a) indique l'état du bloc et (b) le niveau de régularisation, l'interaction est
-[
+**Formule à introduire :** pour une réponse \(L_{ab}\) où \(a\) indique l'état du bloc et \(b\) le niveau de régularisation, l'interaction est
+\[
 I_{AB}=(L_{11}-L_{01})-(L_{10}-L_{00}).
-]
-Préciser l'ordre des indices et le sens de la métrique avant tout calcul. Dans cet exemple construit, (I_{AB}=-0,06).
+\]
+Préciser l'ordre des indices et le sens de la métrique avant tout calcul. Dans cet exemple construit, \(I_{AB}=-0,06\).
 
 **Protocole réel à préparer séparément :** définir avant les essais la baseline, la métrique primaire, les contraintes, le protocole de validation et le budget de calcul. Utiliser les mêmes partitions et la même unité d'évaluation dans les quatre cellules ; conserver le même pipeline hors facteurs étudiés ; ajuster les prétraitements dans chaque fold ; documenter les graines, le nombre d'essais et le coût de calcul. Répéter les graines pour mesurer la variabilité algorithmique, sans les confondre avec des échantillons indépendants de la population. Le test final reste intact jusqu'au gel des choix.
 
