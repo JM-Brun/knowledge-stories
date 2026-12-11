@@ -24,9 +24,10 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 - [x] Concept canonique `experimental-design-and-effect-attribution` et statut `reviewed` vérifiés dans Wiki Knowledge.
 - [x] Les cinq sources canoniques sont présentes dans Wiki Knowledge, au statut `reviewed`, et reliées au concept ; leurs limites de preuve sont consignées.
-- [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
-- [ ] Angle distinctif et contribution pédagogique formulés.
-- [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
+- [x] Exemple factoriel 2×2 construit ; effets conditionnels et interaction calculés et vérifiés.
+- [x] Angle distinctif formulé : une ablation mesure un effet conditionnel et peut masquer une interaction.
+- [x] Premier brouillon autonome rédigé dans `calendar/days/jour-20.qmd` avec `draft: true`.
+- [ ] Durée réelle, liens, rendu visuel et accessibilité vérifiés.
 
 ---
 
