@@ -1,7 +1,7 @@
 <div class="calendar-status" aria-label="État de publication de l&#39;édition 2026">
 <div class="calendar-status-copy">
 <div><strong>5 articles publiés sur 24</strong></div>
-<div><span>19 dossiers de préparation consultables · prochaines publications à partir du 6 décembre</span></div>
+<div><span>19 dossiers de préparation consultables · autres articles en cours de validation</span></div>
 </div>
 <progress value="5" max="24" aria-label="5 articles publiés sur 24">5 sur 24</progress>
 </div>
