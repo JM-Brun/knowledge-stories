@@ -115,7 +115,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 
 ## 9. Sources identifiées — ingestion en attente
 
-Quatre notes de sources ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [PR Wiki Knowledge #595](https://github.com/JM-Brun/wiki-knowledge/pull/595), fusionnée dans `main` le 10 décembre 2026. Elles sont désormais présentes dans le dépôt, mais restent des sources brutes : l'ingestion, l'audit de couverture et la validation des claims ne sont pas encore réalisés ; aucun concept canonique n'est donc revendiqué.
+Quatre notes de sources ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [PR Wiki Knowledge #595](https://github.com/JM-Brun/wiki-knowledge/pull/595), fusionnée dans `main` le 10 décembre 2026. Les fiches canoniques et le concept `time-series-forecasting-and-chronological-validation` sont maintenant proposés dans [PR Wiki Knowledge #617](https://github.com/JM-Brun/wiki-knowledge/pull/617), sur une branche indépendante de la pile J19–J22. Les quatre sources et le concept restent au statut draft ; l'audit détaillé des claims, des localisateurs et la validation du registre restent à faire.
 
 - **Hyndman & Athanasopoulos (2021), *Forecasting: Principles and Practice*, 3e édition**, [édition en ligne](https://otexts.com/fpp3/), mise à jour en ligne le 28 septembre 2026. Référence pédagogique pour les motifs, les baselines naïves et l'évaluation à origine glissante.
 - **Tashman (2000), « Out-of-sample tests of forecasting accuracy: an analysis and review »**, *International Journal of Forecasting*, 16(4), 437–450, DOI [10.1016/S0169-2070(00)00065-0](https://doi.org/10.1016/S0169-2070(00)00065-0). Cadre les choix de fenêtre, d'origine, de recalibrage et de périodes de test.
@@ -147,3 +147,10 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] L'atelier séparé, s'il est créé, teste l'objectif annoncé sans interrompre le récit.
 - [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
+
+
+## Mise à jour documentaire — 11 décembre 2026
+
+Les quatre notes brutes sont maintenant reliées à des fiches canoniques sémantiques et à un concept général dédié dans [Wiki Knowledge PR #617](https://github.com/JM-Brun/wiki-knowledge/pull/617). La fiche distingue explicitement le protocole de prévision (origine, horizon, disponibilité, fenêtre et politique de mise à jour) de la validation croisée générale. Elle reprend la nuance essentielle de Bergmeir, Hyndman & Koo (2018) : le K-fold n'est pas universellement invalide pour toute série temporelle ; le résultat est conditionnel à certaines configurations autorégressives et hypothèses.
+
+Les quatre sources et le concept restent draft. Les trois workflows de #617 échouent sans étapes ni logs de job exploitables (`steps: null`, `logs_url: null`), comme ceux des PR #612–#616. L'ingestion canonique est donc proposée, mais non validée. Aucun article J23 n'est rédigé.
