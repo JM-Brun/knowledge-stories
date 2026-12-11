@@ -4,7 +4,7 @@ day: 21
 calendar: "2026"
 status: "skeleton"
 readingTimeTarget: "10–15 min"
-canonicalConcept: "principal-component-analysis — proposé dans Wiki Knowledge PR #624 ; statut draft"
+canonicalConcept: "principal-component-analysis — intégré dans Wiki Knowledge main par PR #624 ; statut draft"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -22,7 +22,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## État
 
-- [x] Références méthodologiques principales identifiées ; les fiches et le concept PCA sont proposés dans Wiki Knowledge PR #624, non fusionnée à cette date.
+- [x] Références méthodologiques principales identifiées ; le concept PCA et ses trois fiches sources sont intégrés dans Wiki Knowledge main par PR #624 ; ils restent draft.
 - [ ] Concept canonique et statut vérifiés sur `main` après intégration et validation documentaire ; ne pas réutiliser le concept covariance existant, actuellement en draft, comme concept pivot.
 - [x] Exemple numérique de projection spécifié et calculs vérifiés algébriquement.
 - [ ] Angle distinctif et contribution pédagogique validés.
@@ -54,7 +54,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot candidat :** `principal-component-analysis`. Le concept et les trois fiches sources sont reconstruits contre le `main` courant dans [Wiki Knowledge PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624), mais cette PR n'est pas fusionnée : aucun concept PCA n'est encore présent dans le registre `main`. Les quatre documents proposés restent au statut `draft`. `expectation-variance-and-covariance` demeure distinct et n'est pas promu.
+**Concept pivot :** `principal-component-analysis`. Le concept et ses trois fiches sources sont présents dans `main` depuis la fusion de [Wiki Knowledge PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624). Les quatre documents (un concept, trois sources) restent `draft` ; leur présence ne vaut pas validation détaillée des claims et localisateurs. `expectation-variance-and-covariance` demeure distinct et n'est pas promu.
 
 **Notions candidates à couvrir :** matrice de données centrée, covariance, combinaison linéaire, optimisation sous contrainte, valeurs/vecteurs propres, SVD, scores, loadings, projection et variance expliquée.
 
@@ -115,9 +115,9 @@ J03–J04 (distribution/covariance), J11 (complexité), J12 (stabilité).
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
-## 9. Sources identifiées — ingestion en attente
+## 9. Sources canonisées — statut draft, audit détaillé en attente
 
-Trois notes bibliographiques et méthodologiques ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593), fusionnée dans `main` le 9 décembre 2026. Elles restent des sources brutes dans `main`. Leur canonisation (concept, trois fiches sources, métadonnées sémantiques et registre) est proposée dans [PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624), ouverte contre le `main` courant et non fusionnée. Le concept et les fiches proposées restent `draft` ; l'audit détaillé des claims et localisateurs et la validation du registre restent à faire.
+Les trois notes bibliographiques et méthodologiques ont été ajoutées aux sources brutes par la PR [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593), puis canonisées dans Wiki Knowledge `main` par la fusion de [PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624). Les fiches canoniques restent `draft` ; l'audit détaillé des claims et localisateurs et la validation scientifique restent à faire.
 
 - **Jolliffe & Cadima (2016), « Principal component analysis: a review and recent developments »**, *Philosophical Transactions of the Royal Society A*, 374(2065), 20150202, DOI [10.1098/rsta.2015.0202](https://doi.org/10.1098/rsta.2015.0202). Référence principale : optimisation de variance, formulation par valeurs propres et SVD, covariance vs corrélation, interprétation et limites.
 - **Abdi & Williams (2010), « Principal component analysis »**, *WIREs Computational Statistics*, 2(4), 433–459, DOI [10.1002/wics.101](https://doi.org/10.1002/wics.101). Complément pédagogique sur scores, loadings, décomposition et validation de la représentation.
@@ -158,3 +158,12 @@ Le concept `principal-component-analysis` et les trois fiches sources ont été 
 ## Mise à jour de suivi — 11 décembre 2026
 
 Le statut du dossier a été réconcilié avec Wiki Knowledge : le concept PCA et ses fiches sources sont proposés dans la PR #624, mais ne sont pas encore présents dans `main`. Les workflows privés associés à cette PR ont échoué avant toute étape (`runner_id=0`, sans logs exploitables) ; ce symptôme ne valide ni n'invalide le contenu scientifique. Le dossier reste un squelette : aucune rédaction d'article ni promotion de statut documentaire n'est engagée. L'exemple construit (covariance d'échantillon, valeurs propres 6 et 2/3, variance expliquée 90 %) a été revérifié algébriquement.
+
+
+## Rectification de statut — 12 décembre 2026
+
+Cette mise à jour **remplace les états de suivi antérieurs du 11 décembre** qui indiquaient que la PR #624 était encore ouverte.
+
+La PR [Wiki Knowledge #624](https://github.com/JM-Brun/wiki-knowledge/pull/624) a été fusionnée dans `main` le 11 décembre 2026. Le concept `principal-component-analysis` et ses trois fiches sources canoniques sont présents dans `main`. Les quatre documents restent `draft` ; leur intégration n'établit pas encore la validation détaillée des claims et localisateurs. Le job transversal `Document ID reference audit` a échoué après la fusion sur l'inventaire des identifiants legacy ; le job matriciel a été ignoré. Ce résultat ne constitue ni une validation ni une réfutation scientifique du corpus PCA.
+
+Le dossier reste un squelette, l'article n'est pas rédigé et le manifeste demeure `outline`. L'exemple construit (covariance d'échantillon, valeurs propres 6 et 2/3, variance expliquée 90 %) a été revérifié algébriquement.
