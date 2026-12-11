@@ -198,5 +198,7 @@ Le rapport de coûts 4:1 est une hypothèse pédagogique. Dans une application, 
 - [Jour 2 — 50 000 réponses valent-elles mieux que 1 000 ?](jour-02.html) : une cible statistique n'a de sens que relativement à la population et au processus qui produisent les observations.
 
 <nav class="day-nav" aria-label="Navigation du calendrier">
+<a href="jour-08.html">← Jour 08 · Sept piles sur dix</a>
 <a href="../index.html">Le calendrier complet</a>
+<a href="jour-10.html">Jour 10 · La géométrie de l’optimisation →</a>
 </nav>
