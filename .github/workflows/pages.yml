@@ -87,6 +87,63 @@ jobs:
               exit 1
             fi
           done
+      - name: Render Day 16 editorial draft (isolated preview)
+        run: |
+          preview_dir="$RUNNER_TEMP/day-16-editorial-preview"
+          mkdir -p "$preview_dir"
+          # Render a temporary non-draft copy outside the publication tree.
+          awk 'NR == 2 && $0 == "draft: true" { next } { print }' calendar/days/jour-16.qmd > "$preview_dir/day-16-editorial-preview.qmd"
+          cp calendar/styles.css "$preview_dir/styles.css"
+          cat > "$preview_dir/_quarto.yml" <<'YAML'
+          project:
+            type: default
+            output-dir: site
+            render:
+              - day-16-editorial-preview.qmd
+          format:
+            html:
+              theme: cosmo
+              page-layout: full
+              html-math-method:
+                method: mathjax
+                url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+              css: styles.css
+              toc: true
+              toc-depth: 2
+              number-sections: false
+              code-copy: true
+              lang: fr
+          YAML
+          (cd "$preview_dir" && quarto render)
+          page="$preview_dir/site/day-16-editorial-preview.html"
+          test -f "$page"
+          validation_status=0
+          for marker in 'Le score parfait qui cache une fuite' 'Temps de l’événement' 'Temps d’enregistrement' 'Temps de disponibilité' 'Une procédure d’audit en cinq questions' 'make_pipeline' 'tex-chtml-full.js'; do
+            if grep -Fq "$marker" "$page"; then
+              echo "PASS: J16 preview contains '$marker'" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "FAIL: J16 preview missing '$marker'" | tee -a "$GITHUB_STEP_SUMMARY"
+              validation_status=1
+            fi
+          done
+          if ! grep -Fq '<table' "$page"; then
+            echo "FAIL: J16 chronology table was not rendered." | tee -a "$GITHUB_STEP_SUMMARY"
+            validation_status=1
+          fi
+          if ! grep -Fq '<pre' "$page"; then
+            echo "FAIL: J16 Python example was not rendered as a code block." | tee -a "$GITHUB_STEP_SUMMARY"
+            validation_status=1
+          fi
+          if [ "$validation_status" -ne 0 ]; then exit "$validation_status"; fi
+          echo "Day 16 rendered in an isolated Quarto project outside the publication directory." >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload Day 16 editorial preview
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-16-editorial-preview
+          path: ${{ runner.temp }}/day-16-editorial-preview/site/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Render day 5 editorial draft (private preview)
         run: |
           preview_dir="$RUNNER_TEMP/day-05-editorial-preview"
