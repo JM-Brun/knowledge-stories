@@ -141,7 +141,7 @@ Aucune de ces étapes ne transforme automatiquement un résultat de benchmark en
 
 ## Références
 
-- Douglas C. Montgomery (2021), *Design and Analysis of Experiments*, 10e édition. [Wiley](https://www.wiley.com/en-gb/Design%2Band%2BAnalysis%2Bof%2BExperiments%2C%2BEMEA%2BEdition%2C%2B10th%2BEdition-p-9781119816959). Fondements de la randomisation, de la réplication, des blocs, des plans factoriels et des interactions.
+- Douglas C. Montgomery (2021), *Design and Analysis of Experiments*, EMEA Edition, 10e édition. [Wiley](https://www.wiley.com/en-gb/Design%2Band%2BAnalysis%2Bof%2BExperiments%2C%2BEMEA%2BEdition%2C%2B10th%2BEdition-p-9781119816959). Fondements de la randomisation, de la réplication, des blocs, des plans factoriels et des interactions.
 - Richard Meyes et al. (2019), [“Ablation Studies in Artificial Neural Networks”](https://arxiv.org/abs/1901.08644). Prépublication sur l'interprétation d'ablation de composants de réseaux.
 - Zachary C. Lipton et Jacob Steinhardt (2018), [“Troubling Trends in Machine Learning Scholarship”](https://arxiv.org/abs/1807.03341). Critique méthodologique de l'attribution de gains et de la présentation des résultats.
 - Xavier Bouthillier et al. (2021), [“Accounting for Variance in Machine Learning Benchmarks”](https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html). Sources de variance et compromis entre estimation et budget de calcul.
