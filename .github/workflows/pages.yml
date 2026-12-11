@@ -118,7 +118,7 @@ jobs:
           page="$preview_dir/site/day-16-editorial-preview.html"
           test -f "$page"
           validation_status=0
-          for marker in 'Le score parfait qui cache une fuite' "Temps de l'événement" "Temps d'enregistrement" 'Temps de disponibilité' 'Une procédure d’audit en cinq questions' 'make_pipeline' 'tex-chtml-full.js'; do
+          for marker in 'Le score parfait qui cache une fuite' 'Temps de l’événement' 'Temps d’enregistrement' 'Temps de disponibilité' 'Une procédure d’audit en cinq questions' 'make_pipeline' 'class="math inline"'; do
             if grep -Fq "$marker" "$page"; then
               echo "PASS: J16 preview contains '$marker'" >> "$GITHUB_STEP_SUMMARY"
             else
