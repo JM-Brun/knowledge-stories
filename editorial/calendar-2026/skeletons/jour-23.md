@@ -24,8 +24,8 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 - [x] Concept canonique `time-series-forecasting-and-chronological-validation` présent dans Wiki Knowledge `main` ; statut `draft`.
 - [x] Quatre fiches sources canoniques présentes dans Wiki Knowledge `main` ; statuts `draft`, audit détaillé encore requis.
-- [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
-- [ ] Angle distinctif et contribution pédagogique formulés.
+- [x] Exemple naïf à un pas et calcul de MAE spécifiés puis vérifiés indépendamment.
+- [ ] Angle distinctif et contribution pédagogique formulés et comparés aux traitements de référence.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
 
 ---
@@ -152,3 +152,8 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 ## Mise à jour documentaire — 11 décembre 2026
 
 Wiki Knowledge PR #617 a été fusionnée dans `main` ; le concept et les quatre fiches sources sont donc présents au registre, tous au statut `draft`. Les workflows associés ont été signalés sans étapes ni logs exploitables : la fusion ne vaut pas validation automatisée ni audit complet des sources. Les identifiants canoniques à utiliser sont `src-hyndman-athanasopoulos-forecasting-principles-practice-2021`, `src-tashman-out-of-sample-forecasting-accuracy-2000`, `src-bergmeir-hyndman-koo-time-series-cross-validation-2018` et `src-scikit-learn-timeseriessplit-api-1-9`. Le contenu conceptuel distingue l'origine, l'horizon, la disponibilité, la fenêtre et la politique de mise à jour ; il reprend la nuance de Bergmeir, Hyndman & Koo (2018) : K-fold n'est pas universellement invalide pour toute série temporelle. Aucun article J23 n'est rédigé.
+
+
+## Mise à jour de suivi — 11 décembre 2026
+
+Le calcul construit du dossier a été revérifié : après les huit premières observations, les quatre prévisions naïves à un pas sont (17, 18, 20, 19), pour des observations (18, 20, 19, 21), soit des erreurs absolues (1, 2, 1, 2) et une MAE de 1,5. Cette vérification valide uniquement l'arithmétique de l'exemple, pas la performance prédictive de la baseline. La distinction entre origine fixe et origine glissante est formulée ; l'angle éditorial doit encore être comparé aux présentations de référence avant validation. Wiki Knowledge PR #625 propose des paragraphes de pertinence propres aux quatre sources J23 et des localisateurs plus précis, mais reste non fusionnée ; les fiches et le concept demeurent draft. Aucun article J23 n'est rédigé.
