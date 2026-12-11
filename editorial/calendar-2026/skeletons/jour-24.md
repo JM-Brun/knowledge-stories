@@ -21,7 +21,7 @@ Ce document est un **dossier de conception et de suivi éditorial**. Un premier 
 
 ## État
 
-- [ ] Concept canonique et statut vérifiés dans Wiki Knowledge.
+- [x] Concept canonique `classification-metrics-and-probability-calibration` et statut vérifiés dans Wiki Knowledge ; l'extension sur le coût conditionnel attendu est intégrée dans `main`, tandis que la source Elkan reste `draft` et la relation inverse proposée dans #623 reste à valider.
 - [x] Source primaire Elkan (2001) et localisateurs vérifiés sur le texte auteur.
 - [x] Exemple de maintenance stylisée, hypothèses et calculs contrôlés indépendamment.
 - [x] Angle distinctif et contribution pédagogique formulés.
