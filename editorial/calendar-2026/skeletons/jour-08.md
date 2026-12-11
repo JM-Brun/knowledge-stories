@@ -4,7 +4,7 @@ day: 8
 calendar: "2026"
 status: "skeleton"
 readingTimeTarget: "12–15 min"
-canonicalConcept: "Maximum de vraisemblance (maximum-de-vraisemblance)"
+canonicalConcept: "maximum-likelihood-estimation"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -22,7 +22,7 @@ Ce document est un **dossier de conception**, pas un article destiné à être p
 
 ## État
 
-- [ ] Vérifier le concept canonique et son statut dans Wiki Knowledge.
+- [x] Vérifier le concept canonique et son statut dans Wiki Knowledge : `maximum-likelihood-estimation`, statut `reviewed` dans le registre (frontmatter `active`, normalisé par le modèle).
 - [ ] Vérifier les références et localisateurs.
 - [ ] Reproduire indépendamment les calculs de vraisemblance et de test exact.
 - [ ] Rédiger puis mesurer la durée réelle.
