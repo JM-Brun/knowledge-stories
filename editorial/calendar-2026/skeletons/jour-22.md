@@ -4,7 +4,7 @@ day: 22
 calendar: "2026"
 status: "skeleton"
 readingTimeTarget: "10–15 min"
-canonicalConcept: "cluster-analysis-and-k-means — proposé dans Wiki Knowledge PR #624 ; statut draft"
+canonicalConcept: "cluster-analysis-and-k-means — intégré dans Wiki Knowledge main par PR #624 ; statut draft"
 ---
 
 # Squelette éditorial — calendrier 2026
@@ -54,7 +54,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## 3. Carte de couverture conceptuelle
 
-**Concept pivot candidat :** `cluster-analysis-and-k-means`. Le concept et les quatre fiches sources sont reconstruits contre le `main` courant dans [Wiki Knowledge PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624), mais cette PR n'est pas fusionnée : aucun concept de clustering dédié n'est encore présent dans le registre `main`. Les cinq documents proposés restent au statut `draft`. Les concepts `cart` et `decision-trees` restent des concepts de partitionnement supervisé et ne sont pas des équivalents.
+**Concept pivot :** `cluster-analysis-and-k-means`. Le concept et ses quatre fiches sources sont présents dans `main` depuis la fusion de [Wiki Knowledge PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624). Les cinq documents (un concept, quatre sources) restent `draft` ; leur présence ne vaut pas validation détaillée des claims et localisateurs. Les concepts `cart` et `decision-trees` restent des concepts de partitionnement supervisé et ne sont pas des équivalents.
 
 **Notions à couvrir :** apprentissage non supervisé, partition, représentation des observations, distance euclidienne, mise à l'échelle, centroïde, fonction objectif (somme des carrés intra-cluster), affectation, mise à jour, initialisation, convergence vers un optimum local, choix de k et validation.
 
@@ -115,9 +115,9 @@ J03 (distributions), J04 (covariance), J13 (partitions supervisées).
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
-## 9. Sources identifiées — ingestion en attente
+## 9. Sources canonisées — statut draft, audit détaillé en attente
 
-Quatre notes de sources ont été ajoutées aux sources brutes de Wiki Knowledge dans la PR [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593), fusionnée dans `main` le 9 décembre 2026. Elles restent des sources brutes dans `main`. Leur canonisation (concept, quatre fiches sources, métadonnées sémantiques et registre) est proposée dans [PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624), ouverte contre le `main` courant et non fusionnée. Le concept et les fiches proposées restent `draft` ; l'audit détaillé des claims et localisateurs et la validation du registre restent à faire.
+Les quatre notes de sources ont été ajoutées aux sources brutes par la PR [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593), puis canonisées dans Wiki Knowledge `main` par la fusion de [PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624). Les fiches canoniques restent `draft` ; l'audit détaillé des claims et localisateurs et la validation scientifique restent à faire.
 
 - **Jain (2010), « Data clustering: 50 years beyond K-means »**, *Pattern Recognition Letters*, 31(8), 651–666, DOI [10.1016/j.patrec.2009.09.011](https://doi.org/10.1016/j.patrec.2009.09.011). Revue de cadrage sur les hypothèses des méthodes, la représentation, la similarité et la validation.
 - **Lloyd (1982), « Least squares quantization in PCM »**, *IEEE Transactions on Information Theory*, 28(2), 129–137, DOI [10.1109/TIT.1982.1056489](https://doi.org/10.1109/TIT.1982.1056489). Référence algorithmique pour l'alternance affectation/mise à jour et l'objectif quadratique.
@@ -159,3 +159,12 @@ Le concept `cluster-analysis-and-k-means` et les quatre fiches sources ont été
 ## Mise à jour de suivi — 11 décembre 2026
 
 Le concept `cluster-analysis-and-k-means` et ses fiches sources sont proposés dans Wiki Knowledge PR #624, non fusionnée dans `main`. Les workflows privés associés à cette PR ont échoué avant toute étape (`runner_id=0`, sans logs exploitables) ; la cause reste indéterminée et aucune validation automatisée n'est revendiquée. Le calcul construit sur `x=(0,1,2,8,9,10)` a été vérifié : affectations `{0,1,2}` et `{8,9,10}`, centroïdes 1 et 9, inertie intra-cluster 4. Cette vérification algébrique ne remplace pas l'audit des sources ni la validation du concept. Le dossier reste un squelette ; aucun article n'est rédigé.
+
+
+## Rectification de statut — 12 décembre 2026
+
+Cette mise à jour **remplace les états de suivi antérieurs du 11 décembre** qui indiquaient que la PR #624 était encore ouverte.
+
+La PR [Wiki Knowledge #624](https://github.com/JM-Brun/wiki-knowledge/pull/624) a été fusionnée dans `main` le 11 décembre 2026. Le concept `cluster-analysis-and-k-means` et ses quatre fiches sources canoniques sont présents dans `main`. Les cinq documents restent `draft` ; leur intégration n'établit pas encore la validation détaillée des claims et localisateurs. Le job transversal `Document ID reference audit` a échoué après la fusion sur l'inventaire des identifiants legacy ; le job matriciel a été ignoré. Ce résultat ne constitue ni une validation ni une réfutation scientifique du corpus clustering.
+
+Le dossier reste un squelette, l'article n'est pas rédigé et le manifeste demeure `outline`. Le calcul construit sur `x=(0,1,2,8,9,10)` a été vérifié : affectations `{0,1,2}` et `{8,9,10}`, centroïdes 1 et 9, inertie intra-cluster 4.
