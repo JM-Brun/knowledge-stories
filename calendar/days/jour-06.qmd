@@ -186,5 +186,5 @@ Un atelier séparé sera préparé après validation de l'article. Il proposera 
 <nav class="day-nav" aria-label="Navigation du calendrier">
 <a href="jour-05.html">← Jour 05 · Une prédiction incertaine signifie-t-elle que le modèle ne sait pas ?</a>
 <a href="../index.html">Le calendrier complet</a>
-<a href="../index.html">Explorer les autres journées →</a>
+<a href="jour-07.html">Jour 07 · Deux variables presque redondantes →</a>
 </nav>
