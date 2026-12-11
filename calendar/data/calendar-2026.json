@@ -414,8 +414,8 @@
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-20.md",
       "summary": {
-        "fr": "Revue de couverture terminée : les concepts validation et inférence sont complémentaires mais ne couvrent pas le design expérimental et l'attribution ; une fiche générale distincte est justifiée. Sources à canoniser avant rédaction.",
-        "en": "Coverage review complete: validation and inference concepts are complementary but do not cover experimental design and attribution; a distinct general concept is justified. Sources must be canonicalized before drafting."
+        "fr": "Revue de couverture terminée ; concept général et cinq fiches sources proposés dans Wiki Knowledge PR #614, en statut draft. Validation du registre en attente avant rédaction.",
+        "en": "Coverage review complete; general concept and five source records proposed in Wiki Knowledge PR #614, all draft. Registry validation pending before drafting."
       }
     },
     {
