@@ -53,7 +53,7 @@ Ce document est un **dossier de conception et de suivi éditorial**. Un premier 
 
 ## 3. Carte de couverture conceptuelle
 
-**État canonique vérifié :** aucun concept général de théorie de la décision, d'utilité espérée ou de décision sensible aux coûts n'a été retrouvé dans le registre Wiki Knowledge. Ne pas inventer d'identifiant ni promouvoir un concept voisin. La création éventuelle d'un concept appartient au dépôt Wiki et doit suivre un audit de périmètre.
+**Décision de couverture — 11 décembre 2026 :** ne pas créer un concept général de théorie de la décision pour le périmètre limité de J24. Le concept actif `classification-metrics-and-probability-calibration` couvre déjà le classement, la calibration et le choix d'un seuil opérationnel. Son extension avec la minimisation du coût conditionnel attendu et la dérivation du seuil binaire est proposée dans [Wiki Knowledge PR #618](https://github.com/JM-Brun/wiki-knowledge/pull/618). La source Elkan (2001), déjà présente sous forme de fiche draft, est enregistrée dans le registre et reliée au concept. La fiche et l'extension restent draft/non validées tant que les contrôles du registre et de la source ne passent pas.
 
 **Périmètre retenu pour J24 :** décision binaire sous incertitude par minimisation du coût conditionnel attendu. Il ne s'agit pas d'un cours général sur l'utilité, les préférences, la décision séquentielle ou l'optimisation sous contraintes.
 
@@ -158,3 +158,10 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] La correction des exercices teste l'objectif annoncé.
 - [x] La durée estimée est comprise entre 7 et 20 minutes (8–9 min), sans remplissage.
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
+
+
+## Mise à jour documentaire — 11 décembre 2026
+
+L'audit de périmètre conclut à une extension du concept existant plutôt qu'à la création d'un concept général de théorie de la décision. La PR [Wiki Knowledge #618](https://github.com/JM-Brun/wiki-knowledge/pull/618) enregistre la fiche source Elkan (2001), relie celle-ci au concept actif de métriques/calibration et ajoute la formule de décision par minimisation du coût conditionnel attendu. Elle distingue explicitement le seuil binaire de classification de la dérivation de maintenance (p^*=c_I/c_F) propre aux hypothèses simplificatrices de l'article.
+
+La source Elkan reste draft. Les contrôles techniques de #618 sont requis avant de considérer l'ingestion comme validée. L'article conserve `draft: true`, le manifeste `outline` ; aucune publication ni validation éditoriale n'est demandée par cette mise à jour.
