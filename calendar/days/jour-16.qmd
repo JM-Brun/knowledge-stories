@@ -35,12 +35,12 @@ Trois horodatages peuvent être distincts :
 
 Une mesure peut avoir été réalisée avant \(t_0\), mais saisie dans le logiciel après \(t_0\). Une information peut aussi être corrigée rétrospectivement, ou publiée avec un délai. Le seul temps de l'événement ne suffit donc pas à établir que la variable était disponible.
 
-| Information | Temps de l'événement | Enregistrement / disponibilité | Utilisable à \(t_0\) ? |
-|---|---|---|---|
-| Mesure technique déjà transmise | Avant \(t_0\) | Avant \(t_0\) | Oui, si elle est autorisée par le scénario |
-| Mesure réalisée avant \(t_0\), saisie le lendemain | Avant \(t_0\) | Après \(t_0\) | Non pour une prédiction émise à \(t_0\) |
-| Statut final du dossier | Après l'intervention | Après l'intervention | Non |
-| Historique connu du patient | Avant \(t_0\) | Déjà accessible | Oui, si le déploiement concerne des patients déjà suivis |
+| Information | Temps de l'événement | Temps d'enregistrement | Temps de disponibilité | Utilisable à \(t_0\) ? |
+|---|---|---|---|---|
+| Mesure technique déjà transmise | Avant \(t_0\) | Avant \(t_0\) | Avant \(t_0\) | Oui, si elle est autorisée par le scénario |
+| Mesure réalisée avant \(t_0\), saisie le lendemain | Avant \(t_0\) | Après \(t_0\) | Après \(t_0\) | Non pour une prédiction émise à \(t_0\) |
+| Statut final du dossier | Après l'intervention | Après l'intervention | Après l'intervention | Non |
+| Historique connu du patient | Avant \(t_0\) | Avant \(t_0\) | Déjà accessible à \(t_0\) | Oui, si le déploiement concerne des patients déjà suivis |
 
 Cette chronologie définit le *contrat d'information* du modèle : ce qu'il peut connaître, à quel instant, et pour quelle décision. Elle doit être reconstruite à partir du fonctionnement réel des systèmes sources, pas déduite des noms de colonnes.
 
