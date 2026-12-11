@@ -24,9 +24,10 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 - [x] Concept canonique `experimental-design-and-effect-attribution` et statut `reviewed` vérifiés dans Wiki Knowledge.
 - [x] Les cinq sources canoniques sont présentes dans Wiki Knowledge, au statut `reviewed`, et reliées au concept ; leurs limites de preuve sont consignées.
-- [ ] Exemple, calcul ou expérience spécifiés et contrôlés.
-- [ ] Angle distinctif et contribution pédagogique formulés.
-- [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
+- [x] Exemple factoriel 2×2 construit ; effets conditionnels et interaction calculés et vérifiés.
+- [x] Angle distinctif formulé : une ablation mesure un effet conditionnel et peut masquer une interaction.
+- [x] Premier brouillon autonome rédigé dans `calendar/days/jour-20.qmd` avec `draft: true`.
+- [ ] Durée réelle, liens, rendu visuel et accessibilité vérifiés.
 
 ---
 
@@ -163,7 +164,7 @@ Les cinq sources sont des fiches canoniques au statut `reviewed`, reliées à `e
 
 | Source | Apport exploitable | Limite à conserver |
 |---|---|---|
-| **Montgomery (2021), 10e éd.** | Fondement général de la stratégie expérimentale, des comparaisons contrôlées, randomisation, blocs, réplication, plans factoriels, interactions et confusion. La page éditeur confirme l'édition EMEA 10e, juillet 2021, ISBN 978-1-119-81695-9 ; le sommaire éditeur localise notamment les chapitres 2, 4–8 et 14. | Manuel général de plans d'expérience, pas protocole ML. La consultation du sommaire ne vaut pas lecture des chapitres : la fiche source est `active`, mais son périmètre probant reste limité aux métadonnées éditeur et à la couverture générale identifiée ; ne pas lui attribuer des affirmations page par page sans consulter l'édition. |
+| **Montgomery (2021), 10e éd.** | Fondement général de la stratégie expérimentale, des comparaisons contrôlées, randomisation, blocs, réplication, plans factoriels, interactions et confusion. La page éditeur confirme l'édition EMEA 10e, juillet 2021, ISBN 978-1-119-81695-9 ; le sommaire éditeur localise notamment les chapitres 2, 4–8 et 14. | Manuel général de plans d'expérience, pas protocole ML. La consultation du sommaire ne vaut pas lecture des chapitres : la fiche source est `reviewed`, mais son périmètre probant reste limité aux métadonnées éditeur et à la couverture générale identifiée ; ne pas lui attribuer des affirmations page par page sans consulter l'édition. |
 | **Meyes et al. (2019)** | Études d'ablation d'unités simples et par paires dans deux réseaux ; les effets conjoints peuvent différer de la somme des effets isolés ; la récupération par réentraînement est étudiée. | Prépublication et étude ciblée sur les représentations/robustesse de réseaux ; ne définit pas un protocole universel de comparaison de pipelines. |
 | **Lipton & Steinhardt (2018)** | Alerte méthodologique sur l'attribution des gains : des améliorations attribuées à l'architecture peuvent provenir du réglage d'hyperparamètres ou d'autres changements concomitants. | Essai critique, pas étude contrôlée mesurant la fréquence de ces erreurs ni théorème d'identification causale. |
 | **Bouthillier et al. (2021)** | Modélise plusieurs sources de variation d'un benchmark ML : échantillonnage, augmentation, initialisation et choix d'hyperparamètres ; analyse les compromis entre qualité d'estimation et budget de calcul. | Résultats dépendants des protocoles et tâches étudiés. Le résultat de réduction de coût annoncé dans l'article ne constitue pas un facteur universel. |
