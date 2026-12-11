@@ -17,7 +17,7 @@ Une équipe améliore un modèle. Elle ajoute un bloc de variables, change la r�
 
 La conclusion spontanée est tentante : la nouvelle architecture ou le nouveau bloc de variables a amélioré le modèle. Pourtant, cinq choses ont changé en même temps. Le gain peut venir d'une seule, de plusieurs, de leur combinaison, ou d'une fluctuation liée à l'échantillon et à l'entraînement.
 
-La comparaison avant/après établit un fait limité : **dans les deux configurations exécutées, un score diffère**. Elle ne permet pas d'attribuer cette différence à une modification précise.
+La comparaison avant/après établit un fait limité : **dans les deux configurations exécutées, un score diffère**. Elle ne permet pas d'attribuer cette différence à une modification précise. Lipton et Steinhardt (2018) décrivent précisément ce risque dans la littérature ML : attribuer un progrès à une nouveauté architecturale alors que d'autres changements, notamment le réglage, peuvent l'expliquer ([article](https://arxiv.org/abs/1807.03341)).
 
 C'est une distinction essentielle en Data Science. Un résultat peut être correctement calculé tout en étant mal expliqué. Pour comprendre ce qui a contribué au gain, il faut concevoir la comparaison avant de regarder les résultats.
 
@@ -49,7 +49,7 @@ Une ablation consiste à retirer ou neutraliser un composant, puis à comparer l
 
 Retirer un bloc de variables après l'entraînement et mesurer la dégradation teste la dépendance du modèle déjà ajusté à ces variables. Réentraîner un modèle sans ce bloc pose une autre question : quelle performance la procédure d'apprentissage obtient-elle lorsque cette information n'est plus disponible ?
 
-Les deux expériences ne sont pas interchangeables. Après réentraînement, les autres paramètres peuvent s'adapter à l'absence du bloc. Après neutralisation sans réentraînement, le modèle conserve des paramètres appris dans une configuration différente.
+Les deux expériences ne sont pas interchangeables. Après réentraînement, les autres paramètres peuvent s'adapter à l'absence du bloc. Après neutralisation sans réentraînement, le modèle conserve des paramètres appris dans une configuration différente. Meyes et al. (2019) étudient plusieurs formes d'ablation et de réentraînement dans des réseaux neuronaux ; leur étude illustre pourquoi la procédure doit être décrite, sans fournir une règle universelle applicable à tous les pipelines ([prépublication](https://arxiv.org/abs/1901.08644)).
 
 Même lorsqu'on réentraîne, l'effet mesuré reste conditionnel à la baseline, aux autres composants, au budget d'optimisation, aux données et à la métrique. Un bloc peut aider dans une configuration et apporter peu dans une autre.
 
@@ -113,7 +113,7 @@ Un plan expérimental utile commence par une question étroite. Il ne s'agit pas
 
 **5. Documenter le coût et les écarts au protocole.** Nombre d'entraînements, temps de calcul, ressources, échecs et changements de configuration font partie du résultat. Une configuration plus coûteuse peut obtenir un meilleur score sans constituer un meilleur choix opérationnel.
 
-La randomisation, la réplication et le blocage sont des outils classiques de conception expérimentale. Dans un pipeline ML, leur forme concrète dépend de l'unité expérimentale : on peut notamment contrôler l'ordre des exécutions, apparier les graines ou tenir compte de groupes de données. Le vocabulaire ne doit pas être transposé mécaniquement depuis une expérience physique ; il faut préciser ce qui est randomisé, répété ou bloqué.
+La randomisation, la réplication et le blocage sont des outils classiques de conception expérimentale, présentés notamment dans le manuel de Montgomery (2021, [10e édition](https://www.wiley.com/en-gb/Design%2Band%2BAnalysis%2Bof%2BExperiments%2C%2BEMEA%2BEdition%2C%2B10th%2BEdition-p-9781119816959)). Dans un pipeline ML, leur forme concrète dépend de l'unité expérimentale : on peut notamment contrôler l'ordre des exécutions, apparier les graines ou tenir compte de groupes de données. Le vocabulaire ne doit pas être transposé mécaniquement depuis une expérience physique ; il faut préciser ce qui est randomisé, répété ou bloqué.
 
 ## L'incertitude ne disparaît pas avec un plan plus propre
 
@@ -121,7 +121,7 @@ Un plan factoriel aide à identifier les contrastes que l'on veut comparer. Il n
 
 Les scores peuvent varier selon l'échantillon, la graine, l'augmentation des données, les hyperparamètres ou l'environnement d'exécution. Ces sources de variation ne sont pas équivalentes. Répéter l'entraînement explore certaines variations algorithmiques ; rééchantillonner les unités de test renseigne sur une autre composante d'incertitude. Le protocole doit indiquer laquelle est estimée.
 
-Les travaux sur la variance des benchmarks ML montrent précisément que la mesure d'une performance dépend de plusieurs sources de variation et que les réduire peut demander un budget expérimental important. Un score ponctuel ne résume pas ces incertitudes.
+Bouthillier et al. (2021) analysent plusieurs sources de variation des benchmarks de machine learning — notamment l'échantillonnage, l'initialisation, l'augmentation et les hyperparamètres — ainsi que le compromis entre précision de l'estimation et budget de calcul ([article MLSys](https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html)). Un score ponctuel ne résume pas ces incertitudes.
 
 Il faut aussi se méfier de la sélection adaptative. Si l'équipe teste de nombreuses configurations, consulte continuellement la validation et ne rapporte que la meilleure, le score retenu bénéficie de cette sélection. Réutiliser la validation comme un tableau de bord sans limite peut transformer le jeu de validation en instrument d'optimisation. Une évaluation finale indépendante doit porter sur la procédure de sélection, pas seulement sur le gagnant choisi après de nombreux essais.
 
@@ -131,7 +131,7 @@ Un plan complet peut devenir coûteux. Avec \(k\) facteurs à deux niveaux, un p
 
 Le budget oblige donc à choisir. On peut commencer par quelques facteurs motivés, utiliser des plans fractionnaires lorsque les hypothèses le permettent, ou séparer une phase exploratoire d'une phase de confirmation. Mais réduire le nombre d'essais réduit aussi ce que l'on peut identifier. Un plan fractionnaire peut confondre certains effets et interactions : il faut connaître ces limites avant de l'interpréter.
 
-Le bon compte rendu ne dit pas seulement « cette variante gagne ». Il précise les facteurs explorés, ceux qui ne l'ont pas été, les interactions identifiables, la variabilité mesurée et le coût engagé. Une conclusion modeste mais traçable vaut mieux qu'une attribution ambitieuse que le plan ne permet pas.
+Fostiropoulos et Itti (2023) étudient avec ABLATOR l'exécution horizontale et la traçabilité d'expériences d'ablation à grande échelle ([article PMLR](https://proceedings.mlr.press/v224/fostiropoulos23a.html)). Le bon compte rendu ne dit pas seulement « cette variante gagne ». Il précise les facteurs explorés, ceux qui ne l'ont pas été, les interactions identifiables, la variabilité mesurée et le coût engagé. Une conclusion modeste mais traçable vaut mieux qu'une attribution ambitieuse que le plan ne permet pas.
 
 ## Ce que l'on peut conclure
 
