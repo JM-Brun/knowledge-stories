@@ -25,7 +25,7 @@ Une fuite de données (*data leakage*) apparaît lorsque le processus d'apprenti
 
 Une prédiction n'est pas seulement associée à une ligne de données. Elle répond à une question située dans le temps.
 
-Notons \(t_0\) l'instant où le système doit produire sa prédiction. La cible décrit un événement ou un état futur, sur un horizon défini. Une variable n'est admissible que si sa valeur était effectivement accessible au système à \(t_0\).
+Notons $t_0$ l'instant où le système doit produire sa prédiction. La cible décrit un événement ou un état futur, sur un horizon défini. Une variable n'est admissible que si sa valeur était effectivement accessible au système à $t_0$.
 
 Trois horodatages peuvent être distincts :
 
@@ -33,14 +33,14 @@ Trois horodatages peuvent être distincts :
 - **Temps d'enregistrement** : quand ce fait a été saisi dans le système.
 - **Temps de disponibilité** : quand la valeur est devenue accessible au processus de prédiction.
 
-Une mesure peut avoir été réalisée avant \(t_0\), mais saisie dans le logiciel après \(t_0\). Une information peut aussi être corrigée rétrospectivement, ou publiée avec un délai. Le seul temps de l'événement ne suffit donc pas à établir que la variable était disponible.
+Une mesure peut avoir été réalisée avant $t_0$, mais saisie dans le logiciel après $t_0$. Une information peut aussi être corrigée rétrospectivement, ou publiée avec un délai. Le seul temps de l'événement ne suffit donc pas à établir que la variable était disponible.
 
-| Information | Temps de l'événement | Temps d'enregistrement | Temps de disponibilité | Utilisable à \(t_0\) ? |
+| Information | Temps de l'événement | Temps d'enregistrement | Temps de disponibilité | Utilisable à $t_0$ ? |
 |---|---|---|---|---|
-| Mesure technique déjà transmise | Avant \(t_0\) | Avant \(t_0\) | Avant \(t_0\) | Oui, si elle est autorisée par le scénario |
-| Mesure réalisée avant \(t_0\), saisie le lendemain | Avant \(t_0\) | Après \(t_0\) | Après \(t_0\) | Non pour une prédiction émise à \(t_0\) |
+| Mesure technique déjà transmise | Avant $t_0$ | Avant $t_0$ | Avant $t_0$ | Oui, si elle est autorisée par le scénario |
+| Mesure réalisée avant $t_0$, saisie le lendemain | Avant $t_0$ | Après $t_0$ | Après $t_0$ | Non pour une prédiction émise à $t_0$ |
 | Statut final du dossier | Après l'intervention | Après l'intervention | Après l'intervention | Non |
-| Historique connu du patient | Avant \(t_0\) | Avant \(t_0\) | Déjà accessible à \(t_0\) | Oui, si le déploiement concerne des patients déjà suivis |
+| Historique connu du patient | Avant $t_0$ | Avant $t_0$ | Déjà accessible à $t_0$ | Oui, si le déploiement concerne des patients déjà suivis |
 
 Cette chronologie définit le *contrat d'information* du modèle : ce qu'il peut connaître, à quel instant, et pour quelle décision. Elle doit être reconstruite à partir du fonctionnement réel des systèmes sources, pas déduite des noms de colonnes.
 
@@ -76,7 +76,7 @@ Ce point rejoint le choix du protocole traité au J15 : le split doit représent
 
 ### 4. Une agrégation qui incorpore le futur
 
-Une variable peut sembler correctement nommée et ne contenir aucune référence explicite à la cible, tout en étant calculée à partir d'informations postérieures à \(t_0\).
+Une variable peut sembler correctement nommée et ne contenir aucune référence explicite à la cible, tout en étant calculée à partir d'informations postérieures à $t_0$.
 
 C'est le cas d'une moyenne calculée sur toute la période d'observation, puis recopiée sur chaque ligne de cette période. Pour prédire un événement au milieu de cette fenêtre, cette moyenne inclut des observations futures. Une jointure avec une table mise à jour après l'événement, une fenêtre glissante mal bornée ou une correction rétrospective peut produire le même effet.
 
@@ -116,7 +116,7 @@ La règle « ne jamais ajuster sur le test » correspond au cadre inductif habit
 
 Pour chaque variable importante et chaque étape du pipeline, reprendre les questions dans cet ordre :
 
-1. **Quelle décision doit être prise, et à quel horizon ?** Fixer l'instant \(t_0\), la cible et la période future concernée.
+1. **Quelle décision doit être prise, et à quel horizon ?** Fixer l'instant $t_0$, la cible et la période future concernée.
 2. **Quand l'information devient-elle accessible ?** Distinguer occurrence, enregistrement, correction et disponibilité effective.
 3. **Comment la variable est-elle construite ?** Remonter les jointures, agrégations, fenêtres, règles métier et dépendances à la cible.
 4. **Où les opérations apprises sont-elles ajustées ?** Vérifier les frontières train/validation/test, les folds, le prétraitement, la sélection et le réglage.
