@@ -1,0 +1,149 @@
+---
+draft: true
+title: "Qu'est-ce qui a vraiment amélioré le modèle ?"
+subtitle: "Jour 20 · Attribuer prudemment un gain dans un pipeline de machine learning"
+description: "Pourquoi une amélioration mesurée après plusieurs changements ne permet pas de savoir lequel a compté, et comment un plan factoriel révèle les interactions entre composants."
+---
+
+> **Environ 10 à 12 minutes** — Une nouvelle version gagne deux points après cinq changements. Le score progresse, mais quelle modification a réellement contribué au résultat ?
+>
+> **Prérequis** — Savoir distinguer entraînement, validation et test, et comprendre qu'une différence de score comporte une incertitude. Les notions nécessaires sont rappelées ici.
+>
+> **À la fin** — Vous saurez distinguer une comparaison avant/après d'une expérience contrôlée, comprendre pourquoi une ablation mesure un effet conditionnel, lire une interaction dans un plan factoriel et limiter la portée d'une conclusion au protocole réellement exécuté.
+
+## Un gain observé n'identifie pas sa cause
+
+Une équipe améliore un modèle. Elle ajoute un bloc de variables, change la régularisation, modifie le prétraitement, augmente le nombre d'époques et ajuste le taux d'apprentissage. Le score de validation gagne deux points.
+
+La conclusion spontanée est tentante : la nouvelle architecture ou le nouveau bloc de variables a amélioré le modèle. Pourtant, cinq choses ont changé en même temps. Le gain peut venir d'une seule, de plusieurs, de leur combinaison, ou d'une fluctuation liée à l'échantillon et à l'entraînement.
+
+La comparaison avant/après établit un fait limité : **dans les deux configurations exécutées, un score diffère**. Elle ne permet pas d'attribuer cette différence à une modification précise.
+
+C'est une distinction essentielle en Data Science. Un résultat peut être correctement calculé tout en étant mal expliqué. Pour comprendre ce qui a contribué au gain, il faut concevoir la comparaison avant de regarder les résultats.
+
+## Définir ce que l'on cherche à attribuer
+
+Appelons \(P_0\) le pipeline de référence et \(P_1\) le pipeline modifié. Leur différence de performance est un contraste :
+
+\[
+\Delta = L(P_1)-L(P_0),
+\]
+
+où \(L\) désigne ici une perte à minimiser. Si \(\Delta\) est négatif, le pipeline modifié obtient une perte plus faible.
+
+Ce contraste répond à une question : quelle différence observe-t-on entre ces deux configurations, selon ce protocole et ces données ? Il ne répond pas encore à une autre question : quelle modification explique cette différence ?
+
+Pour progresser, il faut préciser :
+
+- **Le facteur étudié** : la modification dont on veut mesurer l'effet, par exemple la présence d'un bloc de variables.
+- **Ses niveaux** : les configurations comparées, par exemple bloc retiré ou conservé.
+- **La réponse mesurée** : une métrique définie à l'avance, ici la log-loss de validation.
+- **Les conditions maintenues comparables** : données, partitions, prétraitements, budget d'optimisation et autres paramètres.
+- **L'unité expérimentale** : ce qui reçoit une configuration et sur quoi porte la répétition — par exemple un entraînement complet avec une graine donnée.
+
+Sans ces éléments, le résultat reste difficile à interpréter. Le mot « effet » ne dispense pas de décrire le contraste qui a été réellement mesuré.
+
+## Pourquoi une ablation ne donne pas une contribution universelle
+
+Une ablation consiste à retirer ou neutraliser un composant, puis à comparer le résultat à une configuration de référence. Elle est utile, mais sa conclusion dépend de la manière dont elle est réalisée.
+
+Retirer un bloc de variables après l'entraînement et mesurer la dégradation teste la dépendance du modèle déjà ajusté à ces variables. Réentraîner un modèle sans ce bloc pose une autre question : quelle performance la procédure d'apprentissage obtient-elle lorsque cette information n'est plus disponible ?
+
+Les deux expériences ne sont pas interchangeables. Après réentraînement, les autres paramètres peuvent s'adapter à l'absence du bloc. Après neutralisation sans réentraînement, le modèle conserve des paramètres appris dans une configuration différente.
+
+Même lorsqu'on réentraîne, l'effet mesuré reste conditionnel à la baseline, aux autres composants, au budget d'optimisation, aux données et à la métrique. Un bloc peut aider dans une configuration et apporter peu dans une autre.
+
+C'est pourquoi une ablation isolée ne démontre pas qu'un composant possède une contribution indépendante, stable et universelle. Elle mesure un contraste précis. Pour savoir si ce contraste dépend d'un autre choix de conception, il faut étudier leur interaction.
+
+## Voir une interaction avec un plan factoriel \(2\times2\)
+
+Considérons deux facteurs :
+
+- **A — bloc de variables** : retiré (\(A=0\)) ou conservé (\(A=1\)) ;
+- **B — régularisation** : faible (\(B=0\)) ou forte (\(B=1\)).
+
+On mesure la log-loss sur le même protocole de validation. Une valeur plus faible est préférable. Le tableau suivant est un **exemple numérique construit pour expliquer le calcul** ; il ne provient ni d'une expérience réelle ni d'un benchmark.
+
+| Bloc de variables | Régularisation faible | Régularisation forte |
+|---|---:|---:|
+| Retiré | 0,42 | 0,40 |
+| Conservé | 0,38 | 0,30 |
+
+Regardons d'abord l'effet du bloc lorsque la régularisation est faible :
+
+\[
+L_{10}-L_{00}=0{,}38-0{,}42=-0{,}04.
+\]
+
+La perte diminue de 0,04 lorsque le bloc est conservé. Avec une régularisation forte, le même contraste vaut :
+
+\[
+L_{11}-L_{01}=0{,}30-0{,}40=-0{,}10.
+\]
+
+Le gain associé au bloc est donc différent selon le niveau de régularisation. L'interaction entre A et B est la différence entre ces deux effets conditionnels :
+
+\[
+I_{AB}=(L_{11}-L_{01})-(L_{10}-L_{00}).
+\]
+
+Dans notre exemple :
+
+\[
+I_{AB}=-0{,}10-(-0{,}04)=-0{,}06.
+\]
+
+Le signe négatif indique ici que l'association du bloc à une baisse de log-loss est plus forte lorsque la régularisation est élevée. On retrouve le même contraste en comparant l'effet de la régularisation selon la présence du bloc : il vaut \(-0{,}02\) sans le bloc et \(-0{,}08\) avec lui.
+
+Ce résultat change la lecture de l'ablation. Dire « le bloc améliore la log-loss de 0,04 » serait incomplet : c'est son effet dans la configuration à régularisation faible. Dans l'autre configuration, le contraste vaut 0,10. Le résultat ne décrit pas une propriété isolée du bloc ; il décrit une relation entre deux facteurs.
+
+Le plan factoriel rend cette interaction visible parce qu'il observe les quatre combinaisons. Deux ablations séparées, chacune comparée à une baseline différente ou exécutées dans des conditions non comparables, ne fourniraient pas nécessairement cette information.
+
+## Construire une comparaison interprétable
+
+Un plan expérimental utile commence par une question étroite. Il ne s'agit pas de faire varier tout le pipeline, mais de choisir les facteurs dont on veut comprendre les effets.
+
+**1. Fixer la baseline et les facteurs.** Décrire précisément la configuration de référence. Pour chaque facteur, indiquer les niveaux comparés. « Nouveau modèle » n'est pas un niveau suffisamment précis si plusieurs composants changent simultanément.
+
+**2. Choisir une réponse primaire.** La métrique doit correspondre à la question. Une perte probabiliste, une mesure de classement, une latence ou un coût opérationnel ne répondent pas à la même chose. Fixer une métrique primaire évite de sélectionner après coup celle qui raconte l'histoire la plus favorable.
+
+**3. Définir les conditions communes.** Garder les mêmes partitions et la même unité d'évaluation. Les transformations apprises — imputation, standardisation, sélection de variables ou réduction de dimension — doivent être ajustées uniquement sur les données autorisées dans chaque fold. Le test final reste intact jusqu'au gel des choix.
+
+**4. Répéter ce qui doit l'être.** Plusieurs graines permettent d'étudier la variabilité liée à l'initialisation ou à l'ordre stochastique de l'entraînement. Lorsque c'est pertinent, on peut apparier les graines entre configurations pour comparer des conditions similaires. Mais dix graines sur un seul échantillon ne représentent pas dix échantillons indépendants de la population.
+
+**5. Documenter le coût et les écarts au protocole.** Nombre d'entraînements, temps de calcul, ressources, échecs et changements de configuration font partie du résultat. Une configuration plus coûteuse peut obtenir un meilleur score sans constituer un meilleur choix opérationnel.
+
+La randomisation, la réplication et le blocage sont des outils classiques de conception expérimentale. Dans un pipeline ML, leur forme concrète dépend de l'unité expérimentale : on peut notamment contrôler l'ordre des exécutions, apparier les graines ou tenir compte de groupes de données. Le vocabulaire ne doit pas être transposé mécaniquement depuis une expérience physique ; il faut préciser ce qui est randomisé, répété ou bloqué.
+
+## L'incertitude ne disparaît pas avec un plan plus propre
+
+Un plan factoriel aide à identifier les contrastes que l'on veut comparer. Il ne rend pas les estimations certaines.
+
+Les scores peuvent varier selon l'échantillon, la graine, l'augmentation des données, les hyperparamètres ou l'environnement d'exécution. Ces sources de variation ne sont pas équivalentes. Répéter l'entraînement explore certaines variations algorithmiques ; rééchantillonner les unités de test renseigne sur une autre composante d'incertitude. Le protocole doit indiquer laquelle est estimée.
+
+Les travaux sur la variance des benchmarks ML montrent précisément que la mesure d'une performance dépend de plusieurs sources de variation et que les réduire peut demander un budget expérimental important. Un score ponctuel ne résume pas ces incertitudes.
+
+Il faut aussi se méfier de la sélection adaptative. Si l'équipe teste de nombreuses configurations, consulte continuellement la validation et ne rapporte que la meilleure, le score retenu bénéficie de cette sélection. Réutiliser la validation comme un tableau de bord sans limite peut transformer le jeu de validation en instrument d'optimisation. Une évaluation finale indépendante doit porter sur la procédure de sélection, pas seulement sur le gagnant choisi après de nombreux essais.
+
+## Le budget détermine aussi la portée de la conclusion
+
+Un plan complet peut devenir coûteux. Avec \(k\) facteurs à deux niveaux, un plan factoriel complet comprend \(2^k\) configurations, avant même les répétitions. Quatre facteurs demandent déjà seize combinaisons ; dix facteurs en demandent 1 024.
+
+Le budget oblige donc à choisir. On peut commencer par quelques facteurs motivés, utiliser des plans fractionnaires lorsque les hypothèses le permettent, ou séparer une phase exploratoire d'une phase de confirmation. Mais réduire le nombre d'essais réduit aussi ce que l'on peut identifier. Un plan fractionnaire peut confondre certains effets et interactions : il faut connaître ces limites avant de l'interpréter.
+
+Le bon compte rendu ne dit pas seulement « cette variante gagne ». Il précise les facteurs explorés, ceux qui ne l'ont pas été, les interactions identifiables, la variabilité mesurée et le coût engagé. Une conclusion modeste mais traçable vaut mieux qu'une attribution ambitieuse que le plan ne permet pas.
+
+## Ce que l'on peut conclure
+
+Une comparaison avant/après décrit une différence entre deux configurations. Une ablation mesure un effet conditionnel à la configuration retenue. Un plan factoriel permet d'examiner si cet effet varie avec d'autres facteurs. La réplication et l'analyse de l'incertitude renseignent sur la stabilité des contrastes, tandis que le contrôle de la validation limite les conclusions artificiellement optimistes.
+
+Aucune de ces étapes ne transforme automatiquement un résultat de benchmark en loi générale. L'attribution reste liée à la population, au pipeline, aux niveaux testés, à la métrique et au budget. Dans un projet de Data Science, la question utile n'est donc pas seulement « quel modèle a le meilleur score ? », mais aussi « quel changement a été testé, dans quelles conditions, avec quelle incertitude, et jusqu'où le résultat autorise-t-il à conclure ? ».
+
+## Références
+
+- Douglas C. Montgomery (2021), *Design and Analysis of Experiments*, 10e édition. [Wiley](https://www.wiley.com/en-gb/Design%2Band%2BAnalysis%2Bof%2BExperiments%2C%2BEMEA%2BEdition%2C%2B10th%2BEdition-p-9781119816959). Fondements de la randomisation, de la réplication, des blocs, des plans factoriels et des interactions.
+- Richard Meyes et al. (2019), [“Ablation Studies in Artificial Neural Networks”](https://arxiv.org/abs/1901.08644). Prépublication sur l'interprétation d'ablation de composants de réseaux.
+- Zachary C. Lipton et Jacob Steinhardt (2018), [“Troubling Trends in Machine Learning Scholarship”](https://arxiv.org/abs/1807.03341). Critique méthodologique de l'attribution de gains et de la présentation des résultats.
+- Xavier Bouthillier et al. (2021), [“Accounting for Variance in Machine Learning Benchmarks”](https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html). Sources de variance et compromis entre estimation et budget de calcul.
+- Iordanis Fostiropoulos et Laurent Itti (2023), [“ABLATOR: Robust Horizontal-Scaling of Machine Learning Ablation Experiments”](https://proceedings.mlr.press/v224/fostiropoulos23a.html). Exécution et analyse reproductibles d'expériences d'ablation à grande échelle.
+
