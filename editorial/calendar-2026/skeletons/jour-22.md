@@ -22,8 +22,8 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 ## État
 
-- [ ] Concept canonique et statut vérifiés sur `main` dans Wiki Knowledge ; concept et fiches proposés dans la PR #624, non fusionnée à cette date.
-- [ ] Sources primaires et références vérifiées intégralement ; les références candidates et leur portée restent à auditer.
+- [x] Présence du concept canonique et de ses quatre fiches sources vérifiée sur `main` après Wiki Knowledge #624 ; [ ] validation documentaire claim par claim et localisateurs encore incomplets (audit consigné dans l’issue #176). Le concept et les sources restent draft.
+- [ ] Localisateurs précis et claims vérifiés pour Jain (2010), Lloyd (1982), Arthur & Vassilvitskii (2007) et la documentation scikit-learn figée à une version consultable.
 - [x] Exemple 1D, affectations, centroïdes et inertie spécifiés et vérifiés algébriquement.
 - [x] Angle distinctif et contribution pédagogique formulés ; la distinction partition calculée / groupes naturels est explicite.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
