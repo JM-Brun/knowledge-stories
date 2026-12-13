@@ -23,7 +23,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 ## État
 
 - [x] Références méthodologiques principales identifiées ; le concept PCA et ses trois fiches sources sont intégrés dans Wiki Knowledge main par PR #624 ; ils restent draft.
-- [ ] Concept canonique et statut vérifiés sur `main` après intégration et validation documentaire ; ne pas réutiliser le concept covariance existant, actuellement en draft, comme concept pivot.
+- [x] Présence du concept canonique et de ses trois fiches sources vérifiée sur `main` après Wiki Knowledge #624 ; [ ] validation documentaire claim par claim et localisateurs encore incomplets (audit consigné dans l’issue #175). Le concept et les sources restent draft. Ne pas réutiliser le concept covariance existant comme concept pivot.
 - [x] Exemple numérique de projection spécifié et calculs vérifiés algébriquement.
 - [ ] Angle distinctif et contribution pédagogique validés.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
