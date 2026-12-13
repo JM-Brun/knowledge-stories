@@ -21,7 +21,7 @@ Ce document est un **dossier de conception et de suivi éditorial**. Un premier 
 
 ## État
 
-- [x] Concept canonique `classification-metrics-and-probability-calibration` et statut vérifiés dans Wiki Knowledge ; l'extension sur le coût conditionnel attendu est intégrée dans `main`, tandis que la source Elkan reste `draft` et la relation inverse proposée dans #623 reste à valider.
+- [x] Concept canonique `classification-metrics-and-probability-calibration` et statut vérifiés dans Wiki Knowledge ; l'extension sur le coût conditionnel attendu est intégrée dans `main`, tandis que la source Elkan reste `draft` ; la relation est désormais réciproque dans le registre après fusion de Wiki Knowledge #623.
 - [x] Source primaire Elkan (2001) et localisateurs vérifiés sur le texte auteur.
 - [x] Exemple de maintenance stylisée, hypothèses et calculs contrôlés indépendamment.
 - [x] Angle distinctif et contribution pédagogique formulés.
@@ -53,7 +53,7 @@ Ce document est un **dossier de conception et de suivi éditorial**. Un premier 
 
 ## 3. Carte de couverture conceptuelle
 
-**Décision de couverture — 11 décembre 2026 :** ne pas créer un concept général de théorie de la décision pour le périmètre limité de J24. Le concept actif `classification-metrics-and-probability-calibration` couvre déjà le classement, la calibration et le choix d'un seuil opérationnel. Son extension par le coût conditionnel attendu et le seuil binaire a été intégrée dans `main` par [Wiki Knowledge PR #618](https://github.com/JM-Brun/wiki-knowledge/pull/618). La source Elkan (2001) est enregistrée au statut `draft` et son champ `related` pointe vers le concept ; la liste inverse `sources` du concept est en cours de synchronisation dans [PR #623](https://github.com/JM-Brun/wiki-knowledge/pull/623). La fusion de #618 n'a pas validé la source ni les contrôles privés, signalés sans steps/logs exploitables.
+**Décision de couverture — 11 décembre 2026 :** ne pas créer un concept général de théorie de la décision pour le périmètre limité de J24. Le concept actif `classification-metrics-and-probability-calibration` couvre déjà le classement, la calibration et le choix d'un seuil opérationnel. Son extension par le coût conditionnel attendu et le seuil binaire a été intégrée dans `main` par [Wiki Knowledge PR #618](https://github.com/JM-Brun/wiki-knowledge/pull/618). La source Elkan (2001) est enregistrée au statut `draft` et son champ `related` pointe vers le concept ; la liste inverse `sources` du concept a été synchronisée par [Wiki Knowledge PR #623](https://github.com/JM-Brun/wiki-knowledge/pull/623), fusionnée dans `main`. La fusion de #618 n'a pas validé la source ni les contrôles privés, signalés sans steps/logs exploitables.
 
 **Périmètre retenu pour J24 :** décision binaire sous incertitude par minimisation du coût conditionnel attendu. Il ne s'agit pas d'un cours général sur l'utilité, les préférences, la décision séquentielle ou l'optimisation sous contraintes.
 
@@ -66,7 +66,7 @@ Ce document est un **dossier de conception et de suivi éditorial**. Un premier 
 - seuil par défaut 0,5 vs seuil dérivé des coûts ;
 - règle optimale sous un modèle et des coûts donnés vs décision optimale dans un système réel avec contraintes.
 
-La source primaire retenue est Elkan (2001). Sa note de lecture et sa fiche `src-elkan-foundations-cost-sensitive-learning-2001` sont présentes dans `main` de Wiki Knowledge. La source a été enregistrée au registre par la PR [#618](https://github.com/JM-Brun/wiki-knowledge/pull/618), fusionnée ; elle conserve le statut documentaire `draft`. La relation source → concept est présente, mais la relation inverse dans la liste `sources` du concept est proposée dans [PR #623](https://github.com/JM-Brun/wiki-knowledge/pull/623). La présence dans le dépôt ne vaut pas validation sémantique ni promotion de la source.
+La source primaire retenue est Elkan (2001). Sa note de lecture et sa fiche `src-elkan-foundations-cost-sensitive-learning-2001` sont présentes dans `main` de Wiki Knowledge. La source a été enregistrée au registre par la PR [#618](https://github.com/JM-Brun/wiki-knowledge/pull/618), fusionnée ; elle conserve le statut documentaire `draft`. La relation source → concept et la relation inverse dans la liste `sources` du concept sont présentes dans `main` après fusion de [PR #623](https://github.com/JM-Brun/wiki-knowledge/pull/623). La présence dans le dépôt ne vaut pas validation sémantique ni promotion de la source.
 
 ## 4. Expérience, démonstration ou preuve
 
@@ -151,7 +151,7 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 ## 11. Critères de validation éditoriale
 
 - [x] L'angle narratif est concret et ne masque pas la question scientifique.
-- [x] Le concept pivot existant `classification-metrics-and-probability-calibration` est actif et son extension sur le coût conditionnel attendu est intégrée ; la source Elkan reste `draft` et sa relation inverse est en attente de #623.
+- [x] Le concept pivot existant `classification-metrics-and-probability-calibration` est actif et son extension sur le coût conditionnel attendu est intégrée ; la source Elkan reste `draft` ; la relation inverse est maintenant intégrée par #623.
 - [x] Les calculs et exemples déterministes sont vérifiés ; les coûts sont des unités abstraites, non des observations.
 - [x] Le piège conceptuel est désamorcé avec un contre-exemple et une explication.
 - [x] Le transfert clarifie le passage d'une probabilité à une action, et expose la limite d'une décision individuelle sous contrainte de capacité.
@@ -169,4 +169,11 @@ La source Elkan reste `draft`. Les workflows de #618 ont été signalés sans é
 
 ## Mise à jour de suivi — 11 décembre 2026
 
-Wiki Knowledge PR #623, qui ajoute la relation inverse entre la fiche Elkan et le concept classification-metrics-and-probability-calibration, reste ouverte et non validée. Les workflows échouent avant attribution d'un runner (runner_id=0, sans étapes ni logs exploitables) ; aucune conclusion ne peut être tirée sur le contenu de cette modification. La fiche Elkan reste draft et le concept conserve son statut actuel. Le premier jet J24 reste en draft ; les vérifications éditoriales et de rendu restent à effectuer.
+Wiki Knowledge PR #623, qui ajoute la relation inverse entre la fiche Elkan et le concept `classification-metrics-and-probability-calibration`, a été fusionnée dans `main` le 11 décembre 2026 (merge commit `08302df6d732d3f6f91933c96ffa68b89df03a58`). La présence des deux côtés a été vérifiée dans `wiki/REGISTRY.yml` : l'entrée concept référence `src-elkan-foundations-cost-sensitive-learning-2001` et l'entrée source référence le concept. Les contrôles de cette PR avaient échoué avant attribution d'un runner (`runner_id=0`, sans étapes ni logs exploitables) ; la fusion ne doit donc pas être présentée comme une validation CI. La fiche Elkan reste `draft` et le concept conserve son statut actuel. Le premier jet J24 reste en draft ; les vérifications éditoriales et de rendu restent à effectuer.
+
+
+## Rectification documentaire — 13 décembre 2026
+
+Le suivi précédent indiquait que Wiki Knowledge #623 était encore ouverte. Cette information est obsolète : la PR a été fusionnée dans `main` le 11 décembre 2026. La relation est maintenant réciproque dans le registre canonique : la page concept et son entrée de registre listent la source Elkan, tandis que la fiche et l'entrée de registre de la source pointent vers `classification-metrics-and-probability-calibration`.
+
+Cette correction ne modifie aucun statut de cycle de vie. La source Elkan conserve `lifecycle: draft`. Les workflows de #623 ont échoué avant attribution du runner ; il ne faut pas assimiler la fusion à une validation automatisée. J24 conserve `draft: true` et le manifeste reste `outline`. La revue du rendu réel, l'accessibilité et la validation éditoriale humaine restent à effectuer.
