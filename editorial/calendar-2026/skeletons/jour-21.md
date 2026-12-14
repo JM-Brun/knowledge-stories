@@ -180,3 +180,15 @@ Points à fermer avant rédaction :
 - réserver scikit-learn aux détails d'implémentation et figer la version consultée.
 
 L'exemple construit reste correct. Il illustre la variance empirique conservée, pas la conservation de toute information ni une utilité prédictive. Aucun article n'est rédigé ; le manifeste reste `outline`.
+
+
+### Localisateurs désormais vérifiés
+
+La revue de Jolliffe & Cadima (2016) fournit des localisateurs exploitables pour les claims mathématiques centraux :
+- §2(a), équation (2.1) : maximisation de la variance sous contrainte de norme et lien avec le problème propre ;
+- §2(a), équations (2.2)–(2.4) : lien entre covariance, SVD de la matrice centrée, valeurs singulières, valeurs propres et scores ;
+- §2(a), équation (2.5) : approximation de rang réduit et critère de moindres carrés ;
+- §2(a), équation (2.6) : proportion de variance expliquée ;
+- §2(c)(i), équations (2.7)–(2.8) : standardisation, ACP sur corrélation et interprétation des loadings comme corrélations variable-composante sous la normalisation indiquée.
+
+**Convention éditoriale retenue provisoirement :** appeler *directions* ou *coefficients des vecteurs propres* les éléments de (V), et *scores* les coordonnées (XV). Réserver « loadings » aux coefficients de corrélation variable-composante uniquement si cette convention est explicitement annoncée. Abdi & Williams reste une source complémentaire, mais aucun claim central ne dépendra d'un localisateur non vérifié dans cette référence.
