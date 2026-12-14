@@ -30,6 +30,12 @@ export interface SeriesRevisionStep {
   position: string;
 }
 
+export interface SeriesSynthesisCheck {
+  question: string;
+  answer: string;
+  diagnostic: readonly string[];
+}
+
 export interface SeriesRevisionData {
   title: string;
   question: string;
@@ -42,5 +48,6 @@ export interface SeriesRevisionData {
   steps: readonly SeriesRevisionStep[];
   dependencies: readonly SeriesDependency[];
   dependencyNote?: string;
+  synthesisCheck?: SeriesSynthesisCheck;
   relatedResources?: readonly SeriesResource[];
 }
