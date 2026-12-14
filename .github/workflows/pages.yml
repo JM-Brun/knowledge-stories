@@ -144,6 +144,53 @@ jobs:
           path: ${{ runner.temp }}/day-16-editorial-preview/site/
           if-no-files-found: warn
           retention-days: 7
+      - name: Render J20 and J24 editorial drafts (isolated previews)
+        run: |
+          for day in 20 24; do
+            preview_dir="$RUNNER_TEMP/day-${day}-editorial-preview"
+            mkdir -p "$preview_dir"
+            awk 'BEGIN { frontmatter = 0 } /^---[[:space:]]*$/ { frontmatter++; print; next } frontmatter == 1 && /^draft:[[:space:]]*true[[:space:]]*$/ { next } { print }' "calendar/days/jour-${day}.qmd" > "$preview_dir/day-${day}-editorial-preview.qmd"
+            cp calendar/styles.css "$preview_dir/styles.css"
+            cat > "$preview_dir/_quarto.yml" <<YAML
+          project:
+            type: default
+            output-dir: site
+            render:
+              - day-${day}-editorial-preview.qmd
+          format:
+            html:
+              theme: cosmo
+              page-layout: full
+              html-math-method:
+                method: mathjax
+                url: "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+              css: styles.css
+              toc: true
+              toc-depth: 2
+              number-sections: false
+              code-copy: true
+              lang: fr
+          YAML
+            (cd "$preview_dir" && quarto render)
+            test -f "$preview_dir/site/day-${day}-editorial-preview.html"
+            echo "J${day} rendered as an isolated draft preview outside the publication tree." | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Upload J20 editorial preview
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-20-editorial-preview
+          path: ${{ runner.temp }}/day-20-editorial-preview/site/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Upload J24 editorial preview
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-24-editorial-preview
+          path: ${{ runner.temp }}/day-24-editorial-preview/site/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Render day 5 editorial draft (private preview)
         run: |
           preview_dir="$RUNNER_TEMP/day-05-editorial-preview"
