@@ -113,7 +113,7 @@ Mais plusieurs décisions restent à prendre.
 
 **La fenêtre d'entraînement** peut s'élargir à chaque origine : on conserve tout l'historique disponible. Elle peut aussi rester de taille fixe : on ne garde alors qu'une période récente. Une fenêtre croissante exploite davantage d'historique ; une fenêtre glissante peut mieux refléter un environnement qui évolue, mais elle écarte des observations anciennes.
 
-**La mise à jour du modèle** doit également être définie. On peut conserver les paramètres estimés au départ, réestimer le modèle à chaque origine ou recalibrer certains éléments. Ces choix changent le système évalué. Tashman (2000) montre précisément que les tests hors échantillon dépendent de la position des origines, de la taille des fenêtres, des périodes testées et de la politique de mise à jour ([« Out-of-sample tests of forecasting accuracy »](https://doi.org/10.1016/S0169-2070(00)00065-0)).
+**La mise à jour du modèle** doit également être définie. On peut conserver les paramètres estimés au départ, réestimer le modèle à chaque origine ou recalibrer certains éléments. Ces choix changent le système évalué. Tashman (2000) montre précisément que les tests hors échantillon dépendent de la position des origines, de la taille des fenêtres, des périodes testées et de la politique de mise à jour ([« Out-of-sample tests of forecasting accuracy »](https://doi.org/10.1016/S0169-2070%2800%2900065-0)).
 
 **L'horizon** compte enfin. Une prévision à un pas et une prévision à sept pas ne mobilisent pas nécessairement les mêmes informations. Pour une prévision multi-pas, il faut préciser si les valeurs intermédiaires réelles deviennent disponibles, si les prévisions précédentes sont réutilisées ou si toutes les valeurs futures sont prédites depuis la même origine.
 
@@ -160,6 +160,6 @@ Prévoir une série temporelle ne consiste donc pas à appliquer une séparation
 ## Références
 
 - Hyndman, R. J. & Athanasopoulos, G. (2021), *Forecasting: Principles and Practice*, 3e édition, notamment [§5.2 — Some simple forecasting methods](https://otexts.com/fpp3/simple-methods.html) et [§5.10 — Time series cross-validation](https://otexts.com/fpp3/tscv.html).
-- Tashman, L. J. (2000), [« Out-of-sample tests of forecasting accuracy: an analysis and review »](https://doi.org/10.1016/S0169-2070(00)00065-0), *International Journal of Forecasting*, 16(4), 437–450.
+- Tashman, L. J. (2000), [« Out-of-sample tests of forecasting accuracy: an analysis and review »](https://doi.org/10.1016/S0169-2070%2800%2900065-0), *International Journal of Forecasting*, 16(4), 437–450.
 - Bergmeir, C., Hyndman, R. J. & Koo, B. (2018), [« A note on the validity of cross-validation for evaluating autoregressive time series prediction »](https://doi.org/10.1016/j.csda.2017.11.003), *Computational Statistics & Data Analysis*, 120, 70–83.
 - scikit-learn, [TimeSeriesSplit — API versionnée 1.9](https://scikit-learn.org/1.9/modules/generated/sklearn.model_selection.TimeSeriesSplit.html), documentation 1.9.1 observée le 9 décembre 2026.
