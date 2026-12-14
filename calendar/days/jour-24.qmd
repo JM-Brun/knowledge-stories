@@ -53,29 +53,29 @@ Il existe donc deux actions possibles.
 
 **Ne pas intervenir.** Le coût dépend de l'événement : il vaut $c_F$ si la panne survient, et zéro sinon. Son coût moyen conditionnel vaut donc :
 
-$
+$$
 p\,c_F + (1-p)\,0 = p\,c_F.
-$
+$$
 
 On compare les deux coûts attendus :
 
-$
+$$
 C(\text{intervenir})=c_I,
 \qquad
 C(\text{ne pas intervenir})=p\,c_F.
-$
+$$
 
 La règle consiste à choisir l'action dont le coût attendu est le plus faible. Il faut donc intervenir lorsque :
 
-$
+$$
 c_I < p\,c_F.
-$
+$$
 
 En isolant $p$, on obtient un seuil :
 
-$
+$$
 p > p^*=\frac{c_I}{c_F}.
-$
+$$
 
 Ce seuil ne vient pas d'une propriété universelle de la probabilité. Il est dérivé des coûts retenus.
 
@@ -85,9 +85,9 @@ Si $c_I\geq c_F$, l'intervention coûte au moins autant que la panne qu'elle est
 
 Dans notre premier scénario, l'intervention coûte une unité et la panne en coûte vingt :
 
-$
+$$
 p^*=\frac{1}{20}=0{,}05.
-$
+$$
 
 Le modèle estime $p=0{,}10$. Comme 10 % est supérieur au seuil de 5 %, on intervient.
 
@@ -102,9 +102,9 @@ L'intervention minimise le coût attendu.
 
 Changeons maintenant une seule hypothèse : l'intervention coûte trois unités au lieu d'une. Le coût de la panne reste vingt. Le seuil devient :
 
-$
+$$
 p^*=\frac{3}{20}=0{,}15.
-$
+$$
 
 Pour la même probabilité de panne, 10 %, les coûts attendus sont désormais :
 
