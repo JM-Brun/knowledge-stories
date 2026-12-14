@@ -1,7 +1,7 @@
 export const seriesInfo = {
   "multiplication-karatsuba": {
     title: "Multiplier plus vite : de Karatsuba aux algorithmes rapides",
-    question: "Comment réduire le nombre d'opérations, analyser le gain, puis comprendre les méthodes qui repoussent les limites ?",
+    question: "Comment réduire le nombre d'opérations d'une multiplication, analyser le gain, puis comprendre les méthodes qui repoussent les limites ?",
     progression: "Le parcours recommandé va du mécanisme de Karatsuba à son analyse, puis aux généralisations par Toom–Cook et FFT. Le dernier article est un approfondissement théorique spécialisé et facultatif : il examine des résultats récents, leurs modèles de calcul et le statut de leurs preuves.",
     domain: "mathematics",
     accent: "maths",
