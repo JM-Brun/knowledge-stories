@@ -25,6 +25,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Snapshot calendar editorial drafts for isolated previews
+        id: snapshot
         if: github.event_name == 'pull_request'
         run: |
           preview_sources="$RUNNER_TEMP/editorial-drafts"
@@ -33,7 +34,10 @@ jobs:
             source="calendar/days/jour-${day}.qmd"
             if git cat-file -e "$GITHUB_SHA:$source" 2>/dev/null; then
               git show "$GITHUB_SHA:$source" > "$preview_sources/jour-${day}.qmd"
+              echo "has_j${day}=true" >> "$GITHUB_OUTPUT"
               echo "Snapshotted J${day} from the checked-out commit." >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "has_j${day}=false" >> "$GITHUB_OUTPUT"
             fi
           done
       - name: Setup Node
@@ -255,7 +259,7 @@ jobs:
           retention-days: 7
 
       - name: Upload J21 editorial preview
-        if: always() && github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request' && steps.snapshot.outputs.has_j21 == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: day-21-editorial-preview
@@ -264,7 +268,7 @@ jobs:
           retention-days: 7
 
       - name: Upload J22 editorial preview
-        if: always() && github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request' && steps.snapshot.outputs.has_j22 == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: day-22-editorial-preview
@@ -273,7 +277,7 @@ jobs:
           retention-days: 7
 
       - name: Upload J23 editorial preview
-        if: always() && github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request' && steps.snapshot.outputs.has_j23 == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: day-23-editorial-preview
