@@ -31,7 +31,8 @@ jobs:
           preview_sources="$RUNNER_TEMP/editorial-drafts"
           mkdir -p "$preview_sources"
           for day in 8 14 15 20 21 22 23 24; do
-            source="calendar/days/jour-${day}.qmd"
+            day_padded="$(printf '%02d' "$day")"
+            source="calendar/days/jour-${day_padded}.qmd"
             if git cat-file -e "$GITHUB_SHA:$source" 2>/dev/null; then
               git show "$GITHUB_SHA:$source" > "$preview_sources/jour-${day}.qmd"
               echo "has_j${day}=true" >> "$GITHUB_OUTPUT"
@@ -165,7 +166,8 @@ jobs:
           for day in 8 14 15 20 21 22 23 24; do
             # Read the source snapshot taken before the site build and Quarto
             # pre-render hooks can alter the working tree.
-            source="$RUNNER_TEMP/editorial-drafts/jour-${day}.qmd"
+            day_padded="$(printf '%02d' "$day")"
+            source="$RUNNER_TEMP/editorial-drafts/jour-${day_padded}.qmd"
             if [ ! -f "$source" ]; then continue; fi
             preview_dir="$RUNNER_TEMP/day-${day}-editorial-preview"
             mkdir -p "$preview_dir/days"
