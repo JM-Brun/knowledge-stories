@@ -168,7 +168,7 @@ La démonstration de l'article `temps-propre-paradoxe-jumeaux` compare des traje
 
 da Câmara et al. (2025), § 3 et figure 2, distinguent explicitement le Minkowski simplement connexe d'un espace-temps plat à topologie cylindrique, où plusieurs géodésiques lisses peuvent relier les mêmes événements. La preuve élémentaire par choix d'un référentiel inertiel où les événements ont le même lieu spatial ne doit donc pas être présentée comme un théorème global sur tout espace-temps localement plat.
 
-**Décision éditoriale :** ajouter une seule phrase de périmètre dans l'article sur le temps propre, sans introduire la topologie cylindrique dans le récit principal. Le résultat reste entièrement valable pour le scénario standard de la série. La variante topologique demeure un approfondissement avancé documenté dans [Wiki Knowledge](https://github.com/JM-Brun/wiki-knowledge/blob/main/wiki/sources/da-camara-lemos-calvao-sasse-2025-twins-relativistic-spacetimes.md).
+**Décision éditoriale :** ajouter une seule phrase de périmètre dans l'article sur le temps propre, sans introduire la topologie cylindrique dans le récit principal. Le résultat reste entièrement valable pour le scénario standard de la série. La variante topologique demeure un approfondissement avancé documenté par da Câmara et al. (2025), accessible via [le DOI de l'article](https://doi.org/10.1590/1806-9126-RBEF-2025-0049) et [sa prépublication arXiv](https://arxiv.org/abs/2509.21455).
 
 
 ---

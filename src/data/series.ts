@@ -1,7 +1,7 @@
 export const seriesInfo = {
   "multiplication-karatsuba": {
     title: "Multiplier plus vite : de Karatsuba aux algorithmes rapides",
-    question: "Comment réduire le nombre d'opérations, analyser le gain, puis comprendre les méthodes qui repoussent les limites ?",
+    question: "Comment réduire le nombre d'opérations d'une multiplication, analyser le gain, puis comprendre les méthodes qui repoussent les limites ?",
     progression: "Le parcours recommandé va du mécanisme de Karatsuba à son analyse, puis aux généralisations par Toom–Cook et FFT. Le dernier article est un approfondissement théorique spécialisé et facultatif : il examine des résultats récents, leurs modèles de calcul et le statut de leurs preuves.",
     domain: "mathematics",
     accent: "maths",
@@ -15,7 +15,7 @@ export const seriesInfo = {
   },
   "paradoxe-des-jumeaux": {
     title: "Le paradoxe des jumeaux : comparer deux temps vécus",
-    question: "De l'addition classique des vitesses au temps propre : construire pas à pas le raisonnement qui lève le paradoxe.",
+    question: "Comment deux personnes qui se retrouvent au même endroit peuvent-elles avoir accumulé des durées différentes — et où se loge l'asymétrie du raisonnement ?",
     domain: "physics",
     accent: "physics",
   },
