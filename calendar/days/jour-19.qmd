@@ -13,7 +13,7 @@ description: "Estimer l'incertitude d'une différence entre deux modèles évalu
 
 ## Le chiffre observé n'est pas encore une conclusion
 
-Une équipe compare deux modèles sur les mêmes observations. Le modèle A atteint 85,0 % d'accuracy ; le modèle B, 84,7 %. La différence est de 0,3 point de pourcentage, soit \(0,003\) lorsque l'accuracy est exprimée entre 0 et 1.
+Une équipe compare deux modèles sur les mêmes observations. Le modèle A atteint 85,0 % d'accuracy ; le modèle B, 84,7 %. La différence est de 0,3 point de pourcentage, soit $0,003$ lorsque l'accuracy est exprimée entre 0 et 1.
 
 Le calcul est exact sur cet échantillon. Mais la question de l'équipe porte sur la population que ces observations représentent. Si l'échantillon avait été différent, la différence aurait-elle été semblable ? Aurait-elle pu être nulle ou inversée ?
 
@@ -21,13 +21,13 @@ Une comparaison ne consiste donc pas seulement à soustraire deux scores. Il fau
 
 ## Définir la différence que l'on cherche à estimer
 
-Notons \(M(A)\) la métrique du modèle A et \(M(B)\) celle du modèle B. La quantité comparée est :
+Notons $M(A)$ la métrique du modèle A et $M(B)$ celle du modèle B. La quantité comparée est :
 
-\[
+$$
 \Delta = M(A)-M(B).
-\]
+$$
 
-Un \(\Delta\) positif favorise A si une valeur plus élevée de la métrique est préférable ; pour une perte à minimiser, le sens doit être adapté. Cette convention doit être fixée avant d'interpréter le signe.
+Un $\Delta$ positif favorise A si une valeur plus élevée de la métrique est préférable ; pour une perte à minimiser, le sens doit être adapté. Cette convention doit être fixée avant d'interpréter le signe.
 
 Il faut aussi préciser l'estimand : parle-t-on de la différence entre deux modèles déjà entraînés sur une population de test, de la différence moyenne entre deux procédures d'apprentissage qui seraient réentraînées sur de nouveaux échantillons, ou de la performance d'une procédure de sélection ? Ces questions ne sont pas équivalentes.
 
@@ -37,15 +37,15 @@ Dans la suite, on traite d'abord le cas le plus circonscrit : deux modèles fig�
 
 Les deux modèles ont prédit les mêmes unités. Pour chaque observation, on peut comparer leurs résultats sur un cas identique. Les erreurs des modèles peuvent donc être corrélées : ils réussissent souvent les mêmes cas et échouent parfois ensemble.
 
-Cette information est utile. Pour une métrique additive comme l'accuracy, on peut définir, pour chaque observation \(i\) :
+Cette information est utile. Pour une métrique additive comme l'accuracy, on peut définir, pour chaque observation $i$ :
 
-\[
+$$
 d_i = I(A_i\ \text{correct})-I(B_i\ \text{correct}),
-\]
+$$
 
-où \(d_i\) vaut \(+1\) si A réussit seul, \(-1\) si B réussit seul, et \(0\) si les deux modèles ont le même résultat de classification sur cette observation.
+où $d_i$ vaut $+1$ si A réussit seul, $-1$ si B réussit seul, et $0$ si les deux modèles ont le même résultat de classification sur cette observation.
 
-La différence d'accuracy est alors la moyenne des \(d_i\). Pour d'autres métriques, comme l'AUC, il n'existe pas nécessairement une contribution indépendante par observation : il faut recalculer la métrique complète sur chaque échantillon rééchantillonné. Le principe d'appariement reste le même : A et B sont évalués sur les mêmes unités tirées.
+La différence d'accuracy est alors la moyenne des $d_i$. Pour d'autres métriques, comme l'AUC, il n'existe pas nécessairement une contribution indépendante par observation : il faut recalculer la métrique complète sur chaque échantillon rééchantillonné. Le principe d'appariement reste le même : A et B sont évalués sur les mêmes unités tirées.
 
 Rééchantillonner séparément les prédictions de A et de B détruirait cette correspondance et traiterait à tort les deux séries comme indépendantes.
 
@@ -55,7 +55,7 @@ Le bootstrap approche la variabilité d'une statistique en rééchantillonnant l
 
 1. tirer avec remise un échantillon d'unités de même taille que le test ;
 2. utiliser exactement les mêmes indices pour les prédictions de A et de B ;
-3. recalculer \(M(A)\), \(M(B)\), puis \(\Delta\) sur cet échantillon ;
+3. recalculer $M(A)$, $M(B)$, puis $\Delta$ sur cet échantillon ;
 4. répéter l'opération un grand nombre de fois ;
 5. examiner la distribution des différences obtenues.
 
@@ -75,17 +75,17 @@ Construisons un test de 1 000 observations. Les deux modèles sont évalués sur
 | A et B sont tous deux incorrects | 113 |
 | **Total** | **1 000** |
 
-Le modèle A réussit \(810+40=850\) cas, soit 85,0 %. Le modèle B en réussit \(810+37=847\), soit 84,7 %. La différence observée est donc :
+Le modèle A réussit $810+40=850$ cas, soit 85,0 %. Le modèle B en réussit $810+37=847$, soit 84,7 %. La différence observée est donc :
 
-\[
+$$
 \widehat{\Delta} = \frac{40-37}{1000}=0,003=0,3\ \text{point de pourcentage}.
-\]
+$$
 
-Le bootstrap porte sur les différences appariées \(d_i\) : 40 valent \(+1\), 37 valent \(-1\), et 923 valent \(0\). Avec 20 000 réplications, un générateur pseudo-aléatoire NumPy initialisé avec la graine 20261210 et un intervalle percentile à 95 %, on obtient, pour cet exemple construit, un intervalle d'environ :
+Le bootstrap porte sur les différences appariées $d_i$ : 40 valent $+1$, 37 valent $-1$, et 923 valent $0$. Avec 20 000 réplications, un générateur pseudo-aléatoire NumPy initialisé avec la graine 20261210 et un intervalle percentile à 95 %, on obtient, pour cet exemple construit, un intervalle d'environ :
 
-\[
+$$
 [-0,014\,;\ 0,020],
-\]
+$$
 
 soit de −1,4 à +2,0 points de pourcentage.
 
@@ -113,7 +113,7 @@ Les nombres sont volontairement construits pour isoler le raisonnement. Ils ne d
 
 On pourrait calculer un intervalle pour A et un autre pour B, puis regarder s'ils se chevauchent. Ce n'est pas la question statistique pertinente.
 
-L'objet est l'incertitude sur \(\Delta\), pas deux incertitudes marginales examinées séparément. Comme les modèles ont été évalués sur les mêmes unités, la covariance entre leurs résultats intervient dans la variance de la différence. Le bootstrap apparié conserve cette covariance en tirant les mêmes unités pour les deux modèles.
+L'objet est l'incertitude sur $\Delta$, pas deux incertitudes marginales examinées séparément. Comme les modèles ont été évalués sur les mêmes unités, la covariance entre leurs résultats intervient dans la variance de la différence. Le bootstrap apparié conserve cette covariance en tirant les mêmes unités pour les deux modèles.
 
 Un chevauchement visuel de deux intervalles ne constitue donc pas un test de la différence. Il faut estimer directement cette différence selon un protocole adapté.
 

@@ -25,14 +25,14 @@ Le paradoxe disparaît dès que l'on distingue deux objectifs : décrire au mieu
 
 Une régression ajuste des coefficients pour réduire une erreur. Avec une perte quadratique, on cherche par exemple à minimiser la somme des carrés des résidus :
 
-\[
+$$
 \operatorname{RSS}(\beta)
 =\sum_{i=1}^{n}(y_i-\widehat y_i)^2.
-\]
+$$
 
 La régression Ridge ajoute un coût qui pénalise les coefficients de grande amplitude :
 
-\[
+$$
 \widehat\beta_\lambda
 =\arg\min_\beta
 \left[
@@ -40,15 +40,15 @@ La régression Ridge ajoute un coût qui pénalise les coefficients de grande am
 +\lambda\sum_{j=1}^{p}\beta_j^2
 \right],
 \qquad \lambda\geq0.
-\]
+$$
 
-Le premier terme récompense l'ajustement aux observations. Le second fait payer les coefficients trop grands. Le paramètre \(\lambda\) règle l'arbitrage entre les deux.
+Le premier terme récompense l'ajustement aux observations. Le second fait payer les coefficients trop grands. Le paramètre $\lambda$ règle l'arbitrage entre les deux.
 
-- Pour \(\lambda=0\), on retrouve les moindres carrés ordinaires.
-- Lorsque \(\lambda\) augmente, la norme L2 du vecteur de coefficients diminue ; les coefficients individuels ne suivent toutefois pas nécessairement une décroissance monotone, notamment lorsque les prédicteurs sont corrélés.
+- Pour $\lambda=0$, on retrouve les moindres carrés ordinaires.
+- Lorsque $\lambda$ augmente, la norme L2 du vecteur de coefficients diminue ; les coefficients individuels ne suivent toutefois pas nécessairement une décroissance monotone, notamment lorsque les prédicteurs sont corrélés.
 - Si la pénalité devient excessive, le modèle perd sa capacité à représenter les variations pertinentes.
 
-Dans la convention écrite ici, la pénalité s'applique aux coefficients associés aux variables, pas à l'intercept. La valeur numérique de \(\lambda\) dépend de la normalisation choisie pour le terme d'erreur : une somme de carrés et une moyenne de carrés ne donnent pas la même échelle au paramètre de pénalisation.
+Dans la convention écrite ici, la pénalité s'applique aux coefficients associés aux variables, pas à l'intercept. La valeur numérique de $\lambda$ dépend de la normalisation choisie pour le terme d'erreur : une somme de carrés et une moyenne de carrés ne donnent pas la même échelle au paramètre de pénalisation.
 
 Dans scikit-learn, le paramètre s'appelle `alpha`. Pour Ridge, l'objectif documenté est une somme de carrés résiduels à laquelle s'ajoute `alpha` multiplié par la norme L2 au carré. Il faut donc vérifier la convention avant de comparer des valeurs numériques de pénalisation entre bibliothèques ou publications.
 
@@ -66,21 +66,21 @@ Ridge doit également être distingué de Lasso. La pénalité L1 de Lasso peut 
 
 Considérons une expérience entièrement construite. Le signal sous-jacent est :
 
-\[
+$$
 f(x)=\sin(2\pi x).
-\]
+$$
 
 On observe seulement 18 points d'entraînement, avec un bruit gaussien d'écart-type 0,25. On ajuste des polynômes de degré 12. Cette famille est suffisamment flexible pour suivre les fluctuations d'un petit échantillon.
 
-On compare les moindres carrés sans pénalité à Ridge pour plusieurs valeurs de \(\lambda\). Les colonnes de la base polynomiale sont standardisées dans un pipeline ajusté sur l'entraînement uniquement. Un jeu de validation indépendant sert à choisir la pénalité ; un jeu de test indépendant reste inutilisé jusqu'à l'évaluation finale.
+On compare les moindres carrés sans pénalité à Ridge pour plusieurs valeurs de $\lambda$. Les colonnes de la base polynomiale sont standardisées dans un pipeline ajusté sur l'entraînement uniquement. Un jeu de validation indépendant sert à choisir la pénalité ; un jeu de test indépendant reste inutilisé jusqu'à l'évaluation finale.
 
-Le protocole fixe le générateur pseudo-aléatoire NumPy à la graine 42. Avec NumPy 2.3.5 et scikit-learn 1.8.0, la valeur retenue sur la grille testée est \(\lambda=10^{-4}\).
+Le protocole fixe le générateur pseudo-aléatoire NumPy à la graine 42. Avec NumPy 2.3.5 et scikit-learn 1.8.0, la valeur retenue sur la grille testée est $\lambda=10^{-4}$.
 
 | Modèle | Erreur entraînement | Erreur validation | Erreur test |
 |---|---:|---:|---:|
 | Polynôme degré 12, sans pénalité | 0,0109 | 15,6877 | 18,5262 |
-| Ridge, \(\lambda=10^{-4}\) | 0,0280 | 0,0761 | 0,0802 |
-| Ridge, \(\lambda=1\) | 0,0552 | 0,1525 | 0,1695 |
+| Ridge, $\lambda=10^{-4}$ | 0,0280 | 0,0761 | 0,0802 |
+| Ridge, $\lambda=1$ | 0,0552 | 0,1525 | 0,1695 |
 
 Le résultat est net dans cette expérience : le modèle sans pénalité ajuste mieux l'entraînement, mais ses erreurs de validation et de test sont beaucoup plus grandes. La pénalité intermédiaire accepte une erreur d'entraînement supérieure et améliore fortement la prédiction hors échantillon.
 
@@ -100,7 +100,7 @@ L'expérience précédente ne démontre pas à elle seule une décomposition gé
 
 ## Choisir la pénalité sans tricher
 
-La valeur de \(\lambda\) est un hyperparamètre. Elle doit être choisie sur un jeu de validation ou par validation croisée, et non en regardant les performances du jeu de test.
+La valeur de $\lambda$ est un hyperparamètre. Elle doit être choisie sur un jeu de validation ou par validation croisée, et non en regardant les performances du jeu de test.
 
 Le protocole distingue donc trois rôles :
 
@@ -108,7 +108,7 @@ Le protocole distingue donc trois rôles :
 2. **Validation** : comparer les candidats et choisir l'intensité de régularisation.
 3. **Test** : évaluer une seule fois la procédure sélectionnée sur des données qui n'ont pas participé au réglage.
 
-Si l'on utilise le test pour choisir \(\lambda\), il cesse d'être une évaluation indépendante. Le score obtenu devient optimiste, car le réglage a indirectement appris à partir de ce jeu.
+Si l'on utilise le test pour choisir $\lambda$, il cesse d'être une évaluation indépendante. Le score obtenu devient optimiste, car le réglage a indirectement appris à partir de ce jeu.
 
 La validation croisée répète le partage entraînement-validation sur plusieurs partitions pour rendre le choix moins dépendant d'un seul découpage. Elle ne dispense toutefois pas de réserver un jeu de test final lorsque l'on souhaite une estimation indépendante de la performance.
 

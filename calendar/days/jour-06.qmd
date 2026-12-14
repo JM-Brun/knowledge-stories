@@ -59,31 +59,31 @@ Un taux global n'est pas la moyenne simple des taux par strate. C'est une moyenn
 
 Pour A, 10 patients sur 110 sont à faible risque et 100 sur 110 à risque élevé :
 
-\[
+$$
 \frac{9+1}{10+100}
 =\frac{10}{110}
 \approx 9{,}1\%.
-\]
+$$
 
 En écrivant le même calcul comme une moyenne pondérée :
 
-\[
+$$
 \underbrace{\frac{10}{110}}_{\text{poids faible risque}}
 \times 90\%
 +
 \underbrace{\frac{100}{110}}_{\text{poids risque élevé}}
 \times 1\%
 =9{,}1\%.
-\]
+$$
 
 Pour B, les poids sont presque inversés :
 
-\[
+$$
 \frac{100}{110}\times80\%
 +
 \frac{10}{110}\times0\%
 =72{,}7\%.
-\]
+$$
 
 Les taux conditionnels ne suffisent donc pas à déterminer le taux agrégé : il faut aussi connaître les poids appliqués à chaque groupe. Or ces poids diffèrent fortement entre A et B.
 
@@ -99,15 +99,15 @@ Pour isoler l'effet de la composition, imaginons une population de référence c
 
 Pour A :
 
-\[
+$$
 \frac{90\%+1\%}{2}=45{,}5\%.
-\]
+$$
 
 Pour B :
 
-\[
+$$
 \frac{80\%+0\%}{2}=40\%.
-\]
+$$
 
 Sous cette composition de référence, A retrouve un taux supérieur. On appelle cette opération une **standardisation** : on calcule une moyenne des taux conditionnels en utilisant les mêmes poids pour chaque traitement.
 
@@ -119,9 +119,9 @@ La standardisation répond à une question plus précise que le taux brut : *que
 
 Le niveau de risque peut influencer à la fois le traitement reçu et la probabilité de guérison. On peut représenter cette structure par trois relations :
 
-\[
+$$
 Z\rightarrow X,\qquad Z\rightarrow Y,\qquad X\rightarrow Y,
-\]
+$$
 
 où $Z$ désigne le niveau de risque, $X$ le traitement et $Y$ la guérison.
 

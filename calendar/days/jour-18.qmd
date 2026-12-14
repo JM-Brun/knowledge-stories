@@ -21,20 +21,20 @@ Si un système annonce 80 %, cette valeur est utile comme risque ou fréquence a
 
 ## Que signifie être calibré ?
 
-Pour un événement binaire \(Y\in\{0,1\}\) et une probabilité prédite \(P\), la calibration parfaite s'écrit :
+Pour un événement binaire $Y\in\{0,1\}$ et une probabilité prédite $P$, la calibration parfaite s'écrit :
 
-\[
+$$
 \Pr(Y=1\mid P=p)=p.
-\]
+$$
 
-Autrement dit, parmi les cas auxquels le modèle attribue une probabilité \(p\), la fréquence de l'événement devrait être proche de \(p\), à l'incertitude d'échantillonnage près.
+Autrement dit, parmi les cas auxquels le modèle attribue une probabilité $p$, la fréquence de l'événement devrait être proche de $p$, à l'incertitude d'échantillonnage près.
 
 Cette propriété porte sur des ensembles de prédictions comparables, pas sur un individu pris isolément. Si un dossier reçoit 80 %, cela ne signifie pas que l'événement a « 80 % de chances » au sens d'une garantie individuelle vérifiable après coup ; cela signifie que, sur un ensemble de cas comparables auxquels le modèle attribue cette probabilité, la fréquence observée devrait être voisine de 80 %.
 
 On peut distinguer plusieurs exigences, dont les termes varient selon les sources :
 
-- **Calibration globale en moyenne (*calibration-in-the-large*) :** la moyenne des probabilités prédites correspond à la fréquence observée, soit \(\mathbb E[P]=\mathbb E[Y]\). C'est une condition nécessaire dans le cas usuel, mais elle ne suffit pas à établir la calibration sur toute l'échelle des scores.
-- **Calibration conditionnelle au score :** la relation définie plus haut, \(\Pr(Y=1\mid P=p)=p\), est vérifiée pour les valeurs de score considérées.
+- **Calibration globale en moyenne (*calibration-in-the-large*) :** la moyenne des probabilités prédites correspond à la fréquence observée, soit $\mathbb E[P]=\mathbb E[Y]$. C'est une condition nécessaire dans le cas usuel, mais elle ne suffit pas à établir la calibration sur toute l'échelle des scores.
+- **Calibration conditionnelle au score :** la relation définie plus haut, $\Pr(Y=1\mid P=p)=p$, est vérifiée pour les valeurs de score considérées.
 - **Calibration par sous-groupe :** la relation conditionnelle au score reste valable dans des groupes définis par des critères pertinents.
 - **Calibration conditionnelle aux covariables :** la relation reste valable après conditionnement sur des variables supplémentaires ; c'est une exigence plus forte.
 
@@ -42,7 +42,7 @@ Un modèle peut être calibré globalement tout en présentant des écarts dans 
 
 ## Le diagramme de fiabilité : comparer annonces et fréquences
 
-En pratique, une probabilité exacte est rarement répétée assez souvent pour estimer directement \(\Pr(Y=1\mid P=p)\). On regroupe donc les prédictions en intervalles, appelés *bins*.
+En pratique, une probabilité exacte est rarement répétée assez souvent pour estimer directement $\Pr(Y=1\mid P=p)$. On regroupe donc les prédictions en intervalles, appelés *bins*.
 
 Pour chaque intervalle, on calcule :
 
@@ -50,7 +50,7 @@ Pour chaque intervalle, on calcule :
 2. la fréquence empirique des événements observés ;
 3. l'effectif de l'intervalle.
 
-On représente ensuite la fréquence observée en fonction de la probabilité moyenne prédite. La diagonale \(y=x\) correspond à l'accord parfait entre les deux.
+On représente ensuite la fréquence observée en fonction de la probabilité moyenne prédite. La diagonale $y=x$ correspond à l'accord parfait entre les deux.
 
 - Un point **au-dessus** de la diagonale indique que la fréquence observée dépasse la probabilité annoncée : le risque est sous-estimé dans ce bin.
 - Un point **au-dessous** indique que la fréquence observée est inférieure à la probabilité annoncée : le risque est surestimé.
@@ -80,9 +80,9 @@ La calibration n'est donc ni une autre façon de mesurer le classement, ni une r
 
 Le Brier score binaire mesure l'erreur quadratique moyenne entre probabilités prédites et résultats observés :
 
-\[
+$$
 \mathrm{BS}=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)^2.
-\]
+$$
 
 Plus il est faible, meilleures sont les prévisions selon cette perte quadratique, pour la population et la cible évaluées. Le score de Brier est un score probabiliste strictement propre : en espérance, un prévisionniste minimise la perte en annonçant sa probabilité sincère.
 
