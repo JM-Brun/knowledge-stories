@@ -23,11 +23,11 @@ Ici, « poser une question » désigne un test appliqué aux variables d'une obs
 
 Un nœud contient des observations appartenant à plusieurs classes. Si elles sont toutes de la même classe, le nœud est pur. Si les classes sont mélangées, il est impur.
 
-Pour un problème à \(K\) classes, notons \(p_k\) la proportion empirique de la classe \(k\) dans le nœud. L'impureté de Gini est :
+Pour un problème à $K$ classes, notons $p_k$ la proportion empirique de la classe $k$ dans le nœud. L'impureté de Gini est :
 
-\[
+$$
 G=1-\sum_{k=1}^{K}p_k^2.
-\]
+$$
 
 On peut la lire comme la probabilité que deux étiquettes tirées indépendamment selon les proportions observées soient différentes. Elle vaut zéro lorsqu'une seule classe est présente et augmente lorsque le mélange est plus équilibré.
 
@@ -37,9 +37,9 @@ Cette quantité ne mesure ni le taux d'erreur du modèle sur un jeu de test, ni 
 
 Considérons un nœud parent contenant dix observations : six de classe A et quatre de classe B. Son impureté vaut :
 
-\[
+$$
 G(P)=1-(0.6^2+0.4^2)=0.48.
-\]
+$$
 
 Un arbre compare plusieurs questions possibles. Pour comprendre le calcul, examinons trois partitions candidates.
 
@@ -50,32 +50,32 @@ Un arbre compare plusieurs questions possibles. Pour comprendre le calcul, exami
 
 Leurs impuretés sont :
 
-\[
+$$
 G(L)=1-(0.8^2+0.2^2)=0.32,
 \qquad
 G(R)=1-(0.4^2+0.6^2)=0.48.
-\]
+$$
 
 L'impureté moyenne pondérée des enfants est :
 
-\[
+$$
 \frac{5}{10}\times0.32+\frac{5}{10}\times0.48=0.40.
-\]
+$$
 
-La réduction d'impureté est donc \(0.48-0.40=0.08\).
+La réduction d'impureté est donc $0.48-0.40=0.08$.
 
 **La séparation B** crée elle aussi deux groupes de cinq :
 
 - à gauche : cinq A et aucune B ;
 - à droite : une A et quatre B.
 
-Le premier enfant est pur, donc son impureté est nulle. Celle du second vaut \(1-(0.2^2+0.8^2)=0.32\). L'impureté pondérée devient :
+Le premier enfant est pur, donc son impureté est nulle. Celle du second vaut $1-(0.2^2+0.8^2)=0.32$. L'impureté pondérée devient :
 
-\[
+$$
 \frac{5}{10}\times0+\frac{5}{10}\times0.32=0.16.
-\]
+$$
 
-Le gain est \(0.48-0.16=0.32\). Selon Gini, B est nettement préférable à A pour ce nœud.
+Le gain est $0.48-0.16=0.32$. Selon Gini, B est nettement préférable à A pour ce nœud.
 
 **La séparation C** montre pourquoi il ne faut pas s'arrêter à la présence d'une branche pure :
 
@@ -84,18 +84,18 @@ Le gain est \(0.48-0.16=0.32\). Selon Gini, B est nettement préférable à A po
 
 Le premier enfant est encore pur. Mais le second, qui contient neuf observations, reste presque aussi mélangé que le parent :
 
-\[
+$$
 G(R)=1-\left((5/9)^2+(4/9)^2\right)=40/81.
-\]
+$$
 
 L'impureté pondérée vaut :
 
-\[
+$$
 \frac{1}{10}\times0+\frac{9}{10}\times\frac{40}{81}
 =\frac{4}{9}\approx0.4444.
-\]
+$$
 
-Le gain n'est que \(0.48-0.4444\approx0.0356\), inférieur à celui de A. La branche pure de C ne compense pas le mélange persistant dans l'autre branche, beaucoup plus grande.
+Le gain n'est que $0.48-0.4444\approx0.0356$, inférieur à celui de A. La branche pure de C ne compense pas le mélange persistant dans l'autre branche, beaucoup plus grande.
 
 | Partition | Impureté pondérée des enfants | Gain de Gini |
 |---|---:|---:|
@@ -107,18 +107,18 @@ Le calcul ne récompense donc pas une feuille pure isolément. Il évalue l'ense
 
 ## La règle générale du gain d'impureté
 
-Pour un parent \(P\) de \(n_P\) observations, séparé en enfants \(C_j\) contenant chacun \(n_j\) observations, l'impureté après séparation est la moyenne pondérée des impuretés des enfants :
+Pour un parent $P$ de $n_P$ observations, séparé en enfants $C_j$ contenant chacun $n_j$ observations, l'impureté après séparation est la moyenne pondérée des impuretés des enfants :
 
-\[
+$$
 I_{\mathrm{après}}=
 \sum_j\frac{n_j}{n_P}I(C_j).
-\]
+$$
 
 Le gain d'impureté est :
 
-\[
+$$
 \Delta I=I(P)-I_{\mathrm{après}}.
-\]
+$$
 
 L'algorithme cherche un test qui réduit cette quantité autant que possible au nœud courant. Pour une séparation binaire, il compare les seuils et variables candidates, calcule l'impureté pondérée des deux enfants et retient la meilleure amélioration locale.
 
