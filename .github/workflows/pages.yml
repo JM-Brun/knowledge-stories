@@ -34,7 +34,7 @@ jobs:
             day_padded="$(printf '%02d' "$day")"
             source="calendar/days/jour-${day_padded}.qmd"
             if git cat-file -e "$GITHUB_SHA:$source" 2>/dev/null; then
-              git show "$GITHUB_SHA:$source" > "$preview_sources/jour-${day}.qmd"
+              git show "$GITHUB_SHA:$source" > "$preview_sources/jour-${day_padded}.qmd"
               echo "has_j${day}=true" >> "$GITHUB_OUTPUT"
               echo "Snapshotted J${day} from the checked-out commit." >> "$GITHUB_STEP_SUMMARY"
             else
