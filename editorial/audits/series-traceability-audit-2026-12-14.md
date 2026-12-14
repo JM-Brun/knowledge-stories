@@ -15,7 +15,7 @@ Les 12 articles possèdent désormais des `learningObjectives` (les sept article
 - les articles contenaient des liens vers le référentiel documentaire privé ; ces liens sont retirés dans #622, tandis que les relations canoniques restent gérées hors de la projection publique ;
 - les articles de frontière théorique et FFT contiennent des sources datées et des distinctions de statut utiles ; la vérification des versions actuelles des prépublications reste nécessaire avant publication.
 
-Ne pas corriger cette lacune en recopiant les fiches canoniques de Wiki Knowledge dans Knowledge Stories. Le dépôt public doit conserver une projection éditoriale légère ; le registre de concepts, sources et claims reste dans Wiki Knowledge.
+Ne pas corriger cette lacune en recopiant les fiches du référentiel documentaire privé dans le dépôt éditorial public. Ce dernier conserve une projection légère ; le registre de concepts, sources et claims reste dans le référentiel privé.
 
 ## 2. Inventaire comparatif
 
@@ -28,7 +28,7 @@ Pour les jumeaux, le parcours essentiel correspond à l'entrée (9 min) puis tem
 
 ## 3. Matrice de traçabilité éditoriale
 
-Les notions ci-dessous sont une lecture éditoriale des objectifs, sections et relations existants. Elles ne remplacent pas le registre canonique des concepts et claims de Wiki Knowledge.
+Les notions ci-dessous sont une lecture éditoriale des objectifs, sections et relations existants. Elles ne remplacent pas le registre canonique privé des concepts et claims.
 
 ### 3.1 Paradoxe des jumeaux
 
@@ -42,7 +42,7 @@ Les notions ci-dessous sont une lecture éditoriale des objectifs, sections et r
 | 5 — `signaux-doppler-relativiste` | Complément observationnel | émission, réception, fréquence, Doppler relativiste, temps de propagation | Pössel ; références de relativité/Doppler indiquées dans l'article | Complément utile si les facteurs et conventions sont contrôlés. Ne pas le présenter comme nécessaire au calcul des temps propres. |
 | 6 — `trois-voyageurs-deux-planetes` | Extension de transfert | ligne d'univers par morceaux, rencontre, temps propre cumulé, comparaison locale | Références de relativité indiquées dans l'article | La valeur pédagogique est de forcer la définition des événements communs. Vérifier les calculs du scénario à partir des données et non seulement la cohérence de la narration. |
 
-**Observation de modèle :** les sept frontmatters jumeaux omettent `concepts`, mais le schéma `src/content.config.ts` définit déjà ce champ comme une liste d'identifiants slugifiés, avec unicité et valeur par défaut vide. Le problème n'est donc pas un manque de capacité du schéma : c'est une couverture éditoriale non renseignée. Les identifiants candidats doivent être vérifiés dans Wiki Knowledge et ne doivent pas être considérés comme stables pour publication tant que leur fiche canonique est en `lifecycle: draft`.
+**Observation de modèle :** le schéma `src/content.config.ts` autorise un champ `concepts`, mais la projection publique ne doit pas exposer les identifiants du référentiel privé. Les relations canoniques sont conservées dans le référentiel privé ; les frontmatters publics utilisent les tags et labels destinés au lecteur.
 
 ### 3.2 Multiplication rapide / Karatsuba
 
@@ -50,11 +50,11 @@ Les notions ci-dessous sont une lecture éditoriale des objectifs, sections et r
 |---|---|---|---|---|
 | 1 — `karatsuba-multiplication` | Construire l'identité et l'algorithme | découpage en blocs, terme croisé, récursion, identité de Karatsuba | Karatsuba (1962) et références algorithmiques présentes | Le concept canonique `multiplication-de-karatsuba` est déjà relié. Vérifier que l'exemple pas à pas et le code respectent les tailles inégales et le chiffre supplémentaire des sommes. |
 | 2 — `complexite-multiplication-karatsuba` | Démontrer la borne | récurrence, arbre de récursion, théorème maître, coût des additions | Références de complexité et documentation d'implémentation présentes | Le concept Karatsuba est relié et le prérequis vers l'article 1 est explicite. Maintenir la distinction entre modèle équilibré et comportement de l'implémentation. |
-| 3 — `multiplication-rapide-et-preuves-2026` | Généraliser par évaluation-interpolation | polynôme, évaluation, interpolation, Toom–Cook, exactitude des divisions | Toom (1963), Math-Net et fac-similé ; GNU MP 6.3.0 ; documentation d'implémentation | `concepts: []` malgré un contenu conceptuel riche. C'est une lacune de liaison, pas une preuve d'absence de concepts. Ne pas confondre l'article historique de Toom et la variante Toom–3 concrète. |
-| 4 — `multiplication-fft-convolution-2026` | Changer d'échelle par convolution et FFT | produit polynomial, convolution linéaire/circulaire, DFT/FFT, racines de l'unité, NTT, exactitude | Cooley–Tukey (1965), Schönhage–Strassen (1971), Gaudry et al. (2007), documentation FLINT | `concepts: []` malgré le cœur technique de l'article. Très bonne distinction entre FFT complexe, NTT et calcul exact ; l'article indique correctement que Cooley–Tukey ne prouve pas seul les garanties d'une NTT. |
-| 5 — `frontiere-theorique-multiplication-entiere-2026` | Approfondissement théorique facultatif | modèle de calcul, borne asymptotique, preuve écrite/formalisée, Lean, borne conditionnelle/inconditionnelle | Schönhage–Strassen (1971), Harvey–van der Hoeven (2021), prépublications OpenAI, Cui–Liu–Woodruff et artefacts Lean | `concepts: []` malgré une forte densité notionnelle. Les versions, commits, statuts de preuve et dates de consultation sont explicités ; réaudit indispensable avant toute publication, car le sujet évolue rapidement. |
+| 3 — `multiplication-rapide-et-preuves-2026` | Généraliser par évaluation-interpolation | polynôme, évaluation, interpolation, Toom–Cook, exactitude des divisions | Toom (1963), Math-Net et fac-similé ; GNU MP 6.3.0 ; documentation d'implémentation | contenu conceptuel riche ; la correspondance canonique reste gérée dans le référentiel privé, sans identifiant projeté dans le frontmatter public. Ne pas confondre l'article historique de Toom et la variante Toom–3 concrète. |
+| 4 — `multiplication-fft-convolution-2026` | Changer d'échelle par convolution et FFT | produit polynomial, convolution linéaire/circulaire, DFT/FFT, racines de l'unité, NTT, exactitude | Cooley–Tukey (1965), Schönhage–Strassen (1971), Gaudry et al. (2007), documentation FLINT | cœur technique de l'article ; la correspondance canonique reste gérée dans le référentiel privé, sans identifiant projeté dans le frontmatter public. Très bonne distinction entre FFT complexe, NTT et calcul exact ; l'article indique correctement que Cooley–Tukey ne prouve pas seul les garanties d'une NTT. |
+| 5 — `frontiere-theorique-multiplication-entiere-2026` | Approfondissement théorique facultatif | modèle de calcul, borne asymptotique, preuve écrite/formalisée, Lean, borne conditionnelle/inconditionnelle | Schönhage–Strassen (1971), Harvey–van der Hoeven (2021), prépublications OpenAI, Cui–Liu–Woodruff et artefacts Lean | forte densité notionnelle ; la correspondance canonique reste gérée dans le référentiel privé, sans identifiant projeté dans le frontmatter public. Les versions, commits, statuts de preuve et dates de consultation sont explicités ; réaudit indispensable avant toute publication, car le sujet évolue rapidement. |
 
-**Observation de modèle au moment de l'inventaire initial :** les articles 3 à 5 avaient explicitement `concepts: []`. Le dépôt Wiki Knowledge ne contenait alors qu'une fiche spécialisée pour Karatsuba parmi les notions centrales de la série. La suite de travail du 14 décembre propose deux concepts canoniques supplémentaires dans le référentiel documentaire privé. La décision retenue dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622) est de ne pas projeter leurs identifiants dans les articles publics. Les relations canoniques restent dans le référentiel privé ; elles ne valent pas validation scientifique.
+**Observation de modèle au moment de l'inventaire initial :** les articles 3 à 5 avaient explicitement `concepts: []`. Le référentiel documentaire privé ne contenait alors qu'une fiche spécialisée pour Karatsuba parmi les notions centrales de la série. La suite de travail du 14 décembre propose deux concepts canoniques supplémentaires dans le référentiel documentaire privé. La décision retenue dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622) est de ne pas projeter leurs identifiants dans les articles publics. Les relations canoniques restent dans le référentiel privé ; elles ne valent pas validation scientifique.
 
 ### 3.3 Séparation entre concepts canoniques et projection éditoriale
 
@@ -94,11 +94,11 @@ Points de vigilance :
 
 ### 4.4 Autonomie et statut public
 
-Les douze articles ont `status: review`. Les routes Atelier et les liens vers Wiki Knowledge sont utiles à la revue, mais un article public doit rester intelligible sans accès à la base privée. Avant publication, contrôler les liens, les éventuels identifiants ou chemins internes et la cohérence entre statut, canonical URL, indexation et navigation.
+Les douze articles ont `status: review`. Les routes Atelier servent à la revue ; les liens vers le référentiel privé ont été retirés afin qu'un article public reste intelligible sans accès à celui-ci. Avant publication, contrôler les liens, les éventuels identifiants ou chemins internes et la cohérence entre statut, canonical URL, indexation et navigation.
 
 ## 5. Décisions recommandées
 
-1. **Ne pas dupliquer le registre canonique.** Faire de Wiki Knowledge la source de vérité pour concepts, sources et claims ; Knowledge Stories ne conserve que les identifiants et les relations éditoriales nécessaires à l'affichage.
+1. **Ne pas dupliquer le registre canonique.** Le référentiel documentaire privé reste la source de vérité pour concepts, sources et claims ; Knowledge Stories conserve les objectifs pédagogiques, tags/labels et relations éditoriales utiles au lecteur, sans identifiants privés.
 2. **Résoudre la lacune concepts avant d'ajouter un validateur.** Le schéma Astro/Zod autorise déjà `concepts` et contrôle le format slugifié ainsi que l'unicité. Les deux fiches manquantes prioritaires Toom–Cook et convolution/FFT sont proposées dans la proposition de concepts canoniques du référentiel privé ; les liens des articles sont proposés dans Knowledge Stories #622. Les autres notions (modèles de calcul, détails de NTT et formalisation) ne doivent être ajoutées que si les articles les enseignent réellement et si des sources adéquates sont enregistrées.
 3. **Construire une table de couverture objectif → section → vérification.** Elle doit distinguer compréhension, calcul, démonstration, interprétation et navigation.
 4. **Auditer les claims sensibles par renvoi au registre canonique.** Priorité aux hypothèses du théorème de maximalité du temps propre, au demi-tour/simultanéité, aux facteurs Doppler, à l'exactitude FFT/NTT et au statut des résultats sub- n log n.
@@ -126,12 +126,12 @@ Ce document est un état de travail daté. Toute modification d'article doit con
 
 Depuis l'inventaire initial, le chantier de traçabilité a progressé :
 
-- [Wiki Knowledge #662](https://github.com/JM-Brun/wiki-knowledge/pull/662) propose deux fiches canoniques en brouillon : évaluation-interpolation / Toom–Cook et convolution / TFD / FFT / NTT. Le registre, la taxonomie et les index mathématiques sont mis à jour dans la même PR.
+- Une proposition privée ajoute deux fiches canoniques : évaluation-interpolation / Toom–Cook et convolution / TFD / FFT / NTT. Leur statut et leurs relations sont suivis dans le référentiel privé, sans exposition des identifiants dans Knowledge Stories.
 - [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622) renseigne les identifiants canoniques des trois articles Karatsuba dont le champ `concepts` était vide.
 - Les sept articles jumeaux sont déjà concernés par [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622).
 - Les PR #662 et #622 sont ouvertes et fusionnables à cette vérification ; elles restent en brouillon.
 
-Les trois familles d'articles ont donc maintenant une proposition de couverture article → concepts. La couverture ne devient effective sur la branche principale qu'après fusion coordonnée des PR, dans l'ordre Wiki Knowledge #662 puis Knowledge Stories #622. Les concepts restent en draft ; le statut des articles reste review.
+Les trois familles d'articles ont donc maintenant une proposition de couverture article → concepts. La projection éditoriale publique ne publie pas ces relations canoniques. Les articles restent en revue ; les relations et statuts des concepts sont gérés séparément dans le référentiel privé.
 
 ### Contrôles de cohérence ciblés
 
@@ -141,7 +141,7 @@ La PR #662 a été corrigée après inspection pour préserver les commandes LaT
 
 ### Synchronisation des branches et vocabulaire contrôlé — 14 décembre 2026, 16:54 UTC
 
-Le dépôt principal a avancé avec la fusion de la PR #616 pendant cette passe. Les branches des PR #610 et #615 avaient donc divergé d'un commit. J'ai intégré le commit courant de `main` dans chacune sans écraser leurs changements ; les comparaisons indiquent maintenant `ahead` avec `behind: 0`. Les PR #610, #615 et #618 ont été consolidées dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622), qui reprend leurs 11 changements de métadonnées. Le suivi actif est désormais limité à #614 (rapport), #622 (métadonnées des deux séries) et Wiki Knowledge #662 (concepts canoniques).
+Le dépôt principal a avancé avec la fusion de la PR #616 pendant cette passe. Les branches des PR #610 et #615 avaient donc divergé d'un commit. J'ai intégré le commit courant de `main` dans chacune sans écraser leurs changements ; les comparaisons indiquent maintenant `ahead` avec `behind: 0`. Les PR #610, #615 et #618 ont été consolidées dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622), qui reprend leurs 11 changements de métadonnées. Le suivi actif est désormais limité à #614 (rapport) et #622 (cohérence éditoriale et autonomie des deux séries). La proposition de concepts est suivie séparément dans le référentiel privé.
 
 Les deux nouveaux concepts du référentiel documentaire privé utilisent des catégories transversales contrôlées ; cette validation de vocabulaire reste interne à ce référentiel. Le contrôle automatisé correspondant n'a pas été exécuté.
 
@@ -152,7 +152,7 @@ La fusion de #622 ne dépend plus de la proposition de concepts privée, puisque
 
 Pour éviter de laisser trois PR de métadonnées presque indépendantes ouvertes dans le même dépôt, les changements de #610 (question directrice), #615 (concepts des sept articles jumeaux) et #618 (concepts des trois articles Karatsuba) ont été regroupés dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622).
 
-La comparaison Git confirme 11 fichiers modifiés, sans retard sur `main`. Les trois anciennes PR #610, #615 et #618 sont fermées comme supersédées après transfert de leurs changements dans #622. La dépendance envers Wiki Knowledge #662 est conservée explicitement : les nouveaux IDs Toom–Cook et convolution/FFT ne sont pas encore dans la branche principale.
+La comparaison Git confirme 11 fichiers modifiés, sans retard sur `main`. Les trois anciennes PR #610, #615 et #618 sont fermées comme supersédées après transfert de leurs changements dans #622. La dépendance technique envers le référentiel privé a été supprimée : aucun identifiant Toom–Cook ou convolution/FFT n'est projeté dans la branche publique.
 
 
 ## 8. Traçabilité des objectifs d'apprentissage vers les sections
@@ -203,7 +203,7 @@ Ces liens n'étaient pas des références bibliographiques publiques : ils expos
 ### Contrôle après modification
 
 Sur la branche de [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622), inspection des douze fichiers MDX :
-- zéro URL `github.com/JM-Brun/wiki-knowledge` ;
+- zéro URL vers le référentiel documentaire privé ;
 - zéro section `## Dans Wiki Knowledge` ;
 - les douze blocs `learningObjectives` sont présents ;
 - les identifiants canoniques privés ne sont pas publiés dans les frontmatters ;
