@@ -218,3 +218,41 @@ Le même contrôle a révélé une divergence mineure mais réelle entre le regi
 ### Portée et limites
 
 Cette correction rend la projection Atelier plus autonome et évite d'exposer des chemins de dépôt privé. Elle ne transforme pas les articles en contenus publiés : les douze articles restent `status: review`, les pages Atelier restent `noindex`, et les propositions de concepts Toom–Cook / convolution restent à valider dans le référentiel documentaire privé. La validation des preuves scientifiques, l'accessibilité, le responsive et le build restent à effectuer.
+
+
+## 10. Prérequis, ordre éditorial et liens croisés — 14 décembre 2026
+
+### Constat sur les métadonnées des articles
+
+Les douze articles ont des valeurs `seriesOrder` continues et uniques dans leurs séries. Tous les slugs de `relatedArticles` et de `recommendedPrerequisites` examinés correspondent à un fichier article existant dans `src/content/articles/`. Aucun lien croisé ou prérequis déclaré ne pointe vers un slug absent.
+
+La distinction suivante est importante :
+- `seriesOrder` donne un ordre de navigation ; il ne suffit pas à établir une nécessité pédagogique.
+- `relatedArticles` signale des lectures connexes ; ce champ n'est pas un graphe de prérequis.
+- `recommendedPrerequisites` exprime un prérequis de lecture explicite.
+- les dépendances des vues de révision décrivent les relations pédagogiques entre étapes et leurs raisons.
+
+### Paradoxe des jumeaux
+
+Les frontmatters des sept articles ne déclarent pas de `recommendedPrerequisites`. Ce n'est pas une lacune en soi : le graphe détaillé de `twins-series.ts` porte les dépendances et distingue explicitement :
+- la composition relativiste des vitesses comme préparation recommandée, sautée si Lorentz est déjà maîtrisé ;
+- le parcours essentiel : temps propre → simultanéité → asymétrie ;
+- le Doppler comme complément observationnel, non nécessaire au calcul des temps propres ;
+- les trois voyageurs comme extension après le scénario standard.
+
+La vue sépare l'ordre des fiches de la carte des dépendances et contient une note qui explicite cette distinction. À maintenir : ne pas convertir automatiquement les liens `relatedArticles` en prérequis frontmatter.
+
+### Karatsuba
+
+Les prérequis frontmatter sont explicites et cohérents avec la progression déclarée :
+- article 1 : aucun prérequis de série ;
+- article 2 : article 1 ;
+- article 3 (Toom–Cook) : articles 1 et 2 ;
+- article 4 (FFT/convolution) : article 3 ;
+- article 5 (frontière théorique) : articles 3 et 4.
+
+Le dernier article reste une destination facultative dans la vue de série ; son statut de prérequis n'est pas propagé aux quatre premières étapes.
+
+### Limites du contrôle
+
+Cette passe vérifie l'existence des slugs et la cohérence structurelle des déclarations. Elle ne prouve pas que chaque prérequis est minimal, que le niveau réel de l'article correspond au prérequis, ni que les transitions sont pédagogiquement optimales. Ces points nécessitent une lecture experte et une vérification du rendu.
