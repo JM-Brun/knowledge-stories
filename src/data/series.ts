@@ -15,7 +15,7 @@ export const seriesInfo = {
   },
   "paradoxe-des-jumeaux": {
     title: "Le paradoxe des jumeaux : comparer deux temps vécus",
-    question: "De l'addition classique des vitesses au temps propre : construire pas à pas le raisonnement qui lève le paradoxe.",
+    question: "Comment deux personnes qui se retrouvent au même endroit peuvent-elles avoir accumulé des durées différentes — et où se loge l'asymétrie du raisonnement ?",
     domain: "physics",
     accent: "physics",
   },
