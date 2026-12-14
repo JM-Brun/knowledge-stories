@@ -36,90 +36,79 @@ Il ne s'agit pas de sélectionner la variable qui varie le plus. Un axe principa
 
 ## Pourquoi la covariance détermine les axes
 
-Notons (X) la matrice des données après centrage : chaque colonne a été diminuée de sa moyenne. Les lignes représentent les observations et les colonnes les variables. Avec (n) observations, la matrice de covariance d'échantillon est :
+Notons $X$ la matrice des données après centrage : chaque colonne a été diminuée de sa moyenne. Les lignes représentent les observations et les colonnes les variables. Avec $n$ observations, la matrice de covariance d'échantillon est :
 
-[
-S = rac{1}{n-1}X^	op X.
-]
+$$
+S = \frac{1}{n-1}X^\top X.
+$$
 
-Pour une direction unitaire (v), la projection des observations sur cette direction est le vecteur (Xv). Sa variance vaut :
+Pour une direction unitaire $v$, la projection des observations sur cette direction est le vecteur $Xv$. Sa variance vaut :
 
-[
-operatorname{Var}(Xv)=v^	op S v.
-]
+$$
+\operatorname{Var}$Xv$=v^\top S v.
+$$
 
 Chercher le premier axe principal revient donc à résoudre :
 
-[
-max_{|v|_2=1} v^	op S v.
-]
+$$
+\max_{\|v\|_2=1} v^\top S v.
+$$
 
-La contrainte (|v|_2=1) est essentielle : sans elle, il suffirait d'allonger indéfiniment le vecteur pour augmenter la quantité maximisée. Avec cette contrainte, le problème conduit à l'équation aux valeurs propres :
+La contrainte $\|v\|_2=1$ est essentielle : sans elle, il suffirait d'allonger indéfiniment le vecteur pour augmenter la quantité maximisée. Avec cette contrainte, le problème conduit à l'équation aux valeurs propres :
 
-[
-Sv=lambda v.
-]
+$$
+Sv=\lambda v.
+$$
 
 La direction qui maximise la variance est un vecteur propre associé à la plus grande valeur propre. Les axes suivants sont les vecteurs propres orthogonaux associés aux valeurs propres suivantes, rangées par ordre décroissant.
 
-La valeur propre (lambda_j) mesure la variance portée par la composante (j), pour la covariance considérée. Le vecteur propre décrit une direction ; il ne donne pas encore les coordonnées des observations sur cette direction.
+La valeur propre $\lambda_j$ mesure la variance portée par la composante $j$, pour la covariance considérée. Le vecteur propre décrit une direction ; il ne donne pas encore les coordonnées des observations sur cette direction.
 
 ## Un exemple calculable : passer de deux dimensions à une
 
 Considérons quatre observations construites, déjà centrées :
 
-[
-(-2,-1),quad(-1,-2),quad(1,2),quad(2,1).
-]
+$$
+(-2,-1),\quad(-1,-2),\quad(1,2),\quad(2,1).
+$$
 
 Ce petit jeu de données n'est pas une mesure empirique. Il sert à rendre les opérations vérifiables.
 
-Avec le diviseur (n-1=3), la matrice de covariance est :
+Avec le diviseur $n-1=3$, la matrice de covariance est :
 
-[
-S=egin{pmatrix}
-10/3 & 8/3\
-8/3 & 10/3
-end{pmatrix}.
-]
+$$
+S=\begin{pmatrix}10/3 & 8/3\\8/3 & 10/3\end{pmatrix}.
+$$
 
-Ses deux valeurs propres sont (6) et (2/3). Les directions unitaires associées peuvent être choisies comme :
+Ses deux valeurs propres sont $6$ et $2/3$. Les directions unitaires associées peuvent être choisies comme :
 
-[
-v_1=rac{1}{sqrt 2}egin{pmatrix}1\1end{pmatrix},
-qquad
-v_2=rac{1}{sqrt 2}egin{pmatrix}1\-1end{pmatrix}.
-]
+$$
+v_1=\frac{1}{\sqrt 2}\begin{pmatrix}1\\1\end{pmatrix},\qquad v_2=\frac{1}{\sqrt 2}\begin{pmatrix}1\\-1\end{pmatrix}.
+$$
 
-Le signe d'un vecteur propre est arbitraire : (v) et (-v) décrivent le même axe.
+Le signe d'un vecteur propre est arbitraire : $v$ et $-v$ décrivent le même axe.
 
 La variance totale est la somme des valeurs propres :
 
-[
-6+rac23=rac{20}{3}.
-]
+$$
+6+\frac23=\frac{20}{3}.
+$$
 
 La première composante en porte donc la proportion :
 
-[
-rac{6}{6+2/3}=0{,}9.
-]
+$$
+\frac{6}{6+2/3}=0{,}9.
+$$
 
 Dans cet exemple, projeter les données sur le seul premier axe conserve **90 % de la variance empirique**. On a remplacé deux coordonnées par une seule, en acceptant de perdre la variation portée par le second axe.
 
 ### Les coordonnées projetées : les scores
 
-Pour chaque observation, sa coordonnée sur le premier axe est son produit scalaire avec (v_1). Ces coordonnées sont appelées *scores* :
+Pour chaque observation, sa coordonnée sur le premier axe est son produit scalaire avec $v_1$. Ces coordonnées sont appelées *scores* :
 
-[
-Xv_1=
-left(
--rac{3}{sqrt2},
--rac{3}{sqrt2},
-rac{3}{sqrt2},
-rac{3}{sqrt2}
-ight)^	op.
-]
+$$
+Xv_1=\left(-\frac{3}{\sqrt2},-\frac{3}{\sqrt2},\frac{3}{\sqrt2},\frac{3}{\sqrt2}\right)^\top.
+$$
 
 Les scores situent les observations dans le nouvel espace réduit. Les directions, elles, sont les vecteurs propres qui définissent les axes. Ces deux objets ne doivent pas être confondus.
 
@@ -127,14 +116,13 @@ Le terme *loadings* est parfois employé pour désigner les coefficients des dir
 
 ### Ce que la projection laisse de côté
 
-Projeter sur (v_1) revient à reconstruire chaque observation sur la droite portée par cet axe. Les quatre points reconstruits sont :
+Projeter sur $v_1$ revient à reconstruire chaque observation sur la droite portée par cet axe. Les quatre points reconstruits sont :
 
-[
-(-1{,}5,-1{,}5),quad(-1{,}5,-1{,}5),
-(1{,}5,1{,}5),quad(1{,}5,1{,}5).
-]
+$$
+(-1{,}5,-1{,}5),\quad(-1{,}5,-1{,}5),\quad(1{,}5,1{,}5),\quad(1{,}5,1{,}5).
+$$
 
-La somme des carrés des distances entre les points initiaux et leurs reconstructions vaut (2). La somme initiale des carrés des normes des quatre points vaut (20). L'erreur quadratique de reconstruction représente donc ici 10 % de cette quantité, ce qui correspond à la part de variance non conservée.
+La somme des carrés des distances entre les points initiaux et leurs reconstructions vaut $2$. La somme initiale des carrés des normes des quatre points vaut $20$. L'erreur quadratique de reconstruction représente donc ici 10 % de cette quantité, ce qui correspond à la part de variance non conservée.
 
 Cette propriété n'est pas un hasard de l'exemple : parmi les approximations de rang un, la projection sur le premier axe principal minimise l'erreur quadratique de reconstruction de la matrice centrée. Mais « meilleure » signifie ici meilleure selon ce critère précis, pas meilleure pour toute question scientifique.
 
