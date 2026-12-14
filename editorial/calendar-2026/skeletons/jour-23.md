@@ -26,7 +26,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 - [x] Quatre fiches sources canoniques présentes dans Wiki Knowledge `main` ; statuts `draft`. L'audit de traçabilité et la révision du périmètre conceptuel ont été intégrés dans Wiki Knowledge main par les PR #625, #626 et #627 ; le concept et les quatre sources restent draft.
 - [x] Exemple naïf à un pas et calcul de MAE spécifiés puis vérifiés indépendamment.
 - [x] Angle distinctif formulé et comparé aux rôles et limites des quatre références retenues.
-- [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
+- [x] Premier brouillon rendu en aperçu Quarto isolé dans [Knowledge Stories PR #626](https://github.com/JM-Brun/knowledge-stories/pull/626) ; le build Quarto et les contrôles qualité CI ont réussi, le déploiement a été ignoré. Le contrôle automatisé confirme 4 blocs mathématiques, 5 expressions intégrées, un titre principal, aucune ancre dupliquée et aucune image sans texte alternatif. La revue claim par claim, les liens, l'accessibilité approfondie et la revue visuelle restent à effectuer.
 
 ---
 
@@ -36,7 +36,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Question directrice :** Quelles informations sont disponibles à la date de prévision, et pourquoi l'ordre temporel change-t-il le protocole d'analyse ?
 
-**Objectif observable :** Distinguer tendance et saisonnalité, construire une baseline naïve et choisir une séparation chronologique sans fuite du futur.
+**Objectif observable :** Construire une baseline naïve, définir origine et horizon, puis choisir un protocole d'évaluation qui respecte l'information disponible à chaque date de prévision.
 
 **Durée cible :** 10–15 minutes.
 
@@ -56,7 +56,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Concept pivot :** `time-series-forecasting-and-chronological-validation`, présent dans Wiki Knowledge `main` au statut `draft`. Il formalise l'origine, l'horizon, la disponibilité des covariables, les fenêtres d'entraînement et la politique de mise à jour. Il complète `experimental-validation-and-data-leakage` et `statistical-inference-and-uncertainty` sans les remplacer.
 
-**Notions à couvrir :** index temporel et fréquence, origine de prévision, horizon \(h\), tendance, saisonnalité, dépendance/autocorrélation, retards (lags), baseline naïve et saisonnière naïve, fenêtre d'entraînement croissante ou glissante, évaluation à origine glissante.
+**Notions à couvrir :** index temporel et fréquence, origine de prévision, horizon \\(h\\), baseline naïve et saisonnière naïve, origine fixe ou glissante, fenêtre d'entraînement croissante ou glissante, politique de mise à jour, disponibilité des variables et évaluation à origine glissante. La tendance, la saisonnalité et l'autocorrélation ne sont pas développées dans cet article : elles relèvent d'une journée dédiée à l'analyse des séries.
 
 **Distinctions structurantes :** prédire une valeur future à une origine donnée n'est pas interpoler une valeur manquante au milieu d'une série ; un split chronologique n'est pas un protocole complet sans horizon, politique de mise à jour et disponibilité des covariables ; la stationnarité et ses tests sont hors du périmètre de cet article : ils nécessitent une fiche dédiée et ne doivent pas être réduits à une lecture visuelle de la tendance.
 
@@ -152,19 +152,19 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 
 ## Mise à jour documentaire — 11 décembre 2026
 
-Wiki Knowledge PR #617 a été fusionnée dans `main` ; le concept et les quatre fiches sources sont donc présents au registre, tous au statut `draft`. Les workflows associés ont été signalés sans étapes ni logs exploitables : la fusion ne vaut pas validation automatisée ni audit complet des sources. Les identifiants canoniques à utiliser sont `src-hyndman-athanasopoulos-forecasting-principles-practice-2021`, `src-tashman-out-of-sample-forecasting-accuracy-2000`, `src-bergmeir-hyndman-koo-time-series-cross-validation-2018` et `src-scikit-learn-timeseriessplit-api-1-9`. Le contenu conceptuel distingue l'origine, l'horizon, la disponibilité, la fenêtre et la politique de mise à jour ; il reprend la nuance de Bergmeir, Hyndman & Koo (2018) : K-fold n'est pas universellement invalide pour toute série temporelle. Aucun article J23 n'est rédigé.
+Wiki Knowledge PR #617 a été fusionnée dans `main` ; le concept et les quatre fiches sources sont donc présents au registre, tous au statut `draft`. Les workflows associés ont été signalés sans étapes ni logs exploitables : la fusion ne vaut pas validation automatisée ni audit complet des sources. Les identifiants canoniques à utiliser sont `src-hyndman-athanasopoulos-forecasting-principles-practice-2021`, `src-tashman-out-of-sample-forecasting-accuracy-2000`, `src-bergmeir-hyndman-koo-time-series-cross-validation-2018` et `src-scikit-learn-timeseriessplit-api-1-9`. Le contenu conceptuel distingue l'origine, l'horizon, la disponibilité, la fenêtre et la politique de mise à jour ; il reprend la nuance de Bergmeir, Hyndman & Koo (2018) : K-fold n'est pas universellement invalide pour toute série temporelle. Un premier brouillon autonome est désormais ouvert dans Knowledge Stories [PR #626](https://github.com/JM-Brun/knowledge-stories/pull/626), maintenu `draft: true` ; l'aperçu Quarto isolé a été généré avec succès. La revue claim par claim, les liens, l'accessibilité approfondie et la revue visuelle restent à effectuer.
 
 
 ## Mise à jour de suivi — 11 décembre 2026
 
-Le calcul construit du dossier a été revérifié : après les huit premières observations, les quatre prévisions naïves à un pas sont (17, 18, 20, 19), pour des observations (18, 20, 19, 21), soit des erreurs absolues (1, 2, 1, 2) et une MAE de 1,5. Cette vérification valide uniquement l'arithmétique de l'exemple, pas la performance prédictive de la baseline. La distinction entre origine fixe et origine glissante est formulée. L'angle retenu part de l'estimand et du scénario de déploiement : les références sont complémentaires, et aucune ne justifie une règle universelle interdisant K-fold. Wiki Knowledge PR #625 propose des paragraphes de pertinence propres aux quatre sources J23 et des localisateurs plus précis, mais reste non fusionnée ; les fiches et le concept demeurent draft. Aucun article J23 n'est rédigé.
+Le calcul construit du dossier a été revérifié : après les huit premières observations, les quatre prévisions naïves à un pas sont (17, 18, 20, 19), pour des observations (18, 20, 19, 21), soit des erreurs absolues (1, 2, 1, 2) et une MAE de 1,5. Cette vérification valide uniquement l'arithmétique de l'exemple, pas la performance prédictive de la baseline. La distinction entre origine fixe et origine glissante est formulée. L'angle retenu part de l'estimand et du scénario de déploiement : les références sont complémentaires, et aucune ne justifie une règle universelle interdisant K-fold. Les PR Wiki Knowledge #625–#627 sont fusionnées ; les fiches et le concept demeurent `draft`. Le premier article est ouvert dans Knowledge Stories PR #626 et reste en brouillon ; l'aperçu Quarto isolé a été généré avec succès, sans revue visuelle encore.
 
 
 ## Rectification de statut documentaire — 12 décembre 2026
 
 Cette mise à jour remplace le suivi antérieur qui indiquait que les PR Wiki Knowledge #625–#627 étaient encore ouvertes. Les trois PR ont été fusionnées dans `main` le 11 décembre 2026. La matrice de traçabilité de #626 précise notamment les localisateurs pour Tashman (2000), Hyndman & Athanasopoulos (2021), Bergmeir et al. (2018) et la documentation scikit-learn. La PR #627 a resserré les formulations relatives aux hypothèses de validité du K-fold et aux limites de `TimeSeriesSplit`.
 
-Cette intégration ne valide pas automatiquement chaque affirmation et ne change aucun statut documentaire : le concept et les quatre fiches sources restent `draft`. Les localisateurs réduisent les ambiguïtés, mais le contrôle final de chaque claim, la cohérence du squelette et la revue scientifique restent à effectuer avant rédaction. L'article J23 n'est pas rédigé et le manifeste demeure `outline`.
+Cette intégration ne valide pas automatiquement chaque affirmation et ne change aucun statut documentaire : le concept et les quatre fiches sources restent `draft`. Les localisateurs réduisent les ambiguïtés, mais le contrôle final de chaque claim, la cohérence du squelette et la revue scientifique restent à effectuer. Le brouillon J23 est ouvert dans la PR #626 ; son aperçu Quarto isolé a été généré, mais le manifeste demeure `outline` jusqu'à validation des revues éditoriales.
 
 
 ## Audit claim → source → localisateur — 14 décembre 2026

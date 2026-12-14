@@ -27,7 +27,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 - [ ] Validation globale du concept et des fiches sources ; les localisateurs du futur article devront être contrôlés contre les affirmations effectivement rédigées.
 - [x] Exemple 1D, affectations, centroïdes et inertie spécifiés et vérifiés algébriquement.
 - [x] Angle distinctif et contribution pédagogique formulés ; la distinction partition calculée / groupes naturels est explicite.
-- [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
+- [x] Premier brouillon rendu en aperçu Quarto isolé dans [Knowledge Stories PR #612](https://github.com/JM-Brun/knowledge-stories/pull/612) ; le build Quarto et les contrôles qualité CI ont réussi, le déploiement a été ignoré. Le contrôle automatisé confirme 7 blocs mathématiques, 8 expressions intégrées, un titre principal, aucune ancre dupliquée et aucune image sans texte alternatif. La revue claim par claim, les liens, l'accessibilité approfondie et la revue visuelle restent à effectuer.
 
 ---
 
@@ -157,7 +157,7 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 
 - **Intégration canonique :** le concept `cluster-analysis-and-k-means` et ses quatre fiches sources sont présents dans Wiki Knowledge `main` depuis la PR #624 ; la portée de Lloyd (1982) a été rectifiée par [PR #630](https://github.com/JM-Brun/wiki-knowledge/pull/630).
 - **Traçabilité :** la matrice J22 est intégrée dans Wiki Knowledge par [PR #634](https://github.com/JM-Brun/wiki-knowledge/pull/634) ; elle constitue la référence de travail pour les claims effectivement retenus dans le futur article.
-- **Statut :** le concept et les quatre sources restent `draft`. Les contrôles Actions des commits récents ont échoué avant allocation d'un runner (`runner_id=0`, aucune étape exécutée) ; ils ne valident ni n'invalident le contenu et ne remplacent pas la revue documentaire.
-- **Rédaction :** aucun article n'est rédigé ; le manifeste reste `outline`. La rédaction attend la validation globale du concept et des fiches sources, la vérification des claims retenus et la fixation de l'angle pédagogique.
+- **Statut documentaire :** le concept et les quatre fiches sources restent `draft`. La correction de notation du concept et de la matrice a été intégrée par Wiki Knowledge [PR #661](https://github.com/JM-Brun/wiki-knowledge/pull/661), fusionnée le 14 décembre ; cette correction ne vaut pas validation globale du concept ni des sources.
+- **Rédaction :** premier brouillon autonome dans Knowledge Stories [PR #612](https://github.com/JM-Brun/knowledge-stories/pull/612), maintenu `draft: true`. Le manifeste reste `outline` tant que la revue claim par claim, les liens, l'accessibilité approfondie et la revue visuelle ne sont pas validés.
 
 Les localisateurs détaillés restent dans la note canonique Wiki Knowledge : ne pas recopier ici une seconde matrice qui deviendrait divergente.
