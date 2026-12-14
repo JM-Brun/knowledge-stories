@@ -39,7 +39,7 @@ La note de portée indique également que les bornes correspondantes pour la div
 Un rapport externe de Carlos Toledo (14 décembre 2026) décrit la reconstruction et le contrôle de deux versions Lean antérieures :
 
 - Pour Cui–Liu–Woodruff, le rapport indique que le noyau Lean et deux vérificateurs distincts (nanoda et con-leche) acceptent le développement publié.
-- Pour le développement communautaire, le rapport indique que la preuve compile et que le noyau Lean accepte son propre énoncé, mais que les secondes vérifications ont été interrompues pour consommation mémoire ; il ne rapporte pas de rejet.
+- Pour le développement communautaire, le rapport indique que le build ordinaire compile et vérifie l'énoncé avec le noyau Lean. Les relectures fraîches indépendantes, y compris une nouvelle exécution complète du noyau Lean, ont toutefois été interrompues pour consommation mémoire ; il ne rapporte pas de rejet.
 - Le rapport souligne que les déclarations formelles portent sur la machine multi-piles de Mathlib. Le passage au modèle multitape du manuscrit est une simulation classique qui n'est pas formalisée dans les versions contrôlées. L'identité entre les déclarations Lean et les théorèmes des papiers est une correspondance interprétée, pas une équivalence automatiquement vérifiée.
 
 Ce rapport est un contrôle de reproductibilité d'artefacts par un auteur, pas une revue par les pairs ni une validation mathématique indépendante exhaustive. Le nombre de vérificateurs logiciels ne doit pas être décrit comme un nombre de relecteurs humains.
