@@ -119,7 +119,7 @@ Trois objets sont souvent confondus.
 
 Le terme *loadings* est moins uniforme selon les ouvrages et les logiciels. Jolliffe et Cadima l'emploient notamment pour les coefficients des vecteurs propres ; dans d'autres présentations, il désigne des corrélations entre variables et composantes, qui dépendent de la normalisation. Il faut donc annoncer la convention plutôt que traiter « loading » et « score » comme des synonymes.
 
-La décomposition en valeurs singulières (SVD) fournit une autre manière de calculer l'ACP. Si $X_c=U\Sigma V^\top$, les colonnes de $V$ donnent les directions principales. Avec la covariance d'échantillon $S=X_c^\top X_c/(n-1)$, les valeurs propres vérifient :
+La décomposition en valeurs singulières (SVD) fournit une autre manière de calculer l'ACP. On note $X_c$ la matrice des observations après centrage des variables ; ses lignes correspondent aux observations et ses colonnes aux variables. Si $X_c=U\Sigma V^\top$, les colonnes de $V$ donnent les directions principales. Avec la covariance d'échantillon $S=X_c^\top X_c/(n-1)$, les valeurs propres vérifient :
 
 $$
 \lambda_j=\frac{\sigma_j^2}{n-1}.
