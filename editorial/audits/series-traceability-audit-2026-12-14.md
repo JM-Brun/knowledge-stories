@@ -141,6 +141,6 @@ Les trois familles d'articles ont donc maintenant une proposition de couverture 
 
 ### Contrôles de cohérence ciblés
 
-Le test existant `tests/test_taxonomy_navigation.py` exige que chaque ID de concept affecté à un index taxonomique apparaisse explicitement dans cet index sous forme `\x60id\x60`. Les deux IDs ajoutés sont maintenant visibles dans `wiki/concepts/mathematiques/index.md`. Les tests `wk-semantic check-corpus`, `wk-sync --registry-only`, `wk-lint` et le build complet n'ont pas été exécutés dans cette session ; la CI n'a pas été déclenchée.
+Le test existant `tests/test_taxonomy_navigation.py` exige que chaque ID de concept affecté à un index taxonomique apparaisse explicitement dans cet index sous forme ``id``. Les deux IDs ajoutés sont maintenant visibles dans `wiki/concepts/mathematiques/index.md`. Les tests `wk-semantic check-corpus`, `wk-sync --registry-only`, `wk-lint` et le build complet n'ont pas été exécutés dans cette session ; la CI n'a pas été déclenchée.
 
 La PR #662 a été corrigée après inspection pour préserver les commandes LaTeX et les retours à la ligne Markdown, intégrer les liens dans les sections de navigation existantes (sans créer de doublons) et limiter la provenance de la fiche Toom à la source primaire Toom (1963).
