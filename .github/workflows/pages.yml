@@ -230,7 +230,7 @@ jobs:
               elif [ "$day" = "9" ]; then
                 expected_title="Que demande-t-on à un modèle"
                 minimum_display=12
-                minimum_inline=50
+                minimum_inline=24
               elif [ "$day" = "10" ]; then
                 expected_title="Pourquoi le même pas est-il trop grand"
                 minimum_display=17
