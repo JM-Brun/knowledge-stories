@@ -17,7 +17,7 @@ test("the twin revision series exposes a cross-article synthesis check", () => {
   assert.ok(twins.includes("6,4 ans"));
   assert.ok(twins.includes("temps propres intégrés"));
   assert.ok(component.includes("{series.synthesisCheck && ("));
-  assert.ok(component.includes("<details class=\\"synthesis-answer\\">"));
+  assert.ok(component.includes('<details class="synthesis-answer">'));
   assert.ok(component.includes("Erreurs à repérer dans votre raisonnement"));
 });
 
