@@ -197,6 +197,38 @@ Cela confirme qu’« avoir accéléré » ne suffit pas à déterminer qui viei
 
 
 
+## Vérifier votre compréhension — comparer deux trajectoires
+
+Deux horloges partent du même événement et se retrouvent au même événement 12 ans plus tard, selon le référentiel inertiel de la station.
+
+- L’horloge A reste au repos dans ce référentiel.
+- L’horloge B se déplace à $0{,}6c$ pendant 3 ans, puis à $0{,}8c$ pendant 3 ans ; elle revient ensuite vers la station en suivant les mêmes deux phases dans l’ordre inverse, avec les vitesses opposées.
+
+On néglige les durées des changements de vitesse. **Quelle durée propre chacune des horloges accumule-t-elle ?** Pourquoi le résultat ne peut-il pas être obtenu en remplaçant simplement la vitesse de B par sa moyenne ?
+
+<details>
+<summary>Correction raisonnée</summary>
+
+Pour A, $v=0$ pendant 12 ans : $\Delta\tau_A=12$ ans.
+
+Pour B, on additionne les quatre phases :
+
+$
+\Delta\tau_B
+=2\left(3\sqrt{1-0{,}6^2}
++3\sqrt{1-0{,}8^2}\right)
+=2(2{,}4+1{,}8)
+=8{,}4\text{ ans}.
+$
+
+Les deux horloges relient les mêmes événements, mais leurs lignes d’univers diffèrent. La trajectoire inertielle de A accumule davantage de temps propre.
+
+La vitesse moyenne en valeur absolue de B vaut $0{,}7c$. La substituer dans une formule à vitesse constante donnerait $12\sqrt{1-0{,}7^2}\approx8{,}57$ ans, et non 8,4 ans. Le temps propre est l’intégrale d’une fonction non linéaire de la vitesse ; il faut calculer phase par phase.
+
+**À diagnostiquer :** confondre moyenne temporelle de la vitesse et moyenne temporelle du facteur $\sqrt{1-v^2/c^2}$.
+
+</details>
+
 ## 7. Quels éléments sont expérimentalement testés ?
 
 Le voyage de Simon et Kara est une expérience de pensée : on ne dispose pas d'une expérience reproduisant exactement ce scénario humain, avec un voyageur qui part, fait demi-tour et retrouve son jumeau. En revanche, les mécanismes physiques qui entrent dans le calcul du temps propre ont été testés avec des particules et des horloges.
