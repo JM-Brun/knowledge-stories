@@ -1,0 +1,112 @@
+# Audit de traçabilité éditoriale — séries Karatsuba et paradoxe des jumeaux
+
+**Date de l'inspection :** 14 décembre 2026  
+**Périmètre :** les 12 fichiers `src/content/articles/*.mdx` appartenant aux deux séries, les modèles `src/data/karatsuba-series.ts`, `src/data/twins-series.ts` et leur projection `src/data/series.ts`.  
+**Statut :** audit documentaire et éditorial ; ne vaut ni validation scientifique exhaustive ni validation du rendu.
+
+## 1. Résultat exécutif
+
+L'inventaire confirme 5 articles Karatsuba (ordres 1–5) et 7 articles jumeaux (ordres 0–6), sans trou d'ordre. Les 12 articles sont en `status: review` : ils ne doivent pas être présentés comme une série publiée/indexable.
+
+Les 12 articles possèdent désormais des `learningObjectives` (les sept articles jumeaux depuis la fusion de #509). La traçabilité reste cependant incomplète dans les frontmatters :
+
+- les sept articles jumeaux n'exposent pas de champ `concepts` structuré ;
+- les articles Karatsuba 1 et 2 renseignent un concept canonique, tandis que les articles 3, 4 et 5 ont `concepts: []` ;
+- les articles relient déjà Wiki Knowledge dans leur corps, mais les liens éditoriaux ne constituent pas à eux seuls une relation machine-readable entre article et concept ;
+- les articles de frontière théorique et FFT contiennent des sources datées et des distinctions de statut utiles ; la vérification des versions actuelles des prépublications reste nécessaire avant publication.
+
+Ne pas corriger cette lacune en recopiant les fiches canoniques de Wiki Knowledge dans Knowledge Stories. Le dépôt public doit conserver une projection éditoriale légère ; le registre de concepts, sources et claims reste dans Wiki Knowledge.
+
+## 2. Inventaire comparatif
+
+| Série | Ordres | Articles | Durée déclarée | Statut |
+|---|---:|---:|---:|---|
+| Karatsuba | 1–5 | 5 | 63 min | 5/5 review |
+| Jumeaux | 0–6 | 7 | 63 min | 7/7 review |
+
+Pour les jumeaux, le parcours essentiel correspond à l'entrée (9 min) puis temps propre (12), simultanéité (9) et asymétrie (9), soit **39 minutes indicatives**. Composition des vitesses (7 min) est une préparation recommandée, Doppler (8 min) un complément et trois voyageurs (9 min) une extension. Les durées sont des estimations frontmatter, pas des mesures.
+
+## 3. Matrice de traçabilité éditoriale
+
+Les notions ci-dessous sont une lecture éditoriale des objectifs, sections et relations existants. Elles ne remplacent pas le registre canonique des concepts et claims de Wiki Knowledge.
+
+### 3.1 Paradoxe des jumeaux
+
+| Ordre / article | Fonction dans le parcours | Concepts à tracer | Preuves / sources mobilisées | Diagnostic |
+|---|---|---|---|---|
+| 0 — `paradoxe-des-jumeaux` | Poser le scénario et séparer résultat et explication | événement, référentiel inertiel, facteur de Lorentz, temps propre, simultanéité, signal reçu | Einstein (1905), Langevin (1911), Nordmann (1922), Borella (1996), Pössel / Einstein Online, archives SFP | Bonne carte d'entrée. Veiller à ne pas faire passer le résultat numérique (10 ans / 6 ans) pour une résolution du paradoxe. |
+| 1 — `composition-vitesses-relativite` | Préparation facultative | transformations de Galilée et Lorentz, composition colinéaire, limite classique, convention de signe | Einstein (1905), §§1 et 5 | Une source primaire est pertinente pour la dérivation annoncée. Elle ne construit pas à elle seule une introduction complète aux postulats ; cette limite est explicitement assumée. |
+| 2 — `temps-propre-paradoxe-jumeaux` | Première étape essentielle : définir et calculer la durée propre | événement, ligne d'univers, intervalle de Minkowski, temps propre, géodésique inertielle | Einstein (1905), Pössel, da Câmara et al. (2025), Hafele–Keating (1972), Bailey et al. (1977), Chou et al. (2010) | Partie la mieux étayée empiriquement. La maximalité doit rester bornée aux hypothèses annoncées : Minkowski standard, mêmes événements d'extrémité, trajectoires temporelles admissibles. |
+| 3 — `simultaneite-relativite-restreinte` | Deuxième étape essentielle : dater les événements distants | synchronisation d'Einstein, temps coordonnée, simultanéité, transformation de Lorentz | Einstein (1905), Pössel | La source primaire est pertinente. Faire apparaître les conventions de signe et distinguer explicitement simultanéité et réception optique. |
+| 4 — `asymetrie-paradoxe-jumeaux` | Troisième étape essentielle : réconcilier les descriptions | accélération propre, référentiel inertiel, trajectoire par morceaux, changement de simultanéité, temps propre | Pössel ; Scott A. Hughes, MIT 8.033 (2024) | Bonne séparation entre accélération et différence de temps propre. La résolution doit s'appuyer sur le changement de référentiel et les trajectoires complètes, pas sur une formule « l'accélération ralentit l'horloge ». |
+| 5 — `signaux-doppler-relativiste` | Complément observationnel | émission, réception, fréquence, Doppler relativiste, temps de propagation | Pössel ; références de relativité/Doppler indiquées dans l'article | Complément utile si les facteurs et conventions sont contrôlés. Ne pas le présenter comme nécessaire au calcul des temps propres. |
+| 6 — `trois-voyageurs-deux-planetes` | Extension de transfert | ligne d'univers par morceaux, rencontre, temps propre cumulé, comparaison locale | Références de relativité indiquées dans l'article | La valeur pédagogique est de forcer la définition des événements communs. Vérifier les calculs du scénario à partir des données et non seulement la cohérence de la narration. |
+
+**Observation de modèle :** les frontmatters des sept articles jumeaux n'ont pas de champ `concepts` structuré. Les concepts sont décrits dans les modèles de série et dans les articles, et certains renvoient vers Wiki Knowledge. Il manque donc une relation explicite, stable et testable article → concept canonique dans la projection éditoriale. Cette relation doit être ajoutée seulement si le schéma de contenu la supporte proprement et si elle pointe vers les identifiants canoniques, sans recopier les fiches.
+
+### 3.2 Multiplication rapide / Karatsuba
+
+| Ordre / article | Fonction dans le parcours | Concepts à tracer | Preuves / sources mobilisées | Diagnostic |
+|---|---|---|---|---|
+| 1 — `karatsuba-multiplication` | Construire l'identité et l'algorithme | découpage en blocs, terme croisé, récursion, identité de Karatsuba | Karatsuba (1962) et références algorithmiques présentes | Le concept canonique `multiplication-de-karatsuba` est déjà relié. Vérifier que l'exemple pas à pas et le code respectent les tailles inégales et le chiffre supplémentaire des sommes. |
+| 2 — `complexite-multiplication-karatsuba` | Démontrer la borne | récurrence, arbre de récursion, théorème maître, coût des additions | Références de complexité et documentation d'implémentation présentes | Le concept Karatsuba est relié et le prérequis vers l'article 1 est explicite. Maintenir la distinction entre modèle équilibré et comportement de l'implémentation. |
+| 3 — `multiplication-rapide-et-preuves-2026` | Généraliser par évaluation-interpolation | polynôme, évaluation, interpolation, Toom–Cook, exactitude des divisions | Toom (1963), Math-Net et fac-similé ; GNU MP 6.3.0 ; documentation d'implémentation | `concepts: []` malgré un contenu conceptuel riche. C'est une lacune de liaison, pas une preuve d'absence de concepts. Ne pas confondre l'article historique de Toom et la variante Toom–3 concrète. |
+| 4 — `multiplication-fft-convolution-2026` | Changer d'échelle par convolution et FFT | produit polynomial, convolution linéaire/circulaire, DFT/FFT, racines de l'unité, NTT, exactitude | Cooley–Tukey (1965), Schönhage–Strassen (1971), Gaudry et al. (2007), documentation FLINT | `concepts: []` malgré le cœur technique de l'article. Très bonne distinction entre FFT complexe, NTT et calcul exact ; l'article indique correctement que Cooley–Tukey ne prouve pas seul les garanties d'une NTT. |
+| 5 — `frontiere-theorique-multiplication-entiere-2026` | Approfondissement théorique facultatif | modèle de calcul, borne asymptotique, preuve écrite/formalisée, Lean, borne conditionnelle/inconditionnelle | Schönhage–Strassen (1971), Harvey–van der Hoeven (2021), prépublications OpenAI, Cui–Liu–Woodruff et artefacts Lean | `concepts: []` malgré une forte densité notionnelle. Les versions, commits, statuts de preuve et dates de consultation sont explicités ; réaudit indispensable avant toute publication, car le sujet évolue rapidement. |
+
+**Observation de modèle :** les articles 3 à 5 ont un champ `concepts` présent mais vide. Cela rend la lacune plus visible que pour les jumeaux, mais ne justifie pas de remplir les listes par intuition. Les identifiants doivent être résolus dans Wiki Knowledge, notamment pour Toom–Cook, convolution, FFT/NTT, modèle de calcul et formalisation.
+
+## 4. Constats transversaux
+
+### 4.1 Objectifs pédagogiques
+
+- Les 12 frontmatters ont des objectifs d'apprentissage.
+- Les objectifs des jumeaux ont été ajoutés par la PR #509 (fusionnée le 10 décembre 2026).
+- Présence ne signifie pas encore vérification : il reste à relier chaque objectif à une section, une preuve ou un exercice observable.
+- Certains objectifs d'articles d'entrée sont des objectifs de navigation et de distinction ; ils ne doivent pas être évalués comme des démonstrations mathématiques.
+
+### 4.2 Sources et indépendance
+
+Le nombre de références par article varie fortement (de 1 à 12 dans l'échantillon inspecté). Ce nombre ne mesure ni la qualité ni l'indépendance des preuves. Les sources partagées entre articles ne sont pas des corroborations indépendantes. Les sources primaires, secondaires, documentations et prépublications doivent conserver leur statut distinct.
+
+Points de vigilance :
+- Einstein (1905) est une source primaire historique pour les postulats et transformations, pas une source expérimentale moderne.
+- Hafele–Keating, Bailey et Chou étayent des tests expérimentaux de la relativité, mais ne constituent pas des expériences reproduisant littéralement le scénario narratif des jumeaux.
+- La documentation GNU MP / FLINT renseigne les choix d'implémentation et seuils ; elle ne remplace pas les preuves algorithmiques.
+- Les prépublications et dépôts de preuve formelle de la série théorique doivent être épinglés à des versions et décrits selon leur périmètre exact.
+
+### 4.3 Dépendances et navigation
+
+- Les jumeaux distinguent correctement ordre de lecture et dépendances : préparation facultative, parcours essentiel, complément, extension.
+- Karatsuba progresse du mécanisme à l'analyse, puis à Toom–Cook, FFT et frontière théorique.
+- Les relations `relatedArticles` sont des liens éditoriaux, pas toujours des prérequis. Ne pas les interpréter automatiquement comme un graphe de dépendance.
+- La projection `src/data/series.ts` duplique titre/question des modèles de série. La divergence de question détectée a été corrigée dans la PR #610. À terme, dériver les cartes de la source de vérité plutôt que multiplier les comparaisons de copies.
+
+### 4.4 Autonomie et statut public
+
+Les douze articles ont `status: review`. Les routes Atelier et les liens vers Wiki Knowledge sont utiles à la revue, mais un article public doit rester intelligible sans accès à la base privée. Avant publication, contrôler les liens, les éventuels identifiants ou chemins internes et la cohérence entre statut, canonical URL, indexation et navigation.
+
+## 5. Décisions recommandées
+
+1. **Ne pas dupliquer le registre canonique.** Faire de Wiki Knowledge la source de vérité pour concepts, sources et claims ; Knowledge Stories ne conserve que les identifiants et les relations éditoriales nécessaires à l'affichage.
+2. **Résoudre la lacune concepts avant d'ajouter un validateur.** Vérifier le schéma Astro/Zod et le contrat de contenu ; déterminer si `concepts` est un champ autorisé et s'il représente des identifiants stables. Ne pas inventer de nouveaux concepts ou slugs.
+3. **Construire une table de couverture objectif → section → vérification.** Elle doit distinguer compréhension, calcul, démonstration, interprétation et navigation.
+4. **Auditer les claims sensibles par renvoi au registre canonique.** Priorité aux hypothèses du théorème de maximalité du temps propre, au demi-tour/simultanéité, aux facteurs Doppler, à l'exactitude FFT/NTT et au statut des résultats sub- n log n.
+5. **Ne pas lancer une CI par série.** Ajouter les contrôles au mécanisme de validation éditoriale existant, après définition du contrat ; tests locaux ou scripts réutilisables avant toute automatisation coûteuse.
+6. **Ne pas marquer #246 comme terminée.** L'inventaire et les durées sont couverts ; les objectifs sont présents ; la traçabilité concepts/preuves, l'autonomie, les liens, la confidentialité et le rendu restent à valider.
+
+## 6. Contrôles effectués et limites
+
+Contrôles effectués le 14 décembre 2026 :
+- lecture des deux modèles de série et de la projection `series.ts` ;
+- lecture des 12 frontmatters et inventaire des objectifs, sources, concepts, prérequis, liens et durées ;
+- lecture des sections principales des 12 articles ;
+- comparaison avec les constats et critères de l'issue #246.
+
+Non effectués :
+- build Astro, tests de schéma et rendu navigateur ;
+- contrôle exhaustif de chaque calcul et de chaque référence externe ;
+- audit d'accessibilité, responsive, indexation et liens en production ;
+- relecture indépendante de toutes les preuves scientifiques.
+
+Ce document est un état de travail daté. Toute modification d'article doit conduire à actualiser uniquement les lignes et contrôles affectés, et non à recommencer l'audit complet.
