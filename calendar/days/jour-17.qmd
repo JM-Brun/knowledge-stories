@@ -41,48 +41,48 @@ La matrice rend visible ce que le score global agrège : aucune détection, aucu
 
 ## Les métriques ne résument pas la même propriété
 
-Pour \(N = TP + FP + FN + TN\) observations :
+Pour $N = TP + FP + FN + TN$ observations :
 
-\[
+$$
 \text{Accuracy} = \frac{TP + TN}{N}
-\]
+$$
 
 L'accuracy mesure la proportion totale de classifications exactes. Elle est utile lorsque cette proportion correspond bien à l'objectif évalué, mais elle peut être dominée par la classe majoritaire.
 
-\[
+$$
 \text{Précision} = \frac{TP}{TP + FP}
-\]
+$$
 
 La précision répond à la question : parmi les observations signalées comme positives, quelle fraction l'est réellement ? Elle renseigne sur la fiabilité des alertes.
 
-\[
+$$
 \text{Rappel} = \text{Sensibilité} = \frac{TP}{TP + FN}
-\]
+$$
 
 Le rappel répond à une autre question : parmi les positifs réels, quelle fraction est détectée ? Il mesure la couverture de la classe recherchée.
 
-\[
+$$
 \text{Spécificité} = \frac{TN}{TN + FP}
-\]
+$$
 
 La spécificité mesure la fraction des négatifs correctement rejetés. Elle est le complément du taux de faux positifs.
 
-Enfin, le score \(F_1\) combine précision et rappel par moyenne harmonique :
+Enfin, le score $F_1$ combine précision et rappel par moyenne harmonique :
 
-\[
+$$
 F_1 = 2 \frac{\text{Précision}\times\text{Rappel}}{\text{Précision}+\text{Rappel}}
 = \frac{2TP}{2TP+FP+FN}
-\]
+$$
 
 Il résume un compromis entre ces deux dimensions, mais ignore les vrais négatifs et n'intègre pas directement les coûts métier.
 
 ### Quand un dénominateur est nul
 
-Pour le classifieur « toujours négatif », \(TP + FP = 0\) : aucune observation n'est prédite positive. La précision est donc mathématiquement indéfinie. Ce n'est pas une précision observée égale à zéro.
+Pour le classifieur « toujours négatif », $TP + FP = 0$ : aucune observation n'est prédite positive. La précision est donc mathématiquement indéfinie. Ce n'est pas une précision observée égale à zéro.
 
 Les bibliothèques doivent parfois choisir une convention logicielle. Dans scikit-learn 1.8.0, la convention par défaut renvoie zéro et émet un avertissement ; le paramètre de division par zéro permet de modifier ce comportement. Il faut distinguer la définition mathématique et la valeur renvoyée par un logiciel.
 
-Le rappel de cette baseline vaut bien zéro, puisque les 100 positifs sont tous manqués. Son \(F_1\), calculé directement à partir de TP, FP et FN, vaut également zéro.
+Le rappel de cette baseline vaut bien zéro, puisque les 100 positifs sont tous manqués. Son $F_1$, calculé directement à partir de TP, FP et FN, vaut également zéro.
 
 ## Comparer deux classifieurs sur les mêmes observations
 
@@ -109,11 +109,11 @@ Les métriques deviennent :
 
 Les calculs du détecteur sont directs :
 
-- Accuracy : \((60 + 9\,860) / 10\,000 = 99,2\ \%\).
-- Précision : \(60 / (60 + 40) = 60\ \%\).
-- Rappel : \(60 / (60 + 40) = 60\ \%\).
-- Spécificité : \(9\,860 / (9\,860 + 40) \approx 99,596\ \%\).
-- F1 : \(120 / (120 + 40 + 40) = 60\ \%\).
+- Accuracy : $(60 + 9\,860) / 10\,000 = 99,2\ \%$.
+- Précision : $60 / (60 + 40) = 60\ \%$.
+- Rappel : $60 / (60 + 40) = 60\ \%$.
+- Spécificité : $9\,860 / (9\,860 + 40) \approx 99,596\ \%$.
+- F1 : $120 / (120 + 40 + 40) = 60\ \%$.
 
 L'accuracy ne gagne que 0,2 point, mais le détecteur retrouve 60 % des positifs. Il produit aussi 40 fausses alertes pour 60 alertes correctes. La valeur de ce compromis dépend de ce qui se passe après l'alerte : une vérification automatique, une inspection coûteuse ou une intervention humaine n'ont pas les mêmes conséquences.
 
