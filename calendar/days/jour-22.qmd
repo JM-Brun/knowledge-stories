@@ -1,0 +1,136 @@
+---
+title: "Peut-on découvrir des groupes sans connaître les réponses ?"
+draft: true
+subtitle: "Jour 22 · Comprendre ce que construit k-means"
+description: "K-means construit une partition en minimisant une inertie géométrique : comprendre l'algorithme ne suffit pas à démontrer que les groupes existent."
+---
+
+> **Environ 10 à 12 minutes** — Des données sans étiquettes peuvent être regroupées de plusieurs façons. Que calcule exactement un algorithme de clustering, et que peut-on conclure de son résultat ?
+>
+> **Prérequis** — Savoir lire des coordonnées et calculer une moyenne. La notion de distance est rappelée dans l'exemple.
+>
+> **À la fin** — Vous saurez dérouler une itération de k-means, expliquer son objectif et distinguer une partition calculée d'une structure réellement présente dans les données.
+
+## Des groupes sans catégories connues
+
+Une équipe dispose de mesures décrivant plusieurs milliers d'observations. Elle ne possède pas de catégories fiables pour les décrire, mais aimerait repérer des profils similaires afin d'explorer les données.
+
+Un algorithme de clustering peut proposer des groupes sans recevoir de labels à prédire. Le résultat semble répondre à la question : « quelles observations se ressemblent ? ». Pourtant, cette formulation cache plusieurs décisions. Qu'appelle-t-on ressemblance ? Dans quel espace compare-t-on les observations ? Combien de groupes cherche-t-on ? Et comment savoir si les groupes obtenus ont une signification ?
+
+Le clustering ne découvre pas automatiquement des catégories cachées. Il organise les observations selon une représentation, une mesure de proximité et un objectif donnés. K-means est un bon moyen de comprendre cette distinction, car son mécanisme est simple et sa fonction objectif explicite.
+
+## Ce que k-means cherche à minimiser
+
+Supposons que chaque observation soit représentée par un vecteur de nombres. K-means répartit les observations en \(k\) groupes et associe à chaque groupe un **centroïde**, c'est-à-dire la moyenne des observations qui lui sont affectées.
+
+L'algorithme cherche à minimiser la somme des carrés des distances entre chaque observation et le centroïde de son groupe :
+
+\[
+J(C,\mu)=\sum_{j=1}^{k}\sum_{x_i\in C_j}\|x_i-\mu_j\|_2^2.
+\]
+
+Ici, \(C_j\) désigne le groupe \(j\), \(\mu_j\) son centroïde et \(\|\cdot\|_2\) la distance euclidienne. Cette fonction est souvent appelée inertie intra-cluster.
+
+L'objectif ne dit pas que les observations d'un groupe partagent une identité ou une cause commune. Il dit que l'algorithme cherche des groupes dont les points sont proches de leur moyenne, au sens de la distance euclidienne au carré. Cette géométrie favorise des groupes compacts et relativement convexes dans l'espace représenté.
+
+Deux décisions sont déjà prises avant le calcul : la valeur de \(k\) et la représentation des observations. K-means ne choisit pas lui-même le nombre de groupes et ne neutralise pas les différences d'échelle entre variables.
+
+## Une itération à la main
+
+Prenons six observations unidimensionnelles construites :
+
+\[
+x=(0,1,2,8,9,10).
+\]
+
+Fixons \(k=2\) et choisissons deux centres initiaux :
+
+\[
+\mu_1=0,\qquad \mu_2=8.
+\]
+
+La première étape consiste à affecter chaque observation au centre le plus proche. Les trois premières valeurs sont plus proches de 0 ; les trois dernières sont plus proches de 8 :
+
+\[
+C_1=\{0,1,2\},\qquad C_2=\{8,9,10\}.
+\]
+
+La deuxième étape recalcule chaque centre comme la moyenne des observations de son groupe :
+
+\[
+\mu_1=\frac{0+1+2}{3}=1,\qquad
+\mu_2=\frac{8+9+10}{3}=9.
+\]
+
+L'inertie obtenue vaut :
+
+\[
+J=(1+0+1)+(1+0+1)=4.
+\]
+
+Les centres ont donc été déplacés vers les observations qui leur sont affectées. Dans cet exemple, les affectations ne changent plus après cette mise à jour : l'algorithme a atteint un point fixe.
+
+Ce calcul illustre le mécanisme, pas une découverte empirique. Les données ont été choisies pour produire une partition lisible. Rien ne démontre qu'un ensemble réel d'observations devrait être divisé en deux catégories.
+
+## Pourquoi les deux étapes font-elles baisser l'objectif ?
+
+L'algorithme alterne deux opérations.
+
+**Affecter les observations.** Lorsque les centres sont fixés, chaque observation est affectée au centre le plus proche. Pour cette observation, aucun autre centre ne donnerait une distance plus faible. La somme des contributions ne peut donc pas augmenter.
+
+**Mettre à jour les centres.** Lorsque les affectations sont fixées, le centroïde qui minimise la somme des distances quadratiques à un groupe est sa moyenne. Remplacer les anciens centres par ces moyennes ne peut donc pas augmenter l'objectif.
+
+L'alternance produit une suite de valeurs de l'inertie qui ne croît pas. Comme l'objectif est minoré par zéro, l'algorithme finit par atteindre un point où les affectations ou les centres ne changent plus, sous les règles d'arrêt et de gestion des égalités de l'implémentation.
+
+Cette propriété ne garantit pas un minimum global. La fonction objectif possède plusieurs configurations possibles et le résultat dépend des centres initiaux. L'algorithme effectue une recherche locale : il peut converger vers une solution moins bonne qu'une autre partition accessible avec une initialisation différente.
+
+Il faut donc distinguer **convergence** et **optimalité globale**. Un algorithme qui s'arrête correctement a trouvé un point fixe de sa procédure ; il n'a pas démontré que la meilleure partition possible a été trouvée.
+
+## L'initialisation compte : ce que change k-means++
+
+Une initialisation aléatoire peut placer plusieurs centres dans une même région et laisser une autre région mal représentée. Plusieurs exécutions peuvent alors aboutir à des inerties différentes.
+
+La méthode k-means++ améliore le choix des centres initiaux. Après un premier centre, elle choisit les suivants par échantillonnage, avec une probabilité liée au carré de la distance au centre déjà choisi le plus proche. Les régions éloignées des centres existants ont ainsi davantage de chances d'être représentées.
+
+Arthur et Vassilvitskii établissent une borne en espérance sur le potentiel après cette initialisation :
+
+\[
+\mathbb{E}[\phi]\leq 8(\ln k+2)\phi_{\mathrm{OPT}}.
+\]
+
+Cette garantie porte sur le potentiel du seeding, en moyenne sur l'aléa de l'initialisation. Elle ne promet pas que chaque exécution atteindra l'optimum global, ni que les groupes obtenus correspondent à des catégories pertinentes. Les itérations ultérieures de Lloyd ne font que réduire le potentiel par rapport à celui de l'initialisation.
+
+En pratique, plusieurs redémarrages permettent de comparer les solutions trouvées et de limiter la dépendance à un tirage chanceux. Mais répéter l'algorithme sur le même échantillon mesure surtout la sensibilité à l'initialisation. Cela ne quantifie pas, à lui seul, l'incertitude liée au fait que l'échantillon pourrait être différent.
+
+## La représentation change les groupes
+
+La distance euclidienne dépend des coordonnées et de leurs échelles. Imaginons un jeu de données avec une variable mesurée en euros et une autre en millimètres. Si les valeurs numériques de la première sont beaucoup plus grandes, elle peut dominer les distances et donc les affectations.
+
+Standardiser les variables peut modifier fortement la partition. Cette transformation donne un poids comparable aux écarts exprimés en unités d'écart-type, mais elle n'est pas automatiquement préférable : elle peut amplifier une variable peu dispersée ou bruitée. Le choix doit correspondre à la question et à la signification des mesures.
+
+K-means est également sensible aux valeurs extrêmes, car les moyennes et les carrés des distances leur donnent une influence importante. Il convient mieux à des groupes relativement compacts dans une géométrie euclidienne qu'à des structures en anneaux, de densités très différentes ou de formes non convexes.
+
+La méthode n'est donc pas neutre vis-à-vis de la représentation. Modifier les variables, les pondérations ou l'échelle revient à modifier le problème que l'algorithme optimise. Dans un pipeline prédictif, les transformations apprises doivent être ajustées uniquement sur les données d'entraînement, puis appliquées aux autres partitions sans réestimation.
+
+## Un score ne suffit pas à valider les groupes
+
+L'inertie mesure la dispersion intra-cluster selon l'objectif de k-means. Elle diminue généralement lorsque l'on augmente le nombre de groupes : avec un groupe par observation, elle peut même devenir nulle. Une inertie plus faible ne signifie donc pas, à elle seule, que le choix de \(k\) est meilleur.
+
+La silhouette compare, pour chaque observation, sa proximité avec son propre groupe à sa proximité avec le groupe voisin le plus proche. Elle fournit un autre diagnostic géométrique, mais reste liée à la représentation et à la distance choisies. Aucun score interne ne prouve que les groupes constituent des catégories réelles.
+
+L'évaluation doit croiser plusieurs questions : les partitions changent-elles fortement avec l'initialisation ou le prétraitement ? Les profils sont-ils interprétables ? Les groupes sont-ils stables sur des échantillons différents ? Sont-ils utiles pour une décision ou une analyse définie ? Si une référence externe existe, est-elle suffisamment fiable pour servir de comparaison ?
+
+Une partition peut être mathématiquement correcte au regard de l'objectif et scientifiquement peu intéressante. C'est le piège central du clustering : l'algorithme fournit une organisation, mais la signification de cette organisation reste à établir.
+
+## Ce que l'algorithme permet de conclure
+
+K-means résout un problème d'optimisation défini par une représentation, une distance, un nombre de groupes et une initialisation. Son alternance entre affectation et mise à jour des centroïdes fait décroître l'inertie, mais ne garantit pas l'optimum global. K-means++ améliore le seeding avec une garantie théorique en espérance, pas une promesse de vérité des groupes.
+
+Pour interpréter le résultat, il faut donc séparer trois niveaux : la partition effectivement calculée, la structure que les données soutiennent et l'utilité de cette structure pour une question métier ou scientifique. Le premier est fourni par l'algorithme ; les deux autres demandent des analyses supplémentaires.
+
+## Références
+
+- Jain, A. K. (2010), [« Data clustering: 50 years beyond K-means »](https://doi.org/10.1016/j.patrec.2009.09.011), *Pattern Recognition Letters*, 31(8), 651–666.
+- Arthur, D. & Vassilvitskii, S. (2007), [« k-means++: The advantages of careful seeding »](https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf), SODA 2007, pp. 1027–1035.
+- Lloyd, S. P. (1982), [« Least squares quantization in PCM »](https://doi.org/10.1109/TIT.1982.1056489), *IEEE Transactions on Information Theory*, 28(2), 129–137. Cette référence concerne la quantification scalaire unidimensionnelle ; elle n'est pas utilisée ici comme dérivation du k-means multidimensionnel.
+- scikit-learn, [Clustering — guide utilisateur versionné 1.9](https://scikit-learn.org/1.9/modules/clustering.html), documentation 1.9.1 observée le 9 décembre 2026.
