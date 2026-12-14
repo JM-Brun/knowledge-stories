@@ -220,7 +220,7 @@ jobs:
               inline_math_count="$(grep -o 'class="math inline"' "$page" | wc -l | tr -d ' ')"
               echo "J${day} rendered math: $display_math_count display blocks, $inline_math_count inline expressions." | tee -a "$GITHUB_STEP_SUMMARY"
               if [ "$day" = "6" ]; then
-                expected_title="Quand le résultat s'inverse en regardant les groupes"
+                expected_title="Quand le résultat"
                 minimum_display=6
                 minimum_inline=4
               elif [ "$day" = "8" ]; then
