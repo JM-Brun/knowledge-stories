@@ -16,6 +16,19 @@ export const karatsubaSeries: SeriesRevisionData = {
     { from: ["04"], to: "05", relation: "Conduit à la frontière", description: "La convolution rapide mène aux algorithmes quasi-linéaires et aux questions de modèles, de bornes et de preuves." }
   ],
   dependencyNote: "Le guide général sur les arbres de récursion reste un complément méthodologique hors série. L'étape 05 est facultative : elle suppose davantage de maturité mathématique et doit être relue avec des sources datées.",
+
+  synthesisCheck: {
+    question: "Vous devez choisir une méthode pour trois tâches : (a) multiplier deux entiers découpés en blocs en réduisant le nombre de produits récursifs ; (b) multiplier deux polynômes représentés par leurs coefficients ; (c) calculer la convolution linéaire de deux suites de coefficients. Pour chaque tâche, indiquez la représentation utile, le mécanisme de calcul et une condition de validité. Puis expliquez pourquoi la meilleure borne asymptotique ne suffit pas à désigner l'algorithme le plus rapide sur une machine donnée.",
+    answer: "Pour (a), Karatsuba exploite la représentation positionnelle x = aB + b et y = cB + d. Le produit du terme croisé se déduit de (a+b)(c+d) − ac − bd : on remplace ainsi quatre multiplications récursives par trois, en ajoutant des additions et des recompositions. La récurrence T(n) = 3T(n/2) + O(n), et donc l'exposant log₂3, décrivent le modèle équilibré ; les tailles réelles et les cas de base d'une implémentation peuvent différer. Pour (b), Toom–Cook représente les blocs comme coefficients de polynômes. Si chaque polynôme a au plus k coefficients, leur produit est de degré au plus 2k−2 : 2k−1 évaluations en points distincts déterminent donc le produit, qui est reconstruit par interpolation. Dans les variantes entières, les divisions de l'interpolation doivent être justifiées par les identités et les hypothèses algébriques utilisées ; elles ne sont pas une licence de diviser arbitrairement dans tout anneau. Pour (c), la convolution linéaire des coefficients peut être calculée par transformée, produits terme à terme et transformée inverse. La longueur de transformée doit être au moins m+n−1 pour éviter le repliement circulaire ; choisir cette longueur ne résout pas à lui seul les erreurs d'arrondi d'une FFT complexe. Une NTT peut donner un calcul exact sous des conditions appropriées sur le module, les racines de l'unité et les bornes de reconstruction. Enfin, une borne asymptotique compare des familles de tailles dans un modèle donné. Le temps pratique dépend aussi des constantes, des coûts auxiliaires, de la mémoire, des tailles d'entrée, des seuils de bascule et de l'implémentation.",
+    diagnostic: [
+      "Compter les produits récursifs de Karatsuba comme si les additions et recompositions étaient gratuites.",
+      "Confondre le nombre d'évaluations de Toom–Cook avec le nombre de coefficients du produit, ou oublier que le degré maximal vaut 2k−2.",
+      "Supposer que les divisions de l'interpolation sont automatiquement valides dans toute structure algébrique.",
+      "Confondre convolution linéaire et convolution circulaire, ou croire que le zéro-padding garantit l'exactitude numérique.",
+      "Assimiler FFT complexe, NTT et calcul entier exact sans énoncer leurs hypothèses.",
+      "Déduire une performance pratique d'un exposant asymptotique sans préciser tailles, modèle et constantes."
+    ]
+  },
   relatedResources: [
     { title: "Audit éditorial article par article — Karatsuba et paradoxe des jumeaux", role: "Audit du contenu, de la progression, des points de vigilance et des décisions éditoriales ; addendum de réconciliation du 2 décembre 2026.", url: "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/audits/article-by-article-karatsuba-twins-2026-11-25.md" }
   ],
