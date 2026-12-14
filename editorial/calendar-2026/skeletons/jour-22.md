@@ -27,7 +27,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 - [ ] Validation globale du concept et des fiches sources ; les localisateurs du futur article devront être contrôlés contre les affirmations effectivement rédigées.
 - [x] Exemple 1D, affectations, centroïdes et inertie spécifiés et vérifiés algébriquement.
 - [x] Angle distinctif et contribution pédagogique formulés ; la distinction partition calculée / groupes naturels est explicite.
-- [x] Premier brouillon rendu en aperçu Quarto isolé dans [Knowledge Stories PR #612](https://github.com/JM-Brun/knowledge-stories/pull/612). Le contrôle automatisé confirme 7 blocs mathématiques, 8 expressions intégrées, un titre principal, aucune ancre dupliquée et aucune image sans texte alternatif. La revue claim par claim, les liens, l'accessibilité approfondie et la revue visuelle restent à effectuer.
+- [x] Premier brouillon rendu en aperçu Quarto isolé dans [Knowledge Stories PR #612](https://github.com/JM-Brun/knowledge-stories/pull/612) ; le build Quarto et les contrôles qualité CI ont réussi, le déploiement a été ignoré. Le contrôle automatisé confirme 7 blocs mathématiques, 8 expressions intégrées, un titre principal, aucune ancre dupliquée et aucune image sans texte alternatif. La revue claim par claim, les liens, l'accessibilité approfondie et la revue visuelle restent à effectuer.
 
 ---
 
