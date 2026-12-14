@@ -151,14 +151,14 @@ Le dépôt principal a avancé avec la fusion de la PR #616 pendant cette passe.
 
 Les deux nouveaux concepts de Wiki Knowledge utilisent désormais uniquement des tags présents dans `wiki/TAGS.yml` (`mathematiques`, `informatique`, `complexite`). Les notions plus spécifiques restent dans `topics`, conformément à la distinction du vocabulaire contrôlé. Le contrôle automatisé `wk-lint` n'a pas été exécuté ; cette vérification est une inspection des listes de tags, pas un résultat de test.
 
-La fusion reste à coordonner : Wiki Knowledge #662 d'abord, puis Knowledge Stories #618. La PR #614 documente l'audit ; #622 dépend de #662. Aucune n'est fusionnée à ce stade.
+La fusion reste à coordonner : Wiki Knowledge #662 d'abord, puis Knowledge Stories #622. La PR #614 documente l'audit ; #622 dépend de #662. Aucune n'est fusionnée à ce stade.
 
 
 ### Réduction du nombre de PR — 14 décembre 2026, 17:03 UTC
 
 Pour éviter de laisser trois PR de métadonnées presque indépendantes ouvertes dans le même dépôt, les changements de #610 (question directrice), #615 (concepts des sept articles jumeaux) et #618 (concepts des trois articles Karatsuba) ont été regroupés dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622).
 
-La comparaison Git confirme 11 fichiers modifiés, sans retard sur `main`. Les trois anciennes PR doivent être fermées comme supersédées après vérification de #622. La dépendance envers Wiki Knowledge #662 est conservée explicitement : les nouveaux IDs Toom–Cook et convolution/FFT ne sont pas encore dans la branche principale.
+La comparaison Git confirme 11 fichiers modifiés, sans retard sur `main`. Les trois anciennes PR #610, #615 et #618 sont fermées comme supersédées après transfert de leurs changements dans #622. La dépendance envers Wiki Knowledge #662 est conservée explicitement : les nouveaux IDs Toom–Cook et convolution/FFT ne sont pas encore dans la branche principale.
 
 
 ## 8. Traçabilité des objectifs d'apprentissage vers les sections
