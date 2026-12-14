@@ -103,7 +103,7 @@ $$
 
 La MAE est plus faible, mais cela ne signifie pas que la méthode est devenue meilleure. Les deux calculs ne simulent pas le même usage. Dans le premier, les quatre prévisions sont émises depuis une origine fixe. Dans le second, une nouvelle observation réelle est disponible avant chaque prévision suivante.
 
-La différence vient de l'information utilisée, pas d'une amélioration du modèle. Comparer les deux scores sans décrire cette différence conduirait à une conclusion trompeuse.
+La différence vient de l'information utilisée, pas d'une amélioration du modèle. Les deux MAE ne constituent pas une comparaison à horizon constant : la première agrège les horizons 1 à 4 depuis une origine, la seconde quatre prévisions successives à un pas. Comparer les deux scores sans décrire cette différence conduirait à une conclusion trompeuse.
 
 ## La validation chronologique est un protocole, pas une recette
 
