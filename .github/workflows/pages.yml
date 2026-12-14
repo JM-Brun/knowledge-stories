@@ -172,7 +172,27 @@ jobs:
               lang: fr
           YAML
             (cd "$preview_dir" && quarto render)
-            test -f "$preview_dir/site/day-${day}-editorial-preview.html"
+            page="$preview_dir/site/day-${day}-editorial-preview.html"
+            test -f "$page"
+            if [ "$day" = "20" ]; then
+              display_math_count="$(grep -o 'class="math display"' "$page" | wc -l | tr -d ' ')"
+              inline_math_count="$(grep -o 'class="math inline"' "$page" | wc -l | tr -d ' ')"
+              echo "J20 rendered math: $display_math_count display blocks, $inline_math_count inline expressions." | tee -a "$GITHUB_STEP_SUMMARY"
+              if [ "$display_math_count" -lt 5 ] || [ "$inline_math_count" -lt 13 ]; then
+                echo "ERROR: J20 math did not render; expected at least 5 display blocks and 13 inline expressions." | tee -a "$GITHUB_STEP_SUMMARY"
+                exit 1
+              fi
+              for marker in 'L_{10}' 'I_{AB}' '2^k'; do
+                if ! grep -Fq "$marker" "$page"; then
+                  echo "ERROR: J20 preview is missing expected math marker '$marker'." | tee -a "$GITHUB_STEP_SUMMARY"
+                  exit 1
+                fi
+              done
+              if ! grep -Fq 'tex-chtml-full.js' "$page"; then
+                echo "ERROR: J20 preview does not load the configured MathJax renderer." | tee -a "$GITHUB_STEP_SUMMARY"
+                exit 1
+              fi
+            fi
             echo "J${day} rendered as an isolated draft preview outside the publication tree." | tee -a "$GITHUB_STEP_SUMMARY"
           done
       - name: Upload J20 editorial preview
