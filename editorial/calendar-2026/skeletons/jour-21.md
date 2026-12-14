@@ -23,7 +23,9 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 ## État
 
 - [x] Références méthodologiques principales identifiées ; le concept PCA et ses trois fiches sources sont intégrés dans Wiki Knowledge main par PR #624 ; ils restent draft.
-- [x] Présence du concept canonique et de ses trois fiches sources vérifiée sur `main` après Wiki Knowledge #624 ; [ ] validation documentaire claim par claim et localisateurs encore incomplets (audit consigné dans l’issue #175). Le concept et les sources restent draft. Ne pas réutiliser le concept covariance existant comme concept pivot.
+- [x] Présence du concept canonique et de ses trois fiches sources vérifiée sur `main` après Wiki Knowledge #624 ; ne pas réutiliser le concept covariance existant comme concept pivot.
+- [x] Matrice affirmation → source → localisateur créée dans Wiki Knowledge par [PR #635](https://github.com/JM-Brun/wiki-knowledge/pull/635), fusionnée le 14 décembre ; elle couvre les claims mathématiques de base et les détails d'implémentation scikit-learn 1.9.1.
+- [ ] Validation globale du concept et des fiches sources ; les localisateurs du futur article devront être contrôlés contre les affirmations effectivement rédigées.
 - [x] Exemple numérique de projection spécifié et calculs vérifiés algébriquement.
 - [ ] Angle distinctif et contribution pédagogique validés.
 - [ ] Article rédigé, durée mesurée, liens et accessibilité vérifiés.
@@ -170,14 +172,16 @@ Le dossier reste un squelette, l'article n'est pas rédigé et le manifeste deme
 
 ## Audit documentaire — 14 décembre 2026
 
-La présence du concept et des trois fiches sources dans Wiki Knowledge `main` est confirmée. La relecture des fiches canoniques et notes brutes montre toutefois que les références sont encore des synthèses bibliographiques, sans localisateurs précis reliés aux claims de cet article. Le statut reste donc `draft`.
+La matrice canonique de traçabilité [J21 — audit des affirmations et des localisateurs](https://github.com/JM-Brun/wiki-knowledge/blob/main/docs/research/j21-claim-source-audit-2026-12-14.md) a été créée et fusionnée dans Wiki Knowledge par [PR #635](https://github.com/JM-Brun/wiki-knowledge/pull/635). Elle localise les affirmations mathématiques centrales dans Jolliffe & Cadima (2016), précise les conventions covariance/SVD, l'approximation de rang réduit, la variance expliquée et le vocabulaire scores/loadings. Elle réserve Abdi & Williams (2010) à un rôle complémentaire et épingle la documentation scikit-learn sur l'URL versionnée 1.9 (page 1.9.1).
+
+Le concept et les trois sources restent `draft` : la matrice ne vaut pas validation globale. L'exemple construit reste correct ; il illustre la variance empirique conservée, pas la conservation de toute information ni une utilité prédictive.
 
 Points à fermer avant rédaction :
-- fixer explicitement la convention de covariance (matrice centrée, diviseur `n−1`) et la relation entre valeurs propres et valeurs singulières sous cette convention ;
-- choisir une définition non ambiguë de « loadings » : coefficients des directions ou corrélations variable-composante ; distinguer ces objets des scores ;
-- borner Eckart–Young–Mirsky à l'approximation de rang au plus `k`, de la matrice centrée, pour la norme de Frobenius ;
-- ajouter sections/pages précises de Jolliffe & Cadima (2016) et Abdi & Williams (2010) pour les affirmations effectivement reprises ;
-- réserver scikit-learn aux détails d'implémentation et figer la version consultée.
+- valider globalement le concept et les fiches sources ;
+- conserver la convention de covariance (matrice centrée, diviseur `n−1`) et la relation entre valeurs propres et valeurs singulières ;
+- annoncer explicitement la convention retenue pour « loadings », et distinguer directions et scores ;
+- borner Eckart–Young–Mirsky à l'approximation de rang au plus `q` de la matrice centrée, pour la norme de Frobenius ;
+- conserver scikit-learn comme source d'implémentation versionnée, non comme fondement mathématique.
 
 L'exemple construit reste correct. Il illustre la variance empirique conservée, pas la conservation de toute information ni une utilité prédictive. Aucun article n'est rédigé ; le manifeste reste `outline`.
 
