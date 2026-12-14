@@ -1,0 +1,176 @@
+---
+title: "Peut-on simplifier des données sans perdre leur structure ?"
+draft: true
+subtitle: "Jour 21 · Projeter des données sur les directions qui portent le plus de variance"
+description: "Comprendre l'ACP par la covariance, les vecteurs propres, les scores et la variance expliquée, puis examiner ce que cette réduction conserve réellement."
+---
+
+> **Environ 10 à 12 minutes** — Un tableau comporte des dizaines de variables corrélées. Peut-on le représenter dans moins de dimensions sans confondre simplification et conservation de toute l'information ?
+>
+> **Prérequis** — Savoir lire un tableau de données, calculer une moyenne et comprendre ce qu'est une variance. Les matrices et les vecteurs propres sont introduits progressivement.
+>
+> **À la fin** — Vous saurez expliquer ce que maximise l'ACP, interpréter une projection et distinguer variance conservée et utilité pour une tâche.
+
+## Un tableau trop grand pour être regardé
+
+Imaginons un jeu de données décrivant quatre caractéristiques de bâtiments : surface, consommation, nombre d'occupants, et coût énergétique. Plusieurs variables évoluent ensemble. Une partie de ce que raconte le tableau est donc redondante : connaître une variable donne déjà une indication sur une autre.
+
+On pourrait supprimer des colonnes. Mais lesquelles ? Et si la structure utile ne correspond à aucune variable prise isolément ?
+
+L'analyse en composantes principales (ACP, ou PCA en anglais) propose une autre opération : au lieu de choisir quelques variables d'origine, elle construit de nouvelles variables comme des combinaisons linéaires des variables initiales. L'objectif est de trouver des directions qui portent une grande part de la variance observée.
+
+Cette formulation contient déjà une réserve importante : l'ACP cherche à préserver la variance selon un critère mathématique donné. Elle ne promet pas de conserver toute l'information, ni ce qui sera utile pour prédire une cible.
+
+## Changer de repère plutôt que supprimer des colonnes
+
+Représentons chaque observation par un point dans un espace à deux dimensions. Les deux coordonnées sont les valeurs de deux variables. Si les variables sont corrélées, le nuage de points peut être étiré selon une diagonale plutôt que réparti uniformément dans le plan.
+
+<figure>
+  <img src="../figures/jour-21-pca-directions.svg" alt="Nuage de quatre points centré, étiré le long d'une diagonale. Le premier axe principal suit cette diagonale ; le second lui est perpendiculaire." />
+  <figcaption>Schéma conceptuel : l'ACP cherche un nouveau repère dont le premier axe suit la direction de variance maximale.</figcaption>
+</figure>
+
+L'idée est de tourner le repère. Le premier axe suit la direction dans laquelle les observations sont le plus dispersées. Le deuxième, perpendiculaire au premier, capture la plus grande part possible de la variance restante. En dimension supérieure, le principe se poursuit avec des axes orthogonaux successifs.
+
+Il ne s'agit pas de sélectionner la variable qui varie le plus. Un axe principal peut combiner plusieurs variables : il correspond à une direction dans l'espace des données.
+
+## Pourquoi la covariance détermine les axes
+
+Notons (X) la matrice des données après centrage : chaque colonne a été diminuée de sa moyenne. Les lignes représentent les observations et les colonnes les variables. Avec (n) observations, la matrice de covariance d'échantillon est :
+
+[
+S = rac{1}{n-1}X^	op X.
+]
+
+Pour une direction unitaire (v), la projection des observations sur cette direction est le vecteur (Xv). Sa variance vaut :
+
+[
+operatorname{Var}(Xv)=v^	op S v.
+]
+
+Chercher le premier axe principal revient donc à résoudre :
+
+[
+max_{|v|_2=1} v^	op S v.
+]
+
+La contrainte (|v|_2=1) est essentielle : sans elle, il suffirait d'allonger indéfiniment le vecteur pour augmenter la quantité maximisée. Avec cette contrainte, le problème conduit à l'équation aux valeurs propres :
+
+[
+Sv=lambda v.
+]
+
+La direction qui maximise la variance est un vecteur propre associé à la plus grande valeur propre. Les axes suivants sont les vecteurs propres orthogonaux associés aux valeurs propres suivantes, rangées par ordre décroissant.
+
+La valeur propre (lambda_j) mesure la variance portée par la composante (j), pour la covariance considérée. Le vecteur propre décrit une direction ; il ne donne pas encore les coordonnées des observations sur cette direction.
+
+## Un exemple calculable : passer de deux dimensions à une
+
+Considérons quatre observations construites, déjà centrées :
+
+[
+(-2,-1),quad(-1,-2),quad(1,2),quad(2,1).
+]
+
+Ce petit jeu de données n'est pas une mesure empirique. Il sert à rendre les opérations vérifiables.
+
+Avec le diviseur (n-1=3), la matrice de covariance est :
+
+[
+S=egin{pmatrix}
+10/3 & 8/3\
+8/3 & 10/3
+end{pmatrix}.
+]
+
+Ses deux valeurs propres sont (6) et (2/3). Les directions unitaires associées peuvent être choisies comme :
+
+[
+v_1=rac{1}{sqrt 2}egin{pmatrix}1\1end{pmatrix},
+qquad
+v_2=rac{1}{sqrt 2}egin{pmatrix}1\-1end{pmatrix}.
+]
+
+Le signe d'un vecteur propre est arbitraire : (v) et (-v) décrivent le même axe.
+
+La variance totale est la somme des valeurs propres :
+
+[
+6+rac23=rac{20}{3}.
+]
+
+La première composante en porte donc la proportion :
+
+[
+rac{6}{6+2/3}=0{,}9.
+]
+
+Dans cet exemple, projeter les données sur le seul premier axe conserve **90 % de la variance empirique**. On a remplacé deux coordonnées par une seule, en acceptant de perdre la variation portée par le second axe.
+
+### Les coordonnées projetées : les scores
+
+Pour chaque observation, sa coordonnée sur le premier axe est son produit scalaire avec (v_1). Ces coordonnées sont appelées *scores* :
+
+[
+Xv_1=
+left(
+-rac{3}{sqrt2},
+-rac{3}{sqrt2},
+rac{3}{sqrt2},
+rac{3}{sqrt2}
+ight)^	op.
+]
+
+Les scores situent les observations dans le nouvel espace réduit. Les directions, elles, sont les vecteurs propres qui définissent les axes. Ces deux objets ne doivent pas être confondus.
+
+Le terme *loadings* est parfois employé pour désigner les coefficients des directions, parfois pour des quantités normalisées comme les corrélations entre variables et composantes. Les conventions varient : il faut annoncer celle que l'on utilise. Ici, nous parlerons simplement de **coefficients des vecteurs propres** pour les directions, et de **scores** pour les coordonnées projetées.
+
+### Ce que la projection laisse de côté
+
+Projeter sur (v_1) revient à reconstruire chaque observation sur la droite portée par cet axe. Les quatre points reconstruits sont :
+
+[
+(-1{,}5,-1{,}5),quad(-1{,}5,-1{,}5),
+(1{,}5,1{,}5),quad(1{,}5,1{,}5).
+]
+
+La somme des carrés des distances entre les points initiaux et leurs reconstructions vaut (2). La somme initiale des carrés des normes des quatre points vaut (20). L'erreur quadratique de reconstruction représente donc ici 10 % de cette quantité, ce qui correspond à la part de variance non conservée.
+
+Cette propriété n'est pas un hasard de l'exemple : parmi les approximations de rang un, la projection sur le premier axe principal minimise l'erreur quadratique de reconstruction de la matrice centrée. Mais « meilleure » signifie ici meilleure selon ce critère précis, pas meilleure pour toute question scientifique.
+
+## Covariance ou corrélation : une décision qui change le résultat
+
+La covariance dépend des unités. Si une variable est exprimée en euros et une autre en milliers d'euros, leurs échelles numériques peuvent peser très différemment dans l'analyse. L'ACP sur covariance conserve ces échelles ; l'ACP sur corrélation revient à standardiser les variables avant de calculer les axes.
+
+Cette standardisation n'est pas une opération neutre. Elle peut modifier les directions principales et donc les composantes obtenues. Il n'existe pas de règle universelle imposant de standardiser : le choix dépend du sens des unités et de la question posée. Si les échelles sont comparables et portent une signification, conserver la covariance peut être pertinent. Si elles sont très différentes et que l'on souhaite leur donner un poids comparable, l'ACP sur corrélation peut être préférable.
+
+Dans scikit-learn, `PCA` centre les variables mais ne les standardise pas automatiquement. Cette distinction doit être vérifiée dans le pipeline : appeler une ACP ne signifie pas que les variables ont été mises à la même échelle.
+
+## Ce que l'ACP conserve — et ce qu'elle ne garantit pas
+
+La proportion de variance expliquée répond à une question définie : quelle part de la variance totale, selon la covariance choisie, est portée par les axes retenus ? Elle ne répond pas directement à ces autres questions :
+
+- Les composantes conservent-elles les informations utiles pour une décision métier ?
+- Les variables réduites permettent-elles de mieux prédire une cible ?
+- Les axes obtenus correspondent-ils à des phénomènes réels et interprétables ?
+- Les directions de faible variance sont-elles négligeables ?
+
+Une direction de faible variance peut porter un signal important pour une cible. À l'inverse, une direction de forte variance peut refléter une échelle, un facteur parasite ou quelques observations extrêmes. L'ACP est une méthode descriptive non supervisée : elle ne connaît pas la cible d'une tâche prédictive.
+
+Le nombre de composantes à conserver ne découle donc pas d'un seuil universel de 70 %, 90 % ou 95 %. Il dépend du compromis entre réduction, reconstruction, interprétabilité et objectif d'analyse. L'ACP classique est en outre linéaire et sensible aux valeurs aberrantes ; ses axes dépendent de l'échantillon utilisé.
+
+Enfin, dans un pipeline de prédiction, le centrage, la standardisation éventuelle et l'ACP doivent être ajustés sur les seules données d'entraînement. Les paramètres appris sont ensuite appliqués aux données de validation ou de test sans être réestimés sur celles-ci. Sinon, l'évaluation peut bénéficier d'informations provenant des données réservées.
+
+## Une simplification, pas une vérité miniature
+
+L'ACP transforme un tableau de variables en un nouveau système de coordonnées. Elle peut rendre visible une structure de covariance, faciliter une visualisation ou réduire le coût de certaines opérations. Son mécanisme repose sur un problème d'optimisation : maximiser successivement la variance sous des contraintes d'orthogonalité.
+
+La réduction est optimale pour des critères mathématiques précis, notamment la variance projetée et l'erreur quadratique de reconstruction. Mais elle n'est pas une compression universelle de l'information : ce qui est peu variable peut être essentiel, et ce qui varie beaucoup peut être secondaire.
+
+Avant de retenir quelques composantes, il faut donc poser la question qui donne son sens à l'analyse : **quelle structure cherche-t-on à conserver, et selon quel critère ?**
+
+## Références
+
+- Jolliffe, I. T. & Cadima, J. (2016), [« Principal component analysis: a review and recent developments »](https://doi.org/10.1098/rsta.2015.0202), *Philosophical Transactions of the Royal Society A*, 374(2065), 20150202. Référence principale pour la formulation variationnelle, les valeurs propres, la SVD, la variance expliquée et covariance vs corrélation.
+- Abdi, H. & Williams, L. J. (2010), [« Principal component analysis »](https://doi.org/10.1002/wics.101), *WIREs Computational Statistics*, 2(4), 433–459. Référence complémentaire pour l'interprétation des scores et des coefficients.
+- scikit-learn, [PCA — API versionnée 1.9](https://scikit-learn.org/1.9/modules/generated/sklearn.decomposition.PCA.html), documentation 1.9.1 observée le 9 décembre 2026. Référence d'implémentation, notamment pour le centrage, les solveurs et le blanchiment.
