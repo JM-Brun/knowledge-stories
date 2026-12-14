@@ -94,7 +94,7 @@
 
 **Frontière de suivi — sans doublon :** #145 reste propriétaire des seuls contrôles transversaux de l'interface publiée (FR/EN, desktop/mobile, 24 destinations, clavier/focus/lecteur d'écran et preuves de revue). Les issues #154–#179 portent les validations propres aux journées. Les PR et issues Wiki Knowledge portent les sources, concepts, claims, localisateurs et contrôles du registre. Ne pas recopier leurs checklists dans cette feuille de route.
 
-**Décision éditoriale encore requise :** les dates initiales des journées sont dépassées. Il faut décider explicitement si le calendrier est publié en différé, replanifié ou conservé comme édition datée. Ne pas modifier les dates ni promouvoir les statuts silencieusement.
+**Décision éditoriale — publication différée :** le calendrier est conçu comme une édition de l'Avent, et non comme une série soumise à une échéance annuelle stricte. La publication peut intervenir après le mois de décembre, y compris l'année suivante ; les journées seront alors proposées comme une édition de l'Avent consultable dans son ensemble. Les dates du manifeste conservent leur fonction éditoriale (jour et ordre dans le parcours), sans constituer des dates limites. Ne pas les décaler pour simuler un rattrapage. La publication reste conditionnée par la qualité scientifique, documentaire, pédagogique et technique ; les statuts du manifeste ne changent qu'après validation effective.
 
 Ordre de traitement issu des audits existants :
 
@@ -105,7 +105,7 @@ Ordre de traitement issu des audits existants :
 5. **J08 et J10 :** renforcer les localisateurs, rédiger, puis valider les limites des démonstrations et le rendu.
 6. **J11–J24 :** qualifier chaque squelette au moment de l'engager ; ne pas lancer les 14 articles en parallèle.
 
-**Décision de calendrier nécessaire :** les dates initiales des journées étant dépassées, choisir explicitement entre publication différée, révision du calendrier ou maintien comme archive datée. Ne pas modifier silencieusement les dates ni présenter les squelettes comme contenus publiés.
+**Règle de publication :** appliquer la décision éditoriale ci-dessus. Il n'y a pas de tâche de replanification des dates : conserver les dates et l'ordre du manifeste, poursuivre les validations dans l'ordre de priorité et publier l'édition de l'Avent lorsqu'elle satisfait les critères de qualité. Un report de publication n'autorise ni à promouvoir un squelette au statut `published`, ni à présenter un brouillon comme validé.
 
 **Terminé quand :** chaque journée a un état manifeste fidèle au contenu réellement publié, les journées retenues sont validées sur le fond et le rendu, et les reports/abandons sont explicites. #145 porte la validation transversale FR/EN et du manifeste ; les issues individuelles portent les articles.
 
