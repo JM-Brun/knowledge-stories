@@ -135,9 +135,9 @@ Respecter l'ordre des dates ne suffit pas à prévenir toutes les fuites.
 
 Supposons que l'on utilise la température prévue pour demain comme variable explicative. Cette prévision météorologique peut être disponible aujourd'hui. En revanche, la température réellement mesurée demain ne l'est pas. Utiliser cette dernière dans l'évaluation reviendrait à donner au modèle une information qu'il ne possédera pas en production.
 
-Le même problème peut apparaître avec des variables retardées — c'est-à-dire des valeurs passées réutilisées comme variables explicatives — ou des agrégats calculés sur toute la série. Une moyenne centrée, par exemple, utilise par construction des observations situées après la date à laquelle la variable est censée être disponible. Les fuites introduites par les transformations apprises sur les données (normalisation, imputation ou sélection de variables) relèvent d'un audit plus large du pipeline ; elles ne se réduisent pas au choix du découpage.
+Le même raisonnement vaut pour toute variable construite à partir d'observations : il faut vérifier que ses données sources étaient effectivement disponibles à l'origine. Une moyenne calculée en utilisant des observations postérieures à cette date ne peut pas être connue au moment de prévoir. Un découpage chronologique ne suffit donc pas, à lui seul, à établir que toutes les variables respectent cette contrainte.
 
-À chaque origine, il faut donc vérifier la date de disponibilité réelle de chaque variable et ajuster les transformations apprises uniquement sur les données d'entraînement correspondantes. Le découpage temporel et la prévention des fuites sont liés, mais ne se confondent pas : le premier organise l'évaluation ; la seconde vérifie que chaque information aurait réellement été accessible.
+L'article se limite ici à cette règle de disponibilité. L'audit détaillé des transformations de prétraitement et de la construction des variables relève d'une analyse plus large des fuites de données ; les références mobilisées pour J23 ne suffisent pas à en documenter toutes les modalités. Le découpage temporel et la prévention des fuites sont liés, mais ne se confondent pas : le premier organise l'évaluation ; la seconde vérifie que chaque information aurait réellement été accessible.
 
 ## Un outil ne choisit pas le protocole à votre place
 
