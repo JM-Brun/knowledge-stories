@@ -96,7 +96,7 @@ Points de vigilance :
 - Les jumeaux distinguent correctement ordre de lecture et dépendances : préparation facultative, parcours essentiel, complément, extension.
 - Karatsuba progresse du mécanisme à l'analyse, puis à Toom–Cook, FFT et frontière théorique.
 - Les relations `relatedArticles` sont des liens éditoriaux, pas toujours des prérequis. Ne pas les interpréter automatiquement comme un graphe de dépendance.
-- La projection `src/data/series.ts` duplique titre/question des modèles de série. La divergence de question détectée a été corrigée dans la PR #610. À terme, dériver les cartes de la source de vérité plutôt que multiplier les comparaisons de copies.
+- La projection `src/data/series.ts` duplique titre/question des modèles de série. La divergence de question détectée a été corrigée dans la PR #622. À terme, dériver les cartes de la source de vérité plutôt que multiplier les comparaisons de copies.
 
 ### 4.4 Autonomie et statut public
 
@@ -105,7 +105,7 @@ Les douze articles ont `status: review`. Les routes Atelier et les liens vers Wi
 ## 5. Décisions recommandées
 
 1. **Ne pas dupliquer le registre canonique.** Faire de Wiki Knowledge la source de vérité pour concepts, sources et claims ; Knowledge Stories ne conserve que les identifiants et les relations éditoriales nécessaires à l'affichage.
-2. **Résoudre la lacune concepts avant d'ajouter un validateur.** Le schéma Astro/Zod autorise déjà `concepts` et contrôle le format slugifié ainsi que l'unicité. Les deux fiches manquantes prioritaires Toom–Cook et convolution/FFT sont proposées dans Wiki Knowledge #662 ; les liens des articles sont proposés dans Knowledge Stories #618. Les autres notions (modèles de calcul, détails de NTT et formalisation) ne doivent être ajoutées que si les articles les enseignent réellement et si des sources adéquates sont enregistrées.
+2. **Résoudre la lacune concepts avant d'ajouter un validateur.** Le schéma Astro/Zod autorise déjà `concepts` et contrôle le format slugifié ainsi que l'unicité. Les deux fiches manquantes prioritaires Toom–Cook et convolution/FFT sont proposées dans Wiki Knowledge #662 ; les liens des articles sont proposés dans Knowledge Stories #622. Les autres notions (modèles de calcul, détails de NTT et formalisation) ne doivent être ajoutées que si les articles les enseignent réellement et si des sources adéquates sont enregistrées.
 3. **Construire une table de couverture objectif → section → vérification.** Elle doit distinguer compréhension, calcul, démonstration, interprétation et navigation.
 4. **Auditer les claims sensibles par renvoi au registre canonique.** Priorité aux hypothèses du théorème de maximalité du temps propre, au demi-tour/simultanéité, aux facteurs Doppler, à l'exactitude FFT/NTT et au statut des résultats sub- n log n.
 5. **Ne pas lancer une CI par série.** Ajouter les contrôles au mécanisme de validation éditoriale existant, après définition du contrat ; tests locaux ou scripts réutilisables avant toute automatisation coûteuse.
@@ -135,9 +135,9 @@ Depuis l'inventaire initial, le chantier de traçabilité a progressé :
 - [Wiki Knowledge #662](https://github.com/JM-Brun/wiki-knowledge/pull/662) propose deux fiches canoniques en brouillon : évaluation-interpolation / Toom–Cook et convolution / TFD / FFT / NTT. Le registre, la taxonomie et les index mathématiques sont mis à jour dans la même PR.
 - [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622) renseigne les identifiants canoniques des trois articles Karatsuba dont le champ `concepts` était vide.
 - Les sept articles jumeaux sont déjà concernés par [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622).
-- Les deux PR #662 et #618 sont ouvertes et fusionnables à cette vérification ; elles restent en brouillon. La PR #615 reste également une proposition de métadonnées.
+- Les PR #662 et #622 sont ouvertes et fusionnables à cette vérification ; elles restent en brouillon.
 
-Les trois familles d'articles ont donc maintenant une proposition de couverture article → concepts. La couverture ne devient effective sur la branche principale qu'après fusion coordonnée des PR, dans l'ordre Wiki Knowledge #662 puis Knowledge Stories #618. Les concepts restent en draft ; le statut des articles reste review.
+Les trois familles d'articles ont donc maintenant une proposition de couverture article → concepts. La couverture ne devient effective sur la branche principale qu'après fusion coordonnée des PR, dans l'ordre Wiki Knowledge #662 puis Knowledge Stories #622. Les concepts restent en draft ; le statut des articles reste review.
 
 ### Contrôles de cohérence ciblés
 
