@@ -415,8 +415,8 @@
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-20.md",
       "summary": {
-        "fr": "Concept de conception expérimentale et cinq fiches sources proposés dans Wiki Knowledge PR #614, fusionnée uniquement dans une branche intermédiaire et non intégrée à main ; le dossier documentaire et la validation du registre restent ouverts.",
-        "en": "Experimental-design concept and five source records proposed in Wiki Knowledge PR #614, merged only into an intermediate branch and not integrated into main; documentary review and registry validation remain open."
+        "fr": "Concept experimental-design-and-effect-attribution et cinq sources canoniques intégrés dans Wiki Knowledge main via PR #611 ; les sources sont reviewed. Les anciens identifiants de PR #614/#615 ne doivent pas être réintroduits. Le brouillon J20 reste non validé : rendu, accessibilité, durée et décision humaine à terminer.",
+        "en": "The experimental-design-and-effect-attribution concept and five canonical sources are integrated into Wiki Knowledge main via PR #611; the sources are reviewed. Do not reintroduce the legacy identifiers from PRs #614/#615. The J20 draft remains unvalidated: rendered-page, accessibility, reading-time, and human reviews are pending."
       }
     },
     {
@@ -460,8 +460,8 @@
       },
       "destination": "https://github.com/JM-Brun/knowledge-stories/blob/main/editorial/calendar-2026/skeletons/jour-23.md",
       "summary": {
-        "fr": "Dossier réconcilié avec l'audit des affirmations et localisateurs ; PR Knowledge Stories #569 et #572 fusionnées. Le concept et les quatre sources sont dans Wiki Knowledge main via #617, mais restent draft ; les audits complémentaires #625–#627 sont ouverts. Aucun article rédigé.",
-        "en": "Editorial dossier aligned with the claim-and-locator audit; Knowledge Stories PRs #569 and #572 merged. The concept and four sources are in Wiki Knowledge main via #617 but remain draft; follow-up audits #625–#627 are open. No article has been drafted."
+        "fr": "Dossier réconcilié avec l'audit des affirmations et localisateurs ; PR Knowledge Stories #569 et #572 fusionnées. Le concept et les quatre sources sont dans Wiki Knowledge main via #617, mais restent draft. Les audits complémentaires #625–#627 sont fusionnés ; leurs contrôles Actions ont échoué et restent à diagnostiquer. Aucun article rédigé.",
+        "en": "Editorial dossier aligned with the claim-and-locator audit; Knowledge Stories PRs #569 and #572 merged. The concept and four sources are in Wiki Knowledge main via #617 but remain draft. Follow-up audits #625–#627 are merged; their GitHub Actions checks failed and still need diagnosis. No article has been drafted."
       }
     },
     {
