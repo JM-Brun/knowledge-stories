@@ -144,3 +144,11 @@ Les trois familles d'articles ont donc maintenant une proposition de couverture 
 Le test existant `tests/test_taxonomy_navigation.py` exige que chaque ID de concept affecté à un index taxonomique apparaisse explicitement dans cet index sous forme ``id``. Les deux IDs ajoutés sont maintenant visibles dans `wiki/concepts/mathematiques/index.md`. Les tests `wk-semantic check-corpus`, `wk-sync --registry-only`, `wk-lint` et le build complet n'ont pas été exécutés dans cette session ; la CI n'a pas été déclenchée.
 
 La PR #662 a été corrigée après inspection pour préserver les commandes LaTeX et les retours à la ligne Markdown, intégrer les liens dans les sections de navigation existantes (sans créer de doublons) et limiter la provenance de la fiche Toom à la source primaire Toom (1963).
+
+### Synchronisation des branches et vocabulaire contrôlé — 14 décembre 2026, 16:54 UTC
+
+Le dépôt principal a avancé avec la fusion de la PR #616 pendant cette passe. Les branches des PR #610 et #615 avaient donc divergé d'un commit. J'ai intégré le commit courant de `main` dans chacune sans écraser leurs changements ; les comparaisons indiquent maintenant `ahead` avec `behind: 0`. Les cinq PR de suivi (#610, #614, #615, #618 et Wiki Knowledge #662) sont ouvertes, en brouillon et signalées fusionnables à la dernière lecture.
+
+Les deux nouveaux concepts de Wiki Knowledge utilisent désormais uniquement des tags présents dans `wiki/TAGS.yml` (`mathematiques`, `informatique`, `complexite`). Les notions plus spécifiques restent dans `topics`, conformément à la distinction du vocabulaire contrôlé. Le contrôle automatisé `wk-lint` n'a pas été exécuté ; cette vérification est une inspection des listes de tags, pas un résultat de test.
+
+La fusion reste à coordonner : Wiki Knowledge #662 d'abord, puis Knowledge Stories #618. Les PR #610, #614 et #615 sont indépendantes de cette dépendance, mais aucune n'est fusionnée à ce stade.
