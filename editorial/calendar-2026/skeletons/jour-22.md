@@ -181,3 +181,16 @@ Avant rédaction :
 - pour k-means++, distinguer la garantie en espérance sur le potentiel de l'initialisation d'une garantie d'optimalité globale de chaque exécution.
 
 Le calcul didactique de l'itération reste correct ; il ne valide ni le choix de `k`, ni l'existence de groupes naturels. Aucun article n'est rédigé ; le manifeste reste `outline`.
+
+
+### Localisateurs désormais vérifiés
+
+La référence de Jain (2010) suffit à soutenir directement le K-means multidimensionnel ; l'ajout d'une nouvelle source vectorielle n'est donc pas nécessaire pour le noyau de J22 :
+- §2, pp. 652–653 : cadrage du clustering, rôle de la représentation et de la similarité, diversité des formes/densités et caractère exploratoire ;
+- §2.3, pp. 654–655 : objectif de somme des carrés en dimension (d), difficulté NP-hard, étapes d'affectation au centre le plus proche et de recalcul des centres ;
+- §2.4, p. 655 : dépendance au nombre (K), à l'initialisation et à la métrique ; minima locaux et géométrie induite par la distance euclidienne ;
+- §3.4, p. 658, Fig. 8 : un algorithme peut produire trois partitions sur des données sans regroupement naturel.
+
+Arthur & Vassilvitskii (2007) : §1 et §2.1 pour la formulation multidimensionnelle, l'algorithme itératif et la décroissance de l'objectif ; §2.2 pour l'échantillonnage (D^2) ; §3, théorème 3.1, pour la garantie (E[\phi]\leq 8(\ln k+2)\phi_{OPT}) sur le potentiel après initialisation. La garantie porte sur l'espérance de la phase de seeding, pas sur l'optimalité globale de chaque exécution.
+
+Lloyd (1982) reste un appui historique de portée scalaire uniquement ; Jain §2.3 et Arthur & Vassilvitskii §1–§2.1 portent les affirmations multidimensionnelles.
