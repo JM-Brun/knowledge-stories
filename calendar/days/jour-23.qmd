@@ -1,0 +1,167 @@
+---
+title: "Pourquoi prévoir une série temporelle n'est pas prédire des lignes au hasard ?"
+draft: true
+subtitle: "Jour 23 · Évaluer une prévision dans le temps où elle sera utilisée"
+description: "Origine, horizon, disponibilité des données et validation chronologique : construire une évaluation qui reproduit réellement le scénario de prévision."
+---
+
+> **Environ 10 à 12 minutes** — Une prévision porte sur un futur encore inconnu. Comprendre pourquoi le découpage des données doit respecter ce que l'on savait au moment de prévoir.
+>
+> **Prérequis** — Savoir distinguer une variable explicative d'une cible et comprendre le principe d'un jeu d'entraînement et d'un jeu de test. Les notions temporelles sont introduites au fil du récit.
+>
+> **À la fin** — Vous saurez construire une baseline naïve, distinguer une origine fixe d'une origine glissante et choisir un protocole d'évaluation à partir du scénario réel d'utilisation.
+
+## Prévoir demain : que sait-on aujourd'hui ?
+
+Une entreprise veut prévoir la demande du lendemain à partir de ses ventes quotidiennes. Elle dispose de plusieurs années d'observations. Pour évaluer un modèle, une solution familière consiste à mélanger les lignes, puis à répartir aléatoirement les observations entre entraînement et test.
+
+Cette méthode semble raisonnable : les deux ensembles contiennent des exemples de la même base de données. Mais elle peut répondre à une autre question que celle qui intéresse l'entreprise.
+
+Au moment de prévoir demain, l'entreprise connaît le passé. Elle ne connaît pas les ventes de demain, ni celles des jours suivants. Un découpage aléatoire peut pourtant placer une observation future dans l'entraînement et une observation plus ancienne dans le test. Le modèle est alors évalué dans une situation où une partie du futur est déjà présente dans les données qui ont servi à l'ajuster.
+
+Le problème n'est pas simplement que les dates seraient mal rangées. C'est que l'évaluation ne reproduit plus nécessairement les conditions dans lesquelles la prévision sera produite.
+
+Pour comprendre ce qu'il faut mesurer, commençons par une question plus précise : à quelle date émet-on la prévision, et quelles informations sont disponibles à cette date ?
+
+## Une prévision possède une origine et un horizon
+
+L'**origine de prévision** est le moment où l'on formule la prévision. L'**horizon** indique à quelle distance dans le futur se trouve la valeur visée. On peut noter $h$ le nombre de pas qui séparent cette origine de la période cible.
+
+Prévoir la demande de demain à la fermeture d'aujourd'hui correspond à un horizon d'un jour. Prévoir celle de la semaine prochaine depuis aujourd'hui correspond à un horizon plus long. Ces tâches ne sont pas équivalentes : les informations disponibles, l'incertitude et parfois la méthode utile changent avec l'horizon.
+
+Une évaluation doit donc préciser au minimum :
+
+- la variable cible et sa fréquence ;
+- la date d'origine de chaque prévision ;
+- l'horizon visé ;
+- les variables disponibles à cette origine ;
+- la période utilisée pour ajuster le modèle ;
+- la manière dont le modèle sera mis à jour ;
+- la métrique utilisée pour comparer les prévisions aux observations.
+
+Un simple « entraînement avant test » ne décrit pas encore tout cela. Il faut également décider si le modèle reste figé pendant la période test ou si les nouvelles observations sont intégrées au fur et à mesure qu'elles deviennent disponibles.
+
+## Commencer par une référence simple
+
+Avant de comparer des modèles sophistiqués, il est utile de construire une **baseline** : une méthode simple qui donne un point de comparaison.
+
+Pour une prévision à un pas (horizon $h=1$), la méthode naïve consiste à reprendre la dernière observation connue :
+
+$$
+\hat y_{t+1\mid t}=y_t.
+$$
+
+L'indice $t$ désigne la dernière période observée au moment où la prévision est émise ; $t+1$ désigne la période immédiatement suivante. L'écriture $\hat y_{t+1\mid t}$ distingue ainsi la valeur prévue de la valeur qui sera effectivement observée.
+
+Si la dernière demande observée est de 17 unités, la prévision naïve pour le lendemain est 17. Cette méthode ne cherche ni tendance ni saisonnalité. Elle répond à une question minimale : un modèle plus complexe fait-il mieux que prolonger la dernière valeur connue ?
+
+Une baseline saisonnière peut être plus pertinente lorsque les observations présentent un rythme régulier : elle reprend alors la valeur de la période saisonnière précédente. Le choix dépend de la fréquence et de l'horizon. Ces méthodes ne sont pas toujours adéquates, mais elles évitent de juger un modèle sans référence intelligible. Hyndman et Athanasopoulos présentent ces prévisions naïves parmi les méthodes de référence pour l'évaluation des prévisions ([Forecasting: Principles and Practice, §5.2](https://otexts.com/fpp3/simple-methods.html)).
+
+## Deux façons de simuler le futur
+
+Considérons une petite série construite pour illustrer le raisonnement :
+
+$$
+y=(10,12,11,13,14,16,15,17,18,20,19,21).
+$$
+
+On utilise les huit premières observations pour établir une première prévision, puis on évalue les quatre suivantes. Les valeurs sont volontairement simples : elles ne proviennent pas d'une entreprise ni d'une expérience réelle.
+
+### Garder l'origine fixe
+
+On se place après la huitième observation. La dernière valeur connue est 17. Si l'on émet alors les prévisions pour les quatre périodes futures sans consulter les nouvelles observations, la méthode naïve prévoit 17 à chaque horizon :
+
+| Période future | Prévision | Observation |
+|---|---:|---:|
+| 9 | 17 | 18 |
+| 10 | 17 | 20 |
+| 11 | 17 | 19 |
+| 12 | 17 | 21 |
+
+Les erreurs absolues sont 1, 3, 2 et 4. La moyenne des erreurs absolues, ou MAE, vaut :
+
+$$
+\operatorname{MAE}=\frac{1+3+2+4}{4}=2{,}5.
+$$
+
+Cette évaluation correspond à une situation où l'on produit un bloc de prévisions depuis une origine donnée, sans réviser les prévisions à mesure que les observations du bloc deviennent connues.
+
+### Faire avancer l'origine
+
+Imaginons maintenant que l'entreprise réévalue sa prévision chaque jour, après avoir reçu la dernière observation réelle. La prévision du jour suivant reprend donc la valeur qui vient d'être observée :
+
+| Origine | Dernière valeur connue | Prévision suivante | Valeur observée |
+|---|---:|---:|---:|
+| Après la période 8 | 17 | 17 | 18 |
+| Après la période 9 | 18 | 18 | 20 |
+| Après la période 10 | 20 | 20 | 19 |
+| Après la période 11 | 19 | 19 | 21 |
+
+Les erreurs absolues sont maintenant 1, 2, 1 et 2 :
+
+$$
+\operatorname{MAE}=\frac{1+2+1+2}{4}=1{,}5.
+$$
+
+La MAE est plus faible, mais cela ne signifie pas que la méthode est devenue meilleure. Les deux calculs ne simulent pas le même usage. Dans le premier, les quatre prévisions sont émises depuis une origine fixe. Dans le second, une nouvelle observation réelle est disponible avant chaque prévision suivante.
+
+La différence vient de l'information utilisée, pas d'une amélioration du modèle. Les deux MAE ne constituent pas une comparaison à horizon constant : la première agrège les horizons 1 à 4 depuis une origine, la seconde quatre prévisions successives à un pas. Comparer les deux scores sans décrire cette différence conduirait à une conclusion trompeuse.
+
+## La validation chronologique est un protocole, pas une recette
+
+Faire avancer l'origine à plusieurs dates successives est souvent appelé *rolling-origin evaluation* ou évaluation à origine glissante. À chaque origine, on utilise uniquement les informations disponibles jusque-là, puis on agrège les erreurs sur plusieurs prévisions.
+
+Mais plusieurs décisions restent à prendre.
+
+**La fenêtre d'entraînement** peut s'élargir à chaque origine : on conserve tout l'historique disponible. Elle peut aussi rester de taille fixe : on ne garde alors qu'une période récente. Une fenêtre croissante exploite davantage d'historique ; une fenêtre glissante peut mieux refléter un environnement qui évolue, mais elle écarte des observations anciennes.
+
+**La mise à jour du modèle** doit également être définie. On peut conserver les paramètres estimés au départ, réestimer le modèle à chaque origine ou recalibrer certains éléments. Ces choix changent le système évalué. Tashman (2000) montre précisément que les tests hors échantillon dépendent de la position des origines, de la taille des fenêtres, des périodes testées et de la politique de mise à jour ([« Out-of-sample tests of forecasting accuracy »](https://doi.org/10.1016/S0169-2070%2800%2900065-0)).
+
+**L'horizon** compte enfin. Une prévision à un pas et une prévision à sept pas ne mobilisent pas nécessairement les mêmes informations. Pour une prévision multi-pas, il faut préciser si les valeurs intermédiaires réelles deviennent disponibles, si les prévisions précédentes sont réutilisées ou si toutes les valeurs futures sont prédites depuis la même origine.
+
+Le protocole doit donc ressembler au fonctionnement visé. « Découpage chronologique » est un point de départ, pas une description suffisante de l'expérience.
+
+## Faut-il toujours interdire K-fold ?
+
+On entend souvent qu'une validation croisée K-fold aléatoire est interdite pour les séries temporelles. Cette règle est prudente dans de nombreuses tâches de prévision, mais elle est trop générale si elle est présentée comme une loi mathématique.
+
+Dans une prévision opérationnelle, mélanger passé et futur peut faire intervenir dans l'entraînement des observations qui n'auraient pas été disponibles à la date de prévision. Le score obtenu ne représente alors pas le scénario recherché.
+
+Cependant, Bergmeir, Hyndman et Koo (2018) démontrent que la validation croisée peut être valide dans certaines conditions pour des modèles autorégressifs. Leur résultat concerne une classe précise de processus et d'estimateurs : notamment des processus AR(p) stationnaires et ergodiques, un estimateur cohérent et une structure d'erreurs de type différences de martingale, conformément aux hypothèses A1–A3 de leur démonstration. Ce cadre est plus précis que la simple absence d'autocorrélation observée dans des résidus. Il ne justifie pas l'emploi indifférencié de K-fold pour n'importe quelle série, n'importe quel modèle ou n'importe quel pipeline ([« A note on the validity of cross-validation for evaluating autoregressive time series prediction »](https://doi.org/10.1016/j.csda.2017.11.003)).
+
+La bonne question n'est donc pas « K-fold est-il toujours interdit ? », mais « sous quelles hypothèses ce protocole estime-t-il bien la performance que je cherche à connaître ? ». Une exception théorique circonscrite ne remplace pas la définition du scénario de déploiement.
+
+## Les variables doivent être disponibles au moment de prévoir
+
+Respecter l'ordre des dates ne suffit pas à prévenir toutes les fuites.
+
+Supposons que l'on utilise la température prévue pour demain comme variable explicative. Cette prévision météorologique peut être disponible aujourd'hui. En revanche, la température réellement mesurée demain ne l'est pas. Utiliser cette dernière dans l'évaluation reviendrait à donner au modèle une information qu'il ne possédera pas en production.
+
+Le même raisonnement vaut pour toute variable construite à partir d'observations : il faut vérifier que ses données sources étaient effectivement disponibles à l'origine. Une moyenne calculée en utilisant des observations postérieures à cette date ne peut pas être connue au moment de prévoir. Un découpage chronologique ne suffit donc pas, à lui seul, à établir que toutes les variables respectent cette contrainte.
+
+L'article se limite ici à cette règle de disponibilité. L'audit détaillé des transformations de prétraitement et de la construction des variables relève d'une analyse plus large des fuites de données ; les références mobilisées pour J23 ne suffisent pas à en documenter toutes les modalités. Le découpage temporel et la prévention des fuites sont liés, mais ne se confondent pas : le premier organise l'évaluation ; la seconde vérifie que chaque information aurait réellement été accessible.
+
+## Un outil ne choisit pas le protocole à votre place
+
+La classe *TimeSeriesSplit* de scikit-learn fournit des indices de découpage chronologique. Par défaut, les fenêtres d'entraînement s'élargissent d'un split au suivant. Les paramètres *test_size*, *max_train_size* et *gap* permettent de contrôler la taille des blocs, la longueur maximale de l'historique et l'intervalle laissé entre entraînement et test ([documentation scikit-learn 1.9.1](https://scikit-learn.org/1.9/modules/generated/sklearn.model_selection.TimeSeriesSplit.html)).
+
+Cet outil ne décide toutefois ni de l'horizon métier, ni de la disponibilité des variables externes, ni de la politique de réestimation. La documentation précise aussi que les observations doivent être également espacées lorsque l'on veut comparer des métriques calculées sur des durées équivalentes entre les folds. C'est une condition liée à la comparabilité des durées, pas une règle universelle pour toutes les séries temporelles.
+
+Le code peut produire des indices parfaitement chronologiques tout en évaluant un scénario qui ne correspond pas à l'usage réel. Le protocole doit être conçu avant de choisir l'outil.
+
+## Ce que mesure réellement votre score
+
+Une MAE, une RMSE ou une autre métrique résume les erreurs produites dans un protocole donné. Elle ne décrit pas à elle seule la qualité universelle d'un modèle.
+
+Pour interpréter le résultat, il faut pouvoir répondre à quelques questions : à quelles dates les prévisions ont-elles été émises ? Pour quels horizons ? Quelles données étaient disponibles ? Le modèle était-il réestimé ? Les erreurs ont-elles été agrégées sur plusieurs origines ou plusieurs séries ? Une baseline simple a-t-elle été comparée dans les mêmes conditions ?
+
+Ces précisions ne sont pas des détails administratifs. Elles déterminent ce que le score signifie. Deux évaluations peuvent afficher la même MAE tout en représentant des tâches opérationnelles différentes ; deux scores différents peuvent simplement provenir de protocoles différents.
+
+Prévoir une série temporelle ne consiste donc pas à appliquer une séparation spéciale à des lignes ordinaires. Il faut reconstruire le moment où la prévision aurait été faite, les informations alors accessibles et la manière dont le système aurait évolué. Le temps n'est pas seulement une colonne du jeu de données : il fait partie de la définition même de la tâche.
+
+## Références
+
+- Hyndman, R. J. & Athanasopoulos, G. (2021), *Forecasting: Principles and Practice*, 3e édition, notamment [§5.2 — Some simple forecasting methods](https://otexts.com/fpp3/simple-methods.html) et [§5.10 — Time series cross-validation](https://otexts.com/fpp3/tscv.html).
+- Tashman, L. J. (2000), [« Out-of-sample tests of forecasting accuracy: an analysis and review »](https://doi.org/10.1016/S0169-2070%2800%2900065-0), *International Journal of Forecasting*, 16(4), 437–450.
+- Bergmeir, C., Hyndman, R. J. & Koo, B. (2018), [« A note on the validity of cross-validation for evaluating autoregressive time series prediction »](https://doi.org/10.1016/j.csda.2017.11.003), *Computational Statistics & Data Analysis*, 120, 70–83.
+- scikit-learn, [TimeSeriesSplit — API versionnée 1.9](https://scikit-learn.org/1.9/modules/generated/sklearn.model_selection.TimeSeriesSplit.html), documentation 1.9.1 observée le 9 décembre 2026.
