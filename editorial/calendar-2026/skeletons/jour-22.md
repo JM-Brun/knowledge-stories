@@ -168,3 +168,29 @@ Cette mise à jour **remplace les états de suivi antérieurs du 11 décembre** 
 La PR [Wiki Knowledge #624](https://github.com/JM-Brun/wiki-knowledge/pull/624) a été fusionnée dans `main` le 11 décembre 2026. Le concept `cluster-analysis-and-k-means` et ses quatre fiches sources canoniques sont présents dans `main`. Les cinq documents restent `draft` ; leur intégration n'établit pas encore la validation détaillée des claims et localisateurs. Le job transversal `Document ID reference audit` a échoué après la fusion sur l'inventaire des identifiants legacy ; le job matriciel a été ignoré. Ce résultat ne constitue ni une validation ni une réfutation scientifique du corpus clustering.
 
 Le dossier reste un squelette, l'article n'est pas rédigé et le manifeste demeure `outline`. Le calcul construit sur `x=(0,1,2,8,9,10)` a été vérifié : affectations `{0,1,2}` et `{8,9,10}`, centroïdes 1 et 9, inertie intra-cluster 4.
+
+## Audit documentaire — 14 décembre 2026
+
+La présence du concept et des quatre fiches sources dans Wiki Knowledge `main` est confirmée. La relecture des fiches canoniques et notes brutes montre que les références ne comportent pas encore de localisateurs précis reliés aux claims de cet article. Le statut reste donc `draft`.
+
+**Rectification de portée — Lloyd (1982).** La PR [Wiki Knowledge #630](https://github.com/JM-Brun/wiki-knowledge/pull/630) qualifie correctement le papier comme une étude de quantification scalaire sur un axe réel, dans le contexte du PCM. Les sections IV–VI (équations 14–20, pp. 131–133) établissent les représentants par moyenne conditionnelle, les cellules de plus proche représentant avec frontières aux milieux, puis une procédure alternée. Cette source constitue un contexte historique et mathématique unidimensionnel ; elle ne dérive pas directement le K-means multidimensionnel.
+
+Avant rédaction :
+- soutenir l'objectif multidimensionnel et les minimisations conditionnelles par une dérivation explicite et/ou une source traitant directement le K-means vectoriel ;
+- ajouter les localisateurs précis de Jain (2010), Arthur & Vassilvitskii (2007) et de la documentation scikit-learn versionnée ;
+- pour k-means++, distinguer la garantie en espérance sur le potentiel de l'initialisation d'une garantie d'optimalité globale de chaque exécution.
+
+Le calcul didactique de l'itération reste correct ; il ne valide ni le choix de `k`, ni l'existence de groupes naturels. Aucun article n'est rédigé ; le manifeste reste `outline`.
+
+
+### Localisateurs désormais vérifiés
+
+La référence de Jain (2010) suffit à soutenir directement le K-means multidimensionnel ; l'ajout d'une nouvelle source vectorielle n'est donc pas nécessaire pour le noyau de J22 :
+- §2, pp. 652–653 : cadrage du clustering, rôle de la représentation et de la similarité, diversité des formes/densités et caractère exploratoire ;
+- §2.3, pp. 654–655 : objectif de somme des carrés en dimension (d), difficulté NP-hard, étapes d'affectation au centre le plus proche et de recalcul des centres ;
+- §2.4, p. 655 : dépendance au nombre (K), à l'initialisation et à la métrique ; minima locaux et géométrie induite par la distance euclidienne ;
+- §3.4, p. 658, Fig. 8 : un algorithme peut produire trois partitions sur des données sans regroupement naturel.
+
+Arthur & Vassilvitskii (2007) : §1 et §2.1 pour la formulation multidimensionnelle, l'algorithme itératif et la décroissance de l'objectif ; §2.2 pour l'échantillonnage (D^2) ; §3, théorème 3.1, pour la garantie (E[\phi]\leq 8(\ln k+2)\phi_{OPT}) sur le potentiel après initialisation. La garantie porte sur l'espérance de la phase de seeding, pas sur l'optimalité globale de chaque exécution.
+
+Lloyd (1982) reste un appui historique de portée scalaire uniquement ; Jain §2.3 et Arthur & Vassilvitskii §1–§2.1 portent les affirmations multidimensionnelles.
