@@ -28,7 +28,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 - [ ] Validation globale du concept et des fiches sources ; les localisateurs du futur article devront être contrôlés contre les affirmations effectivement rédigées.
 - [x] Exemple numérique de projection spécifié et calculs vérifiés algébriquement.
 - [ ] Angle distinctif et contribution pédagogique validés.
-- [x] Premier brouillon rendu en aperçu Quarto isolé dans [Knowledge Stories PR #609](https://github.com/JM-Brun/knowledge-stories/pull/609). Le contrôle automatisé confirme 11 blocs mathématiques, 20 expressions intégrées, un titre principal, aucune ancre dupliquée et aucune image sans texte alternatif. La revue claim par claim, les liens, l'accessibilité approfondie et la revue visuelle restent à effectuer.
+- [x] Premier brouillon rendu en aperçu Quarto isolé dans [Knowledge Stories PR #609](https://github.com/JM-Brun/knowledge-stories/pull/609) ; le build Quarto et les contrôles qualité CI ont réussi, le déploiement a été ignoré. Le contrôle automatisé confirme 11 blocs mathématiques, 20 expressions intégrées, un titre principal, aucune ancre dupliquée et aucune image sans texte alternatif. La revue claim par claim, les liens, l'accessibilité approfondie et la revue visuelle restent à effectuer.
 
 ---
 
