@@ -25,7 +25,7 @@ Pour comprendre ce qu'il faut mesurer, commençons par une question plus précis
 
 ## Une prévision possède une origine et un horizon
 
-L'**origine de prévision** est le moment où l'on formule la prévision. L'**horizon** indique à quelle distance dans le futur se trouve la valeur visée.
+L'**origine de prévision** est le moment où l'on formule la prévision. L'**horizon** indique à quelle distance dans le futur se trouve la valeur visée. On peut noter $h$ le nombre de pas qui séparent cette origine de la période cible.
 
 Prévoir la demande de demain à la fermeture d'aujourd'hui correspond à un horizon d'un jour. Prévoir celle de la semaine prochaine depuis aujourd'hui correspond à un horizon plus long. Ces tâches ne sont pas équivalentes : les informations disponibles, l'incertitude et parfois la méthode utile changent avec l'horizon.
 
