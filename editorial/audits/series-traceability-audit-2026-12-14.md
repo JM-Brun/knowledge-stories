@@ -48,7 +48,7 @@ Les notions ci-dessous sont une lecture éditoriale des objectifs, sections et r
 
 | Ordre / article | Fonction dans le parcours | Concepts à tracer | Preuves / sources mobilisées | Diagnostic |
 |---|---|---|---|---|
-| 1 — `karatsuba-multiplication` | Construire l'identité et l'algorithme | découpage en blocs, terme croisé, récursion, identité de Karatsuba | Karatsuba (1962) et références algorithmiques présentes | Le concept canonique `multiplication-de-karatsuba` est déjà relié. Vérifier que l'exemple pas à pas et le code respectent les tailles inégales et le chiffre supplémentaire des sommes. |
+| 1 — `karatsuba-multiplication` | Construire l'identité et l'algorithme | découpage en blocs, terme croisé, récursion, identité de Karatsuba | Karatsuba (1962) et références algorithmiques présentes | Le concept de Karatsuba est déjà relié dans le référentiel documentaire privé. Vérifier que l'exemple pas à pas et le code respectent les tailles inégales et le chiffre supplémentaire des sommes. |
 | 2 — `complexite-multiplication-karatsuba` | Démontrer la borne | récurrence, arbre de récursion, théorème maître, coût des additions | Références de complexité et documentation d'implémentation présentes | Le concept Karatsuba est relié et le prérequis vers l'article 1 est explicite. Maintenir la distinction entre modèle équilibré et comportement de l'implémentation. |
 | 3 — `multiplication-rapide-et-preuves-2026` | Généraliser par évaluation-interpolation | polynôme, évaluation, interpolation, Toom–Cook, exactitude des divisions | Toom (1963), Math-Net et fac-similé ; GNU MP 6.3.0 ; documentation d'implémentation | contenu conceptuel riche ; la correspondance canonique reste gérée dans le référentiel privé, sans identifiant projeté dans le frontmatter public. Ne pas confondre l'article historique de Toom et la variante Toom–3 concrète. |
 | 4 — `multiplication-fft-convolution-2026` | Changer d'échelle par convolution et FFT | produit polynomial, convolution linéaire/circulaire, DFT/FFT, racines de l'unité, NTT, exactitude | Cooley–Tukey (1965), Schönhage–Strassen (1971), Gaudry et al. (2007), documentation FLINT | cœur technique de l'article ; la correspondance canonique reste gérée dans le référentiel privé, sans identifiant projeté dans le frontmatter public. Très bonne distinction entre FFT complexe, NTT et calcul exact ; l'article indique correctement que Cooley–Tukey ne prouve pas seul les garanties d'une NTT. |
@@ -99,11 +99,11 @@ Les douze articles ont `status: review`. Les routes Atelier servent à la revue 
 ## 5. Décisions recommandées
 
 1. **Ne pas dupliquer le registre canonique.** Le référentiel documentaire privé reste la source de vérité pour concepts, sources et claims ; Knowledge Stories conserve les objectifs pédagogiques, tags/labels et relations éditoriales utiles au lecteur, sans identifiants privés.
-2. **Résoudre la lacune concepts avant d'ajouter un validateur.** Le schéma Astro/Zod autorise déjà `concepts` et contrôle le format slugifié ainsi que l'unicité. Les deux fiches manquantes prioritaires Toom–Cook et convolution/FFT sont proposées dans la proposition de concepts canoniques du référentiel privé ; les liens des articles sont proposés dans Knowledge Stories #622. Les autres notions (modèles de calcul, détails de NTT et formalisation) ne doivent être ajoutées que si les articles les enseignent réellement et si des sources adéquates sont enregistrées.
+2. **Ne pas exposer les identifiants canoniques dans la projection publique.** Le schéma Astro/Zod autorise un champ `concepts`, mais son existence technique ne justifie pas d'y placer des identifiants provenant du référentiel privé. Les relations canoniques restent privées ; les articles publics conservent leurs objectifs, tags/labels et liens éditoriaux.
 3. **Construire une table de couverture objectif → section → vérification.** Elle doit distinguer compréhension, calcul, démonstration, interprétation et navigation.
 4. **Auditer les claims sensibles par renvoi au registre canonique.** Priorité aux hypothèses du théorème de maximalité du temps propre, au demi-tour/simultanéité, aux facteurs Doppler, à l'exactitude FFT/NTT et au statut des résultats sub- n log n.
 5. **Ne pas lancer une CI par série.** Ajouter les contrôles au mécanisme de validation éditoriale existant, après définition du contrat ; tests locaux ou scripts réutilisables avant toute automatisation coûteuse.
-6. **Ne pas marquer #246 comme terminée.** L'inventaire et les durées sont couverts ; les objectifs sont présents ; la traçabilité concepts/preuves, l'autonomie, les liens, la confidentialité et le rendu restent à valider.
+6. **Ne pas marquer #246 comme terminée.** L'inventaire et les durées sont couverts ; les objectifs sont présents ; la proposition #622 corrige l'autonomie et la confidentialité de la projection. La traçabilité des preuves, la revue scientifique, les liens, le rendu et l'accessibilité restent à valider.
 
 ## 6. Contrôles effectués et limites
 
@@ -127,7 +127,7 @@ Ce document est un état de travail daté. Toute modification d'article doit con
 Depuis l'inventaire initial, le chantier de traçabilité a progressé :
 
 - Une proposition privée ajoute deux fiches canoniques : évaluation-interpolation / Toom–Cook et convolution / TFD / FFT / NTT. Leur statut et leurs relations sont suivis dans le référentiel privé, sans exposition des identifiants dans Knowledge Stories.
-- [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622) renseigne les identifiants canoniques des trois articles Karatsuba dont le champ `concepts` était vide.
+- [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622) harmonise les questions directrices et retire les références internes ainsi que les identifiants privés de la projection publique.
 - Les sept articles jumeaux sont déjà concernés par [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622).
 - La PR #622 est ouverte, en brouillon et fusionnable à cette vérification.
 
@@ -135,13 +135,13 @@ Les trois familles d'articles ont donc maintenant une proposition de couverture 
 
 ### Contrôles de cohérence ciblés
 
-Le test existant `tests/test_taxonomy_navigation.py` exige que chaque ID de concept affecté à un index taxonomique apparaisse explicitement dans cet index sous forme ``id``. Les deux IDs ajoutés sont maintenant visibles dans `wiki/concepts/mathematiques/index.md`. Les tests `wk-semantic check-corpus`, `wk-sync --registry-only`, `wk-lint` et le build complet n'ont pas été exécutés dans cette session ; la CI n'a pas été déclenchée.
+Les contrôles automatisés du référentiel documentaire privé (validation sémantique, synchronisation du registre, lint et build) n'ont pas été exécutés dans cette session ; la CI n'a pas été déclenchée.
 
 La proposition de concepts du référentiel privé a été corrigée pour préserver les commandes LaTeX, les retours à la ligne Markdown et la provenance primaire de Toom (1963).
 
 ### Synchronisation des branches et vocabulaire contrôlé — 14 décembre 2026, 16:54 UTC
 
-Le dépôt principal a avancé avec la fusion de la PR #616 pendant cette passe. Les branches des PR #610 et #615 avaient donc divergé d'un commit. J'ai intégré le commit courant de `main` dans chacune sans écraser leurs changements ; les comparaisons indiquent maintenant `ahead` avec `behind: 0`. Les PR #610, #615 et #618 ont été consolidées dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622), qui reprend leurs 11 changements de métadonnées. Le suivi actif est désormais limité à #614 (rapport) et #622 (cohérence éditoriale et autonomie des deux séries). La proposition de concepts est suivie séparément dans le référentiel privé.
+Le dépôt principal a avancé avec la fusion de la PR #616 pendant cette passe. Les branches des PR #610 et #615 avaient donc divergé d'un commit. J'ai intégré le commit courant de `main` dans chacune sans écraser leurs changements ; les comparaisons indiquent maintenant `ahead` avec `behind: 0`. Les PR #610, #615 et #618 ont été consolidées dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622), qui reprend l'harmonisation des questions et le nettoyage des références internes dans les douze articles, ainsi que les métadonnées de série. Le suivi actif est désormais limité à #614 (rapport) et #622 (cohérence éditoriale et autonomie des deux séries). La proposition de concepts est suivie séparément dans le référentiel privé.
 
 Les deux nouveaux concepts du référentiel documentaire privé utilisent des catégories transversales contrôlées ; cette validation de vocabulaire reste interne à ce référentiel. Le contrôle automatisé correspondant n'a pas été exécuté.
 
@@ -150,9 +150,9 @@ La fusion de #622 ne dépend plus de la proposition de concepts privée, puisque
 
 ### Réduction du nombre de PR — 14 décembre 2026, 17:03 UTC
 
-Pour éviter de laisser trois PR de métadonnées presque indépendantes ouvertes dans le même dépôt, les changements de #610 (question directrice), #615 (concepts des sept articles jumeaux) et #618 (concepts des trois articles Karatsuba) ont été regroupés dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622).
+Pour éviter de laisser trois PR éditoriales presque indépendantes ouvertes dans le même dépôt, les changements de #610 (question directrice), #615 et #618 (propositions de relations conceptuelles, ensuite retirées de la projection publique) ont été regroupés dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622). La PR consolidée a ensuite été recentrée sur les métadonnées éditoriales et l'autonomie publique.
 
-La comparaison Git confirme 11 fichiers modifiés, sans retard sur `main`. Les trois anciennes PR #610, #615 et #618 sont fermées comme supersédées après transfert de leurs changements dans #622. La dépendance technique envers le référentiel privé a été supprimée : aucun identifiant Toom–Cook ou convolution/FFT n'est projeté dans la branche publique.
+La comparaison Git confirme 13 fichiers modifiés, sans retard sur `main` : les douze articles et le registre de série. Les trois anciennes PR #610, #615 et #618 sont fermées comme supersédées après transfert de leurs changements dans #622. La dépendance technique envers le référentiel privé a été supprimée : aucun identifiant Toom–Cook ou convolution/FFT n'est projeté dans la branche publique.
 
 
 ## 8. Traçabilité des objectifs d'apprentissage vers les sections
