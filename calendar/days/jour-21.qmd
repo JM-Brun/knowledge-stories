@@ -45,7 +45,7 @@ $$
 Pour une direction unitaire $v$, la projection des observations sur cette direction est le vecteur $Xv$. Sa variance vaut :
 
 $$
-\operatorname{Var}$Xv$=v^\top S v.
+\operatorname{Var}(Xv)=v^\top S v.
 $$
 
 Chercher le premier axe principal revient donc à résoudre :
