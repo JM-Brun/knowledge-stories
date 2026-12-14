@@ -25,29 +25,29 @@ Ce choix est puissant parce qu'il transforme un problème de représentation en 
 
 Imaginons deux mesures qui augmentent souvent ensemble. Les représenter séparément peut être redondant. Une première idée consiste à construire une nouvelle variable qui combine les deux.
 
-L'ACP ne choisit pas simplement l'une des variables d'origine. Elle construit des **combinaisons linéaires**. Pour deux variables centrées, une direction unitaire (v=(v_1,v_2)) définit, pour chaque observation (x), une coordonnée projetée :
+L'ACP ne choisit pas simplement l'une des variables d'origine. Elle construit des **combinaisons linéaires**. Pour deux variables centrées, une direction unitaire $v=(v_1,v_2)$ définit, pour chaque observation $x$, une coordonnée projetée :
 
-[
-z=x^	op v.
-]
+$
+z=x^\top v.
+$
 
-La direction est dite unitaire lorsque (v_1^2+v_2^2=1). Cette contrainte est essentielle : sans elle, on pourrait augmenter la variance de (z) indéfiniment en multipliant les coefficients par une constante.
+La direction est dite unitaire lorsque $v_1^2+v_2^2=1$. Cette contrainte est essentielle : sans elle, on pourrait augmenter la variance de $z$ indéfiniment en multipliant les coefficients par une constante.
 
 Pourquoi maximiser la variance projetée ? Une direction dans laquelle les observations sont très dispersées différencie davantage les observations selon ce critère. L'ACP cherche donc la direction unitaire qui maximise cette dispersion.
 
-Notons (S) la matrice de covariance des variables centrées. La variance de la projection vaut :
+Notons $S$ la matrice de covariance des variables centrées. La variance de la projection vaut :
 
-[
-operatorname{Var}(Xv)=v^	op S v.
-]
+$
+\operatorname{Var}(Xv)=v^\top S v.
+$
 
 La première direction principale résout ainsi :
 
-[
-v_1=argmax_{|v|_2=1} v^	op S v.
-]
+$
+v_1=\arg\max_{\|v\|_2=1} v^\top S v.
+$
 
-Ce problème d'optimisation conduit à un résultat central de l'algèbre linéaire : (v_1) est un vecteur propre de (S) associé à sa plus grande valeur propre. Cette valeur propre mesure la variance portée par la première composante.
+Ce problème d'optimisation conduit à un résultat central de l'algèbre linéaire : $v_1$ est un vecteur propre de $S$ associé à sa plus grande valeur propre. Cette valeur propre mesure la variance portée par la première composante.
 
 Les directions suivantes sont recherchées sous des contraintes d'orthogonalité aux précédentes. Elles capturent successivement la variance restante, sans répéter la direction déjà retenue. Les composantes obtenues sont donc non corrélées dans l'échantillon considéré ; cela ne signifie pas que les variables d'origine sont indépendantes.
 
@@ -55,57 +55,57 @@ Les directions suivantes sont recherchées sous des contraintes d'orthogonalité
 
 Considérons quatre observations construites, déjà centrées :
 
-[
-(-2,-1),quad(-1,-2),quad(1,2),quad(2,1).
-]
+$
+(-2,-1),\quad(-1,-2),\quad(1,2),\quad(2,1).
+$
 
-Il ne s'agit pas de mesures empiriques : cet exemple sert uniquement à rendre le calcul vérifiable. Avec la covariance d'échantillon, dont le diviseur est (n-1=3), la matrice vaut :
+Il ne s'agit pas de mesures empiriques : cet exemple sert uniquement à rendre le calcul vérifiable. Avec la covariance d'échantillon, dont le diviseur est $n-1=3$, la matrice vaut :
 
-[
+$
 S=
-egin{pmatrix}
-10/3 & 8/3\
+\begin{pmatrix}
+10/3 & 8/3\\
 8/3 & 10/3
-end{pmatrix}.
-]
+\end{pmatrix}.
+$
 
-Ses deux valeurs propres sont (6) et (2/3). Elles correspondent respectivement aux directions unitaires :
+Ses deux valeurs propres sont $6$ et $2/3$. Elles correspondent respectivement aux directions unitaires :
 
-[
-v_1=rac{1}{sqrt{2}}(1,1),
+$
+v_1=\frac{1}{\sqrt{2}}(1,1),
 qquad
-v_2=rac{1}{sqrt{2}}(1,-1).
-]
+v_2=\frac{1}{\sqrt{2}}(1,-1).
+$
 
 La première direction suit la diagonale où les deux coordonnées varient ensemble. La seconde décrit la différence entre les deux coordonnées.
 
 La variance totale est la somme des valeurs propres :
 
-[
-6+rac{2}{3}=rac{20}{3}.
-]
+$
+6+\frac{2}{3}=\frac{20}{3}.
+$
 
 La première composante en porte 6. Sa proportion de variance expliquée est donc :
 
-[
-rac{6}{6+2/3}=0{,}90.
-]
+$
+\frac{6}{6+2/3}=0{,}90.
+$
 
 Dans cet exemple, passer de deux dimensions à une conserve ainsi **90 % de la variance empirique**, selon la covariance et la convention de calcul retenues.
 
-On peut aussi regarder ce que devient une observation. La projection de ((-2,-1)) sur le premier axe est le score :
+On peut aussi regarder ce que devient une observation. La projection de $(-2,-1)$ sur le premier axe est le score :
 
-[
-z=(-2,-1)^	op v_1=-rac{3}{sqrt{2}}.
-]
+$
+z=(-2,-1)^\top v_1=-\frac{3}{\sqrt{2}}.
+$
 
 Pour reconstruire une approximation dans l'espace initial, on multiplie ce score par la direction :
 
-[
-	ilde{x}=zv_1=(-1{,}5,-1{,}5).
-]
+$
+\tilde{x}=zv_1=(-1{,}5,-1{,}5).
+$
 
-L'observation initiale était ((-2,-1)) : la reconstruction n'est donc pas exacte. La réduction a supprimé la composante portée par le second axe. L'ACP ne fait pas disparaître l'erreur ; elle choisit, parmi les approximations linéaires de même rang, celle qui minimise l'erreur quadratique de reconstruction pour la matrice centrée considérée.
+L'observation initiale était $(-2,-1)$ : la reconstruction n'est donc pas exacte. La réduction a supprimé la composante portée par le second axe. L'ACP ne fait pas disparaître l'erreur ; elle choisit, parmi les approximations linéaires de même rang, celle qui minimise l'erreur quadratique de reconstruction pour la matrice centrée considérée.
 
 C'est une propriété plus précise que « garder l'essentiel » : l'ACP optimise un critère mathématique explicite.
 
@@ -114,18 +114,18 @@ C'est une propriété plus précise que « garder l'essentiel » : l'ACP optimis
 Trois objets sont souvent confondus.
 
 - Les **directions principales** sont les vecteurs propres : elles définissent les axes dans l'espace des variables.
-- Les **scores** sont les coordonnées des observations après projection sur ces axes. Pour une matrice centrée (X_c) et une matrice (V) dont les colonnes sont les directions retenues, les scores sont (X_cV).
+- Les **scores** sont les coordonnées des observations après projection sur ces axes. Pour une matrice centrée $X_c$ et une matrice $V$ dont les colonnes sont les directions retenues, les scores sont $X_cV$.
 - Les **valeurs propres** indiquent la variance portée par chaque composante, avec la convention de covariance choisie.
 
 Le terme *loadings* est moins uniforme selon les ouvrages et les logiciels. Jolliffe et Cadima l'emploient notamment pour les coefficients des vecteurs propres ; dans d'autres présentations, il désigne des corrélations entre variables et composantes, qui dépendent de la normalisation. Il faut donc annoncer la convention plutôt que traiter « loading » et « score » comme des synonymes.
 
-La décomposition en valeurs singulières (SVD) fournit une autre manière de calculer l'ACP. Si (X_c=USigma V^	op), les colonnes de (V) donnent les directions principales. Avec la covariance d'échantillon (S=X_c^	op X_c/(n-1)), les valeurs propres vérifient :
+La décomposition en valeurs singulières (SVD) fournit une autre manière de calculer l'ACP. Si $X_c=U\Sigma V^\top$, les colonnes de $V$ donnent les directions principales. Avec la covariance d'échantillon $S=X_c^\top X_c/$n-1$$, les valeurs propres vérifient :
 
-[
-lambda_j=rac{sigma_j^2}{n-1}.
-]
+$
+\lambda_j=\frac{\sigma_j^2}{n-1}.
+$
 
-Les valeurs singulières ne sont donc pas les variances : leur carré, divisé par (n-1), donne les valeurs propres correspondantes.
+Les valeurs singulières ne sont donc pas les variances : leur carré, divisé par $n-1$, donne les valeurs propres correspondantes.
 
 ## La variance expliquée n'est pas une mesure universelle d'information
 
