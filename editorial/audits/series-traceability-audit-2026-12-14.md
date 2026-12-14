@@ -54,7 +54,7 @@ Les notions ci-dessous sont une lecture éditoriale des objectifs, sections et r
 | 4 — `multiplication-fft-convolution-2026` | Changer d'échelle par convolution et FFT | produit polynomial, convolution linéaire/circulaire, DFT/FFT, racines de l'unité, NTT, exactitude | Cooley–Tukey (1965), Schönhage–Strassen (1971), Gaudry et al. (2007), documentation FLINT | `concepts: []` malgré le cœur technique de l'article. Très bonne distinction entre FFT complexe, NTT et calcul exact ; l'article indique correctement que Cooley–Tukey ne prouve pas seul les garanties d'une NTT. |
 | 5 — `frontiere-theorique-multiplication-entiere-2026` | Approfondissement théorique facultatif | modèle de calcul, borne asymptotique, preuve écrite/formalisée, Lean, borne conditionnelle/inconditionnelle | Schönhage–Strassen (1971), Harvey–van der Hoeven (2021), prépublications OpenAI, Cui–Liu–Woodruff et artefacts Lean | `concepts: []` malgré une forte densité notionnelle. Les versions, commits, statuts de preuve et dates de consultation sont explicités ; réaudit indispensable avant toute publication, car le sujet évolue rapidement. |
 
-**Observation de modèle :** les articles 3 à 5 ont explicitement `concepts: []`. Le schéma accepte déjà ces identifiants. Le dépôt Wiki Knowledge ne contient actuellement, dans son répertoire de concepts, qu'une fiche dédiée à Karatsuba parmi les notions centrales de cette série ; les notions Toom–Cook, convolution, FFT/NTT, modèle de calcul et formalisation n'ont pas encore de fiches dédiées identifiées dans l'inventaire du 14 décembre. Ne pas inventer leurs slugs dans Knowledge Stories : créer ou valider d'abord les concepts canoniques dans Wiki Knowledge, puis référencer leurs IDs.
+**Observation de modèle au moment de l'inventaire initial :** les articles 3 à 5 avaient explicitement `concepts: []`. Le dépôt Wiki Knowledge ne contenait alors qu'une fiche spécialisée pour Karatsuba parmi les notions centrales de la série. La suite de travail du 14 décembre a depuis créé deux propositions canoniques en brouillon dans [Wiki Knowledge #662](https://github.com/JM-Brun/wiki-knowledge/pull/662) : `multiplication-toom-cook` et `convolution-et-transformees-de-fourier-rapides`. Les articles 3 à 5 sont reliés à ces identifiants dans [Knowledge Stories #618](https://github.com/JM-Brun/knowledge-stories/pull/618). Les concepts restent en `lifecycle: draft` et les relations éditoriales ne valent pas validation scientifique.
 
 ### 3.3 Candidats de liaison déjà présents dans Wiki Knowledge
 
@@ -105,7 +105,7 @@ Les douze articles ont `status: review`. Les routes Atelier et les liens vers Wi
 ## 5. Décisions recommandées
 
 1. **Ne pas dupliquer le registre canonique.** Faire de Wiki Knowledge la source de vérité pour concepts, sources et claims ; Knowledge Stories ne conserve que les identifiants et les relations éditoriales nécessaires à l'affichage.
-2. **Résoudre la lacune concepts avant d'ajouter un validateur.** Le schéma Astro/Zod autorise déjà `concepts` et contrôle le format slugifié ainsi que l'unicité. Inventorier les IDs canoniques existants, vérifier leur lifecycle et ne renseigner que les concepts réellement enseignés ; créer les fiches manquantes dans Wiki Knowledge avant de référencer de nouveaux IDs.
+2. **Résoudre la lacune concepts avant d'ajouter un validateur.** Le schéma Astro/Zod autorise déjà `concepts` et contrôle le format slugifié ainsi que l'unicité. Les deux fiches manquantes prioritaires Toom–Cook et convolution/FFT sont proposées dans Wiki Knowledge #662 ; les liens des articles sont proposés dans Knowledge Stories #618. Les autres notions (modèles de calcul, détails de NTT et formalisation) ne doivent être ajoutées que si les articles les enseignent réellement et si des sources adéquates sont enregistrées.
 3. **Construire une table de couverture objectif → section → vérification.** Elle doit distinguer compréhension, calcul, démonstration, interprétation et navigation.
 4. **Auditer les claims sensibles par renvoi au registre canonique.** Priorité aux hypothèses du théorème de maximalité du temps propre, au demi-tour/simultanéité, aux facteurs Doppler, à l'exactitude FFT/NTT et au statut des résultats sub- n log n.
 5. **Ne pas lancer une CI par série.** Ajouter les contrôles au mécanisme de validation éditoriale existant, après définition du contrat ; tests locaux ou scripts réutilisables avant toute automatisation coûteuse.
@@ -126,3 +126,21 @@ Non effectués :
 - relecture indépendante de toutes les preuves scientifiques.
 
 Ce document est un état de travail daté. Toute modification d'article doit conduire à actualiser uniquement les lignes et contrôles affectés, et non à recommencer l'audit complet.
+
+
+## 7. Mise à jour du suivi — 14 décembre 2026, 16:53 UTC
+
+Depuis l'inventaire initial, le chantier de traçabilité a progressé :
+
+- [Wiki Knowledge #662](https://github.com/JM-Brun/wiki-knowledge/pull/662) propose deux fiches canoniques en brouillon : évaluation-interpolation / Toom–Cook et convolution / TFD / FFT / NTT. Le registre, la taxonomie et les index mathématiques sont mis à jour dans la même PR.
+- [Knowledge Stories #618](https://github.com/JM-Brun/knowledge-stories/pull/618) renseigne les identifiants canoniques des trois articles Karatsuba dont le champ `concepts` était vide.
+- Les sept articles jumeaux sont déjà concernés par [Knowledge Stories #615](https://github.com/JM-Brun/knowledge-stories/pull/615).
+- Les deux PR #662 et #618 sont ouvertes et fusionnables à cette vérification ; elles restent en brouillon. La PR #615 reste également une proposition de métadonnées.
+
+Les trois familles d'articles ont donc maintenant une proposition de couverture article → concepts. La couverture ne devient effective sur la branche principale qu'après fusion coordonnée des PR, dans l'ordre Wiki Knowledge #662 puis Knowledge Stories #618. Les concepts restent en draft ; le statut des articles reste review.
+
+### Contrôles de cohérence ciblés
+
+Le test existant `tests/test_taxonomy_navigation.py` exige que chaque ID de concept affecté à un index taxonomique apparaisse explicitement dans cet index sous forme `\x60id\x60`. Les deux IDs ajoutés sont maintenant visibles dans `wiki/concepts/mathematiques/index.md`. Les tests `wk-semantic check-corpus`, `wk-sync --registry-only`, `wk-lint` et le build complet n'ont pas été exécutés dans cette session ; la CI n'a pas été déclenchée.
+
+La PR #662 a été corrigée après inspection pour préserver les commandes LaTeX et les retours à la ligne Markdown, intégrer les liens dans les sections de navigation existantes (sans créer de doublons) et limiter la provenance de la fiche Toom à la source primaire Toom (1963).
