@@ -2,7 +2,7 @@
 title: "La frontière théorique de la multiplication entière : résultats et preuves en 2026"
 description: "Comparer les bornes sous n log n, les modèles de calcul et les niveaux de vérification des résultats récents sur la multiplication entière."
 date: 2026-11-24
-updated: 2026-12-09
+updated: 2026-12-14
 category: "Mathématiques"
 discipline: "Mathématiques"
 domain: "mathematics"
@@ -69,6 +69,10 @@ sources:
     url: "https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/docs/130.md"
     kind: "documentation"
     accessed: 2026-11-27
+  - title: "Integer multiplication below n log n: two Lean proofs, replayed by a second party — Carlos Toledo"
+    url: "https://carlostoledo.co/reports/intmul.html"
+    kind: "secondary"
+    accessed: 2026-12-14
 series: "multiplication-karatsuba"
 seriesOrder: 5
 relatedArticles: ["multiplication-rapide-et-preuves-2026", "multiplication-fft-convolution-2026", "complexite-multiplication-karatsuba", "karatsuba-multiplication"]
@@ -115,6 +119,16 @@ Le travail [*A simpler algorithm for integer multiplication below n log n, with 
 Cette distinction n’est pas une contradiction : les deux preuves exploitent des estimations différentes. Le dépôt des auteurs indique que le développement Lean vérifie la construction à partir des axiomes standards de Lean ; l’algorithme réutilise néanmoins des réseaux linéaires étudiés dans la prépublication OpenAI. Le dépôt contient le papier court, le papier complet, le développement Lean et une implémentation Python de référence. Son sous-dossier compagnon contient par ailleurs un multiplicateur C/GMP en &#92;(O(n&#92;log n)&#92;) ; ce dernier ne constitue pas une implémentation pratique de l’algorithme principal en dessous de &#92;(n&#92;log n&#92;). Les artefacts décrits sont épinglés au commit `4738aeff839dafd4bbcd176a0550f70242d966a6` (10 novembre 2026). Le papier court et le README ont été consultés le **27 novembre 2026** ; le PDF compagnon a été identifié et vérifié le **9 décembre 2026**. Ces dates de consultation distinctes ne doivent pas être ramenées à une date unique pour l’ensemble du dépôt.
 
 La formalisation établit un théorème dans le modèle de machine multi-piles de Mathlib (TM2). Elle vérifie une preuve dans un cadre formel donné ; elle ne signifie ni que le papier a été évalué par les pairs, ni que chaque choix de modélisation a fait l’objet d’une validation indépendante par la communauté.
+
+### 14 décembre 2026 — contrôle externe de reproductibilité des preuves Lean
+
+Un rapport technique de reproductibilité publié par [Carlos Toledo](https://carlostoledo.co/reports/intmul.html) apporte un élément supplémentaire, à distinguer d'une revue scientifique du résultat. L'auteur indique avoir reconstruit les deux développements Lean publiés et soumis leurs déclarations à plusieurs vérificateurs.
+
+Pour le dépôt de Cui, Liu et Woodruff, il rapporte que la construction passe par le noyau Lean, puis par deux vérificateurs indépendants du noyau Lean (nanoda et con-leche). Pour le développement communautaire de Brown et Daniel, il rapporte que la compilation et la vérification par le noyau Lean réussissent, mais qu'aucun second vérificateur n'a terminé : les essais ont été interrompus pour consommation mémoire. **Une absence de verdict pour raison de ressources n'est pas un rejet de la preuve.**
+
+La limite la plus importante concerne le raccord entre le modèle formel et l'énoncé du papier. Selon ce rapport, les deux déclarations Lean auditées portent sur la machine multi-piles de Mathlib ; le passage au modèle multitape des manuscrits repose sur une simulation classique qui n'est pas formalisée dans ces versions. Le rapport précise également que la correspondance entre les déclarations formelles et les théorèmes des articles reste une lecture des énoncés, et non une vérification automatique de leur équivalence. Il ne faut donc pas écrire que le papier multitape complet a été formalisé de bout en bout.
+
+Ce contrôle externe renforce la confiance dans la reproductibilité de certains artefacts et dans la vérification des propositions Lean effectivement déclarées. Il ne constitue ni une évaluation par les pairs, ni une revue mathématique exhaustive, ni une validation formelle du changement de modèle. Il s'agit du rapport d'un seul auteur, avec un protocole et des limites explicités ; il ne tranche pas non plus les questions de priorité scientifique. La page source a été consultée le 14 décembre 2026.
 
 ### Une formalisation Mathlib distincte (dépôt consulté le 24 novembre 2026)
 
