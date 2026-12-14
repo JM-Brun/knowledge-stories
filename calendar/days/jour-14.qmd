@@ -23,9 +23,9 @@ Cette construction se distingue du bagging. Dans le bagging, les modèles sont g
 
 ## Une première correction, calculée pas à pas
 
-Considérons quatre observations ordonnées selon une variable \(x\) :
+Considérons quatre observations ordonnées selon une variable $x$ :
 
-| \(x\) | \(y\) |
+| $x$ | $y$ |
 |---:|---:|
 | 1 | 2 |
 | 2 | 4 |
@@ -34,44 +34,44 @@ Considérons quatre observations ordonnées selon une variable \(x\) :
 
 Avec la perte quadratique, le meilleur prédicteur constant est la moyenne des valeurs :
 
-\[
+$
 F_0(x)=\bar y=\frac{2+4+8+10}{4}=6.
-\]
+$
 
 Le modèle initial prédit donc 6 pour chaque observation. Les résidus, définis ici par la différence entre la valeur observée et la prédiction, sont :
 
-\[
+$
 r_i=y_i-F_0(x_i)=(-4,-2,2,4).
-\]
+$
 
-Ils ne sont pas répartis au hasard : les deux premières observations sont surestimées, les deux dernières sous-estimées. Une correction qui distingue les deux régions de \(x\) pourrait donc améliorer le modèle.
+Ils ne sont pas répartis au hasard : les deux premières observations sont surestimées, les deux dernières sous-estimées. Une correction qui distingue les deux régions de $x$ pourrait donc améliorer le modèle.
 
-Ajustons un petit arbre de profondeur 1, avec une séparation à \(x=2.5\). Pour la perte quadratique, la correction constante optimale dans une feuille est la moyenne des résidus qui y arrivent :
+Ajustons un petit arbre de profondeur 1, avec une séparation à $x=2.5$. Pour la perte quadratique, la correction constante optimale dans une feuille est la moyenne des résidus qui y arrivent :
 
-- feuille gauche : \((-4-2)/2=-3\) ;
-- feuille droite : \((2+4)/2=3\).
+- feuille gauche : $(-4-2)/2=-3$ ;
+- feuille droite : $(2+4)/2=3$.
 
-L'arbre correcteur \(h_1\) renvoie donc \(-3\) à gauche et \(+3\) à droite. Il ne prédit pas directement la cible \(y\) : il apprend une correction à ajouter au prédicteur courant.
+L'arbre correcteur $h_1$ renvoie donc $-3$ à gauche et $+3$ à droite. Il ne prédit pas directement la cible $y$ : il apprend une correction à ajouter au prédicteur courant.
 
-On n'ajoute pas nécessairement toute cette correction. Avec un taux d'apprentissage \(\eta=0.1\) et une amplitude \(\rho_1=1\), la mise à jour est :
+On n'ajoute pas nécessairement toute cette correction. Avec un taux d'apprentissage $\eta=0.1$ et une amplitude $\rho_1=1$, la mise à jour est :
 
-\[
+$
 F_1(x)=F_0(x)+\eta\rho_1h_1(x)
 =
 \begin{cases}
 5.7 & x\leq2.5,\\
 6.3 & x>2.5.
 \end{cases}
-\]
+$
 
-| \(x\) | \(y\) | Résidu initial \(r_i\) | Correction \(h_1(x)\) | Nouvelle prédiction \(F_1(x)\) |
+| $x$ | $y$ | Résidu initial $r_i$ | Correction $h_1(x)$ | Nouvelle prédiction $F_1(x)$ |
 |---:|---:|---:|---:|---:|
 | 1 | 2 | -4 | -3 | 5,7 |
 | 2 | 4 | -2 | -3 | 5,7 |
 | 3 | 8 | 2 | 3 | 6,3 |
 | 4 | 10 | 4 | 3 | 6,3 |
 
-La somme des carrés des résidus passe de \(40\) avant la mise à jour à \(33,16\) après. L'arbre a donc réduit l'erreur quadratique sur ces quatre observations. Il n'a pas rendu les prédictions exactes : il a déplacé le modèle dans une direction qui améliore son ajustement.
+La somme des carrés des résidus passe de $40$ avant la mise à jour à $33,16$ après. L'arbre a donc réduit l'erreur quadratique sur ces quatre observations. Il n'a pas rendu les prédictions exactes : il a déplacé le modèle dans une direction qui améliore son ajustement.
 
 Ce calcul illustre une étape d'apprentissage sur les données d'entraînement. Il ne mesure pas la performance sur de nouvelles observations et ne prouve pas que l'ajout d'arbres continuera d'améliorer la généralisation.
 
@@ -79,25 +79,25 @@ Ce calcul illustre une étape d'apprentissage sur les données d'entraînement. 
 
 Dans le cas quadratique, les résidus ordinaires suffisent à construire la correction. Mais le Gradient Boosting est plus général que cette situation particulière.
 
-Notons \(F_{m-1}(x)\) le prédicteur après \(m-1\) étapes et \(\ell(y,F(x))\) la fonction de perte. Pour chaque observation, on calcule le gradient de la perte par rapport au score courant, puis on prend son opposé :
+Notons $F_{m-1}(x)$ le prédicteur après $m-1$ étapes et $\ell(y,F(x))$ la fonction de perte. Pour chaque observation, on calcule le gradient de la perte par rapport au score courant, puis on prend son opposé :
 
-\[
+$
 r_{im}=
 -\left.
 \frac{\partial \ell(y_i,F(x_i))}
 {\partial F(x_i)}
 \right|_{F=F_{m-1}}.
-\]
+$
 
 Ces quantités sont appelées **pseudo-résidus**. Le nouvel arbre apprend une approximation de cette direction de correction, dans la classe de fonctions que les arbres peuvent représenter.
 
-Pour la perte quadratique \(\ell(y,F)=\tfrac12(y-F)^2\), le gradient négatif est exactement \(y-F\) : on retrouve les résidus classiques de l'exemple.
+Pour la perte quadratique $\ell(y,F)=\tfrac12(y-F)^2$, le gradient négatif est exactement $y-F$ : on retrouve les résidus classiques de l'exemple.
 
-Pour une perte différente, la correction change. Avec la log-loss binaire et un score \(F\) interprété comme un logit, la probabilité prédite est \(p=\sigma(F)\), où \(\sigma\) est la fonction sigmoïde. Pour une étiquette \(y\in\{0,1\}\), le pseudo-résidu vaut :
+Pour une perte différente, la correction change. Avec la log-loss binaire et un score $F$ interprété comme un logit, la probabilité prédite est $p=\sigma(F)$, où $\sigma$ est la fonction sigmoïde. Pour une étiquette $y\in\{0,1\}$, le pseudo-résidu vaut :
 
-\[
+$
 r=y-\sigma(F).
-\]
+$
 
 Ce n'est pas l'erreur de classe après seuillage. C'est une direction de correction du score probabiliste. Les résidus ordinaires ne sont donc pas une recette universelle : ils sont le cas particulier associé à la perte quadratique, à un facteur de convention près.
 
@@ -105,22 +105,22 @@ Une fois l'arbre ajusté, les valeurs de ses feuilles peuvent elles-mêmes être
 
 ## Un modèle additif construit séquentiellement
 
-Après \(m\) étapes, le modèle s'écrit comme une somme de corrections :
+Après $m$ étapes, le modèle s'écrit comme une somme de corrections :
 
-\[
+$
 F_m(x)=F_0(x)+\sum_{k=1}^{m}\eta\,\rho_k h_k(x).
-\]
+$
 
 De manière récursive :
 
-\[
+$
 F_m(x)=F_{m-1}(x)+\eta\,\rho_m h_m(x).
-\]
+$
 
-- \(F_0\) est le prédicteur initial, souvent une constante qui minimise la perte.
-- \(h_m\) est le nouvel apprenant, par exemple un arbre de régression.
-- \(\rho_m\) règle l'amplitude de sa contribution selon la procédure retenue.
-- \(\eta\) est le taux d'apprentissage, ou *learning rate*.
+- $F_0$ est le prédicteur initial, souvent une constante qui minimise la perte.
+- $h_m$ est le nouvel apprenant, par exemple un arbre de régression.
+- $\rho_m$ règle l'amplitude de sa contribution selon la procédure retenue.
+- $\eta$ est le taux d'apprentissage, ou *learning rate*.
 
 Chaque arbre est donc conditionné par les prédictions de l'ensemble déjà construit. Les arbres ne votent pas indépendamment : leur somme forme un unique prédicteur additif, dont les étapes sont liées.
 
