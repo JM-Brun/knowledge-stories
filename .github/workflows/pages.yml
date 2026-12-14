@@ -30,10 +30,11 @@ jobs:
         run: |
           preview_sources="$RUNNER_TEMP/editorial-drafts"
           mkdir -p "$preview_sources"
-          for day in 14 15 20 21 22 23 24; do
-            source="calendar/days/jour-${day}.qmd"
+          for day in 8 14 15 20 21 22 23 24; do
+            day_padded="$(printf '%02d' "$day")"
+            source="calendar/days/jour-${day_padded}.qmd"
             if git cat-file -e "$GITHUB_SHA:$source" 2>/dev/null; then
-              git show "$GITHUB_SHA:$source" > "$preview_sources/jour-${day}.qmd"
+              git show "$GITHUB_SHA:$source" > "$preview_sources/jour-${day_padded}.qmd"
               echo "has_j${day}=true" >> "$GITHUB_OUTPUT"
               echo "Snapshotted J${day} from the checked-out commit." >> "$GITHUB_STEP_SUMMARY"
             else
@@ -162,10 +163,11 @@ jobs:
           retention-days: 7
       - name: Render J20 and J24 editorial drafts (isolated previews)
         run: |
-          for day in 14 15 20 21 22 23 24; do
+          for day in 8 14 15 20 21 22 23 24; do
             # Read the source snapshot taken before the site build and Quarto
             # pre-render hooks can alter the working tree.
-            source="$RUNNER_TEMP/editorial-drafts/jour-${day}.qmd"
+            day_padded="$(printf '%02d' "$day")"
+            source="$RUNNER_TEMP/editorial-drafts/jour-${day_padded}.qmd"
             if [ ! -f "$source" ]; then continue; fi
             preview_dir="$RUNNER_TEMP/day-${day}-editorial-preview"
             mkdir -p "$preview_dir/days"
@@ -213,11 +215,15 @@ jobs:
                 exit 1
               fi
             fi
-            if [ "$day" = "14" ] || [ "$day" = "15" ] || [ "$day" = "21" ] || [ "$day" = "22" ] || [ "$day" = "23" ]; then
+            if [ "$day" = "8" ] || [ "$day" = "14" ] || [ "$day" = "15" ] || [ "$day" = "21" ] || [ "$day" = "22" ] || [ "$day" = "23" ]; then
               display_math_count="$(grep -o 'class="math display"' "$page" | wc -l | tr -d ' ')"
               inline_math_count="$(grep -o 'class="math inline"' "$page" | wc -l | tr -d ' ')"
               echo "J${day} rendered math: $display_math_count display blocks, $inline_math_count inline expressions." | tee -a "$GITHUB_STEP_SUMMARY"
-              if [ "$day" = "14" ]; then
+              if [ "$day" = "8" ]; then
+                expected_title="Sept piles sur dix : est-ce assez pour conclure"
+                minimum_display=10
+                minimum_inline=30
+              elif [ "$day" = "14" ]; then
                 expected_title="Corriger ses erreurs, arbre après arbre"
                 minimum_display=7
                 minimum_inline=20
@@ -264,6 +270,15 @@ jobs:
           name: day-24-editorial-preview
           path: ${{ runner.temp }}/day-24-editorial-preview/site/
           if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload J08 editorial preview
+        if: always() && github.event_name == 'pull_request' && steps.snapshot.outputs.has_j8 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-08-editorial-preview
+          path: ${{ runner.temp }}/day-8-editorial-preview/site/
+          if-no-files-found: error
           retention-days: 7
 
       - name: Upload J14 editorial preview
