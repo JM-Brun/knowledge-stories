@@ -129,7 +129,7 @@ Depuis l'inventaire initial, le chantier de traçabilité a progressé :
 - Une proposition privée ajoute deux fiches canoniques : évaluation-interpolation / Toom–Cook et convolution / TFD / FFT / NTT. Leur statut et leurs relations sont suivis dans le référentiel privé, sans exposition des identifiants dans Knowledge Stories.
 - [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622) renseigne les identifiants canoniques des trois articles Karatsuba dont le champ `concepts` était vide.
 - Les sept articles jumeaux sont déjà concernés par [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622).
-- Les PR #662 et #622 sont ouvertes et fusionnables à cette vérification ; elles restent en brouillon.
+- La PR #622 est ouverte, en brouillon et fusionnable à cette vérification.
 
 Les trois familles d'articles ont donc maintenant une proposition de couverture article → concepts. La projection éditoriale publique ne publie pas ces relations canoniques. Les articles restent en revue ; les relations et statuts des concepts sont gérés séparément dans le référentiel privé.
 
@@ -137,7 +137,7 @@ Les trois familles d'articles ont donc maintenant une proposition de couverture 
 
 Le test existant `tests/test_taxonomy_navigation.py` exige que chaque ID de concept affecté à un index taxonomique apparaisse explicitement dans cet index sous forme ``id``. Les deux IDs ajoutés sont maintenant visibles dans `wiki/concepts/mathematiques/index.md`. Les tests `wk-semantic check-corpus`, `wk-sync --registry-only`, `wk-lint` et le build complet n'ont pas été exécutés dans cette session ; la CI n'a pas été déclenchée.
 
-La PR #662 a été corrigée après inspection pour préserver les commandes LaTeX et les retours à la ligne Markdown, intégrer les liens dans les sections de navigation existantes (sans créer de doublons) et limiter la provenance de la fiche Toom à la source primaire Toom (1963).
+La proposition de concepts du référentiel privé a été corrigée pour préserver les commandes LaTeX, les retours à la ligne Markdown et la provenance primaire de Toom (1963).
 
 ### Synchronisation des branches et vocabulaire contrôlé — 14 décembre 2026, 16:54 UTC
 
@@ -170,7 +170,7 @@ La comparaison Git confirme 11 fichiers modifiés, sans retard sur `main`. Les t
 | Trois voyageurs | Formaliser les trajectoires et rencontres ; calculer les temps propres par segments ; interpréter les comparaisons | « 1. Définir précisément le scénario », « 2. Organiser les trois trajectoires », « 3. Calculer les durées propres », « 4. Interpréter le résultat sans règle simpliste », « 5. Ce que les rencontres permettent réellement d'affirmer » | Progression cohérente. L'exercice doit faire identifier les événements communs avant de comparer les montres. |
 | Karatsuba — mécanisme | Décomposer en blocs ; dériver l'identité ; calculer un exemple ; distinguer identité et complexité récursive | « Le mécanisme : une multiplication en moins », « Un exemple pas à pas », « Un algorithme récursif, pas seulement une identité », « Pourquoi Karatsuba est-il plus rapide ? » | Bonne correspondance, avec exemple et exercices de transfert présents. |
 | Complexité de Karatsuba | Établir la récurrence ; démontrer l'ordre ; distinguer tailles idéales et exactes ; compter les feuilles | « Suivre un appel concret jusqu'à la récurrence », « Analyser la récurrence… », « Compter les multiplications aux feuilles », « Une précision sur les tailles réelles des blocs », « Vérifier une borne par induction » | Couverture structurée. Les modèles d'arrondi et les hypothèses du théorème maître doivent rester explicites. |
-| Toom–Cook | Représenter par polynômes ; expliquer l'évaluation ; interpoler exactement ; relier à Karatsuba | « 2. De Karatsuba à Toom–Cook : penser en polynômes », « 2.1 Le changement de représentation », « 2.2 Toom–Cook à trois blocs », « Vérifier l'interpolation sur un exemple numérique », « Repère historique : l'article de Toom (1963) » | Très bon alignement annoncé par les sections. La PR #622 ajoute les IDs ; le concept canonique correspondant reste proposé en draft dans #662. |
+| Toom–Cook | Représenter par polynômes ; expliquer l'évaluation ; interpoler exactement ; relier à Karatsuba | « 2. De Karatsuba à Toom–Cook : penser en polynômes », « 2.1 Le changement de représentation », « 2.2 Toom–Cook à trois blocs », « Vérifier l'interpolation sur un exemple numérique », « Repère historique : l'article de Toom (1963) » | Très bon alignement annoncé par les sections. Le concept correspondant est suivi dans le référentiel privé ; aucun identifiant privé n'est exposé dans l'article. |
 | FFT et convolution | Relier produit et convolution ; expliquer TFD ; justifier le padding ; distinguer calcul approché et exact | « 1.1 Le produit de polynômes est une convolution », « 1.2 L'idée de la transformée de Fourier discrète », « 1.3 Un point crucial : éviter la convolution circulaire », « 1.4 Comment cela devient-il une multiplication exacte d'entiers ? » | Alignement direct. La NTT et les garanties exactes doivent être traitées sans confondre les modèles de calcul. |
 | Frontière théorique | Comparer les bornes et modèles ; distinguer les statuts de preuve ; séparer bornes conditionnelles/inconditionnelles ; relativiser l'intérêt pratique | « 1. Les résultats et leurs statuts de preuve », « 2. Comment lire ces résultats », « 3. Pour vérifier que l'on a compris » | Bonne architecture argumentative. Le principal risque n'est pas l'absence de section, mais l'obsolescence rapide des statuts et la confusion entre preuve d'un résultat apparenté et preuve du manuscrit discuté. |
 
@@ -188,7 +188,7 @@ La comparaison Git confirme 11 fichiers modifiés, sans retard sur `main`. Les t
 
 ### Constat
 
-Le contrôle des 12 articles a révélé une non-conformité au critère de l'issue #246 relatif à l'absence de divulgation de chemins ou artefacts internes : chacun contenait en fin de page une section « Dans Wiki Knowledge » qui exposait des URL vers des fichiers du dépôt privé `JM-Brun/wiki-knowledge`. Trois articles Karatsuba contenaient en outre des liens directs vers des fiches de sources privées dans leur corps de texte. Un article des jumeaux (trois voyageurs) renvoyait également à deux concepts privés.
+Le contrôle des 12 articles a révélé une non-conformité au critère de l'issue #246 relatif à l'absence de divulgation de chemins ou artefacts internes : chacun contenait en fin de page une section « Dans Wiki Knowledge » qui exposait des URL vers des fichiers du référentiel documentaire privé. Trois articles Karatsuba contenaient en outre des liens directs vers des fiches de sources privées dans leur corps de texte. Un article des jumeaux (trois voyageurs) renvoyait également à deux concepts privés.
 
 Ces liens n'étaient pas des références bibliographiques publiques : ils exposaient la structure et les chemins d'un référentiel privé, sans garantir l'accès au lecteur de Knowledge Stories. Leur présence contredisait le principe d'autonomie de la projection éditoriale.
 
