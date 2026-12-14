@@ -22,15 +22,15 @@ Ne pas transformer ces exercices en validation de statut scientifique : ils test
 
 **Objectif ciblé.** Dériver le temps propre à partir de la trajectoire, et ne pas appliquer un unique facteur de Lorentz à un mouvement dont la vitesse varie.
 
-**Énoncé.** Dans un référentiel inertiel de Minkowski, une horloge suit une trajectoire temporelle pendant 10 ans de temps coordonnée. Sa vitesse vaut (0{,}6c) pendant les 6 premières années, puis (0{,}8c) pendant les 4 dernières. On néglige la durée des transitions entre ces phases. Calculer le temps propre total. Comparer au résultat qu'on obtiendrait en remplaçant à tort les deux phases par une vitesse constante égale à la moyenne arithmétique des vitesses.
+**Énoncé.** Dans un référentiel inertiel de Minkowski, une horloge suit une trajectoire temporelle pendant 10 ans de temps coordonnée. Sa vitesse vaut $0{,}6c$ pendant les 6 premières années, puis $0{,}8c$ pendant les 4 dernières. On néglige la durée des transitions entre ces phases. Calculer le temps propre total. Comparer au résultat qu'on obtiendrait en remplaçant à tort les deux phases par une vitesse constante égale à la vitesse moyenne temporelle.
 
 **Correction raisonnée.**
 
-Sur chaque phase, (d\tau=dt\sqrt{1-v^2/c^2}). La première phase contribue (6\sqrt{1-0{,}6^2}=6\times0{,}8=4{,}8) ans. La seconde contribue (4\sqrt{1-0{,}8^2}=4\times0{,}6=2{,}4) ans. Le total est donc **7,2 ans**.
+Sur chaque phase, $d\tau=dt\sqrt{1-v^2/c^2}$. La première phase contribue $6\sqrt{1-0{,}6^2}=6\times0{,}8=4{,}8$ ans. La seconde contribue $4\sqrt{1-0{,}8^2}=4\times0{,}6=2{,}4$ ans. Le total est donc **7,2 ans**.
 
-La moyenne arithmétique des vitesses vaut (0{,}68c). L'utiliser sur les 10 ans donnerait (10\sqrt{1-0{,}68^2}\approx7{,}33) ans : ce résultat est différent, car la fonction (v\mapsto\sqrt{1-v^2/c^2}) n'est pas linéaire et les deux vitesses ne durent pas le même temps. Il faut intégrer ou sommer les contributions phase par phase.
+La vitesse moyenne temporelle vaut $(6\times0{,}6+4\times0{,}8)/10=0{,}68c$. L'utiliser sur les 10 ans donnerait $10\sqrt{1-0{,}68^2}\approx7{,}33$ ans : ce résultat est différent, car la fonction $v\mapsto\sqrt{1-v^2/c^2}$ n'est pas linéaire. Même la vitesse moyenne temporelle ne suffit donc pas à reconstruire l'intégrale du temps propre. Il faut intégrer ou sommer les contributions phase par phase.
 
-**Piège diagnostiqué.** Confondre moyenne des vitesses et moyenne du facteur de Lorentz / de l'intégrande du temps propre.
+**Piège diagnostiqué.** Croire que le temps propre se calcule en remplaçant une vitesse variable par sa moyenne, alors que l'intégrande est une fonction non linéaire de la vitesse.
 
 **Critère de réussite.** Le lecteur écrit une somme pondérée par les durées, obtient 7,2 ans et explique pourquoi la vitesse moyenne ne suffit pas.
 
@@ -40,15 +40,15 @@ La moyenne arithmétique des vitesses vaut (0{,}68c). L'utiliser sur les 10 ans 
 
 **Objectif ciblé.** Appliquer la transformation temporelle de Lorentz en conservant une convention de signe cohérente, et distinguer date attribuée et lecture d'horloge.
 
-**Énoncé.** Un événement du vaisseau se produit aux coordonnées terrestres (t=4\) ans et (x=3\) années-lumière. On prend (c=1\) année-lumière/an. Juste avant cet événement, le référentiel inertiel du vaisseau se déplace à (u=+0{,}6c) par rapport à la Terre ; juste après, le référentiel utilisé se déplace à (u=-0{,}6c). Pour chacun des deux référentiels, déterminer la date terrestre de l'événement simultané avec l'événement du vaisseau, en utilisant (t'=\gamma(t-ux/c^2)). Calculer l'écart entre les deux dates et interpréter-le.
+**Énoncé.** Un événement du vaisseau se produit aux coordonnées terrestres $t=4$ ans et $x=3$ années-lumière. On prend $c=1$ année-lumière/an. Juste avant cet événement, le référentiel inertiel du vaisseau se déplace à $u=+0{,}6c$ par rapport à la Terre ; juste après, le référentiel utilisé se déplace à $u=-0{,}6c$. Pour chacun des deux référentiels, déterminer la date terrestre de l'événement simultané avec l'événement du vaisseau, en utilisant $t'=\gamma(t-ux/c^2)$. Calculer l'écart entre les deux dates et interpréter-le.
 
 **Correction raisonnée.**
 
-À (t'=\mathrm{constante}), les événements terrestres simultanés avec l'événement du vaisseau vérifient (t_{\mathrm{Terre}}=t-ux/c^2). Avec (u=+0{,}6c), on obtient (4-0{,}6\times3=2{,}2\) ans. Avec (u=-0{,}6c), on obtient (4+0{,}6\times3=5{,}8\) ans. L'écart entre les deux attributions est **3,6 ans**.
+À $t'=\mathrm{constante}$, les événements terrestres simultanés avec l'événement du vaisseau vérifient $t_{\mathrm{Terre}}=t-ux/c^2$. Avec $u=+0{,}6c$, on obtient $4-0{,}6\times3=2{,}2$ ans. Avec $u=-0{,}6c$, on obtient $4+0{,}6\times3=5{,}8$ ans. L'écart entre les deux attributions est **3,6 ans**.
 
-Aucune horloge terrestre ne saute de 2,2 à 5,8 ans. Les deux valeurs désignent deux événements terrestres distincts, chacun déclaré simultané avec le même événement local du vaisseau par un référentiel différent. Le facteur (\gamma) n'intervient pas dans cette résolution à (t'=\mathrm{constante}), car il multiplie les deux côtés de la relation sans modifier la condition de simultanéité.
+Aucune horloge terrestre ne saute de 2,2 à 5,8 ans. Les deux valeurs désignent deux événements terrestres distincts, chacun déclaré simultané avec le même événement local du vaisseau par un référentiel différent. Le facteur $\gamma$ n'intervient pas dans cette résolution à $t'=\mathrm{constante}$, car il multiplie les deux côtés de la relation sans modifier la condition de simultanéité.
 
-**Piège diagnostiqué.** Interpréter le changement de date attribuée comme une accélération de l'horloge distante, ou oublier le signe de (u).
+**Piège diagnostiqué.** Interpréter le changement de date attribuée comme une accélération de l'horloge distante, ou oublier le signe de $u$.
 
 **Critère de réussite.** Le lecteur obtient 2,2 ans et 5,8 ans, justifie le signe, puis identifie explicitement les deux événements distants différents.
 
@@ -58,15 +58,15 @@ Aucune horloge terrestre ne saute de 2,2 à 5,8 ans. Les deux valeurs désignent
 
 **Objectif ciblé.** Distinguer accélération propre et différence de temps propre, et raisonner sur les trajectoires complètes.
 
-**Énoncé.** Deux voyageurs partent du même événement depuis une station inertielle, dans des directions opposées, à la même vitesse de valeur absolue (0{,}8c). Au même instant du référentiel de la station, ils font demi-tour de façon symétrique, puis reviennent à la station et se retrouvent au même événement. Leurs profils de vitesse en fonction du temps de la station sont identiques en valeur absolue. Un lecteur affirme : « Celui qui a subi la plus forte accélération propre sera nécessairement le plus jeune ; c'est l'accélération qui retire du temps à l'horloge. » Cette conclusion est-elle justifiée ?
+**Énoncé.** Deux voyageurs partent du même événement depuis une station inertielle, dans des directions opposées, à la même vitesse de valeur absolue $0{,}8c$. Au même instant du référentiel de la station, ils font demi-tour de façon symétrique, puis reviennent à la station et se retrouvent au même événement. Leurs profils de vitesse en fonction du temps de la station sont identiques en valeur absolue. Un lecteur affirme : « Celui qui a subi la plus forte accélération propre sera nécessairement le plus jeune ; c'est l'accélération qui retire du temps à l'horloge. » Cette conclusion est-elle justifiée ?
 
 **Correction raisonnée.**
 
 Non. Par symétrie, les deux lignes d'univers sont reliées par une réflexion spatiale dans le référentiel de la station. Elles ont donc la même vitesse en valeur absolue à chaque instant de temps coordonnée. Leurs temps propres sont égaux :
-\[
+$$
 \Delta\tau_1=\int\sqrt{1-v_1(t)^2/c^2}\,dt
 =\int\sqrt{1-v_2(t)^2/c^2}\,dt=\Delta\tau_2.
-\]
+$$
 Les deux voyageurs subissent des accélérations propres de même profil en valeur absolue dans ce scénario symétrique ; aucun ne revient plus jeune que l'autre. Plus généralement, la seule valeur maximale de l'accélération propre ne détermine pas le temps propre accumulé : il faut connaître la trajectoire complète et les événements de rencontre.
 
 **Piège diagnostiqué.** Attribuer à l'accélération une pénalité universelle de vieillissement, sans intégrer le temps propre sur la trajectoire.
