@@ -58,7 +58,7 @@ Aucune horloge terrestre ne saute de 2,2 à 5,8 ans. Les deux valeurs désignent
 
 **Objectif ciblé.** Distinguer accélération propre et différence de temps propre, et raisonner sur les trajectoires complètes.
 
-**Énoncé.** Deux voyageurs partent du même événement depuis une station inertielle, dans des directions opposées, à la même vitesse de valeur absolue $0{,}8c$. Au même instant du référentiel de la station, ils font demi-tour de façon symétrique, puis reviennent à la station et se retrouvent au même événement. Leurs profils de vitesse en fonction du temps de la station sont identiques en valeur absolue. Un lecteur affirme : « Celui qui a subi la plus forte accélération propre sera nécessairement le plus jeune ; c'est l'accélération qui retire du temps à l'horloge. » Cette conclusion est-elle justifiée ?
+**Énoncé.** Deux voyageurs partent du même événement depuis une station inertielle, dans des directions opposées, à la même vitesse de valeur absolue $0{,}8c$. Au même instant du référentiel de la station, ils font demi-tour de façon symétrique, puis reviennent à la station et se retrouvent au même événement. Leurs profils de vitesse en fonction du temps de la station sont identiques en valeur absolue. Un lecteur affirme : « Dès qu'une trajectoire comporte une accélération propre, cette accélération suffit à déterminer le vieillissement relatif ; le voyageur qui accélère le plus doit revenir plus jeune. » Peut-on déduire une différence d'âge entre ces deux voyageurs à partir de la seule présence de l'accélération ?
 
 **Correction raisonnée.**
 
@@ -69,7 +69,7 @@ $$
 $$
 Les deux voyageurs subissent des accélérations propres de même profil en valeur absolue dans ce scénario symétrique ; aucun ne revient plus jeune que l'autre. Plus généralement, la seule valeur maximale de l'accélération propre ne détermine pas le temps propre accumulé : il faut connaître la trajectoire complète et les événements de rencontre.
 
-**Piège diagnostiqué.** Attribuer à l'accélération une pénalité universelle de vieillissement, sans intégrer le temps propre sur la trajectoire.
+**Piège diagnostiqué.** Traiter l'accélération propre comme une explication autonome du différentiel d'âge. La présence d'une accélération ne permet pas, à elle seule, de classer les âges ; il faut comparer les lignes d'univers et intégrer le temps propre. Cela ne nie pas que, dans le scénario standard à événements de rencontre fixés, la trajectoire inertielle maximise le temps propre.
 
 **Critère de réussite.** Le lecteur réfute l'affirmation en invoquant la symétrie des profils de vitesse et l'intégrale du temps propre, plutôt qu'en se contentant de dire que « les deux accélèrent ».
 
