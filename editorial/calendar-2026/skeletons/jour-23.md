@@ -56,7 +56,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Concept pivot :** `time-series-forecasting-and-chronological-validation`, présent dans Wiki Knowledge `main` au statut `draft`. Il formalise l'origine, l'horizon, la disponibilité des covariables, les fenêtres d'entraînement et la politique de mise à jour. Il complète `experimental-validation-and-data-leakage` et `statistical-inference-and-uncertainty` sans les remplacer.
 
-**Notions à couvrir :** index temporel et fréquence, origine de prévision, horizon \(h\), tendance, saisonnalité, dépendance/autocorrélation, retards (lags), baseline naïve et saisonnière naïve, fenêtre d'entraînement croissante ou glissante, évaluation à origine glissante.
+**Notions à couvrir :** index temporel et fréquence, origine de prévision, horizon \\(h\\), baseline naïve et saisonnière naïve, origine fixe ou glissante, fenêtre d'entraînement croissante ou glissante, politique de mise à jour, disponibilité des variables et évaluation à origine glissante. La tendance, la saisonnalité et l'autocorrélation ne sont pas développées dans cet article : elles relèvent d'une journée dédiée à l'analyse des séries.
 
 **Distinctions structurantes :** prédire une valeur future à une origine donnée n'est pas interpoler une valeur manquante au milieu d'une série ; un split chronologique n'est pas un protocole complet sans horizon, politique de mise à jour et disponibilité des covariables ; la stationnarité et ses tests sont hors du périmètre de cet article : ils nécessitent une fiche dédiée et ne doivent pas être réduits à une lecture visuelle de la tendance.
 
