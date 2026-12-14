@@ -116,14 +116,14 @@ J03 (distributions), J04 (covariance), J13 (partitions supervisées).
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
-## 9. Sources canonisées — statut draft, audit détaillé en attente
+## 9. Sources canonisées et traçabilité documentaire
 
-Les quatre notes de sources ont été ajoutées aux sources brutes par la PR [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593), puis canonisées dans Wiki Knowledge `main` par la fusion de [PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624). Les fiches canoniques restent `draft` ; l'audit détaillé des claims et localisateurs et la validation scientifique restent à faire.
+Le concept et les quatre fiches sources sont intégrés dans Wiki Knowledge `main` par [PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624). La matrice canonique affirmation → source → localisateur est disponible dans [l'audit J22](https://github.com/JM-Brun/wiki-knowledge/blob/main/docs/research/j22-claim-source-audit-2026-12-14.md), ajouté par [PR #634](https://github.com/JM-Brun/wiki-knowledge/pull/634). Le concept et les quatre sources restent `draft` ; l'audit localise les claims structurants, mais ne vaut pas validation globale.
 
 - **Jain (2010), « Data clustering: 50 years beyond K-means »**, *Pattern Recognition Letters*, 31(8), 651–666, DOI [10.1016/j.patrec.2009.09.011](https://doi.org/10.1016/j.patrec.2009.09.011). Revue de cadrage sur les hypothèses des méthodes, la représentation, la similarité et la validation.
-- **Lloyd (1982), « Least squares quantization in PCM »**, *IEEE Transactions on Information Theory*, 28(2), 129–137, DOI [10.1109/TIT.1982.1056489](https://doi.org/10.1109/TIT.1982.1056489). Référence algorithmique pour l'alternance affectation/mise à jour et l'objectif quadratique.
+- **Lloyd (1982), « Least squares quantization in PCM »**, *IEEE Transactions on Information Theory*, 28(2), 129–137, DOI [10.1109/TIT.1982.1056489](https://doi.org/10.1109/TIT.1982.1056489). Référence de portée scalaire : quantification unidimensionnelle en PCM, avec représentants par moyenne conditionnelle et cellules de plus proche représentant. Ne pas lui attribuer la dérivation directe du K-means multidimensionnel ; voir Jain (2010) et Arthur & Vassilvitskii (2007) pour ce dernier.
 - **Arthur & Vassilvitskii (2007), « k-means++: The advantages of careful seeding »**, Proceedings of the 18th Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2007), pp. 1027–1035 ([notice bibliographique Google Research](https://research.google/pubs/k-means-the-advantages-of-careful-seeding/), [PDF auteur](https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf)). Pas de DOI répertorié dans DBLP ; ne pas utiliser l'identifiant 10.5555 comme DOI. Référence sur l'initialisation ; sa garantie ne doit pas être présentée comme une garantie d'optimum global.
-- **Documentation scikit-learn — Clustering**, [guide utilisateur](https://scikit-learn.org/stable/modules/clustering.html), consulté le 9 décembre 2026. Référence d'implémentation et de comparaison des méthodes ; ne remplace pas les sources théoriques.
+- **Documentation scikit-learn — Clustering**, [guide utilisateur versionné 1.9](https://scikit-learn.org/1.9/modules/clustering.html), documentation 1.9.1 observée le 9 décembre 2026. Référence d'implémentation et de comparaison des méthodes ; ne remplace pas les sources théoriques.
 
 Les sources ne justifient pas de présenter k-means comme une méthode universelle. Les mesures internes évaluent une géométrie définie, pas la réalité ni l'utilité intrinsèque des groupes.
 
@@ -152,43 +152,12 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
 
 
-## 12. État de la branche documentaire — 11 décembre 2026
 
-Le concept `cluster-analysis-and-k-means` et les quatre fiches sources ont été fusionnés dans la PR #616, mais uniquement vers la branche temporaire `ingest/j19-bootstrap-inference-sources`, pas vers `main`. La PR #612 qui portait cette branche a été fermée sans fusion ; la pile ne constitue donc pas une intégration canonique. [Wiki Knowledge PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624) reprend proprement les seuls changements J21/J22 contre `main`. Elle reste ouverte et non validée. Le corpus comprend Jain (2010), Lloyd (1982), Arthur & Vassilvitskii (2007) et la documentation scikit-learn clustering (version observée 1.9.1). Le DOI retenu pour Arthur & Vassilvitskii est `10.1145/1283383.1283494`, distinct de l'identifiant de catalogue `10.5555`. Les quatre sources et le concept restent `draft` ; aucun article J22 n'est rédigé et le manifeste reste `outline`.
+## 12. État documentaire et conditions de rédaction
 
+- **Intégration canonique :** le concept `cluster-analysis-and-k-means` et ses quatre fiches sources sont présents dans Wiki Knowledge `main` depuis la PR #624 ; la portée de Lloyd (1982) a été rectifiée par [PR #630](https://github.com/JM-Brun/wiki-knowledge/pull/630).
+- **Traçabilité :** la matrice J22 est intégrée dans Wiki Knowledge par [PR #634](https://github.com/JM-Brun/wiki-knowledge/pull/634) ; elle constitue la référence de travail pour les claims effectivement retenus dans le futur article.
+- **Statut :** le concept et les quatre sources restent `draft`. Les contrôles Actions des commits récents ont échoué avant allocation d'un runner (`runner_id=0`, aucune étape exécutée) ; ils ne valident ni n'invalident le contenu et ne remplacent pas la revue documentaire.
+- **Rédaction :** aucun article n'est rédigé ; le manifeste reste `outline`. La rédaction attend la validation globale du concept et des fiches sources, la vérification des claims retenus et la fixation de l'angle pédagogique.
 
-## Mise à jour de suivi — 11 décembre 2026
-
-Le concept `cluster-analysis-and-k-means` et ses fiches sources sont proposés dans Wiki Knowledge PR #624, non fusionnée dans `main`. Les workflows privés associés à cette PR ont échoué avant toute étape (`runner_id=0`, sans logs exploitables) ; la cause reste indéterminée et aucune validation automatisée n'est revendiquée. Le calcul construit sur `x=(0,1,2,8,9,10)` a été vérifié : affectations `{0,1,2}` et `{8,9,10}`, centroïdes 1 et 9, inertie intra-cluster 4. Cette vérification algébrique ne remplace pas l'audit des sources ni la validation du concept. Le dossier reste un squelette ; aucun article n'est rédigé.
-
-
-## Rectification de statut — 12 décembre 2026
-
-Cette mise à jour **remplace les états de suivi antérieurs du 11 décembre** qui indiquaient que la PR #624 était encore ouverte.
-
-La PR [Wiki Knowledge #624](https://github.com/JM-Brun/wiki-knowledge/pull/624) a été fusionnée dans `main` le 11 décembre 2026. Le concept `cluster-analysis-and-k-means` et ses quatre fiches sources canoniques sont présents dans `main`. Les cinq documents restent `draft` ; leur intégration n'établit pas encore la validation détaillée des claims et localisateurs. Le job transversal `Document ID reference audit` a échoué après la fusion sur l'inventaire des identifiants legacy ; le job matriciel a été ignoré. Ce résultat ne constitue ni une validation ni une réfutation scientifique du corpus clustering.
-
-Le dossier reste un squelette, l'article n'est pas rédigé et le manifeste demeure `outline`. Le calcul construit sur `x=(0,1,2,8,9,10)` a été vérifié : affectations `{0,1,2}` et `{8,9,10}`, centroïdes 1 et 9, inertie intra-cluster 4.
-
-## Audit documentaire — 14 décembre 2026
-
-La présence du concept et des quatre fiches sources dans Wiki Knowledge `main` est confirmée. La matrice canonique de traçabilité [J22 — audit des affirmations et des localisateurs](https://github.com/JM-Brun/wiki-knowledge/blob/main/docs/research/j22-claim-source-audit-2026-12-14.md) a été créée et fusionnée par [Wiki Knowledge PR #634](https://github.com/JM-Brun/wiki-knowledge/pull/634). Elle relie les affirmations structurantes aux passages de Jain (2010), Arthur & Vassilvitskii (2007), Lloyd (1982) et de la documentation scikit-learn 1.9.1. Le concept et les sources restent toutefois `draft` ; l'existence de cette matrice ne vaut pas validation globale.
-
-**Rectification de portée — Lloyd (1982).** La PR [Wiki Knowledge #630](https://github.com/JM-Brun/wiki-knowledge/pull/630) qualifie correctement le papier comme une étude de quantification scalaire sur un axe réel, dans le contexte du PCM. Les sections IV–VI (équations 14–20, pp. 131–133) établissent les représentants par moyenne conditionnelle, les cellules de plus proche représentant avec frontières aux milieux, puis une procédure alternée. Cette source constitue un contexte historique et mathématique unidimensionnel ; elle ne dérive pas directement le K-means multidimensionnel.
-
-Les références multidimensionnelles sont Jain §2.3 et Arthur & Vassilvitskii §§1–2.1 ; la garantie k-means++ doit rester décrite comme une borne en espérance sur le potentiel après seeding, non comme une garantie d'optimalité globale pour chaque exécution. La documentation scikit-learn a été épinglée sur l'URL versionnée [1.9](https://scikit-learn.org/1.9/modules/clustering.html), qui identifie la version 1.9.1.
-
-Le calcul didactique de l'itération reste correct ; il ne valide ni le choix de `k`, ni l'existence de groupes naturels. Aucun article n'est rédigé ; le manifeste reste `outline`.
-
-
-### Localisateurs désormais vérifiés
-
-La référence de Jain (2010) suffit à soutenir directement le K-means multidimensionnel ; l'ajout d'une nouvelle source vectorielle n'est donc pas nécessaire pour le noyau de J22 :
-- §2, pp. 652–653 : cadrage du clustering, rôle de la représentation et de la similarité, diversité des formes/densités et caractère exploratoire ;
-- §2.3, pp. 654–655 : objectif de somme des carrés en dimension $d$, difficulté NP-hard, étapes d'affectation au centre le plus proche et de recalcul des centres ;
-- §2.4, p. 655 : dépendance au nombre $K$, à l'initialisation et à la métrique ; minima locaux et géométrie induite par la distance euclidienne ;
-- §3.4, p. 658, Fig. 8 : un algorithme peut produire trois partitions sur des données sans regroupement naturel.
-
-Arthur & Vassilvitskii (2007) : §1 et §2.1 pour la formulation multidimensionnelle, l'algorithme itératif et la décroissance de l'objectif ; §2.2 pour l'échantillonnage (D^2) ; §3, théorème 3.1, pour la garantie $E[\phi] \leq 8(\ln k+2)\phi_{OPT}$ sur le potentiel après initialisation. La garantie porte sur l'espérance de la phase de seeding, pas sur l'optimalité globale de chaque exécution.
-
-Lloyd (1982) reste un appui historique de portée scalaire uniquement ; Jain §2.3 et Arthur & Vassilvitskii §1–§2.1 portent les affirmations multidimensionnelles.
+Les localisateurs détaillés restent dans la note canonique Wiki Knowledge : ne pas recopier ici une seconde matrice qui deviendrait divergente.
