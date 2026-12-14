@@ -66,3 +66,14 @@ C'est le principal manque pédagogique restant. Ajouter un second exercice à l'
 ## Validation
 
 Audit fondé sur la comparaison des dix objectifs YAML avec le contenu des trois exercices et leurs corrections sur la branche de travail. Aucune compilation Astro/MDX, exécution de `npm test`, navigation clavier ou étude apprenant n'a été effectuée dans cette étape. Les appréciations de couverture sont des jugements éditoriaux explicites, pas des résultats expérimentaux.
+
+
+## Addendum — suite à l'intégration de l'épreuve de synthèse (14 décembre 2026)
+
+Le manque prioritaire relevé pour l'article 04 a été traité au niveau de la fiche de révision transversale, plutôt que par l'ajout d'un second exercice dans l'article. Le champ optionnel `synthesisCheck` de `SeriesRevisionData` permet à la série des jumeaux de proposer une question intégrative ; le composant partagé affiche la correction dans un élément natif `details/summary`. La série Karatsuba ne fournit pas ce champ et conserve donc son rendu actuel.
+
+L'épreuve demande d'articuler les temps propres (3 ans par segment), les dates terrestres attribuées comme simultanées au demi-tour (1,8 et 8,2 ans), les 10 ans effectivement accumulés par l'horloge terrestre, et la distinction entre accélération propre et pénalité temporelle. La correction diagnostique notamment la confusion entre simultanéité et réception optique, ainsi que l'interprétation d'un saut de simultanéité comme un saut physique d'horloge.
+
+**État de couverture après ajout :** le manque d'évaluation intégrative de l'objectif 04 est désormais traité au niveau de la série. Cela ne transforme pas les objectifs individuels non évalués dans les exercices d'article en objectifs couverts : la synchronisation d'Einstein (article 03), la dérivation depuis l'intervalle de Minkowski et la preuve générale de maximalité (article 02) restent des points à vérifier dans le texte et/ou dans les ressources de révision. L'épreuve est une question de synthèse éditoriale ; elle n'a pas été testée auprès d'apprenants.
+
+**Validation :** ajout du test structurel `tests/series-synthesis.test.js`. Le test, `npm test`, le build Astro/MDX et l'audit clavier/navigateur ne sont pas exécutés à ce stade. Aucune CI n'a été déclenchée.
