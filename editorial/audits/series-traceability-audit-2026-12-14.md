@@ -207,7 +207,8 @@ Sur la branche de [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-
 - zéro section `## Dans Wiki Knowledge` ;
 - les douze blocs `learningObjectives` sont présents ;
 - les identifiants canoniques privés ne sont pas publiés dans les frontmatters ;
-- les liens bibliographiques publics et les liens internes de parcours ont été conservés.
+- les liens bibliographiques publics et les liens internes de parcours ont été conservés ;
+- les deux audits éditoriaux liés depuis les vues de révision ont également été inspectés ; le dernier renvoi vers une fiche privée a été remplacé par des références DOI et arXiv publiques.
 
 Ce contrôle est une inspection textuelle des fichiers source, pas un test de rendu ou une preuve que chaque URL publique répond encore.
 
