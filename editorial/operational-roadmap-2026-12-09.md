@@ -1,6 +1,6 @@
 # Feuille de route opérationnelle — Knowledge Stories
 
-> **État de référence : 9 décembre 2026.** Cette feuille de route est une vue de pilotage des chantiers actifs, pas un registre canonique supplémentaire. Les issues GitHub restent les unités de travail et les documents propriétaires restent les références détaillées. Vérifier les états GitHub avant chaque décision : une case ou un état reproduit ici est une photographie, pas une preuve permanente.
+> **État de référence initial : 9 décembre 2026 ; actualisation calendrier : 14 décembre 2026.** Cette feuille de route est une vue de pilotage des chantiers actifs, pas un registre canonique supplémentaire. Les issues GitHub restent les unités de travail et les documents propriétaires restent les références détaillées. Les états ci-dessous sont des photographies datées, pas des preuves permanentes ; vérifier les issues et le manifeste avant toute décision.
 
 ## 1. Règles de pilotage
 
@@ -84,7 +84,17 @@
 
 ### 3.5 Calendrier Data Science & Machine Learning 2026 — publication pilotée par décision
 
-**Source d'état :** `calendar/data/calendar-2026.json`. Au 9 décembre, J01–J05 sont `published`, J06–J24 sont `outline`. Les squelettes J06–J24 ne sont pas des articles validés.
+**Source d'état :** `calendar/data/calendar-2026.json`, vérifiée le 14 décembre 2026. J01–J05 sont `published` ; J06–J24 restent `outline`. Le compteur est donc toujours 5/24. Ce statut ne décrit pas à lui seul la maturité des fichiers : plusieurs journées en `outline` ont un brouillon intégré dans `main`, tandis que d'autres n'ont qu'un squelette. Les issues individuelles font foi pour ce détail.
+
+**Mise à jour des journées avancées — 14 décembre :**
+- **J20** : premier brouillon autonome intégré ; modèle documentaire et cinq sources sont dans Wiki Knowledge `main`, statut `reviewed`. Calculs factoriels et revue scientifique initiale effectués. Reste le rendu HTML exploitable, l'inspection desktop/mobile, l'accessibilité, la durée réelle et la validation humaine ([#174](https://github.com/JM-Brun/knowledge-stories/issues/174)). La divergence de statut évoquée dans l'historique est résolue ; Wiki Knowledge #628 est close sans correction.
+- **J21–J22** : exemples numériques vérifiés et modèles documentaires proposés dans Wiki Knowledge PR #624, mais concepts et sources restent `draft`. La PR est mergeable au sens Git, pas validée : contrôles exploitables requis avant fusion. Les articles ne sont pas rédigés ([#175](https://github.com/JM-Brun/knowledge-stories/issues/175), [#176](https://github.com/JM-Brun/knowledge-stories/issues/176)).
+- **J23** : concept et quatre sources sont intégrés dans Wiki Knowledge `main`, tous `draft`. Les PR complémentaires #625–#627 portent respectivement la pertinence des sources, la matrice claims → localisateurs et la précision des limites. Attendre des contrôles exploitables, réconcilier le squelette, puis rédiger ([#177](https://github.com/JM-Brun/knowledge-stories/issues/177)).
+- **J24** : premier brouillon intégré ; la source Elkan et l'extension du concept existant sont dans Wiki Knowledge `main`, mais la source reste `draft`. Wiki Knowledge #623 doit être validée avant de vérifier la relation inverse. Le seuil de classification d'Elkan doit rester distinct du seuil de maintenance propre à l'exemple J24. Reste la revue du rendu, l'accessibilité, la durée et la validation humaine ([#179](https://github.com/JM-Brun/knowledge-stories/issues/179)).
+
+**Frontière de suivi — sans doublon :** #145 reste propriétaire des seuls contrôles transversaux de l'interface publiée (FR/EN, desktop/mobile, 24 destinations, clavier/focus/lecteur d'écran et preuves de revue). Les issues #154–#179 portent les validations propres aux journées. Les PR et issues Wiki Knowledge portent les sources, concepts, claims, localisateurs et contrôles du registre. Ne pas recopier leurs checklists dans cette feuille de route.
+
+**Décision éditoriale encore requise :** les dates initiales des journées sont dépassées. Il faut décider explicitement si le calendrier est publié en différé, replanifié ou conservé comme édition datée. Ne pas modifier les dates ni promouvoir les statuts silencieusement.
 
 Ordre de traitement issu des audits existants :
 
