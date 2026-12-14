@@ -28,7 +28,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 - [ ] Validation globale du concept et des fiches sources ; les localisateurs du futur article devront être contrôlés contre les affirmations effectivement rédigées.
 - [x] Exemple numérique de projection spécifié et calculs vérifiés algébriquement.
 - [ ] Angle distinctif et contribution pédagogique validés.
-- [x] Premier brouillon rédigé dans [Knowledge Stories PR #609](https://github.com/JM-Brun/knowledge-stories/pull/609) ; auto-contrôle statique effectué (1 587 mots, formules et liens recensés). Rendu Quarto, vérification claim par claim, liens, accessibilité et revue visuelle restent à effectuer.
+- [x] Premier brouillon rendu en aperçu Quarto isolé dans [Knowledge Stories PR #609](https://github.com/JM-Brun/knowledge-stories/pull/609). Le contrôle automatisé confirme 11 blocs mathématiques, 20 expressions intégrées, un titre principal, aucune ancre dupliquée et aucune image sans texte alternatif. La revue claim par claim, les liens, l'accessibilité approfondie et la revue visuelle restent à effectuer.
 
 ---
 
@@ -158,6 +158,6 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - **Intégration canonique :** le concept `principal-component-analysis` et ses trois fiches sources sont présents dans Wiki Knowledge `main` depuis la PR #624.
 - **Traçabilité :** la matrice J21 est intégrée dans Wiki Knowledge par [PR #635](https://github.com/JM-Brun/wiki-knowledge/pull/635) ; elle constitue la référence de travail pour vérifier les claims effectivement retenus dans le futur article.
 - **Statut documentaire :** le concept et les trois fiches sources restent `draft`. Les corrections de notation du concept ont été intégrées par Wiki Knowledge [PR #660](https://github.com/JM-Brun/wiki-knowledge/pull/660), fusionnée le 14 décembre ; cette correction ne vaut pas validation globale du concept ni des sources.
-- **Rédaction :** premier brouillon autonome dans Knowledge Stories [PR #609](https://github.com/JM-Brun/knowledge-stories/pull/609), maintenu `draft: true`. Le manifeste reste `outline` tant que le rendu, la revue claim par claim, les liens, l'accessibilité et la revue visuelle ne sont pas validés.
+- **Rédaction :** premier brouillon autonome dans Knowledge Stories [PR #609](https://github.com/JM-Brun/knowledge-stories/pull/609), maintenu `draft: true`. Le manifeste reste `outline` tant que la revue claim par claim, les liens, l'accessibilité approfondie et la revue visuelle ne sont pas validés.
 
 Les localisateurs détaillés restent dans la note canonique Wiki Knowledge : ne pas recopier ici une seconde matrice qui deviendrait divergente.
