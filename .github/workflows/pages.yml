@@ -30,7 +30,7 @@ jobs:
         run: |
           preview_sources="$RUNNER_TEMP/editorial-drafts"
           mkdir -p "$preview_sources"
-          for day in 8 14 15 20 21 22 23 24; do
+          for day in 6 8 9 10 11 12 13 14 15 17 18 19 20 21 22 23 24; do
             day_padded="$(printf '%02d' "$day")"
             source="calendar/days/jour-${day_padded}.qmd"
             if git cat-file -e "$GITHUB_SHA:$source" 2>/dev/null; then
@@ -163,7 +163,7 @@ jobs:
           retention-days: 7
       - name: Render J20 and J24 editorial drafts (isolated previews)
         run: |
-          for day in 8 14 15 20 21 22 23 24; do
+          for day in 6 8 9 10 11 12 13 14 15 17 18 19 20 21 22 23 24; do
             # Read the source snapshot taken before the site build and Quarto
             # pre-render hooks can alter the working tree.
             day_padded="$(printf '%02d' "$day")"
@@ -215,14 +215,38 @@ jobs:
                 exit 1
               fi
             fi
-            if [ "$day" = "8" ] || [ "$day" = "14" ] || [ "$day" = "15" ] || [ "$day" = "21" ] || [ "$day" = "22" ] || [ "$day" = "23" ]; then
+            if [ "$day" = "6" ] || [ "$day" = "8" ] || [ "$day" = "9" ] || [ "$day" = "10" ] || [ "$day" = "11" ] || [ "$day" = "12" ] || [ "$day" = "13" ] || [ "$day" = "14" ] || [ "$day" = "15" ] || [ "$day" = "17" ] || [ "$day" = "18" ] || [ "$day" = "19" ] || [ "$day" = "21" ] || [ "$day" = "22" ] || [ "$day" = "23" ]; then
               display_math_count="$(grep -o 'class="math display"' "$page" | wc -l | tr -d ' ')"
               inline_math_count="$(grep -o 'class="math inline"' "$page" | wc -l | tr -d ' ')"
               echo "J${day} rendered math: $display_math_count display blocks, $inline_math_count inline expressions." | tee -a "$GITHUB_STEP_SUMMARY"
-              if [ "$day" = "8" ]; then
+              if [ "$day" = "6" ]; then
+                expected_title="Quand le résultat s'inverse en regardant les groupes"
+                minimum_display=6
+                minimum_inline=4
+              elif [ "$day" = "8" ]; then
                 expected_title="Sept piles sur dix : est-ce assez pour conclure"
                 minimum_display=10
                 minimum_inline=30
+              elif [ "$day" = "9" ]; then
+                expected_title="Que demande-t-on à un modèle"
+                minimum_display=12
+                minimum_inline=50
+              elif [ "$day" = "10" ]; then
+                expected_title="Pourquoi le même pas est-il trop grand"
+                minimum_display=17
+                minimum_inline=23
+              elif [ "$day" = "11" ]; then
+                expected_title="Payer pour un modèle plus simple"
+                minimum_display=3
+                minimum_inline=9
+              elif [ "$day" = "12" ]; then
+                expected_title="Un modèle stable vaut parfois mieux"
+                minimum_display=4
+                minimum_inline=6
+              elif [ "$day" = "13" ]; then
+                expected_title="Apprendre en posant des questions"
+                minimum_display=8
+                minimum_inline=10
               elif [ "$day" = "14" ]; then
                 expected_title="Corriger ses erreurs, arbre après arbre"
                 minimum_display=7
@@ -231,6 +255,18 @@ jobs:
                 expected_title="Le test doit ressembler au futur"
                 minimum_display=0
                 minimum_inline=0
+              elif [ "$day" = "17" ]; then
+                expected_title="99 % d"
+                minimum_display=5
+                minimum_inline=8
+              elif [ "$day" = "18" ]; then
+                expected_title="Quand 80 % veut-il vraiment dire"
+                minimum_display=2
+                minimum_inline=7
+              elif [ "$day" = "19" ]; then
+                expected_title="Un gain de 0,3 point"
+                minimum_display=4
+                minimum_inline=18
               elif [ "$day" = "21" ]; then
                 expected_title="Peut-on simplifier des données sans perdre leur structure"
                 minimum_display=8
@@ -270,6 +306,87 @@ jobs:
           name: day-24-editorial-preview
           path: ${{ runner.temp }}/day-24-editorial-preview/site/
           if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload J06 editorial preview
+        if: always() && github.event_name == 'pull_request' && steps.snapshot.outputs.has_j6 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-06-editorial-preview
+          path: ${{ runner.temp }}/day-6-editorial-preview/site/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload J09 editorial preview
+        if: always() && github.event_name == 'pull_request' && steps.snapshot.outputs.has_j9 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-09-editorial-preview
+          path: ${{ runner.temp }}/day-9-editorial-preview/site/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload J10 editorial preview
+        if: always() && github.event_name == 'pull_request' && steps.snapshot.outputs.has_j10 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-10-editorial-preview
+          path: ${{ runner.temp }}/day-10-editorial-preview/site/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload J11 editorial preview
+        if: always() && github.event_name == 'pull_request' && steps.snapshot.outputs.has_j11 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-11-editorial-preview
+          path: ${{ runner.temp }}/day-11-editorial-preview/site/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload J12 editorial preview
+        if: always() && github.event_name == 'pull_request' && steps.snapshot.outputs.has_j12 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-12-editorial-preview
+          path: ${{ runner.temp }}/day-12-editorial-preview/site/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload J13 editorial preview
+        if: always() && github.event_name == 'pull_request' && steps.snapshot.outputs.has_j13 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-13-editorial-preview
+          path: ${{ runner.temp }}/day-13-editorial-preview/site/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload J17 editorial preview
+        if: always() && github.event_name == 'pull_request' && steps.snapshot.outputs.has_j17 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-17-editorial-preview
+          path: ${{ runner.temp }}/day-17-editorial-preview/site/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload J18 editorial preview
+        if: always() && github.event_name == 'pull_request' && steps.snapshot.outputs.has_j18 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-18-editorial-preview
+          path: ${{ runner.temp }}/day-18-editorial-preview/site/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload J19 editorial preview
+        if: always() && github.event_name == 'pull_request' && steps.snapshot.outputs.has_j19 == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-19-editorial-preview
+          path: ${{ runner.temp }}/day-19-editorial-preview/site/
+          if-no-files-found: error
           retention-days: 7
 
       - name: Upload J08 editorial preview
