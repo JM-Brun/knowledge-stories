@@ -10,7 +10,7 @@ L'inventaire confirme 5 articles Karatsuba (ordres 1–5) et 7 articles jumeaux 
 
 Les 12 articles possèdent désormais des `learningObjectives` (les sept articles jumeaux depuis la fusion de #509). La traçabilité reste cependant incomplète dans les frontmatters :
 
-- les sept articles jumeaux n'exposent pas de champ `concepts` structuré ;
+- les sept frontmatters jumeaux omettent `concepts` ; le schéma Astro/Zod autorise ce champ et lui applique `default([])`, donc l'absence dans le YAML devient une liste vide à l'exécution ;
 - les articles Karatsuba 1 et 2 renseignent un concept canonique, tandis que les articles 3, 4 et 5 ont `concepts: []` ;
 - les articles relient déjà Wiki Knowledge dans leur corps, mais les liens éditoriaux ne constituent pas à eux seuls une relation machine-readable entre article et concept ;
 - les articles de frontière théorique et FFT contiennent des sources datées et des distinctions de statut utiles ; la vérification des versions actuelles des prépublications reste nécessaire avant publication.
@@ -42,7 +42,7 @@ Les notions ci-dessous sont une lecture éditoriale des objectifs, sections et r
 | 5 — `signaux-doppler-relativiste` | Complément observationnel | émission, réception, fréquence, Doppler relativiste, temps de propagation | Pössel ; références de relativité/Doppler indiquées dans l'article | Complément utile si les facteurs et conventions sont contrôlés. Ne pas le présenter comme nécessaire au calcul des temps propres. |
 | 6 — `trois-voyageurs-deux-planetes` | Extension de transfert | ligne d'univers par morceaux, rencontre, temps propre cumulé, comparaison locale | Références de relativité indiquées dans l'article | La valeur pédagogique est de forcer la définition des événements communs. Vérifier les calculs du scénario à partir des données et non seulement la cohérence de la narration. |
 
-**Observation de modèle :** les frontmatters des sept articles jumeaux n'ont pas de champ `concepts` structuré. Les concepts sont décrits dans les modèles de série et dans les articles, et certains renvoient vers Wiki Knowledge. Il manque donc une relation explicite, stable et testable article → concept canonique dans la projection éditoriale. Cette relation doit être ajoutée seulement si le schéma de contenu la supporte proprement et si elle pointe vers les identifiants canoniques, sans recopier les fiches.
+**Observation de modèle :** les sept frontmatters jumeaux omettent `concepts`, mais le schéma `src/content.config.ts` définit déjà ce champ comme une liste d'identifiants slugifiés, avec unicité et valeur par défaut vide. Le problème n'est donc pas un manque de capacité du schéma : c'est une couverture éditoriale non renseignée. Les identifiants candidats doivent être vérifiés dans Wiki Knowledge et ne doivent pas être considérés comme stables pour publication tant que leur fiche canonique est en `lifecycle: draft`.
 
 ### 3.2 Multiplication rapide / Karatsuba
 
@@ -54,7 +54,23 @@ Les notions ci-dessous sont une lecture éditoriale des objectifs, sections et r
 | 4 — `multiplication-fft-convolution-2026` | Changer d'échelle par convolution et FFT | produit polynomial, convolution linéaire/circulaire, DFT/FFT, racines de l'unité, NTT, exactitude | Cooley–Tukey (1965), Schönhage–Strassen (1971), Gaudry et al. (2007), documentation FLINT | `concepts: []` malgré le cœur technique de l'article. Très bonne distinction entre FFT complexe, NTT et calcul exact ; l'article indique correctement que Cooley–Tukey ne prouve pas seul les garanties d'une NTT. |
 | 5 — `frontiere-theorique-multiplication-entiere-2026` | Approfondissement théorique facultatif | modèle de calcul, borne asymptotique, preuve écrite/formalisée, Lean, borne conditionnelle/inconditionnelle | Schönhage–Strassen (1971), Harvey–van der Hoeven (2021), prépublications OpenAI, Cui–Liu–Woodruff et artefacts Lean | `concepts: []` malgré une forte densité notionnelle. Les versions, commits, statuts de preuve et dates de consultation sont explicités ; réaudit indispensable avant toute publication, car le sujet évolue rapidement. |
 
-**Observation de modèle :** les articles 3 à 5 ont un champ `concepts` présent mais vide. Cela rend la lacune plus visible que pour les jumeaux, mais ne justifie pas de remplir les listes par intuition. Les identifiants doivent être résolus dans Wiki Knowledge, notamment pour Toom–Cook, convolution, FFT/NTT, modèle de calcul et formalisation.
+**Observation de modèle :** les articles 3 à 5 ont explicitement `concepts: []`. Le schéma accepte déjà ces identifiants. Le dépôt Wiki Knowledge ne contient actuellement, dans son répertoire de concepts, qu'une fiche dédiée à Karatsuba parmi les notions centrales de cette série ; les notions Toom–Cook, convolution, FFT/NTT, modèle de calcul et formalisation n'ont pas encore de fiches dédiées identifiées dans l'inventaire du 14 décembre. Ne pas inventer leurs slugs dans Knowledge Stories : créer ou valider d'abord les concepts canoniques dans Wiki Knowledge, puis référencer leurs IDs.
+
+### 3.3 Candidats de liaison déjà présents dans Wiki Knowledge
+
+L'inventaire de `JM-Brun/wiki-knowledge` confirme les IDs suivants. Les fiches correspondantes portent toutefois actuellement `lifecycle: draft` : ils sont donc des candidats de liaison pour le travail éditorial, pas une validation de maturité canonique ou de publication.
+
+| Article jumeaux | IDs canoniques existants candidats | Réserve |
+|---|---|---|
+| `paradoxe-des-jumeaux` | `paradoxe-des-jumeaux`, `temps-propre`, `simultaneite-relativiste` | L'article d'entrée cite aussi lignes d'univers, Minkowski et signaux ; limiter la liste aux notions réellement mobilisées dans l'article. |
+| `composition-vitesses-relativite` | `composition-relativiste-des-vitesses`, `transformation-de-lorentz` | Vérifier que la fiche Lorentz est bien présente et relue avant de la référencer. |
+| `temps-propre-paradoxe-jumeaux` | `temps-propre`, `espace-temps-de-minkowski`, `ligne-d-univers` | Le concept de maximalité doit être formulé avec ses hypothèses, sans l'ériger en loi sans domaine. |
+| `simultaneite-relativite-restreinte` | `simultaneite-relativiste`, `synchronisation-des-horloges`, `transformation-de-lorentz` | Trois notions proches mais distinctes ; vérifier que les sections de l'article les développent effectivement. |
+| `asymetrie-paradoxe-jumeaux` | `acceleration-propre-et-referentiels-inertiels`, `temps-propre`, `ligne-d-univers` | L'accélération propre ne doit pas être présentée comme cause additive de la différence d'âge. |
+| `signaux-doppler-relativiste` | `effet-doppler-relativiste` | Lien direct ; ajouter simultanéité seulement si l'article la développe, pas par simple proximité. |
+| `trois-voyageurs-deux-planetes` | `ligne-d-univers`, `temps-propre`, `paradoxe-des-jumeaux` | L'extension doit être reliée aux concepts effectivement utilisés pour calculer les rencontres. |
+
+Pour Karatsuba, `multiplication-de-karatsuba` est le seul ID spécialisé identifié dans l'inventaire actuel. Il peut être conservé pour les deux premiers articles. Aucun ID ne doit être fabriqué pour Toom–Cook, FFT/convolution ou la frontière des preuves : les fiches canoniques correspondantes restent à créer ou à identifier dans Wiki Knowledge. Une fois les concepts validés, l'article peut référencer plusieurs IDs ; le champ n'est pas limité à un seul concept.
 
 ## 4. Constats transversaux
 
@@ -89,7 +105,7 @@ Les douze articles ont `status: review`. Les routes Atelier et les liens vers Wi
 ## 5. Décisions recommandées
 
 1. **Ne pas dupliquer le registre canonique.** Faire de Wiki Knowledge la source de vérité pour concepts, sources et claims ; Knowledge Stories ne conserve que les identifiants et les relations éditoriales nécessaires à l'affichage.
-2. **Résoudre la lacune concepts avant d'ajouter un validateur.** Vérifier le schéma Astro/Zod et le contrat de contenu ; déterminer si `concepts` est un champ autorisé et s'il représente des identifiants stables. Ne pas inventer de nouveaux concepts ou slugs.
+2. **Résoudre la lacune concepts avant d'ajouter un validateur.** Le schéma Astro/Zod autorise déjà `concepts` et contrôle le format slugifié ainsi que l'unicité. Inventorier les IDs canoniques existants, vérifier leur lifecycle et ne renseigner que les concepts réellement enseignés ; créer les fiches manquantes dans Wiki Knowledge avant de référencer de nouveaux IDs.
 3. **Construire une table de couverture objectif → section → vérification.** Elle doit distinguer compréhension, calcul, démonstration, interprétation et navigation.
 4. **Auditer les claims sensibles par renvoi au registre canonique.** Priorité aux hypothèses du théorème de maximalité du temps propre, au demi-tour/simultanéité, aux facteurs Doppler, à l'exactitude FFT/NTT et au statut des résultats sub- n log n.
 5. **Ne pas lancer une CI par série.** Ajouter les contrôles au mécanisme de validation éditoriale existant, après définition du contrat ; tests locaux ou scripts réutilisables avant toute automatisation coûteuse.
