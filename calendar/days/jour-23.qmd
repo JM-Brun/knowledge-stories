@@ -45,7 +45,7 @@ Un simple « entraînement avant test » ne décrit pas encore tout cela. Il fau
 
 Avant de comparer des modèles sophistiqués, il est utile de construire une **baseline** : une méthode simple qui donne un point de comparaison.
 
-Pour une prévision à un pas, la méthode naïve consiste à reprendre la dernière observation connue :
+Pour une prévision à un pas (horizon $h=1$), la méthode naïve consiste à reprendre la dernière observation connue :
 
 $
 \hat y_{t+1\mid t}=y_t.
