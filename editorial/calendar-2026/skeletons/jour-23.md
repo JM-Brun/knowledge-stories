@@ -26,7 +26,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 - [x] Quatre fiches sources canoniques présentes dans Wiki Knowledge `main` ; statuts `draft`. L'audit de traçabilité et la révision du périmètre conceptuel ont été intégrés dans Wiki Knowledge main par les PR #625, #626 et #627 ; le concept et les quatre sources restent draft.
 - [x] Exemple naïf à un pas et calcul de MAE spécifiés puis vérifiés indépendamment.
 - [x] Angle distinctif formulé et comparé aux rôles et limites des quatre références retenues.
-- [x] Premier brouillon rendu en aperçu Quarto isolé dans [Knowledge Stories PR #626](https://github.com/JM-Brun/knowledge-stories/pull/626). Le contrôle automatisé confirme 4 blocs mathématiques, 5 expressions intégrées, un titre principal, aucune ancre dupliquée et aucune image sans texte alternatif. La revue claim par claim, les liens, l'accessibilité approfondie et la revue visuelle restent à effectuer.
+- [x] Premier brouillon rendu en aperçu Quarto isolé dans [Knowledge Stories PR #626](https://github.com/JM-Brun/knowledge-stories/pull/626) ; le build Quarto et les contrôles qualité CI ont réussi, le déploiement a été ignoré. Le contrôle automatisé confirme 4 blocs mathématiques, 5 expressions intégrées, un titre principal, aucune ancre dupliquée et aucune image sans texte alternatif. La revue claim par claim, les liens, l'accessibilité approfondie et la revue visuelle restent à effectuer.
 
 ---
 
