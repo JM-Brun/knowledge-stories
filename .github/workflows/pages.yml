@@ -24,6 +24,18 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Snapshot calendar editorial drafts for isolated previews
+        if: github.event_name == 'pull_request'
+        run: |
+          preview_sources="$RUNNER_TEMP/editorial-drafts"
+          mkdir -p "$preview_sources"
+          for day in 20 21 22 23 24; do
+            source="calendar/days/jour-${day}.qmd"
+            if git cat-file -e "$GITHUB_SHA:$source" 2>/dev/null; then
+              git show "$GITHUB_SHA:$source" > "$preview_sources/jour-${day}.qmd"
+              echo "Snapshotted J${day} from the checked-out commit." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -147,17 +159,14 @@ jobs:
       - name: Render J20 and J24 editorial drafts (isolated previews)
         run: |
           for day in 20 21 22 23 24; do
-            # A PR may contain only one of these draft articles. Skip days
-            # that are not present in the checked-out revision.
-            if [ ! -f "calendar/days/jour-${day}.qmd" ]; then continue; fi
+            # Read the source snapshot taken before the site build and Quarto
+            # pre-render hooks can alter the working tree.
+            source="$RUNNER_TEMP/editorial-drafts/jour-${day}.qmd"
+            if [ ! -f "$source" ]; then continue; fi
             preview_dir="$RUNNER_TEMP/day-${day}-editorial-preview"
             mkdir -p "$preview_dir/days"
-            awk 'BEGIN { frontmatter = 0 } /^---[[:space:]]*$/ { frontmatter++; print; next } frontmatter == 1 && /^draft:[[:space:]]*true[[:space:]]*$/ { next } { print }' "calendar/days/jour-${day}.qmd" > "$preview_dir/days/day-${day}-editorial-preview.qmd"
+            awk 'BEGIN { frontmatter = 0 } /^---[[:space:]]*$/ { frontmatter++; print; next } frontmatter == 1 && /^draft:[[:space:]]*true[[:space:]]*$/ { next } { print }' "$source" > "$preview_dir/days/day-${day}-editorial-preview.qmd"
             cp calendar/styles.css "$preview_dir/styles.css"
-            if [ "$day" = "21" ]; then
-              mkdir -p "$preview_dir/figures"
-              cp calendar/figures/jour-21-pca-directions.svg "$preview_dir/figures/"
-            fi
             cat > "$preview_dir/_quarto.yml" <<YAML
           project:
             type: default
@@ -251,7 +260,7 @@ jobs:
         with:
           name: day-21-editorial-preview
           path: ${{ runner.temp }}/day-21-editorial-preview/site/
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
 
       - name: Upload J22 editorial preview
@@ -260,7 +269,7 @@ jobs:
         with:
           name: day-22-editorial-preview
           path: ${{ runner.temp }}/day-22-editorial-preview/site/
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
 
       - name: Upload J23 editorial preview
@@ -269,7 +278,7 @@ jobs:
         with:
           name: day-23-editorial-preview
           path: ${{ runner.temp }}/day-23-editorial-preview/site/
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
       - name: Render day 5 editorial draft (private preview)
         run: |
