@@ -213,7 +213,7 @@ jobs:
                 minimum_display=6
                 minimum_inline=8
               else
-                expected_title="Pourquoi prévoir une série temporelle n'est pas prédire des lignes au hasard"
+                expected_title="Pourquoi prévoir une série temporelle"
                 minimum_display=4
                 minimum_inline=0
               fi
