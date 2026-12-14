@@ -23,29 +23,26 @@ Pour comprendre ce que le résultat signifie, partons d'un algorithme simple : k
 
 ## Une partition et des centres
 
-K-means cherche à répartir les observations en (K) groupes. Chaque groupe est représenté par son **centroïde**, c'est-à-dire la moyenne des observations qui lui sont affectées.
+K-means cherche à répartir les observations en $K$ groupes. Chaque groupe est représenté par son **centroïde**, c'est-à-dire la moyenne des observations qui lui sont affectées.
 
-Pour une observation (x_i) et un centre (mu_j), la proximité est mesurée par la distance euclidienne. L'algorithme affecte chaque observation au centre le plus proche, puis recalcule les centres à partir des groupes obtenus.
+Pour une observation $x_i$ et un centre $\mu_j$, la proximité est mesurée par la distance euclidienne. L'algorithme affecte chaque observation au centre le plus proche, puis recalcule les centres à partir des groupes obtenus.
 
 Il répète ces deux opérations :
 
 1. **Affectation** : chaque observation rejoint le groupe dont le centroïde est le plus proche.
 2. **Mise à jour** : chaque centroïde devient la moyenne des observations de son groupe.
 
-Le nom *k-means* vient précisément de ces moyennes, et de (K), le nombre de groupes fixé à l'avance.
+Le nom *k-means* vient précisément de ces moyennes, et de $K$, le nombre de groupes fixé à l'avance.
 
 ## Ce que l'algorithme cherche à minimiser
 
-Soit (C_j) l'ensemble des observations affectées au groupe (j), et (mu_j) leur moyenne. K-means cherche à minimiser la somme des carrés intra-cluster :
+Soit $C_j$ l'ensemble des observations affectées au groupe $j$, et $\mu_j$ leur moyenne. K-means cherche à minimiser la somme des carrés intra-cluster :
 
-[
-Phi(C_1,ldots,C_K)
-=
-sum_{j=1}^{K}sum_{x_iin C_j}
-|x_i-mu_j|_2^2.
-]
+$$
+\Phi(C_1,\ldots,C_K)=\sum_{j=1}^{K}\sum_{x_i\in C_j}\|x_i-\mu_j\|_2^2.
+$$
 
-Cette quantité, souvent appelée *inertie intra-cluster*, mesure la dispersion des observations autour de leur propre centre. Elle dépend de la représentation des données, de la distance, et du nombre (K) choisi.
+Cette quantité, souvent appelée *inertie intra-cluster*, mesure la dispersion des observations autour de leur propre centre. Elle dépend de la représentation des données, de la distance, et du nombre $K$ choisi.
 
 Pourquoi alterner affectation et mise à jour ? Lorsque les centres sont fixés, affecter chaque point au centre le plus proche ne peut pas augmenter la somme des carrés. Lorsque les groupes sont fixés, leur moyenne est le centre qui minimise la somme des distances quadratiques à ces points. Refaire ces deux étapes ne fait donc pas augmenter l'objectif.
 
@@ -55,11 +52,11 @@ Cette propriété explique la logique de l'algorithme. Elle ne garantit pas qu'i
 
 Prenons six observations construites sur une seule dimension :
 
-[
+$$
 x=(0,1,2,8,9,10).
-]
+$$
 
-Fixons (K=2) et choisissons comme centres initiaux (0) et (8).
+Fixons $K=2$ et choisissons comme centres initiaux (0) et (8).
 
 ### Affecter les observations
 
@@ -73,33 +70,33 @@ On compare chaque valeur à chacun des deux centres. Les trois premières sont p
 
 L'objectif avec les centres initiaux vaut :
 
-[
-Phi=0^2+1^2+2^2+0^2+1^2+2^2=10.
-]
+$$
+\Phi=0^2+1^2+2^2+0^2+1^2+2^2=10.
+$$
 
 ### Recalculer les centroïdes
 
 Le nouveau centre du premier groupe est sa moyenne :
 
-[
-mu_1=rac{0+1+2}{3}=1.
-]
+$$
+\mu_1=\frac{0+1+2}{3}=1.
+$$
 
 Celui du second groupe vaut :
 
-[
-mu_2=rac{8+9+10}{3}=9.
-]
+$$
+\mu_2=\frac{8+9+10}{3}=9.
+$$
 
 Avec ces nouveaux centres, les affectations ne changent pas. L'objectif devient :
 
-[
-Phi=(1+0+1)+(1+0+1)=4.
-]
+$$
+\Phi=(1+0+1)+(1+0+1)=4.
+$$
 
 Une itération a donc réduit l'inertie de 10 à 4. Les centres sont stables : l'algorithme a atteint ici un point fixe.
 
-Le calcul est exact, mais sa portée est limitée. Il illustre une itération sur un exemple construit ; il ne démontre ni que (K=2) est le bon choix, ni que les données proviennent réellement de deux populations distinctes.
+Le calcul est exact, mais sa portée est limitée. Il illustre une itération sur un exemple construit ; il ne démontre ni que $K=2$ est le bon choix, ni que les données proviennent réellement de deux populations distinctes.
 
 ## Pourquoi l'initialisation compte
 
@@ -109,10 +106,9 @@ Une stratégie courante est **k-means++**. Elle choisit le premier centre unifor
 
 Arthur et Vassilvitskii établissent une borne en espérance sur le potentiel après cette initialisation :
 
-[
-mathbb{E}[Phi]
-leq 8(ln K+2),Phi_{mathrm{OPT}}.
-]
+$$
+\mathbb{E}[\Phi]\leq 8(\ln K+2)\,\Phi_{\mathrm{OPT}}.
+$$
 
 Cette garantie porte sur le potentiel après le *seeding* k-means++, en espérance sur l'aléa de l'initialisation. Les itérations ultérieures de Lloyd ne peuvent que réduire ce potentiel. Ce n'est pas une garantie que chaque exécution atteindra l'optimum global, ni que les groupes obtenus seront pertinents pour le métier.
 
@@ -126,11 +122,11 @@ La géométrie implicite compte également. Avec une distance euclidienne et une
 
 ## Choisir K ne révèle pas automatiquement le nombre de groupes
 
-K-means demande (K) avant de commencer. Il ne déduit pas seul le nombre de groupes à partir des données.
+K-means demande $K$ avant de commencer. Il ne déduit pas seul le nombre de groupes à partir des données.
 
-L'inertie diminue lorsque (K) augmente : avec suffisamment de centres, chaque observation peut même devenir son propre groupe et l'inertie tomber à zéro. Choisir le (K) qui minimise cette quantité conduirait donc à une solution triviale.
+L'inertie diminue lorsque $K$ augmente : avec suffisamment de centres, chaque observation peut même devenir son propre groupe et l'inertie tomber à zéro. Choisir le $K$ qui minimise cette quantité conduirait donc à une solution triviale.
 
-Des critères internes, des comparaisons de stabilité ou des connaissances métier peuvent aider à comparer plusieurs partitions. Mais aucun score isolé ne prouve qu'une partition correspond à des catégories naturelles. Une baisse d'inertie signifie seulement que les points sont plus proches des centres selon la géométrie et le (K) retenus.
+Des critères internes, des comparaisons de stabilité ou des connaissances métier peuvent aider à comparer plusieurs partitions. Mais aucun score isolé ne prouve qu'une partition correspond à des catégories naturelles. Une baisse d'inertie signifie seulement que les points sont plus proches des centres selon la géométrie et le $K$ retenus.
 
 Jain illustre explicitement qu'un algorithme de clustering peut produire une partition sur des données qui ne présentent pas de groupes naturels. L'algorithme répond à une question mathématique définie ; l'interprétation de ses groupes demande une enquête supplémentaire.
 
