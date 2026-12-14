@@ -157,9 +157,9 @@ La proportion de variance expliquée répond à une question définie : quelle p
 
 Une direction de faible variance peut porter un signal important pour une cible. À l'inverse, une direction de forte variance peut refléter une échelle, un facteur parasite ou quelques observations extrêmes. L'ACP est une méthode descriptive non supervisée : elle ne connaît pas la cible d'une tâche prédictive.
 
-Le nombre de composantes à conserver ne découle donc pas d'un seuil universel de 70 %, 90 % ou 95 %. Il dépend du compromis entre réduction, reconstruction, interprétabilité et objectif d'analyse. L'ACP classique est en outre linéaire et sensible aux valeurs aberrantes ; ses axes dépendent de l'échantillon utilisé.
+Le nombre de composantes à conserver ne découle donc pas d'un seuil universel de 70 %, 90 % ou 95 %. Il dépend du compromis entre réduction, reconstruction, interprétabilité et objectif d'analyse. L'ACP classique est linéaire et ses axes dépendent de l'échantillon utilisé.
 
-Enfin, dans un pipeline de prédiction, le centrage, la standardisation éventuelle et l'ACP doivent être ajustés sur les seules données d'entraînement. Les paramètres appris sont ensuite appliqués aux données de validation ou de test sans être réestimés sur celles-ci. Sinon, l'évaluation peut bénéficier d'informations provenant des données réservées.
+Dans un pipeline de prédiction, ces choix de centrage, d'échelle et de nombre de composantes doivent être documentés : ils définissent la représentation sur laquelle le modèle sera entraîné et évalué.
 
 ## Une simplification, pas une vérité miniature
 
