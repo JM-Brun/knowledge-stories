@@ -11,8 +11,8 @@ L'inventaire confirme 5 articles Karatsuba (ordres 1–5) et 7 articles jumeaux 
 Les 12 articles possèdent désormais des `learningObjectives` (les sept articles jumeaux depuis la fusion de #509). La traçabilité reste cependant incomplète dans les frontmatters :
 
 - les sept frontmatters jumeaux omettent `concepts` ; le schéma Astro/Zod autorise ce champ et lui applique `default([])`, donc l'absence dans le YAML devient une liste vide à l'exécution ;
-- les articles Karatsuba 1 et 2 renseignent un concept canonique, tandis que les articles 3, 4 et 5 ont `concepts: []` ;
-- les articles relient déjà Wiki Knowledge dans leur corps, mais les liens éditoriaux ne constituent pas à eux seuls une relation machine-readable entre article et concept ;
+- les frontmatters Karatsuba présentaient une couverture hétérogène du champ `concepts` ; la décision de projection retenue dans #622 est de ne publier aucun identifiant issu du référentiel privé ;
+- les articles contenaient des liens vers le référentiel documentaire privé ; ces liens sont retirés dans #622, tandis que les relations canoniques restent gérées hors de la projection publique ;
 - les articles de frontière théorique et FFT contiennent des sources datées et des distinctions de statut utiles ; la vérification des versions actuelles des prépublications reste nécessaire avant publication.
 
 Ne pas corriger cette lacune en recopiant les fiches canoniques de Wiki Knowledge dans Knowledge Stories. Le dépôt public doit conserver une projection éditoriale légère ; le registre de concepts, sources et claims reste dans Wiki Knowledge.
@@ -54,24 +54,18 @@ Les notions ci-dessous sont une lecture éditoriale des objectifs, sections et r
 | 4 — `multiplication-fft-convolution-2026` | Changer d'échelle par convolution et FFT | produit polynomial, convolution linéaire/circulaire, DFT/FFT, racines de l'unité, NTT, exactitude | Cooley–Tukey (1965), Schönhage–Strassen (1971), Gaudry et al. (2007), documentation FLINT | `concepts: []` malgré le cœur technique de l'article. Très bonne distinction entre FFT complexe, NTT et calcul exact ; l'article indique correctement que Cooley–Tukey ne prouve pas seul les garanties d'une NTT. |
 | 5 — `frontiere-theorique-multiplication-entiere-2026` | Approfondissement théorique facultatif | modèle de calcul, borne asymptotique, preuve écrite/formalisée, Lean, borne conditionnelle/inconditionnelle | Schönhage–Strassen (1971), Harvey–van der Hoeven (2021), prépublications OpenAI, Cui–Liu–Woodruff et artefacts Lean | `concepts: []` malgré une forte densité notionnelle. Les versions, commits, statuts de preuve et dates de consultation sont explicités ; réaudit indispensable avant toute publication, car le sujet évolue rapidement. |
 
-**Observation de modèle au moment de l'inventaire initial :** les articles 3 à 5 avaient explicitement `concepts: []`. Le dépôt Wiki Knowledge ne contenait alors qu'une fiche spécialisée pour Karatsuba parmi les notions centrales de la série. La suite de travail du 14 décembre a depuis créé deux propositions canoniques en brouillon dans [Wiki Knowledge #662](https://github.com/JM-Brun/wiki-knowledge/pull/662) : `multiplication-toom-cook` et `convolution-et-transformees-de-fourier-rapides`. Les articles 3 à 5 sont reliés à ces identifiants dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622). Les concepts restent en `lifecycle: draft` et les relations éditoriales ne valent pas validation scientifique.
+**Observation de modèle au moment de l'inventaire initial :** les articles 3 à 5 avaient explicitement `concepts: []`. Le dépôt Wiki Knowledge ne contenait alors qu'une fiche spécialisée pour Karatsuba parmi les notions centrales de la série. La suite de travail du 14 décembre propose deux concepts canoniques supplémentaires dans le référentiel documentaire privé. La décision retenue dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622) est de ne pas projeter leurs identifiants dans les articles publics. Les relations canoniques restent dans le référentiel privé ; elles ne valent pas validation scientifique.
 
-### 3.3 Candidats de liaison déjà présents dans Wiki Knowledge
+### 3.3 Séparation entre concepts canoniques et projection éditoriale
 
-L'inventaire de `JM-Brun/wiki-knowledge` confirme les IDs suivants. Les fiches correspondantes portent toutefois actuellement `lifecycle: draft` : ils sont donc des candidats de liaison pour le travail éditorial, pas une validation de maturité canonique ou de publication.
+L'audit conceptuel peut identifier, pour chaque article, les notions qu'il mobilise. En revanche, les identifiants du référentiel documentaire privé ne doivent pas être recopiés dans les frontmatters ou le contenu du dépôt public.
 
-| Article jumeaux | IDs canoniques existants candidats | Réserve |
-|---|---|---|
-| `paradoxe-des-jumeaux` | `paradoxe-des-jumeaux`, `temps-propre`, `simultaneite-relativiste` | L'article d'entrée cite aussi lignes d'univers, Minkowski et signaux ; limiter la liste aux notions réellement mobilisées dans l'article. |
-| `composition-vitesses-relativite` | `composition-relativiste-des-vitesses`, `transformation-de-lorentz` | Vérifier que la fiche Lorentz est bien présente et relue avant de la référencer. |
-| `temps-propre-paradoxe-jumeaux` | `temps-propre`, `espace-temps-de-minkowski`, `ligne-d-univers` | Le concept de maximalité doit être formulé avec ses hypothèses, sans l'ériger en loi sans domaine. |
-| `simultaneite-relativite-restreinte` | `simultaneite-relativiste`, `synchronisation-des-horloges`, `transformation-de-lorentz` | Trois notions proches mais distinctes ; vérifier que les sections de l'article les développent effectivement. |
-| `asymetrie-paradoxe-jumeaux` | `acceleration-propre-et-referentiels-inertiels`, `temps-propre`, `ligne-d-univers` | L'accélération propre ne doit pas être présentée comme cause additive de la différence d'âge. |
-| `signaux-doppler-relativiste` | `effet-doppler-relativiste` | Lien direct ; ajouter simultanéité seulement si l'article la développe, pas par simple proximité. |
-| `trois-voyageurs-deux-planetes` | `ligne-d-univers`, `temps-propre`, `paradoxe-des-jumeaux` | L'extension doit être reliée aux concepts effectivement utilisés pour calculer les rencontres. |
+La correspondance détaillée article ↔ concept reste dans le référentiel canonique privé. La projection Knowledge Stories conserve :
+- les objectifs pédagogiques propres à chaque article ;
+- les tags et labels destinés à orienter le lecteur ;
+- les liens entre articles et les relations éditoriales de série.
 
-Pour Karatsuba, `multiplication-de-karatsuba` est le seul ID spécialisé identifié dans l'inventaire actuel. Il peut être conservé pour les deux premiers articles. Aucun ID ne doit être fabriqué pour Toom–Cook, FFT/convolution ou la frontière des preuves : les fiches canoniques correspondantes restent à créer ou à identifier dans Wiki Knowledge. Une fois les concepts validés, l'article peut référencer plusieurs IDs ; le champ n'est pas limité à un seul concept.
-
+Cette séparation évite de publier des identifiants ou chemins internes et empêche de confondre une relation pédagogique avec une relation ontologique. La présence d'un concept dans le dossier documentaire ne signifie pas que l'article le développe suffisamment pour le présenter comme un objectif d'apprentissage.
 ## 4. Constats transversaux
 
 ### 4.1 Objectifs pédagogiques
@@ -105,7 +99,7 @@ Les douze articles ont `status: review`. Les routes Atelier et les liens vers Wi
 ## 5. Décisions recommandées
 
 1. **Ne pas dupliquer le registre canonique.** Faire de Wiki Knowledge la source de vérité pour concepts, sources et claims ; Knowledge Stories ne conserve que les identifiants et les relations éditoriales nécessaires à l'affichage.
-2. **Résoudre la lacune concepts avant d'ajouter un validateur.** Le schéma Astro/Zod autorise déjà `concepts` et contrôle le format slugifié ainsi que l'unicité. Les deux fiches manquantes prioritaires Toom–Cook et convolution/FFT sont proposées dans Wiki Knowledge #662 ; les liens des articles sont proposés dans Knowledge Stories #622. Les autres notions (modèles de calcul, détails de NTT et formalisation) ne doivent être ajoutées que si les articles les enseignent réellement et si des sources adéquates sont enregistrées.
+2. **Résoudre la lacune concepts avant d'ajouter un validateur.** Le schéma Astro/Zod autorise déjà `concepts` et contrôle le format slugifié ainsi que l'unicité. Les deux fiches manquantes prioritaires Toom–Cook et convolution/FFT sont proposées dans la proposition de concepts canoniques du référentiel privé ; les liens des articles sont proposés dans Knowledge Stories #622. Les autres notions (modèles de calcul, détails de NTT et formalisation) ne doivent être ajoutées que si les articles les enseignent réellement et si des sources adéquates sont enregistrées.
 3. **Construire une table de couverture objectif → section → vérification.** Elle doit distinguer compréhension, calcul, démonstration, interprétation et navigation.
 4. **Auditer les claims sensibles par renvoi au registre canonique.** Priorité aux hypothèses du théorème de maximalité du temps propre, au demi-tour/simultanéité, aux facteurs Doppler, à l'exactitude FFT/NTT et au statut des résultats sub- n log n.
 5. **Ne pas lancer une CI par série.** Ajouter les contrôles au mécanisme de validation éditoriale existant, après définition du contrat ; tests locaux ou scripts réutilisables avant toute automatisation coûteuse.
@@ -149,9 +143,9 @@ La PR #662 a été corrigée après inspection pour préserver les commandes LaT
 
 Le dépôt principal a avancé avec la fusion de la PR #616 pendant cette passe. Les branches des PR #610 et #615 avaient donc divergé d'un commit. J'ai intégré le commit courant de `main` dans chacune sans écraser leurs changements ; les comparaisons indiquent maintenant `ahead` avec `behind: 0`. Les PR #610, #615 et #618 ont été consolidées dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622), qui reprend leurs 11 changements de métadonnées. Le suivi actif est désormais limité à #614 (rapport), #622 (métadonnées des deux séries) et Wiki Knowledge #662 (concepts canoniques).
 
-Les deux nouveaux concepts de Wiki Knowledge utilisent désormais uniquement des tags présents dans `wiki/TAGS.yml` (`mathematiques`, `informatique`, `complexite`). Les notions plus spécifiques restent dans `topics`, conformément à la distinction du vocabulaire contrôlé. Le contrôle automatisé `wk-lint` n'a pas été exécuté ; cette vérification est une inspection des listes de tags, pas un résultat de test.
+Les deux nouveaux concepts du référentiel documentaire privé utilisent des catégories transversales contrôlées ; cette validation de vocabulaire reste interne à ce référentiel. Le contrôle automatisé correspondant n'a pas été exécuté.
 
-La fusion reste à coordonner : Wiki Knowledge #662 d'abord, puis Knowledge Stories #622. La PR #614 documente l'audit ; #622 dépend de #662. Aucune n'est fusionnée à ce stade.
+La fusion de #622 ne dépend plus de la proposition de concepts privée, puisque les identifiants internes ne sont pas projetés dans le dépôt public. #614 documente l'audit ; les deux PR restent distinctes.
 
 
 ### Réduction du nombre de PR — 14 décembre 2026, 17:03 UTC
@@ -204,7 +198,7 @@ Ces liens n'étaient pas des références bibliographiques publiques : ils expos
 - Retrait des liens directs vers les fiches privées de provenance Karatsuba, Slideserve et Toom.
 - Conservation des références bibliographiques publiques (notice Math-Net, catalogue et fac-similé Toom, support CS4102, notes de cours, DOI et PDF éditeurs).
 - Reformulation de deux passages afin que la portée des affirmations reste compréhensible sans renvoi à une fiche privée.
-- Conservation des liens internes entre articles Atelier et des relations `concepts` dans les frontmatters : ces dernières sont des métadonnées structurées non rendues dans le corps de l'article.
+- Conservation des liens internes entre articles Atelier et des labels/tags destinés au lecteur ; aucun identifiant canonique privé n'est conservé dans les frontmatters publics.
 
 ### Contrôle après modification
 
@@ -212,7 +206,7 @@ Sur la branche de [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-
 - zéro URL `github.com/JM-Brun/wiki-knowledge` ;
 - zéro section `## Dans Wiki Knowledge` ;
 - les douze blocs `learningObjectives` sont présents ;
-- les champs `concepts` restent renseignés pour les articles concernés ;
+- les identifiants canoniques privés ne sont pas publiés dans les frontmatters ;
 - les liens bibliographiques publics et les liens internes de parcours ont été conservés.
 
 Ce contrôle est une inspection textuelle des fichiers source, pas un test de rendu ou une preuve que chaque URL publique répond encore.
@@ -223,4 +217,4 @@ Le même contrôle a révélé une divergence mineure mais réelle entre le regi
 
 ### Portée et limites
 
-Cette correction rend la projection Atelier plus autonome et évite d'exposer des chemins de dépôt privé. Elle ne transforme pas les articles en contenus publiés : les douze articles restent `status: review`, les pages Atelier restent `noindex`, et les concepts canoniques Toom–Cook / convolution restent `draft` dans Wiki Knowledge. La validation des preuves scientifiques, l'accessibilité, le responsive et le build restent à effectuer.
+Cette correction rend la projection Atelier plus autonome et évite d'exposer des chemins de dépôt privé. Elle ne transforme pas les articles en contenus publiés : les douze articles restent `status: review`, les pages Atelier restent `noindex`, et les propositions de concepts Toom–Cook / convolution restent à valider dans le référentiel documentaire privé. La validation des preuves scientifiques, l'accessibilité, le responsive et le build restent à effectuer.
