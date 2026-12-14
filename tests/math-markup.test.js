@@ -9,6 +9,9 @@ const articlePaths = [
   "src/content/articles/multiplication-fft-convolution-2026.mdx",
   "src/content/articles/frontiere-theorique-multiplication-entiere-2026.mdx",
   "src/content/articles/trois-voyageurs-deux-planetes.mdx",
+  "src/content/articles/temps-propre-paradoxe-jumeaux.mdx",
+  "src/content/articles/simultaneite-relativite-restreinte.mdx",
+  "src/content/articles/asymetrie-paradoxe-jumeaux.mdx",
 ];
 
 test("MathJax delimiters survive MDX parsing", () => {
@@ -201,5 +204,20 @@ test("method-label colors meet WCAG AA contrast against their pastel backgrounds
   ];
   for (const [foreground, background] of pairs) {
     assert.ok(ratio(foreground, background) >= 4.5, `${foreground} on ${background} fails WCAG AA`);
+  }
+});
+
+
+test("the three core twin articles expose one collapsed transfer exercise each", () => {
+  const paths = [
+    "src/content/articles/temps-propre-paradoxe-jumeaux.mdx",
+    "src/content/articles/simultaneite-relativite-restreinte.mdx",
+    "src/content/articles/asymetrie-paradoxe-jumeaux.mdx",
+  ];
+  for (const path of paths) {
+    const source = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+    assert.equal((source.match(/<details>/g) ?? []).length, 1, `${path}: expected one native disclosure`);
+    assert.equal((source.match(/<summary>Correction raisonnée<\\/summary>/g) ?? []).length, 1, `${path}: expected one correction summary`);
+    assert.ok(source.includes("## Vérifier votre compréhension"), `${path}: exercise heading missing`);
   }
 });
