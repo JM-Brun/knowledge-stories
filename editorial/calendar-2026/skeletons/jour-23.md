@@ -165,3 +165,28 @@ Le calcul construit du dossier a été revérifié : après les huit premières 
 Cette mise à jour remplace le suivi antérieur qui indiquait que les PR Wiki Knowledge #625–#627 étaient encore ouvertes. Les trois PR ont été fusionnées dans `main` le 11 décembre 2026. La matrice de traçabilité de #626 précise notamment les localisateurs pour Tashman (2000), Hyndman & Athanasopoulos (2021), Bergmeir et al. (2018) et la documentation scikit-learn. La PR #627 a resserré les formulations relatives aux hypothèses de validité du K-fold et aux limites de `TimeSeriesSplit`.
 
 Cette intégration ne valide pas automatiquement chaque affirmation et ne change aucun statut documentaire : le concept et les quatre fiches sources restent `draft`. Les localisateurs réduisent les ambiguïtés, mais le contrôle final de chaque claim, la cohérence du squelette et la revue scientifique restent à effectuer avant rédaction. L'article J23 n'est pas rédigé et le manifeste demeure `outline`.
+
+
+## Audit claim → source → localisateur — 14 décembre 2026
+
+La matrice détaillée est conservée dans Wiki Knowledge : `docs/research/j23-claim-source-audit-2026-12-11.md`. Les localisateurs directement vérifiés à retenir pour la rédaction sont :
+
+| Claim utilisable | Source et localisateur | Limite à conserver |
+|---|---|---|
+| Séparer ajustement et test ; éviter de consulter le test pendant la sélection | Tashman (2000), §2, pp. 438–439 | Ne couvre pas à lui seul toutes les formes de fuite d'un pipeline moderne. |
+| Définir origine et horizon | Tashman (2000), §3, p. 439 | L'origine est la date d'émission ; l'horizon relie l'origine à la cible. |
+| Distinguer origines fixes et glissantes, fenêtres et mise à jour des paramètres | Tashman (2000), §§3.1–3.3, pp. 439–440 ; §4.2, pp. 440–441 | Ces choix modifient l'ensemble des prévisions évaluées ; ils ne sont pas interchangeables. |
+| Baselines naïve et saisonnière naïve | Hyndman & Athanasopoulos (2021), FPP3 §5.2 | Benchmarks, pas modèles toujours adéquats. |
+| Évaluation à origine glissante et agrégation sur plusieurs origines | Hyndman & Athanasopoulos (2021), FPP3 §5.10 | À adapter à l'horizon opérationnel. |
+| K-fold peut être valide dans certaines conditions autorégressives | Bergmeir, Hyndman & Koo (2018), §2 p. 2 ; §3 pp. 4–6 ; hypothèses A1–A3 et théorème 1 p. 6 | Résultat conditionnel : AR(p) stationnaire et ergodique, cohérence et hypothèses sur les erreurs. Aucune généralisation aux séries ou pipelines arbitraires. |
+| Comportement et paramètres de TimeSeriesSplit | Documentation API, section paramètres et Notes | Utilitaire de découpage uniquement ; URL stable mutable, version à dater. |
+
+**Claims à retirer ou à sourcer séparément :**
+- les règles détaillées de prétraitement, de construction de variables retardées et de disponibilité des covariables ne sont pas entièrement démontrées par les quatre sources J23 ; les relier au concept dédié sur la fuite de données ;
+- la définition probabiliste de la stationnarité n'est pas nécessaire au raisonnement de J23 ;
+- les généralisations sur séries irrégulières, panels ou données hiérarchiques ne sont pas couvertes par ce corpus ;
+- l'idée qu'un score prédictif ne suffit pas à établir l'utilité opérationnelle doit rester une remarque brève ou recevoir une source dédiée si elle devient un argument.
+
+La documentation scikit-learn a été observée en 1.9.1 le 9 décembre 2026, puis la page stable affichait 1.10.0 le 11 décembre. Le squelette doit rapporter cette différence sans présenter 1.9.1 comme version courante. Le concept et les quatre sources restent `draft` ; cet audit ne vaut pas promotion documentaire.
+
+**Exemple :** les prévisions naïves `(17,18,20,19)), les observations `(18,20,19,21)), les erreurs absolues `(1,2,1,2)` et la MAE `1,5` sont cohérentes. Elles décrivent une baseline à un pas sur cette séquence, et ne démontrent aucune supériorité prédictive.
