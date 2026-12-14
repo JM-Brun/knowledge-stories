@@ -49,7 +49,7 @@ Une ablation consiste à retirer ou neutraliser un composant, puis à comparer l
 
 Retirer un bloc de variables après l'entraînement et mesurer la dégradation teste la dépendance du modèle déjà ajusté à ces variables. Réentraîner un modèle sans ce bloc pose une autre question : quelle performance la procédure d'apprentissage obtient-elle lorsque cette information n'est plus disponible ?
 
-Les deux expériences ne sont pas interchangeables. Après réentraînement, les autres paramètres peuvent s'adapter à l'absence du bloc. Après neutralisation sans réentraînement, le modèle conserve des paramètres appris dans une configuration différente. Meyes et al. (2019) étudient plusieurs formes d'ablation et de réentraînement dans des réseaux neuronaux ; leur étude illustre pourquoi la procédure doit être décrite, sans fournir une règle universelle applicable à tous les pipelines ([prépublication](https://arxiv.org/abs/1901.08644)).
+Les deux expériences ne sont pas interchangeables. Après réentraînement, les autres paramètres peuvent s'adapter à l'absence du bloc. Après neutralisation sans réentraînement, le modèle conserve des paramètres appris dans une configuration différente. Meyes et al. (2019) illustrent précisément l'ablation de composants dans des réseaux déjà entraînés : ils neutralisent des unités d'un MLP et des filtres d'un VGG-19, puis étudient séparément la récupération du VGG-19 endommagé par *recovery training*. Cette étude ne compare pas directement un entraînement from scratch avec ou sans bloc de variables ; elle montre pourquoi il faut décrire l'intervention et le protocole, sans fournir une règle universelle applicable à tous les pipelines ([prépublication](https://arxiv.org/abs/1901.08644)).
 
 Même lorsqu'on réentraîne, l'effet mesuré reste conditionnel à la baseline, aux autres composants, au budget d'optimisation, aux données et à la métrique. Un bloc peut aider dans une configuration et apporter peu dans une autre.
 
@@ -113,7 +113,7 @@ Un plan expérimental utile commence par une question étroite. Il ne s'agit pas
 
 **5. Documenter le coût et les écarts au protocole.** Nombre d'entraînements, temps de calcul, ressources, échecs et changements de configuration font partie du résultat. Une configuration plus coûteuse peut obtenir un meilleur score sans constituer un meilleur choix opérationnel.
 
-La randomisation, la réplication et le blocage sont des outils classiques de conception expérimentale, présentés notamment dans le manuel de Montgomery (2021, [10e édition](https://www.wiley.com/en-gb/Design%2Band%2BAnalysis%2Bof%2BExperiments%2C%2BEMEA%2BEdition%2C%2B10th%2BEdition-p-9781119816959)). Dans un pipeline ML, leur forme concrète dépend de l'unité expérimentale : on peut notamment contrôler l'ordre des exécutions, apparier les graines ou tenir compte de groupes de données. Le vocabulaire ne doit pas être transposé mécaniquement depuis une expérience physique ; il faut préciser ce qui est randomisé, répété ou bloqué.
+La randomisation, la réplication et le blocage sont des principes classiques de conception expérimentale. Montgomery (2021, [10e édition](https://www.wiley.com/en-gb/Design%2Band%2BAnalysis%2Bof%2BExperiments%2C%2BEMEA%2BEdition%2C%2B10th%2BEdition-p-9781119816959)) constitue une référence générale sur ces plans ; aucun numéro de chapitre ou de page n'est attribué ici. Dans un pipeline ML, leur forme concrète dépend de l'unité expérimentale : on peut notamment contrôler l'ordre des exécutions, apparier les graines ou tenir compte de groupes de données. Le vocabulaire ne doit pas être transposé mécaniquement depuis une expérience physique ; il faut préciser ce qui est randomisé, répété ou bloqué.
 
 ## L'incertitude ne disparaît pas avec un plan plus propre
 
@@ -141,7 +141,7 @@ Aucune de ces étapes ne transforme automatiquement un résultat de benchmark en
 
 ## Références
 
-- Douglas C. Montgomery (2021), *Design and Analysis of Experiments*, EMEA Edition, 10e édition. [Wiley](https://www.wiley.com/en-gb/Design%2Band%2BAnalysis%2Bof%2BExperiments%2C%2BEMEA%2BEdition%2C%2B10th%2BEdition-p-9781119816959). Fondements de la randomisation, de la réplication, des blocs, des plans factoriels et des interactions.
+- Douglas C. Montgomery (2021), *Design and Analysis of Experiments*, EMEA Edition, 10e édition. [Wiley](https://www.wiley.com/en-gb/Design%2Band%2BAnalysis%2Bof%2BExperiments%2C%2BEMEA%2BEdition%2C%2B10th%2BEdition-p-9781119816959). Référence générale de conception expérimentale sur la randomisation, la réplication, les blocs et les plans factoriels ; aucun localisateur de page n'est revendiqué.
 - Richard Meyes et al. (2019), [“Ablation Studies in Artificial Neural Networks”](https://arxiv.org/abs/1901.08644). Prépublication sur l'interprétation d'ablation de composants de réseaux.
 - Zachary C. Lipton et Jacob Steinhardt (2018), [“Troubling Trends in Machine Learning Scholarship”](https://arxiv.org/abs/1807.03341). Critique méthodologique de l'attribution de gains et de la présentation des résultats.
 - Xavier Bouthillier et al. (2021), [“Accounting for Variance in Machine Learning Benchmarks”](https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html). Sources de variance et compromis entre estimation et budget de calcul.

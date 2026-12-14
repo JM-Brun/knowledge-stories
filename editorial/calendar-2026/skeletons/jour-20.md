@@ -16,7 +16,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 - Cible : 7 à 20 minutes de lecture réelle ; enrichir par un raisonnement ou fusionner si le noyau reste inférieur à 7 minutes, hiérarchiser ou scinder au-delà de 20 minutes sans perte d'information.
 - Le concept canonique est la source de vérité ; ne pas recopier sa page. Les liens internes ci-dessous sont des repères de travail, jamais une dépendance du futur article public.
 - Knowledge Stories reste généraliste. Les exemples principaux sont non-LLM ; tokenisation, embeddings, attention/QKV, Transformers et génération autorégressive restent dans LLM Lab.
-- Ne pas inventer de source, de chiffre, de statut de concept ou de résultat. Les références listées sont des pistes à vérifier avant rédaction.
+- Ne pas inventer de source, de chiffre, de statut de concept ou de résultat. Vérifier chaque claim final contre les fiches canoniques et la matrice affirmation → source → localisateur ; ne pas dépasser la portée documentée des sources.
 - La progression du calendrier est éditoriale : les connexions ne sont pas automatiquement des prérequis.
 - Chaque article doit rester autonome et expliquer les hypothèses, notations, unités, limites et implications pratiques.
 
@@ -134,12 +134,12 @@ J15–J16 (validité), J19 (incertitude), J21–J24 (analyse et décision).
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
-## 9. Sources canoniques intégrées
+## 9. Sources canoniques intégrées et traçabilité
 
-Les cinq sources sont des fiches canoniques au statut `reviewed`, reliées à `experimental-design-and-effect-attribution` dans Wiki Knowledge. Elles ont été intégrées par [PR #611](https://github.com/JM-Brun/wiki-knowledge/pull/611), fusionnée dans `main` (commit `2f0d88c`). Utiliser les identifiants du registre. La PR #614 a ensuite proposé un doublon de concept sous un autre identifiant, fusionné uniquement dans une branche temporaire ; il est explicitement exclu du modèle J20. La PR #615 concerne l'ACP et n'est pas une source alternative de J20.
+Les cinq sources sont des fiches canoniques au statut `reviewed`, reliées à `experimental-design-and-effect-attribution` dans Wiki Knowledge. Elles ont été intégrées par [PR #611](https://github.com/JM-Brun/wiki-knowledge/pull/611), fusionnée dans `main` (commit `2f0d88c`). Une matrice affirmation → source → localisateur est proposée dans [Wiki Knowledge PR #638](https://github.com/JM-Brun/wiki-knowledge/pull/638), actuellement en brouillon ; elle distingue notamment les ablations post-entraînement, la récupération après dommage et les sources de variation. Tant que cette PR n'est pas fusionnée, ne pas présenter cette matrice comme un document canonique de `main`. Utiliser les identifiants du registre. La PR #614 a ensuite proposé un doublon de concept sous un autre identifiant, fusionné uniquement dans une branche temporaire ; il est explicitement exclu du modèle J20. La PR #615 concerne l'ACP et n'est pas une source alternative de J20.
 
 - **Montgomery (2021), *Design and Analysis of Experiments*, EMEA Edition, 10e éd.** Socle général : randomisation, réplication, blocs, plans factoriels et interactions. Ne fournit pas à lui seul un protocole propre aux pipelines ML.
-- **Meyes et al. (2019), *Ablation Studies in Artificial Neural Networks*.** Exemple d'ablation comme sonde de représentations et de robustesse des réseaux. Prépublication ; ne constitue pas une règle universelle de comparaison équitable.
+- **Meyes et al. (2019), *Ablation Studies in Artificial Neural Networks*.** Exemple d'ablation d'unités et de filtres dans des réseaux déjà entraînés, puis de *recovery training* du réseau endommagé. Prépublication ; ne compare pas directement toutes les procédures possibles d'entraînement avec ou sans composant et ne constitue pas une règle universelle.
 - **Lipton & Steinhardt (2018), *Troubling Trends in Machine Learning Scholarship*.** Critique l'attribution erronée des gains à la nouveauté architecturale lorsque les différences proviennent notamment du réglage des hyperparamètres. Essai méthodologique, pas démonstration expérimentale causale.
 - **Bouthillier et al. (2021), *Accounting for Variance in Machine Learning Benchmarks*.** Analyse plusieurs sources de variance (échantillonnage, initialisation, augmentation, hyperparamètres) et les compromis de coût. Ses conclusions dépendent des protocoles et tâches étudiés.
 - **Fostiropoulos & Itti (2023), *ABLATOR*.** Étudie l'exécution et l'analyse reproductibles d'essais d'ablation à grande échelle. Le cas d'étude ne définit pas un budget minimal universel.
@@ -176,7 +176,7 @@ Les cinq sources sont des fiches canoniques au statut `reviewed`, reliées à `e
 
 J20 doit faire découvrir qu'un gain après plusieurs changements ne permet pas d'identifier le facteur responsable. L'article expliquera comment passer d'une comparaison descriptive à un plan qui isole les facteurs, pourquoi les interactions rendent l'ablation un-facteur-à-la-fois insuffisante, et comment le budget expérimental contraint les conclusions. Il distinguera explicitement :
 
-- **Ablation après entraînement** (neutraliser/retirer une partie d'un système déjà ajusté) et **retrait avant réentraînement** (modifier la procédure d'apprentissage) : les questions ne sont pas les mêmes.
+- **Ablation après entraînement** (neutraliser/retirer une partie d'un système déjà ajusté), **recovery training** (réentraîner le système endommagé) et **entraînement d'une variante sans composant** (comparer une autre procédure d'apprentissage) : trois opérations distinctes.
 - **Effet principal** et **interaction** : l'effet d'un composant peut dépendre des autres composants présents.
 - **Réplication d'entraînement** et **rééchantillonnage du test** : les sources de variation et les estimands diffèrent.
 - **Attribution descriptive** et **interprétation causale** : une différence n'identifie un effet que sous un plan et des hypothèses explicités.
@@ -211,8 +211,13 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
 
 
-## 12. Réconciliation documentaire — 11 décembre 2026
 
-Wiki Knowledge PR #611 a intégré dans `main` le concept `experimental-design-and-effect-attribution` et les cinq sources canoniques, tous au statut `reviewed`. La PR #614 a ensuite fusionné un concept J20 doublon et des fiches alternatives uniquement dans la branche temporaire `ingest/j19-bootstrap-inference-sources`, jamais dans `main` ; cette modélisation est exclue de J20. La PR #615 concerne l'ACP (J21), pas les sources canoniques J20. La validation automatisée privée de la branche actuelle reste non confirmée : les jobs échouent avant attribution du runner, sans étapes ni logs exploitables.
+## 12. État documentaire et conditions de validation
 
-La canonisation est donc effective dans les fichiers et le registre `main` ; le travail J20 restant porte sur la vérification des claims mobilisés, la conception d'un exemple pédagogique reproductible et la rédaction de l'article. Aucun article J20 n'est encore rédigé.
+- **Intégration canonique :** le concept `experimental-design-and-effect-attribution` et les cinq fiches sources sont intégrés dans Wiki Knowledge `main` depuis la PR #611 ; leur statut est `reviewed`.
+- **Traçabilité :** la matrice J20 est proposée dans [Wiki Knowledge PR #638](https://github.com/JM-Brun/wiki-knowledge/pull/638), encore en brouillon. Elle ne doit pas être présentée comme canonique avant sa fusion et sa validation.
+- **Article :** un premier brouillon autonome existe dans `calendar/days/jour-20.qmd`, avec `draft: true`. Le manifeste reste `outline` ; aucune publication ni validation éditoriale n'est autorisée.
+- **Contrôle technique :** les jobs privés récents observés sur les commits Wiki #634/#635 ont échoué avant allocation d'un runner (`runner_id=0`, aucune étape exécutée). Ce constat concerne ces exécutions et ne remet pas en cause rétroactivement la fusion documentaire #611.
+- **Travail restant :** fusionner et vérifier la matrice de traçabilité ; corriger les formulations qui dépassent la portée des sources ; inspecter le rendu réellement publié sur desktop et mobile ; contrôler l'accessibilité et mesurer la durée ; obtenir une validation humaine explicite.
+
+Les localisateurs détaillés doivent rester dans Wiki Knowledge. Le squelette ne doit pas dupliquer la matrice ni devenir une seconde source de vérité.
