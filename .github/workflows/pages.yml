@@ -146,17 +146,24 @@ jobs:
           retention-days: 7
       - name: Render J20 and J24 editorial drafts (isolated previews)
         run: |
-          for day in 20 24; do
+          for day in 20 21 22 24; do
+            # A PR may contain only one of these draft articles. Skip days
+            # that are not present in the checked-out revision.
+            if [ ! -f "calendar/days/jour-${day}.qmd" ]; then continue; fi
             preview_dir="$RUNNER_TEMP/day-${day}-editorial-preview"
-            mkdir -p "$preview_dir"
-            awk 'BEGIN { frontmatter = 0 } /^---[[:space:]]*$/ { frontmatter++; print; next } frontmatter == 1 && /^draft:[[:space:]]*true[[:space:]]*$/ { next } { print }' "calendar/days/jour-${day}.qmd" > "$preview_dir/day-${day}-editorial-preview.qmd"
+            mkdir -p "$preview_dir/days"
+            awk 'BEGIN { frontmatter = 0 } /^---[[:space:]]*$/ { frontmatter++; print; next } frontmatter == 1 && /^draft:[[:space:]]*true[[:space:]]*$/ { next } { print }' "calendar/days/jour-${day}.qmd" > "$preview_dir/days/day-${day}-editorial-preview.qmd"
             cp calendar/styles.css "$preview_dir/styles.css"
+            if [ "$day" = "21" ]; then
+              mkdir -p "$preview_dir/figures"
+              cp calendar/figures/jour-21-pca-directions.svg "$preview_dir/figures/"
+            fi
             cat > "$preview_dir/_quarto.yml" <<YAML
           project:
             type: default
             output-dir: site
             render:
-              - day-${day}-editorial-preview.qmd
+              - days/day-${day}-editorial-preview.qmd
           format:
             html:
               theme: cosmo
@@ -172,7 +179,7 @@ jobs:
               lang: fr
           YAML
             (cd "$preview_dir" && quarto render)
-            page="$preview_dir/site/day-${day}-editorial-preview.html"
+            page="$preview_dir/site/days/day-${day}-editorial-preview.html"
             test -f "$page"
             if [ "$day" = "20" ]; then
               display_math_count="$(grep -o 'class="math display"' "$page" | wc -l | tr -d ' ')"
@@ -193,6 +200,28 @@ jobs:
                 exit 1
               fi
             fi
+            if [ "$day" = "21" ] || [ "$day" = "22" ]; then
+              display_math_count="$(grep -o 'class="math display"' "$page" | wc -l | tr -d ' ')"
+              inline_math_count="$(grep -o 'class="math inline"' "$page" | wc -l | tr -d ' ')"
+              echo "J${day} rendered math: $display_math_count display blocks, $inline_math_count inline expressions." | tee -a "$GITHUB_STEP_SUMMARY"
+              if [ "$day" = "21" ]; then
+                expected_title="Peut-on simplifier des données sans perdre leur structure"
+                minimum_display=8
+                minimum_inline=8
+              else
+                expected_title="Peut-on découvrir des groupes sans connaître les réponses"
+                minimum_display=6
+                minimum_inline=8
+              fi
+              if [ "$display_math_count" -lt "$minimum_display" ] || [ "$inline_math_count" -lt "$minimum_inline" ]; then
+                echo "ERROR: J${day} mathematical expressions did not render as expected." | tee -a "$GITHUB_STEP_SUMMARY"
+                exit 1
+              fi
+              if ! grep -Fq "$expected_title" "$page"; then
+                echo "ERROR: J${day} preview is missing its expected title." | tee -a "$GITHUB_STEP_SUMMARY"
+                exit 1
+              fi
+            fi
             echo "J${day} rendered as an isolated draft preview outside the publication tree." | tee -a "$GITHUB_STEP_SUMMARY"
           done
       - name: Upload J20 editorial preview
@@ -210,6 +239,24 @@ jobs:
           name: day-24-editorial-preview
           path: ${{ runner.temp }}/day-24-editorial-preview/site/
           if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload J21 editorial preview
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-21-editorial-preview
+          path: ${{ runner.temp }}/day-21-editorial-preview/site/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload J22 editorial preview
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: day-22-editorial-preview
+          path: ${{ runner.temp }}/day-22-editorial-preview/site/
+          if-no-files-found: ignore
           retention-days: 7
       - name: Render day 5 editorial draft (private preview)
         run: |
