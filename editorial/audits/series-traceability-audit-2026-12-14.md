@@ -188,3 +188,39 @@ La comparaison Git confirme 11 fichiers modifiés, sans retard sur `main`. Les t
 4. **Rendu :** titres, tableaux, formules, visualisations, alternatives textuelles et navigation précédente/suivante restent à contrôler sur le site ; le présent audit n'est pas un audit UX.
 5. **Maintenance :** à chaque modification d'un objectif ou d'un titre de section, ne mettre à jour que la ligne concernée. Ne pas refaire les douze audits si le changement est localisé.
 
+
+
+## 9. Autonomie de la projection Atelier et références internes — 14 décembre 2026
+
+### Constat
+
+Le contrôle des 12 articles a révélé une non-conformité au critère de l'issue #246 relatif à l'absence de divulgation de chemins ou artefacts internes : chacun contenait en fin de page une section « Dans Wiki Knowledge » qui exposait des URL vers des fichiers du dépôt privé `JM-Brun/wiki-knowledge`. Trois articles Karatsuba contenaient en outre des liens directs vers des fiches de sources privées dans leur corps de texte. Un article des jumeaux (trois voyageurs) renvoyait également à deux concepts privés.
+
+Ces liens n'étaient pas des références bibliographiques publiques : ils exposaient la structure et les chemins d'un référentiel privé, sans garantir l'accès au lecteur de Knowledge Stories. Leur présence contredisait le principe d'autonomie de la projection éditoriale.
+
+### Correction proposée dans Knowledge Stories #622
+
+- Retrait des sections « Dans Wiki Knowledge » des douze articles.
+- Retrait des liens directs vers les fiches privées de provenance Karatsuba, Slideserve et Toom.
+- Conservation des références bibliographiques publiques (notice Math-Net, catalogue et fac-similé Toom, support CS4102, notes de cours, DOI et PDF éditeurs).
+- Reformulation de deux passages afin que la portée des affirmations reste compréhensible sans renvoi à une fiche privée.
+- Conservation des liens internes entre articles Atelier et des relations `concepts` dans les frontmatters : ces dernières sont des métadonnées structurées non rendues dans le corps de l'article.
+
+### Contrôle après modification
+
+Sur la branche de [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622), inspection des douze fichiers MDX :
+- zéro URL `github.com/JM-Brun/wiki-knowledge` ;
+- zéro section `## Dans Wiki Knowledge` ;
+- les douze blocs `learningObjectives` sont présents ;
+- les champs `concepts` restent renseignés pour les articles concernés ;
+- les liens bibliographiques publics et les liens internes de parcours ont été conservés.
+
+Ce contrôle est une inspection textuelle des fichiers source, pas un test de rendu ou une preuve que chaque URL publique répond encore.
+
+### Questions directrices
+
+Le même contrôle a révélé une divergence mineure mais réelle entre le registre `src/data/series.ts` et la vue détaillée `src/data/karatsuba-series.ts` : la question du registre omettait « d'une multiplication ». Elle est alignée dans #622. La question de la série des jumeaux est également alignée entre le registre et `twins-series.ts`.
+
+### Portée et limites
+
+Cette correction rend la projection Atelier plus autonome et évite d'exposer des chemins de dépôt privé. Elle ne transforme pas les articles en contenus publiés : les douze articles restent `status: review`, les pages Atelier restent `noindex`, et les concepts canoniques Toom–Cook / convolution restent `draft` dans Wiki Knowledge. La validation des preuves scientifiques, l'accessibilité, le responsive et le build restent à effectuer.
