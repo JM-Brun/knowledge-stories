@@ -47,9 +47,11 @@ Avant de comparer des modèles sophistiqués, il est utile de construire une **b
 
 Pour une prévision à un pas, la méthode naïve consiste à reprendre la dernière observation connue :
 
-$$
+$
 \hat y_{t+1\mid t}=y_t.
-$$
+$
+
+L'indice $t$ désigne la dernière période observée au moment où la prévision est émise ; $t+1$ désigne la période immédiatement suivante. L'écriture $\hat y_{t+1\mid t}$ distingue ainsi la valeur prévue de la valeur qui sera effectivement observée.
 
 Si la dernière demande observée est de 17 unités, la prévision naïve pour le lendemain est 17. Cette méthode ne cherche ni tendance ni saisonnalité. Elle répond à une question minimale : un modèle plus complexe fait-il mieux que prolonger la dernière valeur connue ?
 
