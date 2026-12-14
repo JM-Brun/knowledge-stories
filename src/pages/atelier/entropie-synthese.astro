@@ -44,7 +44,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <h3>Micro-états, macro-états et multiplicité</h3>
           <p>Un macro-état regroupe plusieurs micro-états compatibles. Leur nombre Ω mesure la multiplicité. Dans le cadre équiprobable approprié, l’entropie de Boltzmann est la mesure logarithmique de cette multiplicité.</p>
           <div class="formula">S<sub>B</sub> = k<sub>B</sub> ln Ω</div>
-          <p class="connection"><strong>Relation clé</strong> Le logarithme transforme le produit des multiplicités de systèmes indépendants en somme des entropies.</p>
+          <p class="connection"><strong>Relation clé</strong> Pour deux systèmes non-interagissants à énergies individuelles fixées, les multiplicités se factorisent ; le logarithme transforme alors leur produit en somme. Avec échange d’énergie, le comptage est différent.</p>
           <a href="/knowledge-stories/atelier/entropie/#step-configurations-entropie-boltzmann">Fiche — Configurations et Boltzmann ↗</a>
         </article>
         <article class="map-card">
@@ -60,7 +60,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <h3>Distribution de Gibbs et température</h3>
           <p>Lorsque les états physiques ne sont pas équiprobables, l’entropie statistique s’écrit à partir de leurs probabilités. Dans l’ensemble canonique, la température fixe les poids relatifs des états d’énergie différente.</p>
           <div class="formula">S<sub>G</sub>[p] = −k<sub>B</sub> Σ<sub>i</sub> p<sub>i</sub> ln p<sub>i</sub></div>
-          <p class="connection"><strong>Relation clé</strong> p<sub>i</sub> = exp(−E<sub>i</sub>/(k<sub>B</sub>T))/Z, avec Z la fonction de partition. À l’équilibre, 1/T = (∂S/∂U)<sub>V,N</sub>. La lecture thermodynamique de S<sub>G</sub>[p] est notée S<sub>th</sub> (J/K).</p>
+          <p class="connection"><strong>Relation clé</strong> p<sub>i</sub> = exp(−E<sub>i</sub>/(k<sub>B</sub>T))/Z, avec Z la fonction de partition. À l’équilibre, 1/T = (∂S/∂U)<sub>V,N</sub>. Dans l’ensemble canonique à l’équilibre considéré ici, S<sub>G</sub>[p] correspond à l’entropie thermodynamique S<sub>th</sub> (J/K) ; cette identification ne vaut pas pour une distribution arbitraire.</p>
           <a href="/knowledge-stories/atelier/entropie/#step-probabilites-temperature-entropie-gibbs">Fiche — Gibbs et température ↗</a>
         </article>
         <article class="map-card">
