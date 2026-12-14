@@ -277,7 +277,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: day-08-editorial-preview
-          path: ${{ runner.temp }}/day-08-editorial-preview/site/
+          path: ${{ runner.temp }}/day-8-editorial-preview/site/
           if-no-files-found: error
           retention-days: 7
 
