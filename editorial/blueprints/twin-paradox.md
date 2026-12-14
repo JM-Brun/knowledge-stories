@@ -406,3 +406,18 @@ Cette section prévaut sur tout ordre antérieur qui placerait la simultanéité
 La progression cible des jumeaux est : entrée autonome → temps propre → simultanéité → asymétrie. Le catalogue public actuel conserve encore provisoirement la composition des vitesses au rang 01 de la série des jumeaux et révèle les résultats numériques dans l'entrée ; le transfert de l'article de composition vers les fondations et la neutralisation des résultats prématurés dans l'entrée sont des migrations de métadonnées et de contenu à effectuer après validation R0. Le raccord de fondations reste à construire et à publier. Cette réconciliation ne valide pas à elle seule les démonstrations, les controverses ou le rendu accessible ; ces contrôles restent séparés.
 
 Le package Wiki Knowledge porte les dépendances canoniques dans `prerequisites` et les transitions pédagogiques dans `LearningEdge`. Sa liste de nœuds suit l'ordre éditorial par convention explicite, sans prétendre que cette liste constitue un champ générique de navigation dans le schéma.
+
+
+## 12. Traçabilité documentaire — Wiki Knowledge
+
+Le dossier scientifique et ses extractions restent canoniques dans le dépôt privé **Wiki Knowledge** ; ce blueprint ne duplique ni les claims ni la matrice comparative.
+
+- **Package de recherche** : `docs/research/story-packages/twin-paradox.yml` — neuf approches, neuf cartes argumentatives, 63 cellules comparatives.
+- **Source primaire Minkowski** : `wiki/sources/minkowski-raum-und-zeit-1909.md`, capture associée `raw/papers/minkowski-1908-raum-und-zeit.md`.
+- **Artefact d'extraction Minkowski** : `docs/research/extractions/minkowski-raum-und-zeit-1909.artifact.json` — neuf claims localisés.
+- **Post-mortem de reprise** : `docs/research/postmortems/2026-12-14-minkowski-extraction-reconciliation.md`.
+- **Revue de provenance** : [Wiki Knowledge PR #645](https://github.com/JM-Brun/wiki-knowledge/pull/645) (accès privé).
+
+**État documentaire au 14 décembre 2026 :** les neuf claims Minkowski ont été confrontés visuellement aux pages du scan correspondant aux localisateurs ; le localisateur du claim 9 est p. 83. Les empreintes de capture, fiche, artefact et package concordent. Les claims restent néanmoins `draft` / non revus jusqu'à revue scientifique indépendante. La validation Pydantic locale et la validation CI privée restent à effectuer ; les échecs CI observés surviennent avant l'exécution des jobs et ne constituent pas une validation du contenu.
+
+**Conséquence éditoriale :** ce contrôle améliore la traçabilité de la fondation géométrique du temps propre, mais ne valide ni le parcours pédagogique, ni la démonstration de maximalité, ni les généralisations du paradoxe des jumeaux. Le statut global du blueprint reste inchangé.
