@@ -136,3 +136,93 @@ Ces routes sont des surfaces de revue, pas la vue publique finale décrite plus 
 Après validation explicite, créer la route publique dédiée en réutilisant cette donnée et le composant générique, plutôt que de recopier manuellement les fiches. Le contenu de la synthèse transversale doit rester aligné avec les cinq fiches et les sources secondaires contrôlées.
 
 **État :** les données et pages noindex sont synchronisées avec les blueprints révisés ; le contrôle de rendu et la validation globale restent à faire.
+
+
+## Revue éditoriale de la synthèse et du parcours — 2026-12-14
+
+### Décision
+
+La vue de révision doit remplir simultanément deux fonctions qui restent distinctes dans leur usage, mais cohérentes dans leur contenu :
+
+1. **Fiche de synthèse / révision** : permettre à un lecteur de reconstruire le problème général, les concepts, les relations mathématiques, les hypothèses, les exemples et les limites sans dépendre des futurs articles.
+2. **Squelette éditorial de la série** : permettre à un rédacteur qui n'a pas participé aux investigations de comprendre pourquoi les étapes se succèdent et de produire les articles sans réinventer leurs objectifs, leur ordre ni leurs frontières.
+
+La page de l'Atelier est donc plus qu'une table des matières ou qu'une juxtaposition de fiches. Elle doit rendre visible le raisonnement qui justifie le parcours.
+
+### Problème général et résultat d'apprentissage
+
+Le problème directeur est : **comment résumer mathématiquement un ensemble de possibilités lorsque le cadre de description, les objets probabilisés et les contraintes diffèrent ?**
+
+Le lecteur doit apprendre à identifier, pour chaque usage de l'entropie :
+- l'objet décrit et l'espace des possibles ;
+- ce qui est compté, probabilisé, observé ou ignoré ;
+- la distribution et les contraintes qui la déterminent ;
+- la transformation mathématique effectuée (logarithme, espérance, marginalisation, conditionnement) ;
+- l'unité, l'interprétation et le domaine de validité de la mesure.
+
+Le résultat final n'est pas de retenir une définition universelle du « désordre », mais de savoir expliquer les parentés formelles sans confondre les objets, les mécanismes et les interprétations.
+
+### Logique intellectuelle à exposer
+
+Le parcours est composé de **deux fondations indépendantes, suivies de trois mises en relation** :
+
+1. **Boltzmann — partir du comptage.** Définir micro-états et macro-états, compter les configurations compatibles, puis relier multiplicité, probabilité de macro-état et entropie sous l'hypothèse d'équiprobabilité. La composition de systèmes et l'additivité doivent rester assorties de leurs hypothèses.
+2. **Shannon — partir d'une loi.** Définir la surprise d'une issue par $-\log p$, montrer son additivité pour des événements indépendants, puis prendre son espérance pour construire l'entropie. Cette entrée ne découle pas de Boltzmann : elle part directement d'une distribution.
+3. **Gibbs — donner un contenu physique aux probabilités.** Introduire les distributions d'états non uniformes et les contraintes physiques ; dans l'ensemble canonique, la température règle les poids relatifs selon l'énergie. L'identification à l'entropie thermodynamique doit rester limitée au cadre d'équilibre explicitement étudié.
+4. **Agrégation — changer de niveau de description.** Utiliser lois jointes, marginales et conditionnelles, entropie conditionnelle et information mutuelle pour quantifier les distinctions conservées ou omises. Une perte descriptive ne constitue pas, à elle seule, une dissipation physique.
+5. **Physique / LLM — comparer sans assimiler.** Confronter les objets, variables, distributions, paramètres, unités et interprétations. La température thermodynamique $T$ et la température de sampling $\tau$ peuvent toutes deux régler la concentration d'une distribution, sans identité de mécanisme ni d'unité.
+
+### Fil mathématique transversal : le logarithme
+
+La page doit expliquer le rôle du logarithme à trois niveaux, sans fusionner les interprétations :
+- il transforme un produit de multiplicités en somme pour des compositions indépendantes sous les hypothèses appropriées ;
+- il transforme une probabilité en surprise, additive pour des événements indépendants ;
+- l'espérance de cette surprise sous la loi définit l'entropie de Shannon.
+
+La parenté des formes découle de propriétés mathématiques communes. Elle ne suffit pas à établir une équivalence thermodynamique ou ontologique.
+
+### Brief obligatoire pour chaque article
+
+En complément de la fiche de révision autonome, le squelette éditorial doit expliciter :
+- le problème d'ouverture que l'article doit rendre nécessaire ;
+- la progression explicative, dans l'ordre où les idées deviennent nécessaires ;
+- l'intuition, le raisonnement ou la relation mathématique à faire construire ;
+- l'exemple directeur et ce qu'il permet de vérifier ;
+- la question laissée ouverte et la transition vers l'étape suivante ;
+- les limites, exclusions et frontières anti-duplication.
+
+Les briefs détaillés sont intégrés à `src/pages/atelier/entropie.astro`, à proximité de la progression et des fiches. Ils ne constituent pas un second registre de données : `src/data/entropy-series.ts` demeure la source des titres, fiches, dépendances et ressources structurées.
+
+### Frontières anti-duplication
+
+- **J05** conserve l'application à l'entropie prédictive de classes et à l'information mutuelle entre modèle et prédiction.
+- **J13** conserve l'impureté des arbres.
+- **LLM Lab** conserve les explications techniques sur logits, softmax, NLL, cross-entropy, perplexité et stratégies de décodage. La dernière fiche n'en reprend qu'un exemple ciblé et la comparaison conceptuelle.
+- **Wiki Knowledge** reste la source canonique des concepts, relations scientifiques, preuves et provenance. Knowledge Stories organise la progression pédagogique et ne remplace pas le graphe scientifique.
+
+### Critères de réussite de la double fonction
+
+La page est suffisamment claire lorsque :
+
+**Test de révision**
+- un lecteur peut reformuler le problème général et le résultat d'apprentissage ;
+- il distingue les deux fondations et explique les trois mises en relation ;
+- il peut expliquer les trois rôles du logarithme ;
+- il sait préciser les objets, hypothèses, unités et limites des différentes entropies ;
+- il peut justifier pourquoi changement d'échelle et comparaison avec les LLMs sont des étapes distinctes.
+
+**Test de rédaction**
+- un rédacteur peut expliquer pourquoi chaque article existe et pourquoi il intervient à cet endroit ;
+- chaque brief indique le problème d'ouverture, la progression, l'exemple, la transition et les exclusions ;
+- la rédaction peut commencer à partir de la modélisation sans réinventer le parcours ni dupliquer J05, J13 ou LLM Lab.
+
+**Contrôle scientifique**
+- distinguer cardinal, probabilité, surprise, espérance et entropie ;
+- distinguer identité algébrique, hypothèse de modèle, interprétation physique et analogie ;
+- ne pas assimiler entropie de Gibbs arbitraire et entropie thermodynamique ;
+- ne pas assimiler perte d'information descriptive et dissipation ;
+- ne pas assimiler température physique $T$ et température de sampling $\tau$.
+
+### Portée de cette mise à jour
+
+Cette revue clarifie et documente le contrat éditorial ; elle ne constitue pas la validation scientifique, pédagogique ou éditoriale globale de la série. La page reste `noindex`. La rédaction des articles reste bloquée jusqu'à une décision explicite de validation globale, conformément à la porte de validation ci-dessus. Le rendu responsive, l'accessibilité, les liens, les ancres, les figures et la charge cognitive doivent encore être contrôlés.
