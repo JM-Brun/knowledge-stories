@@ -87,9 +87,98 @@
 **Source d'état :** `calendar/data/calendar-2026.json`, vérifiée le 14 décembre 2026. J01–J05 sont `published` ; J06–J24 restent `outline`. Le compteur est donc toujours 5/24. Ce statut ne décrit pas à lui seul la maturité des fichiers : plusieurs journées en `outline` ont un brouillon intégré dans `main`, tandis que d'autres n'ont qu'un squelette. Les issues individuelles font foi pour ce détail.
 
 **Mise à jour des journées avancées — 14 décembre :**
-- **J20** : premier brouillon autonome intégré ; modèle documentaire et cinq sources sont dans Wiki Knowledge `main`, statut `reviewed`. Calculs factoriels et revue scientifique initiale effectués. Les contrôles qualité et publication ont réussi sur le commit de la PR #562 ; reste l'inspection du rendu publié sur desktop/mobile, l'accessibilité, la durée réelle et la validation humaine ([#174](https://github.com/JM-Brun/knowledge-stories/issues/174)). La divergence de statut évoquée dans l'historique est résolue ; Wiki Knowledge #628 est close sans correction.
-- **J21–J22** : exemples numériques vérifiés ; les concepts et les sept sources sont intégrés dans Wiki Knowledge `main` par #624, puis la portée de Lloyd est corrigée par #630. Les matrices claims → sources → localisateurs sont désormais documentées côté Wiki Knowledge par #635 (J21) et #634 (J22), et les squelettes Knowledge Stories y renvoient via #592 et #590. Les fiches et concepts restent `draft`. Les contrôles Actions Wiki des commits #634/#635 échouent (ingestion, audit des IDs, rendu Quarto) ; les causes ne sont pas diagnostiquées. Les articles ne sont pas rédigés ([#175](https://github.com/JM-Brun/knowledge-stories/issues/175), [#176](https://github.com/JM-Brun/knowledge-stories/issues/176)).
-- **J23** : concept et quatre sources intégrés dans Wiki Knowledge `main`, tous `draft`. Les PR #625–#627 (pertinence des sources, matrice claims → localisateurs, précision des limites) sont fusionnées. Le squelette contient désormais une section d'audit datée du 14 décembre qui reprend les localisateurs et limites retenus. Les contrôles Actions des commits de fusion échouent ; leur cause reste à diagnostiquer. La cohérence documentaire du squelette est donc avancée, mais la vérification scientifique finale des claims, la rédaction et la revue du rendu restent ouvertes ([#177](https://github.com/JM-Brun/knowledge-stories/issues/177)).
+- **J20** : brouillon autonome intégré et toujours `draft: true` ; manifeste `outline`. Le concept et les cinq sources sont dans Wiki Knowledge `main`, statut `reviewed`. La PR [#599](https://github.com/JM-Brun/knowledge-stories/pull/599) précise la portée de Meyes et al. et de Montgomery ; [#600](https://github.com/JM-Brun/knowledge-stories/pull/600) corrige les délimiteurs mathématiques Quarto (`$...# Feuille de route opérationnelle — Knowledge Stories
+
+> **État de référence initial : 9 décembre 2026 ; actualisation calendrier et statuts documentaires : 14 décembre 2026.** Cette feuille de route est une vue de pilotage des chantiers actifs, pas un registre canonique supplémentaire. Les issues GitHub restent les unités de travail et les documents propriétaires restent les références détaillées. Les états ci-dessous sont des photographies datées, pas des preuves permanentes ; vérifier les issues et le manifeste avant toute décision.
+
+## 1. Règles de pilotage
+
+- **Une seule responsabilité par issue propriétaire.** Les issues transversales coordonnent ; les issues individuelles valident leur article ; Wiki Knowledge conserve sources, claims, localisateurs, concepts et synthèses.
+- **Ne pas recopier les checklists.** Cette feuille de route donne l'ordre, les dépendances, les sorties attendues et les liens vers les suivis propriétaires.
+- **Séparer les états** : idée non qualifiée, squelette, blueprint à arbitrer, rédaction, revue, publié. Un fichier présent ou une CI verte ne signifie pas « validé ».
+- **Ne pas lancer une rédaction dépendante avant validation du modèle pédagogique et des preuves.**
+- **Pas de backlog concurrent, de registre bis ni de workflow par article/concept.**
+- **Architecture à préserver :** workflows = procédures ; skills = orchestration des responsabilités ; registries = données canoniques ; validators = invariants. `wk-workspace` coordonne les interfaces locales.
+
+## 2. Vue synthétique
+
+| Chantier | État au 09/12 | Prochaine sortie vérifiable | Suivi propriétaire |
+|---|---|---|---|
+| Entropie | Modélisation avancée ; arbitrage global et synchronisation encore ouverts | Décision humaine sur les cinq blueprints, puis vue Atelier synchronisée et figures accessibles | [#365](https://github.com/JM-Brun/knowledge-stories/issues/365) |
+| Karatsuba / multiplication rapide | Cinq articles structurés ; audit transversal et validations individuelles à terminer | Revue transversale rendue + validations individuelles clôturées ou réserves acceptées | [#222](https://github.com/JM-Brun/knowledge-stories/issues/222), [#246](https://github.com/JM-Brun/knowledge-stories/issues/246) |
+| Paradoxe des jumeaux | Parcours existant riche ; validation scientifique/pédagogique et articulation avec les fondations en cours | Arbitrage R0, migration sans perte, puis validations scientifiques et de rendu | [#121](https://github.com/JM-Brun/knowledge-stories/issues/121), [#367](https://github.com/JM-Brun/knowledge-stories/issues/367) |
+| Fondations de la relativité | Blueprint et réconciliation documentaire intégrés par PR #433 ; architecture cible encore soumise à arbitrage humain | Décision R0 dans #367, puis migration des articles et métadonnées selon le partage retenu | [#367](https://github.com/JM-Brun/knowledge-stories/issues/367), [PR #433 fusionnée](https://github.com/JM-Brun/knowledge-stories/pull/433) |
+| Énergie libre / inférence active | Un article socle ; pistes de suite non validées | Modèle de progression et exemple filé validés avant rédaction | [#382](https://github.com/JM-Brun/knowledge-stories/issues/382) |
+| Calendrier 2026 | 5/24 journées au statut `published`, J06–J24 `outline` | Terminer les revues J01–J05 ; décider puis produire les journées suivantes dans l'ordre priorisé | [#145](https://github.com/JM-Brun/knowledge-stories/issues/145) |
+| Articles indépendants | Plusieurs dossiers et issues existent ; priorisation transversale insuffisamment explicite | Inventaire des contenus réellement actifs et décision terminer / différer / abandonner | [#192](https://github.com/JM-Brun/knowledge-stories/issues/192), [#193](https://github.com/JM-Brun/knowledge-stories/issues/193), [#194](https://github.com/JM-Brun/knowledge-stories/issues/194) |
+| Infrastructure éditoriale | Modèle, manifeste et vues de révision en place ; contrôles finaux à documenter | Validation de la projection, des métadonnées et des rendus, sans nouveau système de suivi | [#246](https://github.com/JM-Brun/knowledge-stories/issues/246), [#271](https://github.com/JM-Brun/knowledge-stories/issues/271), [#377](https://github.com/JM-Brun/knowledge-stories/issues/377) |
+
+**Inventaire exact des séries :** le registre `src/data/series.ts` expose trois séries générales (Karatsuba, énergie libre, jumeaux). Entropie possède un modèle de révision dédié dans `src/data/entropy-series.ts`. Il faut donc piloter quatre parcours éditoriaux, sans prétendre qu'ils sont tous enregistrés de la même façon.
+
+## 3. Chemins d'accomplissement par chantier
+
+### 3.1 Entropie — priorité de stabilisation, rédaction bloquée
+
+**Référence de travail :** `editorial/audits/entropy-series-remaining-work-2026-12-08.md`, `editorial/audits/entropy-series-conceptual-review-2026-12-08.md`, `editorial/blueprints/entropy/`.
+
+1. Terminer les exigences transversales qui restent non sourcées (notamment localisateurs Cover–Thomas/Kraft) et distinguer claims prouvés algébriquement, claims sourcés et limites.
+2. Faire valider ensemble la question directrice, le public, la promesse, les prérequis, l'ordre et les cinq blueprints dans [#365](https://github.com/JM-Brun/knowledge-stories/issues/365).
+3. **Synchronisation partielle déjà intégrée** : la PR #419 a aligné `src/data/entropy-series.ts`, la vue Atelier noindex et la synthèse sur l'état des cinq blueprints au 7 décembre. Les PR #426, #427 et #428 ont ensuite modifié les blueprints ; leurs dernières corrections ne sont pas encore répercutées dans les données Atelier. Après l'arbitrage global, synchroniser ces seules différences dans les fichiers existants, sans créer un second registre.
+4. Produire les cinq figures spécifiées, avec hypothèses, légendes autonomes, unités et textes alternatifs ; ne reprendre une figure dans la vue de révision que si elle aide réellement à réviser.
+5. Exécuter les contrôles techniques sur le `main` courant (`npm test`, `npm run check`, `npm run build`) puis vérifier les routes, ancres, liens, clavier, lecteur d'écran, responsive, charge cognitive et durées. La PR #419 a été fusionnée sans preuve de réussite CI disponible ; ne pas lui attribuer de validation technique.
+6. Faire la revue humaine globale des cinq fiches et de leur représentation ; décider explicitement du statut de publication de la vue Atelier.
+7. Rédiger les articles développés uniquement après validation globale.
+
+**Terminé quand :** les cinq blueprints et transitions sont acceptés, les exigences de preuve restantes sont résolues ou explicitement exclues, la vue et les figures correspondent au modèle accepté, et les contrôles humains/techniques sont consignés. La fusion d'une PR ou une CI verte ne suffit pas.
+
+### 3.2 Karatsuba — terminer l'audit plutôt que restructurer
+
+**Références :** [#222](https://github.com/JM-Brun/knowledge-stories/issues/222), [#246](https://github.com/JM-Brun/knowledge-stories/issues/246), [#140](https://github.com/JM-Brun/knowledge-stories/issues/140), [#188](https://github.com/JM-Brun/knowledge-stories/issues/188), [#189](https://github.com/JM-Brun/knowledge-stories/issues/189), [#190](https://github.com/JM-Brun/knowledge-stories/issues/190), [#191](https://github.com/JM-Brun/knowledge-stories/issues/191).
+
+1. Achever les validations individuelles des cinq articles (#140 et #188–#191), ou documenter l'acceptation explicite de chaque réserve.
+2. Vérifier sur le site publié la page de série, les cinq URL, l'ordre, les rôles et les transitions.
+3. Vérifier que le cinquième article reste un approfondissement facultatif.
+4. Contrôler rendu desktop/mobile, formules, figures, clavier, accessibilité, sources et durées déclarées.
+5. Reporter les seuls constats transversaux dans #222 ; maintenir #246 propriétaire de la cohérence générique des métadonnées.
+
+**Terminé quand :** cinq validations individuelles sont terminées ou leurs réserves acceptées, le parcours rendu est cohérent et accessible, et #222 ne contient plus de contrôle transversal bloquant. Ne pas réouvrir la structuration déjà livrée par la PR #219.
+
+### 3.3 Jumeaux et fondations de la relativité — deux parcours liés, pas fusionnés
+
+**Références :** [#121](https://github.com/JM-Brun/knowledge-stories/issues/121), [#367](https://github.com/JM-Brun/knowledge-stories/issues/367), [PR #433](https://github.com/JM-Brun/knowledge-stories/pull/433), audit `editorial/audits/relativity-learning-architecture-reconciliation-2026-12-09.md`.
+
+1. Prendre acte de la fusion de la PR #433 (9 décembre) : la réconciliation documentaire et les squelettes restaurés sont intégrés dans `main`. Cette fusion ne vaut pas approbation humaine de R0 ni autorisation de migrer les articles.
+2. Faire arbitrer R0 : fondations autonomes en série liée ; entrée des jumeaux autonome ; parcours essentiel jumeaux temps propre → simultanéité → asymétrie.
+3. Décider le partage exact du temps propre : construction générale dans les fondations, application numérique Simon/Kara dans les jumeaux, sans dupliquer définition ni preuve.
+4. Réconcilier les huit modules du blueprint lumière avec le format public compact proposé ; conserver les modules comme matrice de couverture, sans imposer huit articles.
+5. Vérifier les sources, claims, hypothèses et localisateurs dans Wiki Knowledge (#197 pour les fondations, #167 pour le dossier jumeaux).
+6. Après arbitrage, mettre à jour les blueprints, appartenances, rôles, ordres et liens ; #246 reste propriétaire des invariants de métadonnées.
+7. Valider scientifiquement et pédagogiquement les articles existants (#180–#186), puis navigation, figures, signaux/Doppler, accessibilité et rendu.
+
+**Terminé quand :** l'arbitrage humain est consigné, les deux parcours ont des prérequis explicites et aucune preuve/contribution utile n'est perdue ou dupliquée, les sources sont validées dans Wiki Knowledge, et les contrôles éditoriaux et techniques sont documentés.
+
+### 3.4 Énergie libre / inférence active — ne pas convertir les pistes en articles par défaut
+
+**Référence :** [#382](https://github.com/JM-Brun/knowledge-stories/issues/382), `editorial/audits/active-inference-series-source-audit-2026-12-03.md`.
+
+1. Récupérer les sources canoniques et localisateurs depuis Wiki Knowledge.
+2. Vérifier les décompositions de l'énergie libre attendue et les conventions de signe.
+3. Séparer explicitement inférence sur états latents, apprentissage des paramètres et apprentissage de structure.
+4. Construire un exemple filé qui distingue états latents, paramètres, préférences et politiques.
+5. Identifier une comparaison empirique discriminante avec un modèle concurrent.
+6. Valider objectifs, prérequis, transitions et frontières de chaque contribution.
+7. Mettre à jour la vue de révision après arbitrage seulement ; décider ensuite si une ou plusieurs nouvelles contributions sont justifiées.
+
+**Terminé quand :** la progression et le périmètre sont acceptés, les claims centraux ont une provenance suffisante et chaque proposition d'article a un objectif distinct. Aucun nombre d'articles n'est présupposé.
+
+### 3.5 Calendrier Data Science & Machine Learning 2026 — publication pilotée par décision
+
+**Source d'état :** `calendar/data/calendar-2026.json`, vérifiée le 14 décembre 2026. J01–J05 sont `published` ; J06–J24 restent `outline`. Le compteur est donc toujours 5/24. Ce statut ne décrit pas à lui seul la maturité des fichiers : plusieurs journées en `outline` ont un brouillon intégré dans `main`, tandis que d'autres n'ont qu'un squelette. Les issues individuelles font foi pour ce détail.
+
+**Mise à jour des journées avancées — 14 décembre :**
+- , `$...$`) et ajoute un garde-fou de rendu. Les contrôles qualité et preview ont réussi ; l'artefact inspecté contient 5 blocs display, 14 expressions inline et MathJax. Une matrice affirmation → source → localisateur est proposée dans [Wiki Knowledge #638](https://github.com/JM-Brun/wiki-knowledge/pull/638), encore draft et non canonique. Restent l'inspection visuelle desktop/mobile, l'accessibilité, la durée réelle et la validation humaine ([#174](https://github.com/JM-Brun/knowledge-stories/issues/174)).
+- **J21–J22** : exemples numériques vérifiés ; concepts et sept sources intégrés dans Wiki Knowledge `main` par #624, portée de Lloyd corrigée par #630, matrices canoniques intégrées par #635 (J21) et #634 (J22). La PR Knowledge Stories [#598](https://github.com/JM-Brun/knowledge-stories/pull/598) réconcilie les deux squelettes avec ces audits : URLs scikit-learn versionnées, terminologie des *loadings* précisée, Lloyd limité à la quantification scalaire, historiques obsolètes condensés. Contrôles qualité et publication PR réussis. Concepts et sources restent `draft` ; aucun article n'est rédigé ([#175](https://github.com/JM-Brun/knowledge-stories/issues/175), [#176](https://github.com/JM-Brun/knowledge-stories/issues/176)). Les workflows privés Wiki observés sur #625–#627 et #634–#635 échouent avant allocation (`runner_id=0`, aucune étape) ; la cause de non-allocation reste inconnue et est suivie dans [Wiki Knowledge #251](https://github.com/JM-Brun/wiki-knowledge/issues/251).
+- **J23** : concept et quatre sources intégrés dans Wiki Knowledge `main`, tous `draft` ; les PR #625–#627 (pertinence, matrice de localisateurs, limites) sont fusionnées. La revue directe de FPP3 §§5.2/5.10, Tashman §§2–4.2, Bergmeir et al. (hypothèses A1–A3) et de l'API scikit-learn 1.9 a conduit à [Knowledge Stories #601](https://github.com/JM-Brun/knowledge-stories/pull/601), fusionnée après succès des contrôles qualité et publication : hypothèses du K-fold précisées, lien versionné, exemple arithmétique corrigé. Le squelette est réconcilié ; aucun article n'est rédigé. La rédaction reste conditionnée à la validation globale du concept et des fiches, puis à la revue du rendu ([#177](https://github.com/JM-Brun/knowledge-stories/issues/177)). Les échecs CI Wiki des PR #625–#627 sont des jobs sans runner alloué (`runner_id=0`), non des erreurs de code ; suivi dans [Wiki Knowledge #251](https://github.com/JM-Brun/wiki-knowledge/issues/251).
 - **J24** : premier brouillon intégré ; la source Elkan et l'extension du concept existant sont dans Wiki Knowledge `main`, mais la source reste `draft`. La relation inverse est intégrée par #623 ; les contrôles Actions de son commit échouent et la cohérence du registre/rendu reste à revalider. Le seuil de classification d'Elkan doit rester distinct du seuil de maintenance propre à l'exemple J24. Reste la revue du rendu, l'accessibilité, la durée et la validation humaine ([#179](https://github.com/JM-Brun/knowledge-stories/issues/179)).
 
 **Frontière de suivi — sans doublon :** #145 reste propriétaire des seuls contrôles transversaux de l'interface publiée (FR/EN, desktop/mobile, 24 destinations, clavier/focus/lecteur d'écran et preuves de revue). Les issues #154–#179 portent les validations propres aux journées. Les PR et issues Wiki Knowledge portent les sources, concepts, claims, localisateurs et contrôles du registre. Ne pas recopier leurs checklists dans cette feuille de route.
