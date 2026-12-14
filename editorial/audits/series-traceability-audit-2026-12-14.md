@@ -54,7 +54,7 @@ Les notions ci-dessous sont une lecture éditoriale des objectifs, sections et r
 | 4 — `multiplication-fft-convolution-2026` | Changer d'échelle par convolution et FFT | produit polynomial, convolution linéaire/circulaire, DFT/FFT, racines de l'unité, NTT, exactitude | Cooley–Tukey (1965), Schönhage–Strassen (1971), Gaudry et al. (2007), documentation FLINT | `concepts: []` malgré le cœur technique de l'article. Très bonne distinction entre FFT complexe, NTT et calcul exact ; l'article indique correctement que Cooley–Tukey ne prouve pas seul les garanties d'une NTT. |
 | 5 — `frontiere-theorique-multiplication-entiere-2026` | Approfondissement théorique facultatif | modèle de calcul, borne asymptotique, preuve écrite/formalisée, Lean, borne conditionnelle/inconditionnelle | Schönhage–Strassen (1971), Harvey–van der Hoeven (2021), prépublications OpenAI, Cui–Liu–Woodruff et artefacts Lean | `concepts: []` malgré une forte densité notionnelle. Les versions, commits, statuts de preuve et dates de consultation sont explicités ; réaudit indispensable avant toute publication, car le sujet évolue rapidement. |
 
-**Observation de modèle au moment de l'inventaire initial :** les articles 3 à 5 avaient explicitement `concepts: []`. Le dépôt Wiki Knowledge ne contenait alors qu'une fiche spécialisée pour Karatsuba parmi les notions centrales de la série. La suite de travail du 14 décembre a depuis créé deux propositions canoniques en brouillon dans [Wiki Knowledge #662](https://github.com/JM-Brun/wiki-knowledge/pull/662) : `multiplication-toom-cook` et `convolution-et-transformees-de-fourier-rapides`. Les articles 3 à 5 sont reliés à ces identifiants dans [Knowledge Stories #618](https://github.com/JM-Brun/knowledge-stories/pull/618). Les concepts restent en `lifecycle: draft` et les relations éditoriales ne valent pas validation scientifique.
+**Observation de modèle au moment de l'inventaire initial :** les articles 3 à 5 avaient explicitement `concepts: []`. Le dépôt Wiki Knowledge ne contenait alors qu'une fiche spécialisée pour Karatsuba parmi les notions centrales de la série. La suite de travail du 14 décembre a depuis créé deux propositions canoniques en brouillon dans [Wiki Knowledge #662](https://github.com/JM-Brun/wiki-knowledge/pull/662) : `multiplication-toom-cook` et `convolution-et-transformees-de-fourier-rapides`. Les articles 3 à 5 sont reliés à ces identifiants dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622). Les concepts restent en `lifecycle: draft` et les relations éditoriales ne valent pas validation scientifique.
 
 ### 3.3 Candidats de liaison déjà présents dans Wiki Knowledge
 
@@ -133,8 +133,8 @@ Ce document est un état de travail daté. Toute modification d'article doit con
 Depuis l'inventaire initial, le chantier de traçabilité a progressé :
 
 - [Wiki Knowledge #662](https://github.com/JM-Brun/wiki-knowledge/pull/662) propose deux fiches canoniques en brouillon : évaluation-interpolation / Toom–Cook et convolution / TFD / FFT / NTT. Le registre, la taxonomie et les index mathématiques sont mis à jour dans la même PR.
-- [Knowledge Stories #618](https://github.com/JM-Brun/knowledge-stories/pull/618) renseigne les identifiants canoniques des trois articles Karatsuba dont le champ `concepts` était vide.
-- Les sept articles jumeaux sont déjà concernés par [Knowledge Stories #615](https://github.com/JM-Brun/knowledge-stories/pull/615).
+- [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622) renseigne les identifiants canoniques des trois articles Karatsuba dont le champ `concepts` était vide.
+- Les sept articles jumeaux sont déjà concernés par [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622).
 - Les deux PR #662 et #618 sont ouvertes et fusionnables à cette vérification ; elles restent en brouillon. La PR #615 reste également une proposition de métadonnées.
 
 Les trois familles d'articles ont donc maintenant une proposition de couverture article → concepts. La couverture ne devient effective sur la branche principale qu'après fusion coordonnée des PR, dans l'ordre Wiki Knowledge #662 puis Knowledge Stories #618. Les concepts restent en draft ; le statut des articles reste review.
@@ -147,8 +147,15 @@ La PR #662 a été corrigée après inspection pour préserver les commandes LaT
 
 ### Synchronisation des branches et vocabulaire contrôlé — 14 décembre 2026, 16:54 UTC
 
-Le dépôt principal a avancé avec la fusion de la PR #616 pendant cette passe. Les branches des PR #610 et #615 avaient donc divergé d'un commit. J'ai intégré le commit courant de `main` dans chacune sans écraser leurs changements ; les comparaisons indiquent maintenant `ahead` avec `behind: 0`. Les cinq PR de suivi (#610, #614, #615, #618 et Wiki Knowledge #662) sont ouvertes, en brouillon et signalées fusionnables à la dernière lecture.
+Le dépôt principal a avancé avec la fusion de la PR #616 pendant cette passe. Les branches des PR #610 et #615 avaient donc divergé d'un commit. J'ai intégré le commit courant de `main` dans chacune sans écraser leurs changements ; les comparaisons indiquent maintenant `ahead` avec `behind: 0`. Les PR #610, #615 et #618 ont été consolidées dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622), qui reprend leurs 11 changements de métadonnées. Le suivi actif est désormais limité à #614 (rapport), #622 (métadonnées des deux séries) et Wiki Knowledge #662 (concepts canoniques).
 
 Les deux nouveaux concepts de Wiki Knowledge utilisent désormais uniquement des tags présents dans `wiki/TAGS.yml` (`mathematiques`, `informatique`, `complexite`). Les notions plus spécifiques restent dans `topics`, conformément à la distinction du vocabulaire contrôlé. Le contrôle automatisé `wk-lint` n'a pas été exécuté ; cette vérification est une inspection des listes de tags, pas un résultat de test.
 
-La fusion reste à coordonner : Wiki Knowledge #662 d'abord, puis Knowledge Stories #618. Les PR #610, #614 et #615 sont indépendantes de cette dépendance, mais aucune n'est fusionnée à ce stade.
+La fusion reste à coordonner : Wiki Knowledge #662 d'abord, puis Knowledge Stories #618. La PR #614 documente l'audit ; #622 dépend de #662. Aucune n'est fusionnée à ce stade.
+
+
+### Réduction du nombre de PR — 14 décembre 2026, 17:03 UTC
+
+Pour éviter de laisser trois PR de métadonnées presque indépendantes ouvertes dans le même dépôt, les changements de #610 (question directrice), #615 (concepts des sept articles jumeaux) et #618 (concepts des trois articles Karatsuba) ont été regroupés dans [Knowledge Stories #622](https://github.com/JM-Brun/knowledge-stories/pull/622).
+
+La comparaison Git confirme 11 fichiers modifiés, sans retard sur `main`. Les trois anciennes PR doivent être fermées comme supersédées après vérification de #622. La dépendance envers Wiki Knowledge #662 est conservée explicitement : les nouveaux IDs Toom–Cook et convolution/FFT ne sont pas encore dans la branche principale.
