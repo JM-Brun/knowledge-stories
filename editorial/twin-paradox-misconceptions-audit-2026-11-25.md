@@ -204,3 +204,47 @@ Les sources de recherche sont des pistes de travail, pas une validation automati
 - **Vavryčuk & Křížek (2024) et Lambare (2025)** : dossier contradictoire et comparaison intégrés dans la PR #171 fusionnée. La capture de Lambare reste explicitement partielle; ne pas la présenter comme un examen du texte intégral.
 - **Wiki Knowledge issue #167** : toujours ouverte. La PR #172 porte les vérifications numériques complémentaires; ses workflows sont actuellement en échec avec des jobs sans étapes et sans logs exploitables. Ne pas traiter sa CI comme validée.
 - **Knowledge Stories** : PR #127 (parcours de sept articles) et PR #129 (portée de la maximalité en Minkowski) sont fusionnées. L'issue #121 reste ouverte. La présente revue ne remplace pas la revue visuelle responsive, les contrôles clavier/lecteur d'écran ni la vérification du rendu publié.
+
+
+---
+
+## Addendum — relecture des sept articles de `main` au 14 décembre 2026
+
+Cette relecture confronte les 22 entrées M01–M22 aux sept fichiers MDX actuellement présents dans `src/content/articles/` : page d'entrée, composition des vitesses, temps propre, simultanéité, asymétrie, Doppler et trois voyageurs. Elle actualise le diagnostic de couverture textuelle, sans réécrire le tableau historique de la section 3.
+
+**Périmètre de preuve :** lecture des sources MDX et des frontmatters de `main`. Ce contrôle ne porte pas sur le HTML généré, les figures effectivement rendues, les interactions, le clavier, les lecteurs d'écran, les contrastes ou les largeurs mobiles. « Explicite » signifie ici que le texte source formule la distinction ou le raisonnement ; cela ne signifie pas que le lecteur l'a nécessairement compris ni que l'affichage est conforme.
+
+| ID | État après relecture textuelle | Éléments observés dans les articles actuels | Suite nécessaire |
+|---|---|---|---|
+| M01 | Partiel | La page d'entrée distingue temps propre, simultanéité et signaux ; le chapitre du temps propre définit la durée mesurée par une horloge. | Désamorcer explicitement le slogan « le temps ralentit quand on va vite » en exigeant le référentiel et les événements comparés. |
+| M02 | Explicite | La page d'entrée limite la réciprocité aux phases inertielles et explique le changement de référentiel de Kara ; l'asymétrie traite les trajectoires globales. | Vérifier les transitions et la compréhension sur le rendu. |
+| M03 | Explicite | Temps propre intégré sur la trajectoire ; l'article d'asymétrie dit que l'accélération n'est pas une pénalité temporelle. | Préserver cette formulation dans les résumés et figures. |
+| M04 | Explicite | La page d'entrée précise que le cas standard se résout en relativité restreinte dans Minkowski, sans recours nécessaire à la relativité générale. | Aucun ajout de fond identifié. |
+| M05 | Explicite | Le passage 1,8 → 8,2 ans est présenté comme changement de date attribuée ; la montre terrestre reste continue et indique 5 ans au demi-tour. | Contrôler les légendes de l'explorateur. |
+| M06 | Explicite | Les articles d'entrée, de simultanéité et de Doppler distinguent l'image reçue de la date simultanée attribuée. | Vérifier les interactions et leurs alternatives textuelles. |
+| M07 | Explicite | Le chapitre du temps propre part de l'intervalle de Minkowski, définit l'invariant et intègre la durée le long d'une ligne d'univers. | Contrôle mathématique final et rendu des équations. |
+| M08 | Explicite | La maximalité de la trajectoire inertielle est démontrée dans le cadre annoncé de Minkowski, avec événements extrêmes fixés. | Conserver les hypothèses attachées à toute reprise du résultat. |
+| M09 | Explicite | Le référentiel de Simon est présenté comme un choix de calcul ; aucun repos absolu n'est postulé. | Aucun ajout de fond identifié. |
+| M10 | Explicite | La page d'entrée et le chapitre du temps propre identifient les événements communs et la dépendance de la durée à la ligne d'univers. | Aucun ajout de fond identifié. |
+| M11 | Partiel | Le texte explique la tentation d'étendre la réciprocité locale à l'histoire complète. | Nommer explicitement le paradoxe comme contradiction apparente avec l'intuition classique, et non contradiction interne de la relativité. |
+| M12 | Partiel | L'extension à trois voyageurs réfute la règle « le voyageur est toujours plus jeune » et rapporte le résultat au parcours complet. | Rappeler explicitement que les résultats démontrés valent dans le modèle de Minkowski étudié ; renvoyer aux approfondissements pour les espaces-temps courbes. |
+| M13 | Explicite | L'article d'asymétrie sépare accélération propre, accélération de coordonnées et trajectoire complète ; le test de symétrie montre que l'accélération seule ne détermine pas l'âge final. | Aucun ajout de fond identifié. |
+| M14 | Explicite | Le Doppler est présenté comme description des signaux reçus, distincte du temps propre et de la simultanéité. | Vérifier les légendes et le rendu des facteurs. |
+| M15 | Explicite | Les montres réunies sont comparées localement ; le chapitre du temps propre distingue les expériences qui testent les mécanismes de l'expérience de pensée complète. | Vérifier que cette nuance reste visible sur le rendu. |
+| M16 | Explicite | Le demi-tour instantané est qualifié d'idéalisation ; une manœuvre finie exige d'intégrer le temps propre pendant l'accélération. | Aucun ajout de fond identifié. |
+| M17 | Explicite | La station est explicitement idéalisée comme inertielle ; rotation terrestre et gravitation sont négligées. | Aucun ajout de fond identifié. |
+| M18 | Explicite | Le chapitre du temps propre présente les expériences de muons, d'horloges transportées et d'horloges optiques, en précisant qu'elles ne reproduisent pas à elles seules le scénario humain. | Contrôler les références et la lisibilité des résultats. |
+| M19 | Explicite | L'article préparatoire dérive la composition colinéaire depuis les transformations de Lorentz, donne les conventions de signe et vérifie la limite classique. | La transformation de Lorentz reste prise comme donnée ; voir l'arbitrage séparé ci-dessous. |
+| M20 | Explicite | La simultanéité est construite à partir d'une procédure opérationnelle de synchronisation ; l'article distingue convention de synchronisation et lecture locale. | La dérivation de la transformation de Lorentz reste à arbitrer. |
+| M21 | Hors périmètre | La vitesse de coordonnées supérieure à c n'est pas développée dans les sept articles. | Ne pas l'introduire dans le parcours essentiel ; prévoir un renvoi seulement si le sujet est évoqué ailleurs. |
+| M22 | Explicite | La page d'entrée exclut la nécessité de la relativité générale ; le principe de Mach est relégué à un approfondissement connexe. | Aucun ajout de fond identifié. |
+
+### Arbitrage pédagogique distinct — origine de la transformation de Lorentz
+
+Le contrôle confirme que l'article préparatoire utilise les transformations de Lorentz pour obtenir la composition des vitesses et que l'article sur la simultanéité utilise la transformation temporelle pour construire les tranches de simultanéité. Aucun des deux ne dérive la transformation à partir des hypothèses physiques.
+
+La proposition déposée dans le suivi transversal [Knowledge Stories #121](https://github.com/JM-Brun/knowledge-stories/issues/121) le 13 décembre reste **en attente d'arbitrage** : ajouter un encadré compact dans l'article sur la simultanéité, avant la première utilisation de la formule, sans créer un nouvel article et sans rendre la préparation obligatoire. Ce document ne transforme pas cette proposition en décision et aucun article n'est modifié par cet addendum.
+
+### Conséquence pour la clôture
+
+La relecture textuelle fait ressortir trois améliorations de formulation ciblées (M01, M11, M12), un arbitrage sur la construction de Lorentz et un point hors périmètre (M21). Les autres entrées disposent d'une couverture textuelle explicite dans les articles actuels. **Aucune validation globale n'est acquise** : la confrontation des claims aux sources primaires, les figures, la navigation, l'accessibilité et les rendus desktop/mobile restent à contrôler séparément.
