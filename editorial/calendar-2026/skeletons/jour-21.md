@@ -76,7 +76,7 @@ Le futur article devra définir chaque notion centrale, expliquer son mécanisme
 
 **Exemple calculable proposé (à présenter comme exemple construit, non comme donnée empirique) :** quatre observations centrées : \((-2,-1),(-1,-2),(1,2),(2,1)\). Avec la covariance d'échantillon (diviseur \(n-1=3\)), la matrice vaut \(S=\begin{pmatrix}10/3&8/3\\8/3&10/3\end{pmatrix}\). Ses valeurs propres sont \(6\) et \(2/3\), associées aux directions \((1,1)/\sqrt2\) et \((1,-1)/\sqrt2\). Le premier axe explique \(6/(6+2/3)=90\%\) de la variance totale. La projection sur un axe réduit donc ici la dimension de 2 à 1 en conservant 90 % de la variance empirique selon ce critère.
 
-**Points à expliciter :** le signe d'un vecteur propre est arbitraire ; les scores sont les coordonnées projetées des observations, les loadings décrivent les directions/composantes ; covariance vs corrélation change l'analyse lorsque les échelles diffèrent.
+**Points à expliciter :** le signe d'un vecteur propre est arbitraire ; les scores sont les coordonnées projetées des observations ; les directions sont les vecteurs propres. Le terme *loadings* dépend de la convention : Jolliffe & Cadima l'emploient pour les coefficients des vecteurs propres dans la terminologie standard, tandis que les corrélations variable-composante relèvent de la normalisation explicitée en ACP sur corrélation. Annoncer la convention retenue. L'ACP sur covariance et l'ACP sur corrélation peuvent différer lorsque les échelles diffèrent.
 
 **Matériel à préparer :**
 - données ou paramètres explicitement documentés ;
@@ -117,13 +117,13 @@ J03–J04 (distribution/covariance), J11 (complexité), J12 (stabilité).
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
-## 9. Sources canonisées — statut draft, audit détaillé en attente
+## 9. Sources canonisées et traçabilité documentaire
 
-Les trois notes bibliographiques et méthodologiques ont été ajoutées aux sources brutes par la PR [#593](https://github.com/JM-Brun/wiki-knowledge/pull/593), puis canonisées dans Wiki Knowledge `main` par la fusion de [PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624). Les fiches canoniques restent `draft` ; l'audit détaillé des claims et localisateurs et la validation scientifique restent à faire.
+Les trois fiches sources et le concept sont intégrés dans Wiki Knowledge `main` par [PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624). La matrice canonique affirmation → source → localisateur est disponible dans [l'audit J21](https://github.com/JM-Brun/wiki-knowledge/blob/main/docs/research/j21-claim-source-audit-2026-12-14.md), ajouté par [PR #635](https://github.com/JM-Brun/wiki-knowledge/pull/635). Le concept et les trois sources restent `draft` ; l'audit localise les claims structurants, mais ne vaut pas validation globale.
 
 - **Jolliffe & Cadima (2016), « Principal component analysis: a review and recent developments »**, *Philosophical Transactions of the Royal Society A*, 374(2065), 20150202, DOI [10.1098/rsta.2015.0202](https://doi.org/10.1098/rsta.2015.0202). Référence principale : optimisation de variance, formulation par valeurs propres et SVD, covariance vs corrélation, interprétation et limites.
 - **Abdi & Williams (2010), « Principal component analysis »**, *WIREs Computational Statistics*, 2(4), 433–459, DOI [10.1002/wics.101](https://doi.org/10.1002/wics.101). Complément pédagogique sur scores, loadings, décomposition et validation de la représentation.
-- **Documentation scikit-learn — `PCA`**, [API stable](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html), version observée 1.9.1, consultée le 9 décembre 2026. Référence d'implémentation : centrage sans standardisation automatique, solveurs et blanchiment.
+- **Documentation scikit-learn — `PCA`**, [API versionnée 1.9](https://scikit-learn.org/1.9/modules/generated/sklearn.decomposition.PCA.html), documentation 1.9.1 observée, consultée le 9 décembre 2026. Référence d'implémentation : centrage sans standardisation automatique, solveurs et blanchiment.
 
 La revue de Jolliffe & Cadima rappelle que l'ACP est principalement descriptive et que le seuil de variance expliquée n'est pas une règle universelle. La documentation technique ne doit pas servir de preuve mathématique. Les sources primaires historiques ne sont pas nécessaires pour l'angle retenu, centré sur l'ACP moderne et son usage en science des données.
 
@@ -152,47 +152,12 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 - [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
 
 
-## 12. État de la tentative de canonisation — 11 décembre 2026
 
-Le concept `principal-component-analysis` et les trois fiches sources ont été fusionnés dans la PR #615, mais uniquement vers la branche temporaire `ingest/j19-bootstrap-inference-sources`, pas vers `main`. La PR #612 qui portait cette branche a été fermée sans fusion ; la pile ne constitue donc pas une intégration canonique. [Wiki Knowledge PR #624](https://github.com/JM-Brun/wiki-knowledge/pull/624) reprend proprement les seuls changements J21 contre `main`. Elle reste ouverte et non validée. Les trois sources et le concept restent `draft` ; aucun article J21 n'est rédigé et le manifeste reste `outline`.
+## 12. État documentaire et conditions de rédaction
 
+- **Intégration canonique :** le concept `principal-component-analysis` et ses trois fiches sources sont présents dans Wiki Knowledge `main` depuis la PR #624.
+- **Traçabilité :** la matrice J21 est intégrée dans Wiki Knowledge par [PR #635](https://github.com/JM-Brun/wiki-knowledge/pull/635) ; elle constitue la référence de travail pour vérifier les claims effectivement retenus dans le futur article.
+- **Statut :** le concept et les trois sources restent `draft`. Les contrôles Actions des commits récents ont échoué avant allocation d'un runner (`runner_id=0`, aucune étape exécutée) ; ils ne valident ni n'invalident le contenu et ne remplacent pas la revue documentaire.
+- **Rédaction :** aucun article n'est rédigé ; le manifeste reste `outline`. La rédaction attend la validation globale du concept et des fiches sources, la fixation de l'angle pédagogique et la revue des claims propres à l'article.
 
-## Mise à jour de suivi — 11 décembre 2026
-
-Le statut du dossier a été réconcilié avec Wiki Knowledge : le concept PCA et ses fiches sources sont proposés dans la PR #624, mais ne sont pas encore présents dans `main`. Les workflows privés associés à cette PR ont échoué avant toute étape (`runner_id=0`, sans logs exploitables) ; ce symptôme ne valide ni n'invalide le contenu scientifique. Le dossier reste un squelette : aucune rédaction d'article ni promotion de statut documentaire n'est engagée. L'exemple construit (covariance d'échantillon, valeurs propres 6 et 2/3, variance expliquée 90 %) a été revérifié algébriquement.
-
-
-## Rectification de statut — 12 décembre 2026
-
-Cette mise à jour **remplace les états de suivi antérieurs du 11 décembre** qui indiquaient que la PR #624 était encore ouverte.
-
-La PR [Wiki Knowledge #624](https://github.com/JM-Brun/wiki-knowledge/pull/624) a été fusionnée dans `main` le 11 décembre 2026. Le concept `principal-component-analysis` et ses trois fiches sources canoniques sont présents dans `main`. Les quatre documents restent `draft` ; leur intégration n'établit pas encore la validation détaillée des claims et localisateurs. Le job transversal `Document ID reference audit` a échoué après la fusion sur l'inventaire des identifiants legacy ; le job matriciel a été ignoré. Ce résultat ne constitue ni une validation ni une réfutation scientifique du corpus PCA.
-
-Le dossier reste un squelette, l'article n'est pas rédigé et le manifeste demeure `outline`. L'exemple construit (covariance d'échantillon, valeurs propres 6 et 2/3, variance expliquée 90 %) a été revérifié algébriquement.
-
-## Audit documentaire — 14 décembre 2026
-
-La matrice canonique de traçabilité [J21 — audit des affirmations et des localisateurs](https://github.com/JM-Brun/wiki-knowledge/blob/main/docs/research/j21-claim-source-audit-2026-12-14.md) a été créée et fusionnée dans Wiki Knowledge par [PR #635](https://github.com/JM-Brun/wiki-knowledge/pull/635). Elle localise les affirmations mathématiques centrales dans Jolliffe & Cadima (2016), précise les conventions covariance/SVD, l'approximation de rang réduit, la variance expliquée et le vocabulaire scores/loadings. Elle réserve Abdi & Williams (2010) à un rôle complémentaire et épingle la documentation scikit-learn sur l'URL versionnée 1.9 (page 1.9.1).
-
-Le concept et les trois sources restent `draft` : la matrice ne vaut pas validation globale. L'exemple construit reste correct ; il illustre la variance empirique conservée, pas la conservation de toute information ni une utilité prédictive.
-
-Points à fermer avant rédaction :
-- valider globalement le concept et les fiches sources ;
-- conserver la convention de covariance (matrice centrée, diviseur `n−1`) et la relation entre valeurs propres et valeurs singulières ;
-- annoncer explicitement la convention retenue pour « loadings », et distinguer directions et scores ;
-- borner Eckart–Young–Mirsky à l'approximation de rang au plus `q` de la matrice centrée, pour la norme de Frobenius ;
-- conserver scikit-learn comme source d'implémentation versionnée, non comme fondement mathématique.
-
-L'exemple construit reste correct. Il illustre la variance empirique conservée, pas la conservation de toute information ni une utilité prédictive. Aucun article n'est rédigé ; le manifeste reste `outline`.
-
-
-### Localisateurs désormais vérifiés
-
-La revue de Jolliffe & Cadima (2016) fournit des localisateurs exploitables pour les claims mathématiques centraux :
-- §2(a), équation (2.1) : maximisation de la variance sous contrainte de norme et lien avec le problème propre ;
-- §2(a), équations (2.2)–(2.4) : lien entre covariance, SVD de la matrice centrée, valeurs singulières, valeurs propres et scores ;
-- §2(a), équation (2.5) : approximation de rang réduit et critère de moindres carrés ;
-- §2(a), équation (2.6) : proportion de variance expliquée ;
-- §2(c)(i), équations (2.7)–(2.8) : standardisation, ACP sur corrélation et interprétation des loadings comme corrélations variable-composante sous la normalisation indiquée.
-
-**Convention éditoriale retenue provisoirement :** appeler *directions* ou *coefficients des vecteurs propres* les éléments de (V), et *scores* les coordonnées (XV). Réserver « loadings » aux coefficients de corrélation variable-composante uniquement si cette convention est explicitement annoncée. Abdi & Williams reste une source complémentaire, mais aucun claim central ne dépendra d'un localisateur non vérifié dans cette référence.
+Les localisateurs détaillés restent dans la note canonique Wiki Knowledge : ne pas recopier ici une seconde matrice qui deviendrait divergente.
