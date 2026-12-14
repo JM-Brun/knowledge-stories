@@ -21,7 +21,7 @@ Le clustering ne découvre pas automatiquement des catégories cachées. Il orga
 
 ## Ce que k-means cherche à minimiser
 
-Supposons que le jeu de données contienne $n$ observations, chacune décrite par $d$ variables numériques. On note $x_i\in\mathbb{R}^d$ la représentation de l'observation $i$. K-means répartit ces observations en $k$ groupes disjoints $C_1,\ldots,C_k$ qui couvrent l'ensemble des données, et associe à chaque groupe un **centroïde** $\mu_j$, c'est-à-dire la moyenne des vecteurs qui lui sont affectés.
+Supposons que le jeu de données contienne $n$ observations, chacune décrite par $d$ variables numériques. On note $x_i\in\mathbb{R}^d$ la représentation de l'observation $i$. K-means répartit ces observations en $k$ groupes disjoints $C_1,\ldots,C_k$ qui couvrent l'ensemble des données, et associe à chaque groupe un **centroïde** $\mu_j$, c'est-à-dire la moyenne des vecteurs qui lui sont affectés. On peut l'écrire $\mu_j=\frac{1}{|C_j|}\sum_{x_i\in C_j}x_i$.
 
 L'algorithme cherche à minimiser la somme des carrés des distances entre chaque observation et le centroïde de son groupe :
 
