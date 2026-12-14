@@ -151,15 +151,19 @@ jobs:
             # that are not present in the checked-out revision.
             if [ ! -f "calendar/days/jour-${day}.qmd" ]; then continue; fi
             preview_dir="$RUNNER_TEMP/day-${day}-editorial-preview"
-            mkdir -p "$preview_dir"
-            awk 'BEGIN { frontmatter = 0 } /^---[[:space:]]*$/ { frontmatter++; print; next } frontmatter == 1 && /^draft:[[:space:]]*true[[:space:]]*$/ { next } { print }' "calendar/days/jour-${day}.qmd" > "$preview_dir/day-${day}-editorial-preview.qmd"
+            mkdir -p "$preview_dir/days"
+            awk 'BEGIN { frontmatter = 0 } /^---[[:space:]]*$/ { frontmatter++; print; next } frontmatter == 1 && /^draft:[[:space:]]*true[[:space:]]*$/ { next } { print }' "calendar/days/jour-${day}.qmd" > "$preview_dir/days/day-${day}-editorial-preview.qmd"
             cp calendar/styles.css "$preview_dir/styles.css"
+            if [ "$day" = "21" ]; then
+              mkdir -p "$preview_dir/figures"
+              cp calendar/figures/jour-21-pca-directions.svg "$preview_dir/figures/"
+            fi
             cat > "$preview_dir/_quarto.yml" <<YAML
           project:
             type: default
             output-dir: site
             render:
-              - day-${day}-editorial-preview.qmd
+              - days/day-${day}-editorial-preview.qmd
           format:
             html:
               theme: cosmo
@@ -175,7 +179,7 @@ jobs:
               lang: fr
           YAML
             (cd "$preview_dir" && quarto render)
-            page="$preview_dir/site/day-${day}-editorial-preview.html"
+            page="$preview_dir/site/days/day-${day}-editorial-preview.html"
             test -f "$page"
             if [ "$day" = "20" ]; then
               display_math_count="$(grep -o 'class="math display"' "$page" | wc -l | tr -d ' ')"
