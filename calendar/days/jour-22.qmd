@@ -105,7 +105,7 @@ Le calcul est exact, mais sa portée est limitée. Il illustre une itération su
 
 Les deux opérations précédentes peuvent converger vers des partitions différentes selon les centres de départ. K-means ne résout pas globalement le problème : il peut s'arrêter dans un minimum local, et plusieurs initialisations peuvent conduire à des résultats différents.
 
-Une stratégie courante est **k-means++**. Elle choisit d'abord un centre, puis sélectionne les suivants avec une probabilité plus élevée pour les observations éloignées des centres déjà choisis : la probabilité est proportionnelle au carré de la distance au centre choisi le plus proche. Cette stratégie cherche à éviter des initialisations trop concentrées dans une petite région.
+Une stratégie courante est **k-means++**. Elle choisit le premier centre uniformément parmi les observations, puis sélectionne les suivants avec une probabilité plus élevée pour les observations éloignées des centres déjà choisis : la probabilité est proportionnelle au carré de la distance au centre choisi le plus proche. Cette stratégie cherche à éviter des initialisations trop concentrées dans une petite région.
 
 Arthur et Vassilvitskii établissent une borne en espérance sur le potentiel après cette initialisation :
 
@@ -122,7 +122,7 @@ K-means ne découvre pas une notion de groupe indépendante de la représentatio
 
 Si une variable est exprimée en milliers et une autre en unités, la première peut dominer les distances. Standardiser les variables peut changer radicalement la partition. Mais standardiser n'est pas neutre non plus : cela donne un poids relatif différent aux variables. Le choix doit être justifié par la question posée et par le sens des unités.
 
-La géométrie implicite compte également. Avec une distance euclidienne et une fonction objectif quadratique, k-means privilégie des groupes compacts autour de leur moyenne. Il est mal adapté à certaines formes allongées, imbriquées ou de densités très différentes. Un résultat médiocre peut donc venir de la représentation ou de l'objectif, pas seulement du nombre d'itérations.
+La géométrie implicite compte également. Avec une distance euclidienne et une fonction objectif quadratique, k-means privilégie des groupes compacts, convexes et approximativement isotropes autour de leur moyenne — souvent décrits comme sphériques. Il est mal adapté à certaines formes allongées, imbriquées ou de densités très différentes. Un résultat médiocre peut donc venir de la représentation ou de l'objectif, pas seulement du nombre d'itérations.
 
 ## Choisir K ne révèle pas automatiquement le nombre de groupes
 
