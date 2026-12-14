@@ -25,9 +25,9 @@ Supposons que le jeu de données contienne $n$ observations, chacune décrite pa
 
 L'algorithme cherche à minimiser la somme des carrés des distances entre chaque observation et le centroïde de son groupe :
 
-\[
+$$
 J(C,\mu)=\sum_{j=1}^{k}\sum_{x_i\in C_j}\|x_i-\mu_j\|_2^2.
-\]
+$$
 
 Ici, \(C_j\) désigne le groupe \(j\), \(\mu_j\) son centroïde et \(\|\cdot\|_2\) la distance euclidienne. Cette fonction est souvent appelée inertie intra-cluster.
 
@@ -39,34 +39,34 @@ Deux décisions sont déjà prises avant le calcul : la valeur de \(k\) et la re
 
 Prenons six observations unidimensionnelles construites :
 
-\[
+$$
 x=(0,1,2,8,9,10).
-\]
+$$
 
 Fixons \(k=2\) et choisissons deux centres initiaux :
 
-\[
+$$
 \mu_1=0,\qquad \mu_2=8.
-\]
+$$
 
 La première étape consiste à affecter chaque observation au centre le plus proche. Les trois premières valeurs sont plus proches de 0 ; les trois dernières sont plus proches de 8 :
 
-\[
+$$
 C_1=\{0,1,2\},\qquad C_2=\{8,9,10\}.
-\]
+$$
 
 La deuxième étape recalcule chaque centre comme la moyenne des observations de son groupe :
 
-\[
+$$
 \mu_1=\frac{0+1+2}{3}=1,\qquad
 \mu_2=\frac{8+9+10}{3}=9.
-\]
+$$
 
 L'inertie obtenue vaut :
 
-\[
+$$
 J=(1+0+1)+(1+0+1)=4.
-\]
+$$
 
 Les centres ont donc été déplacés vers les observations qui leur sont affectées. Dans cet exemple, les affectations ne changent plus après cette mise à jour : l'algorithme a atteint un point fixe.
 
@@ -94,9 +94,9 @@ La méthode k-means++ améliore le choix des centres initiaux. Après un premier
 
 Arthur et Vassilvitskii établissent une borne en espérance sur le potentiel après cette initialisation :
 
-\[
+$$
 \mathbb{E}[\phi]\leq 8(\ln k+2)\phi_{\mathrm{OPT}}.
-\]
+$$
 
 Cette garantie porte sur le potentiel du seeding, en moyenne sur l'aléa de l'initialisation. Elle ne promet pas que chaque exécution atteindra l'optimum global, ni que les groupes obtenus correspondent à des catégories pertinentes. Les itérations ultérieures de Lloyd ne font que réduire le potentiel par rapport à celui de l'initialisation.
 
