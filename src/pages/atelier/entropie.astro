@@ -14,6 +14,118 @@ import { entropySeries } from "../../data/entropy-series";
       </div>
       <a href={import.meta.env.BASE_URL + "atelier/entropie-synthese/"}>Lire la synthèse transversale <span aria-hidden="true">↗</span></a>
     </section>
+
+    <section class="editorial-roadmap" aria-labelledby="editorial-roadmap-title">
+      <div class="section-title">
+        <p class="eyebrow">Mode d’emploi de la série</p>
+        <h2 id="editorial-roadmap-title">Un parcours pour comprendre, puis pour expliquer</h2>
+      </div>
+      <p class="roadmap-lead">Cette page remplit deux fonctions complémentaires. Comme fiche de révision, elle permet de reconstruire les concepts, les équations et leurs conditions. Comme squelette éditorial, elle fixe le problème, l’apport et la transition de chaque futur article. Les articles développeront ces choix ; ils ne devront pas redéfinir la progression.</p>
+      <div class="roadmap-grid">
+        <article>
+          <span class="roadmap-kicker">01 · Réviser</span>
+          <h3>Retrouver les idées et leurs conditions</h3>
+          <p>Lire le fil directeur, consulter les dépendances, puis utiliser chaque fiche indépendamment : question, idée centrale, notions, relations, exemple, distinctions et références.</p>
+        </article>
+        <article>
+          <span class="roadmap-kicker">02 · Rédiger</span>
+          <h3>Construire une explication sans réinventer le parcours</h3>
+          <p>Utiliser les briefs ci-dessous pour choisir le problème d’ouverture, l’intuition à construire, le raisonnement à développer, l’exemple à faire travailler et la question de transition.</p>
+        </article>
+      </div>
+
+      <div class="series-goal">
+        <h3>Le problème général</h3>
+        <p>Comment résumer mathématiquement un ensemble de possibilités lorsque l’on ne les décrit pas toutes de la même manière ? Selon le cadre, on compte des configurations, on attribue des probabilités à des événements ou à des états physiques, ou l’on étudie une distribution prédictive. Le parcours apprend à identifier ce qui est compté ou probabilisé, ce que la description conserve, et ce que la mesure permet réellement de conclure.</p>
+        <p><strong>Résultat attendu :</strong> à la fin, le lecteur doit pouvoir expliquer ce que mesure chaque entropie, reconstruire les liens mathématiques entre elles et justifier pourquoi une formule commune ne suffit pas à établir une équivalence physique ou conceptuelle.</p>
+      </div>
+
+      <div class="section-title roadmap-subtitle">
+        <p class="eyebrow">Logique de progression</p>
+        <h2>Deux fondations indépendantes, trois mises en relation</h2>
+      </div>
+      <ol class="logic-steps">
+        <li><strong>Boltzmann — partir du comptage.</strong><span>On définit les micro-états et les macro-états, puis on compte les configurations compatibles. Sous équiprobabilité, la multiplicité devient une probabilité de macro-état et son logarithme définit l’entropie de Boltzmann.</span></li>
+        <li><strong>Shannon — partir d’une loi.</strong><span>Sans dénombrer des configurations physiques, on part d’une distribution discrète. La surprise d’une issue vaut −log p ; son espérance donne l’entropie. Cette entrée est complémentaire à Boltzmann, pas une conséquence de celui-ci.</span></li>
+        <li><strong>Gibbs — donner un contenu physique aux probabilités.</strong><span>Le comptage équiprobable ne suffit plus lorsque les états ont des poids différents. Les contraintes physiques et l’énergie déterminent alors une distribution ; dans l’ensemble canonique, la température règle les poids relatifs des états.</span></li>
+        <li><strong>Agrégation — changer de niveau de description.</strong><span>Une description fine et une description agrégée ne conservent pas les mêmes distinctions. Les lois jointes, marginales et conditionnelles ainsi que l’information mutuelle permettent de quantifier l’information conservée et l’incertitude résiduelle.</span></li>
+        <li><strong>Physique et LLMs — comparer sans assimiler.</strong><span>On confronte les objets, distributions, paramètres, unités et interprétations. La température thermodynamique T et la température de sampling τ peuvent toutes deux modifier la concentration d’une distribution, mais leurs mécanismes et leur statut diffèrent.</span></li>
+      </ol>
+      <p class="logic-note"><strong>Fil mathématique transversal — le logarithme.</strong> Il transforme un produit de multiplicités indépendantes en somme ; appliqué à une probabilité, il mesure la surprise additive des événements indépendants ; l’espérance de cette surprise construit l’entropie de Shannon. Ces propriétés expliquent une parenté formelle, mais ne rendent pas identiques les objets physiques et informationnels.</p>
+
+      <div class="section-title roadmap-subtitle">
+        <p class="eyebrow">Briefs de rédaction</p>
+        <h2>Ce que chaque article doit faire comprendre</h2>
+      </div>
+      <div class="article-briefs">
+        <article class="article-brief">
+          <span class="roadmap-kicker">Boltzmann · Fondation par le dénombrement</span>
+          <h3>Des configurations à l’entropie de Boltzmann</h3>
+          <dl>
+            <div><dt>Problème d’ouverture</dt><dd>Un même état macroscopique peut correspondre à de nombreuses configurations microscopiques : comment compter ces possibilités sans confondre nombre et probabilité ?</dd></div>
+            <div><dt>Progression à construire</dt><dd>Définir l’espace des micro-états et le regroupement en macro-états ; calculer une multiplicité ; introduire l’équiprobabilité ; obtenir la probabilité d’un macro-état ; motiver le logarithme et sa propriété d’additivité sous les hypothèses de composition.</dd></div>
+            <div><dt>Exemple directeur</dt><dd>Quatre objets distinguables répartis entre deux compartiments : les 16 micro-états et les multiplicités 1, 4, 6, 4, 1.</dd></div>
+            <div><dt>Transition</dt><dd>Le comptage est une entrée possible, mais il suppose un cadre où les micro-états considérés sont équiprobables. Comment mesurer l’incertitude lorsque la loi est donnée directement et n’est pas uniforme ?</dd></div>
+            <div><dt>Ne pas développer</dt><dd>Ne pas déduire une dynamique temporelle ou le deuxième principe du seul dénombrement ; ne pas traiter l’échange d’énergie comme une factorisation naïve des multiplicités.</dd></div>
+          </dl>
+        </article>
+        <article class="article-brief">
+          <span class="roadmap-kicker">Shannon · Fondation probabiliste</span>
+          <h3>Quantifier l’incertitude : l’entropie de Shannon</h3>
+          <dl>
+            <div><dt>Problème d’ouverture</dt><dd>Deux variables peuvent avoir le même nombre d’issues mais des probabilités très différentes : le nombre d’issues suffit-il à mesurer l’incertitude ?</dd></div>
+            <div><dt>Progression à construire</dt><dd>Définir la surprise d’une issue par −log p ; montrer pourquoi les surprises s’additionnent pour des événements indépendants ; prendre l’espérance sous la loi pour obtenir H ; interpréter les bits et les nats ; distinguer loi uniforme et loi biaisée.</dd></div>
+            <div><dt>Exemple directeur</dt><dd>Comparer une distribution uniforme à une distribution biaisée sur le même nombre d’issues, en calculant surprises et entropies moyennes.</dd></div>
+            <div><dt>Transition</dt><dd>Shannon fournit une mesure générale d’une loi discrète, mais ne dit pas à lui seul quelle distribution décrit un système physique. Quelles contraintes déterminent les probabilités des états en physique statistique ?</dd></div>
+            <div><dt>Ne pas développer</dt><dd>Ne pas présenter Shannon comme une dérivation de la thermodynamique ; garder le codage et Kraft en capsule courte, sans dupliquer les développements techniques d’autres ressources.</dd></div>
+          </dl>
+        </article>
+        <article class="article-brief">
+          <span class="roadmap-kicker">Gibbs · Mise en relation physique</span>
+          <h3>De la probabilité à la température : l’entropie de Gibbs</h3>
+          <dl>
+            <div><dt>Problème d’ouverture</dt><dd>Lorsque les états physiques ne sont pas équiprobables, comment représenter leur distribution et relier ses poids aux contraintes du système ?</dd></div>
+            <div><dt>Progression à construire</dt><dd>Étendre la forme de Shannon à une distribution d’états physiques ; introduire l’ensemble canonique et le facteur de Boltzmann ; expliquer le rôle de la fonction de partition et de la température ; relier la dérivée de l’entropie à la température ; retrouver le cas équiprobable comme limite pertinente.</dd></div>
+            <div><dt>Exemple directeur</dt><dd>Un système à deux niveaux comparé à T₀ et 2T₀, en suivant les probabilités des deux niveaux et leur concentration.</dd></div>
+            <div><dt>Transition</dt><dd>Une distribution physique décrit des états à un niveau donné. Mais que mesure-t-on lorsque l’on regroupe ces états ou que l’on ne conserve qu’une partie des variables ?</dd></div>
+            <div><dt>Ne pas développer</dt><dd>Ne pas identifier l’entropie de Gibbs d’une distribution arbitraire à l’entropie thermodynamique ; ne pas dériver tous les ensembles ni développer longuement le principe de maximum d’entropie.</dd></div>
+          </dl>
+        </article>
+        <article class="article-brief">
+          <span class="roadmap-kicker">Agrégation · Changement de description</span>
+          <h3>Changer d’échelle : agréger les états et l’information</h3>
+          <dl>
+            <div><dt>Problème d’ouverture</dt><dd>Une description agrégée omet certaines distinctions de la description fine : quelle information reste accessible et quelle incertitude demeure ?</dd></div>
+            <div><dt>Progression à construire</dt><dd>Partir d’une loi jointe ; distinguer marginalisation et conditionnement ; introduire l’entropie conditionnelle et l’information mutuelle ; interpréter une projection déterministe et le coarse-graining sans confondre perte descriptive et dissipation physique.</dd></div>
+            <div><dt>Exemple directeur</dt><dd>Une seule table de loi jointe, réutilisée pour calculer marginales, conditionnelles, information mutuelle et incertitude résiduelle après projection.</dd></div>
+            <div><dt>Transition</dt><dd>Les outils probabilistes permettent de comparer plusieurs niveaux de description. Ils fournissent aussi une discipline pour examiner les usages de l’entropie dans les modèles de langage.</dd></div>
+            <div><dt>Ne pas développer</dt><dd>Ne pas introduire un second exemple ; ne pas assimiler l’incertitude conditionnelle éliminée à une énergie dissipée ou à une irréversibilité thermodynamique.</dd></div>
+          </dl>
+        </article>
+        <article class="article-brief">
+          <span class="roadmap-kicker">Comparaison · Synthèse et limites</span>
+          <h3>De la physique aux LLMs : comparer sans confondre</h3>
+          <dl>
+            <div><dt>Problème d’ouverture</dt><dd>Pourquoi des expressions proches apparaissent-elles dans les distributions physiques et les modèles de langage, et jusqu’où cette ressemblance est-elle informative ?</dd></div>
+            <div><dt>Progression à construire</dt><dd>Identifier l’objet probabilisé dans chaque cadre ; comparer entropies et unités ; mettre en regard la distribution canonique et la distribution conditionnelle de tokens ; distinguer T de τ ; conclure sur les limites de l’analogie.</dd></div>
+            <div><dt>Exemple directeur</dt><dd>Une matrice comparative des objets, scores, distributions, paramètres et unités, en réutilisant l’exemple de sampling de LLM Lab sans refaire son cours technique.</dd></div>
+            <div><dt>Conclusion de série</dt><dd>Une entropie n’a de sens qu’avec l’objet, l’espace des possibles, la distribution, les contraintes, la convention logarithmique et l’échelle de description. La parenté mathématique n’efface pas les différences de mécanisme et d’interprétation.</dd></div>
+            <div><dt>Ne pas développer</dt><dd>Ne pas assimiler logits et énergies ; ne pas présenter τ comme une température en kelvins ; ne pas inférer vérité ou qualité d’une sortie à partir de sa seule entropie prédictive.</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="editorial-boundaries">
+        <h3>Frontières éditoriales et anti-duplication</h3>
+        <ul>
+          <li><strong>J05 :</strong> réutiliser par renvoi l’entropie prédictive de classes et l’information mutuelle entre modèle et prédiction ; ne pas refaire cette application.</li>
+          <li><strong>J13 :</strong> conserver l’impureté des arbres dans son article ; ne pas la réintroduire comme exemple de la série.</li>
+          <li><strong>LLM Lab :</strong> conserver les développements sur logits, softmax, NLL, cross-entropy, perplexité et stratégies de décodage dans leurs pages dédiées. La dernière fiche ne fait qu’une comparaison ciblée.</li>
+          <li><strong>Wiki Knowledge :</strong> demeure la source canonique des concepts, relations scientifiques, preuves et provenance. Cette page organise un parcours pédagogique ; elle ne crée ni ne remplace le graphe scientifique.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="comparison" aria-labelledby="comparison-title">
       <div class="section-title"><p class="eyebrow">Synthèse transversale</p><h2 id="comparison-title">Une structure commune, des objets différents</h2></div>
       <div class="comparison-table-wrap" role="region" aria-label="Tableau comparatif des entropies" tabindex="0">
@@ -52,6 +164,31 @@ import { entropySeries } from "../../data/entropy-series";
   .synthesis-entry h2 { margin: 0; color: var(--ink); font: 500 1.55rem/1.15 var(--serif); }
   .synthesis-entry p:not(.eyebrow) { margin: .55rem 0 0; color: #55534b; font-size: .83rem; line-height: 1.65; }
   .synthesis-entry a { flex: 0 0 auto; color: var(--accent); font-size: .78rem; font-weight: 600; text-underline-offset: 3px; }
+
+  .editorial-roadmap { padding: 4.5rem 0; border-bottom: 1px solid var(--line); }
+  .roadmap-lead { max-width: 62rem; color: #4f4d45; font: 1.08rem/1.75 var(--serif); }
+  .roadmap-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.8rem 0; }
+  .roadmap-grid article, .series-goal, .article-brief, .editorial-boundaries { padding: 1.15rem 1.25rem; border: 1px solid var(--line); background: #fbf9f3; }
+  .roadmap-kicker { color: var(--accent); font: .64rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  .roadmap-grid h3, .series-goal h3, .article-brief h3, .editorial-boundaries h3 { margin: .45rem 0; color: var(--ink); font: 500 1.3rem/1.2 var(--serif); }
+  .roadmap-grid p, .series-goal p { margin: .45rem 0 0; color: #55534b; font-size: .84rem; line-height: 1.7; }
+  .series-goal { margin: 1.5rem 0 2.8rem; border-left: 4px solid var(--accent); }
+  .roadmap-subtitle { margin: 3.2rem 0 1.2rem; }
+  .logic-steps { display: grid; gap: .7rem; margin: 1.4rem 0; padding: 0; list-style: none; counter-reset: logic; }
+  .logic-steps li { display: grid; grid-template-columns: minmax(13rem, .8fr) 1.5fr; gap: 1rem; padding: .9rem 1rem; border: 1px solid var(--line); background: #fbf9f3; }
+  .logic-steps strong { color: var(--ink); font-size: .85rem; }
+  .logic-steps span { color: #55534b; font-size: .82rem; line-height: 1.65; }
+  .logic-note { max-width: 65rem; margin: 1.2rem 0 2rem; padding: 1rem 1.1rem; background: #efebe1; color: #514c42; font-size: .84rem; line-height: 1.7; }
+  .article-briefs { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  .article-brief h3 { margin: .4rem 0 1rem; font-size: 1.5rem; }
+  .article-brief dl { display: grid; gap: .75rem; margin: 0; }
+  .article-brief dl > div { display: grid; grid-template-columns: minmax(10rem, .55fr) 1.8fr; gap: 1rem; padding-top: .65rem; border-top: 1px solid #e3ded2; }
+  .article-brief dt { color: var(--accent); font: .65rem var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .article-brief dd { margin: 0; color: #55534b; font-size: .83rem; line-height: 1.7; }
+  .editorial-boundaries { margin-top: 1.5rem; }
+  .editorial-boundaries ul { margin: .7rem 0 0; padding-left: 1.2rem; color: #55534b; font-size: .83rem; line-height: 1.75; }
+  .editorial-boundaries li { margin: .4rem 0; }
+
   .comparison, .scope { padding: 4.5rem 0; border-bottom: 1px solid var(--line); }
   .section-title h2 { margin: 0; color: var(--ink); font: 500 clamp(2rem, 4vw, 3rem)/1.08 var(--serif); letter-spacing: -.03em; }
   .eyebrow { margin-bottom: .85rem; color: var(--accent); font: 500 .7rem var(--mono); letter-spacing: .07em; text-transform: uppercase; }
@@ -67,5 +204,5 @@ import { entropySeries } from "../../data/entropy-series";
   .validation-note p { margin: .5rem 0 0; font-size: .84rem; line-height: 1.65; }
   .source-link { color: var(--muted); font-size: .75rem; line-height: 1.7; }
   .source-link a { color: var(--accent); }
-  @media (max-width: 760px) { .synthesis-entry { align-items: stretch; flex-direction: column; } }
+  @media (max-width: 760px) { .synthesis-entry { align-items: stretch; flex-direction: column; } .roadmap-grid { grid-template-columns: 1fr; } .logic-steps li, .article-brief dl > div { grid-template-columns: 1fr; gap: .35rem; } }
 </style>
