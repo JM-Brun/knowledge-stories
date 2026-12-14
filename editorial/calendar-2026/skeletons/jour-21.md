@@ -167,3 +167,16 @@ Cette mise à jour **remplace les états de suivi antérieurs du 11 décembre** 
 La PR [Wiki Knowledge #624](https://github.com/JM-Brun/wiki-knowledge/pull/624) a été fusionnée dans `main` le 11 décembre 2026. Le concept `principal-component-analysis` et ses trois fiches sources canoniques sont présents dans `main`. Les quatre documents restent `draft` ; leur intégration n'établit pas encore la validation détaillée des claims et localisateurs. Le job transversal `Document ID reference audit` a échoué après la fusion sur l'inventaire des identifiants legacy ; le job matriciel a été ignoré. Ce résultat ne constitue ni une validation ni une réfutation scientifique du corpus PCA.
 
 Le dossier reste un squelette, l'article n'est pas rédigé et le manifeste demeure `outline`. L'exemple construit (covariance d'échantillon, valeurs propres 6 et 2/3, variance expliquée 90 %) a été revérifié algébriquement.
+
+## Audit documentaire — 14 décembre 2026
+
+La présence du concept et des trois fiches sources dans Wiki Knowledge `main` est confirmée. La relecture des fiches canoniques et notes brutes montre toutefois que les références sont encore des synthèses bibliographiques, sans localisateurs précis reliés aux claims de cet article. Le statut reste donc `draft`.
+
+Points à fermer avant rédaction :
+- fixer explicitement la convention de covariance (matrice centrée, diviseur `n−1`) et la relation entre valeurs propres et valeurs singulières sous cette convention ;
+- choisir une définition non ambiguë de « loadings » : coefficients des directions ou corrélations variable-composante ; distinguer ces objets des scores ;
+- borner Eckart–Young–Mirsky à l'approximation de rang au plus `k`, de la matrice centrée, pour la norme de Frobenius ;
+- ajouter sections/pages précises de Jolliffe & Cadima (2016) et Abdi & Williams (2010) pour les affirmations effectivement reprises ;
+- réserver scikit-learn aux détails d'implémentation et figer la version consultée.
+
+L'exemple construit reste correct. Il illustre la variance empirique conservée, pas la conservation de toute information ni une utilité prédictive. Aucun article n'est rédigé ; le manifeste reste `outline`.
