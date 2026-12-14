@@ -86,6 +86,22 @@ const steps = series.steps;
     ))}
   </section>
 
+  {series.synthesisCheck && (
+    <section class="synthesis-check" aria-labelledby="synthesis-check-title">
+      <div class="section-title">
+        <p class="eyebrow">Épreuve de transfert · Synthèse</p>
+        <h2 id="synthesis-check-title">Relier les trois étapes essentielles</h2>
+      </div>
+      <p class="synthesis-question">{series.synthesisCheck.question}</p>
+      <details class="synthesis-answer">
+        <summary>Afficher la correction raisonnée</summary>
+        <p>{series.synthesisCheck.answer}</p>
+        <h3>Erreurs à repérer dans votre raisonnement</h3>
+        <ul>{series.synthesisCheck.diagnostic.map((item) => <li>{item}</li>)}</ul>
+      </details>
+    </section>
+  )}
+
   <slot />
 
   {series.relatedResources && series.relatedResources.length > 0 && (
@@ -157,6 +173,14 @@ const steps = series.steps;
   .evidence-block p { color: #706a5e; font-size: .78rem; }
   .source-article-link { width: fit-content; color: var(--accent); font-size: .78rem; font-weight: 600; text-underline-offset: 3px; }
   .next-step { display: flex; justify-content: space-between; padding: .8rem 1.4rem; border-top: 1px solid var(--line); color: var(--accent); font: .7rem var(--mono); text-decoration: none; }
+  .synthesis-check { padding: 3.5rem 0; border-bottom: 1px solid var(--line); }
+  .synthesis-question { max-width: 62rem; margin: 1.4rem 0; padding: 1.2rem 1.3rem; border-left: 3px solid #315b45; background: #edf2e9; color: #343c32; font: 1rem/1.75 var(--serif); }
+  .synthesis-answer { max-width: 68rem; border: 1px solid var(--line); background: #fbf9f3; }
+  .synthesis-answer summary { padding: .9rem 1.1rem; color: var(--accent); cursor: pointer; font: 600 .78rem/1.5 var(--sans, "DM Sans", sans-serif); }
+  .synthesis-answer summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .synthesis-answer > p { padding: 0 1.1rem; color: #45453e; font-size: .88rem; line-height: 1.8; }
+  .synthesis-answer h3 { margin: 1.2rem 1.1rem .5rem; color: var(--accent); font: 500 .67rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  .synthesis-answer ul { margin: 0 1.1rem 1.2rem; padding-left: 1.2rem; color: #55534b; font-size: .82rem; line-height: 1.7; }
   .related-resources { margin: 2rem 0 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
   .related-resources h2 { margin: 0 0 .8rem; color: var(--ink); font: 500 1.25rem var(--serif); }
   .related-resources ul { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
