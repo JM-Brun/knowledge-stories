@@ -2,7 +2,7 @@
 title: "La frontière théorique de la multiplication entière : résultats et preuves en 2026"
 description: "Comparer les bornes sous n log n, les modèles de calcul et les niveaux de vérification des résultats récents sur la multiplication entière."
 date: 2026-11-24
-updated: 2026-12-09
+updated: 2026-12-14
 category: "Mathématiques"
 discipline: "Mathématiques"
 domain: "mathematics"
@@ -69,6 +69,14 @@ sources:
     url: "https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/docs/130.md"
     kind: "documentation"
     accessed: 2026-11-27
+  - title: "Formalisation Lean — périmètre consolidé, OpenAI Math, famille 379"
+    url: "https://github.com/openai/math/blob/main/lean/docs/379.md"
+    kind: "documentation"
+    accessed: 2026-12-14
+  - title: "Integer multiplication below n log n: two Lean proofs, replayed by a second party — Carlos Toledo"
+    url: "https://carlostoledo.co/reports/intmul.html"
+    kind: "secondary"
+    accessed: 2026-12-14
 series: "multiplication-karatsuba"
 seriesOrder: 5
 relatedArticles: ["multiplication-rapide-et-preuves-2026", "multiplication-fft-convolution-2026", "complexite-multiplication-karatsuba", "karatsuba-multiplication"]
@@ -116,6 +124,16 @@ Cette distinction n’est pas une contradiction : les deux preuves exploitent de
 
 La formalisation établit un théorème dans le modèle de machine multi-piles de Mathlib (TM2). Elle vérifie une preuve dans un cadre formel donné ; elle ne signifie ni que le papier a été évalué par les pairs, ni que chaque choix de modélisation a fait l’objet d’une validation indépendante par la communauté.
 
+### 14 décembre 2026 — contrôle externe de reproductibilité des preuves Lean
+
+Un rapport technique de reproductibilité publié par [Carlos Toledo](https://carlostoledo.co/reports/intmul.html) apporte un élément supplémentaire, à distinguer d'une revue scientifique du résultat. L'auteur indique avoir reconstruit les deux développements Lean publiés et soumis leurs déclarations à plusieurs vérificateurs.
+
+Pour le dépôt de Cui, Liu et Woodruff, il rapporte que la construction passe par le noyau Lean, puis par deux vérificateurs indépendants du noyau Lean (nanoda et con-leche). Pour le développement communautaire de Brown et Daniel, il rapporte que le build ordinaire du dépôt compile et vérifie l'énoncé avec le noyau Lean. En revanche, les relectures fraîches indépendantes — y compris une nouvelle exécution complète du noyau Lean — n'ont pas abouti : elles ont été interrompues pour consommation mémoire. **Une absence de verdict pour raison de ressources n'est pas un rejet de la preuve.**
+
+La limite la plus importante concerne le raccord entre le modèle formel et l'énoncé du papier. Selon ce rapport, les deux déclarations Lean auditées portent sur la machine multi-piles de Mathlib ; le passage au modèle multitape des manuscrits repose sur une simulation classique qui n'est pas formalisée dans ces versions. Le rapport précise également que la correspondance entre les déclarations formelles et les théorèmes des articles reste une lecture des énoncés, et non une vérification automatique de leur équivalence. Il ne faut donc pas écrire que le papier multitape complet a été formalisé de bout en bout.
+
+Ce contrôle externe renforce la confiance dans la reproductibilité de certains artefacts et dans la vérification des propositions Lean effectivement déclarées. Il ne constitue ni une évaluation par les pairs, ni une revue mathématique exhaustive, ni une validation formelle du changement de modèle. Il s'agit du rapport d'un seul auteur, avec un protocole et des limites explicités ; il ne tranche pas non plus les questions de priorité scientifique. La page source a été consultée le 14 décembre 2026. Ce rapport porte sur les deux développements Lean du résultat de septembre 2026 ; il ne constitue pas un contrôle indépendant de la formalisation du résultat multitape du 24 novembre, dont la portée est documentée séparément dans la note 379.
+
 ### Une formalisation Mathlib distincte (dépôt consulté le 24 novembre 2026)
 
 Le dépôt [platypii/integer-mult-bounds-lean](https://github.com/platypii/integer-mult-bounds-lean/tree/94b7e77e6710fe394b1a603a8f940f2f08928f45) présente une autre formalisation, fondée sur le modèle `Turing.FinTM2` de Mathlib. Son README indique actuellement un théorème inconditionnel avec :
@@ -144,7 +162,7 @@ Le même travail établit, **sous l'hypothèse variable-count Weak ETH pour 3-SA
 
 Il faut séparer les deux statuts : la borne supérieure &#92;(n(1+&#92;log n)^&#123;1/2+o(1)&#125;&#92;) est annoncée sans hypothèse, tandis que la borne inférieure et l'optimalité de l'infimum dépendent de Weak ETH. Cette nouvelle borne est beaucoup plus forte que les gains constants &#92;(&#92;kappa&#92;) des étapes précédentes ; ces dernières restent des jalons de construction et de formalisation, pas la meilleure borne supérieure actuelle.
 
-Le dépôt OpenAI publie une formalisation Lean associée au papier du 24 novembre. La note [109](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/docs/109.md) pour la multiplication sur rubans et la note [130](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/docs/130.md) pour les circuits Fourier ont été ajoutées dans le même commit du 25 novembre (`92b516e`), puis intégrées à `main`. Ces deux notes portent sur des périmètres distincts : la première documente la machine multitape déterministe fixe, le produit complet de 2n bits, le temps uniforme &#92;(n(\log n)^&#123;1/2+o(1)&#125;&#92;), espace visité &#92;(O(n)&#92;), borne inférieure sous Weak ETH et infimum des exposants. Elle précise aussi que l'atteinte exacte de l'exposant 1/2 reste ouverte. La note 130 porte sur les circuits des transformées de Fourier sur groupes abéliens finis, sous des hypothèses explicites sur le corps ; elle ne donne pas directement une borne de temps multitape pour la multiplication entière. Le nombre de portes d'un circuit ne comptabilise pas à lui seul les permutations d'adresses, les déplacements des têtes et la représentation numérique des scalaires. Une formalisation vérifiée par Lean n'est ni une évaluation par les pairs ni une revue indépendante de toutes les hypothèses du modèle.
+Le dépôt OpenAI publie une formalisation Lean associée au papier du 24 novembre. La note de portée consolidée [379](https://github.com/openai/math/blob/main/lean/docs/379.md) regroupe désormais les résultats de cette famille et décrit explicitement ce qui est formalisé pour la multiplication sur rubans : borne supérieure uniforme, borne inférieure sous Weak ETH et conséquence sur l'infimum des exposants. Elle précise aussi que les bornes correspondantes pour la division entière et la racine carrée restent non formalisées. Les notes [109](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/docs/109.md) et [130](https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/lean/docs/130.md), ajoutées dans le même commit du 25 novembre (`92b516e`), documentent respectivement la multiplication sur rubans et les circuits Fourier. Ces deux notes portent sur des périmètres distincts : la première documente la machine multitape déterministe fixe, le produit complet de 2n bits, le temps uniforme &#92;(n(\log n)^&#123;1/2+o(1)&#125;&#92;), espace visité &#92;(O(n)&#92;), borne inférieure sous Weak ETH et infimum des exposants. Elle précise aussi que l'atteinte exacte de l'exposant 1/2 reste ouverte. La note 130 porte sur les circuits des transformées de Fourier sur groupes abéliens finis, sous des hypothèses explicites sur le corps ; elle ne donne pas directement une borne de temps multitape pour la multiplication entière. Le nombre de portes d'un circuit ne comptabilise pas à lui seul les permutations d'adresses, les déplacements des têtes et la représentation numérique des scalaires. Une formalisation vérifiée par Lean n'est ni une évaluation par les pairs ni une revue indépendante de toutes les hypothèses du modèle.
 
 ## 2. Comment lire ces résultats
 
