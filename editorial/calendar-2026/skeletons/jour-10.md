@@ -4,7 +4,7 @@ day: 10
 calendar: "2026"
 status: "skeleton"
 readingTimeTarget: "10–16 min"
-canonicalConcept: "Descente de gradient (`gradient-descent`) — concept canonique draft à relire"
+canonicalConcept: "gradient-descent"
 ---
 
 # Squelette éditorial — calendrier 2026
