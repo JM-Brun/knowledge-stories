@@ -165,3 +165,29 @@ Les sources 2 à 4 sont des instruments de repérage. Elles ne doivent pas être
 ## 13. Décision éditoriale provisoire
 
 **Conserver comme piste à fort potentiel, sans lancer la rédaction de l'article.** L'intérêt principal n'est pas de reprendre un modèle à cinq cases, mais d'expliquer le passage de documents consultables à une expertise contextualisée, vérifiable, gouvernée et maintenable. La valeur de cette piste dépendra de la capacité à documenter précisément le modèle de l'autrice et à le confronter aux limites scientifiques, organisationnelles et techniques de la formalisation du savoir tacite.
+
+
+## 14. Complément d'audit d'accès — 16 décembre 2026
+
+### Ce qui a été vérifié depuis la première version
+
+- L'ouverture de la page originale par l'outil de consultation web échoue avec un refus explicite lié à `robots.txt`. Ce constat décrit le comportement de notre outil automatisé ; il ne signifie pas que l'article soit payant ou inaccessible à un lecteur dans un navigateur ordinaire.
+- La notice Codú a été ouverte directement. Elle ne contient que le titre, la date, l'autrice, un résumé de deux phrases et un lien vers l'original. Elle ne reproduit pas l'article.
+- La page de présentation FreeNewsAPI expose un endpoint de recherche et documente le paramètre `full_text=true`. La documentation de l'API précise que chaque appel exige une clé API (`Authorization: Bearer`) et que ce paramètre demande le corps de l'article dans le champ `text`. L'appel direct à l'endpoint depuis notre outil de consultation n'a pas permis de récupérer la réponse JSON. Aucune clé API n'est disponible dans ce contexte ; cette piste n'a donc pas été exécutée.
+- Une incohérence documentaire a été observée : la page de présentation du fournisseur a affiché, lors d'une consultation, une indication « sans clé », alors que sa documentation détaillée affirme explicitement qu'une clé est obligatoire depuis le 1er novembre 2026. Pour l'accès effectif, la documentation de l'endpoint prévaut ; la page marketing/catalogue est susceptible d'être mise en cache ou désynchronisée.
+
+### Conclusion d'accès corrigée
+
+L'obstacle rencontré est un blocage de l'accès automatisé à la page source, et non un paywall établi. Les voies de syndication vérifiées ne fournissent pas le texte intégral. La piste FreeNewsAPI est techniquement documentée mais reste inaccessible sans clé et n'a pas été testée avec authentification.
+
+**Statut documentaire inchangé : source primaire non lue.** Les cinq intitulés détaillés, les métriques et les exemples propres à l'autrice restent non vérifiés. Ne pas les présenter comme le contenu exact de l'article.
+
+### Sources et preuves de ce complément
+
+1. Documentation de l'endpoint FreeNewsAPI, notamment les sections « Authentication », « full_text » et FAQ : https://freenewsapi.ai/docs/search
+2. Page catalogue FreeNewsAPI pour Towards Data Science : https://freenewsapi.ai/sources/towardsdatascience-com
+3. Notice Codú effectivement ouverte : https://www.codu.co/s/towards-data-science/turn-company-knowledge-into-an-ai-advantage-with-a-5-level-expertise-layer-4N3vSKY
+
+### Prochaine étape raisonnable
+
+Obtenir le texte de l'article par une voie autorisée : lecture fournie par l'utilisateur (copie ou export), accès navigateur humain puis partage du texte utile, ou clé FreeNewsAPI fournie volontairement et utilisée conformément à ses conditions. Ne pas tenter de contourner le refus `robots.txt` ni de fabriquer une reconstruction à partir de résumés.
