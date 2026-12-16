@@ -1,7 +1,7 @@
 ---
 title: "Quatre jeux, une même droite"
 subtitle: "Jour 3 · Ce que les statistiques résumées ne voient pas"
-description: "Le quartette d’Anscombe révèle comment des données très différentes peuvent produire les mêmes statistiques et la même droite de régression."
+description: "Le quartette d’Anscombe révèle comment des données très différentes peuvent produire des statistiques résumées proches et des droites de régression presque confondues."
 ---
 
 > **Environ 14 à 15 minutes** — Découvrir ce que les statistiques résumées conservent et effacent, puis apprendre à utiliser une visualisation pour mettre une hypothèse à l'épreuve.
@@ -23,7 +23,7 @@ Un modèle peut optimiser parfaitement son objectif et produire un résumé fid�
 
 ## Quatre rapports, une même conclusion ? {#quatre-rapports}
 
-Quatre équipes analysent la relation entre une variable d'entrée et un résultat. Elles rendent chacune un rapport : même moyenne de la variable d'entrée, même moyenne du résultat, même dispersion, même corrélation et même droite de régression.
+Quatre équipes analysent la relation entre une variable d'entrée et un résultat. Leurs rapports affichent des moyennes et des dispersions très proches, des corrélations proches et des droites de régression presque identiques.
 
 Les quatre rapports concluent à une relation linéaire comparable.
 
@@ -117,7 +117,7 @@ Les valeurs de variance et de corrélation varient légèrement entre les quatre
 </div>
 </details>
 
-Avant de regarder les figures, une question mérite d'être posée : **comment quatre jeux aussi différents peuvent-ils produire exactement la même droite des moindres carrés ?**
+Avant de regarder les figures, une question mérite d'être posée : **comment quatre jeux aussi différents peuvent-ils produire des droites des moindres carrés presque identiques ?**
 
 Dans une régression linéaire simple avec constante, la pente estimée s'écrit
 
