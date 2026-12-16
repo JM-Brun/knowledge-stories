@@ -208,4 +208,5 @@ Les définitions discrètes et identités informationnelles sont ainsi distingu�
 <nav class="day-nav" aria-label="Navigation du calendrier">
 <a href="jour-04.html">← Jour 04 · Quand la covariance change-t-elle la variance d'une somme ?</a>
 <a href="../index.html">Le calendrier complet</a>
+<a href="jour-06.html">Jour 06 · Quand le résultat s'inverse en regardant les groupes →</a>
 </nav>
