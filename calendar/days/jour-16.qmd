@@ -108,6 +108,9 @@ pipeline = make_pipeline(
 # groups contient l'identifiant de l'entité pour chaque ligne.
 cv = GroupKFold(n_splits=5)
 scores = cross_val_score(pipeline, X, y, cv=cv, groups=groups)
+
+# Si le routage des métadonnées est activé dans la configuration scikit-learn :
+# scores = cross_val_score(pipeline, X, y, cv=cv, params={"groups": groups})
 ```
 
 Cet exemple illustre le cas où la cible de généralisation concerne de nouvelles entités : `groups` contient, pour chaque ligne, l'identifiant du patient, du client ou de l'unité indépendante ; `GroupKFold` veille à ce qu'un groupe ne traverse pas les partitions. Cet argument doit être transmis à `cross_val_score` : déclarer seulement `cv=GroupKFold(...)` ne suffit pas. Pour une cible temporelle, il faut remplacer ce découpage par un séparateur chronologique adapté et conserver l'ordre des observations. À chaque fold, l'imputation, la normalisation, la sélection supervisée et le modèle sont ajustés sur les données d'entraînement du fold. Les données de validation servent à évaluer la chaîne ainsi ajustée.
