@@ -191,3 +191,105 @@ L'obstacle rencontré est un blocage de l'accès automatisé à la page source, 
 ### Prochaine étape raisonnable
 
 Obtenir le texte de l'article par une voie autorisée : lecture fournie par l'utilisateur (copie ou export), accès navigateur humain puis partage du texte utile, ou clé FreeNewsAPI fournie volontairement et utilisée conformément à ses conditions. Ne pas tenter de contourner le refus `robots.txt` ni de fabriquer une reconstruction à partir de résumés.
+
+
+## 15. Récupération d'une version auteur — 16 décembre 2026
+
+> **Mise à jour majeure :** les sections 1, 3, 10, 11, 12 et 13 ci-dessus décrivent l'état documentaire antérieur à cette découverte. En cas de contradiction, la présente section prévaut. La source primaire n'est plus considérée comme entièrement inaccessible : une version publiée par l'autrice sur son compte Medium a été retrouvée et lue.
+
+### 15.1 Source auteur retrouvée
+
+Dr. Janna Lipenkova, **“The Expertise Layer: How to turn your company’s knowledge into an AI advantage”**, Medium, 27 novembre 2026, 8 min de lecture.
+
+URL : https://medium.com/@jannalipenkova/the-expertise-layer-how-to-turn-your-companys-knowledge-into-an-ai-advantage-f901170c6b19
+
+La page Medium attribue explicitement le texte à Dr. Janna Lipenkova et expose l'article complet. Son titre diffère légèrement du titre TDS fourni (« Turn Company Knowledge Into an AI Advantage With a 5-Level Expertise Layer ») et sa date est antérieure (27 novembre contre 14 décembre). Il s'agit d'une version auteur substantiellement correspondante : même proposition, mêmes cinq niveaux, même cycle en trois phases, mêmes exemples et formulations. **À confirmer si nécessaire :** si la republication TDS contient des modifications éditoriales non présentes dans la version Medium. La version TDS elle-même reste bloquée pour notre outil par `robots.txt`.
+
+### 15.2 Taxonomie exacte des cinq niveaux
+
+La taxonomie rapportée par les reprises secondaires et utilisée dans la première version du dossier était incorrecte. L'article auteur présente :
+
+| Niveau | Définition donnée par l'autrice | Objets / représentations |
+|---|---|---|
+| 1. Informed | Éléments probants actuels | Documents textuels, données semi-structurées |
+| 2. Structured | Concepts et relations du domaine | Taxonomies, ontologies, graphes de connaissances |
+| 3. Procedural | Manière dont le travail est réalisé | Workflows, playbooks, processus |
+| 4. Contextual | Situation propre à l'entreprise | Stratégie, portefeuille, contraintes |
+| 5. Judgement | Décisions humaines prises en situation opérationnelle, réutilisées comme critères et précédents | Décisions, arbitrages et précédents documentés |
+
+L'autrice avance comme règle générale que les niveaux les plus avancés mobilisent davantage de connaissances tacites et souvent propriétaires. Il faut présenter cela comme une heuristique du cadre, non comme une loi universelle ni comme une échelle psychométrique validée.
+
+### 15.3 Thèse et motivation
+
+L'argument central est que les modèles d'IA deviennent accessibles à tous, tandis que l'expertise située d'une organisation pourrait constituer un actif différenciant. Cette expertise est fragilisée par le départ des salariés, le renouvellement des effectifs, l'évolution de l'environnement et la dispersion de l'information dans des outils individuels.
+
+L'article mobilise notamment :
+- une estimation d'Ocean Tomo selon laquelle les actifs immatériels représenteraient environ 92 % de la valeur de marché du S&P 500, contre 17 % en 1975 ;
+- une donnée Microsoft Work Trend Index 2024 selon laquelle 78 % des utilisateurs apporteraient leurs propres outils d'IA au travail ;
+- une observation issue de l'AI Radar de l'autrice : environ un quart de 158 cas d'usage métier encoderaient de l'expertise au-delà des documents.
+
+Ces chiffres sont des affirmations rapportées par l'autrice et doivent être vérifiés à leurs sources originales avant toute reprise dans un article Knowledge Stories. Leur périmètre, leur méthode et leur date doivent être explicités.
+
+### 15.4 Exemples mobilisés par l'autrice
+
+**Rockwell Automation — maintenance industrielle.** L'article décrit une usine de Singapour où des techniciens expérimentés ont explicité des savoir-faire de terrain (solutions pratiques, raccourcis, décisions) qui ont été associés à la documentation formelle pour alimenter un assistant IA de maintenance. L'autrice rapporte une baisse du temps moyen de réparation de 18 à 12 minutes, en renvoyant à Microsoft. Ce cas doit être traité comme une illustration rapportée, pas comme une preuve causale indépendante : retrouver l'étude ou le témoignage Microsoft, le protocole, la période, le nombre d'interventions et les facteurs concomitants.
+
+**Morgan Stanley — rapprochement P&L.** L'article décrit une configuration où les humains restent dans la boucle et où leurs décisions sont progressivement converties en règles réutilisables. Le temps de travail par portefeuille serait passé de six heures au maximum à deux ou trois heures. La source citée est VentureBeat via AI Radar. Même réserve : vérifier la source primaire et le périmètre de mesure avant de présenter le chiffre comme un résultat démontré.
+
+### 15.5 Le cycle de construction : encode → align → compound
+
+L'article distingue trois phases, et non trois étapes d'une simple ingestion documentaire.
+
+**Phase 1 — Encode.** Experts métier et équipe technique font émerger, structurent et encodent la connaissance. Le travail est décrit comme un effort initial concentré. Deux principes :
+- établir un langage partagé entre experts métier, technologie et direction ;
+- raisonner en techniques de représentation plutôt qu'en produits : taxonomies, graphes, retrieval curaté, conception de workflows, règles, mémoire d'agents, etc.
+
+**Mesure proposée :** constituer avant mise en production un jeu fixe de cas réels avec réponses de référence, puis faire évaluer par des experts les sorties du système avec et sans la couche d'expertise. Le gain par rapport à la baseline générique constitue la première mesure de contribution.
+
+**Phase 2 — Align.** En production, les experts travaillent avec le système et le corrigent, le notent ou passent outre ses recommandations. L'interface doit rendre ces retours exploitables et les réinjecter dans la couche. L'autrice souligne l'importance de la collaboration humain-IA, de l'UX, des compétences IA des experts, des incitations et de la transparence.
+
+**Mesures proposées :** fréquence des corrections et overrides, part des retours effectivement intégrés, évolution de la qualité sur le jeu de test initial, indicateurs avancés tels que le temps par tâche. L'autrice s'attend à une diminution des overrides et à une augmentation de la part des décisions capturées ; cette attente doit être nuancée : moins d'overrides peut aussi signaler une moindre vigilance, une interface plus contraignante ou une dégradation de la capacité de contestation.
+
+**Phase 3 — Compound.** Le flux de connaissance devient bidirectionnel : les experts enrichissent le système, mais celui-ci peut aussi détecter et faire remonter de nouveaux signaux pour enrichir les représentations existantes. L'exemple donné est l'enrichissement quotidien d'un graphe de connaissances R&D.
+
+**Mesures proposées :** résultats métier finaux (coût, revenus, résultats clients), résilience organisationnelle (intégration plus rapide des nouveaux salariés, dépendance réduite à quelques experts) et temps consacré par les experts à alimenter la couche. Le « compound effect » est décrit comme une hausse durable de la valeur alors que le temps expert reste stable ou diminue.
+
+La couche n'est jamais considérée comme terminée : elle nécessite un processus continu de collecte des retours, de revue régulière et un responsable identifié. L'article propose une progression de l'intégration technique : connaissances dans les prompts, retrieval sur des sources curatées, puis fine-tuning lorsque les connaissances sont suffisamment stables et que le coût est justifié.
+
+### 15.6 Analyse critique à renforcer
+
+1. **Les cinq niveaux ne sont pas nécessairement une hiérarchie linéaire.** Les catégories décrivent des formes de connaissance différentes, mais l'article ne démontre pas qu'une organisation doive les construire dans cet ordre ni que chaque niveau présuppose complètement le précédent.
+2. **Le passage du tacite à l'explicite est sous-spécifié.** L'article affirme que le jugement opérationnel peut être enregistré et réutilisé comme critère ou précédent, mais ne décrit pas suffisamment comment préserver le contexte, l'incertitude, les désaccords, les contraintes temporelles et les conditions de validité d'une décision.
+3. **Une décision passée n'est pas une règle générale.** Transformer des décisions en critères réutilisables exige de distinguer précédent, exception, règle, préférence locale et erreur. Une procédure de dépréciation et de révocation est nécessaire.
+4. **Le feedback n'est pas automatiquement un signal d'apprentissage fiable.** Un override peut être correct, erroné, prudent, opportuniste ou imposé par l'interface. Il faut capturer la raison, l'issue ultérieure et la qualité du retour, pas seulement le nombre de corrections.
+5. **Le flywheel peut amplifier les erreurs.** Si le système enrichit lui-même la couche, il faut provenance, validation, détection de dérive, seuils de publication, audit et séparation entre hypothèse générée et connaissance validée.
+6. **Les métriques proposées ne suffisent pas à établir la causalité.** Une amélioration avant/après peut provenir de changements d'équipe, de volume, de saisonnalité, d'outillage ou de sélection des cas. Prévoir des comparateurs, des cohortes, une analyse des coûts d'erreur et, lorsque possible, une évaluation contrôlée.
+7. **La propriété de l'expertise ne se réduit pas à son encodage.** Les droits d'accès, la confidentialité, la propriété intellectuelle, le consentement des contributeurs, les rapports de pouvoir et les incitations conditionnent ce qui peut être capturé et réutilisé.
+8. **La notion d'avantage concurrentiel est une thèse stratégique.** Le caractère propriétaire ou difficile à copier n'est pas démontré par le seul fait de structurer une base de connaissances ; il dépend de la qualité, de la spécificité, de la gouvernance, de l'intégration opérationnelle et de la capacité d'apprentissage.
+
+### 15.7 Distinction entre contenu source et extrapolation éditoriale
+
+| Élément | Statut |
+|---|---|
+| Les cinq niveaux Informed, Structured, Procedural, Contextual, Judgement | Présent explicitement dans la version auteur |
+| Le cycle encode → align → compound | Présent explicitement |
+| Les mesures par phase (baseline, corrections/overrides, valeur métier et résilience) | Présentes explicitement |
+| Les cas Rockwell Automation et Morgan Stanley et les chiffres associés | Rapportés par l'autrice ; vérification indépendante requise |
+| La nécessité de provenance, de dépréciation, de validation des feedbacks et de contrôle des enrichissements IA | Analyse critique et recommandations éditoriales ajoutées ici |
+| L'idée d'une échelle universelle de maturité | Non établie par l'article ; ne pas lui attribuer cette thèse |
+
+### 15.8 Sources de la version auteur et liens de vérification
+
+- Version auteur sur Medium : https://medium.com/@jannalipenkova/the-expertise-layer-how-to-turn-your-companys-knowledge-into-an-ai-advantage-f901170c6b19
+- Article TDS fourni initialement : https://towardsdatascience.com/turn-company-knowledge-into-an-ai-advantage-with-a-5-level-expertise-layer/
+- Ocean Tomo (source citée pour la part des actifs immatériels) : lien dans l'article auteur.
+- Microsoft Work Trend Index 2024 : lien dans l'article auteur.
+- Microsoft, cas Rockwell Automation : lien dans l'article auteur.
+- VentureBeat, cas Morgan Stanley : lien dans l'article auteur.
+- Article de recherche sur le technology scouting : lien Frontiers fourni par l'article auteur.
+
+### 15.9 Décision éditoriale révisée
+
+**Le sujet peut désormais passer de la veille exploratoire à une véritable préparation d'article**, car le cadre et les exemples de l'autrice sont disponibles dans sa version auteur. Il ne faut toutefois pas rédiger un billet qui se contente de reformuler les cinq niveaux. L'angle distinctif de Knowledge Stories devrait être : comment représenter, évaluer et gouverner une expertise organisationnelle sans confondre documents, procédures, contexte et jugement — et sans transformer les décisions passées en vérités intemporelles.
+
+Avant rédaction finale, vérifier les chiffres et les deux études de cas à leurs sources citées, examiner les travaux scientifiques sur les connaissances tacites et l'apprentissage organisationnel, puis concevoir un exemple fil rouge ou une petite évaluation reproductible.
