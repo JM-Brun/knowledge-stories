@@ -29,11 +29,11 @@ $$
 J(C,\mu)=\sum_{j=1}^{k}\sum_{x_i\in C_j}\|x_i-\mu_j\|_2^2.
 $$
 
-Ici, \(C_j\) désigne le groupe \(j\), \(\mu_j\) son centroïde et \(\|\cdot\|_2\) la distance euclidienne. Cette fonction est souvent appelée inertie intra-cluster.
+Ici, $C_j$ désigne le groupe $j$, $\mu_j$ son centroïde et $\|\cdot\|_2$ la distance euclidienne. Cette fonction est souvent appelée inertie intra-cluster.
 
 L'objectif ne dit pas que les observations d'un groupe partagent une identité ou une cause commune. Il dit que l'algorithme cherche des groupes dont les points sont proches de leur moyenne, au sens de la distance euclidienne au carré. Cette géométrie favorise des groupes compacts et relativement convexes dans l'espace représenté.
 
-Deux décisions sont déjà prises avant le calcul : la valeur de \(k\) et la représentation des observations. K-means ne choisit pas lui-même le nombre de groupes et ne neutralise pas les différences d'échelle entre variables.
+Deux décisions sont déjà prises avant le calcul : la valeur de $k$ et la représentation des observations. K-means ne choisit pas lui-même le nombre de groupes et ne neutralise pas les différences d'échelle entre variables.
 
 ## Une itération à la main
 
@@ -43,7 +43,7 @@ $$
 x=(0,1,2,8,9,10).
 $$
 
-Fixons \(k=2\) et choisissons deux centres initiaux :
+Fixons $k=2$ et choisissons deux centres initiaux :
 
 $$
 \mu_1=0,\qquad \mu_2=8.
@@ -114,7 +114,7 @@ La méthode n'est donc pas neutre vis-à-vis de la représentation. Modifier les
 
 ## Un score ne suffit pas à valider les groupes
 
-L'inertie mesure la dispersion intra-cluster selon l'objectif de k-means. Elle diminue généralement lorsque l'on augmente le nombre de groupes : avec un groupe par observation, elle peut même devenir nulle. Une inertie plus faible ne signifie donc pas, à elle seule, que le choix de \(k\) est meilleur.
+L'inertie mesure la dispersion intra-cluster selon l'objectif de k-means. Elle diminue généralement lorsque l'on augmente le nombre de groupes : avec un groupe par observation, elle peut même devenir nulle. Une inertie plus faible ne signifie donc pas, à elle seule, que le choix de $k$ est meilleur.
 
 La silhouette compare, pour chaque observation, sa proximité avec son propre groupe à sa proximité avec le groupe voisin le plus proche. Elle fournit un autre diagnostic géométrique, mais reste liée à la représentation et à la distance choisies. Aucun score interne ne prouve que les groupes constituent des catégories réelles.
 
