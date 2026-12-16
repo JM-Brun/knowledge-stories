@@ -338,3 +338,155 @@ Source : Microsoft, 8 mai 2024, https://blogs.microsoft.com/blog/2024/05/08/micr
 - **Cas Rockwell :** exemple vérifié dans une source Microsoft liée par l'autrice ; divergence sur l'indicateur 18 → 12 minutes, à exclure tant qu'une autre preuve n'est pas retrouvée.
 - **Cas Morgan Stanley :** exemple et chiffres principaux confirmés dans la source VentureBeat citée ; témoignage journalistique, pas évaluation indépendante.
 - **Données de contexte :** le chiffre Microsoft 78 % est confirmé avec son dénominateur exact ; le chiffre Ocean Tomo et les données AI Radar restent à vérifier plus avant.
+
+
+## 16. Confrontation à la littérature sur l'apprentissage et la mémoire organisationnels
+
+### 16.1 Résultat principal de la confrontation
+
+Le cadre des cinq niveaux de Lipenkova est utile comme **grille de couverture des objets de connaissance à rendre accessibles à des systèmes IA**. Il ne constitue pas, à lui seul, une théorie de l'apprentissage organisationnel, de la mémoire collective ou de la conversion du savoir tacite.
+
+La distinction est importante :
+- une taxonomie répond à « quelles formes de connaissance voulons-nous représenter ? » ;
+- une théorie de la mémoire répond à « comment l'organisation acquiert-elle, conserve-t-elle et récupère-t-elle des traces de son passé ? » ;
+- une théorie de l'apprentissage répond à « comment les expériences modifient-elles les connaissances, les routines et les pratiques ? » ;
+- une architecture IA répond à « comment ces éléments sont-ils encodés, récupérés, interprétés et mobilisés dans une tâche donnée ? ».
+
+Confondre ces quatre niveaux ferait passer une architecture de stockage et de récupération pour un mécanisme d'apprentissage validé.
+
+### 16.2 Références structurantes
+
+**Walsh & Ungson (1991) — Organizational Memory.** Leur article définit la mémoire organisationnelle à partir de processus d'acquisition, de rétention et de récupération de l'information, et examine aussi les possibilités de mésusage et d'abus. Il fournit un cadre pour penser la mémoire au-delà d'un dépôt documentaire : la connaissance est distribuée dans plusieurs lieux de rétention et peut être mobilisée de façon inadéquate. Le modèle des cinq niveaux peut aider à classifier certains contenus, mais ne décrit pas à lui seul les mécanismes de rétention, de perte, de récupération et de mauvais usage.
+
+Référence : James P. Walsh & Gerardo R. Ungson (1991), “Organizational Memory”, *Academy of Management Review*, 16(1), 57–91. DOI : https://doi.org/10.5465/amr.1991.4278992
+
+**Levitt & March (1988) — Organizational Learning.** Leur approche décrit l'apprentissage organisationnel comme dépendant de l'histoire, des routines et des objectifs : les organisations encodent des inférences tirées de leur expérience dans des routines qui orientent ensuite le comportement. Ce mécanisme est central pour le niveau Procedural, mais révèle aussi un risque : une routine peut conserver une leçon utile, ou fossiliser une interprétation erronée d'un événement passé. Une organisation peut apprendre lentement, de façon imprécise, ou s'adapter brutalement plutôt que progressivement.
+
+Référence : Barbara Levitt & James G. March (1988), “Organizational Learning”, *Annual Review of Sociology*, 14, 319–338. DOI : https://doi.org/10.1146/annurev.so.14.080188.001535
+
+**Nonaka (1994) — A Dynamic Theory of Organizational Knowledge Creation.** La création de connaissances organisationnelles est décrite comme un dialogue continu entre connaissances tacites et explicites, avec quatre modes d'interaction (socialisation, externalisation, combinaison, internalisation). Cela dépasse une logique de capture initiale : l'explicitation ne suffit pas, car les connaissances se transforment aussi dans l'expérience, la pratique et les interactions collectives.
+
+Référence : Ikujiro Nonaka (1994), “A Dynamic Theory of Organizational Knowledge Creation”, *Organization Science*, 5(1), 14–37. DOI : https://doi.org/10.1287/orsc.5.1.14
+
+**Nonaka & von Krogh (2009) — débat sur le savoir tacite.** Cet article revient sur les controverses relatives à la nature du savoir tacite et à sa conversion en savoir explicite. Il invite à ne pas traiter le tacite comme un simple contenu qui attendrait d'être verbalisé. La distinction tacite/explicite doit être maniée avec précaution et dans son contexte théorique.
+
+Référence : Ikujiro Nonaka & Georg von Krogh (2009), “Tacit Knowledge and Knowledge Conversion: Controversy and Advancement in Organizational Knowledge Creation Theory”, *Organization Science*, 20(3), 635–652. DOI : https://doi.org/10.1287/orsc.1080.0412
+
+**Kump et al. (2015) — connaissances déclaratives et non déclaratives.** Cette revue théorique souligne que les connaissances factuelles et événementielles (déclaratives) ne se développent pas de la même façon que les compétences et habitudes (non déclaratives). Les premières peuvent évoluer par communication et combinaison de représentations ; les secondes sont étroitement liées à la répétition de pratiques et à la formation de routines collectives. Les auteurs décrivent les organisations comme des structures de cognition distribuée, où les connaissances complémentaires de personnes différentes sont coordonnées dans l'action.
+
+Conséquence directe : documenter une procédure ne reproduit pas automatiquement le savoir-faire nécessaire pour l'exécuter. Un entretien d'explicitation peut aider à recueillir une partie du savoir-faire, mais il ne remplace ni l'observation du travail, ni la pratique supervisée, ni l'évaluation de la performance en situation.
+
+Référence : Barbara Kump, Johannes Moskaliuk, Ulrike Cress & Joachim Kimmerle (2015), “Cognitive foundations of organizational learning: re-introducing the distinction between declarative and non-declarative knowledge”, *Frontiers in Psychology*, 6, 1489. DOI : https://doi.org/10.3389/fpsyg.2015.01489. Article en accès ouvert.
+
+**Leoni et al. (2024) — IA, gestion des connaissances et décision.** Cette étude exploratoire repose sur des entretiens semi-directifs auprès d'experts en gestion des connaissances et en IA de 52 organisations, majoritairement privées, grandes et à but lucratif. Elle propose un cadre reliant adoption de l'IA dans les processus de gestion des connaissances, facteurs d'influence et décision, avec une relation à la fois linéaire et rétroactive. Elle distingue trois rôles de l'IA dans la décision : automatisation, augmentation et soutien.
+
+L'intérêt est de replacer les outils dans les processus organisationnels et leurs résultats, plutôt que de mesurer uniquement la qualité d'un moteur de recherche. La limite est explicite : l'étude est qualitative et exploratoire ; l'échantillon n'est pas statistiquement représentatif. Les auteurs demandent des études longitudinales et comparatives supplémentaires. Elle étaye l'importance des facteurs humains et organisationnels, mais ne prouve pas qu'une architecture particulière améliore causalement les décisions.
+
+Référence : Luna Leoni, Ginetta Gueli, Marco Ardolino, Mateus Panizzon & Shivam Gupta (2024), “AI-empowered KM processes for decision-making: empirical evidence from worldwide organisations”, *Journal of Knowledge Management*, 28(11), 320–347. DOI : https://doi.org/10.1108/JKM-03-2024-0262. Licence CC BY 4.0.
+
+### 16.3 Matrice de comparaison
+
+| Dimension | Expertise Layer (Lipenkova) | Littérature organisationnelle | Implication pour la conception |
+|---|---|---|---|
+| Contenus | Cinq niveaux : Informed, Structured, Procedural, Contextual, Judgement | Connaissances déclaratives et non déclaratives, artefacts, routines, mémoire distribuée | Garder les cinq niveaux comme taxonomie de contenu, pas comme théorie exhaustive |
+| Acquisition | Encode | Expérience, observation, socialisation, communication, explicitation | Prévoir plusieurs méthodes de capture, pas seulement l'ingestion de documents |
+| Conservation | Couche d'expertise | Mémoire distribuée dans les artefacts, routines, structures et personnes | Documenter provenance, version, détenteur, durée de validité et dépendances |
+| Transmission | Align et mise à disposition dans les outils | Communication, apprentissage social, imitation, pratique et formation | L'accès à une information ne garantit pas sa compréhension ni sa maîtrise |
+| Transformation | Compound et enrichissement continu | Externalisation, combinaison, internalisation, apprentissage par l'expérience | Séparer mise à jour documentaire, apprentissage humain et modification d'une routine |
+| Jugement | Décisions et précédents encodés | Décisions historiques, routines, interprétations et cognition distribuée | Un précédent doit conserver contexte, alternatives, désaccords, issue et conditions de réemploi |
+| Validation | Benchmarks, feedback, métriques métier | Évaluation des routines et résultats dans le temps, comparaison aux objectifs | Mesurer le résultat réel et les coûts d'erreur, pas seulement l'adoption ou la satisfaction |
+| Oubli / désapprentissage | Peu développé dans l'article | Perte de mémoire, obsolescence, désapprentissage et remplacement des routines | Prévoir explicitement révocation, dépréciation, archivage et révision |
+
+### 16.4 Deux corrections conceptuelles à apporter au futur article
+
+**Ne pas confondre tacite/explicite et déclaratif/non déclaratif.** Ces distinctions se recoupent, mais ne sont pas équivalentes. Une compétence peut être difficile à verbaliser, mais un savoir tacite n'est pas réductible à une compétence procédurale. Inversement, des connaissances déclaratives peuvent être partiellement tacites ou dépendre d'un arrière-plan pratique. Kump et al. (2015) expliquent précisément pourquoi ces distinctions doivent être séparées.
+
+**Ne pas présenter les cinq niveaux comme une échelle naturelle de maturité.** Ils regroupent des catégories hétérogènes : des contenus (Informed), des structures conceptuelles (Structured), des modes d'action (Procedural), des paramètres de situation (Contextual) et des actes de décision (Judgement). Ils ne sont donc pas cinq quantités mesurables d'une même variable. Une organisation peut avoir un niveau élevé de structuration conceptuelle et une faible formalisation des procédures, ou l'inverse. Le modèle est plus solide comme grille de couverture que comme classement ordinal.
+
+### 16.5 Modèle de conception enrichi proposé par Knowledge Stories
+
+Pour éviter de transformer la taxonomie en architecture monolithique, représenter chaque élément de connaissance par un ensemble de dimensions transversales :
+
+- **Type :** fait, concept, relation, règle, procédure, cas, décision, compétence observée, hypothèse ou convention.
+- **Provenance :** source, auteur/contributeur, date de collecte, méthode de capture, preuve associée.
+- **Contexte :** domaine, équipe, tâche, environnement, contraintes et conditions d'application.
+- **Statut épistémique :** observé, rapporté, inféré, proposé, validé, contesté, réfuté ou obsolète.
+- **Temporalité :** période de validité, version, date de révision, événement de remplacement ou de révocation.
+- **Portée :** cas unique, équipe, processus, organisation, secteur ; conditions de généralisation.
+- **Responsabilité :** propriétaire métier, validateur, autorité d'approbation et droits d'accès.
+- **Usage :** information consultable, recommandation, règle exécutable, aide à la décision ou automatisation autorisée.
+- **Retour :** correction, override, issue observée, coût d'erreur et décision de mise à jour.
+
+Ce schéma est une proposition de conception dérivée de la confrontation des sources, pas un modèle validé par ces auteurs. Il permet de représenter les cinq niveaux sans leur imposer une hiérarchie et de préserver la distinction entre contenu, preuve, contexte et statut.
+
+### 16.6 Protocole expérimental minimal pour l'exemple fil rouge
+
+**Question :** l'ajout progressif de connaissances organisationnelles améliore-t-il la qualité des décisions d'escalade d'incidents, et à quel coût ?
+
+Construire un jeu d'incidents anonymisés et autorisés, avec vérité terrain établie indépendamment par plusieurs experts. Pour chaque cas, consigner les désaccords et le niveau d'incertitude plutôt que forcer un consensus artificiel.
+
+Comparer au minimum quatre conditions :
+1. **Baseline documentaire :** procédure officielle uniquement.
+2. **Connaissances structurées :** procédure + concepts, définitions et relations.
+3. **Contexte et précédents :** condition 2 + contexte de l'incident + décisions passées annotées et bornées.
+4. **Boucle de retour :** condition 3 + corrections et résultats issus d'un cycle antérieur, validés avant réutilisation.
+
+Mesures primaires :
+- sensibilité sur les incidents réellement graves ;
+- taux de fausses alertes ;
+- coût pondéré des faux négatifs et faux positifs ;
+- calibration de l'incertitude, si le système produit une confiance exploitable ;
+- qualité de la justification et traçabilité des éléments mobilisés.
+
+Mesures opérationnelles :
+- temps jusqu'à la décision ;
+- fréquence et motif des overrides humains ;
+- taux de décisions escaladées à tort ;
+- taux de cas où la source récupérée est pertinente mais mal appliquée ;
+- coût de maintenance et délai de mise à jour après changement de procédure.
+
+Précautions méthodologiques :
+- séparer les cas de conception, de validation et de test ;
+- éviter les fuites entre cas similaires ;
+- évaluer les systèmes dans un protocole identique et en aveugle lorsque possible ;
+- faire noter les décisions par plusieurs évaluateurs indépendants ;
+- tester sur des changements de contexte et des procédures obsolètes ;
+- mesurer les performances par sous-groupe de cas, pas seulement en moyenne ;
+- ne pas assimiler baisse des overrides à amélioration : elle peut aussi refléter une perte de vigilance ou une difficulté à contester le système.
+
+Ce protocole est une proposition expérimentale à développer ; aucun résultat n'est revendiqué à ce stade.
+
+### 16.7 Conséquence pour l'angle éditorial
+
+L'angle devient plus distinctif et plus solide scientifiquement :
+
+**« Une entreprise peut-elle apprendre de son expérience avec l'IA sans transformer sa mémoire en usine à certitudes ? »**
+
+Progression pédagogique suggérée :
+1. Partir d'une décision d'escalade où la procédure ne suffit pas.
+2. Montrer les cinq catégories de l'Expertise Layer comme une grille de couverture.
+3. Expliquer pourquoi mémoire organisationnelle et apprentissage ne se réduisent pas à une base documentaire.
+4. Distinguer savoir déclaratif, savoir-faire et connaissance tacite.
+5. Introduire les boucles d'expérience, de pratique et de désapprentissage.
+6. Construire l'architecture de connaissance avec provenance, temporalité, statut et conditions d'usage.
+7. Proposer le protocole comparatif pour évaluer la valeur de cette architecture.
+8. Conclure sur la gouvernance : une organisation qui apprend doit pouvoir corriger, contester et oublier.
+
+### 16.8 Sources scientifiques ajoutées
+
+1. Walsh, J. P. & Ungson, G. R. (1991). “Organizational Memory”. *Academy of Management Review*, 16(1), 57–91. https://doi.org/10.5465/amr.1991.4278992
+2. Levitt, B. & March, J. G. (1988). “Organizational Learning”. *Annual Review of Sociology*, 14, 319–338. https://doi.org/10.1146/annurev.so.14.080188.001535
+3. Nonaka, I. (1994). “A Dynamic Theory of Organizational Knowledge Creation”. *Organization Science*, 5(1), 14–37. https://doi.org/10.1287/orsc.5.1.14
+4. Nonaka, I. & von Krogh, G. (2009). “Tacit Knowledge and Knowledge Conversion: Controversy and Advancement in Organizational Knowledge Creation Theory”. *Organization Science*, 20(3), 635–652. https://doi.org/10.1287/orsc.1080.0412
+5. Kump, B., Moskaliuk, J., Cress, U. & Kimmerle, J. (2015). “Cognitive foundations of organizational learning: re-introducing the distinction between declarative and non-declarative knowledge”. *Frontiers in Psychology*, 6, 1489. https://doi.org/10.3389/fpsyg.2015.01489
+6. Leoni, L., Gueli, G., Ardolino, M., Panizzon, M. & Gupta, S. (2024). “AI-empowered KM processes for decision-making: empirical evidence from worldwide organisations”. *Journal of Knowledge Management*, 28(11), 320–347. https://doi.org/10.1108/JKM-03-2024-0262
+
+### 16.9 État de validation
+
+- [x] Références bibliographiques identifiées et résumés/abstracts consultés.
+- [x] Article Kump et al. consulté en accès ouvert ; distinctions déclaratif/non déclaratif et connaissance/pratique examinées.
+- [x] Article Leoni et al. consulté ; échantillon, méthode, résultats et limites vérifiés.
+- [x] Références classiques Nonaka, Levitt & March, Walsh & Ungson identifiées via éditeurs académiques et résumés bibliographiques.
+- [ ] Lecture intégrale et critique détaillée de tous les articles classiques.
+- [ ] Vérifier les sources empiriques derrière les cas d'entreprise avant rédaction.
+- [ ] Concevoir et tester le protocole expérimental avant de présenter des résultats.
