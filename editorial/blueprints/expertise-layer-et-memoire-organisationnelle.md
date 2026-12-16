@@ -22,8 +22,8 @@
 - **Traitement courant observé dans les sources consultées :** représenter les connaissances d'entreprise sous plusieurs formes et les rendre réutilisables par les systèmes d'IA ; l'article de Janna Lipenkova propose cinq catégories et un cycle encode → align → compound.
 - **Tension insuffisamment visible :** classer ou stocker une connaissance ne démontre pas qu'une organisation a appris. Les procédures ne reproduisent pas à elles seules le savoir-faire ; les décisions passées peuvent être erronées ou hors contexte ; le feedback peut renforcer une erreur.
 - **Apport de Knowledge Stories :** reconstruire les distinctions entre taxonomie, mémoire, apprentissage et architecture IA, puis proposer un protocole comparatif concret sur une tâche d'escalade d'incident.
-- **Dispositif de découverte :** suivre un incident ambigu dans quatre conditions d'accès progressif à la connaissance et comparer les décisions, erreurs, justifications, incertitudes et coûts opérationnels.
-- **Preuve de valeur pédagogique :** le lecteur doit pouvoir identifier pourquoi un précédent ne s'applique pas à un cas nouveau et expliquer ce qu'il faudrait mesurer pour établir qu'une couche de connaissance améliore réellement les décisions.
+- **Dispositif de découverte :** suivre un incident synthétique ambigu, puis comparer quatre configurations d'assistance dans un protocole proposé. Le cas fil rouge sert à expliquer les mécanismes ; il ne constitue pas à lui seul une expérience.
+- **Preuve de valeur pédagogique :** le lecteur doit pouvoir auditer un précédent avant réemploi et spécifier les éléments minimaux d'une évaluation crédible. Il ne lui est pas demandé de concevoir une architecture complète ni de conduire une étude empirique.
 
 ## 2. Résultats d'apprentissage
 
@@ -39,11 +39,11 @@ Les objectifs 1–3 relèvent de la compréhension et de l'analyse ; l'objectif 
 
 ## 3. Choix du format
 
-Un article autonome est préférable : une seule question directrice, un cas fil rouge unique et une progression qui va du problème opérationnel vers les distinctions conceptuelles, puis vers une proposition d'évaluation. Une série fragmenterait artificiellement le raisonnement avant qu'une architecture ou un résultat distinct justifie plusieurs articles.
+Un article autonome reste le meilleur format, mais le plan initial est trop segmenté pour devenir tel quel une suite de neuf grandes sections. Les neuf blocs détaillés ci-dessous sont des **unités de raisonnement** à regrouper en six mouvements narratifs : (1) le cas-problème et les objets de connaissance ; (2) la grille Expertise Layer ; (3) mémoire et apprentissage ; (4) réemploi contextualisé et gouvernance ; (5) évaluation ; (6) synthèse et transfert. Cette hiérarchie évite l'effet catalogue.
 
-- **Parcours essentiel :** sections 1 à 8 de la carte ci-dessous.
-- **Branches facultatives :** encadré sur la distinction tacite/explicite et déclaratif/non déclaratif ; approfondissement sur les routines organisationnelles ; détails du protocole d'évaluation.
-- **Dépendances :** le lecteur doit comprendre la différence entre récupération et décision avant d'aborder mémoire et apprentissage ; les métadonnées et la gouvernance viennent après ces distinctions.
+- **Parcours essentiel :** les six mouvements narratifs ; les neuf blocs servent de notes de construction, pas de promesse de neuf chapitres.
+- **Branches facultatives :** détails sur Nonaka et la controverse tacite/explicite ; approfondissement sur les routines organisationnelles ; spécification avancée du protocole d'évaluation.
+- **Dépendances :** distinguer récupération et décision avant mémoire et apprentissage ; établir ensuite les conditions de réemploi ; traiter l'évaluation après la définition de ce qui est réutilisé.
 
 ## 4. Carte de progression
 
@@ -119,7 +119,7 @@ Un article autonome est préférable : une seule question directrice, un cas fil
   5. Présenter Judgement comme décisions humaines contextualisées et précédents.
   6. Montrer que ces catégories sont hétérogènes et peuvent se chevaucher.
 - **Claims et preuves publiques :** cadre attribué à Janna Lipenkova ; source auteur Medium consultée ; version TDS du 14 décembre 2026 non directement accessible lors de l'ingestion, différences éditoriales possibles non vérifiées.
-- **Démonstration ou calcul à développer :** classer les éléments du cas d'incident dans les cinq catégories et montrer les recouvrements.
+- **Démonstration ou calcul à développer :** classer les éléments du cas d'incident dans les cinq catégories, autoriser les recouvrements et signaler les éléments qui ne rentrent pas proprement dans une seule catégorie.
 - **Exemple vérifiable :** tableau appliqué au même incident fil rouge.
 - **Contre-exemple / limite / idée fausse :** les cinq catégories ne sont pas cinq quantités d'une même variable ; ne pas en déduire un score de maturité ou une hiérarchie universelle.
 - **Média envisagé et fonction pédagogique :** diagramme à cinq familles non ordonnées, avec relations croisées ; éviter une pyramide ou une progression ascendante.
@@ -166,7 +166,7 @@ Un article autonome est préférable : une seule question directrice, un cas fil
 - **Démonstration ou calcul à développer :** comparer « connaître la procédure » et « exécuter correctement le geste » dans un cas de diagnostic.
 - **Exemple vérifiable :** une procédure de triage ne transmet pas nécessairement la capacité à reconnaître un signal faible.
 - **Contre-exemple / limite / idée fausse :** ne pas opposer mécaniquement connaissances tacites et explicites ; ne pas réduire le tacite à l'intuition ou au procédural.
-- **Média envisagé et fonction pédagogique :** schéma à deux axes séparant explicitement/non explicitement représenté et déclaratif/non déclaratif ; préciser que les axes ne sont pas synonymes.
+- **Média envisagé et fonction pédagogique :** tableau comparatif à deux colonnes — « déclaratif / non déclaratif » et « explicite / tacite » — avec définitions, exemples et avertissement sur leurs usages théoriques distincts. Ne pas dessiner une matrice 2×2 qui laisserait croire à une orthogonalité stricte ou à des cases exhaustives.
 - **Transition vers la suite :** si les connaissances changent et restent situées, il faut préserver les conditions de leur réemploi.
 - **Critère de sortie :** le lecteur explique pourquoi documenter une pratique ne suffit pas à démontrer l'apprentissage.
 - **Statut :** essentiel ; approfondissement scientifique à consolider.
@@ -209,7 +209,7 @@ Un article autonome est préférable : une seule question directrice, un cas fil
   4. Mesurer temps, motifs d'override, erreurs d'application, coût de maintenance et délai de mise à jour.
   5. Contrôler fuites, cas similaires, évaluateurs, changements de contexte et procédures obsolètes.
 - **Claims et preuves publiques :** Leoni et al. (2024) fournit une étude qualitative exploratoire sur 52 organisations, pas une preuve causale de l'efficacité de cette architecture. Les résultats d'entreprise Rockwell et Morgan Stanley sont des cas rapportés, non des évaluations contrôlées de ce protocole.
-- **Démonstration ou calcul à développer :** matrice de confusion et coût pondéré des erreurs sur un petit exemple fictif ; définir les coûts avant d'observer les résultats.
+- **Démonstration ou calcul à développer :** matrice de confusion sur un mini-jeu entièrement fictif, uniquement pour expliquer sensibilité et faux positifs ; afficher explicitement les effectifs et ne pas présenter ces nombres comme des résultats. Définir les coûts d'erreur avec les parties prenantes avant toute collecte.
 - **Exemple vérifiable :** cas synthétiques ou anonymisés autorisés, étiquetés par plusieurs experts indépendants.
 - **Contre-exemple / limite / idée fausse :** moins d'overrides n'est pas nécessairement mieux ; peut refléter une perte de vigilance ou une contestation devenue difficile. Un gain moyen peut masquer une dégradation sur les cas graves.
 - **Média envisagé et fonction pédagogique :** diagramme des quatre conditions expérimentales et tableau des métriques ; aucune courbe de résultats tant que l'expérience n'est pas réalisée.
@@ -361,3 +361,118 @@ Ne pas créer automatiquement les déclinaisons. Elles ne seront produites qu'ap
 | L'ajout progressif de connaissances peut être testé par quatre conditions | Protocole proposé par Knowledge Stories | Hypothèse expérimentale | Comparaison avec baseline et coûts d'erreur | 4 | 7 | Préenregistrer les métriques |
 
 Les localisateurs bibliographiques précis sont à compléter avant rédaction. Une référence sans page, section ou passage pertinent ne suffit pas à valider un claim important.
+
+
+## 12. Revue critique du blueprint — audit de conception
+
+**Statut :** audit éditorial interne au blueprint ; les corrections ci-dessous affinent le plan mais ne valent pas validation humaine.
+
+### Diagnostic
+
+Le plan initial est solide sur la prudence épistémique, mais il présente quatre risques pédagogiques :
+
+1. **Effet catalogue.** Neuf sections de poids comparable donneraient à la taxonomie, à la mémoire, à l'apprentissage, aux métadonnées, à l'évaluation et à la gouvernance une importance narrative équivalente. Or le lecteur doit suivre une seule question : dans quelles conditions une expérience passée peut-elle améliorer une décision présente ?
+2. **Promesse trop large.** Demander au lecteur de concevoir une représentation complète, d'évaluer une affirmation et de transférer le tout en un article augmente le nombre de compétences visées. La promesse est ramenée à deux productions observables : auditer un précédent et spécifier une évaluation.
+3. **Risque de fausse géométrie conceptuelle.** Une matrice 2×2 tacite/explicite × déclaratif/non déclaratif ferait croire que les deux distinctions sont des axes indépendants et exhaustifs. Le plan demande désormais une comparaison textuelle contrastée, sans quadrants.
+4. **Risque de surinterprétation du protocole.** Les quatre conditions cumulatives évaluent l'apport incrémental de paquets de connaissances dans un ordre donné ; elles ne permettent pas d'isoler proprement l'effet causal de chaque composant. Le protocole doit le dire et contrôler les autres variables.
+
+### Progression narrative recommandée
+
+Les neuf unités de raisonnement doivent être éditées en six mouvements :
+
+| Mouvement | Matière regroupée | Fonction narrative | Résultat pour le lecteur |
+|---|---|---|---|
+| 1. Une décision ne se réduit pas à une procédure | Blocs 1–2 | Faire apparaître les objets hétérogènes nécessaires à une décision | Distinguer règle, fait, contexte, précédent et compétence |
+| 2. Une grille pour inventorier l'expertise | Bloc 3 | Présenter les cinq catégories comme grille de couverture | Classer sans hiérarchiser |
+| 3. Mémoire n'est pas apprentissage | Blocs 4–5 | Introduire conservation, récupération, routines et pratique | Expliquer pourquoi stocker une trace ne prouve pas l'apprentissage |
+| 4. Réutiliser sans décontextualiser | Bloc 6 + éléments de gouvernance du bloc 8 | Passer des distinctions à une fiche de connaissance gouvernée | Auditer provenance, statut, contexte, validité et responsabilité |
+| 5. Comment le démontrer ? | Bloc 7 | Transformer une promesse en protocole réfutable | Définir baseline, conditions, métriques et limites d'inférence |
+| 6. Apprendre implique aussi de corriger et retirer | Reste du bloc 8 + bloc 9 | Conclure par le cycle de vie et le transfert | Identifier qui peut corriger, contester ou révoquer |
+
+Le cas d'incident doit réapparaître à chaque mouvement, mais ne doit pas introduire de nouveaux faits à chaque retour. Tenir une fiche canonique du cas (faits connus, inconnues, contraintes, versions de procédure, décisions possibles) et ne modifier qu'une variable explicitement annoncée.
+
+### Spécification fonctionnelle des visuels
+
+Les visuels ne sont pas des illustrations décoratives. Chaque figure doit porter une relation ou une comparaison difficile à percevoir dans le texte seul.
+
+#### Figure 1 — Carte des cinq catégories
+
+- **Question servie :** quelles familles de connaissance la grille propose-t-elle de couvrir ?
+- **Structure :** cinq zones de même statut visuel, sans flèche, numéro ordinal, pyramide ou axe de maturité.
+- **Contenu :** nom anglais, traduction française de travail, définition courte et un exemple tiré du cas fil rouge.
+- **Relations :** autoriser des liens croisés ; annoter « un même artefact peut relever de plusieurs catégories selon l'usage ».
+- **À ne pas suggérer :** progression, supériorité, exhaustivité ou score de maturité.
+- **Texte alternatif :** description textuelle listant les cinq catégories et précisant qu'elles forment une grille de couverture non ordonnée.
+
+#### Figure 2 — De la mémoire à l'apprentissage
+
+- **Question servie :** qu'est-ce qui change entre conserver une trace et modifier une pratique ?
+- **Structure :** deux boucles distinctes, reliées sans les confondre. Boucle mémoire : acquisition → rétention → récupération. Boucle apprentissage : expérience → interprétation → modification éventuelle des représentations/routines → nouvelle pratique.
+- **Points de rupture :** perte, oubli, récupération incorrecte, routine fossilisée, désapprentissage nécessaire.
+- **À ne pas suggérer :** que toute expérience produit un apprentissage ou que l'apprentissage est toujours bénéfique.
+- **Texte alternatif :** deux processus liés mais distincts ; la mémoire rend des traces disponibles, l'apprentissage peut modifier les représentations ou les pratiques, sans garantie automatique.
+
+#### Figure 3 — Fiche d'un précédent contextualisé
+
+- **Question servie :** quelles informations empêchent de réutiliser un cas passé hors contexte ?
+- **Structure :** une fiche de cas avec champs groupés : preuve/provenance ; contexte et périmètre ; statut et validité temporelle ; décision et justification ; responsable ; conditions de révision/révocation.
+- **Interaction visuelle :** montrer un précédent identique avec et sans métadonnées, puis annoter les conclusions impossibles dans la version incomplète.
+- **À ne pas suggérer :** que remplir tous les champs rend le contenu vrai ou que cette proposition constitue un standard universel.
+- **Texte alternatif :** liste des champs et explication du risque évité par chacun.
+
+#### Figure 4 — Protocole comparatif
+
+- **Question servie :** comment tester une amélioration sans inventer des résultats ?
+- **Structure :** quatre conditions A–D en parallèle, avec les ajouts successifs clairement visibles ; mêmes cas de test, même modèle et mêmes paramètres contrôlés autant que possible.
+- **Sorties :** qualité de décision, sensibilité aux incidents graves, faux positifs, calibration, qualité de justification et traçabilité ; métriques opérationnelles séparées.
+- **Précaution :** signaler que le design cumulatif estime l'effet des paquets successifs, pas celui de chaque composant isolé. Pour isoler les composants, un plan factoriel ou des ablations supplémentaires seraient nécessaires.
+- **À ne pas suggérer :** résultats positifs, causalité démontrée ou réduction garantie du temps de traitement.
+- **Texte alternatif :** description des quatre configurations, des variables maintenues constantes et des métriques évaluées.
+
+#### Figure 5 — Gouvernance du cycle de vie
+
+- **Question servie :** qui peut faire évoluer une connaissance et avec quel contrôle ?
+- **Structure :** états proposés (proposée → en revue → validée → contestée / dépréciée / révoquée) et rôles (contributeur, expert métier, responsable de la connaissance, auditeur).
+- **Précaution :** les états sont une proposition de conception à adapter au niveau de risque ; ne pas laisser entendre qu'un workflow unique convient à toute organisation.
+- **Texte alternatif :** états et rôles décrits en séquence, avec les droits de proposition, validation, contestation et retrait.
+
+### Fiche canonique du cas fil rouge à produire avant rédaction
+
+Ne pas improviser les faits au fil des sections. Préparer une fiche stable contenant :
+
+- système concerné et périmètre du service ;
+- symptômes observés, horodatage et niveau de fiabilité de chaque observation ;
+- impact métier connu et impact encore inconnu ;
+- version de la procédure applicable à la date du cas ;
+- contraintes de sécurité et seuils d'escalade fournis explicitement par la procédure fictive ;
+- précédent éventuellement pertinent, avec sa portée et ses différences ;
+- informations manquantes et actions de vérification possibles ;
+- décision attendue ou éventail de décisions acceptables, établi par un panel d'experts fictif clairement présenté comme dispositif pédagogique.
+
+Le cas doit rester synthétique et pédagogique. Aucun seuil numérique arbitraire ne doit être présenté comme une règle opérationnelle réelle. Si plusieurs décisions sont raisonnables selon les informations disponibles, le corrigé doit accepter cette incertitude et évaluer la qualité du raisonnement.
+
+### Contrôles supplémentaires du protocole
+
+Avant de présenter le protocole comme une étude réalisable :
+
+- séparer les cas de conception, validation et test ; conserver un jeu de test verrouillé ;
+- éviter qu'un même incident ou des variantes quasi identiques apparaissent dans plusieurs partitions ;
+- faire établir la référence attendue indépendamment des systèmes évalués ; conserver les désaccords experts et les cas indéterminés ;
+- définir les coûts des faux positifs et faux négatifs avant l'observation des résultats ;
+- publier les résultats par gravité et sous-groupes pertinents, pas seulement une moyenne ;
+- mesurer les abstentions, demandes d'information et escalades vers un humain ;
+- analyser les overrides qualitativement : correction pertinente, désaccord légitime, contournement, erreur ou manque de confiance ;
+- versionner le corpus, les procédures, les connaissances, les prompts et le système évalué ;
+- prévoir un contrôle de dérive et une règle d'arrêt si la performance se dégrade.
+
+### Décisions éditoriales issues de l'audit
+
+- [x] Ne pas présenter les cinq catégories comme une échelle.
+- [x] Ne pas utiliser une matrice 2×2 pour tacite/explicite et déclaratif/non déclaratif.
+- [x] Regrouper les neuf unités en six mouvements narratifs.
+- [x] Séparer le cas pédagogique du protocole expérimental.
+- [x] Expliciter la portée limitée des comparaisons cumulatives.
+- [ ] Écrire et faire relire la fiche canonique du cas.
+- [ ] Vérifier les localisateurs exacts des claims dans les sources primaires.
+- [ ] Réaliser les diagrammes et leurs alternatives textuelles après validation du plan.
+- [ ] Faire valider le blueprint avant toute rédaction d'article.
