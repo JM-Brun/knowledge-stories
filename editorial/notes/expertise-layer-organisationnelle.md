@@ -293,3 +293,48 @@ La couche n'est jamais considérée comme terminée : elle nécessite un process
 **Le sujet peut désormais passer de la veille exploratoire à une véritable préparation d'article**, car le cadre et les exemples de l'autrice sont disponibles dans sa version auteur. Il ne faut toutefois pas rédiger un billet qui se contente de reformuler les cinq niveaux. L'angle distinctif de Knowledge Stories devrait être : comment représenter, évaluer et gouverner une expertise organisationnelle sans confondre documents, procédures, contexte et jugement — et sans transformer les décisions passées en vérités intemporelles.
 
 Avant rédaction finale, vérifier les chiffres et les deux études de cas à leurs sources citées, examiner les travaux scientifiques sur les connaissances tacites et l'apprentissage organisationnel, puis concevoir un exemple fil rouge ou une petite évaluation reproductible.
+
+
+### 15.10 Vérification des études de cas et correction des chiffres
+
+Les liens de l'article auteur ont été suivis vers les sources citées. Ils apportent des précisions et révèlent une divergence à ne pas masquer.
+
+**Rockwell Automation — Microsoft Source, 24 septembre 2026.**
+
+La source Microsoft confirme l'existence d'un assistant de maintenance IA déployé depuis octobre 2025 dans l'usine de Singapour, nourri par les connaissances de techniciens expérimentés, les données des logiciels de fabrication et les manuels des machines. Les savoir-faire sont structurés notamment par symptôme, cause et réaction.
+
+En revanche, la page Microsoft consultée ne confirme pas la baisse du temps moyen de réparation de 18 à 12 minutes rapportée dans la version auteur. Elle rapporte d'autres indicateurs :
+- baisse de 33 % des temps d'arrêt machine, selon le directeur du site ;
+- baisse d'environ 25 % des coûts de service et de pièces, selon le suivi interne de Rockwell ;
+- réduction estimée du temps d'intégration des nouveaux techniciens de neuf à trois mois.
+
+Ces chiffres ne sont pas interchangeables : downtime, coût de maintenance, temps de réparation et temps de montée en compétence sont des variables distinctes. La source Microsoft attribue également les gains de l'usine à plusieurs capacités IA, dont un système de contrôle qualité multi-agents et de la maintenance prédictive ; il serait donc incorrect d'attribuer tous les gains au seul assistant de maintenance ou à la seule formalisation de l'expertise.
+
+**Décision éditoriale :** ne pas reprendre « 18 à 12 minutes » sans retrouver une source distincte qui le documente. Si l'exemple est conservé, citer les indicateurs Microsoft avec leur attribution et leurs réserves.
+
+Source : Lim Ai Leen, Microsoft Source, 24 septembre 2026, https://news.microsoft.com/source/features/digital-transformation/rockwell-automation-pairs-ai-with-decades-of-shop-floor-know-how-so-workers-can-solve-glitches-faster/
+
+**Morgan Stanley — VentureBeat, 30 juin 2026.**
+
+La source VentureBeat confirme le cas FIXR de rapprochement P&L : le traitement d'un portefeuille, qui pouvait prendre jusqu'à six heures, est ramené à deux ou trois heures selon Todd Johnson, Managing Director chez Morgan Stanley. L'article rapporte environ 100 contrôleurs concernés et une économie agrégée d'environ 1 500 heures par semaine.
+
+Le mécanisme décrit est pertinent pour le dossier : agents spécialisés, apprentissage à partir du comportement des contrôleurs, règles durables extraites de motifs répétés, approbation/correction humaine et maintien de la responsabilité humaine. VentureBeat précise aussi que Morgan Stanley a cartographié les processus avant d'introduire les agents et a limité le recours au jugement du modèle lorsque des règles déterministes étaient possibles.
+
+**Réserve :** il s'agit d'un témoignage d'entreprise rapporté par la presse, non d'une évaluation indépendante publiée avec protocole et données brutes. Présenter les résultats comme des chiffres déclarés par Morgan Stanley, pas comme une preuve expérimentale généralisable.
+
+Source : Taryn Plumb, VentureBeat, 30 juin 2026, https://venturebeat.com/orchestration/morgan-stanley-cut-its-riskiest-reconciliation-job-in-half-by-making-its-agents-less-autonomous/
+
+**Microsoft Work Trend Index 2024.**
+
+La source officielle confirme exactement que 78 % des utilisateurs d'IA interrogés apportent leurs propres outils d'IA au travail. Le dénominateur est donc les utilisateurs d'IA, pas l'ensemble des salariés. Le rapport repose notamment sur une enquête de 31 000 personnes dans 31 pays, complétée par des signaux LinkedIn et Microsoft 365. Il s'agit d'un résultat d'enquête de 2024 ; ne pas le présenter comme une mesure actuelle de 2026.
+
+Source : Microsoft, 8 mai 2024, https://blogs.microsoft.com/blog/2024/05/08/microsoft-and-linkedin-release-the-2024-work-trend-index-on-the-state-of-ai-at-work/
+
+### 15.11 Bilan documentaire révisé
+
+- **Source conceptuelle :** version auteur Medium lue intégralement ; source primaire attribuable à l'autrice.
+- **Version TDS fournie :** toujours non accessible directement par l'outil automatisé ; la correspondance avec la version Medium est forte, mais d'éventuelles différences éditoriales ne sont pas vérifiées.
+- **Taxonomie :** désormais confirmée à partir de la version auteur ; remplacer partout la reconstruction initiale par Informed, Structured, Procedural, Contextual, Judgement.
+- **Cas Rockwell :** exemple vérifié dans une source Microsoft liée par l'autrice ; divergence sur l'indicateur 18 → 12 minutes, à exclure tant qu'une autre preuve n'est pas retrouvée.
+- **Cas Morgan Stanley :** exemple et chiffres principaux confirmés dans la source VentureBeat citée ; témoignage journalistique, pas évaluation indépendante.
+- **Données de contexte :** le chiffre Microsoft 78 % est confirmé avec son dénominateur exact ; le chiffre Ocean Tomo et les données AI Radar restent à vérifier plus avant.
