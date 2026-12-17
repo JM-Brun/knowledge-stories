@@ -24,6 +24,7 @@ Knowledge Stories peut s'appuyer, selon le sujet, sur :
 |---|---|
 | [Society Lab](https://github.com/JM-Brun/society-lab) | Recherche documentaire, politiques publiques, économie, société, preuves et controverses |
 | [LLM Lab](https://github.com/JM-Brun/llm-lab) | Mathématiques, informatique, IA, implémentations et expériences |
+| [J-DriftX](https://github.com/JM-Brun/J-DriftX) | Recherche scientifique sur la modélisation de la dispersion atmosphérique |
 | Wiki Knowledge | Concepts, sources, relations et synthèses transversales (dépôt privé) |
 | Career Knowledge (dépôt privé) | Uniquement des connaissances techniques génériques explicitement sélectionnées et validées ; aucune donnée de profil, candidature, recherche d'emploi, évaluation personnelle ou correspondance privée n'est publiable. |
 
