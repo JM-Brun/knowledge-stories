@@ -69,16 +69,11 @@ Les audits sont des **preuves de revue datées**, pas des spécifications vivant
 
 [archive/](archive/) contient des versions remplacées ou des éléments de production retirés du flux courant. L'archive conserve la provenance ; elle n'est pas un espace de travail actif. Le dossier du jour 1 sur les capteurs est historique et ne doit pas être réintroduit comme version courante du jour 1.
 
-## Suivi du travail restant
+## Rationalisation documentaire — état au 3 décembre 2026
 
-Le suivi opérationnel est centralisé dans [l'issue #335 — Rationaliser le corpus éditorial sans créer de backlog parallèle](https://github.com/JM-Brun/knowledge-stories/issues/335). Les autres actions déjà attribuées restent dans leurs issues propriétaires (notamment #121, #145, #154–#157, #222, #228, #246, #271 et #286). Cet index n'est pas une seconde checklist : il décrit les catégories documentaires et leurs règles de traitement.
+La rationalisation transversale du corpus a été clôturée dans [l'issue #335](https://github.com/JM-Brun/knowledge-stories/issues/335) le 3 décembre 2026. Ses sept volets ont été traités : frontières des référentiels, réconciliation des audits, classement des artefacts, rapprochement des réservoirs d'idées, vérification des références et contrôle du périmètre de pilotage GitHub. Aucun déplacement ou archivage supplémentaire n'a été jugé justifié à cette date.
 
-L'issue #335 couvre les travaux transversaux encore nécessaires :
-- réconciliation des référentiels et de leurs frontières ;
-- comparaison des audits J01–J05 avec les pages et issues actuelles ;
-- qualification des audits comme preuves encore utiles, traces historiques ou documents supersédés ;
-- rapprochement des réservoirs d'idées et des dossiers de production ;
-- vérification des références avant tout déplacement ou renommage.
+Cette issue est une **trace de clôture**, pas un suivi opérationnel à reprendre. Les actions éditoriales encore ouvertes restent dans leurs issues propriétaires ; vérifier leur état directement sur GitHub avant toute reprise. Ne pas rouvrir une rationalisation globale sans anomalie concrète.
 
 Aucun document ne doit être déplacé ou supprimé sur le seul critère de son ancienneté. Les audits conservent leur valeur de preuve ; les décisions non transférables et leur provenance doivent rester accessibles.
 
