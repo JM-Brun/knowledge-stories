@@ -45,6 +45,7 @@ Commandes disponibles :
 npm run dev       # serveur local
 npm run build     # build de production
 npm run preview   # prévisualisation du build
+npm run test      # tests automatisés Node.js
 npm run check     # vérification Astro et TypeScript
 ```
 
