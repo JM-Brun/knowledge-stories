@@ -153,11 +153,13 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 
 
 
-## 12. État documentaire et conditions de rédaction
+## 12. État documentaire et conditions de validation
 
 - **Intégration canonique :** le concept `cluster-analysis-and-k-means` et ses quatre fiches sources sont présents dans Wiki Knowledge `main` depuis la PR #624 ; la portée de Lloyd (1982) a été rectifiée par [PR #630](https://github.com/JM-Brun/wiki-knowledge/pull/630).
-- **Traçabilité :** la matrice J22 est intégrée dans Wiki Knowledge par [PR #634](https://github.com/JM-Brun/wiki-knowledge/pull/634) ; elle constitue la référence de travail pour les claims effectivement retenus dans le futur article.
-- **Statut documentaire :** le concept et les quatre fiches sources restent `draft`. La correction de notation du concept et de la matrice a été intégrée par Wiki Knowledge [PR #661](https://github.com/JM-Brun/wiki-knowledge/pull/661), fusionnée le 14 décembre ; cette correction ne vaut pas validation globale du concept ni des sources.
-- **Rédaction :** premier brouillon autonome dans Knowledge Stories [PR #612](https://github.com/JM-Brun/knowledge-stories/pull/612), maintenu `draft: true`. Le manifeste reste `outline` tant que la revue claim par claim, les liens, l'accessibilité approfondie et la revue visuelle ne sont pas validés.
+- **Traçabilité :** la matrice J22 est intégrée dans Wiki Knowledge par [PR #634](https://github.com/JM-Brun/wiki-knowledge/pull/634). Elle reste la référence pour la revue claim par claim, qui demeure à terminer.
+- **Statut documentaire :** le concept et les quatre fiches sources restent `draft`. La correction de notation du concept et de la matrice a été intégrée par Wiki Knowledge PR #661.
+- **Rédaction et correction Quarto :** l'article est présent dans `calendar/days/jour-22.qmd` depuis la PR #612 et conserve `draft: true`. La correction des sept paires de délimiteurs inline est intégrée par [PR #645](https://github.com/JM-Brun/knowledge-stories/pull/645), fusionnée le 16 décembre 2026 ; le fichier courant utilise `$...$`.
+- **Aperçu technique :** un aperçu isolé a été généré le 14 décembre : 7 blocs mathématiques display et 8 expressions inline. Le correctif #645 doit être suivi d'un nouveau contrôle de rendu pour vérifier les sept expressions corrigées ; le comptage antérieur ne constitue pas cette vérification.
+- **Contrôle restant :** revue claim par claim contre la matrice #634, nouveau rendu après #645, inspection visuelle desktop/mobile, accessibilité approfondie, durée réelle et validation humaine finale dans #651.
 
-Les localisateurs détaillés restent dans la note canonique Wiki Knowledge : ne pas recopier ici une seconde matrice qui deviendrait divergente.
+Les localisateurs détaillés restent dans la note canonique Wiki Knowledge ; ne pas recopier une seconde matrice ici.

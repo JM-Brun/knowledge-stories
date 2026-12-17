@@ -215,9 +215,10 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 ## 12. État documentaire et conditions de validation
 
 - **Intégration canonique :** le concept `experimental-design-and-effect-attribution` et les cinq fiches sources sont intégrés dans Wiki Knowledge `main` depuis la PR #611 ; leur statut est `reviewed`.
-- **Traçabilité :** la matrice J20 est proposée dans [Wiki Knowledge PR #638](https://github.com/JM-Brun/wiki-knowledge/pull/638), encore en brouillon. Elle ne doit pas être présentée comme canonique avant sa fusion et sa validation.
-- **Article :** un premier brouillon autonome existe dans `calendar/days/jour-20.qmd`, avec `draft: true`. Le manifeste reste `outline` ; aucune publication ni validation éditoriale n'est autorisée.
-- **Contrôle technique :** les jobs privés récents observés sur les commits Wiki #634/#635 ont échoué avant allocation d'un runner (`runner_id=0`, aucune étape exécutée). Ce constat concerne ces exécutions et ne remet pas en cause rétroactivement la fusion documentaire #611.
-- **Travail restant :** fusionner et vérifier la matrice de traçabilité ; corriger les formulations qui dépassent la portée des sources ; inspecter le rendu réellement publié sur desktop et mobile ; contrôler l'accessibilité et mesurer la durée ; obtenir une validation humaine explicite.
+- **Traçabilité :** la matrice J20 est intégrée dans Wiki Knowledge `main` par [PR #638](https://github.com/JM-Brun/wiki-knowledge/pull/638), fusionnée le 15 décembre 2026 (merge commit `7ab02991eb9e8c675010e7a02aaadd09e350d32`). Son frontmatter reste `status: draft` : la fusion garantit sa présence et sa traçabilité, pas sa promotion documentaire.
+- **Article et aperçu :** l'article autonome existe dans `calendar/days/jour-20.qmd`, conserve `draft: true`, et le manifeste reste `outline`. La PR #600 a produit un aperçu isolé dont le HTML a été inspecté : 2 034 mots, 5 blocs display, 14 expressions inline, tableau structuré, ancres internes résolues et structure de page présente.
+- **Contrôle mathématique :** le plan factoriel 2×2 et son interaction ont été recalculés indépendamment ; les signes et valeurs sont cohérents. Les limites des conclusions sont consignées dans l'issue #174.
+- **Limites non levées :** pas de capture visuelle concluante desktop/mobile, pas de contrôle clavier/lecteur d'écran/contraste, pas de mesure chronométrée sur lecture humaine et pas de validation humaine finale.
+- **Contrôle technique :** les échecs de jobs privés observés sur Wiki #634/#635 étaient antérieurs à l'intégration de la matrice #638 et n'ont pas exécuté les étapes. Ne pas les présenter comme validation de #638 ni comme échec de son contenu.
 
-Les localisateurs détaillés doivent rester dans Wiki Knowledge. Le squelette ne doit pas dupliquer la matrice ni devenir une seconde source de vérité.
+Les localisateurs détaillés restent dans Wiki Knowledge ; ce squelette ne duplique pas la matrice. L'article demeure non publiable jusqu'à la campagne finale #651.
