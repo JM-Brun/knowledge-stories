@@ -147,28 +147,28 @@ Créer une page d'atelier hors article avec un petit tableau de bins : effectif,
 
 ## 12. Sources et traçabilité
 
-**État documentaire après fusion de Wiki Knowledge #611 :** Brier (1950), Gneiting & Raftery (2007) et la documentation scikit-learn 1.8.0 disposent désormais de fiches sources canoniques, intégrées au registre et reliées à `classification-metrics-and-probability-calibration`. Les fiches précisent leurs limites : pour Brier, les métadonnées bibliographiques ont été vérifiées mais le texte intégral n'a pas été archivé ni revu section par section ; pour Gneiting & Raftery, une copie auteur a été consultée ; la documentation scikit-learn est versionnée en 1.8.0. Guo et al. (2017) reste la source primaire liée pour la calibration des réseaux neuronaux. La fusion des fiches est effective, mais les jobs privés ayant échoué avant le démarrage du runner, la parité complète du registre et `wk-validate` ne sont pas confirmés.
+**État documentaire vérifié le 17 décembre 2026 :** les fiches canoniques Brier (1950), Gneiting & Raftery (2007), Guo et al. (2017) et scikit-learn 1.8.0 — Probability calibration sont présentes dans Wiki Knowledge main et reliées au concept de calibration. Les limites de portée sont explicites :
 
-**Source primaire déjà liée dans Wiki Knowledge :** Guo, C., Pleiss, G., Sun, Y. & Weinberger, K. Q. (2017), *On Calibration of Modern Neural Networks*, ICML 2017, https://proceedings.mlr.press/v70/guo17a.html. À mobiliser pour les méthodes de calibration et l'analyse des réseaux neuronaux ; ne pas lui attribuer toutes les affirmations générales sur les scores probabilistes.
+- **Brier (1950)** : métadonnées bibliographiques vérifiées ; le texte intégral n'a pas été archivé ni revu section par section. La fiche ne suffit pas à soutenir une décomposition moderne du score.
+- **Gneiting & Raftery (2007)** : copie auteur consultée ; fondement des scores propres et des scores quadratique/Brier et logarithmique. La note locale ne fournit pas encore de localisateurs précis par équation ou page pour chaque claim de l'article.
+- **scikit-learn 1.8.0 — Probability calibration** : documentation versionnée ; diagrammes de fiabilité, sigmoid/isotone, calibration croisée et limites d'interprétation du Brier score et du log-loss. La fiche ne documente pas une formule universelle de l'ECE.
+- **Guo et al. (2017)** : source primaire pour la calibration post-hoc des réseaux neuronaux modernes ; ne pas lui attribuer les fondements généraux des scores propres ni toutes les affirmations sur la calibration par sous-groupes.
 
-**Références à vérifier et localiser avant rédaction :**
-- Brier (1950), *Verification of Forecasts Expressed in Terms of Probability*, pour le score de Brier ;
-- Gneiting & Raftery (2007), *Strictly Proper Scoring Rules, Prediction, and Estimation*, pour les propriétés des scores probabilistes ;
-- documentation scikit-learn, *Probability calibration*, pour les diagrammes de fiabilité, Platt scaling et régression isotone.
-
-Pour chaque source, relever l'édition/version, le passage précis et les affirmations soutenues. Les références à rechercher ne doivent pas être présentées comme déjà ingérées ou validées.
+**Résidu claim-level :** la revue statique du 17 décembre confirme les calculs et les distinctions conceptuelles. Il reste à relier explicitement, dans Wiki Knowledge, (1) l'intervalle de Wilson de l'exemple 79/100 à une référence méthodologique et à ses hypothèses, (2) la décomposition fiabilité–résolution–incertitude du Brier score à un localisateur précis, et (3) les limites de l'ECE à une source qui traite de sa dépendance au binning. Ne pas traiter la bibliographie générale comme une matrice de preuves complète. La parité du registre privé et l'exécution de wk-validate ne sont pas confirmées.
 
 ## 13. Critères de passage à l'article
 
-- [ ] La définition mathématique de la calibration est exacte et interprétée sans promesse individuelle.
-- [ ] Le diagramme de fiabilité, ses axes et la diagonale sont explicités.
-- [ ] L'exemple numérique est vérifié et sa taille d'échantillon est visible.
-- [ ] Les limites dues au binning et à l'incertitude d'échantillonnage sont montrées.
-- [ ] Calibration, discrimination et décision sont distinguées.
-- [ ] Brier score, log-loss et ECE ne sont pas présentés comme des mesures pures et interchangeables de calibration.
-- [ ] La calibration par sous-groupes est expliquée sans multiplier les analyses opportunistes.
-- [ ] Les méthodes de recalibration respectent une séparation sans fuite.
-- [ ] Les frontières avec J17, J19 et J24 sont nettes.
-- [ ] Les sources sont vérifiées et localisées dans Wiki Knowledge.
-- [ ] Les exercices sont dans un atelier séparé.
-- [ ] L'article est autonome, accessible et tient en 10–15 minutes environ.
+- [x] La définition mathématique de la calibration est exacte et interprétée sans promesse individuelle.
+- [x] Le diagramme de fiabilité, ses axes et la diagonale sont explicités.
+- [x] L'exemple numérique 79/100 est vérifié indépendamment ; la taille d'échantillon et l'hypothèse binomiale sont visibles.
+- [x] Les limites dues au binning et à l'incertitude d'échantillonnage sont montrées.
+- [x] Calibration, discrimination et décision sont distinguées.
+- [x] Brier score et log-loss sont présentés comme des scores probabilistes globaux, non comme des diagnostics purs de calibration ; les limites de l'ECE sont explicitées.
+- [x] La calibration par sous-groupes est illustrée sans présenter les fréquences comme certaines ni encourager les découpages opportunistes.
+- [x] Les méthodes de recalibration respectent une séparation sans fuite.
+- [x] Les frontières avec J17, J19 et J24 sont explicitées dans le contrat éditorial et le contenu.
+- [ ] Les claims sont reliés à des localisateurs précis dans Wiki Knowledge : intervalle de Wilson, décomposition du Brier score et limites de l'ECE.
+- [x] Les références pertinentes sont intégrées dans Wiki Knowledge ; leurs limites d'accès et de portée sont documentées.
+- [x] Les exercices sont réservés à un atelier séparé.
+- [x] Un article autonome existe dans calendar/days/jour-18.qmd.
+- [ ] La durée réelle, le rendu desktop/mobile, l'accessibilité et la relecture humaine sont vérifiés dans la campagne finale #651.
