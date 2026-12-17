@@ -117,7 +117,7 @@ La standardisation répond à une question plus précise que le taux brut : *que
 
 ## Pourquoi la comparaison n'est pas encore causale {#causalite}
 
-Le niveau de risque peut influencer à la fois le traitement reçu et la probabilité de guérison. On peut représenter cette structure par trois relations :
+Le tableau précédent établit des associations entre traitement, niveau de risque et guérison ; il ne permet pas, à lui seul, de déduire des relations causales. Pour discuter ce qui serait nécessaire à une interprétation causale, **supposons** que le mécanisme de génération des données puisse être représenté par le modèle causal proposé ci-dessous : le niveau de risque $Z$ influence à la fois le traitement reçu $X$ et la guérison $Y$, tandis que le traitement peut lui-même influencer la guérison.
 
 $$
 Z\rightarrow X,\qquad Z\rightarrow Y,\qquad X\rightarrow Y,
