@@ -142,7 +142,7 @@ Un arbre rend ses décisions visibles sous forme de règles successives. Cette l
 
 Une variable peut être choisie parce qu'elle est associée à la cible dans l'échantillon, parce qu'elle sert de substitut à une autre variable ou parce qu'elle sépare efficacement les classes dans cette population. Le seuil appris ne démontre pas qu'intervenir sur cette variable modifierait le résultat.
 
-La structure dépend également des données, des variables disponibles, des paramètres de croissance et des choix de critère. Des échantillons légèrement différents peuvent parfois produire des arbres différents. Une règle facile à lire n'est donc pas nécessairement stable, causale ou généralisable.
+La structure dépend également des données, des variables disponibles, des paramètres de croissance et des choix de critère. Des échantillons légèrement différents peuvent parfois produire des arbres différents. Une règle facile à lire n'est donc pas nécessairement stable, causale ou généralisable. Pour approfondir la différence entre association, ajustement et interprétation causale, voir le [jour 6 consacré au paradoxe de Simpson et à l'interprétation causale](jour-06.html).
 
 ## À retenir
 
