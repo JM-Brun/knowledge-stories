@@ -56,7 +56,7 @@ npm run check     # vérification Astro et TypeScript
 - `src/layouts/` : gabarits de pages.
 - `src/pages/` : routes du site.
 - `src/styles/` : système visuel éditorial.
-- `editorial/` : charte, workflow, contrôles et modèle d'article.
+- `editorial/` : référentiels, modèles, dossiers de production et preuves de revue ; voir [l'index éditorial](editorial/README.md) pour identifier le document propriétaire adapté à chaque tâche.
 - `docs/` : architecture, intégration inter-projets et déploiement.
 
 ## Atelier de relecture (discret)
@@ -77,7 +77,7 @@ La conception du programme, les identifiants de concepts et les métadonnées é
 
 ## État du projet
 
-Le dépôt commence par ses fondations éditoriales et techniques. Les premiers articles pilotes seront ajoutés après constitution de dossiers documentaires vérifiés ; aucune synthèse issue d'un autre dépôt ne doit être recopiée sans réexamen des sources et des droits.
+Le projet dispose de fondations éditoriales et techniques, de contenus publiés et de dossiers de production en cours. Les documents de référence, les propositions non adoptées et les preuves de revue sont distingués dans [l'index éditorial](editorial/README.md). Les tâches à réaliser sont suivies dans leurs issues propriétaires, pas dans des listes parallèles du README.
 
 ## Déploiement
 
@@ -85,4 +85,4 @@ Le workflow GitHub Actions construit et déploie le site sur GitHub Pages à cha
 
 ## Contribuer
 
-Lire le [workflow de préparation d'une histoire](editorial/knowledge-story-preparation.md), le [modèle de StoryBlueprint](editorial/story-blueprint-template.md), [CONTRIBUTING.md](CONTRIBUTING.md), [la charte éditoriale](editorial/editorial-charter.md), le [standard d'accessibilité, de rigueur et de profondeur](editorial/accessibility-rigor-depth.md), [le workflow de publication](editorial/publication-workflow.md), [la feuille de route des séries et du calendrier](editorial/roadmap-series-and-minkowski-connection-2026-11-25.md), l'[audit des idées fausses et de leur couverture dans la série du paradoxe des jumeaux](editorial/twin-paradox-misconceptions-audit-2026-11-25.md) et le [contrat d'intégration inter-projets](docs/ecosystem-integration.md). Les premières pistes sont recensées dans [le backlog éditorial](editorial/pitch-backlog.md).
+Pour toute contribution éditoriale, commencer par [l'index éditorial](editorial/README.md), qui oriente vers le référentiel, le template, le dossier de production ou l'audit pertinent selon la tâche. Lire ensuite uniquement les documents propriétaires nécessaires. Les tâches planifiées et leur état sont suivis dans les [issues GitHub](https://github.com/JM-Brun/knowledge-stories/issues) ; les audits et réservoirs d'idées ne constituent pas des backlogs.
