@@ -156,6 +156,13 @@ Créer une page d'atelier hors article avec un petit tableau de bins : effectif,
 
 **Résidu claim-level :** la revue statique du 17 décembre confirme les calculs et les distinctions conceptuelles. Il reste à relier explicitement, dans Wiki Knowledge, (1) l'intervalle de Wilson de l'exemple 79/100 à une référence méthodologique et à ses hypothèses, (2) la décomposition fiabilité–résolution–incertitude du Brier score à un localisateur précis, et (3) les limites de l'ECE à une source qui traite de sa dépendance au binning. Ne pas traiter la bibliographie générale comme une matrice de preuves complète. La parité du registre privé et l'exécution de wk-validate ne sont pas confirmées.
 
+**Pistes de preuves identifiées, ingestion canonique encore nécessaire :**
+- Intervalle de Wilson : NIST/SEMATECH e-Handbook, §7.2.4.1, présente la méthode comme inversion d'un test et donne les bornes du score interval. C'est un localisateur opérationnel direct pour l'intervalle de l'exemple ; la fiche source doit préciser l'hypothèse binomiale indépendante et l'usage de l'intervalle pour une proportion.
+- Décomposition du Brier score : Murphy (1973), *A New Vector Partition of the Probability Score*, pp. 595–600, source primaire historique ; le localisateur secondaire vérifié est le manuel du Japan Meteorological Agency, annexe A.3.3, p. A-7, équations (A.3.4a)–(A.3.4d), qui expose fiabilité, résolution et incertitude. La décomposition doit être présentée comme dépendante du regroupement des prévisions en classes.
+- Limites de l'ECE : Roelofs, Cain, Shlens & Mozer (2022), *Mitigating Bias in Calibration Error Estimation*, PMLR 151, pp. 4036–4054, résumé éditeur et étude des biais des estimateurs fondés sur le binning, notamment largeur égale versus masse égale. La source justifie de préciser la stratégie de binning et de ne pas traiter l'ECE empirique comme une mesure indépendante de sa construction.
+
+Ces trois références restent à intégrer et à relier aux claims dans Wiki Knowledge ; leur présence ici ne les transforme pas en sources canoniques du wiki.
+
 ## 13. Critères de passage à l'article
 
 - [x] La définition mathématique de la calibration est exacte et interprétée sans promesse individuelle.
