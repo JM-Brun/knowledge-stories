@@ -121,8 +121,8 @@ Un modèle plus flexible peut réduire le biais tout en augmentant la variance. 
 
 ## Références
 
-- Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning*, 2e édition, chap. 7, §§7.2–7.3, notamment la décomposition de l'erreur quadratique et l'exemple du compromis biais–variance. [Site officiel du livre](https://hastie.su.domains/ElemStatLearn/).
-- Pedro Domingos (2000), [“A Unified Bias-Variance Decomposition for Zero-One and Squared Loss”](https://homes.cs.washington.edu/~pedrod/papers/aaai00.pdf), AAAI, p. 564–569. Cette extension montre pourquoi la définition des composantes dépend de la fonction de perte.
+- Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning*, 2e édition, chap. 7, §7.3, p. 223 (pagination imprimée), pour la décomposition biais–variance sous perte quadratique. [Site officiel du livre](https://hastie.su.domains/ElemStatLearn/).
+- Pedro Domingos (2000), [“A Unified Bias-Variance Decomposition for Zero-One and Squared Loss”](https://homes.cs.washington.edu/~pedrod/papers/aaai00.pdf), AAAI, pp. 564–569, théorème 1 et équation (2) pour la décomposition quadratique ; le traitement de la perte zéro-un montre que les composantes dépendent de la fonction de perte.
 - Leo Breiman (2001), [“Random Forests”](https://doi.org/10.1023/A:1010933404324), *Machine Learning*, 45, p. 5–32. Référence complémentaire sur la généralisation des forêts et le rôle de la force des arbres et de leur corrélation ; elle n'est pas la source de la décomposition quadratique présentée ici.
 
 <nav class="day-nav" aria-label="Navigation du calendrier">
