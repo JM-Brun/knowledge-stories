@@ -138,7 +138,17 @@ $$
 
 Le quantile 80 % n'a donc pas été choisi parce qu'il serait intrinsèquement meilleur que la moyenne ou la médiane. Il découle ici d'une hypothèse de coûts : manquer une unité de capacité est quatre fois plus coûteux qu'en mobiliser une inutilement.
 
-Sur notre série, comparons deux décisions extrêmes. Une capacité de 0 laisse manquer 20 unités au total sur les deux journées chargées : le coût est $4\times20=80$. Une capacité de 10 laisse 10 unités inutilisées pendant chacune des trois journées calmes : le coût est $1\times30=30$. La capacité 10 minimise donc ce coût empirique dans cet exemple. Si les coûts relatifs changent, le quantile pertinent change aussi.
+Sur notre série, le coût empirique total, pour une capacité $a$, vaut :
+
+$
+C(a)=\begin{cases}
+80-20a, & a<0,\\
+80-5a, & 0\leq a\leq 10,\\
+5a-20, & a>10.
+\end{cases}
+$
+
+Il décroît jusqu'à $a=10$, puis croît au-delà. Son minimum global est donc bien atteint en $a=10$, avec un coût de $30$. La comparaison des seules capacités 0 et 10 ne suffirait pas à établir ce résultat ; c'est la forme de $C(a)$ — cohérente avec la caractérisation par le quantile empirique donnée plus haut — qui le démontre. Si les coûts relatifs changent, le quantile pertinent change aussi.
 
 Cette relation est un cas de décision sous perte asymétrique. Elle donne un sens métier au paramètre $\tau$ : ce n'est pas un réglage décoratif du modèle, mais une traduction des conséquences relatives des deux types d'erreur.
 
