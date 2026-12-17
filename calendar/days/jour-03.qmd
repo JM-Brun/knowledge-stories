@@ -107,7 +107,7 @@ Les quatre jeux partagent, à l'arrondi près, les mêmes statistiques descripti
 
 Et pourtant, leurs nuages de points ne racontent pas la même histoire.
 
-Les valeurs de variance et de corrélation varient légèrement entre les quatre jeux : les intervalles ci-dessus rendent visibles les arrondis plutôt que de suggérer une égalité exacte. Les coordonnées publiées sont elles-mêmes arrondies à deux décimales ; recalculés sur ces valeurs, les coefficients OLS diffèrent très légèrement (pentes d'environ 0,4997 à 0,5001 et ordonnées à l'origine d'environ 3,0001 à 3,0025). À la précision habituelle d'affichage, les quatre équations s'écrivent donc $\\widehat y\\approx 3+0{,}5x$ : les droites sont presque confondues, pas rigoureusement identiques.
+Les valeurs de variance et de corrélation varient légèrement entre les quatre jeux : les intervalles ci-dessus rendent visibles les arrondis plutôt que de suggérer une égalité exacte. Les coordonnées publiées sont elles-mêmes arrondies à deux décimales ; recalculés sur ces valeurs, les coefficients OLS diffèrent très légèrement (pentes d'environ 0,4997 à 0,5001 et ordonnées à l'origine d'environ 3,0001 à 3,0025). À la précision habituelle d'affichage, les quatre équations s'écrivent donc $\widehat y\approx 3+0{,}5x$ : les droites sont presque confondues, pas rigoureusement identiques.
 
 <details class="story-pause">
 <summary>Avant de voir les figures : imaginez les quatre nuages</summary>
