@@ -55,6 +55,8 @@ L'arbre correcteur $h_1$ renvoie donc $-3$ à gauche et $+3$ à droite. Il ne pr
 
 On n'ajoute pas nécessairement toute cette correction. Avec un taux d'apprentissage $\eta=0.1$ et une amplitude $\rho_1=1$, la mise à jour est :
 
+Ici, $\rho_1=1$ correspond à la recherche linéaire optimale le long de l'arbre fixé. Pour les résidus $r=(-4,-2,2,4)$ et les corrections $h=(-3,-3,3,3)$, on obtient $\rho_1=\frac{\sum_i r_i h_i}{\sum_i h_i^2}=\frac{36}{36}=1$. Cette amplitude optimise la somme des carrés pour cette direction de correction ; elle n'est pas une constante universelle du Gradient Boosting.
+
 $$
 F_1(x)=F_0(x)+\eta\rho_1h_1(x)
 =
