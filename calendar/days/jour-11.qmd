@@ -74,7 +74,7 @@ On observe seulement 18 points d'entraînement, avec un bruit gaussien d'écart-
 
 On compare les moindres carrés sans pénalité à Ridge pour plusieurs valeurs de $\lambda$. Les colonnes de la base polynomiale sont standardisées dans un pipeline ajusté sur l'entraînement uniquement. Un jeu de validation indépendant sert à choisir la pénalité ; un jeu de test indépendant reste inutilisé jusqu'à l'évaluation finale.
 
-Le protocole fixe le générateur pseudo-aléatoire NumPy à la graine 42. Avec NumPy 2.3.5 et scikit-learn 1.8.0, la valeur retenue sur la grille testée est $\lambda=10^{-4}$.
+Le protocole fixe le générateur pseudo-aléatoire NumPy à la graine 42. Avec NumPy 2.3.5 et scikit-learn 1.8.0, la valeur retenue sur la grille testée est $\lambda=10^{-4}$. Le [script de reproduction](../scripts/jour-11-ridge-reproduction.py) expose la génération des trois échantillons, la grille candidate et la sélection sur validation ; il permet de retrouver le tableau avec les versions indiquées.
 
 | Modèle | Erreur entraînement | Erreur validation | Erreur test |
 |---|---:|---:|---:|
