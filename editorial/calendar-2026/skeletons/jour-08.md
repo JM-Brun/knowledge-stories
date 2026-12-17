@@ -23,10 +23,10 @@ Ce document est un **dossier de conception**, pas un article destiné à être p
 ## État
 
 - [x] Vérifier le concept canonique et son statut dans Wiki Knowledge : `maximum-likelihood-estimation`, statut `reviewed` dans le registre (frontmatter `active`, normalisé par le modèle).
-- [ ] Vérifier les références et localisateurs.
-- [ ] Reproduire indépendamment les calculs de vraisemblance et de test exact.
-- [ ] Rédiger puis mesurer la durée réelle.
-- [ ] Contrôler le build, le rendu responsive et l'accessibilité.
+- [x] Vérifier les références et localisateurs.
+- [x] Reproduire indépendamment les calculs de vraisemblance et de test exact.
+- [x] Rédiger l'article ; mesurer la durée réelle lors de la revue novice.
+- [ ] Contrôler le build, le rendu responsive et l'accessibilité (campagne technique/humaine finale).
 
 ---
 
@@ -44,7 +44,7 @@ Ce document est un **dossier de conception**, pas un article destiné à être p
 
 **Objectif observable :** le lecteur doit savoir écrire et maximiser une vraisemblance binomiale, interpréter un rapport de vraisemblance simple, et expliquer pourquoi un même taux observé ne fournit pas le même niveau d'évidence selon la taille de l'échantillon.
 
-**Durée cible :** 12–18 minutes.
+**Durée cible :** 12–15 minutes, alignée sur l'article rédigé.
 
 ## 2. Frontières avec les autres journées
 
