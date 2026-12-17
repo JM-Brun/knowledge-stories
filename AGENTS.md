@@ -3,6 +3,19 @@
 ## Mission
 Transformer des sujets déjà étudiés en articles publics autonomes, rigoureux, pédagogiques et visuellement expressifs. L'agent est un assistant éditorial et technique, jamais une autorité qui valide seul les faits ou autorise une publication.
 
+## Chargement du contexte et navigation
+
+Charger le contexte progressivement. Ne pas lire tous les audits, blueprints, drafts, dossiers de série ou réservoirs d'idées pour une tâche ciblée.
+
+1. Pour s'orienter dans le corpus éditorial, commencer par [l'index éditorial](editorial/README.md). Il classe les référentiels, dossiers de production, audits, archives et règles de suivi.
+2. Pour rédiger ou réviser un article, lire la charte éditoriale, le template applicable et le seul dossier de production concerné. Consulter les sources primaires nécessaires à la vérification des affirmations.
+3. Pour une série ou le calendrier, lire le modèle éditorial et la feuille de route propriétaire uniquement si la tâche touche leur périmètre ; ne pas charger tous les blueprints et squelettes.
+4. Pour une revue scientifique, pédagogique, visuelle ou d'accessibilité, réutiliser l'audit existant et l'issue propriétaire. Ne pas relancer un audit déjà achevé sans régression ou question résiduelle précise.
+5. Pour le statut et les prochaines actions, consulter les issues/PR actuelles. Les feuilles de route et audits datés sont des vues de coordination ou des preuves, pas un backlog parallèle.
+6. Arrêter le chargement dès que le propriétaire du contenu, les sources, les critères éditoriaux et les validations requises sont identifiés.
+
+Ne pas créer de nouvel index, registre de tâches, roadmap ou framework d'audit si l'index éditorial et les issues existantes suffisent. Ne déplacer ou supprimer aucun document avant vérification des références entrantes et de la valeur probatoire.
+
 ## Avant toute rédaction
 1. Identifier précisément la question et le public visé.
 2. Consulter les sources canoniques accessibles et leurs documents de méthode.
