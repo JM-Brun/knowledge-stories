@@ -73,7 +73,7 @@ Ses deux valeurs propres sont $6$ et $2/3$. Elles correspondent respectivement a
 
 $$
 v_1=\frac{1}{\sqrt{2}}(1,1),
-qquad
+\qquad
 v_2=\frac{1}{\sqrt{2}}(1,-1).
 $$
 
