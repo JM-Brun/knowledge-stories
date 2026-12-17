@@ -68,8 +68,8 @@ Ne pas committer de matériau privé ou sensible dans le dépôt public. Les not
 
 Deux contrôles sont exécutés sur les pull requests non brouillonnes :
 
-- **`ci.yml` — qualité du code** : Node.js 22, `npm install`, `npm test`, `npm run check` et `npm run build`.
-- **`pages.yml` — publication combinée** : vérifications Astro, build du site, installation de Quarto 1.11.9, rendu du calendrier, rendu isolé d'un aperçu éditorial du jour 5, puis contrôles de présence et de contenu des sorties combinées (site, calendrier et Atelier). L'aperçu du jour 5 est fourni comme artefact de PR ; il n'est pas publié.
+- **`ci.yml` — tests automatisés** : Node.js 22, `npm install` et `npm test`.
+- **`pages.yml` — vérification du site et publication combinée** : `npm install`, `npm run check`, `npm run build`, installation de Quarto 1.11.9, rendu du calendrier, rendus isolés des brouillons éditoriaux et contrôles de présence/contenu des sorties combinées (site, calendrier et Atelier). Les aperçus isolés sont fournis comme artefacts de PR ; ils ne sont pas publiés.
 
 Une PR prête à être validée doit satisfaire les deux contrôles. Le workflow `pages.yml` ne se limite donc pas à un déploiement : il porte aussi des validations de rendu Quarto et de cohérence de la publication combinée. Le déploiement Pages n'a lieu que sur `main`.
 
