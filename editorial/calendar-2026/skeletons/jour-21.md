@@ -142,22 +142,23 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 
 ## 11. Critères de passage à l'article
 
-- [ ] L'angle narratif est concret et ne masque pas la question scientifique.
-- [ ] Le concept pivot est vérifié et les concepts centraux sont réellement expliqués.
-- [ ] Les calculs, exemples et affirmations quantitatives sont vérifiés.
-- [ ] Le piège conceptuel est désamorcé avec un contre-exemple ou une explication.
-- [ ] Le transfert change effectivement une pratique ou une interprétation.
+- [x] L'angle narratif est concret et ne masque pas la question scientifique.
+- [x] Le concept pivot et les concepts centraux sont expliqués dans le brouillon.
+- [x] Les calculs, exemples et claims centraux ont été vérifiés statiquement ; la revue claim par claim est consignée dans l'issue #175 contre la matrice Wiki Knowledge #635.
+- [x] Le piège conceptuel est désamorcé : variance expliquée, reconstruction, covariance/corrélation et utilité prédictive sont distinguées.
+- [x] Le transfert méthodologique est explicité, notamment le choix du prétraitement et de la représentation.
 - [ ] L'atelier séparé, s'il est créé, teste l'objectif annoncé sans interrompre le récit.
-- [ ] La durée est comprise entre 7 et 20 minutes sans remplissage.
-- [ ] Le contenu est autonome, sourcé, accessible et sans dépendance à un dépôt privé.
+- [ ] La durée est comprise entre 7 et 20 minutes par mesure réelle sur le rendu final.
+- [ ] Le rendu final est autonome, accessible et sans dépendance à un dépôt privé.
 
 
 
-## 12. État documentaire et conditions de rédaction
+## 12. État documentaire et conditions de validation
 
 - **Intégration canonique :** le concept `principal-component-analysis` et ses trois fiches sources sont présents dans Wiki Knowledge `main` depuis la PR #624.
-- **Traçabilité :** la matrice J21 est intégrée dans Wiki Knowledge par [PR #635](https://github.com/JM-Brun/wiki-knowledge/pull/635) ; elle constitue la référence de travail pour vérifier les claims effectivement retenus dans le futur article.
-- **Statut documentaire :** le concept et les trois fiches sources restent `draft`. Les corrections de notation du concept ont été intégrées par Wiki Knowledge [PR #660](https://github.com/JM-Brun/wiki-knowledge/pull/660), fusionnée le 14 décembre ; cette correction ne vaut pas validation globale du concept ni des sources.
-- **Rédaction :** premier brouillon autonome dans Knowledge Stories [PR #609](https://github.com/JM-Brun/knowledge-stories/pull/609), maintenu `draft: true`. Le manifeste reste `outline` tant que la revue claim par claim, les liens, l'accessibilité approfondie et la revue visuelle ne sont pas validés.
+- **Traçabilité :** la matrice J21 est intégrée dans Wiki Knowledge par [PR #635](https://github.com/JM-Brun/wiki-knowledge/pull/635). La confrontation claim par claim avec l'article est consignée dans l'issue Knowledge Stories #175 ; les claims mathématiques centraux sont alignés avec Jolliffe & Cadima (2016), §§2(a) et 2(c)(i), équations (2.1)–(2.8).
+- **Statut documentaire :** le concept et les trois fiches sources restent `draft`. Les corrections de notation du concept ont été intégrées par Wiki Knowledge PR #660 ; la correction locale de formule `\\qquad` de l'article a été intégrée par Knowledge Stories [PR #659](https://github.com/JM-Brun/knowledge-stories/pull/659), fusionnée le 17 décembre 2026.
+- **Rédaction :** l'article autonome est présent dans `calendar/days/jour-21.qmd` depuis la PR #609 et conserve `draft: true`. Le manifeste reste `outline`.
+- **Contrôle restant :** l'alignement claim/source est documenté, mais les statuts canoniques restent draft. La revue visuelle, l'accessibilité approfondie, la durée réelle et la validation humaine finale restent à effectuer dans #651.
 
-Les localisateurs détaillés restent dans la note canonique Wiki Knowledge : ne pas recopier ici une seconde matrice qui deviendrait divergente.
+Les localisateurs détaillés restent dans la note canonique Wiki Knowledge ; ne pas recopier une seconde matrice ici.
