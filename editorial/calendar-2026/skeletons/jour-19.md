@@ -157,3 +157,13 @@ Les titres définitifs pourront varier pour servir la narration. Ne pas forcer d
 ## 12. Première rédaction
 
 Le brouillon canonique est proposé dans [PR #536](https://github.com/JM-Brun/knowledge-stories/pull/536). L'exemple construit contient 1 000 unités, 40 cas gagnés par A seul et 37 par B seul, soit +0,3 point d'accuracy pour A. Un bootstrap apparié de 20 000 réplications (graine 20261210, NumPy 2.3.5) donne un intervalle percentile à 95 % d'environ [−1,4 ; +2,0] points. L'intervalle inclut zéro ; l'exemple reste conditionnel aux modèles figés et n'est pas une expérience réelle. Le brouillon conserve `draft: true` et le manifeste `outline`.
+
+## 13. État documentaire et conditions de validation
+
+- **Article :** le brouillon autonome est présent dans `calendar/days/jour-19.qmd` sur `main`, conserve `draft: true`, et le manifeste du calendrier reste `outline`. La référence initiale #536 est historique ; l'état courant du fichier et l'issue #173 font foi.
+- **Sources canoniques :** Efron & Tibshirani (1993) et Nadeau & Bengio (2003) sont intégrés dans Wiki Knowledge `main` depuis la PR #611 et reliés au concept d'inférence statistique et d'incertitude. Dror et al. (2018) est actif ; Dietterich (1998) reste `draft` et n'est pas cité dans l'article courant.
+- **Portée des sources :** la fiche Efron–Tibshirani repose sur les métadonnées et l'extrait consulté des chapitres 1–2, pas sur une revue intégrale. Nadeau–Bengio est documenté à partir du texte intégral et des sections 1–5. Dror et al. est un guide issu du NLP, non une justification universelle de chaque test.
+- **Calculs et méthode :** les taux 85,0 % et 84,7 %, l'écart apparié de +0,3 point et le bootstrap percentile apparié à 20 000 réplications (graine 20261210) ont été reproduits indépendamment. L'intervalle [−1,4 ; +2,0] points est conditionnel aux modèles figés ; il ne mesure ni le réentraînement ni le biais de sélection et ne démontre pas l'équivalence.
+- **Travail restant :** contrôler les localisateurs bibliographiques claim par claim dans l'article, puis le rendu HTML actuel, l'affichage desktop/mobile, l'accessibilité clavier/lecteur d'écran, les liens et la durée réelle. Ces contrôles ne sont pas remplacés par la reproduction numérique.
+- **Validation :** la décision humaine finale reste différée vers l'issue globale #651, après achèvement des autres tâches du calendrier.
+
