@@ -136,8 +136,8 @@ Un modèle plus simple peut être préférable non parce que la simplicité sera
 
 ## Sources
 
-- **Trevor Hastie, Robert Tibshirani et Jerome Friedman (2009)**, *The Elements of Statistical Learning*, 2e éd., Springer. Chapitre 5, « Basis Expansions and Regularization », pour la pénalisation et le rétrécissement ; chapitre 7, « Model Assessment and Selection », pour l'évaluation et la sélection des modèles. [Édition électronique](https://doi.org/10.1007/978-0-387-84858-7).
-- **Documentation officielle scikit-learn**, [Ridge regression](https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression) et [guide de composition des estimateurs](https://scikit-learn.org/stable/modules/compose.html). Référence d'implémentation pour la convention de l'objectif, le paramètre `alpha` et le prétraitement en pipeline.
+- **Trevor Hastie, Robert Tibshirani et Jerome Friedman (2009)**, *The Elements of Statistical Learning*, 2e éd., Springer. §3.4.3, p. 59, présente Ridge et la pénalisation des coefficients (intercept exclu) ; le chapitre 5 traite des développements en base et de la régularisation ; le chapitre 7, de l'évaluation et de la sélection des modèles. [Édition électronique](https://doi.org/10.1007/978-0-387-84858-7).
+- **Documentation officielle scikit-learn 1.8.0**, [Ridge](https://scikit-learn.org/1.8/modules/generated/sklearn.linear_model.Ridge.html) pour l'objectif exact `||y - Xw||² + alpha ||w||²` et [guide des pipelines](https://scikit-learn.org/1.8/modules/compose.html) pour le chaînage du prétraitement et de l'estimateur. Les liens sont alignés sur la version utilisée pour reproduire l'expérience.
 
 Les résultats numériques sont ceux de la simulation décrite dans l'article ; ils ne sont pas attribués aux ouvrages cités.
 
