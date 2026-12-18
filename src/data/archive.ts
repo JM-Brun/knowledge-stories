@@ -15,7 +15,7 @@ export type ArchiveStory = {
 const descriptions: Record<number, string> = {
   1: "Comment les dispositifs de collecte, les règles de sélection et les transformations déterminent ce qu'un jeu de données rend observable.",
   2: "Deux enquêtes montrent pourquoi la taille d’un échantillon ne garantit pas sa représentativité, et dans quelles conditions une correction est défendable.",
-  3: "Le quartette d’Anscombe révèle comment des données très différentes peuvent produire les mêmes statistiques et la même droite de régression.",
+  3: "Le quartette d’Anscombe révèle comment des données très différentes peuvent produire des statistiques résumées proches et des droites de régression presque confondues.",
   4: "Comprendre comment la dépendance modifie l'incertitude d'un agrégat, d'une moyenne ou d'un portefeuille de mesures.",
   5: "Pourquoi une distribution prédictive diffuse ne suffit pas à diagnostiquer ce qu'un modèle ignore : entropie, entropie conditionnelle et information mutuelle.",
 };
