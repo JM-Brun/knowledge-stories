@@ -45,6 +45,8 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 
 **Scène d'ouverture :** Une courbe très flexible passe presque par tous les points, mais change fortement quand quelques observations bougent. Une courbe plus simple laisse davantage d'erreurs.
 
+**Précision terminologique à conserver dans l'article :** « plus simple » désigne ici une flexibilité effective davantage contrainte par la pénalité. Ridge ne réduit généralement ni le nombre de variables ni le nombre de paramètres et n'effectue pas de sélection automatique ; il réduit la norme globale des coefficients. Ne pas laisser le titre suggérer le contraire.
+
 **Tension à maintenir :** faire évoluer une question concrète vers une explication conceptuelle. Ne pas commencer par une définition encyclopédique. Le récit doit apporter une situation, une décision ou une surprise ; il ne remplace pas l'explication.
 
 **Déroulé narratif provisoire :** Comparer modèles flexibles et contraints ; ajouter une pénalité à l'objectif ; faire varier λ ; examiner coefficients et erreurs ; relier au protocole de validation.
@@ -80,6 +82,8 @@ Construire un signal connu et bruité :
 - bruit gaussien indépendant d'écart-type \(0,25\) ;
 - deux échantillons indépendants de 2 000 observations chacun pour validation et test, issus du même mécanisme ;
 - générateur pseudo-aléatoire NumPy initialisé avec la graine 42.
+
+Les grands échantillons de validation et de test servent ici à stabiliser l'estimation des erreurs hors échantillon dans une simulation synthétique. Le ratio 18 / 2 000 / 2 000 n'est pas présenté comme un protocole usuel pour des données réelles : il isole volontairement l'effet d'un très petit échantillon d'entraînement tout en limitant le bruit de comparaison des scores.
 
 Comparer des polynômes de degré 12. La base est construite par PolynomialFeatures(degree=12, include_bias=False), puis chaque colonne est standardisée dans un Pipeline avant l'ajustement. La standardisation est ajustée uniquement sur l'entraînement : aucune statistique des jeux de validation ou de test ne doit entrer dans le prétraitement.
 
