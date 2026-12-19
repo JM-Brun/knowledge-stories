@@ -15,7 +15,7 @@ Ce document est un **dossier de conception évolutif**, pas un article destiné 
 - Cible : 7 à 20 minutes de lecture réelle ; enrichir par un raisonnement ou fusionner si le noyau reste inférieur à 7 minutes, hiérarchiser ou scinder au-delà de 20 minutes sans perte d'information.
 - Le concept canonique est la source de vérité ; ne pas recopier sa page. Les liens internes ci-dessous sont des repères de travail, jamais une dépendance du futur article public.
 - Knowledge Stories reste généraliste. Les exemples principaux sont non-LLM ; tokenisation, embeddings, attention/QKV, Transformers et génération autorégressive restent dans LLM Lab.
-- Ne pas inventer de source, de chiffre, de statut de concept ou de résultat. Les références listées sont des pistes à vérifier avant rédaction.
+- Ne pas inventer de source, de chiffre, de statut de concept ou de résultat. Distinguer les références vérifiées des résultats expérimentaux encore à reproduire.
 - La progression du calendrier est éditoriale : les connexions ne sont pas automatiquement des prérequis.
 - Chaque article doit rester autonome et expliquer les hypothèses, notations, unités, limites et implications pratiques.
 
@@ -150,7 +150,7 @@ Les erreurs quadratiques moyennes obtenues sont :
 | Ridge, \(\lambda=10^{-4}\) | 0,0280 | 0,0761 | 0,0802 |
 | Ridge, \(\lambda=1\) | 0,0552 | 0,1525 | 0,1695 |
 
-Ces nombres sont des résultats d'une simulation déterministe, pas une loi générale. Reproduction indépendante effectuée avec NumPy 2.3.5 et scikit-learn 1.8.0 : les valeurs du tableau sont retrouvées à l'arrondi affiché. Le test n'intervient pas dans la sélection de λ ; il n'est consulté qu'après cette sélection pour rapporter l'évaluation finale.
+Ces nombres sont présentés comme résultats rapportés par la version de travail d'une simulation déterministe, pas comme une loi générale. Ils restent à reproduire indépendamment avant publication. Le protocole prévu n'utilise pas le test dans la sélection de λ ; il ne le consulte qu'après cette sélection pour rapporter l'évaluation finale.
 
 **Lecture attendue :** la pénalité augmente ici l'erreur d'entraînement, mais réduit fortement l'erreur hors échantillon. Une pénalité beaucoup trop forte dégrade à nouveau les performances : le compromis n'est pas « plus de régularisation = mieux ».
 
@@ -200,13 +200,14 @@ J09 (la fonction de perte définit la quantité ciblée), J10 (l'optimisation tr
 
 Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas devenir des prérequis cachés ; l'article reste compréhensible sans ouvrir les autres journées.
 
-## 9. Sources à vérifier
+## 9. Sources retenues et vérifications restantes
 
-Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning*, 2e éd. (2009), chapitre 5 « Basis Expansions and Regularization », pp. 139–189, et chapitre 7 « Model Assessment and Selection », pp. 219–259. Localiser précisément les passages qui soutiennent le shrinkage, la pénalisation et la sélection du paramètre. [Référence bibliographique](https://doi.org/10.1007/978-0-387-84858-7).
+- Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning*, 2e éd. (2009), §3.4.3, p. 59, pour la formulation Ridge, la pénalisation des coefficients et l'exclusion de l'intercept ; chapitres 5 et 7 pour régularisation et évaluation. [Référence bibliographique](https://doi.org/10.1007/978-0-387-84858-7).
+- James, Witten, Hastie & Tibshirani, *An Introduction to Statistical Learning*, 2e éd. (2021), §6.2.2, figure 6.4, p. 238 : certains coefficients individuels (dont Rating et Income dans l'exemple) peuvent augmenter sur une partie du chemin Ridge, malgré la décroissance de la norme globale. [Référence Springer](https://doi.org/10.1007/978-1-0716-1418-1).
+- Documentation scikit-learn 1.8.0, [Ridge](https://scikit-learn.org/1.8/modules/generated/sklearn.linear_model.Ridge.html) et [composition / pipelines](https://scikit-learn.org/1.8/modules/compose.html) : objectif logiciel, hyperparamètre `alpha` et prétraitement sans fuite.
+- Cawley & Talbot (2010), « On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation », *JMLR*, 11, 2079–2107 : surajustement du critère de sélection et biais d'évaluation. [Article intégral](https://www.jmlr.org/papers/volume11/cawley10a/cawley10a.pdf).
 
-Documentation officielle scikit-learn, [guide des modèles linéaires](https://scikit-learn.org/stable/modules/linear_model.html) : objectif Ridge L2, effet de alpha, standardisation des variables et validation croisée ; documentation Lasso pour le contraste sur la parcimonie. Vérifier la version consultée et les conventions de normalisation de l'objectif.
-
-Pour chaque claim, associer une source et un localisateur exacts. Distinguer résultats théoriques, documentation logicielle et résultats de la simulation. Ne pas publier de lien vers un espace privé.
+À terminer : vérifier la formulation exacte de chaque claim dans les ouvrages, exécuter indépendamment le script et contrôler les nombres du tableau. Distinguer résultats théoriques, documentation logicielle et simulation. Ne pas publier de lien vers un espace privé.
 
 ## 10. Plan d'article pressenti
 
