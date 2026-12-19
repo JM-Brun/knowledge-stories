@@ -74,7 +74,7 @@ On observe seulement 18 points d'entraînement, avec un bruit gaussien d'écart-
 
 On compare les moindres carrés sans pénalité à Ridge pour plusieurs valeurs de $\lambda$. Les colonnes de la base polynomiale sont standardisées dans un pipeline ajusté sur l'entraînement uniquement. Un jeu de validation indépendant sert à choisir la pénalité ; un jeu de test indépendant reste inutilisé jusqu'à l'évaluation finale.
 
-Le protocole fixe le générateur pseudo-aléatoire NumPy à la graine 42. Avec NumPy 2.3.5 et scikit-learn 1.8.0, la valeur retenue sur la grille testée est $\lambda=10^{-4}$. Le [script de reproduction](../scripts/jour-11-ridge-reproduction.py) expose la génération des trois échantillons, la grille candidate et la sélection sur validation ; il permet de retrouver le tableau avec les versions indiquées.
+Le protocole fixe le générateur pseudo-aléatoire NumPy à la graine 42. La version de travail rapporte, avec NumPy 2.3.5 et scikit-learn 1.8.0, une valeur retenue de $\lambda=10^{-4}$. Le [script de reproduction](../scripts/jour-11-ridge-reproduction.py) documente la génération des trois échantillons, la grille candidate et la sélection sur validation. **Les valeurs du tableau n'ont pas encore fait l'objet d'une reproduction indépendante dans cette revue éditoriale** : elles doivent être recalculées avant publication.
 
 | Modèle | MSE entraînement | MSE validation | MSE test |
 |---|---:|---:|---:|
@@ -108,9 +108,9 @@ Le protocole distingue donc trois rôles :
 2. **Validation** : comparer les candidats et choisir l'intensité de régularisation.
 3. **Test** : évaluer une seule fois la procédure sélectionnée sur des données qui n'ont pas participé au réglage.
 
-Si l'on utilise le test pour choisir $\lambda$, il cesse d'être une évaluation indépendante. Le score obtenu devient optimiste, car le réglage a indirectement appris à partir de ce jeu.
+Si l'on utilise le test pour choisir $\lambda$, il cesse d'être une évaluation indépendante. Le score rapporté est alors exposé à un biais de sélection : parmi plusieurs réglages, on retient celui qui paraît le meilleur sur ce jeu, et cette optimisation peut rendre l'estimation trop favorable. Ce phénomène de surajustement du critère de sélection est documenté par Cawley et Talbot (2010).
 
-La validation croisée répète le partage entraînement-validation sur plusieurs partitions pour rendre le choix moins dépendant d'un seul découpage. Elle ne dispense toutefois pas de réserver un jeu de test final lorsque l'on souhaite une estimation indépendante de la performance.
+La validation croisée répète le partage entraînement-validation sur plusieurs partitions pour rendre le choix moins dépendant d'un seul découpage. Elle ne dispense toutefois pas de réserver une évaluation externe indépendante lorsque l'on souhaite estimer la performance de toute la procédure de sélection.
 
 ## Ce que la régularisation ne garantit pas
 
@@ -137,9 +137,11 @@ Un modèle plus simple peut être préférable non parce que la simplicité sera
 ## Sources
 
 - **Trevor Hastie, Robert Tibshirani et Jerome Friedman (2009)**, *The Elements of Statistical Learning*, 2e éd., Springer. §3.4.3, p. 59, présente Ridge et la pénalisation des coefficients (intercept exclu) ; le chapitre 5 traite des développements en base et de la régularisation ; le chapitre 7, de l'évaluation et de la sélection des modèles. [Édition électronique](https://doi.org/10.1007/978-0-387-84858-7).
-- **Documentation officielle scikit-learn 1.8.0**, [Ridge](https://scikit-learn.org/1.8/modules/generated/sklearn.linear_model.Ridge.html) pour l'objectif exact `||y - Xw||² + alpha ||w||²` et [guide des pipelines](https://scikit-learn.org/1.8/modules/compose.html) pour le chaînage du prétraitement et de l'estimateur. Les liens sont alignés sur la version utilisée pour reproduire l'expérience.
+- **Gareth James, Daniela Witten, Trevor Hastie et Robert Tibshirani (2021)**, *An Introduction to Statistical Learning*, 2e éd., §6.2.2, figure 6.4, p. 238 : les trajectoires des coefficients Ridge illustrent que certains coefficients individuels peuvent augmenter lorsque $\lambda$ augmente, alors que leur norme globale diminue. [Édition Springer](https://doi.org/10.1007/978-1-0716-1418-1).
+- **Documentation officielle scikit-learn 1.8.0**, [Ridge](https://scikit-learn.org/1.8/modules/generated/sklearn.linear_model.Ridge.html) pour l'objectif exact `||y - Xw||² + alpha ||w||²` et [guide des pipelines](https://scikit-learn.org/1.8/modules/compose.html) pour le chaînage du prétraitement et de l'estimateur.
+- **Gavin C. Cawley et Nicola L. C. Talbot (2010)**, « On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation », *Journal of Machine Learning Research*, 11, 2079–2107. Cette étude documente le surajustement du critère de sélection et le biais qui peut affecter l'évaluation finale. [Article intégral](https://www.jmlr.org/papers/volume11/cawley10a/cawley10a.pdf).
 
-Les résultats numériques sont ceux de la simulation décrite dans l'article ; ils ne sont pas attribués aux ouvrages cités.
+La référence à James et al. soutient le comportement possible des coefficients individuels ; elle ne signifie pas que chaque coefficient augmente ni que leur norme globale cesse de décroître. Les résultats numériques du tableau restent ceux rapportés par la version de travail et attendent une reproduction indépendante.
 
 ## Connexions utiles
 
