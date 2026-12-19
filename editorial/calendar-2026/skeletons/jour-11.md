@@ -144,7 +144,7 @@ for alpha in [0, selected_alpha, 1]:
 
 Les erreurs quadratiques moyennes obtenues sont :
 
-| Modèle | Erreur entraînement | Erreur validation | Erreur test |
+| Modèle | MSE entraînement | MSE validation | MSE test |
 |---|---:|---:|---:|
 | Polynôme degré 12, sans pénalité | 0,0109 | 15,6877 | 18,5262 |
 | Ridge, \(\lambda=10^{-4}\) | 0,0280 | 0,0761 | 0,0802 |
