@@ -76,6 +76,8 @@ On observe seulement 18 points d'entraînement, avec un bruit gaussien d'écart-
 
 On compare les moindres carrés sans pénalité à Ridge pour plusieurs valeurs de $\lambda$. Les colonnes de la base polynomiale sont standardisées dans un pipeline ajusté sur l'entraînement uniquement. Un jeu de validation indépendant sert à choisir la pénalité ; un jeu de test indépendant reste inutilisé jusqu'à l'évaluation finale.
 
+Les 2 000 observations de validation et les 2 000 observations de test sont volontairement nombreuses par rapport aux 18 observations d'entraînement : dans cette simulation synthétique, elles stabilisent l'estimation des erreurs hors échantillon pour comparer les modèles. Ce ratio n'est pas une recommandation de découpage pour un jeu de données réel ; il sert le dispositif pédagogique et ne supprime pas l'incertitude liée à l'échantillon d'entraînement.
+
 Le protocole fixe le générateur pseudo-aléatoire NumPy à la graine 42. Avec NumPy 2.3.5 et scikit-learn 1.8.0, la valeur retenue sur la grille testée est $\lambda=10^{-4}$. Le [script de reproduction](../scripts/jour-11-ridge-reproduction.py) expose la génération des trois échantillons, la grille candidate et la sélection sur validation ; il permet de retrouver le tableau avec les versions indiquées.
 
 | Modèle | MSE entraînement | MSE validation | MSE test |
