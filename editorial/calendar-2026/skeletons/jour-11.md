@@ -105,7 +105,7 @@ Avec le protocole ci-dessus et la grille de valeurs :
 10^{-3},10^{-2},10^{-1},1,10,100\},
 \]
 
-la validation sélectionne \(\lambda=10^{-4}\). Le script de référence ci-dessous fixe l'ordre des tirages ; les résultats ont été recalculés avec NumPy 2.3.5 et scikit-learn 1.8.0. Les versions utilisées devront être indiquées dans l'article :
+la version de travail rapporte une sélection de \(\lambda=10^{-4}\). Le script ci-dessous fixe l'ordre des tirages ; toutefois, les résultats du tableau n'ont pas été reproduits indépendamment dans la revue éditoriale du 19 décembre 2026. La reproduction avec NumPy 2.3.5 et scikit-learn 1.8.0 reste un critère bloquant avant publication :
 
 ```python
 import numpy as np
