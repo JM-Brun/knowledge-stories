@@ -83,6 +83,8 @@ Construire un signal connu et bruité :
 - deux échantillons indépendants de 2 000 observations chacun pour validation et test, issus du même mécanisme ;
 - générateur pseudo-aléatoire NumPy initialisé avec la graine 42.
 
+Les grands échantillons de validation et de test servent ici à stabiliser l'estimation des erreurs hors échantillon dans une simulation synthétique. Le ratio 18 / 2 000 / 2 000 n'est pas présenté comme un protocole usuel pour des données réelles : il isole volontairement l'effet d'un très petit échantillon d'entraînement tout en limitant le bruit de comparaison des scores.
+
 Comparer des polynômes de degré 12. La base est construite par PolynomialFeatures(degree=12, include_bias=False), puis chaque colonne est standardisée dans un Pipeline avant l'ajustement. La standardisation est ajustée uniquement sur l'entraînement : aucune statistique des jeux de validation ou de test ne doit entrer dans le prétraitement.
 
 Le modèle de référence est une régression polynomiale sans pénalité (moindres carrés). Le modèle régularisé est Ridge :
