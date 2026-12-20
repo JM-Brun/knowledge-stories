@@ -48,7 +48,7 @@ $$
 0<\eta<1.
 $$
 
-Trois régimes apparaissent :
+Cinq régimes apparaissent :
 
 - Si $0<\eta<0{,}5$, le point se rapproche du minimum sans le dépasser.
 - Si $\eta=0{,}5$, le facteur vaut zéro : le minimum est atteint en une seule itération, quel que soit $x_0$.
