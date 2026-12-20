@@ -51,10 +51,12 @@ $$
 Trois régimes apparaissent :
 
 - Si $0<\eta<0{,}5$, le point se rapproche du minimum sans le dépasser.
+- Si $\eta=0{,}5$, le facteur vaut zéro : le minimum est atteint en une seule itération, quel que soit $x_0$.
 - Si $0{,}5<\eta<1$, il franchit le minimum à chaque étape, mais l'amplitude diminue.
+- Si $\eta=1$, le facteur vaut $-1$ : le point alterne entre deux positions sans converger.
 - Si $\eta>1$, les franchissements s'amplifient : l'algorithme diverge.
 
-À $\eta=1$, le facteur vaut $-1$ : le point alterne entre deux positions sans converger. La stabilité dépend donc déjà de la courbure de la fonction. La pente seule ne suffit pas à choisir le pas.
+La stabilité dépend donc déjà de la courbure de la fonction. La pente seule ne suffit pas à choisir le pas.
 
 ## Une vallée, deux courbures {#vallee}
 
