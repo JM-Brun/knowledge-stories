@@ -11,6 +11,8 @@ description: "Pourquoi accepter une erreur d'entraînement plus grande peut rend
 >
 > **À la fin** — Vous saurez interpréter une pénalité L2, expliquer le rétrécissement des coefficients et comprendre pourquoi son intensité doit être choisie sans consulter le jeu de test.
 
+**Précision sur le mot « simplicité » :** dans cet article, un modèle « plus simple » ne signifie pas nécessairement un modèle avec moins de variables ou moins de paramètres. Ridge conserve généralement tous les prédicteurs ; la pénalité contraint surtout l'amplitude globale des coefficients et, par là, la flexibilité effective de l'ajustement. Il s'agit d'une simplicité au sens de la régularisation, pas d'une sélection automatique de variables.
+
 ## Un modèle peut-il trop bien apprendre ?
 
 Imaginons que l'on observe une petite série de mesures bruitées et que l'on cherche à prédire une réponse à partir d'une variable explicative. Plusieurs courbes peuvent passer par ces points.
