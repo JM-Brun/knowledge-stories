@@ -78,7 +78,7 @@ $$
 x_{t+1}=x_t-2\eta x_t=(1-2\eta)x_t.
 $$
 
-La suite converge vers 0 si $0<\eta<1$, oscille sans diminuer à $\eta=1$ et diverge pour $\eta>1$. Cette parabole montre que le pas dépend déjà de la courbure. Mais en une dimension, il n'existe qu'une seule direction : le vrai problème apparaît lorsque les courbures diffèrent selon les directions.
+La suite converge vers 0 si $0<\eta<1$, atteint exactement 0 en une itération si $\eta=0{,}5$, oscille sans diminuer à $\eta=1$ et diverge pour $\eta>1$. Cette parabole montre que le pas dépend déjà de la courbure. Mais en une dimension, il n'existe qu'une seule direction : le vrai problème apparaît lorsque les courbures diffèrent selon les directions.
 
 ### Démonstration centrale — une vallée aux courbures très différentes
 
