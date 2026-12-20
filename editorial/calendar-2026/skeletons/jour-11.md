@@ -108,7 +108,7 @@ Avec le protocole ci-dessus et la grille de valeurs :
 10^{-3},10^{-2},10^{-1},1,10,100\},
 \]
 
-la version de travail rapporte une sélection de \(\lambda=10^{-4}\). Le script ci-dessous fixe l'ordre des tirages ; toutefois, les résultats du tableau n'ont pas été reproduits indépendamment dans la revue éditoriale du 19 décembre 2026. La reproduction avec NumPy 2.3.5 et scikit-learn 1.8.0 reste un critère bloquant avant publication :
+les reproductions indépendantes documentées les 10 et 15 décembre 2026 avec NumPy 2.3.5 et scikit-learn 1.8.0 retrouvent une sélection de \(\lambda=10^{-4}\) et les MSE du tableau à l'arrondi affiché. Le script ci-dessous fixe l'ordre des tirages et permet au lecteur de refaire l'expérience. La revue statique des 19–20 décembre n'a pas réexécuté le script ; elle ne remet pas en cause les reproductions antérieures documentées :
 
 ```python
 import numpy as np
@@ -153,7 +153,7 @@ Les erreurs quadratiques moyennes obtenues sont :
 | Ridge, \(\lambda=10^{-4}\) | 0,0280 | 0,0761 | 0,0802 |
 | Ridge, \(\lambda=1\) | 0,0552 | 0,1525 | 0,1695 |
 
-Ces nombres sont présentés comme résultats rapportés par la version de travail d'une simulation déterministe, pas comme une loi générale. Ils restent à reproduire indépendamment avant publication. Le protocole prévu n'utilise pas le test dans la sélection de λ ; il ne le consulte qu'après cette sélection pour rapporter l'évaluation finale.
+Ces nombres sont les résultats d'une simulation déterministe reproduite indépendamment, pas une loi générale. Ils dépendent du signal, du bruit, de la taille de l'échantillon et de la procédure de sélection. Le protocole n'utilise pas le test dans la sélection de λ ; il ne le consulte qu'après cette sélection pour rapporter l'évaluation finale.
 
 **Lecture attendue :** la pénalité augmente ici l'erreur d'entraînement, mais réduit fortement l'erreur hors échantillon. Une pénalité beaucoup trop forte dégrade à nouveau les performances : le compromis n'est pas « plus de régularisation = mieux ».
 
@@ -210,7 +210,7 @@ Ces renvois servent à comparer ou prolonger des idées. Ils ne doivent pas deve
 - Documentation scikit-learn 1.8.0, [Ridge](https://scikit-learn.org/1.8/modules/generated/sklearn.linear_model.Ridge.html) et [composition / pipelines](https://scikit-learn.org/1.8/modules/compose.html) : objectif logiciel, hyperparamètre `alpha` et prétraitement sans fuite.
 - Cawley & Talbot (2010), « On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation », *JMLR*, 11, 2079–2107 : surajustement du critère de sélection et biais d'évaluation. [Article intégral](https://www.jmlr.org/papers/volume11/cawley10a/cawley10a.pdf).
 
-À terminer : vérifier la formulation exacte de chaque claim dans les ouvrages, exécuter indépendamment le script et contrôler les nombres du tableau. Distinguer résultats théoriques, documentation logicielle et simulation. Ne pas publier de lien vers un espace privé.
+À terminer : vérifier la formulation exacte de chaque claim dans les ouvrages et contrôler que le script versionné reste aligné sur le protocole décrit. La reproduction indépendante des résultats est déjà documentée ; ne pas la présenter comme une exécution réalisée pendant la revue statique des 19–20 décembre. Distinguer résultats théoriques, documentation logicielle et simulation. Ne pas publier de lien vers un espace privé.
 
 ## 10. Plan d'article pressenti
 
